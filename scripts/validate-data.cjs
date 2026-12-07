@@ -270,7 +270,10 @@ for (const marker of [
   'answerMockQuestion(state.activePractice.selected,true)',
   'answerListening(state.activePractice.selected,true)',
   "clearActivePractice('mockExam')",
-  "clearActivePractice('basicListening')"
+  "clearActivePractice('basicListening')",
+  "module:'industryListening'",
+  'nextIndustryListening()',
+  'answerIndustryListening(state.activePractice.selected,true)'
 ]) {
   assert(html.includes(marker), 'Missing resumable practice wiring: ' + marker);
 }
