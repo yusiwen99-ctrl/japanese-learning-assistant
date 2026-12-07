@@ -220,33 +220,43 @@
   {
     "id": "n5-l22",
     "level": "N5",
-    "title": "第22课：待编排",
-    "topics": [],
-    "status": "locked",
-    "placeholder": true
+    "title": "第22课：为别人做与请别人帮忙",
+    "topics": [
+      "てあげる",
+      "てもらう",
+      "てくれる"
+    ],
+    "status": "available"
   },
   {
     "id": "n5-l23",
     "level": "N5",
-    "title": "第23课：待编排",
-    "topics": [],
-    "status": "locked",
-    "placeholder": true
+    "title": "第23课：已经与尚未",
+    "topics": [
+      "もう～ました",
+      "まだ～ていません"
+    ],
+    "status": "available"
   },
   {
     "id": "n5-l24",
     "level": "N5",
-    "title": "第24课：待编排",
-    "topics": [],
-    "status": "locked",
-    "placeholder": true
+    "title": "第24课：计划与打算",
+    "topics": [
+      "つもりです",
+      "予定です"
+    ],
+    "status": "available"
   },
   {
     "id": "n5-l25",
     "level": "N5",
-    "title": "第25课：待编排",
-    "topics": [],
-    "status": "locked",
-    "placeholder": true
+    "title": "第25课：综合复习与阶段测试",
+    "topics": [
+      "基础句型与助词",
+      "动词活用",
+      "N5综合练习"
+    ],
+    "status": "available"
   }
 ]
