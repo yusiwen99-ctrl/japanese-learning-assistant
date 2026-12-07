@@ -419,7 +419,7 @@ function playShadowRecording(){if(!shadowUrl){$('recordStatus').textContent='请
 
 let examQuestions=[],examIndex=0,examScore=0,examAnswered=false,examActive=false;
 function startMockExam(){
- const pool=[];Object.entries(FOUNDATION_LESSONS).forEach(([lessonId,lesson])=>(lesson.questions||[]).forEach((q,index)=>pool.push({lessonId,index,question:q[0],choices:q[1],answer:q[2],why:q[3]})));
+ const pool=[];Object.entries(FOUNDATION_LESSONS).forEach(([lessonId,lesson])=>(lesson.questions||[]).forEach((q,index)=>pool.push({lessonId,index,question:q[0],choices:q[1],answer:q[2],why:q[3]})));ADJ_QUESTIONS.forEach((q,index)=>pool.push({lessonId:'n5-l08',index,question:q.q,choices:q.choices,answer:q.a,why:q.why}));KARA_QUESTIONS.forEach((q,index)=>pool.push({lessonId:'n5-l09',index,question:q.q,choices:q.choices,answer:q.a,why:q.why}));
  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
  examQuestions=pool.slice(0,Math.min(15,pool.length));examIndex=0;examScore=0;examAnswered=false;examActive=true;renderMockQuestion();
 }
