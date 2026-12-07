@@ -290,7 +290,7 @@
       "てください",
       "て形连接连续动作"
     ],
-    "status": "available",
+    "status": "locked",
     "vocabularyIds": [],
     "grammarIds": []
   },
@@ -302,7 +302,7 @@
       "てもいいですか",
       "てはいけません"
     ],
-    "status": "available",
+    "status": "locked",
     "vocabularyIds": [],
     "grammarIds": []
   },
@@ -315,7 +315,7 @@
       "持续状态",
       "ています／ていません"
     ],
-    "status": "available",
+    "status": "locked",
     "vocabularyIds": [],
     "grammarIds": []
   },
@@ -328,7 +328,7 @@
       "なければなりません",
       "なくてもいいです"
     ],
-    "status": "available",
+    "status": "locked",
     "vocabularyIds": [],
     "grammarIds": []
   },
@@ -341,7 +341,7 @@
       "ことができます",
       "辞书形 + 前に"
     ],
-    "status": "available",
+    "status": "locked",
     "vocabularyIds": [],
     "grammarIds": []
   },
@@ -353,7 +353,7 @@
       "た形 + ことがあります",
       "たり～たりします"
     ],
-    "status": "available",
+    "status": "locked",
     "vocabularyIds": [],
     "grammarIds": []
   },
@@ -366,7 +366,7 @@
       "のほうが",
       "いちばん"
     ],
-    "status": "available",
+    "status": "locked",
     "vocabularyIds": [],
     "grammarIds": []
   },
@@ -378,7 +378,7 @@
       "ほしいです（想要某物）",
       "たいです／たくないです（想做／不想做）"
     ],
-    "status": "available",
+    "status": "locked",
     "vocabularyIds": [],
     "grammarIds": []
   },
@@ -391,7 +391,7 @@
       "ましょう（一起做）",
       "ましょうか（提议／主动帮忙）"
     ],
-    "status": "available",
+    "status": "locked",
     "vocabularyIds": [],
     "grammarIds": []
   },
@@ -403,7 +403,7 @@
       "と思います",
       "でしょう"
     ],
-    "status": "available",
+    "status": "locked",
     "vocabularyIds": [],
     "grammarIds": []
   },
@@ -415,7 +415,7 @@
       "と言います",
       "と聞きました"
     ],
-    "status": "available",
+    "status": "locked",
     "vocabularyIds": [],
     "grammarIds": []
   },
@@ -428,7 +428,7 @@
       "もらう",
       "くれる"
     ],
-    "status": "available",
+    "status": "locked",
     "vocabularyIds": [],
     "grammarIds": []
   },
@@ -441,7 +441,7 @@
       "てもらう",
       "てくれる"
     ],
-    "status": "available",
+    "status": "locked",
     "vocabularyIds": [],
     "grammarIds": []
   },
@@ -453,7 +453,7 @@
       "もう～ました",
       "まだ～ていません"
     ],
-    "status": "available",
+    "status": "locked",
     "vocabularyIds": [],
     "grammarIds": []
   },
@@ -465,7 +465,7 @@
       "つもりです",
       "予定です"
     ],
-    "status": "available",
+    "status": "locked",
     "vocabularyIds": [],
     "grammarIds": []
   },
@@ -478,7 +478,7 @@
       "动词活用",
       "N5综合练习"
     ],
-    "status": "available",
+    "status": "locked",
     "vocabularyIds": [],
     "grammarIds": []
   }
