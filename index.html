@@ -18,7 +18,83 @@ function save(){localStorage.setItem(KEY,JSON.stringify(state));stats()}
 function go(page){activePage=page;document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hide',s.id!==page));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page==='vocab')renderWords();if(page==='courses')renderLessons();}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.page));
 function renderLessons(){let el=$('lessonList');el.innerHTML='';LESSONS.forEach(l=>{let status=state.lessonStatus[l.id]||l.status;let locked=status==='locked'||l.placeholder;let d=document.createElement('div');d.className='lesson';d.style.cursor='pointer';d.setAttribute('role','button');d.setAttribute('tabindex','0');d.innerHTML=`<h3>${l.title}</h3><p>${l.topics.join(' · ')||'课程内容待编排'}</p><span class="pill">${status==='completed'?'已完成':status==='review'?'持续复习':status==='in_progress'?'正在学习':locked?'待编排':'待学习'}</span><p class="sub" style="margin-top:8px">${locked?'课程内容尚未开放':'点击查看课程详情 →'}</p>`;d.addEventListener('click',()=>openLesson(l.id));d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLesson(l.id)}});el.append(d)})}
-function openLesson(id){const l=LESSONS.find(x=>x.id===id);if(!l)return;const status=state.lessonStatus[l.id]||l.status;$('modalTitle').textContent='课程详情';let body='';if(l.placeholder||status==='locked'){body=`<div class="detail"><h2>${l.title}</h2><p>这节课目前还没有正式编排内容。</p><p class="sub">我们会按照 N5 → N4 → N3 的顺序逐课制作，不会用空白内容冒充已完成课程。</p></div>`}else if(id==='n5-l08'){body=`<div class="detail"><h2>N5 第8课｜形容词复习</h2><p>い形容词与な形容词：分类、活用和连接</p><div class="notice">这节课按你的学习记录保留为复习课。重点不是重新学习，而是检查容易混淆的变化规则。</div><h3>一、先分清两类形容词</h3><div class="detailgrid"><div><small>い形容词</small>おいしい → おいしくない<br>寒い → 寒かった</div><div><small>な形容词</small>静かです → 静かではありません<br>便利でした</div></div><h3 style="margin-top:18px">二、变化规则</h3><div class="lesson"><b>い形容词</b><p>肯定：おいしいです</p><p>否定：おいしくないです／おいしくありません</p><p>过去：おいしかったです</p><p>过去否定：おいしくなかったです</p><p>连接：おいしくて、安いです</p></div><div class="lesson"><b>な形容词</b><p>肯定：静かです</p><p>否定：静かではありません</p><p>过去：静かでした</p><p>过去否定：静かではありませんでした</p><p>连接：静かで、きれいです</p></div><div class="notice">特别注意：「きれい」虽然以「い」结尾，但它是な形容词，所以不能说「きれいくない」。</div><h3 style="margin-top:18px">三、互动复习</h3><p class="sub">共5题，不提前给提示。每题提交后显示答案和详细解释。</p><div id="adjPractice"><button class="btn" onclick="startAdjPractice()">开始5题复习</button></div><button class="secondary" style="margin-top:12px" onclick="setLessonStatus('n5-l08','review')">保持为持续复习</button></div>`}else if(id==='n5-l09'){body=`<div class="detail"><h2>N5 第9课｜第三部分「から」</h2><p>用「から」说明原因和理由</p><div class="notice">你的前两部分学习进度予以保留。本页面直接进入第三部分，不重新讲解已学内容。</div><h3>一、核心意思</h3><p>「から」放在原因或理由句之后，表示“因为……”。后半句说明结果、判断或行动。</p><div class="detailgrid"><div><small>基本结构</small>原因句 + から、结果句</div><div><small>名词／な形容词</small>雨ですから、行きません。</div><div><small>い形容词</small>寒いですから、窓を閉めます。</div><div><small>动词ます形</small>雨が降りますから、出かけません。</div></div><h3 style="margin-top:18px">二、例句</h3><div class="lesson"><b>今日は雨ですから、出かけません。</b><p>因为今天下雨，所以不出门。</p><button class="secondary" onclick="speak('今日は雨ですから、出かけません。')">🔊 听例句</button></div><div class="lesson"><b>日本語が好きですから、毎日勉強します。</b><p>因为喜欢日语，所以每天学习。</p><button class="secondary" onclick="speak('日本語が好きですから、毎日勉強します。')">🔊 听例句</button></div><div class="lesson"><b>昨日は寒かったですから、窓を開けませんでした。</b><p>因为昨天很冷，所以没有开窗。</p><button class="secondary" onclick="speak('昨日は寒かったですから、窓を開けませんでした。')">🔊 听例句</button></div><h3 style="margin-top:18px">三、容易出错的地方</h3><ul><li>「から」前面必须先说出原因，不能把原因和结果顺序弄反。</li><li>本课先按礼貌体练习：です／ます形式 + から。</li><li>「から」后面通常接结果或说话人的判断、请求等内容。</li></ul><div class="notice">学习顺序：先理解句子结构，再做题。答题前不会显示提示；提交后会显示正确答案和原因。</div><h3 style="margin-top:18px">四、互动练习</h3><p class="sub">共5题，逐题作答，系统会统计本次正确率。</p><div id="karaPractice"><button class="btn" onclick="startKaraPractice()">开始5题练习</button></div><button class="secondary" style="margin-top:12px" onclick="setLessonStatus('n5-l09','in_progress')">保存为正在学习</button></div>`}else{body=`<div class="detail"><h2>${l.title}</h2><p>${l.topics.join(' · ')||'课程内容待编排'}</p><p class="sub">课程入口已修复。完整讲解、例句、练习与听力内容将按课程顺序逐步补齐。</p></div>`}$('modalContent').innerHTML=body;$('modal').classList.remove('hide')}
+const FOUNDATION_LESSONS={
+'n5-l01':{title:'N5 第1课｜名词判断句',intro:'用「は」提出主题，用「です」礼貌地说明身份、职业或属性。',sections:[
+['一、基本句型','A は B です。','「は」写作は、读作 wa；提示句子的主题。「です」放在句尾，使表达礼貌。','私は学生です。｜我是学生。','私は中国人です。｜我是中国人。'],
+['二、否定句','A は B ではありません。','礼貌否定常用「ではありません」，口语也常说「じゃありません」。','私は先生ではありません。｜我不是老师。','田中さんは学生じゃありません。｜田中不是学生。'],
+['三、疑问句','A は B ですか。','句尾加「か」构成一般疑问句。回答可用「はい、そうです」或「いいえ、ちがいます」。','あなたは会社員ですか。｜你是公司职员吗？','はい、会社員です。｜是的，我是公司职员。']],
+questions:[
+['「私は学生（　）。」选择正确形式。',['です','ます','あります','います'],0,'名词判断句用「名词です」；「ます」用于动词。'],
+['「我不是老师。」哪句正确？',['私は先生です。','私は先生ではありません。','私は先生ます。','私は先生あります。'],1,'名词句的礼貌否定是「ではありません」。'],
+['把「あなたは中国人です」变成疑问句，应加什么？',['ね','を','か','に'],2,'一般疑问句在句尾加「か」。']]},
+'n5-l02':{title:'N5 第2课｜疑问词与助词',intro:'学习用疑问词询问物品、所属与人物，并理解「も」「の」的基本作用。',sections:[
+['一、疑问词「何」','何（なん／なに）','「何」表示“什么”。读音会随搭配变化，例如「何ですか」常读なん，「何を」常读なにを。','これは何ですか。｜这是什么？','何を食べますか。｜吃什么？'],
+['二、助词「も」','名词 + も','「も」表示“也”，替代原本表示主题或对象的助词。','私も学生です。｜我也是学生。','田中さんも日本人です。｜田中也是日本人。'],
+['三、助词「の」','名词 + の + 名词','「の」连接两个名词，表示所属、属性或类别。','これは私の本です。｜这是我的书。','日本語の先生です。｜是日语老师。']],
+questions:[
+['「这是我的书。」哪句正确？',['これは私の本です。','これは私も本です。','これは私を本です。','これは私に本です。'],0,'「の」连接「私」和「本」，表示“我的”。'],
+['「我也是学生。」应使用哪个助词？',['は','も','を','で'],1,'「も」表示“也”，这里替代「は」。'],
+['「何を食べますか」中的「何」表示什么？',['谁','哪里','什么','什么时候'],2,'「何」表示“什么”；这里询问吃什么。']]},
+'n5-l03':{title:'N5 第3课｜物品指示词',intro:'根据物品与说话双方的距离，选择「これ／それ／あれ」，并掌握连体形式。',sections:[
+['一、独立指示物品','これ／それ／あれ／どれ','これ：靠近说话人；それ：靠近听话人或刚提到的物品；あれ：离双方都远；どれ：哪一个。','これは本です。｜这是书。','それは何ですか。｜那是什么？'],
+['二、放在名词前','この／その／あの／どの + 名词','这组词必须放在名词前，不能单独代替物品。','この本は私のです。｜这本书是我的。','どのかばんですか。｜是哪一个包？'],
+['三、提问与确认','そうですか。','「そうですか」常表示“这样啊／是吗”，用于回应刚听到的信息。','あれは山田さんの車です。｜那是山田的车。','そうですか。｜这样啊。']],
+questions:[
+['靠近说话人的物品，用哪个词？',['それ','あれ','これ','どれ'],2,'「これ」指靠近说话人的物品。'],
+['「（　）本は日本語の本です。」指“这本书”，应选？',['この','これ','ここ','こちら'],0,'名词前使用「この + 名词」，不能单独用「これ」。'],
+['「哪一个包？」正确表达是？',['どれかばん','どのかばん','これかばん','そのどれ'],1,'「どの」后面必须接名词：「どのかばん」。']]},
+'n5-l04':{title:'N5 第4课｜地点指示词',intro:'用地点指示词询问和说明位置，也学习礼貌的方向表达。',sections:[
+['一、地点指示词','ここ／そこ／あそこ／どこ','ここ：说话人所在处；そこ：听话人附近或双方已知的位置；あそこ：离双方都远；どこ：哪里。','ここは教室です。｜这里是教室。','トイレはどこですか。｜洗手间在哪里？'],
+['二、礼貌表达','こちら／そちら／あちら／どちら','可用于更礼貌地指示方向、地点或询问方位。','受付はこちらです。｜接待处在这边。','駅はどちらですか。｜车站在哪边？'],
+['三、询问地点','地点 + は + どこですか。','询问某个设施或地点在哪里。回答时可用「ここ／そこ／あそこ」或具体地点。','銀行はどこですか。｜银行在哪里？','あそこです。｜在那边。']],
+questions:[
+['「这里是学校。」正确表达是？',['ここは学校です。','これ学校です。','そこを学校です。','どこは学校です。'],0,'「ここ」表示“这里”，用于地点。'],
+['询问“厕所在哪里？”应说？',['トイレは何ですか。','トイレはどこですか。','トイレはだれですか。','トイレはいつですか。'],1,'「どこ」是询问地点的疑问词。'],
+['更礼貌地询问“车站在哪边？”应选？',['駅はどちらですか。','駅はどれですか。','駅はどのですか。','駅はなにですか。'],0,'「どちら」是「どこ」较礼貌的方向、地点表达。']]},
+'n5-l05':{title:'N5 第5课｜存在表达',intro:'区分无生命物品与人、动物的存在表达，掌握地点助词「に」。',sections:[
+['一、物品或植物存在','地点 に あります','「あります」用于物品、植物等无生命事物的存在。','机の上に本があります。｜桌子上有书。','部屋にテレビがあります。｜房间里有电视。'],
+['二、人或动物存在','地点 に います','「います」用于人和动物的存在。','教室に先生がいます。｜教室里有老师。','公園に犬がいます。｜公园里有狗。'],
+['三、存在句的助词','地点 に + が + あります／います','「に」标记存在的地点；「が」标记存在的人或物。询问存在物常用「何がありますか」。','冷蔵庫に牛乳があります。｜冰箱里有牛奶。','部屋に誰がいますか。｜房间里有谁？']],
+questions:[
+['桌子上有书，应使用哪个动词？',['います','あります','します','です'],1,'书是物品，用「あります」。'],
+['教室里有老师，应使用哪个动词？',['あります','います','なります','します'],1,'老师是人，用「います」。'],
+['表示“房间里有猫”，地点后面应使用哪个助词？',['を','で','に','へ'],2,'存在的地点用「に」标记。']]},
+'n5-l06':{title:'N5 第6课｜日常动作与ます形',intro:'学习动词礼貌体的现在、否定、过去和过去否定，并掌握动作对象助词「を」。',sections:[
+['一、ます形四种形式','ます／ません／ました／ませんでした','ます：现在或习惯；ません：不做；ました：过去做了；ませんでした：过去没做。','毎日水を飲みます。｜每天喝水。','昨日は勉強しませんでした。｜昨天没有学习。'],
+['二、动作对象','名词 + を + 动词','「を」写作を，读作 o，标记动作直接作用的对象。','ご飯を食べます。｜吃饭。','日本語を勉強します。｜学习日语。'],
+['三、时间表达','时间 + に（具体时刻）','具体钟点等明确时间点常用「に」；「毎日」「今日」等时间词通常不加「に」。','七時に起きます。｜七点起床。','毎日日本語を勉強します。｜每天学习日语。']],
+questions:[
+['「昨日、本を（　）。」表达“昨天读了书”。',['読みます','読みません','読みました','読みませんでした'],2,'过去肯定使用「ました」：読みました。'],
+['「吃苹果」中的苹果后面应使用哪个助词？',['は','を','に','が'],1,'动作对象用「を」：りんごを食べます。'],
+['「我昨天没有学习。」正确表达是？',['昨日勉強します。','昨日勉強しました。','昨日勉強しませんでした。','昨日勉強しません。'],2,'过去否定使用「ませんでした」。']]},
+'n5-l07':{title:'N5 第7课｜助词与て形',intro:'区分「に／で／へ」的基本用途，掌握五段、一段与不规则动词的て形规则。',sections:[
+['一、助词「に」「で」「へ」','地点に／地点で／地点へ','「に」可表示到达点或存在地点；「で」表示动作发生的场所或手段；「へ」强调移动方向，读作 e。','学校に行きます。｜去学校。','図書館で勉強します。｜在图书馆学习。'],
+['二、て形的用途','动词て形 + ください','て形可连接动作，也可用于请求。「てください」表示“请做……”。','ここに名前を書いてください。｜请在这里写名字。','少し待ってください。｜请稍等。'],
+['三、て形变化规则','五段／一段／不规则','一段：去る加て（食べる→食べて）；する→して；来る→来て（きて）。五段：う・つ・る→って；む・ぶ・ぬ→んで；く→いて（行く→行って）；ぐ→いで；す→して。','書く → 書いて｜写','飲む → 飲んで；話す → 話して｜喝；说']],
+questions:[
+['“在图书馆学习”中的地点助词应选？',['に','で','へ','を'],1,'动作发生的场所用「で」。'],
+['「食べる」的て形是哪一个？',['食べて','食べって','食べいて','食べんで'],0,'一段动词去掉「る」加「て」：食べて。'],
+['「行く」的て形是哪一个？',['行いて','行って','行んで','行して'],1,'「行く」是特殊五段变化，て形为「行って」。']]
+}};
+let foundationIndex=0,foundationScore=0,foundationAnswered=false,foundationCurrent='';
+function speakFoundationExample(id,index){const d=FOUNDATION_LESSONS[id];if(d&&d.sections[index])speak(d.sections[index][3].split('｜')[0])}
+function renderFoundationLesson(id){
+ const d=FOUNDATION_LESSONS[id];if(!d)return '';
+ return '<div class="detail"><h2>'+d.title+'</h2><p>'+d.intro+'</p>'+d.sections.map((x,i)=>'<div class="lesson"><h3>'+x[0]+'</h3><p><b>'+x[1]+'</b></p><p>'+x[2]+'</p><p>'+x[3]+'</p><p>'+x[4]+'</p><button class="secondary" onclick="speakFoundationExample(\\''+id+'\\','+i+')">🔊 听第一条例句</button></div>').join('')+'<div class="notice">先阅读讲解和例句，再进行练习。答题前不显示提示；提交后会显示正确答案与原因。</div><h3>四、互动练习</h3><p class="sub">本课3题，逐题作答。</p><div id="foundationPractice"><button class="btn" onclick="startFoundationPractice(\\''+id+'\\')">开始本课练习</button></div></div>';
+}
+function startFoundationPractice(id){foundationCurrent=id;foundationIndex=0;foundationScore=0;foundationAnswered=false;renderFoundationQuestion()}
+function renderFoundationQuestion(){
+ const host=$('foundationPractice'),d=FOUNDATION_LESSONS[foundationCurrent];if(!host||!d)return;
+ if(foundationIndex>=d.questions.length){const pct=Math.round(foundationScore/d.questions.length*100);host.innerHTML='<div class="notice">本课练习完成！答对 '+foundationScore+' / '+d.questions.length+' 题，正确率 '+pct+'%。'+(pct===100?'全部答对！':pct>=60?'基础理解基本正确，建议复习错题。':'建议重新阅读讲解，再练习一次。')+'</div><button class="btn" onclick="startFoundationPractice(\\''+foundationCurrent+'\\')">重新练习</button>';return}
+ const q=d.questions[foundationIndex];host.innerHTML='<div class="lesson"><p>第 '+(foundationIndex+1)+' / '+d.questions.length+' 题</p><b>'+q[0]+'</b><div id="foundationChoices" style="display:grid;gap:8px;margin-top:12px">'+q[1].map((c,i)=>'<button class="secondary" style="text-align:left;white-space:normal" onclick="answerFoundation('+i+')">'+String.fromCharCode(65+i)+'. '+c+'</button>').join('')+'</div><div id="foundationFeedback"></div></div>';
+}
+function answerFoundation(choice){
+ if(foundationAnswered)return;const q=FOUNDATION_LESSONS[foundationCurrent].questions[foundationIndex];foundationAnswered=true;const correct=choice===q[2];if(correct)foundationScore++;
+ const buttons=$('foundationChoices').querySelectorAll('button');buttons.forEach((b,i)=>{b.disabled=true;if(i===q[2]){b.style.border='2px solid #6f9b73';b.style.background='#e8f2e7'}else if(i===choice){b.style.border='2px solid #d18b76';b.style.background='#faece7'}});
+ $('foundationFeedback').innerHTML='<div class="notice" style="margin-top:12px">'+(correct?'回答正确！':'这题答错了。')+'<br>正确答案：'+String.fromCharCode(65+q[2])+'. '+q[1][q[2]]+'<br>'+q[3]+'</div><button class="btn" style="margin-top:10px" onclick="nextFoundationQuestion()">'+(foundationIndex===FOUNDATION_LESSONS[foundationCurrent].questions.length-1?'查看成绩':'下一题')+'</button>';
+}
+function nextFoundationQuestion(){foundationIndex++;foundationAnswered=false;renderFoundationQuestion()}
+function openLesson(id){const l=LESSONS.find(x=>x.id===id);if(!l)return;const status=state.lessonStatus[l.id]||l.status;$('modalTitle').textContent='课程详情';let body='';if(l.placeholder||status==='locked'){body=`<div class="detail"><h2>${l.title}</h2><p>这节课目前还没有正式编排内容。</p><p class="sub">我们会按照 N5 → N4 → N3 的顺序逐课制作，不会用空白内容冒充已完成课程。</p></div>`}else if(id==='n5-l08'){body=`<div class="detail"><h2>N5 第8课｜形容词复习</h2><p>い形容词与な形容词：分类、活用和连接</p><div class="notice">这节课按你的学习记录保留为复习课。重点不是重新学习，而是检查容易混淆的变化规则。</div><h3>一、先分清两类形容词</h3><div class="detailgrid"><div><small>い形容词</small>おいしい → おいしくない<br>寒い → 寒かった</div><div><small>な形容词</small>静かです → 静かではありません<br>便利でした</div></div><h3 style="margin-top:18px">二、变化规则</h3><div class="lesson"><b>い形容词</b><p>肯定：おいしいです</p><p>否定：おいしくないです／おいしくありません</p><p>过去：おいしかったです</p><p>过去否定：おいしくなかったです</p><p>连接：おいしくて、安いです</p></div><div class="lesson"><b>な形容词</b><p>肯定：静かです</p><p>否定：静かではありません</p><p>过去：静かでした</p><p>过去否定：静かではありませんでした</p><p>连接：静かで、きれいです</p></div><div class="notice">特别注意：「きれい」虽然以「い」结尾，但它是な形容词，所以不能说「きれいくない」。</div><h3 style="margin-top:18px">三、互动复习</h3><p class="sub">共5题，不提前给提示。每题提交后显示答案和详细解释。</p><div id="adjPractice"><button class="btn" onclick="startAdjPractice()">开始5题复习</button></div><button class="secondary" style="margin-top:12px" onclick="setLessonStatus('n5-l08','review')">保持为持续复习</button></div>`}else if(id==='n5-l09'){body=`<div class="detail"><h2>N5 第9课｜第三部分「から」</h2><p>用「から」说明原因和理由</p><div class="notice">你的前两部分学习进度予以保留。本页面直接进入第三部分，不重新讲解已学内容。</div><h3>一、核心意思</h3><p>「から」放在原因或理由句之后，表示“因为……”。后半句说明结果、判断或行动。</p><div class="detailgrid"><div><small>基本结构</small>原因句 + から、结果句</div><div><small>名词／な形容词</small>雨ですから、行きません。</div><div><small>い形容词</small>寒いですから、窓を閉めます。</div><div><small>动词ます形</small>雨が降りますから、出かけません。</div></div><h3 style="margin-top:18px">二、例句</h3><div class="lesson"><b>今日は雨ですから、出かけません。</b><p>因为今天下雨，所以不出门。</p><button class="secondary" onclick="speak('今日は雨ですから、出かけません。')">🔊 听例句</button></div><div class="lesson"><b>日本語が好きですから、毎日勉強します。</b><p>因为喜欢日语，所以每天学习。</p><button class="secondary" onclick="speak('日本語が好きですから、毎日勉強します。')">🔊 听例句</button></div><div class="lesson"><b>昨日は寒かったですから、窓を開けませんでした。</b><p>因为昨天很冷，所以没有开窗。</p><button class="secondary" onclick="speak('昨日は寒かったですから、窓を開けませんでした。')">🔊 听例句</button></div><h3 style="margin-top:18px">三、容易出错的地方</h3><ul><li>「から」前面必须先说出原因，不能把原因和结果顺序弄反。</li><li>本课先按礼貌体练习：です／ます形式 + から。</li><li>「から」后面通常接结果或说话人的判断、请求等内容。</li></ul><div class="notice">学习顺序：先理解句子结构，再做题。答题前不会显示提示；提交后会显示正确答案和原因。</div><h3 style="margin-top:18px">四、互动练习</h3><p class="sub">共5题，逐题作答，系统会统计本次正确率。</p><div id="karaPractice"><button class="btn" onclick="startKaraPractice()">开始5题练习</button></div><button class="secondary" style="margin-top:12px" onclick="setLessonStatus('n5-l09','in_progress')">保存为正在学习</button></div>`}else if(FOUNDATION_LESSONS[id]){body=renderFoundationLesson(id)}else{body=`<div class="detail"><h2>${l.title}</h2><p>${l.topics.join(' · ')||'课程内容待编排'}</p><p class="sub">本课程内容正在按学习顺序制作。</p></div>`}$('modalContent').innerHTML=body;$('modal').classList.remove('hide')}
 const ADJ_QUESTIONS=[
  {q:"「おいしい」的否定形式是哪一个？",choices:["おいしいくないです","おいしくないです","おいしないです","おいしかないです"],a:1,why:"い形容词否定：去掉词尾「い」再加「くない」，所以是「おいしくないです」。"},
  {q:"「きれい」属于哪一类形容词？",choices:["い形容词","な形容词","动词","名词"],a:1,why:"「きれい」是な形容词。虽然最后一个假名是「い」，但不能按い形容词规则变形。"},
