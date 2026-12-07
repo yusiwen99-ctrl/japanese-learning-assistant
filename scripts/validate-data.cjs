@@ -252,6 +252,21 @@ function extractArrayLiteral(source, name) {
   fail('Unclosed question bank array: ' + name);
 }
 
+const completionGuards = [
+  ['mock exam', 'if(!examActive)return;examActive=false;'],
+  ['roleplay', 'if(industryRoleSaved)return;industryRoleSaved=true;'],
+  ['supervisor listening', 'if(industryListenSaved)return;industryListenSaved=true;'],
+  ['language pairing', 'if(industryLangSaved)return;industryLangSaved=true;'],
+  ['food knowledge exam', 'if(industryKnowledgeSaved)return;industryKnowledgeSaved=true;'],
+  ['food safety exam', 'if(industrySafetySaved)return;industrySafetySaved=true;'],
+  ['industry quiz', 'if(industryQuizSaved)return;industryQuizSaved=true;'],
+  ['practical exam', 'if(industryPracticalSaved)return;industryPracticalSaved=true;'],
+  ['basic listening', 'if(!listenActive)return;listenActive=false;']
+];
+for (const [label, guard] of completionGuards) {
+  assert(html.includes(guard), 'Missing duplicate-completion guard for ' + label);
+}
+
 const questionBanks = [
   'ADJ_QUESTIONS', 'KARA_QUESTIONS',
   'INDUSTRY_KNOWLEDGE_QUESTIONS', 'INDUSTRY_SAFETY_QUESTIONS',
