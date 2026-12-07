@@ -16,6 +16,14 @@ const html = fs.readFileSync('index.html', 'utf8');
 assert(Array.isArray(vocabulary), 'vocabulary.json must contain an array');
 assert(Array.isArray(curriculum), 'curriculum_n5.json must contain an array');
 
+// KOTONOHA brand identity checks: protect the approved product naming and core homepage lockup.
+assert(html.includes('<title>言和 · ことのは | KOTONOHA</title>'), 'KOTONOHA document title is missing');
+assert(html.includes('class="brand-lockup"') && html.includes('class="brand-symbol"'), 'KOTONOHA header brand lockup is missing');
+assert(html.includes('class="home-intro"') && html.includes('让语言连接世界'), 'KOTONOHA homepage brand introduction is missing');
+assert(html.includes('--terra:#B98270') && html.includes('--green:#82917D'), 'KOTONOHA brand color tokens are missing');
+assert(!html.includes('<title>日语学习助手</title>'), 'Legacy generic document title must not replace the approved brand');
+
+
 const wordsMatch = html.match(/const WORDS\s*=\s*(\[[\s\S]*?\]);/);
 assert(wordsMatch, 'Could not locate the embedded WORDS array in index.html');
 const embeddedWords = JSON.parse(wordsMatch[1]);
