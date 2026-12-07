@@ -12,6 +12,7 @@
       "lesson": "string",
       "category": "string",
       "subCategory": "string|null",
+      "industryGroup": "生产流程|卫生与质量|设备与防护|质量与安全|null",
       "verbClass": "五段|一段|不规则|null",
       "dictionary": "string|null",
       "masu": "string|null",
