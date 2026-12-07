@@ -216,4 +216,68 @@ for (const match of html.matchAll(/\bonclick=["']\s*([A-Za-z_$][\w$]*)\s*\(/g)) 
 }
 assert(html.includes('id="vocabTotal"') && html.includes("$('vocabTotal').textContent=WORDS.length"), 'Dynamic vocabulary count is not wired');
 
+
+function extractArrayLiteral(source, name) {
+  const declaration = new RegExp('(?:const|let|var)\\s+' + name + '\\s*=\\s*\\[');
+  const match = declaration.exec(source);
+  assert(match, 'Question bank is missing: ' + name);
+  const start = source.indexOf('[', match.index);
+  const stack = [];
+  let quote = null;
+  let escaped = false;
+  for (let i = start; i < source.length; i++) {
+    const char = source[i];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (char === '\\\\') escaped = true;
+      else if (char === quote) quote = null;
+      continue;
+    }
+    if (char === "'" || char === '"' || char === '`') {
+      quote = char;
+      continue;
+    }
+    if (char === '[' || char === '{' || char === '(') stack.push(char);
+    else if (char === ']' || char === '}' || char === ')') {
+      stack.pop();
+      if (!stack.length) {
+        try {
+          return require('node:vm').runInNewContext('(' + source.slice(start, i + 1) + ')');
+        } catch (error) {
+          fail('Cannot parse question bank ' + name + ': ' + error.message);
+        }
+      }
+    }
+  }
+  fail('Unclosed question bank array: ' + name);
+}
+
+const questionBanks = [
+  'ADJ_QUESTIONS', 'KARA_QUESTIONS',
+  'INDUSTRY_KNOWLEDGE_QUESTIONS', 'INDUSTRY_SAFETY_QUESTIONS',
+  'INDUSTRY_QUESTIONS', 'INDUSTRY_LANGUAGE_SAFETY',
+  'INDUSTRY_ROLEPLAY', 'INDUSTRY_PRACTICAL_QUESTIONS',
+  'INDUSTRY_LISTENING', 'LISTENING_QUESTIONS'
+];
+let checkedQuestions = 0;
+for (const name of questionBanks) {
+  const questions = extractArrayLiteral(html, name);
+  assert(Array.isArray(questions) && questions.length > 0, name + ' must be a non-empty array');
+  const seenPrompts = new Set();
+  questions.forEach((question, index) => {
+    const choices = question.choices || question.c;
+    const answer = question.a ?? question.answer;
+    assert(Array.isArray(choices) && choices.length >= 2, name + ' question ' + (index + 1) + ' has invalid choices');
+    assert(Number.isInteger(answer) && answer >= 0 && answer < choices.length, name + ' question ' + (index + 1) + ' has an out-of-range answer');
+    assert(choices.every(choice => typeof choice === 'string' && choice.trim()), name + ' question ' + (index + 1) + ' has an empty choice');
+    assert(new Set(choices).size === choices.length, name + ' question ' + (index + 1) + ' has duplicate choices');
+    const prompt = question.q || question.question || question.jp;
+    if (prompt) {
+      assert(!seenPrompts.has(prompt), name + ' contains a duplicate prompt: ' + prompt);
+      seenPrompts.add(prompt);
+    }
+    checkedQuestions++;
+  });
+}
+
 console.log('Validated ' + vocabulary.length + ' vocabulary items, ' + verbs.length + ' verb conjugation sets, ' + adjectives.length + ' adjective sets, ' + vocabulary.filter(word => word.category === '行业词汇').length + ' industry terms, ' + grammarIds.length + ' grammar points, and ' + curriculum.length + ' linked N5 lesson entries.');
