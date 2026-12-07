@@ -564,7 +564,7 @@ function startMockExam(){
 function renderMockQuestion(){
  const host=$('examArea');if(!host)return;
  if(examIndex>=examQuestions.length){
-  if(!examActive)return;examActive=false;
+  if(!examActive)return;examActive=false;clearActivePractice('mockExam');renderResumePracticeNotice();
   const pct=Math.round(examScore/examQuestions.length*100);state.examSessions=state.examSessions||[];state.examSessions.push({date:today(),score:examScore,total:examQuestions.length,percent:pct});save();$('examProgress').textContent='考试完成';host.innerHTML='<div class="notice">考试完成！答对 '+examScore+' / '+examQuestions.length+' 题，正确率 '+pct+'%。'+(pct>=80?'表现不错，继续保持！':pct>=60?'基础已有一定掌握，建议复习错题。':'建议回到课程讲解巩固基础。')+'</div><button class="btn" onclick="startMockExam()">再考一次</button><button class="secondary" style="margin-left:8px" onclick="go(\'review\');renderWrongReview()">查看错题</button>';return;
  }
  const q=examQuestions[examIndex];examAnswered=state.activePractice?.module==='mockExam'&&state.activePractice.index===examIndex&&state.activePractice.answered===true;$('examProgress').textContent='第 '+(examIndex+1)+' / '+examQuestions.length+' 题';
@@ -817,7 +817,7 @@ function startListeningQuiz(){listenIndex=0;listenScore=0;listenAnswered=false;l
 function playListeningAudio(){const q=LISTENING_QUESTIONS[listenIndex];if(q)speak(q.audio);}
 function renderListeningQuestion(){
  const host=$('listenArea');if(!host)return;
- if(listenIndex>=LISTENING_QUESTIONS.length){if(!listenActive)return;listenActive=false;const pct=Math.round(listenScore/LISTENING_QUESTIONS.length*100);const rec={date:today(),score:listenScore,total:LISTENING_QUESTIONS.length,percent:pct};state.listeningSessions=state.listeningSessions||[];state.listeningSessions.push(rec);save();$('listenProgress').textContent='练习完成';host.innerHTML='<div class="notice">完成！答对 '+listenScore+' / '+LISTENING_QUESTIONS.length+' 题，正确率 '+pct+'%。</div><button class="btn" onclick="startListeningQuiz()">再练一次</button>';return;}
+ if(listenIndex>=LISTENING_QUESTIONS.length){if(!listenActive)return;listenActive=false;clearActivePractice('basicListening');renderResumePracticeNotice();const pct=Math.round(listenScore/LISTENING_QUESTIONS.length*100);const rec={date:today(),score:listenScore,total:LISTENING_QUESTIONS.length,percent:pct};state.listeningSessions=state.listeningSessions||[];state.listeningSessions.push(rec);save();$('listenProgress').textContent='练习完成';host.innerHTML='<div class="notice">完成！答对 '+listenScore+' / '+LISTENING_QUESTIONS.length+' 题，正确率 '+pct+'%。</div><button class="btn" onclick="startListeningQuiz()">再练一次</button>';return;}
  const q=LISTENING_QUESTIONS[listenIndex];listenAnswered=state.activePractice?.module==='basicListening'&&state.activePractice.index===listenIndex&&state.activePractice.answered===true;$('listenProgress').textContent='第 '+(listenIndex+1)+' / '+LISTENING_QUESTIONS.length+' 题';
  host.innerHTML='<div class="lesson"><p><b>第 '+(listenIndex+1)+' 题</b></p><button class="btn" onclick="playListeningAudio()">🔊 播放日语音频</button><p style="margin-top:16px"><b>'+q.q+'</b></p><div id="listenChoices" style="display:grid;gap:8px;margin-top:12px">'+q.choices.map((c,i)=>'<button class="secondary" style="text-align:left;white-space:normal" onclick="answerListening('+i+')">'+String.fromCharCode(65+i)+'. '+c+'</button>').join('')+'</div><div id="listenFeedback"></div></div>';if(listenAnswered&&Number.isInteger(state.activePractice.selected))answerListening(state.activePractice.selected,true);
 }
