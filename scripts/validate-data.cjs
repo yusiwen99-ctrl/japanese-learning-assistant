@@ -204,6 +204,9 @@ for (const match of html.matchAll(/\$\(['"]([^'"]+)['"]\)/g)) {
   assert(uniqueDomIds.has(match[1]), 'Static DOM reference has no matching element: ' + match[1]);
 }
 const pageIds = new Set([...html.matchAll(/<section\b[^>]*\bid=["']([^"']+)["']/g)].map(match => match[1]));
+for (const match of html.matchAll(/data-page=["']([^"']+)["']/g)) {
+  assert(pageIds.has(match[1]), 'Tab points to a missing page: ' + match[1]);
+}
 for (const match of html.matchAll(/\bgo\(['"]([^'"]+)['"]\)/g)) {
   assert(pageIds.has(match[1]), 'Navigation points to a missing page: ' + match[1]);
 }
