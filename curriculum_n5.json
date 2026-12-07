@@ -1,0 +1,222 @@
+[
+  {
+    "id": "n5-l01",
+    "level": "N5",
+    "title": "第1课：名词判断句",
+    "topics": [
+      "AはBです",
+      "ではありません",
+      "ですか"
+    ],
+    "status": "completed"
+  },
+  {
+    "id": "n5-l02",
+    "level": "N5",
+    "title": "第2课：疑问词与助词",
+    "topics": [
+      "何",
+      "も",
+      "の"
+    ],
+    "status": "completed"
+  },
+  {
+    "id": "n5-l03",
+    "level": "N5",
+    "title": "第3课：物品指示词",
+    "topics": [
+      "これ／それ／あれ／どれ",
+      "この／その／あの／どの"
+    ],
+    "status": "completed"
+  },
+  {
+    "id": "n5-l04",
+    "level": "N5",
+    "title": "第4课：地点指示词",
+    "topics": [
+      "ここ／そこ／あそこ／どこ"
+    ],
+    "status": "completed"
+  },
+  {
+    "id": "n5-l05",
+    "level": "N5",
+    "title": "第5课：存在表达",
+    "topics": [
+      "あります／います",
+      "に"
+    ],
+    "status": "completed"
+  },
+  {
+    "id": "n5-l06",
+    "level": "N5",
+    "title": "第6课：日常动作与ます形",
+    "topics": [
+      "ます／ません／ました／ませんでした",
+      "を"
+    ],
+    "status": "completed"
+  },
+  {
+    "id": "n5-l07",
+    "level": "N5",
+    "title": "第7课：助词与て形",
+    "topics": [
+      "に／で／へ",
+      "て形"
+    ],
+    "status": "completed"
+  },
+  {
+    "id": "n5-l08",
+    "level": "N5",
+    "title": "第8课：い形容词与な形容词",
+    "topics": [
+      "形容词肯定、否定、过去",
+      "形容词连接"
+    ],
+    "status": "review"
+  },
+  {
+    "id": "n5-l09",
+    "level": "N5",
+    "title": "第9课：喜欢、程度副词与から",
+    "topics": [
+      "好き／嫌い／上手／下手",
+      "よく／たくさん／少し／とても／あまり",
+      "から（原因、理由）"
+    ],
+    "status": "in_progress"
+  },
+  {
+    "id": "n5-l10",
+    "level": "N5",
+    "title": "第10课：待编排",
+    "topics": [],
+    "status": "locked",
+    "placeholder": true
+  },
+  {
+    "id": "n5-l11",
+    "level": "N5",
+    "title": "第11课：待编排",
+    "topics": [],
+    "status": "locked",
+    "placeholder": true
+  },
+  {
+    "id": "n5-l12",
+    "level": "N5",
+    "title": "第12课：待编排",
+    "topics": [],
+    "status": "locked",
+    "placeholder": true
+  },
+  {
+    "id": "n5-l13",
+    "level": "N5",
+    "title": "第13课：待编排",
+    "topics": [],
+    "status": "locked",
+    "placeholder": true
+  },
+  {
+    "id": "n5-l14",
+    "level": "N5",
+    "title": "第14课：待编排",
+    "topics": [],
+    "status": "locked",
+    "placeholder": true
+  },
+  {
+    "id": "n5-l15",
+    "level": "N5",
+    "title": "第15课：待编排",
+    "topics": [],
+    "status": "locked",
+    "placeholder": true
+  },
+  {
+    "id": "n5-l16",
+    "level": "N5",
+    "title": "第16课：待编排",
+    "topics": [],
+    "status": "locked",
+    "placeholder": true
+  },
+  {
+    "id": "n5-l17",
+    "level": "N5",
+    "title": "第17课：待编排",
+    "topics": [],
+    "status": "locked",
+    "placeholder": true
+  },
+  {
+    "id": "n5-l18",
+    "level": "N5",
+    "title": "第18课：待编排",
+    "topics": [],
+    "status": "locked",
+    "placeholder": true
+  },
+  {
+    "id": "n5-l19",
+    "level": "N5",
+    "title": "第19课：待编排",
+    "topics": [],
+    "status": "locked",
+    "placeholder": true
+  },
+  {
+    "id": "n5-l20",
+    "level": "N5",
+    "title": "第20课：待编排",
+    "topics": [],
+    "status": "locked",
+    "placeholder": true
+  },
+  {
+    "id": "n5-l21",
+    "level": "N5",
+    "title": "第21课：待编排",
+    "topics": [],
+    "status": "locked",
+    "placeholder": true
+  },
+  {
+    "id": "n5-l22",
+    "level": "N5",
+    "title": "第22课：待编排",
+    "topics": [],
+    "status": "locked",
+    "placeholder": true
+  },
+  {
+    "id": "n5-l23",
+    "level": "N5",
+    "title": "第23课：待编排",
+    "topics": [],
+    "status": "locked",
+    "placeholder": true
+  },
+  {
+    "id": "n5-l24",
+    "level": "N5",
+    "title": "第24课：待编排",
+    "topics": [],
+    "status": "locked",
+    "placeholder": true
+  },
+  {
+    "id": "n5-l25",
+    "level": "N5",
+    "title": "第25课：待编排",
+    "topics": [],
+    "status": "locked",
+    "placeholder": true
+  }
+]

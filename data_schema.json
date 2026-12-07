@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.1.0",
+  "app": "日语学习助手",
+  "locale": "zh-CN",
+  "timezone": "Asia/Shanghai",
+  "entities": {
+    "Vocabulary": {
+      "id": "string",
+      "jp": "string",
+      "kana": "string",
+      "zh": "string",
+      "lesson": "string",
+      "category": "string",
+      "subCategory": "string|null",
+      "verbClass": "五段|一段|不规则|null",
+      "dictionary": "string|null",
+      "masu": "string|null",
+      "nai": "string|null",
+      "te": "string|null",
+      "ta": "string|null",
+      "examples": "Example[]",
+      "grammarIds": "string[]",
+      "imageId": "string|null",
+      "source": "string",
+      "status": "classified|unclassified",
+      "verbType": "五段|一段|不规则|null",
+      "verbClassDetail": "string|null",
+      "conjugationBasis": "string|null",
+      "adjectiveForms": "object|null",
+      "audioTest": "boolean"
+    },
+    "Lesson": {
+      "id": "string",
+      "level": "N5|N4|N3",
+      "title": "string",
+      "topics": "string[]",
+      "vocabularyIds": "string[]",
+      "grammarIds": "string[]",
+      "status": "locked|in_progress|review|completed"
+    },
+    "Grammar": {
+      "id": "string",
+      "title": "string",
+      "level": "N5|N4|N3",
+      "explanation": "string",
+      "structure": "string",
+      "examples": "Example[]",
+      "relatedVocabularyIds": "string[]",
+      "commonErrors": "string[]"
+    },
+    "Example": {
+      "jp": "string",
+      "kana": "string",
+      "zh": "string",
+      "audioId": "string|null",
+      "imageId": "string|null"
+    },
+    "StudySession": {
+      "id": "string",
+      "date": "YYYY-MM-DD",
+      "startedAt": "ISO8601",
+      "endedAt": "ISO8601|null",
+      "activeSeconds": "number",
+      "activities": "string[]"
+    },
+    "Progress": {
+      "vocabularyKnownIds": "string[]",
+      "wrongAnswers": "WrongAnswer[]",
+      "lessonStatus": "object",
+      "lastStudiedAt": "ISO8601|null"
+    },
+    "WrongAnswer": {
+      "id": "string",
+      "questionId": "string",
+      "userAnswer": "string",
+      "correctAnswer": "string",
+      "knowledgeIds": "string[]",
+      "createdAt": "ISO8601",
+      "resolved": "boolean"
+    }
+  }
+}
