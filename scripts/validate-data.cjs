@@ -272,6 +272,8 @@ for (const name of questionBanks) {
     assert(choices.every(choice => typeof choice === 'string' && choice.trim()), name + ' question ' + (index + 1) + ' has an empty choice');
     assert(new Set(choices).size === choices.length, name + ' question ' + (index + 1) + ' has duplicate choices');
     const prompt = question.q || question.question || question.jp;
+    assert(typeof prompt === 'string' && prompt.trim(), name + ' question ' + (index + 1) + ' has no prompt');
+    assert((typeof question.why === 'string' && question.why.trim()) || (typeof question.explanation === 'string' && question.explanation.trim()) || (typeof question.audio === 'string' && question.audio.trim()), name + ' question ' + (index + 1) + ' has no explanation or listening source');
     if (prompt) {
       assert(!seenPrompts.has(prompt), name + ' contains a duplicate prompt: ' + prompt);
       seenPrompts.add(prompt);
@@ -280,4 +282,5 @@ for (const name of questionBanks) {
   });
 }
 
+console.log('Validated ' + checkedQuestions + ' questions across ' + questionBanks.length + ' question banks.');
 console.log('Validated ' + vocabulary.length + ' vocabulary items, ' + verbs.length + ' verb conjugation sets, ' + adjectives.length + ' adjective sets, ' + vocabulary.filter(word => word.category === '行业词汇').length + ' industry terms, ' + grammarIds.length + ' grammar points, and ' + curriculum.length + ' linked N5 lesson entries.');
