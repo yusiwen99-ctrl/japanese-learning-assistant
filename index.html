@@ -80,12 +80,12 @@ let foundationIndex=0,foundationScore=0,foundationAnswered=false,foundationCurre
 function speakFoundationExample(id,index){const d=FOUNDATION_LESSONS[id];if(d&&d.sections[index])speak(d.sections[index][3].split('｜')[0])}
 function renderFoundationLesson(id){
  const d=FOUNDATION_LESSONS[id];if(!d)return '';
- return '<div class="detail"><h2>'+d.title+'</h2><p>'+d.intro+'</p>'+d.sections.map((x,i)=>'<div class="lesson"><h3>'+x[0]+'</h3><p><b>'+x[1]+'</b></p><p>'+x[2]+'</p><p>'+x[3]+'</p><p>'+x[4]+'</p><button class="secondary" onclick="speakFoundationExample(\\''+id+'\\','+i+')">🔊 听第一条例句</button></div>').join('')+'<div class="notice">先阅读讲解和例句，再进行练习。答题前不显示提示；提交后会显示正确答案与原因。</div><h3>四、互动练习</h3><p class="sub">本课3题，逐题作答。</p><div id="foundationPractice"><button class="btn" onclick="startFoundationPractice(\\''+id+'\\')">开始本课练习</button></div></div>';
+ return '<div class="detail"><h2>'+d.title+'</h2><p>'+d.intro+'</p>'+d.sections.map((x,i)=>'<div class="lesson"><h3>'+x[0]+'</h3><p><b>'+x[1]+'</b></p><p>'+x[2]+'</p><p>'+x[3]+'</p><p>'+x[4]+'</p><button class="secondary" onclick="speakFoundationExample(\''+id+'\','+i+')">🔊 听第一条例句</button></div>').join('')+'<div class="notice">先阅读讲解和例句，再进行练习。答题前不显示提示；提交后会显示正确答案与原因。</div><h3>四、互动练习</h3><p class="sub">本课3题，逐题作答。</p><div id="foundationPractice"><button class="btn" onclick="startFoundationPractice(\''+id+'\')">开始本课练习</button></div></div>';
 }
 function startFoundationPractice(id){foundationCurrent=id;foundationIndex=0;foundationScore=0;foundationAnswered=false;renderFoundationQuestion()}
 function renderFoundationQuestion(){
  const host=$('foundationPractice'),d=FOUNDATION_LESSONS[foundationCurrent];if(!host||!d)return;
- if(foundationIndex>=d.questions.length){const pct=Math.round(foundationScore/d.questions.length*100);host.innerHTML='<div class="notice">本课练习完成！答对 '+foundationScore+' / '+d.questions.length+' 题，正确率 '+pct+'%。'+(pct===100?'全部答对！':pct>=60?'基础理解基本正确，建议复习错题。':'建议重新阅读讲解，再练习一次。')+'</div><button class="btn" onclick="startFoundationPractice(\\''+foundationCurrent+'\\')">重新练习</button>';return}
+ if(foundationIndex>=d.questions.length){const pct=Math.round(foundationScore/d.questions.length*100);host.innerHTML='<div class="notice">本课练习完成！答对 '+foundationScore+' / '+d.questions.length+' 题，正确率 '+pct+'%。'+(pct===100?'全部答对！':pct>=60?'基础理解基本正确，建议复习错题。':'建议重新阅读讲解，再练习一次。')+'</div><button class="btn" onclick="startFoundationPractice(\''+foundationCurrent+'\')">重新练习</button>';return}
  const q=d.questions[foundationIndex];host.innerHTML='<div class="lesson"><p>第 '+(foundationIndex+1)+' / '+d.questions.length+' 题</p><b>'+q[0]+'</b><div id="foundationChoices" style="display:grid;gap:8px;margin-top:12px">'+q[1].map((c,i)=>'<button class="secondary" style="text-align:left;white-space:normal" onclick="answerFoundation('+i+')">'+String.fromCharCode(65+i)+'. '+c+'</button>').join('')+'</div><div id="foundationFeedback"></div></div>';
 }
 function answerFoundation(choice){
