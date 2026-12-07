@@ -466,14 +466,15 @@ const INDUSTRY_KNOWLEDGE_QUESTIONS=[
 {q:'记录发现填写错误时，正确处理方式是什么？',c:['涂掉原内容且不留痕迹','按企业记录更正规定修正，保留可追溯性','撕掉整页','请同事代签'],a:1,why:'记录更正应遵守企业文件控制要求，保留原记录可辨识性及必要的更正信息，不得代签或伪造。'}
 ];
 let industryKnowledgeIndex=0,industryKnowledgeScore=0,industryKnowledgeAnswered=false;
-function startIndustryKnowledgeExam(){industryKnowledgeIndex=0;industryKnowledgeScore=0;industryKnowledgeAnswered=false;renderIndustryKnowledgeQuestion();}
+function startIndustryKnowledgeExam(){industryKnowledgeIndex=0;industryKnowledgeScore=0;industryKnowledgeAnswered=false;state.industryKnowledgeSessionId='ik-'+Date.now();renderIndustryKnowledgeQuestion();}
 function renderIndustryKnowledgeQuestion(){
  const host=$('industryKnowledgeExam');if(!host)return;
  if(industryKnowledgeIndex>=INDUSTRY_KNOWLEDGE_QUESTIONS.length){
   const total=INDUSTRY_KNOWLEDGE_QUESTIONS.length,pct=Math.round(industryKnowledgeScore/total*100);
   state.industryKnowledgeSessions=state.industryKnowledgeSessions||[];
   state.industryKnowledgeSessions.push({date:today(),score:industryKnowledgeScore,total,percent:pct});save();
-  host.innerHTML='<div class="notice">专业知识考核完成！答对 '+industryKnowledgeScore+' / '+total+' 题，正确率 '+pct+'%。'+(pct>=80?'基础知识掌握良好，建议继续结合现场日语练习。':'建议重新学习交叉污染、过敏原、温度和记录管理内容。')+'</div><button class="btn" onclick="startIndustryKnowledgeExam()">重新考核</button>';
+  const missed=(state.industryKnowledgeWrong||[]).filter(x=>x.session===state.industryKnowledgeSessionId);
+  host.innerHTML='<div class="notice">专业知识考核完成！答对 '+industryKnowledgeScore+' / '+total+' 题，正确率 '+pct+'%。'+(pct>=80?'基础知识掌握良好，建议继续结合现场日语练习。':'建议重新学习交叉污染、过敏原、温度和记录管理内容。')+'</div>'+(missed.length?'<div class="lesson"><b>本次错题回顾（'+missed.length+'题）</b>'+missed.map(x=>'<p><b>'+x.q+'</b><br>正确答案：'+x.answer+'<br>'+x.why+'</p>').join('')+'</div>':'<div class="notice">本次没有错题，继续保持！</div>')+'<button class="btn" onclick="startIndustryKnowledgeExam()">重新考核</button>';
   return;
  }
  const q=INDUSTRY_KNOWLEDGE_QUESTIONS[industryKnowledgeIndex];industryKnowledgeAnswered=false;
@@ -482,7 +483,7 @@ function renderIndustryKnowledgeQuestion(){
 }
 function answerIndustryKnowledge(choice){
  if(industryKnowledgeAnswered)return;industryKnowledgeAnswered=true;
- const q=INDUSTRY_KNOWLEDGE_QUESTIONS[industryKnowledgeIndex],ok=choice===q.a;if(ok)industryKnowledgeScore++;
+ const q=INDUSTRY_KNOWLEDGE_QUESTIONS[industryKnowledgeIndex],ok=choice===q.a;if(ok)industryKnowledgeScore++;else{state.industryKnowledgeWrong=state.industryKnowledgeWrong||[];state.industryKnowledgeWrong.push({session:state.industryKnowledgeSessionId,q:q.q,answer:q.c[q.a],why:q.why});save();}
  $('industryKnowledgeChoices').querySelectorAll('button').forEach((b,i)=>{b.disabled=true;if(i===q.a){b.style.border='2px solid #6f9b73';b.style.background='#e8f2e7';}else if(i===choice){b.style.border='2px solid #d18b76';b.style.background='#faece7';}});
  $('industryKnowledgeFeedback').innerHTML='<div class="notice" style="margin-top:12px">'+(ok?'回答正确！':'回答错误。')+'<br><b>正确答案：</b>'+q.c[q.a]+'<br><b>知识解析：</b>'+q.why+'</div><button class="btn" style="margin-top:10px" onclick="industryKnowledgeIndex++;renderIndustryKnowledgeQuestion()">'+(industryKnowledgeIndex===INDUSTRY_KNOWLEDGE_QUESTIONS.length-1?'查看成绩':'下一题')+'</button>';
 }
