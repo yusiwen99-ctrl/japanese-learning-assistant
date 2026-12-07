@@ -71,6 +71,25 @@ button:disabled{opacity:.48;cursor:not-allowed;transform:none}
  html{scroll-behavior:auto}
  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Bring the industry-learning area into the same quiet KOTONOHA palette. */
+#industry>.card[style*="linear-gradient"]{background:linear-gradient(125deg,#F3F0E8,#E9EEE7)!important;border:1px solid #E2E2D8!important;box-shadow:0 5px 20px #343B3608}
+#industry>.card[style*="linear-gradient"] b{color:#3D463F}
+#industry>.card[style*="linear-gradient"] .sub{color:#737B71!important}
+#industry .card{margin-bottom:12px}
+#industry .row button{max-width:100%}
+#courses .lesson{background:linear-gradient(145deg,#FFFEFB,#F9F8F3)}
+#courses .lesson button{border-radius:999px}
+#vocab .detail,#grammar .detail{background:#F8F7F2}
+#progress .card,#progress .stat{background:#FFFEFB}
+#modal{background:#343B3675!important;backdrop-filter:blur(5px)}
+#modal>.card{border-radius:22px 22px 16px 16px;border:1px solid #E4E0D7;box-shadow:0 18px 60px #20282030;padding:18px}
+@media(max-width:380px){
+ .tabs{padding-left:2px;padding-right:2px}
+ .tabs button{min-width:0;flex:1;padding:5px 2px;font-size:10px}
+ .tabs span{font-size:18px}
+ .brand-tagline{max-width:84px}
+}
 </style></head><body><div class="app"><header class="hero"><div class="top"><div class="brand-lockup"><svg class="brand-symbol" viewBox="0 0 64 64" role="img" aria-label="言和品牌叶形标志"><path d="M8 43C11 23 24 11 39 10C39 27 29 39 8 43Z" fill="#82917D"/><path d="M25 53C31 32 45 20 57 20C57 38 44 50 25 53Z" fill="#B98270"/></svg><div class="brand-copy"><div class="brand-cn">言和</div><div class="brand-jp">ことのは</div><div class="brand-en">K O T O N O H A</div></div></div><div class="brand-tagline">让语言连接世界</div></div><div class="timer"><div><small>今日有效学习时间</small><strong id="timer">00:00:00</strong><small id="timerState">尚未开始学习</small></div><button id="toggleTimer">开始学习</button></div></header>
 <main><section id="home" class="page"><div class="home-intro"><div class="home-kicker">KOTONOHA · JAPANESE LEARNING</div><h2>让语言连接世界</h2><p>从日语入门，到走向更广阔的世界。</p><div class="home-intro-note"><span>课程学习</span><i></i><span>听说训练</span><i></i><span>JLPT 备考</span><i></i><span>职业日语</span></div></div><div class="banner"><b>继续上次的学习</b><p class="sub">N5 · 第9课「から」原因与理由表达</p><button class="btn" onclick="go('courses')">继续课程 →</button></div><h2 class="section">今天想学习什么？</h2><div class="grid"><div class="tile" onclick="go('courses')"><div class="emoji">📚</div><b>课程学习</b><div class="sub">N5 → N4 → N3</div></div><div class="tile" onclick="go('vocab')"><div class="emoji">🍡</div><b>词汇记忆</b><div class="sub">查词、分类、动词变形</div></div><div class="tile" onclick="go('grammar')"><div class="emoji">🧩</div><b>语法知识</b><div class="sub">结构图解与例句</div></div><div class="tile" onclick="go('progress')"><div class="emoji">🌱</div><b>学习成长</b><div class="sub">进度、错题、学习时间</div></div><div class="tile" onclick="go('industry')"><div class="emoji">🏭</div><b>食品制造业</b><div class="sub">卫生、安全、包装与现场表达</div></div><div class="tile" onclick="go('backup')"><div class="emoji">☁️</div><b>数据备份</b><div class="sub">导出与恢复学习记录</div></div></div><div class="stats"><div class="stat"><strong id="homeWords">0</strong><small>词汇条目</small></div><div class="stat"><strong id="homeKnown">0</strong><small>已掌握</small></div><div class="stat"><strong id="homeWrong">0</strong><small>待复习</small></div></div></section>
 <section id="courses" class="page hide"><h2 class="section">课程学习</h2><p class="sub">按照 N5 → N4 → N3 顺序学习，不跳课。已学内容保留原进度。</p><div id="lessonList"></div></section>
