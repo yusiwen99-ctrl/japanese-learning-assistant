@@ -163,6 +163,20 @@ for (let i = 0; i < foundationEntries.length; i++) {
   assert(questionStart >= 0, 'Lesson ' + foundationEntries[i][1] + ' has no practice questions');
   assert(countTopLevelArrayItems(block, questionStart) >= 3, 'Lesson ' + foundationEntries[i][1] + ' has fewer than three practice questions');
 }
+const grammarStart = html.indexOf('const GRAMMAR_ITEMS=[');
+assert(grammarStart >= 0, 'N5 grammar library is missing');
+const grammarEnd = html.indexOf('\\n];', grammarStart);
+assert(grammarEnd >= 0, 'N5 grammar library is not closed');
+const grammarSource = html.slice(grammarStart, grammarEnd);
+const grammarIds = [...grammarSource.matchAll(/\\{id:'(g\\d+)',lessonId:'(n5-l\\d+)'/g)];
+assert(grammarIds.length >= 15, 'N5 grammar library has fewer than 15 grammar points');
+const lessonIdSet = new Set(curriculum.map(item => item.id));
+for (const match of grammarIds) {
+  assert(lessonIdSet.has(match[2]), 'Grammar point ' + match[1] + ' links to an unknown lesson ' + match[2]);
+}
+assert(html.includes('id="grammarSearch"') && html.includes('id="grammarList"'), 'Grammar search interface is incomplete');
+assert(html.includes('function renderGrammar('), 'Grammar renderer is missing');
+
 for (const id of ['flashcardCard', 'flashcardFront', 'flashcardBack', 'flashcardProgress', 'flashcardJapanese', 'flashcardKana', 'flashcardMeaning', 'flashcardMeta', 'flashcardExtra', 'flashcardFlip', 'flashcardKnown', 'flashcardAudio', 'flashcardPrevious', 'flashcardNext', 'flashcardShuffle']) {
   assert(html.includes('id="' + id + '"'), 'Missing interactive flashcard element ' + id);
 }
