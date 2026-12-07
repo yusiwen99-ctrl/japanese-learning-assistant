@@ -125,26 +125,34 @@
   {
     "id": "n5-l13",
     "level": "N5",
-    "title": "第13课：待编排",
-    "topics": [],
-    "status": "locked",
-    "placeholder": true
+    "title": "第13课：义务、禁止与许可",
+    "topics": [
+      "ないでください",
+      "なければなりません",
+      "なくてもいいです"
+    ],
+    "status": "available"
   },
   {
     "id": "n5-l14",
     "level": "N5",
-    "title": "第14课：待编排",
-    "topics": [],
-    "status": "locked",
-    "placeholder": true
+    "title": "第14课：辞书形与能力表达",
+    "topics": [
+      "辞书形",
+      "ことができます",
+      "辞书形 + 前に"
+    ],
+    "status": "available"
   },
   {
     "id": "n5-l15",
     "level": "N5",
-    "title": "第15课：待编排",
-    "topics": [],
-    "status": "locked",
-    "placeholder": true
+    "title": "第15课：经历与列举动作",
+    "topics": [
+      "た形 + ことがあります",
+      "たり～たりします"
+    ],
+    "status": "available"
   },
   {
     "id": "n5-l16",
