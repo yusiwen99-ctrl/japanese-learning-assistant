@@ -163,7 +163,7 @@ for (let i = 0; i < foundationEntries.length; i++) {
   assert(questionStart >= 0, 'Lesson ' + foundationEntries[i][1] + ' has no practice questions');
   assert(countTopLevelArrayItems(block, questionStart) >= 3, 'Lesson ' + foundationEntries[i][1] + ' has fewer than three practice questions');
 }
-for (const id of ['flashcardCard', 'flashcardFront', 'flashcardBack', 'flashcardProgress', 'flashcardJapanese', 'flashcardKana', 'flashcardMeaning', 'flashcardMeta', 'flashcardExtra', 'flashcardFlip', 'flashcardKnown']) {
+for (const id of ['flashcardCard', 'flashcardFront', 'flashcardBack', 'flashcardProgress', 'flashcardJapanese', 'flashcardKana', 'flashcardMeaning', 'flashcardMeta', 'flashcardExtra', 'flashcardFlip', 'flashcardKnown', 'flashcardAudio', 'flashcardPrevious', 'flashcardNext', 'flashcardShuffle']) {
   assert(html.includes('id="' + id + '"'), 'Missing interactive flashcard element ' + id);
 }
 for (const name of ['renderFlashcard', 'flipFlashcard', 'nextFlashcard', 'previousFlashcard', 'shuffleFlashcards', 'playFlashcardAudio', 'markFlashcardKnown']) {
