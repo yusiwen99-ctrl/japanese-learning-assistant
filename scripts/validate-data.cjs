@@ -170,6 +170,13 @@ assert(grammarEnd >= 0, 'N5 grammar library is not closed');
 const grammarSource = html.slice(grammarStart, grammarEnd);
 const grammarIds = [...grammarSource.matchAll(/\{id:'(g\d+)',lessonId:'(n5-l\d+)'/g)];
 assert(grammarIds.length >= 20, 'N5 grammar library has fewer than 20 grammar points');
+for (const lesson of curriculum) {
+  const lessonNumber = Number(lesson.id.slice(-2));
+  const expectedVocabularyIds = vocabulary.filter(word => word.lesson === '第' + lessonNumber + '课').map(word => word.id);
+  const expectedGrammarIds = grammarIds.filter(match => match[2] === lesson.id).map(match => match[1]);
+  assert(JSON.stringify(lesson.vocabularyIds || []) === JSON.stringify(expectedVocabularyIds), 'Vocabulary links mismatch for ' + lesson.id);
+  assert(JSON.stringify(lesson.grammarIds || []) === JSON.stringify(expectedGrammarIds), 'Grammar links mismatch for ' + lesson.id);
+}
 const lessonIdSet = new Set(curriculum.map(item => item.id));
 for (const match of grammarIds) {
   assert(lessonIdSet.has(match[2]), 'Grammar point ' + match[1] + ' links to an unknown lesson ' + match[2]);
