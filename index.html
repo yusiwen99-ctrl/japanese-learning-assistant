@@ -369,12 +369,12 @@ async function startShadowRecording(){
   const options=MediaRecorder.isTypeSupported('audio/mp4')?{mimeType:'audio/mp4'}:(MediaRecorder.isTypeSupported('audio/webm;codecs=opus')?{mimeType:'audio/webm;codecs=opus'}:{});
   shadowRecorder=new MediaRecorder(shadowStream,options);shadowChunks=[];
   shadowRecorder.ondataavailable=e=>{if(e.data&&e.data.size)shadowChunks.push(e.data);};
-  shadowRecorder.onstop=()=>{shadowBlob=new Blob(shadowChunks,{type:shadowRecorder.mimeType||'audio/webm'});if(shadowUrl)URL.revokeObjectURL(shadowUrl);shadowUrl=URL.createObjectURL(shadowBlob);$('playUserRecording').disabled=false;$('recordStatus').textContent='录音完成，可以回放并与标准音对比。';shadowStream.getTracks().forEach(t=>t.stop());shadowStream=null;};
+  shadowRecorder.onstop=()=>{shadowBlob=new Blob(shadowChunks,{type:shadowRecorder.mimeType||'audio/webm'});if(shadowUrl)URL.revokeObjectURL(shadowUrl);shadowUrl=URL.createObjectURL(shadowBlob);$('playUserRecording').disabled=false;$('recordStart').disabled=false;$('recordStop').disabled=true;$('recordStatus').textContent='录音完成，可以回放并与标准音对比。';if(shadowStream){shadowStream.getTracks().forEach(t=>t.stop());shadowStream=null;}};
   shadowRecorder.start();$('recordStart').disabled=true;$('recordStop').disabled=false;$('recordStatus').textContent='正在录音……请清晰朗读当前句子。';
   if(shadowMode==='shadow'){playShadowStandard();}
  }catch(e){if(shadowStream){shadowStream.getTracks().forEach(t=>t.stop());shadowStream=null;}$('recordStatus').textContent='无法启用麦克风：'+(e.name==='NotAllowedError'?'你拒绝了麦克风权限，请在浏览器设置中允许。':e.message||'请检查设备和浏览器权限。');}
 }
-function stopShadowRecording(){if(shadowRecorder&&shadowRecorder.state!=='inactive'){shadowRecorder.stop();$('recordStart').disabled=false;$('recordStop').disabled=true;}}
+function stopShadowRecording(){if(shadowRecorder&&shadowRecorder.state!=='inactive'){$('recordStart').disabled=true;$('recordStop').disabled=true;shadowRecorder.stop();}}
 function recognizeShadowSpeech(){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){$('shadowTranscript').textContent='当前浏览器没有提供网页语音识别功能。你仍可播放标准音和自己的录音进行听觉对比。';return;}
