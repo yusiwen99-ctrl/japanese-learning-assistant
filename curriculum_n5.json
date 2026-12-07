@@ -189,26 +189,33 @@
   {
     "id": "n5-l19",
     "level": "N5",
-    "title": "第19课：待编排",
-    "topics": [],
-    "status": "locked",
-    "placeholder": true
+    "title": "第19课：表达想法与推测",
+    "topics": [
+      "と思います",
+      "でしょう"
+    ],
+    "status": "available"
   },
   {
     "id": "n5-l20",
     "level": "N5",
-    "title": "第20课：待编排",
-    "topics": [],
-    "status": "locked",
-    "placeholder": true
+    "title": "第20课：引用与传达",
+    "topics": [
+      "と言います",
+      "と聞きました"
+    ],
+    "status": "available"
   },
   {
     "id": "n5-l21",
     "level": "N5",
-    "title": "第21课：待编排",
-    "topics": [],
-    "status": "locked",
-    "placeholder": true
+    "title": "第21课：给予与接受",
+    "topics": [
+      "あげる",
+      "もらう",
+      "くれる"
+    ],
+    "status": "available"
   },
   {
     "id": "n5-l22",
