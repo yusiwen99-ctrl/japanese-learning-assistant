@@ -79,6 +79,19 @@ for (const word of vocabulary.filter(item => item.category === '行业词汇')) 
   assert(industryGroups.has(word.industryGroup), 'Missing or invalid industryGroup for ' + word.id);
 }
 
+for (const word of vocabulary) {
+  for (const field of ['jp', 'kana', 'zh', 'lesson', 'category']) {
+    assert(typeof word[field] === 'string' && word[field].trim().length > 0, 'Missing required vocabulary field ' + field + ' for ' + word.id);
+  }
+}
+
+const adjectives = vocabulary.filter(word => word.category === 'い形容词' || word.category === 'な形容词');
+for (const adjective of adjectives) {
+  for (const field of ['negative', 'past', 'pastNegative', 'adverb']) {
+    assert(adjective.adjectiveForms && typeof adjective.adjectiveForms[field] === 'string' && adjective.adjectiveForms[field].length > 0, 'Missing adjective form ' + field + ' for ' + adjective.id);
+  }
+}
+
 const verbs = vocabulary.filter(word => word.category === '动词');
 for (const verb of verbs) {
   assert(['五段', '一段', '不规则'].includes(verb.verbClass), 'Invalid canonical verbClass for ' + verb.id);
@@ -150,6 +163,13 @@ for (let i = 0; i < foundationEntries.length; i++) {
   assert(questionStart >= 0, 'Lesson ' + foundationEntries[i][1] + ' has no practice questions');
   assert(countTopLevelArrayItems(block, questionStart) >= 3, 'Lesson ' + foundationEntries[i][1] + ' has fewer than three practice questions');
 }
+for (const id of ['flashcardCard', 'flashcardFront', 'flashcardBack', 'flashcardProgress', 'flashcardJapanese', 'flashcardKana', 'flashcardMeaning', 'flashcardMeta', 'flashcardExtra', 'flashcardFlip', 'flashcardKnown']) {
+  assert(html.includes('id="' + id + '"'), 'Missing interactive flashcard element ' + id);
+}
+for (const name of ['renderFlashcard', 'flipFlashcard', 'nextFlashcard', 'previousFlashcard', 'shuffleFlashcards', 'playFlashcardAudio', 'markFlashcardKnown']) {
+  assert(html.includes('function ' + name + '('), 'Missing interactive flashcard function ' + name);
+}
+
 for (const name of ['ADJ_QUESTIONS', 'KARA_QUESTIONS']) {
   const start = html.indexOf('const ' + name + '=');
   assert(start >= 0, name + ' is missing');
