@@ -17,7 +17,7 @@
 - `vocabulary.json`：词汇主数据。网站中的内嵌 `WORDS` 数据与此文件保持同步。
 - `curriculum_n5.json`：N5课程目录及学习状态。
 - `data_schema.json`：主要数据字段说明。
-- `scripts/validate-data.cjs`：自动核对词汇数据、动词活用、课程目录和网站内嵌数据。
+- `scripts/validate-data.cjs`：自动核对词汇、动词/形容词活用、行业词汇分组、语法与课程关联、页面导航、DOM引用和按钮事件。
 
 ## 使用说明
 
