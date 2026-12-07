@@ -197,18 +197,18 @@ for (const name of ['ADJ_QUESTIONS', 'KARA_QUESTIONS']) {
   assert(countTopLevelArrayItems(html, start) >= 15, name + ' has fewer than 15 review questions');
 }
 
-const staticDomIds = [...html.matchAll(/\\bid=["']([^"']+)["']/g)].map(match => match[1]);
+const staticDomIds = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
 const uniqueDomIds = new Set(staticDomIds);
 assert(uniqueDomIds.size === staticDomIds.length, 'index.html contains duplicate DOM ids');
-for (const match of html.matchAll(/\\$\\(['"]([^'"]+)['"]\\)/g)) {
+for (const match of html.matchAll(/\$\(['"]([^'"]+)['"]\)/g)) {
   assert(uniqueDomIds.has(match[1]), 'Static DOM reference has no matching element: ' + match[1]);
 }
-const pageIds = new Set([...html.matchAll(/<section\\b[^>]*\\bid=["']([^"']+)["']/g)].map(match => match[1]));
-for (const match of html.matchAll(/\\bgo\\(['"]([^'"]+)['"]\\)/g)) {
+const pageIds = new Set([...html.matchAll(/<section\b[^>]*\bid=["']([^"']+)["']/g)].map(match => match[1]));
+for (const match of html.matchAll(/\bgo\(['"]([^'"]+)['"]\)/g)) {
   assert(pageIds.has(match[1]), 'Navigation points to a missing page: ' + match[1]);
 }
-const functionNames = new Set([...html.matchAll(/(?:function\\s+([A-Za-z_$][\\w$]*)\\s*\\(|(?:const|let|var)\\s+([A-Za-z_$][\\w$]*)\\s*=\\s*(?:async\\s*)?\\()/g)].map(match => match[1] || match[2]));
-for (const match of html.matchAll(/\\bonclick=["']\\s*([A-Za-z_$][\\w$]*)\\s*\\(/g)) {
+const functionNames = new Set([...html.matchAll(/(?:function\s+([A-Za-z_$][\w$]*)\s*\(|(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s*)?\()/g)].map(match => match[1] || match[2]));
+for (const match of html.matchAll(/\bonclick=["']\s*([A-Za-z_$][\w$]*)\s*\(/g)) {
   assert(functionNames.has(match[1]), 'Button click handler is missing: ' + match[1]);
 }
 assert(html.includes('id="vocabTotal"') && html.includes("$('vocabTotal').textContent=WORDS.length"), 'Dynamic vocabulary count is not wired');
