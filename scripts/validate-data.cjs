@@ -40,7 +40,7 @@ assert(jsonWordIds.size === htmlWordIds.size, 'Vocabulary counts differ between 
 for (const word of vocabulary) {
   const embedded = embeddedWords.find(item => item.id === word.id);
   assert(embedded, 'Vocabulary id missing from HTML: ' + word.id);
-  for (const field of ['jp', 'kana', 'zh', 'lesson', 'category', 'verbClass', 'dictionary', 'masu', 'nai', 'te', 'ta', 'verbType', 'verbClassDetail']) {
+  for (const field of ['jp', 'kana', 'zh', 'lesson', 'category', 'verbClass', 'dictionary', 'masu', 'nai', 'te', 'ta', 'verbType', 'verbClassDetail', 'industryGroup']) {
     assert((word[field] ?? null) === (embedded[field] ?? null), 'Vocabulary mismatch for ' + word.id + ' field ' + field);
   }
 }
@@ -72,6 +72,11 @@ function expectedForms(word) {
     te: stem + teEnding[ending],
     ta: stem + taEnding[ending]
   };
+}
+
+const industryGroups = new Set(['生产流程', '卫生与质量', '设备与防护', '质量与安全']);
+for (const word of vocabulary.filter(item => item.category === '行业词汇')) {
+  assert(industryGroups.has(word.industryGroup), 'Missing or invalid industryGroup for ' + word.id);
 }
 
 const verbs = vocabulary.filter(word => word.category === '动词');
