@@ -2632,7 +2632,8 @@
     "te": "",
     "source": "食品工厂应用补充",
     "status": "classified",
-    "note": "课堂造句/应用场景"
+    "note": "课堂造句/应用场景",
+    "industryGroup": "生产流程"
   },
   {
     "id": "v162",
@@ -2648,7 +2649,8 @@
     "source": "食品工厂应用补充",
     "status": "classified",
     "note": "课堂造句/应用场景",
-    "audioTest": true
+    "audioTest": true,
+    "industryGroup": "生产流程"
   },
   {
     "id": "v163",
@@ -2663,7 +2665,8 @@
     "te": "",
     "source": "食品工厂应用补充",
     "status": "classified",
-    "note": "课堂造句/应用场景"
+    "note": "课堂造句/应用场景",
+    "industryGroup": "卫生与质量"
   },
   {
     "id": "v164",
@@ -2678,7 +2681,8 @@
     "te": "",
     "source": "食品工厂应用补充",
     "status": "classified",
-    "note": "课堂造句/应用场景"
+    "note": "课堂造句/应用场景",
+    "industryGroup": "卫生与质量"
   },
   {
     "id": "v165",
@@ -2693,7 +2697,8 @@
     "te": "",
     "source": "食品工厂应用补充",
     "status": "classified",
-    "note": "后续行业词汇拓展"
+    "note": "后续行业词汇拓展",
+    "industryGroup": "生产流程"
   },
   {
     "id": "v166",
@@ -2708,7 +2713,8 @@
     "te": "",
     "source": "食品工厂应用补充",
     "status": "classified",
-    "note": "后续行业词汇拓展"
+    "note": "后续行业词汇拓展",
+    "industryGroup": "生产流程"
   },
   {
     "id": "v167",
@@ -2723,7 +2729,8 @@
     "te": "",
     "source": "食品工厂应用补充",
     "status": "classified",
-    "note": "后续行业词汇拓展"
+    "note": "后续行业词汇拓展",
+    "industryGroup": "质量与安全"
   },
   {
     "id": "v168",
@@ -2738,7 +2745,8 @@
     "te": "",
     "source": "食品工厂应用补充",
     "status": "classified",
-    "note": "后续行业词汇拓展"
+    "note": "后续行业词汇拓展",
+    "industryGroup": "生产流程"
   },
   {
     "id": "v169",
