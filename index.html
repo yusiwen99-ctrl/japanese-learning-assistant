@@ -429,6 +429,7 @@ async function startShadowRecording(){
   recorder.onstop=()=>{
    recordingStream.getTracks().forEach(t=>t.stop());
    if(shadowStream===recordingStream)shadowStream=null;
+   if(shadowRecorder===recorder)shadowRecorder=null;
    if(sessionToken!==shadowSessionToken||activePage!=='shadowing')return;
    shadowBlob=new Blob(recordingChunks,{type:recorder.mimeType||'audio/webm'});
    if(shadowUrl)URL.revokeObjectURL(shadowUrl);
