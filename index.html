@@ -365,7 +365,7 @@ async function startShadowRecording(){
   shadowRecorder.onstop=()=>{shadowBlob=new Blob(shadowChunks,{type:shadowRecorder.mimeType||'audio/webm'});if(shadowUrl)URL.revokeObjectURL(shadowUrl);shadowUrl=URL.createObjectURL(shadowBlob);$('playUserRecording').disabled=false;$('recordStatus').textContent='录音完成，可以回放并与标准音对比。';shadowStream.getTracks().forEach(t=>t.stop());shadowStream=null;};
   shadowRecorder.start();$('recordStart').disabled=true;$('recordStop').disabled=false;$('recordStatus').textContent='正在录音……请清晰朗读当前句子。';
   if(shadowMode==='shadow'){playShadowStandard();}
- }catch(e){$('recordStatus').textContent='无法启用麦克风：'+(e.name==='NotAllowedError'?'你拒绝了麦克风权限，请在浏览器设置中允许。':e.message||'请检查设备和浏览器权限。');}
+ }catch(e){if(shadowStream){shadowStream.getTracks().forEach(t=>t.stop());shadowStream=null;}$('recordStatus').textContent='无法启用麦克风：'+(e.name==='NotAllowedError'?'你拒绝了麦克风权限，请在浏览器设置中允许。':e.message||'请检查设备和浏览器权限。');}
 }
 function stopShadowRecording(){if(shadowRecorder&&shadowRecorder.state!=='inactive'){shadowRecorder.stop();$('recordStart').disabled=false;$('recordStop').disabled=true;}}
 function recognizeShadowSpeech(){
