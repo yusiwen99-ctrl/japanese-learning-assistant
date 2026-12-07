@@ -94,26 +94,33 @@
   {
     "id": "n5-l10",
     "level": "N5",
-    "title": "第10课：待编排",
-    "topics": [],
-    "status": "locked",
-    "placeholder": true
+    "title": "第10课：て形请求与动作连接",
+    "topics": [
+      "てください",
+      "て形连接连续动作"
+    ],
+    "status": "available"
   },
   {
     "id": "n5-l11",
     "level": "N5",
-    "title": "第11课：待编排",
-    "topics": [],
-    "status": "locked",
-    "placeholder": true
+    "title": "第11课：许可与禁止",
+    "topics": [
+      "てもいいですか",
+      "てはいけません"
+    ],
+    "status": "available"
   },
   {
     "id": "n5-l12",
     "level": "N5",
-    "title": "第12课：待编排",
-    "topics": [],
-    "status": "locked",
-    "placeholder": true
+    "title": "第12课：ています的基本用法",
+    "topics": [
+      "正在进行",
+      "持续状态",
+      "ています／ていません"
+    ],
+    "status": "available"
   },
   {
     "id": "n5-l13",
