@@ -260,6 +260,23 @@ function extractArrayLiteral(source, name) {
   fail('Unclosed question bank array: ' + name);
 }
 
+// Resumable practice checks: preserve only the two first-wave modules until the remaining drills are wired.
+for (const marker of [
+  'function storeActivePractice(snapshot)',
+  'function clearActivePractice(module)',
+  'function renderResumePracticeNotice()',
+  "module:'mockExam'",
+  "module:'basicListening'",
+  'answerMockQuestion(state.activePractice.selected,true)',
+  'answerListening(state.activePractice.selected,true)',
+  "clearActivePractice('mockExam')",
+  "clearActivePractice('basicListening')"
+]) {
+  assert(html.includes(marker), 'Missing resumable practice wiring: ' + marker);
+}
+assert(html.includes('id="resumePracticeNotice"'), 'Homepage resume-practice notice is missing');
+assert(html.includes('state.activePractice.questions'), 'Mock exam question order is not persisted');
+
 const completionGuards = [
   ['mock exam', 'if(!examActive)return;examActive=false;'],
   ['roleplay', 'if(industryRoleSaved)return;industryRoleSaved=true;'],
