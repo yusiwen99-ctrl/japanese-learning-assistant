@@ -16,11 +16,11 @@ const html = fs.readFileSync('index.html', 'utf8');
 assert(Array.isArray(vocabulary), 'vocabulary.json must contain an array');
 assert(Array.isArray(curriculum), 'curriculum_n5.json must contain an array');
 
-const wordsMatch = html.match(/const WORDS\\s*=\\s*(\\[[\\s\\S]*?\\]);/);
+const wordsMatch = html.match(/const WORDS\s*=\s*(\[[\s\S]*?\]);/);
 assert(wordsMatch, 'Could not locate the embedded WORDS array in index.html');
 const embeddedWords = JSON.parse(wordsMatch[1]);
 
-const lessonsMatch = html.match(/const LESSONS\\s*=\\s*(\\[[\\s\\S]*?\\]);\\s*const \\$/);
+const lessonsMatch = html.match(/const LESSONS\s*=\s*(\[[\s\S]*?\]);\s*const \$/);
 assert(lessonsMatch, 'Could not locate the embedded LESSONS array in index.html');
 const embeddedLessons = JSON.parse(lessonsMatch[1]);
 
