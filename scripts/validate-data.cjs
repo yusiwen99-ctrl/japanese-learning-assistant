@@ -97,4 +97,61 @@ for (const lesson of curriculum) {
   assert(embedded.title === lesson.title, 'Lesson title mismatch for ' + lesson.id);
 }
 
+
+function countTopLevelArrayItems(source, startIndex) {
+  const open = source.indexOf('[', startIndex);
+  assert(open >= 0, 'Expected an array at position ' + startIndex);
+  let depth = 0;
+  let quote = null;
+  let escaped = false;
+  let commas = 0;
+  let hasValue = false;
+  for (let i = open; i < source.length; i++) {
+    const char = source[i];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (char === '\\\\') escaped = true;
+      else if (char === quote) quote = null;
+      continue;
+    }
+    if (char === "'" || char === '"' || char === '`') {
+      quote = char;
+      if (depth === 1) hasValue = true;
+    } else if (char === '[') {
+      depth++;
+      if (depth === 2) hasValue = true;
+    } else if (char === ']') {
+      depth--;
+      if (depth === 0) return hasValue ? commas + 1 : 0;
+    } else if (char === ',' && depth === 1) {
+      commas++;
+    }
+  }
+  fail('Unclosed array while checking course content');
+}
+
+const foundationStart = html.indexOf('const FOUNDATION_LESSONS=');
+assert(foundationStart >= 0, 'FOUNDATION_LESSONS is missing');
+const foundationEnd = html.indexOf('\\n};', foundationStart);
+assert(foundationEnd >= 0, 'FOUNDATION_LESSONS block is not closed');
+const foundationSource = html.slice(foundationStart, foundationEnd);
+const foundationEntries = [...foundationSource.matchAll(/'(n5-l\\d+)':\\{title:/g)];
+const expectedFoundationIds = curriculum.map(item => item.id).filter(id => id !== 'n5-l08' && id !== 'n5-l09').sort();
+const actualFoundationIds = foundationEntries.map(match => match[1]).sort();
+assert(JSON.stringify(actualFoundationIds) === JSON.stringify(expectedFoundationIds), 'Foundation lesson content IDs do not cover the expected 23 N5 lessons');
+for (let i = 0; i < foundationEntries.length; i++) {
+  const start = foundationEntries[i].index;
+  const end = i + 1 < foundationEntries.length ? foundationEntries[i + 1].index : foundationSource.length;
+  const block = foundationSource.slice(start, end);
+  assert(block.includes('sections:['), 'Lesson ' + foundationEntries[i][1] + ' has no teaching sections');
+  const questionStart = block.indexOf('questions:');
+  assert(questionStart >= 0, 'Lesson ' + foundationEntries[i][1] + ' has no practice questions');
+  assert(countTopLevelArrayItems(block, questionStart) >= 3, 'Lesson ' + foundationEntries[i][1] + ' has fewer than three practice questions');
+}
+for (const name of ['ADJ_QUESTIONS', 'KARA_QUESTIONS']) {
+  const start = html.indexOf('const ' + name + '=');
+  assert(start >= 0, name + ' is missing');
+  assert(countTopLevelArrayItems(html, start) >= 15, name + ' has fewer than 15 review questions');
+}
+
 console.log('Validated ' + vocabulary.length + ' vocabulary items, ' + verbs.length + ' verb conjugation sets, and ' + curriculum.length + ' N5 lesson entries.');
