@@ -125,7 +125,7 @@ function countTopLevelArrayItems(source, startIndex) {
     const char = source[i];
     if (quote) {
       if (escaped) escaped = false;
-      else if (char === '\\') escaped = true;
+      else if (char === '\') escaped = true;
       else if (char === quote) quote = null;
       continue;
     }
@@ -165,10 +165,10 @@ for (let i = 0; i < foundationEntries.length; i++) {
 }
 const grammarStart = html.indexOf('const GRAMMAR_ITEMS=[');
 assert(grammarStart >= 0, 'N5 grammar library is missing');
-const grammarEnd = html.indexOf('\\n];', grammarStart);
+const grammarEnd = html.indexOf('\n];', grammarStart);
 assert(grammarEnd >= 0, 'N5 grammar library is not closed');
 const grammarSource = html.slice(grammarStart, grammarEnd);
-const grammarIds = [...grammarSource.matchAll(/\\{id:'(g\\d+)',lessonId:'(n5-l\\d+)'/g)];
+const grammarIds = [...grammarSource.matchAll(/\{id:'(g\d+)',lessonId:'(n5-l\d+)'/g)];
 assert(grammarIds.length >= 15, 'N5 grammar library has fewer than 15 grammar points');
 const lessonIdSet = new Set(curriculum.map(item => item.id));
 for (const match of grammarIds) {
