@@ -94,7 +94,9 @@ assert(jsonLessonIds.size === htmlLessonIds.size, 'Lesson counts differ between 
 for (const lesson of curriculum) {
   const embedded = embeddedLessons.find(item => item.id === lesson.id);
   assert(embedded, 'Lesson id missing from HTML: ' + lesson.id);
-  assert(embedded.title === lesson.title, 'Lesson title mismatch for ' + lesson.id);
+  for (const field of ['level', 'title', 'topics', 'status']) {
+    assert(JSON.stringify(embedded[field] ?? null) === JSON.stringify(lesson[field] ?? null), 'Lesson metadata mismatch for ' + lesson.id + ' field ' + field);
+  }
 }
 
 
