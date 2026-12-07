@@ -417,26 +417,31 @@ function nextShadowSentence(){shadowIndex=Math.min(SHADOW_LINES.length-1,shadowI
 async function startShadowRecording(){
  const sessionToken=++shadowSessionToken;
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){$('recordStatus').textContent='当前浏览器不支持网页录音，请尝试更新版 Safari，并确认使用 HTTPS。';return;}
+ let acquiredStream=null;
  try{
-  shadowStream=await navigator.mediaDevices.getUserMedia({audio:true});
-  if(sessionToken!==shadowSessionToken||activePage!=='shadowing'){shadowStream.getTracks().forEach(t=>t.stop());shadowStream=null;return;}
+  acquiredStream=await navigator.mediaDevices.getUserMedia({audio:true});
+  if(sessionToken!==shadowSessionToken||activePage!=='shadowing'){acquiredStream.getTracks().forEach(t=>t.stop());return;}
+  shadowStream=acquiredStream;
   const options=MediaRecorder.isTypeSupported('audio/mp4')?{mimeType:'audio/mp4'}:(MediaRecorder.isTypeSupported('audio/webm;codecs=opus')?{mimeType:'audio/webm;codecs=opus'}:{});
-  const recordingStream=shadowStream;
-  const recorder=new MediaRecorder(recordingStream,options);shadowRecorder=recorder;shadowChunks=[];
-  recorder.ondataavailable=e=>{if(e.data&&e.data.size)shadowChunks.push(e.data);};
+  const recordingStream=acquiredStream,recordingChunks=[];
+  const recorder=new MediaRecorder(recordingStream,options);shadowRecorder=recorder;shadowChunks=recordingChunks;
+  recorder.ondataavailable=e=>{if(e.data&&e.data.size)recordingChunks.push(e.data);};
   recorder.onstop=()=>{
    recordingStream.getTracks().forEach(t=>t.stop());
    if(shadowStream===recordingStream)shadowStream=null;
    if(sessionToken!==shadowSessionToken||activePage!=='shadowing')return;
-   shadowBlob=new Blob(shadowChunks,{type:recorder.mimeType||'audio/webm'});
+   shadowBlob=new Blob(recordingChunks,{type:recorder.mimeType||'audio/webm'});
    if(shadowUrl)URL.revokeObjectURL(shadowUrl);
    shadowUrl=URL.createObjectURL(shadowBlob);
    $('playUserRecording').disabled=false;$('recordStart').disabled=false;$('recordStop').disabled=true;
    $('recordStatus').textContent='录音完成，可以回放并与标准音对比。';
   };
-  shadowRecorder=recorder;recorder.start();$('recordStart').disabled=true;$('recordStop').disabled=false;$('recordStatus').textContent='正在录音……请清晰朗读当前句子。';
+  recorder.start();$('recordStart').disabled=true;$('recordStop').disabled=false;$('recordStatus').textContent='正在录音……请清晰朗读当前句子。';
   if(shadowMode==='shadow'){playShadowStandard();}
- }catch(e){if(shadowStream){shadowStream.getTracks().forEach(t=>t.stop());shadowStream=null;}$('recordStatus').textContent='无法启用麦克风：'+(e.name==='NotAllowedError'?'你拒绝了麦克风权限，请在浏览器设置中允许。':e.message||'请检查设备和浏览器权限。');}
+ }catch(e){
+  if(acquiredStream){acquiredStream.getTracks().forEach(t=>t.stop());if(shadowStream===acquiredStream)shadowStream=null;}
+  if(sessionToken===shadowSessionToken&&activePage==='shadowing')$('recordStatus').textContent='无法启用麦克风：'+(e.name==='NotAllowedError'?'你拒绝了麦克风权限，请在浏览器设置中允许。':e.message||'请检查设备和浏览器权限。');
+ }
 }
 function stopShadowRecording(){if(shadowRecorder&&shadowRecorder.state!=='inactive'){$('recordStart').disabled=true;$('recordStop').disabled=true;shadowRecorder.stop();}}
 function recognizeShadowSpeech(){
