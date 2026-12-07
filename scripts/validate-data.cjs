@@ -110,7 +110,7 @@ function countTopLevelArrayItems(source, startIndex) {
     const char = source[i];
     if (quote) {
       if (escaped) escaped = false;
-      else if (char === '\\\\') escaped = true;
+      else if (char === '\\') escaped = true;
       else if (char === quote) quote = null;
       continue;
     }
@@ -132,10 +132,10 @@ function countTopLevelArrayItems(source, startIndex) {
 
 const foundationStart = html.indexOf('const FOUNDATION_LESSONS=');
 assert(foundationStart >= 0, 'FOUNDATION_LESSONS is missing');
-const foundationEnd = html.indexOf('\\n};', foundationStart);
+const foundationEnd = html.indexOf('\n};', foundationStart);
 assert(foundationEnd >= 0, 'FOUNDATION_LESSONS block is not closed');
 const foundationSource = html.slice(foundationStart, foundationEnd);
-const foundationEntries = [...foundationSource.matchAll(/'(n5-l\\d+)':\\{title:/g)];
+const foundationEntries = [...foundationSource.matchAll(/'(n5-l\d+)':\{title:/g)];
 const expectedFoundationIds = curriculum.map(item => item.id).filter(id => id !== 'n5-l08' && id !== 'n5-l09').sort();
 const actualFoundationIds = foundationEntries.map(match => match[1]).sort();
 assert(JSON.stringify(actualFoundationIds) === JSON.stringify(expectedFoundationIds), 'Foundation lesson content IDs do not cover the expected 23 N5 lessons');
