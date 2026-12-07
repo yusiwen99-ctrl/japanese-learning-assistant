@@ -197,4 +197,4 @@ for (const name of ['ADJ_QUESTIONS', 'KARA_QUESTIONS']) {
   assert(countTopLevelArrayItems(html, start) >= 15, name + ' has fewer than 15 review questions');
 }
 
-console.log('Validated ' + vocabulary.length + ' vocabulary items, ' + verbs.length + ' verb conjugation sets, and ' + curriculum.length + ' N5 lesson entries.');
+console.log('Validated ' + vocabulary.length + ' vocabulary items, ' + verbs.length + ' verb conjugation sets, ' + adjectives.length + ' adjective sets, ' + vocabulary.filter(word => word.category === '行业词汇').length + ' industry terms, ' + grammarIds.length + ' grammar points, and ' + curriculum.length + ' linked N5 lesson entries.');
