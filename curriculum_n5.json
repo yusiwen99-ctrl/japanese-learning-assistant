@@ -8,7 +8,32 @@
       "ではありません",
       "ですか"
     ],
-    "status": "completed"
+    "status": "completed",
+    "vocabularyIds": [
+      "v001",
+      "v002",
+      "v003",
+      "v004",
+      "v005",
+      "v006",
+      "v007",
+      "v008",
+      "v009",
+      "v010",
+      "v011",
+      "v012",
+      "v013",
+      "v014",
+      "v015",
+      "v016",
+      "v017",
+      "v018"
+    ],
+    "grammarIds": [
+      "g01",
+      "g02",
+      "g03"
+    ]
   },
   {
     "id": "n5-l02",
@@ -19,7 +44,32 @@
       "も",
       "の"
     ],
-    "status": "completed"
+    "status": "completed",
+    "vocabularyIds": [
+      "v019",
+      "v020",
+      "v021",
+      "v022",
+      "v023",
+      "v024",
+      "v025",
+      "v026",
+      "v027",
+      "v028",
+      "v029",
+      "v030",
+      "v031",
+      "v032",
+      "v033",
+      "v034",
+      "v035",
+      "v036"
+    ],
+    "grammarIds": [
+      "g04",
+      "g05",
+      "g06"
+    ]
   },
   {
     "id": "n5-l03",
@@ -29,7 +79,26 @@
       "これ／それ／あれ／どれ",
       "この／その／あの／どの"
     ],
-    "status": "completed"
+    "status": "completed",
+    "vocabularyIds": [
+      "v037",
+      "v038",
+      "v039",
+      "v040",
+      "v041",
+      "v042",
+      "v043",
+      "v044",
+      "v045",
+      "v046",
+      "v047",
+      "v048",
+      "v049"
+    ],
+    "grammarIds": [
+      "g07",
+      "g08"
+    ]
   },
   {
     "id": "n5-l04",
@@ -38,7 +107,24 @@
     "topics": [
       "ここ／そこ／あそこ／どこ"
     ],
-    "status": "completed"
+    "status": "completed",
+    "vocabularyIds": [
+      "v050",
+      "v051",
+      "v052",
+      "v053",
+      "v054",
+      "v055",
+      "v056",
+      "v057",
+      "v058",
+      "v059",
+      "v060",
+      "v061"
+    ],
+    "grammarIds": [
+      "g09"
+    ]
   },
   {
     "id": "n5-l05",
@@ -48,7 +134,23 @@
       "あります／います",
       "に"
     ],
-    "status": "completed"
+    "status": "completed",
+    "vocabularyIds": [
+      "v062",
+      "v063",
+      "v064",
+      "v065",
+      "v066",
+      "v067",
+      "v068",
+      "v069",
+      "v070",
+      "v071",
+      "v072"
+    ],
+    "grammarIds": [
+      "g10"
+    ]
   },
   {
     "id": "n5-l06",
@@ -58,7 +160,26 @@
       "ます／ません／ました／ませんでした",
       "を"
     ],
-    "status": "completed"
+    "status": "completed",
+    "vocabularyIds": [
+      "v073",
+      "v074",
+      "v075",
+      "v076",
+      "v077",
+      "v078",
+      "v079",
+      "v080",
+      "v081",
+      "v082",
+      "v083",
+      "v084"
+    ],
+    "grammarIds": [
+      "g11",
+      "g12",
+      "g13"
+    ]
   },
   {
     "id": "n5-l07",
@@ -68,7 +189,22 @@
       "に／で／へ",
       "て形"
     ],
-    "status": "completed"
+    "status": "completed",
+    "vocabularyIds": [
+      "v085",
+      "v086",
+      "v087",
+      "v088",
+      "v089",
+      "v090",
+      "v091",
+      "v092",
+      "v093"
+    ],
+    "grammarIds": [
+      "g14",
+      "g15"
+    ]
   },
   {
     "id": "n5-l08",
@@ -78,7 +214,27 @@
       "形容词肯定、否定、过去",
       "形容词连接"
     ],
-    "status": "review"
+    "status": "review",
+    "vocabularyIds": [
+      "v094",
+      "v095",
+      "v096",
+      "v097",
+      "v098",
+      "v099",
+      "v100",
+      "v101",
+      "v102",
+      "v103",
+      "v104",
+      "v105",
+      "v106",
+      "v107"
+    ],
+    "grammarIds": [
+      "g16",
+      "g17"
+    ]
   },
   {
     "id": "n5-l09",
@@ -89,7 +245,42 @@
       "よく／たくさん／少し／とても／あまり",
       "から（原因、理由）"
     ],
-    "status": "in_progress"
+    "status": "in_progress",
+    "vocabularyIds": [
+      "v108",
+      "v109",
+      "v110",
+      "v111",
+      "v112",
+      "v113",
+      "v114",
+      "v115",
+      "v116",
+      "v117",
+      "v118",
+      "v119",
+      "v120",
+      "v121",
+      "v122",
+      "v123",
+      "v124",
+      "v125",
+      "v126",
+      "v127",
+      "v128",
+      "v129",
+      "v130",
+      "v131",
+      "v132",
+      "v133",
+      "v134",
+      "v135"
+    ],
+    "grammarIds": [
+      "g18",
+      "g19",
+      "g20"
+    ]
   },
   {
     "id": "n5-l10",
@@ -99,7 +290,9 @@
       "てください",
       "て形连接连续动作"
     ],
-    "status": "available"
+    "status": "available",
+    "vocabularyIds": [],
+    "grammarIds": []
   },
   {
     "id": "n5-l11",
@@ -109,7 +302,9 @@
       "てもいいですか",
       "てはいけません"
     ],
-    "status": "available"
+    "status": "available",
+    "vocabularyIds": [],
+    "grammarIds": []
   },
   {
     "id": "n5-l12",
@@ -120,7 +315,9 @@
       "持续状态",
       "ています／ていません"
     ],
-    "status": "available"
+    "status": "available",
+    "vocabularyIds": [],
+    "grammarIds": []
   },
   {
     "id": "n5-l13",
@@ -131,7 +328,9 @@
       "なければなりません",
       "なくてもいいです"
     ],
-    "status": "available"
+    "status": "available",
+    "vocabularyIds": [],
+    "grammarIds": []
   },
   {
     "id": "n5-l14",
@@ -142,7 +341,9 @@
       "ことができます",
       "辞书形 + 前に"
     ],
-    "status": "available"
+    "status": "available",
+    "vocabularyIds": [],
+    "grammarIds": []
   },
   {
     "id": "n5-l15",
@@ -152,7 +353,9 @@
       "た形 + ことがあります",
       "たり～たりします"
     ],
-    "status": "available"
+    "status": "available",
+    "vocabularyIds": [],
+    "grammarIds": []
   },
   {
     "id": "n5-l16",
@@ -163,7 +366,9 @@
       "のほうが",
       "いちばん"
     ],
-    "status": "available"
+    "status": "available",
+    "vocabularyIds": [],
+    "grammarIds": []
   },
   {
     "id": "n5-l17",
@@ -173,7 +378,9 @@
       "ほしいです（想要某物）",
       "たいです／たくないです（想做／不想做）"
     ],
-    "status": "available"
+    "status": "available",
+    "vocabularyIds": [],
+    "grammarIds": []
   },
   {
     "id": "n5-l18",
@@ -184,7 +391,9 @@
       "ましょう（一起做）",
       "ましょうか（提议／主动帮忙）"
     ],
-    "status": "available"
+    "status": "available",
+    "vocabularyIds": [],
+    "grammarIds": []
   },
   {
     "id": "n5-l19",
@@ -194,7 +403,9 @@
       "と思います",
       "でしょう"
     ],
-    "status": "available"
+    "status": "available",
+    "vocabularyIds": [],
+    "grammarIds": []
   },
   {
     "id": "n5-l20",
@@ -204,7 +415,9 @@
       "と言います",
       "と聞きました"
     ],
-    "status": "available"
+    "status": "available",
+    "vocabularyIds": [],
+    "grammarIds": []
   },
   {
     "id": "n5-l21",
@@ -215,7 +428,9 @@
       "もらう",
       "くれる"
     ],
-    "status": "available"
+    "status": "available",
+    "vocabularyIds": [],
+    "grammarIds": []
   },
   {
     "id": "n5-l22",
@@ -226,7 +441,9 @@
       "てもらう",
       "てくれる"
     ],
-    "status": "available"
+    "status": "available",
+    "vocabularyIds": [],
+    "grammarIds": []
   },
   {
     "id": "n5-l23",
@@ -236,7 +453,9 @@
       "もう～ました",
       "まだ～ていません"
     ],
-    "status": "available"
+    "status": "available",
+    "vocabularyIds": [],
+    "grammarIds": []
   },
   {
     "id": "n5-l24",
@@ -246,7 +465,9 @@
       "つもりです",
       "予定です"
     ],
-    "status": "available"
+    "status": "available",
+    "vocabularyIds": [],
+    "grammarIds": []
   },
   {
     "id": "n5-l25",
@@ -257,6 +478,8 @@
       "动词活用",
       "N5综合练习"
     ],
-    "status": "available"
+    "status": "available",
+    "vocabularyIds": [],
+    "grammarIds": []
   }
 ]
