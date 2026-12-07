@@ -270,11 +270,11 @@ let adjIndex=0,adjScore=0,adjAnswered=false;
 function startAdjPractice(){adjIndex=0;adjScore=0;adjAnswered=false;renderAdjQuestion()}
 function renderAdjQuestion(){
  const host=$('adjPractice');if(!host)return;
- if(adjIndex>=ADJ_QUESTIONS.length){const pct=Math.round(adjScore/ADJ_QUESTIONS.length*100);host.innerHTML=`<div class="notice">复习完成！正确 ${adjScore} / ${ADJ_QUESTIONS.length} 题，正确率 ${pct}%。${pct===100?'全部答对，形容词规则掌握得很好！':pct>=60?'基本掌握，建议针对错题再练习。':'建议重新对照两类形容词的变化表，再进行一次复习。'}</div><button class="btn" onclick="startAdjPractice()">重新复习</button>`;return}
+ if(adjIndex>=ADJ_QUESTIONS.length){const pct=Math.round(adjScore/ADJ_QUESTIONS.length*100);state.courseResults['n5-l08']={score:adjScore,total:ADJ_QUESTIONS.length,percentage:pct,completedAt:new Date().toISOString()};save();host.innerHTML=`<div class="notice">复习完成！正确 ${adjScore} / ${ADJ_QUESTIONS.length} 题，正确率 ${pct}%。${pct===100?'全部答对，形容词规则掌握得很好！':pct>=60?'基本掌握，建议针对错题再练习。':'建议重新对照两类形容词的变化表，再进行一次复习。'}</div><button class="btn" onclick="startAdjPractice()">重新复习</button>`;return}
  const q=ADJ_QUESTIONS[adjIndex];host.innerHTML=`<div class="lesson"><p>第 ${adjIndex+1} / ${ADJ_QUESTIONS.length} 题</p><b>${q.q}</b><div id="adjChoices" style="display:grid;gap:8px;margin-top:12px">${q.choices.map((c,i)=>`<button class="secondary" style="text-align:left;white-space:normal" onclick="answerAdj(${i})">${String.fromCharCode(65+i)}. ${c}</button>`).join('')}</div><div id="adjFeedback"></div></div>`;
 }
 function answerAdj(choice){
- if(adjAnswered)return;const q=ADJ_QUESTIONS[adjIndex];adjAnswered=true;const correct=choice===q.a;if(correct)adjScore++;
+ if(adjAnswered)return;const q=ADJ_QUESTIONS[adjIndex];adjAnswered=true;const correct=choice===q.a;if(correct){adjScore++;delete state.courseWrong['n5-l08-q'+adjIndex];}else{state.courseWrong['n5-l08-q'+adjIndex]={lessonId:'n5-l08',question:q.q,selected:q.choices[choice],answer:q.choices[q.a],why:q.why,updatedAt:new Date().toISOString()};}save();
  const buttons=$('adjChoices').querySelectorAll('button');buttons.forEach((b,i)=>{b.disabled=true;if(i===q.a){b.style.border='2px solid #6f9b73';b.style.background='#e8f2e7'}else if(i===choice){b.style.border='2px solid #d18b76';b.style.background='#faece7'}});
  $('adjFeedback').innerHTML=`<div class="notice" style="margin-top:12px">${correct?'回答正确！':'这题答错了。'}<br>正确答案：${String.fromCharCode(65+q.a)}. ${q.choices[q.a]}<br>${q.why}</div><button class="btn" style="margin-top:10px" onclick="adjNext()">${adjIndex===ADJ_QUESTIONS.length-1?'查看成绩':'下一题'}</button>`;
 }
@@ -290,11 +290,11 @@ let karaIndex=0,karaScore=0,karaAnswered=false;
 function startKaraPractice(){karaIndex=0;karaScore=0;karaAnswered=false;renderKaraQuestion()}
 function renderKaraQuestion(){
  const host=$('karaPractice');if(!host)return;
- if(karaIndex>=KARA_QUESTIONS.length){const pct=Math.round(karaScore/KARA_QUESTIONS.length*100);host.innerHTML=`<div class="notice">练习完成！正确 ${karaScore} / ${KARA_QUESTIONS.length} 题，正确率 ${pct}%。${pct===100?'全部答对，掌握得很好！':pct>=60?'基本理解了，建议复习错题。':'建议再看一遍结构说明，然后重新练习。'}</div><button class="btn" onclick="startKaraPractice()">重新练习</button>`;return}
+ if(karaIndex>=KARA_QUESTIONS.length){const pct=Math.round(karaScore/KARA_QUESTIONS.length*100);state.courseResults['n5-l09']={score:karaScore,total:KARA_QUESTIONS.length,percentage:pct,completedAt:new Date().toISOString()};save();host.innerHTML=`<div class="notice">练习完成！正确 ${karaScore} / ${KARA_QUESTIONS.length} 题，正确率 ${pct}%。${pct===100?'全部答对，掌握得很好！':pct>=60?'基本理解了，建议复习错题。':'建议再看一遍结构说明，然后重新练习。'}</div><button class="btn" onclick="startKaraPractice()">重新练习</button>`;return}
  const q=KARA_QUESTIONS[karaIndex];host.innerHTML=`<div class="lesson"><p>第 ${karaIndex+1} / ${KARA_QUESTIONS.length} 题</p><b>${q.q}</b><div id="karaChoices" style="display:grid;gap:8px;margin-top:12px">${q.choices.map((c,i)=>`<button class="secondary" style="text-align:left;white-space:normal" onclick="answerKara(${i})">${String.fromCharCode(65+i)}. ${c}</button>`).join('')}</div><div id="karaFeedback"></div></div>`;
 }
 function answerKara(choice){
- if(karaAnswered)return;const q=KARA_QUESTIONS[karaIndex];karaAnswered=true;const correct=choice===q.a;if(correct)karaScore++;
+ if(karaAnswered)return;const q=KARA_QUESTIONS[karaIndex];karaAnswered=true;const correct=choice===q.a;if(correct){karaScore++;delete state.courseWrong['n5-l09-q'+karaIndex];}else{state.courseWrong['n5-l09-q'+karaIndex]={lessonId:'n5-l09',question:q.q,selected:q.choices[choice],answer:q.choices[q.a],why:q.why,updatedAt:new Date().toISOString()};}save();
  const buttons=$('karaChoices').querySelectorAll('button');buttons.forEach((b,i)=>{b.disabled=true;if(i===q.a){b.style.border='2px solid #6f9b73';b.style.background='#e8f2e7'}else if(i===choice){b.style.border='2px solid #d18b76';b.style.background='#faece7'}});
  $('karaFeedback').innerHTML=`<div class="notice" style="margin-top:12px">${correct?'回答正确！':'这题答错了。'}<br>正确答案：${String.fromCharCode(65+q.a)}. ${q.choices[q.a]}<br>${q.why}</div><button class="btn" style="margin-top:10px" onclick="karaNext()">${karaIndex===KARA_QUESTIONS.length-1?'查看成绩':'下一题'}</button>`;
 }
