@@ -169,7 +169,7 @@ const grammarEnd = html.indexOf('\n];', grammarStart);
 assert(grammarEnd >= 0, 'N5 grammar library is not closed');
 const grammarSource = html.slice(grammarStart, grammarEnd);
 const grammarIds = [...grammarSource.matchAll(/\{id:'(g\d+)',lessonId:'(n5-l\d+)'/g)];
-assert(grammarIds.length >= 15, 'N5 grammar library has fewer than 15 grammar points');
+assert(grammarIds.length >= 20, 'N5 grammar library has fewer than 20 grammar points');
 const lessonIdSet = new Set(curriculum.map(item => item.id));
 for (const match of grammarIds) {
   assert(lessonIdSet.has(match[2]), 'Grammar point ' + match[1] + ' links to an unknown lesson ' + match[2]);
