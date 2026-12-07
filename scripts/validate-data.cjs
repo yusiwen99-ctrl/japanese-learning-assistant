@@ -132,7 +132,7 @@ function countTopLevelArrayItems(source, startIndex) {
 
 const foundationStart = html.indexOf('const FOUNDATION_LESSONS=');
 assert(foundationStart >= 0, 'FOUNDATION_LESSONS is missing');
-const foundationEnd = html.indexOf('\n};', foundationStart);
+const foundationEnd = html.indexOf('\nlet foundationIndex', foundationStart);
 assert(foundationEnd >= 0, 'FOUNDATION_LESSONS block is not closed');
 const foundationSource = html.slice(foundationStart, foundationEnd);
 const foundationEntries = [...foundationSource.matchAll(/'(n5-l\d+)':\{title:/g)];
