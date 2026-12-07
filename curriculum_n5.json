@@ -157,26 +157,35 @@
   {
     "id": "n5-l16",
     "level": "N5",
-    "title": "第16课：待编排",
-    "topics": [],
-    "status": "locked",
-    "placeholder": true
+    "title": "第16课：比较表达",
+    "topics": [
+      "より",
+      "のほうが",
+      "いちばん"
+    ],
+    "status": "available"
   },
   {
     "id": "n5-l17",
     "level": "N5",
-    "title": "第17课：待编排",
-    "topics": [],
-    "status": "locked",
-    "placeholder": true
+    "title": "第17课：愿望表达",
+    "topics": [
+      "ほしいです",
+      "たいです",
+      "たくないです"
+    ],
+    "status": "available"
   },
   {
     "id": "n5-l18",
     "level": "N5",
-    "title": "第18课：待编排",
-    "topics": [],
-    "status": "locked",
-    "placeholder": true
+    "title": "第18课：邀请与提议",
+    "topics": [
+      "ませんか",
+      "ましょう",
+      "ましょうか"
+    ],
+    "status": "available"
   },
   {
     "id": "n5-l19",
