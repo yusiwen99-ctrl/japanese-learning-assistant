@@ -434,7 +434,7 @@ function renderMockQuestion(){
 }
 function answerMockQuestion(choice){
  if(examAnswered)return;const q=examQuestions[examIndex];examAnswered=true;const correct=choice===q.answer;if(correct)examScore++;
- const key='exam-'+q.lessonId+'-q'+q.index;
+ const key=q.lessonId+'-q'+q.index;
  if(correct){delete state.courseWrong[key];}else{state.courseWrong[key]={lessonId:q.lessonId,question:q.question,selected:q.choices[choice],answer:q.choices[q.answer],why:q.why,updatedAt:new Date().toISOString()};}
  save();$('examChoices').querySelectorAll('button').forEach((b,i)=>{b.disabled=true;if(i===q.answer){b.style.border='2px solid #6f9b73';b.style.background='#e8f2e7';}else if(i===choice){b.style.border='2px solid #d18b76';b.style.background='#faece7';}});
  $('examFeedback').innerHTML='<div class="notice" style="margin-top:12px">'+(correct?'回答正确！':'回答错误。')+'<br>正确答案：'+q.choices[q.answer]+'<br>'+q.why+'</div><button class="btn" style="margin-top:10px" onclick="nextMockQuestion()">'+(examIndex===examQuestions.length-1?'查看成绩':'下一题')+'</button>';
