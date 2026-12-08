@@ -120,10 +120,14 @@ for (const verb of verbs) {
 const jsonLessonIds = uniqueById(curriculum, 'curriculum_n5.json');
 const htmlLessonIds = uniqueById(embeddedLessons, 'index.html LESSONS');
 assert(jsonLessonIds.size === htmlLessonIds.size, 'Lesson counts differ between curriculum JSON and HTML');
+const validLessonLevelTags = new Set(['N5', 'N4', 'N5_N4', 'review']);
+for (const lesson of curriculum) {
+  assert(validLessonLevelTags.has(lesson.levelTag), 'Missing or invalid lesson levelTag for ' + lesson.id);
+}
 for (const lesson of curriculum) {
   const embedded = embeddedLessons.find(item => item.id === lesson.id);
   assert(embedded, 'Lesson id missing from HTML: ' + lesson.id);
-  for (const field of ['level', 'title', 'topics', 'status']) {
+  for (const field of ['level', 'levelTag', 'title', 'topics', 'status']) {
     assert(JSON.stringify(embedded[field] ?? null) === JSON.stringify(lesson[field] ?? null), 'Lesson metadata mismatch for ' + lesson.id + ' field ' + field);
   }
 }
