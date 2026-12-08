@@ -1430,6 +1430,33 @@ async function visitSection(page, name) {
       'Bottom navigation did not adopt the shared surface color: ' + JSON.stringify(componentVisual));
     assert(componentVisual.notice.background === 'rgb(243, 239, 229)',
       'Learning notices did not adopt the shared feedback surface: ' + JSON.stringify(componentVisual));
+
+    const mutedContrast = await page.evaluate(() => {
+      const rgb = value => {
+        const hex = value.trim().replace('#', '');
+        return [0, 2, 4].map(index => parseInt(hex.slice(index, index + 2), 16));
+      };
+      const luminance = color => {
+        const channels = rgb(color).map(value => {
+          const normalized = value / 255;
+          return normalized <= 0.04045 ? normalized / 12.92 : ((normalized + 0.055) / 1.055) ** 2.4;
+        });
+        return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
+      };
+      const ratio = (foreground, background) => {
+        const a = luminance(foreground), b = luminance(background);
+        return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+      };
+      const root = getComputedStyle(document.documentElement);
+      const muted = root.getPropertyValue('--color-muted').trim();
+      return {
+        page: ratio(muted, root.getPropertyValue('--color-page').trim()),
+        surface: ratio(muted, root.getPropertyValue('--color-surface').trim()),
+        brandSoft: ratio(muted, root.getPropertyValue('--color-brand-soft').trim())
+      };
+    });
+    assert(mutedContrast.page >= 4.5 && mutedContrast.surface >= 4.5 && mutedContrast.brandSoft >= 4.5,
+      'Secondary text color must meet 4.5:1 contrast on key learning surfaces: ' + JSON.stringify(mutedContrast));
     assert(componentVisual.desktopColumns === 3,
       'Desktop home dashboard should use the three-column layout: ' + JSON.stringify(componentVisual));
 
