@@ -398,6 +398,18 @@ const mergeStart = html.indexOf('function mergeBackupState(');
 const mergeEnd = html.indexOf('return merged;}', mergeStart) + 'return merged;}'.length;
 assert(mergeStart >= 0 && mergeEnd > mergeStart, 'Could not isolate mergeBackupState for behavioral tests');
 const mergeBackupState = vm.runInNewContext('(' + html.slice(mergeStart, mergeEnd) + ')');
+// Verify legacy backup migrations preserve data while normalizing timer state.
+const migrationContext={Error};
+vm.runInNewContext(html.slice(204595,205937),migrationContext);
+for(const version of ['1.0.0','1.1.0','1.2.0']){
+ const migrated=migrationContext.migrateBackupPayload({schemaVersion:version,app:'japanese-learning-assistant',state:{known:['a'],sessions:[{score:5}],timer:{active:true,startedAt:123,lastActivity:456}}});
+ assert(migrated.schemaVersion==='1.2.0'&&migrated.state.known[0]==='a'&&migrated.state.sessions.length===1,'Legacy schema '+version+' must migrate without losing learning history');
+ assert(migrated.state.timer.active===false&&migrated.state.timer.startedAt===null&&migrated.state.timer.lastActivity===0,'Migrated backup timers must always start paused');
+}
+let rejectedFutureSchema=false;
+try{migrationContext.migrateBackupPayload({schemaVersion:'9.9.9',state:{}});}catch(error){rejectedFutureSchema=error.message==='备份版本暂不兼容';}
+assert(rejectedFutureSchema,'Unknown future backup schemas must be rejected rather than partially imported');
+
 assert(html.includes("if(key==='courseResults'){const combined={...(a||{})}"),'Course results must use timestamp-aware merging');
 const courseResultMerge=mergeBackupState(
  {courseResults:{'n5-l09':{score:8,total:10,percentage:80,completedAt:'2026-12-08T12:00:00.000Z'},'n5-l08':{score:5,total:8,completedAt:'2026-12-08T10:00:00.000Z'}}},
@@ -409,6 +421,18 @@ assert(courseResultMerge.courseResults['n5-l07'].score===7,'A course result miss
 const legacyCourseResultMerge=mergeBackupState({courseResults:{'n5-l09':{score:9,total:10}}},{courseResults:{'n5-l09':{score:2,total:10,completedAt:'2026-12-08T09:00:00.000Z'}}});
 assert(legacyCourseResultMerge.courseResults['n5-l09'].score===9,'A timestamped backup must not overwrite a legacy local course result with no completion timestamp');
 
+
+// Distinct session IDs preserve two identical-looking exam attempts, while a repeated export of the same ID merges.
+const repeatedLookingAttempts=mergeBackupState(
+ {examSessions:[{id:'session-a',date:'2026-12-08',score:8,total:10,percent:80}]},
+ {examSessions:[{id:'session-b',date:'2026-12-08',score:8,total:10,percent:80}]}
+);
+assert(repeatedLookingAttempts.examSessions.length===2,'Two identical-looking attempts with different IDs must remain separate historical sessions');
+const repeatedSameAttempt=mergeBackupState(
+ {examSessions:[{id:'session-a',date:'2026-12-08',score:8,total:10,percent:80}]},
+ {examSessions:[{id:'session-a',date:'2026-12-08',score:9,total:10,percent:90}]}
+);
+assert(repeatedSameAttempt.examSessions.length===1&&repeatedSameAttempt.examSessions[0].percent===90,'The same session ID must not be counted twice and should merge updated fields');
 const currentFixture = {
   known: ['w1'],
   sessions: [{ id: 'session-1', score: 8 }],
