@@ -21,6 +21,8 @@ const timerJs = fs.readFileSync('assets/timer.js', 'utf8');
 const appCss = fs.readFileSync('assets/app.css', 'utf8');
 const html = markup + '\n' + storageJs + '\n' + backupJs + '\n' + progressJs + '\n' + timerJs + '\n' + appJs + '\n' + appCss;
 
+assert(!/\sstyle\s*=/.test(markup), 'Static page markup must use shared CSS classes instead of inline presentation styles');
+
 assert(Array.isArray(vocabulary), 'vocabulary.json must contain an array');
 assert(Array.isArray(curriculum), 'curriculum_n5.json must contain an array');
 
