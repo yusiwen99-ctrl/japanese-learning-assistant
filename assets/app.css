@@ -124,7 +124,7 @@ button:disabled{opacity:.48;cursor:not-allowed;transform:none}
  .brand-tagline{flex:0 1 104px;overflow-wrap:anywhere}
  .page .row,.page .row>*{min-width:0;max-width:100%}
  .page .field,.page input,.page select,.page textarea{min-width:0;max-width:100%}
- .page button,.page .btn{max-width:100%;min-height:42px;white-space:normal}
+ .page button,.page .btn{max-width:100%;min-height:44px;white-space:normal}
  .page img,.page svg,.page video,.page canvas{max-width:100%}
  .page pre,.page code{max-width:100%;overflow-x:auto}
  .page table{display:block;max-width:100%;overflow-x:auto}
