@@ -1125,6 +1125,42 @@ function assert(condition, message) {
       await corruptContext.close();
     }
 
+    // An interrupted study timer must be closed at the last recorded activity and not counted twice after reload.
+    const timerRecoveryContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    await timerRecoveryContext.addInitScript(() => {
+      const now = Date.now();
+      const initial = {
+        known: [],
+        sessions: [],
+        timer: { active: true, startedAt: now - 60000, lastActivity: now - 15000 }
+      };
+      localStorage.setItem('jpStudyApp_v1', JSON.stringify(initial));
+    });
+    const timerRecoveryPage = await timerRecoveryContext.newPage();
+    const timerRecoveryErrors = [];
+    timerRecoveryPage.on('pageerror', error => timerRecoveryErrors.push(error.message));
+    await timerRecoveryPage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
+    await timerRecoveryPage.waitForFunction(() => {
+      const saved = JSON.parse(localStorage.getItem('jpStudyApp_v1') || '{}');
+      return saved.timer?.active === false && saved.timer?.startedAt === null && Array.isArray(saved.sessions) && saved.sessions.length === 1;
+    });
+    const recoveredTimerOnce = await timerRecoveryPage.evaluate(() => {
+      const saved = JSON.parse(localStorage.getItem('jpStudyApp_v1'));
+      return { timer: saved.timer, sessions: saved.sessions };
+    });
+    assert(recoveredTimerOnce.timer.active === false && recoveredTimerOnce.timer.startedAt === null,
+      'An interrupted timer remained active after startup recovery');
+    assert(recoveredTimerOnce.sessions[0].seconds >= 44 && recoveredTimerOnce.sessions[0].seconds <= 46,
+      'Startup timer recovery did not stop at the last recorded activity');
+    await timerRecoveryPage.reload({ waitUntil: 'domcontentloaded' });
+    const recoveredTimerAfterReload = await timerRecoveryPage.evaluate(() => JSON.parse(localStorage.getItem('jpStudyApp_v1')));
+    assert(recoveredTimerAfterReload.sessions.length === 1 &&
+      recoveredTimerAfterReload.sessions[0].id === recoveredTimerOnce.sessions[0].id,
+      'Reloading after timer recovery duplicated the recovered study interval');
+    assert(timerRecoveryErrors.length === 0,
+      'Startup timer recovery caused browser runtime errors: ' + timerRecoveryErrors.join(' | '));
+    await timerRecoveryContext.close();
+
     // Storage read exceptions must block all automatic writes and preserve the original bytes.
     const readFailureContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
     await readFailureContext.addInitScript(() => {
@@ -1213,7 +1249,7 @@ function assert(condition, message) {
     }
 
     assert(pageErrors.length === 0, 'Browser runtime errors: ' + pageErrors.join(' | '));
-    console.log('Browser E2E passed: navigation, vocabulary, grammar, listening answer/reload recovery and six-question completion, mock-exam checkpoint recovery and completion, score persistence, wrong-answer review, food-manufacturing quiz, supervisor-listening, roleplay, hygiene knowledge, safety scenario and practical examination completion, backup export and isolated-profile restore, unsafe-backup rejection without data mutation, legacy 1.0.0 backup migration, denied storage read/write recovery without data mutation, and 320/375/390/430px responsive overflow checks.');
+    console.log('Browser E2E passed: navigation, vocabulary, grammar, listening answer/reload recovery and six-question completion, mock-exam checkpoint recovery and completion, score persistence, wrong-answer review, food-manufacturing quiz, supervisor-listening, roleplay, hygiene knowledge, safety scenario and practical examination completion, backup export and isolated-profile restore, unsafe-backup rejection without data mutation, legacy 1.0.0 backup migration, interrupted study-timer recovery with reload idempotency, denied storage read/write recovery without data mutation, and 320/375/390/430px responsive overflow checks.');
   } finally {
     await browser.close();
     await new Promise(resolve => server.close(resolve));
