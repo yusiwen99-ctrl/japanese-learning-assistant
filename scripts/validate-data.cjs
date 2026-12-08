@@ -574,6 +574,14 @@ assert(clearContext.state.activePractice===null&&clearContext.saveCalls===0,'Def
 clearContext.state.examSessions=[{score:3,total:5}];
 clearContext.save();
 assert(clearContext.saveCalls===1&&clearContext.state.examSessions.length===1,'Completed history and cleared progress must be persisted together in one save');
+const pendingCountStart=html.indexOf('function countPendingWrongAnswers(){');
+const pendingCountEnd=html.indexOf('function stats(){',pendingCountStart);
+assert(pendingCountStart>=0&&pendingCountEnd>pendingCountStart,'Pending wrong-answer count helper is missing');
+const countContext={state:{wrong:{legacyA:{},legacyB:{}},courseWrong:{a:{},b:{}},industryWrong:[{reviewed:false},{reviewed:true}],industryKnowledgeWrong:[{reviewed:false},{reviewed:false},{reviewed:true}]}};
+vm.runInNewContext(html.slice(pendingCountStart,pendingCountEnd),countContext);
+assert(countContext.countPendingWrongAnswers()===5,'Pending wrong-answer count must include all active review queues and exclude legacy/reviewed records');
+assert(html.includes('let n=state.known.length,w=countPendingWrongAnswers()'),'Homepage pending count must use the unified reviewable count');
+assert(html.includes("summary.textContent='全部模块待复习错题：'+countPendingWrongAnswers()+' 道'"),'Course progress summary must use the unified reviewable count');
 // Completion handlers must use one-shot guards before saving session history.
 for (const [label, marker] of [
   ['mock exam', 'if(!examActive)return;examActive=false;clearActivePractice(\'mockExam\',false)'],
