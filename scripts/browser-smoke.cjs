@@ -249,8 +249,8 @@ function assert(condition, message) {
     for (let question = 0; question < languageTotal; question++) {
       const correctAnswer = await page.evaluate(() => INDUSTRY_LANGUAGE_SAFETY[industryLangIndex].a);
       await page.locator('#industryLanguageChoices button').nth(correctAnswer).click();
-      await page.locator('#industryLanguageFeedback button').waitFor({ state: 'visible' });
-      await page.locator('#industryLanguageFeedback button').click();
+      await page.locator('#industryLanguageFeedback button').last().waitFor({ state: 'visible' });
+      await page.locator('#industryLanguageFeedback button').last().click();
     }
     await page.getByText(new RegExp('配对训练完成：' + languageTotal + ' / ' + languageTotal)).waitFor({ state: 'visible' });
     const languageState = await page.evaluate(() => {
