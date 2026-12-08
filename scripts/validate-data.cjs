@@ -372,7 +372,11 @@ for (const marker of [
   "recordIndustryWrong('industryQuiz'",
   "recordIndustryWrong('industryPractical'",
   "recordIndustryWrong('basicListening'",
-  "if(item)item.reviewed=true"
+  "if(item)item.reviewed=true",
+  "state.industryWrong=state.industryWrong.filter(item=>typeof item.id==='string'",
+  "incoming.industryWrong.some(x=>typeof x.id!=='string'",
+  "食品制造业错题记录格式不正确",
+  "标记已复习后会保留记录，并从待复习数量中扣除。"
 ]) {
   assert(html.includes(marker), 'Missing unified wrong-answer review behavior: ' + marker);
 }
