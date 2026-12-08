@@ -342,6 +342,7 @@ for (const marker of ["schemaVersion:'1.1.0'","app:'japanese-learning-assistant'
 }
 assert(html.includes("['__proto__','prototype','constructor'].includes(key)"), 'Backup merge must ignore prototype-polluting keys');
 assert(html.includes("if(key==='activePractice'){if(b&&typeof b==='object'&&!Array.isArray(b))merged[key]={...b};return;}"), 'Backup merge must preserve the current unfinished practice when the imported backup has no active practice');
+assert(html.includes("reviewed:previous.reviewed===true||item.reviewed===true"), 'Backup merge must not revert an already-reviewed mistake when importing an older backup');
 assert(html.includes('id="resumePracticeNotice"'), 'Homepage resume-practice notice is missing');
 assert(html.includes('id="storageNotice"') && html.includes('function showStorageNotice(message)'), 'Visible local-storage failure notice is missing');
 assert(html.includes('if(storageReadError){showStorageNotice('), 'Unreadable local storage must not be overwritten automatically');
