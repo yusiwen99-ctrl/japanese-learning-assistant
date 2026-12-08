@@ -280,7 +280,7 @@ for (const marker of [
   'resumeIndustryKnowledgeExam()',
   'nextIndustryKnowledgeQuestion()',
   'answerIndustryKnowledge(state.activePractice.selected,true)',
-  'sessionId:state.industryKnowledgeSessionId'
+  'sessionId:state.industryKnowledgeSessionId',
   'resumeIndustryPracticalExam()',
   'nextIndustryPracticalQuestion()',
   'answerIndustryPractical(state.activePractice.selected,true)',
