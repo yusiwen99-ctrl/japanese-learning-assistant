@@ -975,3 +975,58 @@ shadowRuntime.nextShadowSentence();
 assert(shadowRuntime.shadowIndex===shadowRuntime.SHADOW_LINES.length-1,'Next sentence navigation must respect the final sentence boundary');
 console.log('Phase 4 runtime checks passed: recording locks, sentence navigation, and stale-audio cleanup.');
 
+ // Every one of the nine practice modules must expose a working resume action from the shared notice.
+const resumeNoticeStart=html.indexOf('function renderResumePracticeNotice(){');
+const resumeNoticeEnd=html.indexOf('\nfunction discardSavedPractice()',resumeNoticeStart);
+assert(resumeNoticeStart>=0&&resumeNoticeEnd>resumeNoticeStart,'Shared resumable-practice notice is missing');
+const resumeNotice=html.slice(resumeNoticeStart,resumeNoticeEnd);
+const resumeCases=[
+ ['mockExam','resumeMockExam','exam','renderMockQuestion'],
+ ['basicListening','resumeBasicListening','listening','renderListeningQuestion'],
+ ['industryListening','resumeIndustryListening','industry','renderIndustryListening'],
+ ['industryRoleplay','resumeIndustryRoleplay','industry','renderIndustryRoleplay'],
+ ['industrySafety','resumeIndustrySafetyExam','industry','renderIndustrySafetyQuestion'],
+ ['industryQuiz','resumeIndustryQuiz','industry','renderIndustryQuestion'],
+ ['industryPractical','resumeIndustryPracticalExam','industry','renderIndustryPracticalQuestion'],
+ ['industryKnowledge','resumeIndustryKnowledgeExam','industry','renderIndustryKnowledgeQuestion'],
+ ['industryLanguage','resumeIndustryLanguageSafety','industry','renderIndustryLanguageSafety']
+];
+for(const [module,resumeFn,page,renderFn] of resumeCases){
+ assert(resumeNotice.includes(module+':\''+resumeFn+'()\''),'Resume notice must expose the correct action for '+module);
+ const fnStart=html.indexOf('function '+resumeFn+'(');
+ const fnEnd=html.indexOf('\nfunction ',fnStart+10);
+ assert(fnStart>=0&&fnEnd>fnStart,'Missing resume handler for '+module);
+ const fnSource=html.slice(fnStart,fnEnd);
+ const ctx={
+  state:{activePractice:{module,index:1,score:1,answered:true,selected:0,questions:[{question:'q1',choices:['a','b'],answer:0},{question:'q2',choices:['a','b'],answer:0}],order:[1,0],sessionId:'session-fixture'}},
+  LISTENING_QUESTIONS:[{choices:['a','b']},{choices:['a','b']}],
+  INDUSTRY_LISTENING:[{choices:['a','b']},{choices:['a','b']}],
+  INDUSTRY_ROLEPLAY:[{choices:['a','b']},{choices:['a','b']}],
+  INDUSTRY_SAFETY_QUESTIONS:[{c:['a','b']},{c:['a','b']}],
+  INDUSTRY_QUESTIONS:[{c:['a','b']},{c:['a','b']}],
+  INDUSTRY_PRACTICAL_QUESTIONS:[{c:['a','b']},{c:['a','b']}],
+  INDUSTRY_KNOWLEDGE_QUESTIONS:[{c:['a','b']},{c:['a','b']}],
+  INDUSTRY_LANGUAGE_SAFETY:[{c:['a','b']},{c:['a','b']}],
+  go(pageName){this.visited=pageName;},
+  renderMockQuestion(){this.rendered='renderMockQuestion';},
+  renderListeningQuestion(){this.rendered='renderListeningQuestion';},
+  renderIndustryListening(){this.rendered='renderIndustryListening';},
+  renderIndustryRoleplay(){this.rendered='renderIndustryRoleplay';},
+  renderIndustrySafetyQuestion(){this.rendered='renderIndustrySafetyQuestion';},
+  renderIndustryQuestion(){this.rendered='renderIndustryQuestion';},
+  renderIndustryPracticalQuestion(){this.rendered='renderIndustryPracticalQuestion';},
+  renderIndustryKnowledgeQuestion(){this.rendered='renderIndustryKnowledgeQuestion';},
+  renderIndustryLanguageSafety(){this.rendered='renderIndustryLanguageSafety';},
+  clearActivePractice(){this.cleared=true;},
+  renderResumePracticeNotice(){this.noticeRendered=true;}
+ };
+ vm.runInNewContext(fnSource,ctx);
+ ctx[resumeFn]();
+ assert(ctx.visited===page,'Resume handler must navigate to the correct page: '+module);
+ assert(ctx.rendered===renderFn,'Resume handler must render the correct exercise: '+module);
+ assert(ctx[({mockExam:'examIndex',basicListening:'listenIndex',industryListening:'industryListenIndex',industryRoleplay:'industryRoleIndex',industrySafety:'industrySafetyIndex',industryQuiz:'industryIndex',industryPractical:'industryPracticalIndex',industryKnowledge:'industryKnowledgeIndex',industryLanguage:'industryLangIndex'})[module]]===1,'Resume handler must restore the saved question index: '+module);
+ assert(ctx[({mockExam:'examScore',basicListening:'listenScore',industryListening:'industryListenScore',industryRoleplay:'industryRoleScore',industrySafety:'industrySafetyScore',industryQuiz:'industryScore',industryPractical:'industryPracticalScore',industryKnowledge:'industryKnowledgeScore',industryLanguage:'industryLangScore'})[module]]===1,'Resume handler must restore the saved score: '+module);
+}
+console.log('Phase 4 runtime checks passed: all nine practice modules restore their saved page, question, and score.');
+
+
