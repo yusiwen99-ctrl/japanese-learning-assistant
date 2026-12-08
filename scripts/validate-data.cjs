@@ -14,11 +14,27 @@ const vocabulary = JSON.parse(fs.readFileSync('vocabulary.json', 'utf8'));
 const curriculum = JSON.parse(fs.readFileSync('curriculum_n5.json', 'utf8'));
 const markup = fs.readFileSync('index.html', 'utf8');
 const appJs = fs.readFileSync('assets/app.js', 'utf8');
+const storageJs = fs.readFileSync('assets/storage.js', 'utf8');
 const appCss = fs.readFileSync('assets/app.css', 'utf8');
-const html = markup + '\n' + appJs + '\n' + appCss;
+const html = markup + '\n' + storageJs + '\n' + appJs + '\n' + appCss;
 
 assert(Array.isArray(vocabulary), 'vocabulary.json must contain an array');
 assert(Array.isArray(curriculum), 'curriculum_n5.json must contain an array');
+
+assert(markup.includes('<script src="./assets/storage.js"></script><script src="./assets/app.js"></script>'), 'Storage adapter must load before the classic application script');
+assert(appJs.includes('KotonohaStorage.getItem(KEY)') && appJs.includes('KotonohaStorage.setItem(KEY,JSON.stringify(state))'), 'Startup reads and ordinary saves must use the shared storage adapter');
+assert(!appJs.includes('localStorage.getItem(KEY)') && !appJs.includes('localStorage.setItem(KEY,'), 'Application persistence must not bypass the storage adapter');
+const adapterContext={window:{localStorage:{values:new Map([['jpStudyApp_v1','legacy']]),getItem(key){return this.values.has(key)?this.values.get(key):null;},setItem(key,value){this.values.set(key,String(value));}}}};
+vm.runInNewContext(storageJs,adapterContext);
+assert(adapterContext.window.KotonohaStorage.getItem('jpStudyApp_v1')==='legacy','Storage adapter must delegate reads without transforming persisted data');
+adapterContext.window.KotonohaStorage.setItem('jpStudyApp_v1','{"known":["日本語"]}');
+assert(adapterContext.window.localStorage.values.get('jpStudyApp_v1')==='{"known":["日本語"]}','Storage adapter must write the exact serialized learner state');
+const deniedContext={window:{get localStorage(){throw new Error('storage denied');}}};
+vm.runInNewContext(storageJs,deniedContext);
+let deniedRead=false;try{deniedContext.window.KotonohaStorage.getItem('jpStudyApp_v1');}catch(error){deniedRead=error.message==='storage denied';}
+assert(deniedRead,'Storage adapter must preserve browser storage exceptions for caller recovery');
+console.log('Validated the extracted browser storage adapter and exception propagation.');
+
 
 // KOTONOHA brand identity checks: protect the approved product naming and core homepage lockup.
 assert(html.includes('<title>言和 · ことのは | KOTONOHA</title>'), 'KOTONOHA document title is missing');
@@ -388,7 +404,7 @@ assert(html.includes('accept=".json,application/json,text/json"'), 'Backup picke
 const stripLeadingBom=vm.runInNewContext('(text)=>String(text||"").replace(/^\\uFEFF/,"")');
 assert(stripLeadingBom("\uFEFF{\"state\":{}}")==="{\"state\":{}}", 'A UTF-8 BOM must be removed before JSON parsing');
 assert(html.includes("return {...data,schemaVersion:'1.3.0',state:migratedState}"), 'Legacy backups must be normalized to the current schema and pause timers');
-assert(html.includes('localStorage.setItem(KEY,JSON.stringify(merged));}catch(writeError)'), 'Backup must be persisted before replacing in-memory state');
+assert(html.includes('KotonohaStorage.setItem(KEY,JSON.stringify(merged));}catch(writeError)'), 'Backup must be persisted before replacing in-memory state');
 assert(html.indexOf('localStorage.setItem(KEY,JSON.stringify(merged));}catch(writeError)') < html.indexOf('state=merged;storageReadError=null'), 'Failed persistence must leave the current in-memory state unchanged');
 assert(html.includes('state=merged;storageReadError=null;const notice=$(\'storageNotice\');if(notice)notice.classList.add(\'hide\');renderLessons();renderWords();renderFlashcard();renderIndustryProgress();renderWrongReview();renderResumePracticeNotice();stats();'), 'Successful backup import must refresh course status, vocabulary, flashcards, industry progress, wrong review, resume notice, and statistics');
 // Validate every whitelisted backup field by its actual persisted data type.
@@ -667,7 +683,7 @@ assert(mergeBackupState(olderPractice, invalidTimePractice).activePractice.index
 console.log('Validated backup merge behavior: repeat import is idempotent, reviewed flags persist, newer practice is protected, and fresh-browser restore works.');
 assert(html.includes('id="resumePracticeNotice"'), 'Homepage resume-practice notice is missing');
 assert(html.includes('id="storageNotice"') && html.includes('function showStorageNotice(message)'), 'Visible local-storage failure notice is missing');
-assert(html.includes("const rawSaved=localStorage.getItem(KEY);const saved=rawSaved===null?null:JSON.parse(rawSaved);if(rawSaved!==null&&(!saved||typeof saved!=='object'||Array.isArray(saved)))throw Error('本机学习记录结构不正确')"), 'A valid JSON primitive or array in local storage must be treated as corrupted data instead of silently replaced');
+assert(html.includes("const rawSaved=KotonohaStorage.getItem(KEY);const saved=rawSaved===null?null:JSON.parse(rawSaved);if(rawSaved!==null&&(!saved||typeof saved!=='object'||Array.isArray(saved)))throw Error('本机学习记录结构不正确')"), 'A valid JSON primitive or array in local storage must be treated as corrupted data instead of silently replaced');
 assert(html.includes("const arrayKeys=['known','sessions','listeningSessions','examSessions','industryWrong'" ) && html.includes("throw Error('本机学习记录字段损坏：'+key)"), 'Malformed persisted learning fields must be rejected before sanitization can silently discard records');
 assert(html.includes("throw Error('本机未完成练习记录损坏')") && html.includes("throw Error('本机食品制造业错题记录损坏')"), 'Malformed active practice and industry mistake records must block automatic overwrite');
 assert(html.includes('if(storageReadError){showStorageNotice('), 'Unreadable local storage must not be overwritten automatically');
@@ -937,7 +953,7 @@ assert(html.includes('finally{finishImport();}'), 'All completed import paths, i
 // Backup import must validate completely before touching current data, and persist before swapping in-memory state.
 const importStart = html.indexOf("$('import').onclick="); const importEnd = html.indexOf("\nrenderLessons();", importStart); const importHandler = html.slice(importStart, importEnd);
 assert(importHandler.indexOf('migrateBackupPayload(data);validateBackupState(backup.state);') >= 0, 'Backup import must migrate and validate the entire payload before merging');
-assert(importHandler.indexOf('const merged=mergeBackupState(state,backup.state);') < importHandler.indexOf('localStorage.setItem(KEY,JSON.stringify(merged));'), 'Backup merge must be prepared before writing');
+assert(importHandler.indexOf('const merged=mergeBackupState(state,backup.state);') < importHandler.indexOf('KotonohaStorage.setItem(KEY,JSON.stringify(merged));'), 'Backup merge must be prepared before writing');
 assert(importHandler.indexOf('localStorage.setItem(KEY,JSON.stringify(merged));') < importHandler.indexOf('state=merged;'), 'In-memory learning state must change only after storage write succeeds');
 assert(importHandler.includes('catch(writeError)') && importHandler.includes('当前页面的学习数据未更改'), 'Failed backup writes must preserve the current in-memory learning state');
 
