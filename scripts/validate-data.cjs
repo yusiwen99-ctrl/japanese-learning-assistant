@@ -858,7 +858,7 @@ timerFixture.appendStudyInterval(timerEnd,timerStart);
 assert(timerFixture.state.sessions.length===beforeTimerRecords,'Invalid or reversed timer intervals must not create study records');
 // Practice completion must commit the result and clear the resumable snapshot atomically.
 const completionHelperStart=html.indexOf('function persistPracticeCompletion(');
-const completionHelperEnd=html.indexOf('\\n',completionHelperStart);
+const completionHelperEnd=html.indexOf('function preparePracticeStart(',completionHelperStart);
 assert(completionHelperStart>=0&&completionHelperEnd>completionHelperStart,'Practice completion transaction helper is missing');
 const completionHelper=html.slice(completionHelperStart,completionHelperEnd);
 const previousPractice={module:'basicListening',index:2,answered:true,selected:1};
