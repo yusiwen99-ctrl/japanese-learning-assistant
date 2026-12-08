@@ -1,11 +1,17 @@
 /* KOTONOHA motion system — iOS-inspired, lightweight, and accessible.
    CSS-only enhancement: no dependencies, no application-state or storage changes. */
 :root {
-  --motion-ease: cubic-bezier(.22, .61, .36, 1);
-  --motion-spring: cubic-bezier(.2, .85, .25, 1.12);
-  --motion-fast: 160ms;
-  --motion-medium: 260ms;
-  --motion-page: 380ms;
+  --motion-fast: 140ms;
+  --motion-standard: 200ms;
+  --motion-emphasis: 280ms;
+  --motion-press-scale: .985;
+  --motion-ease: cubic-bezier(.2, .7, .2, 1);
+  --motion-spring: cubic-bezier(.2, .85, .25, 1);
+  /* Compatibility aliases keep existing components on the same shared scale. */
+  --motion-medium: var(--motion-standard);
+  --motion-page: var(--motion-emphasis);
+  --ease-standard: var(--motion-ease);
+  --ease-gentle: var(--motion-spring);
 }
 
 /* Respect the system's scroll and touch conventions. */
@@ -25,7 +31,7 @@ button {
     box-shadow var(--motion-medium) var(--motion-ease),
     opacity var(--motion-fast) var(--motion-ease);
 }
-button:active:not(:disabled) { transform: scale(.975); }
+button:active:not(:disabled) { transform: scale(var(--motion-press-scale)); }
 .tile, .word, .lesson {
   transition:
     transform var(--motion-medium) var(--motion-spring),
@@ -33,7 +39,7 @@ button:active:not(:disabled) { transform: scale(.975); }
     box-shadow var(--motion-medium) var(--motion-ease),
     background-color var(--motion-medium) var(--motion-ease);
 }
-.tile:active, .word:active, .lesson:active { transform: scale(.988); }
+.tile:active, .word:active, .lesson:active { transform: scale(var(--motion-press-scale)); }
 button:focus-visible, .tile:focus-visible, .word:focus-visible, .lesson:focus-visible {
   outline: 2px solid #82917D;
   outline-offset: 3px;
@@ -76,7 +82,7 @@ button:focus-visible, .tile:focus-visible, .word:focus-visible, .lesson:focus-vi
     background-color var(--motion-medium) var(--motion-ease),
     transform var(--motion-fast) var(--motion-spring);
 }
-.tabs button:active { transform: scale(.94); }
+.tabs button:active { transform: scale(var(--motion-press-scale)); }
 .tabs button.active { background: #EDF1EAD9; }
 
 /* Modal entrance uses a gentle bottom-sheet motion. */
@@ -98,6 +104,9 @@ button:focus-visible, .tile:focus-visible, .word:focus-visible, .lesson:focus-vi
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
+/* Progress changes share the same restrained timing as other learning feedback. */
+.progress i { transition: width var(--motion-emphasis) var(--motion-ease); }
+
 /* A clear, calm focus state for search and form controls. */
 .field {
   transition:
@@ -112,14 +121,14 @@ button:focus-visible, .tile:focus-visible, .word:focus-visible, .lesson:focus-vi
 
 /* Avoid motion for visitors who request reduced motion at OS level. */
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html { scroll-behavior: auto !important; }
   *, *::before, *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
+    animation: none !important;
+    transition: none !important;
     scroll-behavior: auto !important;
-    transition-duration: .01ms !important;
   }
-  button:active, .tile:active, .word:active, .lesson:active {
+  button:active, .tile:active, .word:active, .lesson:active,
+  .tabs button:active {
     transform: none !important;
   }
 }
