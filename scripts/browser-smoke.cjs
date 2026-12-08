@@ -30,11 +30,15 @@ function assert(condition, message) {
   page.on('pageerror', error => pageErrors.push(error.message));
   await page.addInitScript(() => {
     window.__failIndustryLanguageCompletionSave = false;
+    window.__failIndustrySafetyCompletionSave = false;
     const originalSetItem = Storage.prototype.setItem;
     Storage.prototype.setItem = function(key, value) {
       if (key === 'jpStudyApp_v1' && window.__failIndustryLanguageCompletionSave) {
         const next = JSON.parse(value);
         if ((next.industryLanguageSessions || []).length > 0) {
+          if (window.__failIndustrySafetyCompletionSave && (next.industrySafetySessions || []).length > 0) {
+            throw new DOMException('Simulated food-safety session quota failure', 'QuotaExceededError');
+          }
           throw new DOMException('Simulated language-session quota failure', 'QuotaExceededError');
         }
       }
@@ -337,7 +341,22 @@ function assert(condition, message) {
       const correctAnswer = await page.evaluate(() => INDUSTRY_SAFETY_QUESTIONS[industrySafetyIndex].a);
       await page.locator('#industrySafetyChoices button').nth(correctAnswer).click();
       await page.locator('#industrySafetyFeedback button').waitFor({ state: 'visible' });
-      await page.locator('#industrySafetyFeedback button').click();
+      if (question === safetyTotal - 1) {
+        await page.evaluate(() => { window.__failIndustrySafetyCompletionSave = true; });
+        await page.locator('#industrySafetyFeedback button').click();
+        await page.locator('#industrySafetyExam button', { hasText: '重试保存成绩' }).waitFor({ state: 'visible' });
+        const failedSafetySave = await page.evaluate(() => ({
+          sessions: state.industrySafetySessions?.length || 0,
+          active: state.activePractice?.module,
+          persisted: JSON.parse(localStorage.getItem('jpStudyApp_v1')).activePractice?.module
+        }));
+        assert(failedSafetySave.sessions === 0 && failedSafetySave.active === 'industrySafety' && failedSafetySave.persisted === 'industrySafety',
+          'Failed food-safety completion did not roll back its score and preserve the checkpoint');
+        await page.evaluate(() => { window.__failIndustrySafetyCompletionSave = false; });
+        await page.locator('#industrySafetyExam button', { hasText: '重试保存成绩' }).click();
+      } else {
+        await page.locator('#industrySafetyFeedback button').click();
+      }
     }
     await page.getByText(new RegExp(`情景考试完成！答对 ${safetyTotal} / ${safetyTotal} 题`)).waitFor({ state: 'visible' });
     const safetyState = await page.evaluate(() => {
