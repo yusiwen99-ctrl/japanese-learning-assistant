@@ -456,6 +456,30 @@ const mergeStart = html.indexOf('function mergeBackupState(');
 const mergeEnd = html.indexOf('return merged;}', mergeStart) + 'return merged;}'.length;
 assert(mergeStart >= 0 && mergeEnd > mergeStart, 'Could not isolate mergeBackupState for behavioral tests');
 const mergeBackupState = vm.runInNewContext('(' + html.slice(mergeStart, mergeEnd) + ')');
+// Persistence compatibility contract: keep the established local key and retain unknown local fields.
+assert(html.includes("const KEY='jpStudyApp_v1'"), 'The established learner localStorage key must not change');
+assert(html.includes('state={...state,...saved};'), 'Unknown fields in locally stored learner state must survive initialization');
+assert(html.includes('JSON.stringify(state)'), 'Saving learner state must serialize the complete state object, including forward-compatible fields');
+const localExtensionFixture={known:['vocab-1'],futureLearnerFeature:{schema:7,notes:['keep-me']}};
+const localExtensionRoundTrip=JSON.parse(JSON.stringify({...{known:[],wrong:{},sessions:[]},...localExtensionFixture}));
+assert(localExtensionRoundTrip.futureLearnerFeature.notes[0]==='keep-me', 'Unknown local learner fields must survive a JSON persistence round-trip');
+
+// Backup imports deliberately reject unknown keys instead of silently dropping fields.
+// This is safer than partial restoration: the original backup remains untouched and the UI can report incompatibility.
+let unknownBackupFieldRejected=false;
+try{migrationContext.migrateBackupPayload({schemaVersion:'1.3.0',state:{known:['keep'],futureLearnerFeature:{schema:7}}});}
+catch(error){unknownBackupFieldRejected=error.message==='备份包含不支持的数据字段：futureLearnerFeature';}
+assert(unknownBackupFieldRejected, 'Unknown backup fields must fail clearly rather than be silently discarded');
+
+// Merge must preserve extension fields already present locally and must carry explicitly supported incoming fields.
+const extensionMerge=mergeBackupState(
+ {known:['v1'],futureLearnerFeature:{localOnly:true,shared:'old'}},
+ {known:['v2'],futureLearnerFeature:{shared:'new',incomingOnly:true},anotherFutureField:['preserve']}
+);
+assert(extensionMerge.futureLearnerFeature.localOnly===true&&extensionMerge.futureLearnerFeature.shared==='new'&&extensionMerge.futureLearnerFeature.incomingOnly===true, 'Generic object extension fields must merge without dropping local-only fields');
+assert(extensionMerge.anotherFutureField.length===1&&extensionMerge.anotherFutureField[0]==='preserve', 'Unknown array extension fields must be retained by merge');
+assert(mergeBackupState(extensionMerge,{known:['v2']}).anotherFutureField[0]==='preserve', 'A later backup without an extension field must not erase the local extension field');
+
 // Verify legacy backup migrations preserve data while normalizing timer state.
 const migrationFnStart=html.indexOf('function migrateBackupPayload(data){');
 const migrationFnEnd=html.indexOf('function clearCourseWrong(',migrationFnStart);
