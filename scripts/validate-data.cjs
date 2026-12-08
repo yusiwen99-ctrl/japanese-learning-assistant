@@ -720,6 +720,31 @@ vm.runInNewContext(html.slice(pendingCountStart,pendingCountEnd),countContext);
 assert(countContext.countPendingWrongAnswers()===5,'Pending wrong-answer count must include all active review queues and exclude legacy/reviewed records');
 assert(html.includes('let n=state.known.length,w=countPendingWrongAnswers()'),'Homepage pending count must use the unified reviewable count');
 assert(html.includes("summary.textContent='全部模块待复习错题：'+countPendingWrongAnswers()+' 道'"),'Course progress summary must use the unified reviewable count');
+
+const wrongReviewStart=html.indexOf('function renderWrongReview(){');
+const wrongReviewEnd=html.indexOf('function renderListeningHome(){',wrongReviewStart);
+assert(wrongReviewStart>=0&&wrongReviewEnd>wrongReviewStart,'Unified wrong-answer review renderer is missing');
+const reviewHost={children:[],innerHTML:'',append(...items){this.children.push(...items);}};
+const makeReviewNode=()=>({children:[],style:{},append(...items){this.children.push(...items);}});
+const reviewState={courseWrong:{a:{question:'Course Q',selected:'A',answer:'B',why:'reason'},b:{question:'Course Q2',selected:'A',answer:'C'}},industryWrong:[{id:'i1',question:'Industry Q',selected:'A',answer:'B',reviewed:false},{id:'i2',question:'Reviewed Q',selected:'B',answer:'B',reviewed:true}],industryKnowledgeWrong:[{id:'k1',q:'Knowledge Q',selected:'A',answer:'C',why:'why',reviewed:false},{id:'k2',q:'Done Q',reviewed:true}]};
+let reviewSaveCalls=0;
+const reviewContext={state:reviewState,$:()=>reviewHost,document:{createElement:makeReviewNode},save:()=>{reviewSaveCalls++;}};
+vm.runInNewContext(html.slice(wrongReviewStart,wrongReviewEnd),reviewContext);
+reviewContext.renderWrongReview();
+assert(reviewHost.children.length===6,'Wrong-answer review must render exactly the same five pending entries counted by the unified helper');
+assert(reviewHost.children[0].textContent==='共 5 道待复习错题，包含课程、模拟考试和食品制造业专项练习。','Wrong-answer review heading must report the exact rendered pending-entry count');
+const industryCard=reviewHost.children[2],markReviewedButton=industryCard.children[industryCard.children.length-1];
+markReviewedButton.onclick();
+assert(reviewState.industryWrong[0].reviewed===true&&reviewSaveCalls===1,'Marking an industry mistake reviewed must persist the review state');
+reviewContext.renderWrongReview();
+assert(reviewHost.children[0].textContent==='共 4 道待复习错题，包含课程、模拟考试和食品制造业专项练习。','Wrong-answer review count must decrease immediately after marking an item reviewed');
+const industryProgressStart=html.indexOf('function renderIndustryProgress(){');
+const industryProgressEnd=html.indexOf('function go(page)',industryProgressStart);
+assert(industryProgressStart>=0&&industryProgressEnd>industryProgressStart,'Industry progress renderer is missing');
+const industryProgressSource=html.slice(industryProgressStart,industryProgressEnd);
+for(const collection of ['industryKnowledgeSessions','industrySafetySessions','industryQuizSessions','industryLanguageSessions','industryRoleplaySessions','industryExamSessions','listeningSessions','industryListeningSessions']){
+ assert(industryProgressSource.includes('state.'+collection+'||[]'),'Industry learning report must include '+collection);
+}
 // Every completion handler must use the atomic commit helper; duplicate guards remain separately verified above.
 const atomicCompletionCollections={
   mockExam:'examSessions',
