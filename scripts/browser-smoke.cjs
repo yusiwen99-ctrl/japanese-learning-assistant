@@ -39,6 +39,7 @@ function assert(condition, message) {
       await page.locator(`#${pageName}`).waitFor({ state: 'visible' });
     }
 
+    await page.locator('.tabs button[data-page="courses"]').click();
     await page.locator('#lessonList .lesson').first().click();
     await page.locator('#modal').waitFor({ state: 'visible' });
     await page.locator('#modal button', { hasText: '关闭' }).click();
