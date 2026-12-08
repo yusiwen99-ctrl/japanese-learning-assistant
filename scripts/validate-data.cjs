@@ -321,6 +321,11 @@ for (const marker of [
   assert(html.includes(marker), 'Missing resumable practice wiring: ' + marker);
 }
 
+// MediaRecorder runtime-error regression checks: always release tracks and avoid saving a failed recording.
+for (const marker of ["let recordingFailed=false","recorder.onerror=e=>{recordingFailed=true","if(recordingFailed){","本次录音未保存。请检查麦克风权限或浏览器状态后重试。","recordingStream.getTracks().forEach(t=>t.stop())"]) {
+  assert(html.includes(marker), 'Missing recording failure safeguard: ' + marker);
+}
+
 // Responsive and mobile accessibility regression checks.
 for (const marker of ["<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">","@media(max-width:560px)","@media(max-width:420px)","@media(max-width:380px)","@media(prefers-reduced-motion:reduce)","calc(9px + env(safe-area-inset-bottom))"]) {
   assert(html.includes(marker), 'Missing mobile layout/accessibility safeguard: ' + marker);
