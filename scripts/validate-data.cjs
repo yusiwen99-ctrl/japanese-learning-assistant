@@ -679,8 +679,8 @@ assert(html.includes("clearCourseWrong('n5-l09-q'+karaIndex)"), 'Correct answers
 assert(html.includes("if(x.kind==='course')clearCourseWrong(x.key);"), 'Marking a course wrong answer reviewed must record deletion tombstones');
 
 // Cross-browser merge invariants: preserve independent keys and never regress a reviewed wrong-answer record.
-assert(html.includes('const combined={...previous,...item};'), 'Duplicate records with the same stable signature must merge their fields');
-assert(html.includes('combined.reviewed=previous.reviewed===true||item.reviewed===true;'), 'A reviewed wrong-answer flag must remain reviewed when merging an older unreviewed copy');
+assert(html.includes("const combined=(key==='industryWrong'||key==='industryKnowledgeWrong')&&hasTimestamp?{...(incomingIsNewer?previous:item),...latest}:{...previous,...item};"), 'Timestamped industry mistakes use the newest record while other duplicate records still merge their fields');
+assert(html.includes('combined.reviewed=hasTimestamp?latest.reviewed===true:previous.reviewed===true||item.reviewed===true;'), 'Timestamped review state follows the newest mistake while legacy review flags remain sticky');
 assert(html.includes('merged[key]={...(a||{}),...b};'), 'Keyed learning maps must preserve keys that exist only in the current browser');
 assert(html.includes('const currentTime=Date.parse(a?.updatedAt||\'\');const incomingTime=Date.parse(b.updatedAt||\'\');'), 'Active practice conflict resolution must compare saved timestamps');
 assert(html.includes('merged.timer={...(merged.timer||{}),active:false,startedAt:null,lastActivity:0};'), 'Merged backups must always leave the study timer paused');
