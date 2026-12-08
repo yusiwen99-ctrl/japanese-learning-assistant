@@ -385,6 +385,16 @@ assert(html.includes("if(state.activePractice!==null){try{validateBackupState({a
 assert(html.includes("const latest=incomingIsNewer?item:previous;const combined=(key==='industryWrong'||key==='industryKnowledgeWrong')&&hasTimestamp?{...(incomingIsNewer?previous:item),...latest}:{...previous,...item};"), 'Backup merge must apply the newest timestamped industry mistake while preserving generic record merging');
 
 assert(html.includes("(!Number.isFinite(incomingTime)||currentTime>incomingTime)"), 'Backup merge must preserve newer in-progress practice when an older backup has no timestamp');
+assert(html.includes("if(key==='courseResults'){const combined={...(a||{})}"),'Course results must use timestamp-aware merging');
+const courseResultMerge=mergeBackupState(
+ {courseResults:{'n5-l09':{score:8,total:10,percentage:80,completedAt:'2026-12-08T12:00:00.000Z'},'n5-l08':{score:5,total:8,completedAt:'2026-12-08T10:00:00.000Z'}}},
+ {courseResults:{'n5-l09':{score:3,total:10,percentage:30,completedAt:'2026-12-08T09:00:00.000Z'},'n5-l08':{score:8,total:8,completedAt:'2026-12-08T11:00:00.000Z'},'n5-l07':{score:7,total:7,completedAt:'2026-12-08T08:00:00.000Z'}}}
+);
+assert(courseResultMerge.courseResults['n5-l09'].score===8,'An older backup must not overwrite a newer course result');
+assert(courseResultMerge.courseResults['n5-l08'].score===8,'A newer backup course result must replace an older local result');
+assert(courseResultMerge.courseResults['n5-l07'].score===7,'A course result missing locally must be preserved from backup');
+const legacyCourseResultMerge=mergeBackupState({courseResults:{'n5-l09':{score:9,total:10}}},{courseResults:{'n5-l09':{score:2,total:10,completedAt:'2026-12-08T09:00:00.000Z'}}});
+assert(legacyCourseResultMerge.courseResults['n5-l09'].score===9,'A timestamped backup must not overwrite a legacy local course result with no completion timestamp');
 // Execute the actual browser merge function against repeat-import and cross-browser migration fixtures.
 const mergeStart = html.indexOf('function mergeBackupState(');
 const mergeEnd = html.indexOf('return merged;}', mergeStart) + 'return merged;}'.length;
