@@ -524,14 +524,16 @@ async function startShadowRecording(){
   if(sessionToken!==shadowSessionToken||activePage!=='shadowing'){acquiredStream.getTracks().forEach(t=>t.stop());return;}
   shadowStream=acquiredStream;
   const options=MediaRecorder.isTypeSupported('audio/mp4')?{mimeType:'audio/mp4'}:(MediaRecorder.isTypeSupported('audio/webm;codecs=opus')?{mimeType:'audio/webm;codecs=opus'}:{});
-  const recordingStream=acquiredStream,recordingChunks=[];
+  const recordingStream=acquiredStream,recordingChunks=[];let recordingFailed=false;
   const recorder=new MediaRecorder(recordingStream,options);shadowRecorder=recorder;shadowChunks=recordingChunks;
   recorder.ondataavailable=e=>{if(e.data&&e.data.size)recordingChunks.push(e.data);};
+  recorder.onerror=e=>{recordingFailed=true;console.warn('跟读录音发生错误',e.error||e);};
   recorder.onstop=()=>{
    recordingStream.getTracks().forEach(t=>t.stop());
    if(shadowStream===recordingStream)shadowStream=null;
    if(shadowRecorder===recorder)shadowRecorder=null;
    if(sessionToken!==shadowSessionToken||activePage!=='shadowing')return;
+   if(recordingFailed){$('recordStart').disabled=false;$('recordStop').disabled=true;$('recordStatus').textContent='录音过程中发生错误，本次录音未保存。请检查麦克风权限或浏览器状态后重试。';return;}
    shadowBlob=new Blob(recordingChunks,{type:recorder.mimeType||'audio/webm'});
    if(shadowUrl)URL.revokeObjectURL(shadowUrl);
    shadowUrl=URL.createObjectURL(shadowBlob);
