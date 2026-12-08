@@ -703,6 +703,8 @@ assert(timerFixture.state.sessions.length===2,'A study interval crossing midnigh
 assert(timerFixture.state.sessions[0].date==='2026-12-08'&&timerFixture.state.sessions[0].seconds===30,'The pre-midnight study segment must be assigned to the correct local day');
 assert(timerFixture.state.sessions[1].date==='2026-12-09'&&timerFixture.state.sessions[1].seconds===45,'The post-midnight study segment must be assigned to the next local day');
 const beforeTimerRecords=timerFixture.state.sessions.length;
+timerFixture.appendStudyInterval(timerStart,timerEnd);
+assert(timerFixture.state.sessions.length===beforeTimerRecords,'Repeated recovery of the same saved timer interval must not duplicate its session records');
 timerFixture.appendStudyInterval(timerEnd,timerStart);
 assert(timerFixture.state.sessions.length===beforeTimerRecords,'Invalid or reversed timer intervals must not create study records');
 console.log('Validated study timer reload recovery and local-midnight session splitting.');
