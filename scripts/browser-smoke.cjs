@@ -1128,15 +1128,16 @@ function assert(condition, message) {
     // An interrupted study timer must be closed at the last recorded activity and not counted twice after reload.
     const timerRecoveryContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
     await timerRecoveryContext.addInitScript(() => {
-      if (sessionStorage.getItem('__kotonohaTimerSeeded') === '1') return;
-      sessionStorage.setItem('__kotonohaTimerSeeded', '1');
-      const now = Date.now();
-      const initial = {
-        known: [],
-        sessions: [],
-        timer: { active: true, startedAt: now - 60000, lastActivity: now - 15000 }
-      };
-      localStorage.setItem('jpStudyApp_v1', JSON.stringify(initial));
+      if (sessionStorage.getItem('__kotonohaTimerSeeded') !== '1') {
+        sessionStorage.setItem('__kotonohaTimerSeeded', '1');
+        const now = Date.now();
+        const initial = {
+          known: [],
+          sessions: [],
+          timer: { active: true, startedAt: now - 60000, lastActivity: now - 15000 }
+        };
+        localStorage.setItem('jpStudyApp_v1', JSON.stringify(initial));
+      }
     });
     const timerRecoveryPage = await timerRecoveryContext.newPage();
     const timerRecoveryErrors = [];
