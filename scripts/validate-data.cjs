@@ -280,7 +280,7 @@ for (const marker of [
   "module:'industryLanguage'",
   'resumeIndustryLanguageSafety()',
   'nextIndustryLanguageSafety()',
-  'answerIndustryLanguageSafety(state.activePractice.selected,true)'
+  'answerIndustryLanguageSafety(state.activePractice.selected,true)',
   'resumeIndustryKnowledgeExam()',
   'nextIndustryKnowledgeQuestion()',
   'answerIndustryKnowledge(state.activePractice.selected,true)',
