@@ -17,13 +17,16 @@ const appJs = fs.readFileSync('assets/app.js', 'utf8');
 const storageJs = fs.readFileSync('assets/storage.js', 'utf8');
 const backupJs = fs.readFileSync('assets/backup.js', 'utf8');
 const progressJs = fs.readFileSync('assets/progress.js', 'utf8');
+const timerJs = fs.readFileSync('assets/timer.js', 'utf8');
 const appCss = fs.readFileSync('assets/app.css', 'utf8');
-const html = markup + '\n' + storageJs + '\n' + backupJs + '\n' + progressJs + '\n' + appJs + '\n' + appCss;
+const html = markup + '\n' + storageJs + '\n' + backupJs + '\n' + progressJs + '\n' + timerJs + '\n' + appJs + '\n' + appCss;
 
 assert(Array.isArray(vocabulary), 'vocabulary.json must contain an array');
 assert(Array.isArray(curriculum), 'curriculum_n5.json must contain an array');
 
-assert(markup.includes('<script src="./assets/storage.js"></script><script src="./assets/backup.js"></script><script src="./assets/progress.js"></script><script src="./assets/app.js"></script>'), 'Storage, backup, and progress services must load before the classic application script');
+assert(markup.includes('<script src="./assets/storage.js"></script><script src="./assets/backup.js"></script><script src="./assets/progress.js"></script><script src="./assets/timer.js"></script><script src="./assets/app.js"></script>'), 'Storage, backup, progress, and timer services must load before the classic application script');
+assert(timerJs.includes('function appendStudyInterval(startAt,endAt)') && timerJs.includes('function pauseTimer(reason)'), 'Study-time accounting and timer controls must live in the timer service');
+assert(!appJs.includes('function appendStudyInterval(startAt,endAt)') && !appJs.includes('function pauseTimer(reason)'), 'Application code must not duplicate extracted timer behavior');
 assert(backupJs.includes('function migrateBackupPayload(data)') && backupJs.includes('function mergeBackupState(current,incoming)'), 'Backup migration and merge policies must live in the extracted backup service');
 assert(!appJs.includes('function migrateBackupPayload(data)') && !appJs.includes('function mergeBackupState(current,incoming)'), 'Application code must not duplicate the extracted backup service');
 assert(progressJs.includes('function persistPracticeCompletion(module,collection,record)') && !appJs.includes('function persistPracticeCompletion(module,collection,record)'), 'Atomic practice completion must live in the extracted progress service');
@@ -1170,3 +1173,30 @@ for(const [module,resumeFn,page,renderFn] of resumeCases){
 console.log('Phase 4 runtime checks passed: all nine practice modules restore their saved page, question, and score.');
 
 
+
+
+// Timer service runtime regression fixtures: midnight splitting, deduplication, controls, and display formatting.
+const timerElements={toggleTimer:{textContent:''},timerState:{textContent:''}};
+const timerState={sessions:[],timer:{active:false,startedAt:null,lastActivity:0}};
+let timerSaveCount=0;
+const timerRuntime={
+ state:timerState,
+ today(){return '2026-12-09';},
+ $(id){return timerElements[id];},
+ save(){timerSaveCount++;return true;}
+};
+vm.runInNewContext(timerJs,timerRuntime);
+const midnightStart=new Date(2026,11,8,23,59,58).getTime();
+const midnightEnd=new Date(2026,11,9,0,0,3).getTime();
+timerRuntime.appendStudyInterval(midnightStart,midnightEnd);
+assert(timerState.sessions.length===2,'Study intervals crossing midnight must split into two daily records');
+assert(timerState.sessions[0].seconds===2&&timerState.sessions[1].seconds===3,'Midnight-split study records must preserve exact whole-second durations');
+assert(timerState.sessions[0].date==='2026-12-08'&&timerState.sessions[1].date==='2026-12-09','Midnight-split records must use the local calendar date for each segment');
+timerRuntime.appendStudyInterval(midnightStart,midnightEnd);
+assert(timerState.sessions.length===2,'Repeated interval recovery must not duplicate an existing session id');
+assert(timerRuntime.fmt(3661)==='01:01:01','Timer display formatting must preserve hours, minutes, and seconds');
+timerRuntime.startTimer();
+assert(timerState.timer.active===true&&timerElements.toggleTimer.textContent==='结束学习'&&timerSaveCount===1,'Starting the timer must update state, controls, and persistence');
+timerRuntime.pauseTimer('idle');
+assert(timerState.timer.active===false&&timerState.timer.startedAt===null&&timerElements.timerState.textContent==='已暂停'&&timerSaveCount===2,'Pausing the timer must clear the active start and persist the paused state');
+console.log('Validated timer service runtime behavior: midnight splitting, idempotent intervals, timer controls, and formatting.');
