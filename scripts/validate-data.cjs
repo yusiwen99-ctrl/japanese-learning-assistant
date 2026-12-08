@@ -426,7 +426,7 @@ for(const field of ['lessonStatusUpdatedAt','courseWrongTombstones']){
 for(const field of ['wrong','lessonStatus','lessonStatusUpdatedAt','courseResults','courseWrong','courseWrongTombstones']){
  for(const unsafeKey of ['__proto__','prototype','constructor']){
   const hostile=JSON.parse('{"'+field+'":{"'+unsafeKey+'":"2026-12-08T08:00:00.000Z"}}');
-  let rejected=false;try{validationContext.validateBackupState(hostile[field]);}catch(e){rejected=true;}
+  let rejected=false;try{validationContext.validateBackupState(hostile);}catch(e){rejected=true;}
   assert(rejected,'Unsafe object key '+unsafeKey+' must be rejected in '+field);
  }
 }
