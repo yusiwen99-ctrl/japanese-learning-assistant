@@ -692,7 +692,7 @@ assert(html.includes('if(recoverTimerOnBoot)pauseTimer(\'idle\');'), 'A timer le
 assert(html.includes('Math.max(startedAt,lastActivity)'), 'Idle recovery must never record time before the last observed activity');
 assert(html.includes('Math.max(state.timer.startedAt,midnight)'), 'The live daily timer must count only time elapsed since local midnight');
 const timerHelperStart=html.indexOf('function studyDateKey(timestamp){');
-const timerHelperEnd=html.indexOf('\\nfunction secondsToday()',timerHelperStart);
+const timerHelperEnd=html.indexOf('function secondsToday()',timerHelperStart);
 assert(timerHelperStart>=0&&timerHelperEnd>timerHelperStart,'Study timer date-splitting helpers must be present');
 const timerFixture={state:{sessions:[]}};
 vm.runInNewContext(html.slice(timerHelperStart,timerHelperEnd),timerFixture);
