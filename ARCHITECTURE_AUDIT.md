@@ -151,3 +151,12 @@ At branch head `eb4c256dddd7cb3f0869d9f628d55d59523ccc3b`:
 - Playwright Chromium browser smoke run `48112063534`: success.
 
 These are hosted CI results only. iPhone Safari/Chrome, microphone permissions, and lock-screen/background behavior remain unverified on physical devices. This review changed no runtime code and no learner data.
+
+### Startup corruption regression coverage — 2026-12-09
+
+- Extended `scripts/browser-smoke.cjs` with browser-level fixtures for three malformed persisted values: invalid JSON (`{`), an array (`[]`), and a JSON string primitive.
+- For each fixture, the browser test verifies that the storage warning is visible, the exact original localStorage value remains unchanged after page startup, and a normal vocabulary mastery interaction cannot overwrite the damaged source record.
+- Hosted CI for commit `151647b06685e1cf16915c3eefbc5a5b461bd377`:
+  - JavaScript syntax and curriculum/data validation run `48114325762`: success.
+  - Playwright Chromium browser smoke run `48114341808`: success.
+- This verifies the malformed-storage protection in the automated Chromium environment. It does not establish iPhone Safari/Chrome or physical-device storage behavior.
