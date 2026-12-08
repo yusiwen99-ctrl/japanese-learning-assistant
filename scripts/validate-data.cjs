@@ -686,3 +686,23 @@ assert(html.includes('const currentTime=Date.parse(a?.updatedAt||\'\');const inc
 assert(html.includes('merged.timer={...(merged.timer||{}),active:false,startedAt:null,lastActivity:0};'), 'Merged backups must always leave the study timer paused');
 assert(html.includes("const payload={schemaVersion:'1.2.0',exportedAt:new Date().toISOString(),app:'japanese-learning-assistant'"), 'Exports must carry the current schema version and application identity');
 assert(html.includes("if(!['1.0.0','1.1.0','1.2.0'].includes(sourceVersion))throw Error('备份版本暂不兼容');"), 'Backup migration must explicitly constrain supported schema versions');
+
+assert(html.includes('function studyDateKey(timestamp){'), 'Study sessions must use a stable local calendar date');
+assert(html.includes('if(recoverTimerOnBoot)pauseTimer(\'idle\');'), 'A timer left active by a reload must be closed on startup');
+assert(html.includes('Math.max(startedAt,lastActivity)'), 'Idle recovery must never record time before the last observed activity');
+assert(html.includes('Math.max(state.timer.startedAt,midnight)'), 'The live daily timer must count only time elapsed since local midnight');
+const timerHelperStart=html.indexOf('function studyDateKey(timestamp){');
+const timerHelperEnd=html.indexOf('\\nfunction secondsToday()',timerHelperStart);
+assert(timerHelperStart>=0&&timerHelperEnd>timerHelperStart,'Study timer date-splitting helpers must be present');
+const timerFixture={state:{sessions:[]}};
+vm.runInNewContext(html.slice(timerHelperStart,timerHelperEnd),timerFixture);
+const timerStart=new Date(2026,11,8,23,59,30).getTime();
+const timerEnd=new Date(2026,11,9,0,0,45).getTime();
+timerFixture.appendStudyInterval(timerStart,timerEnd);
+assert(timerFixture.state.sessions.length===2,'A study interval crossing midnight must be split into two daily records');
+assert(timerFixture.state.sessions[0].date==='2026-12-08'&&timerFixture.state.sessions[0].seconds===30,'The pre-midnight study segment must be assigned to the correct local day');
+assert(timerFixture.state.sessions[1].date==='2026-12-09'&&timerFixture.state.sessions[1].seconds===45,'The post-midnight study segment must be assigned to the next local day');
+const beforeTimerRecords=timerFixture.state.sessions.length;
+timerFixture.appendStudyInterval(timerEnd,timerStart);
+assert(timerFixture.state.sessions.length===beforeTimerRecords,'Invalid or reversed timer intervals must not create study records');
+console.log('Validated study timer reload recovery and local-midnight session splitting.');
