@@ -407,7 +407,7 @@ for(const version of ['1.0.0','1.1.0','1.2.0']){
  assert(migrated.state.timer.active===false&&migrated.state.timer.startedAt===null&&migrated.state.timer.lastActivity===0,'Migrated backup timers must always start paused');
 }
 const backupValidationStart=html.indexOf('function validateBackupState(incoming){');
-const backupValidationEnd=html.indexOf('function migrateBackupPayload(data){',backupValidationStart);
+const backupValidationEnd=html.indexOf('return true;}',backupValidationStart)+'return true;}'.length;
 const validationContext={Error,LISTENING_QUESTIONS:[],INDUSTRY_LISTENING:[],INDUSTRY_ROLEPLAY:[],INDUSTRY_SAFETY_QUESTIONS:[],INDUSTRY_QUESTIONS:[],INDUSTRY_PRACTICAL_QUESTIONS:[],INDUSTRY_KNOWLEDGE_QUESTIONS:[],INDUSTRY_LANGUAGE_SAFETY:[]};
 vm.runInNewContext(html.slice(backupValidationStart,backupValidationEnd),validationContext);
 assert(validationContext.validateBackupState({examSessions:[{date:'2026-12-08',score:8,total:10}]}),'Legacy session records without IDs must remain importable');
