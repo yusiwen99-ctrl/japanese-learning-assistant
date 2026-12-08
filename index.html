@@ -550,10 +550,20 @@ function syncShadowRecordingControls(){
 function renderShadowing(){syncShadowRecordingControls();updateShadowSentence();updateShadowMode();}
 function updateShadowSentence(){const x=SHADOW_LINES[shadowIndex];$('shadowSentenceLabel').textContent='第'+(shadowIndex+1)+'句 / 共'+SHADOW_LINES.length+'句';$('shadowJapanese').textContent=x.jp;$('shadowChinese').textContent=x.zh;}
 function updateShadowMode(){$('modeSentence').style.background=shadowMode==='sentence'?'#e5eee2':'';$('modeShadow').style.background=shadowMode==='shadow'?'#e5eee2':'';$('shadowModeDesc').textContent=shadowMode==='sentence'?'逐句模式：先播放一句标准音，再录制这一句。':'影子跟读：录音与标准音同步进行，请跟随播放即时朗读。';}
-function setShadowMode(mode){shadowMode=mode;updateShadowMode();}
+function shadowRecordingActive(){return Boolean(shadowRecorder&&shadowRecorder.state!=='inactive');}
+function prepareShadowSentenceChange(){
+ if(shadowRecordingActive()){$('recordStatus').textContent='请先停止当前录音，再切换句子。';return false;}
+ stopShadowPlayback();
+ if(shadowUrl){URL.revokeObjectURL(shadowUrl);shadowUrl=null;}
+ shadowBlob=null;shadowChunks=[];$('playUserRecording').disabled=true;
+ $('recordStatus').textContent='已切换句子，请重新录音。';
+ $('shadowTranscript').textContent='语音识别仅用于检查转写文字，不代表发音准确度。';
+ return true;
+}
+function setShadowMode(mode){if(shadowRecordingActive()){$('recordStatus').textContent='录音进行中，请先停止录音再切换跟读模式。';return;}shadowMode=mode;updateShadowMode();}
 function playShadowStandard(){speak(SHADOW_LINES[shadowIndex].jp);}
-function previousShadowSentence(){shadowIndex=Math.max(0,shadowIndex-1);updateShadowSentence();}
-function nextShadowSentence(){shadowIndex=Math.min(SHADOW_LINES.length-1,shadowIndex+1);updateShadowSentence();}
+function previousShadowSentence(){if(shadowIndex===0||!prepareShadowSentenceChange())return;shadowIndex--;updateShadowSentence();}
+function nextShadowSentence(){if(shadowIndex===SHADOW_LINES.length-1||!prepareShadowSentenceChange())return;shadowIndex++;updateShadowSentence();}
 async function startShadowRecording(){
  const sessionToken=++shadowSessionToken;
  if(!window.isSecureContext){$('recordStatus').textContent='录音需要安全连接。请通过 https:// 打开网站，不要使用本地文件地址。';return;}if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){$('recordStatus').textContent='当前浏览器不支持网页录音。请更新 Safari 或 Chrome，并确认使用 HTTPS。';return;}
@@ -568,7 +578,15 @@ async function startShadowRecording(){
   const recordingStream=acquiredStream,recordingChunks=[];let recordingFailed=false;
   const recorder=new MediaRecorder(recordingStream,options);createdRecorder=recorder;shadowRecorder=recorder;shadowChunks=recordingChunks;
   recorder.ondataavailable=e=>{if(e.data&&e.data.size)recordingChunks.push(e.data);};
-  recorder.onerror=e=>{recordingFailed=true;console.warn('跟读录音发生错误',e.error||e);};
+  recorder.onerror=e=>{
+    recordingFailed=true;console.warn('跟读录音发生错误',e.error||e);
+    if(recorder.state!=='inactive'){try{recorder.stop();}catch(stopError){
+     recordingStream.getTracks().forEach(t=>t.stop());
+     if(shadowStream===recordingStream)shadowStream=null;
+     if(shadowRecorder===recorder)shadowRecorder=null;
+     if(sessionToken===shadowSessionToken&&activePage==='shadowing'){$('recordStart').disabled=false;$('recordStop').disabled=true;$('recordStatus').textContent='录音发生错误，麦克风已释放，本次录音未保存。请重新尝试。';}
+    }}
+   };
   recorder.onstop=()=>{
    recordingStream.getTracks().forEach(t=>t.stop());
    if(shadowStream===recordingStream)shadowStream=null;
