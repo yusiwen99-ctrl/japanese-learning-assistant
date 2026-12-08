@@ -124,6 +124,13 @@ function assert(condition, message) {
       'Nonessential page animation was not disabled for reduced motion: ' + JSON.stringify(reducedMotionState));
     assert(reducedMotionState.buttonTransitionDuration.split(',').every(value => parseFloat(value) === 0),
       'Button transitions were not disabled for reduced motion: ' + JSON.stringify(reducedMotionState));
+    await reducedMotionPage.locator('.tabs button[data-page="courses"]').click();
+    await reducedMotionPage.locator('#lessonList .lesson').first().click();
+    await reducedMotionPage.locator('#modal').waitFor({ state: 'visible' });
+    await reducedMotionPage.locator('#modal button', { hasText: '关闭' }).click();
+    await reducedMotionPage.locator('#modal').waitFor({ state: 'hidden' });
+    assert(await reducedMotionPage.locator('main section.is-exiting').count() === 0,
+      'Reduced-motion navigation should not leave an exiting page');
     assert(reducedMotionErrors.length === 0, 'Reduced-motion browser runtime errors: ' + reducedMotionErrors.join(' | '));
     await reducedMotionContext.close();
 
@@ -132,10 +139,29 @@ function assert(condition, message) {
       await page.locator(`#${pageName}`).waitFor({ state: 'visible' });
     }
 
+    // Rapid navigation must settle on one page and never leave stale outgoing surfaces visible.
+    await page.locator('.tabs button[data-page="home"]').click();
+    await page.locator('.tabs button[data-page="courses"]').click();
+    await page.locator('.tabs button[data-page="vocab"]').click();
+    await page.locator('.tabs button[data-page="grammar"]').click();
+    await page.waitForTimeout(220);
+    const settledPages = await page.locator('main section:not(.hide)').evaluateAll(nodes => nodes.map(node => node.id));
+    assert(settledPages.length === 1 && settledPages[0] === 'grammar',
+      'Rapid page changes left stale sections visible: ' + JSON.stringify(settledPages));
+    assert(await page.locator('main section.is-exiting').count() === 0,
+      'A page remained in the exiting state after navigation settled');
+
     await page.locator('.tabs button[data-page="courses"]').click();
     await page.locator('#lessonList .lesson').first().click();
     await page.locator('#modal').waitFor({ state: 'visible' });
     await page.locator('#modal button', { hasText: '关闭' }).click();
+    // Reopening during the close animation must cancel the stale close timer.
+    await page.locator('#lessonList .lesson').nth(1).click();
+    await page.locator('#modal').waitFor({ state: 'visible' });
+    await page.waitForTimeout(220);
+    assert(await page.locator('#modal').isVisible(), 'A stale close timer hid a modal that had been reopened');
+    await page.locator('#modal button', { hasText: '关闭' }).click();
+    await page.locator('#modal').waitFor({ state: 'hidden' });
 
     await page.locator('.tabs button[data-page="vocab"]').click();
     assert(await page.locator('#wordList .word').count() > 0, 'Vocabulary list did not render');
