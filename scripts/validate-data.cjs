@@ -644,3 +644,19 @@ assert(html.includes('if(backupImportInProgress)return;'), 'Repeated import clic
 assert(html.includes('importButton.disabled=true;') && html.includes('importButton.disabled=false;'), 'Import button must be disabled during asynchronous file reading and restored afterwards');
 assert(html.includes('reader.onabort=()=>{finishImport();'), 'Aborted file reads must release the import lock without changing state');
 assert(html.includes('finally{finishImport();}'), 'All completed import paths, including cancellation and validation errors, must release the import lock');
+
+// Backup import must validate completely before touching current data, and persist before swapping in-memory state.
+const importHandler = html.slice(html.indexOf("$('import').onclick="), html.indexOf("\nrenderLessons();", html.indexOf("$('import').onclick="));
+assert(importHandler.indexOf('migrateBackupPayload(data);validateBackupState(backup.state);') >= 0, 'Backup import must migrate and validate the entire payload before merging');
+assert(importHandler.indexOf('const merged=mergeBackupState(state,backup.state);') < importHandler.indexOf('localStorage.setItem(KEY,JSON.stringify(merged));'), 'Backup merge must be prepared before writing');
+assert(importHandler.indexOf('localStorage.setItem(KEY,JSON.stringify(merged));') < importHandler.indexOf('state=merged;'), 'In-memory learning state must change only after storage write succeeds');
+assert(importHandler.includes('catch(writeError)') && importHandler.includes('当前页面的学习数据未更改'), 'Failed backup writes must preserve the current in-memory learning state');
+
+// A corrupt resumable exercise must be isolated: only the active-practice pointer is cleared.
+const salvageStart = html.indexOf('if(state.activePractice!==null){try{validateBackupState({activePractice:state.activePractice});');
+assert(salvageStart >= 0, 'Startup must validate resumable practice state');
+const salvage = html.slice(salvageStart, salvageStart + 700);
+assert(salvage.includes('state.activePractice=null;save();'), 'Corrupt resumable practice must be cleared without resetting the complete state');
+assert(salvage.includes('其他词汇、成绩和错题记录均予以保留'), 'Corrupt resumable practice recovery must explicitly preserve other learning records');
+assert(html.includes('function mergeBackupState(current,incoming)'), 'Backup import must merge rather than replace the existing learning state');
+assert(html.includes("if(key==='activePractice'){if(b&&typeof b==='object'&&!Array.isArray(b)){"), 'Active practice must be merged as an isolated resumable snapshot');
