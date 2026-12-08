@@ -762,7 +762,7 @@ function assert(condition, message) {
       const tracksBeforeFailure = await mediaPage.evaluate(() => window.__trackStops);
       await mediaPage.evaluate(value => { window.__recorderMode = value; }, mode);
       await mediaPage.locator('#recordStart').click();
-      await mediaPage.waitForFunction(() => document.querySelector('#recordStart') && !document.querySelector('#recordStart').disabled);
+      await mediaPage.waitForFunction(() => document.querySelector('#recordStart') && !document.querySelector('#recordStart').disabled && document.querySelector('#recordStatus').textContent.includes('麦克风可能正被其他应用占用'));
       assert((await mediaPage.locator('#recordStatus').textContent()).includes('无法启用麦克风'),
         'MediaRecorder ' + mode + ' failure did not show a recoverable error');
       assert(await mediaPage.locator('#recordStop').isDisabled(),
