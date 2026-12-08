@@ -309,6 +309,7 @@ for (const marker of [
   'nextIndustryRoleplay()',
   'answerIndustryListening(state.activePractice.selected,true)',
   'answerIndustryRoleplay(p.selected,true)',
+  'if(industryRoleAnswered){const p=state.activePractice;if(p?.module===\'industryRoleplay\'&&Number.isInteger(p.selected))answerIndustryRoleplay(p.selected,true);}',
   'answerIndustrySafety(state.activePractice.selected,true)',
   'answerIndustryQuestion(state.activePractice.selected,true)',
   'answerIndustryPractical(state.activePractice.selected,true)',
