@@ -110,6 +110,9 @@ function assert(condition, message) {
     await page.locator('#wrongReviewArea button', { hasText: '标记已复习' }).first().click();
     const pendingAfter = await page.locator('#wrongReviewArea button', { hasText: '标记已复习' }).count();
     assert(pendingAfter === pendingBefore - 1, 'Marking a wrong answer as reviewed did not update the review list');
+    const reviewedWrongCount = await page.evaluate(() =>
+      Object.keys(JSON.parse(localStorage.getItem('jpStudyApp_v1')).courseWrong || {}).length
+    );
 
     // Export the resulting learning state and import it into an isolated browser profile.
     await page.locator('.tabs button[data-page="home"]').click();
@@ -149,12 +152,12 @@ function assert(condition, message) {
     assert(importDialogs.some(message => message.includes('备份导入成功')), 'Backup import did not report success');
     const restored = await restorePage.evaluate(() => JSON.parse(localStorage.getItem('jpStudyApp_v1')));
     assert(restored.examSessions.length === 1, 'Imported backup did not restore exam history');
-    assert(Object.keys(restored.courseWrong || {}).length === examState.wrongCount, 'Imported backup did not restore course wrong answers');
+    assert(Object.keys(restored.courseWrong || {}).length === reviewedWrongCount, 'Imported backup did not restore the post-review course wrong-answer state');
     assert(restored.activePractice === null, 'Imported backup unexpectedly restored a completed practice checkpoint');
     await restoreContext.close();
 
     assert(pageErrors.length === 0, 'Browser runtime errors: ' + pageErrors.join(' | '));
-    console.log('Browser smoke test passed: navigation, course modal, vocabulary search/flashcard, grammar search, listening start/resume, industry, backup, and progress.');
+    console.log('Browser E2E passed: navigation, vocabulary, grammar, listening resume, industry, 15-question mock exam, score persistence, wrong-answer review, backup export and isolated-profile restore.');
   } finally {
     await browser.close();
     await new Promise(resolve => server.close(resolve));
