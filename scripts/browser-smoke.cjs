@@ -136,6 +136,22 @@ function assert(condition, message) {
     const lessonElevenModalText = await page.locator('#modalContent').innerText();
     assert(lessonElevenModalText.includes('N5 第11课｜许可与禁止') && await page.locator('#modalContent #foundationPractice button').count() === 1,
       'Unlocked N5 lesson 11 did not render its lesson content and practice entry');
+    await page.locator('#modalContent #foundationPractice button').click();
+    for (let i = 0; i < 3; i++) {
+      const answer = await page.evaluate(() => FOUNDATION_LESSONS['n5-l11'].questions[foundationIndex][2]);
+      await page.locator('#foundationChoices button').nth(answer).click();
+      await page.locator('#foundationFeedback button').click();
+    }
+    const lessonElevenProgress = await page.evaluate(() => JSON.parse(localStorage.getItem('jpStudyApp_v1')).lessonStatus);
+    assert(lessonElevenProgress['n5-l11'] === 'completed' && lessonElevenProgress['n5-l12'] === 'in_progress',
+      'Completing N5 lesson 11 did not unlock lesson 12');
+    await page.locator('#modal button', { hasText: '关闭' }).click();
+    const lessonTwelveCard = page.locator('#lessonList .lesson').filter({ hasText: '第12课' });
+    assert((await lessonTwelveCard.innerText()).includes('正在学习'), 'Unlocked N5 lesson 12 card did not show its active status');
+    await lessonTwelveCard.click();
+    const lessonTwelveModalText = await page.locator('#modalContent').innerText();
+    assert(lessonTwelveModalText.includes('N5 第12课｜ています的基本用法') && lessonTwelveModalText.includes('正在进行'),
+      'Unlocked N5 lesson 12 did not render its lesson content');
     await page.locator('#modal button', { hasText: '关闭' }).click();
 
     await page.locator('.tabs button[data-page="listening"]').click();
