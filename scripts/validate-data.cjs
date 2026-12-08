@@ -742,13 +742,13 @@ for(const [module,collection] of Object.entries(atomicCompletionCollections)){
 const completionCollections=[...new Set(Object.values(atomicCompletionCollections))];
 const migrationSource=html.slice(html.indexOf('function migrateBackupPayload(data){'),html.indexOf('function clearCourseWrong('));
 const migrationKeys=migrationSource.match(/const allowedKeys=\[([^\]]+)\]/)?.[1]||'';
-const completionValidationStart=html.indexOf('function validateBackupState(incoming){');
-const completionValidationEnd=html.indexOf('return true;}',completionValidationStart);
-const validationSource=html.slice(completionValidationStart,completionValidationEnd+'return true;}'.length);
-const validationKeys=validationSource.match(/const arrayKeys=\[([^\]]+)\]/)?.[1]||'';
+const resultCollectionValidationStart=html.indexOf('function validateBackupState(incoming){');
+const resultCollectionValidationEnd=html.indexOf('return true;}',resultCollectionValidationStart);
+const resultCollectionValidationSource=html.slice(resultCollectionValidationStart,resultCollectionValidationEnd+'return true;}'.length);
+const resultCollectionValidationKeys=resultCollectionValidationSource.match(/const arrayKeys=\[([^\]]+)\]/)?.[1]||'';
 for(const collection of completionCollections){
   assert(migrationKeys.includes("'"+collection+"'"),'Backup migration allowlist must include completed practice results: '+collection);
-  assert(validationKeys.includes("'"+collection+"'"),'Backup type validation must include completed practice results: '+collection);
+  assert(resultCollectionValidationKeys.includes("'"+collection+"'"),'Backup type validation must include completed practice results: '+collection);
 }
 const completionBackupState={};
 for(const collection of completionCollections){
