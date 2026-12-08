@@ -335,6 +335,7 @@ for (const marker of ["schemaVersion:'1.1.0'","app:'japanese-learning-assistant'
   assert(html.includes(marker), 'Missing backup import/export safeguard: ' + marker);
 }
 assert(html.includes("['__proto__','prototype','constructor'].includes(key)"), 'Backup merge must ignore prototype-polluting keys');
+assert(html.includes("if(key==='activePractice'){if(b&&typeof b==='object'&&!Array.isArray(b))merged[key]={...b};return;}"), 'Backup merge must preserve the current unfinished practice when the imported backup has no active practice');
 assert(html.includes('id="resumePracticeNotice"'), 'Homepage resume-practice notice is missing');
 assert(html.includes("'industryRoleplay'"), 'Roleplay resume module is missing from homepage recovery');
 assert(html.includes("'industrySafety'"), 'Food safety resume module is missing from homepage recovery');
