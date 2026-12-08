@@ -111,7 +111,8 @@ function assert(condition, message) {
     const lessonTenModalText = await page.locator('#modalContent').innerText();
     assert(lessonTenModalText.includes('第10课') && lessonTenModalText.includes('て形请求与动作连接'),
       'Newly unlocked N5 lesson 10 did not open its lesson content: ' + lessonTenModalText.slice(0, 350));
-    await page.locator('#modal button', { hasText: '开始本课练习' }).click();
+    assert(await page.locator('#modalContent #foundationPractice button').count() === 1, 'Unlocked lesson 10 practice start button was not rendered');
+    await page.locator('#modalContent #foundationPractice button').click();
     for (let i = 0; i < 3; i++) {
       const answer = await page.evaluate(() => FOUNDATION_LESSONS['n5-l10'].questions[foundationIndex][2]);
       await page.locator('#foundationChoices button').nth(answer).click();
