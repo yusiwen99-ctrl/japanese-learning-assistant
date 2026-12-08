@@ -878,12 +878,23 @@ assert(successfulCommit===true,'A successful completion save must commit');
 assert(completionFixture.state.activePractice===null,'A successful completion save must clear the resumable snapshot');
 assert(completionFixture.state.listeningSessions.length===2&&completionFixture.state.listeningSessions[1].id==='new','A successful completion save must retain exactly one result record');
 assert(vm.runInNewContext('noticeCount',completionFixture)===1,'Resume status should refresh only after a successful completion commit');
-const completionModules=['mockExam','industryRoleplay','industryListening','industryLanguage','industryKnowledge','industrySafety','industryQuiz','industryPractical','basicListening'];
-for(const module of completionModules){
+const completionRetryFlags={
+  mockExam:'examActive=true;',
+  basicListening:'listenActive=true;',
+  industryListening:'industryListenSaved=false;',
+  industryRoleplay:'industryRoleSaved=false;',
+  industryLanguage:'industryLangSaved=false;',
+  industryKnowledge:'industryKnowledgeSaved=false;',
+  industrySafety:'industrySafetySaved=false;',
+  industryQuiz:'industryQuizSaved=false;',
+  industryPractical:'industryPracticalSaved=false;'
+};
+for(const [module,retryFlag] of Object.entries(completionRetryFlags)){
   const call=html.indexOf("if(!persistPracticeCompletion('"+module+"'");
   assert(call>=0,'Missing atomic completion handling for '+module);
-  const guardedCompletion=html.slice(call,call+360);
+  const guardedCompletion=html.slice(call,call+420);
   assert(guardedCompletion.includes('return;'),'A failed completion save must stop the success UI and keep the exercise retryable: '+module);
+  assert(guardedCompletion.includes(retryFlag),'A failed completion save must reset its one-shot guard for retry: '+module);
 }
 console.log('Validated atomic practice completion and failed-save rollback.');
 console.log('Validated study timer reload recovery and local-midnight session splitting.');
