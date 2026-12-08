@@ -359,6 +359,26 @@ for (const [label, guard] of completionGuards) {
   assert(html.includes(guard), 'Missing duplicate-completion guard for ' + label);
 }
 
+// Unified wrong-answer review coverage for general and food-manufacturing practice.
+for (const marker of [
+  "function recordIndustryWrong(module,index,q,selected,choices,answerIndex)",
+  "const industry=(state.industryWrong||[]).filter(x=>!x.reviewed)",
+  "const knowledge=(state.industryKnowledgeWrong||[]).filter(x=>!x.reviewed)",
+  "industryWrong",
+  "recordIndustryWrong('industryRoleplay'",
+  "recordIndustryWrong('industryListening'",
+  "recordIndustryWrong('industryLanguage'",
+  "recordIndustryWrong('industrySafety'",
+  "recordIndustryWrong('industryQuiz'",
+  "recordIndustryWrong('industryPractical'",
+  "recordIndustryWrong('basicListening'",
+  "if(item)item.reviewed=true"
+]) {
+  assert(html.includes(marker), 'Missing unified wrong-answer review behavior: ' + marker);
+}
+assert(html.includes("(state.industryWrong||[]).filter(x=>!x.reviewed).length"), 'Homepage pending-review count omits industry practice mistakes');
+assert(html.includes("'industryWrong'"), 'Backup schema omits industry wrong-answer records');
+
 const questionBanks = [
   'ADJ_QUESTIONS', 'KARA_QUESTIONS',
   'INDUSTRY_KNOWLEDGE_QUESTIONS', 'INDUSTRY_SAFETY_QUESTIONS',
