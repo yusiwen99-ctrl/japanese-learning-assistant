@@ -51,7 +51,7 @@
 - 当前分支：`codex/upgrade-japanese-learning-assistant-2026-12-08`
 - 当前分支 HEAD：以 PR #1 当前 head 为准；阶段1代码与视觉测试基准：`29da53152810bca8b0e7a76e75cb36b9969ce408`。每次验收开始前重新核对完整 HEAD SHA。
 - PR #1：Open、Draft、未合并；目标分支为现有主分支。
-- 阶段1代码与视觉测试基准：`29da53152810bca8b0e7a76e75cb36b9969ce408`（应用代码基准）；本次规划文档同步提交：`a649c2fd7a3ca099b6f004c9fd5fac3e6ef36dc0`（其父提交为 `7f3b2f18c7cb1fda817b7897f7b7c18bb6af962d`，本次仅修改规划文档）。本次核对时分支 HEAD 与规划文档同步提交相同。阶段1代码基准与本次文档提交对应的 Push/PR JavaScript/数据校验及 Chromium Browser Smoke 均已通过；自动化通过不代表真机验收完成。
+- 阶段1代码与视觉测试基准：`29da53152810bca8b0e7a76e75cb36b9969ce408`（应用代码基准）；本次规划文档同步提交：`a649c2fd7a3ca099b6f004c9fd5fac3e6ef36dc0`（其父提交为 `7f3b2f18c7cb1fda817b7897f7b7c18bb6af962d`，本次仅修改规划文档）。该规划方向同步提交当时为分支 HEAD；其后的路线图事实记录更正提交及当前分支 HEAD，均以 PR #1 实时 head SHA 为准。阶段1代码基准与本次文档提交对应的 Push/PR JavaScript/数据校验及 Chromium Browser Smoke 均已通过；自动化通过不代表真机验收完成。
 - 当前自动化覆盖课程、词汇、语法、听力、跟读、考试、错题、食品制造业练习、录音生命周期、计时、备份导入导出与恢复。
 - 视觉检查覆盖 11 个主要页面；移动端 320/375/390/430 CSS px、768px 平板双列、900px 三列临界宽度可读性、899px 回落双列、1024px 桌面三列布局均有 Chromium 自动化检查；触控模拟覆盖导航、课程弹窗、闪卡、输入框和滚动。
 - 自动化结果仅代表 GitHub Actions / Chromium 环境，不代表 iPhone Safari 或 iPhone Chrome 真机验收；真实设备验收仍未完成。
