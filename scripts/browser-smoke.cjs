@@ -375,6 +375,43 @@ function assert(condition, message) {
     assert(Object.keys(restored.courseWrong || {}).length === reviewedWrongCount, 'Imported backup did not restore the post-review course wrong-answer state');
     assert(restored.activePractice === null, 'Imported backup unexpectedly restored a completed practice checkpoint');
 
+    // Re-import the identical backup and verify that session IDs make the merge idempotent.
+    const beforeDuplicateImport = await restorePage.evaluate(() => {
+      const saved = JSON.parse(localStorage.getItem('jpStudyApp_v1'));
+      return {
+        exams: saved.examSessions.length,
+        quizzes: saved.industryQuizSessions.length,
+        listening: saved.industryListeningSessions.length,
+        roleplay: saved.industryRoleplaySessions.length,
+        knowledge: saved.industryKnowledgeSessions.length,
+        safety: saved.industrySafetySessions.length,
+        practical: saved.industryExamSessions.length
+      };
+    });
+    await restorePage.locator('#importFile').setInputFiles({
+      name: 'kotonoha-test-backup-duplicate.json',
+      mimeType: 'application/json',
+      buffer: backupBuffer
+    });
+    await restorePage.locator('#import').click();
+    await restorePage.waitForFunction(() => !document.querySelector('#import').disabled);
+    assert(importDialogs.filter(message => message.includes('备份导入成功')).length >= 2,
+      'Repeated import of the same backup did not complete successfully');
+    const afterDuplicateImport = await restorePage.evaluate(() => {
+      const saved = JSON.parse(localStorage.getItem('jpStudyApp_v1'));
+      return {
+        exams: saved.examSessions.length,
+        quizzes: saved.industryQuizSessions.length,
+        listening: saved.industryListeningSessions.length,
+        roleplay: saved.industryRoleplaySessions.length,
+        knowledge: saved.industryKnowledgeSessions.length,
+        safety: saved.industrySafetySessions.length,
+        practical: saved.industryExamSessions.length
+      };
+    });
+    assert(JSON.stringify(afterDuplicateImport) === JSON.stringify(beforeDuplicateImport),
+      'Repeated import duplicated one or more practice sessions');
+
     // Reject an unsafe backup without mutating the already-restored learning state.
     const beforeRejectedImport = await restorePage.evaluate(() => localStorage.getItem('jpStudyApp_v1'));
     const dialogCountBeforeReject = importDialogs.length;
