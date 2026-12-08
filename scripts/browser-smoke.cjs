@@ -499,6 +499,56 @@ function assert(condition, message) {
       'Legacy backup migration did not initialize lesson status timestamps');
     await legacyContext.close();
 
+    // Simulate a browser storage quota failure during backup import and verify atomic rollback.
+    const writeFailureContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    await writeFailureContext.addInitScript(() => {
+      window.__failStudyStorageWrite = false;
+      const originalSetItem = Storage.prototype.setItem;
+      Storage.prototype.setItem = function(key, value) {
+        if (window.__failStudyStorageWrite && key === 'jpStudyApp_v1') {
+          throw new DOMException('Simulated storage quota exceeded', 'QuotaExceededError');
+        }
+        return originalSetItem.call(this, key, value);
+      };
+    });
+    const writeFailurePage = await writeFailureContext.newPage();
+    writeFailurePage.on('pageerror', error => pageErrors.push(error.message));
+    await writeFailurePage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
+    await writeFailurePage.locator('.tabs button[data-page="vocab"]').click();
+    await writeFailurePage.locator('#flashcardKnown').click();
+    const beforeWriteFailure = await writeFailurePage.evaluate(() => ({
+      state: JSON.stringify(state),
+      raw: localStorage.getItem('jpStudyApp_v1')
+    }));
+    await writeFailurePage.locator('.tabs button[data-page="home"]').click();
+    await writeFailurePage.locator('.tile', { hasText: '数据备份' }).click();
+    const writeFailureDialogs = [];
+    writeFailurePage.on('dialog', async dialog => {
+      writeFailureDialogs.push(dialog.message());
+      await dialog.accept();
+    });
+    await writeFailurePage.evaluate(() => { window.__failStudyStorageWrite = true; });
+    await writeFailurePage.locator('#importFile').setInputFiles({
+      name: 'kotonoha-storage-quota-test.json',
+      mimeType: 'application/json',
+      buffer: backupBuffer
+    });
+    await writeFailurePage.locator('#import').click();
+    await writeFailurePage.waitForFunction(() => !document.querySelector('#import').disabled);
+    assert(writeFailureDialogs.some(message => message.includes('备份导入失败') && message.includes('当前学习数据未更改')),
+      'Storage write failure did not report that the current learning data was preserved');
+    const afterWriteFailure = await writeFailurePage.evaluate(() => ({
+      state: JSON.stringify(state),
+      raw: localStorage.getItem('jpStudyApp_v1')
+    }));
+    assert(afterWriteFailure.state === beforeWriteFailure.state,
+      'Storage write failure changed in-memory learning state before persistence succeeded');
+    assert(afterWriteFailure.raw === beforeWriteFailure.raw,
+      'Storage write failure changed the existing localStorage backup');
+    assert(await writeFailurePage.locator('#import').isEnabled(),
+      'Import button remained disabled after a storage write failure');
+    await writeFailureContext.close();
+
     // Exercise the vocabulary mastery state and progress summary across a reload.
     const vocabContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
     const vocabPage = await vocabContext.newPage();
