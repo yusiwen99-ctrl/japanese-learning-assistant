@@ -525,6 +525,53 @@ function assert(condition, message) {
     assert(await cancelPage.locator('#import').isEnabled(),
       'Import button remained disabled after cancelling backup import');
     await cancelContext.close();
+
+    // Simulate FileReader read errors and aborts; neither path may mutate data or retain the import lock.
+    const fileReadContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    await fileReadContext.addInitScript(() => {
+      window.__fileReaderTestMode = '';
+      const nativeReadAsText = FileReader.prototype.readAsText;
+      FileReader.prototype.readAsText = function(...args) {
+        const mode = window.__fileReaderTestMode;
+        if (mode === 'error' || mode === 'abort') {
+          queueMicrotask(() => this.dispatchEvent(new Event(mode)));
+          return;
+        }
+        return nativeReadAsText.apply(this, args);
+      };
+    });
+    const fileReadPage = await fileReadContext.newPage();
+    fileReadPage.on('pageerror', error => pageErrors.push(error.message));
+    const fileReadDialogs = [];
+    fileReadPage.on('dialog', async dialog => {
+      fileReadDialogs.push(dialog.message());
+      await dialog.accept();
+    });
+    await fileReadPage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
+    await fileReadPage.locator('.tabs button[data-page="home"]').click();
+    await fileReadPage.locator('.tile', { hasText: '数据备份' }).click();
+    for (const mode of ['error', 'abort']) {
+      const beforeFileReadFailure = await fileReadPage.evaluate(() => localStorage.getItem('jpStudyApp_v1'));
+      const priorDialogCount = fileReadDialogs.length;
+      await fileReadPage.evaluate(value => { window.__fileReaderTestMode = value; }, mode);
+      await fileReadPage.locator('#importFile').setInputFiles({
+        name: 'kotonoha-file-reader-' + mode + '.json',
+        mimeType: 'application/json',
+        buffer: backupBuffer
+      });
+      await fileReadPage.locator('#import').click();
+      await fileReadPage.waitForFunction(() => !document.querySelector('#import').disabled);
+      assert(fileReadDialogs.length > priorDialogCount,
+        'FileReader ' + mode + ' did not show recovery feedback');
+      const expectedReadMessage = mode === 'error' ? '文件读取失败' : '文件读取已取消';
+      assert(fileReadDialogs.at(-1).includes(expectedReadMessage),
+        'FileReader ' + mode + ' did not show the expected recovery message');
+      assert(await fileReadPage.evaluate(() => localStorage.getItem('jpStudyApp_v1')) === beforeFileReadFailure,
+        'FileReader ' + mode + ' changed existing learning data');
+      assert(await fileReadPage.locator('#import').isEnabled(),
+        'FileReader ' + mode + ' left the import button disabled');
+    }
+    await fileReadContext.close();
     await restoreContext.close();
 
     // Import a legacy 1.0.0 backup and verify safe defaults are supplied.
