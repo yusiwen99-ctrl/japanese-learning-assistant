@@ -524,7 +524,8 @@ async function startShadowRecording(){
   acquiredStream=await navigator.mediaDevices.getUserMedia({audio:true});
   if(sessionToken!==shadowSessionToken||activePage!=='shadowing'){acquiredStream.getTracks().forEach(t=>t.stop());return;}
   shadowStream=acquiredStream;
-  const options=MediaRecorder.isTypeSupported('audio/mp4')?{mimeType:'audio/mp4'}:(MediaRecorder.isTypeSupported('audio/webm;codecs=opus')?{mimeType:'audio/webm;codecs=opus'}:{});
+  const supportsRecorderType=typeof MediaRecorder.isTypeSupported==='function';
+  const options=supportsRecorderType&&MediaRecorder.isTypeSupported('audio/mp4')?{mimeType:'audio/mp4'}:(supportsRecorderType&&MediaRecorder.isTypeSupported('audio/webm;codecs=opus')?{mimeType:'audio/webm;codecs=opus'}:{});
   const recordingStream=acquiredStream,recordingChunks=[];let recordingFailed=false;
   const recorder=new MediaRecorder(recordingStream,options);shadowRecorder=recorder;shadowChunks=recordingChunks;
   recorder.ondataavailable=e=>{if(e.data&&e.data.size)recordingChunks.push(e.data);};
@@ -535,7 +536,8 @@ async function startShadowRecording(){
    if(shadowRecorder===recorder)shadowRecorder=null;
    if(sessionToken!==shadowSessionToken||activePage!=='shadowing')return;
    if(recordingFailed){$('recordStart').disabled=false;$('recordStop').disabled=true;$('recordStatus').textContent='录音过程中发生错误，本次录音未保存。请检查麦克风权限或浏览器状态后重试。';return;}
-   shadowBlob=new Blob(recordingChunks,{type:recorder.mimeType||'audio/webm'});
+   const recordedMime=recorder.mimeType||(recordingChunks.find(chunk=>chunk.type)?.type)||options.mimeType||'';
+   shadowBlob=new Blob(recordingChunks,{type:recordedMime});
    if(shadowUrl)URL.revokeObjectURL(shadowUrl);
    shadowUrl=URL.createObjectURL(shadowBlob);
    $('playUserRecording').disabled=false;$('recordStart').disabled=false;$('recordStop').disabled=true;
