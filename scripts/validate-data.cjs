@@ -726,14 +726,14 @@ const wrongReviewEnd=html.indexOf('function renderListeningHome(){',wrongReviewS
 assert(wrongReviewStart>=0&&wrongReviewEnd>wrongReviewStart,'Unified wrong-answer review renderer is missing');
 const reviewHost={children:[],innerHTML:'',append(...items){this.children.push(...items);}};
 const makeReviewNode=()=>({children:[],style:{},append(...items){this.children.push(...items);}});
-const reviewState={courseWrong:{a:{question:'Course Q',selected:'A',answer:'B',why:'reason'},b:{question:'Course Q2',selected:'A',answer:'C'}},industryWrong:[{id:'i1',question:'Industry Q',selected:'A',answer:'B',reviewed:false},{id:'i2',question:'Reviewed Q',selected:'B',answer:'B',reviewed:true}],industryKnowledgeWrong:[{id:'k1',q:'Knowledge Q',selected:'A',answer:'C',why:'why',reviewed:false},{id:'k2',q:'Done Q',reviewed:true}]};
+const reviewState={courseWrong:{a:{question:'Course Q',selected:'A',answer:'B',why:'reason'},b:{question:'Course Q2',selected:'A',answer:'C'}},industryWrong:[{id:'i1',question:'Industry Q',selected:'A',answer:'B',reviewed:false},{id:'i2',question:'Reviewed Q',selected:'B',answer:'B',reviewed:true}],industryKnowledgeWrong:[{id:'k1',q:'Knowledge Q',selected:'A',answer:'C',why:'why',reviewed:false},{id:'k2',q:'Knowledge Q2',selected:'B',answer:'A',reviewed:false},{id:'k3',q:'Done Q',reviewed:true}]};
 let reviewSaveCalls=0;
 const reviewContext={state:reviewState,$:()=>reviewHost,document:{createElement:makeReviewNode},save:()=>{reviewSaveCalls++;}};
 vm.runInNewContext(html.slice(wrongReviewStart,wrongReviewEnd),reviewContext);
 reviewContext.renderWrongReview();
 assert(reviewHost.children.length===6,'Wrong-answer review must render exactly the same five pending entries counted by the unified helper');
 assert(reviewHost.children[0].textContent==='共 5 道待复习错题，包含课程、模拟考试和食品制造业专项练习。','Wrong-answer review heading must report the exact rendered pending-entry count');
-const industryCard=reviewHost.children[2],markReviewedButton=industryCard.children[industryCard.children.length-1];
+const industryCard=reviewHost.children[3],markReviewedButton=industryCard.children[industryCard.children.length-1];
 markReviewedButton.onclick();
 assert(reviewState.industryWrong[0].reviewed===true&&reviewSaveCalls===1,'Marking an industry mistake reviewed must persist the review state');
 reviewContext.renderWrongReview();
