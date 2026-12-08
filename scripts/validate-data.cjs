@@ -272,6 +272,7 @@ for (const marker of [
   "clearActivePractice('mockExam')",
   "clearActivePractice('basicListening')",
   "module:'industryListening'",
+  'resumeIndustryListening()',
   "module:'industryRoleplay'",
   "module:'industrySafety'",
   "module:'industryQuiz'",
