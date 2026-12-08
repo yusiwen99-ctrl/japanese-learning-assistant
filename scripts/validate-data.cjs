@@ -302,6 +302,7 @@ for (const marker of [
   'answerIndustryRoleplay(p.selected,true)',
   'nextIndustryListening()',
   'answerIndustryListening(state.activePractice.selected,true)'
+  , 'else if(state.activePractice){renderResumePracticeNotice();}'
 ]) {
   assert(html.includes(marker), 'Missing resumable practice wiring: ' + marker);
 }
