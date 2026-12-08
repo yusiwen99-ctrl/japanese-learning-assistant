@@ -264,7 +264,7 @@ function extractArrayLiteral(source, name) {
 for (const marker of [
   'function storeActivePractice(snapshot)',
   'function clearActivePractice(module)',
-  'renderResumePracticeNotice();'
+  'renderResumePracticeNotice();',
   'function renderResumePracticeNotice()',
   "module:'mockExam'",
   "module:'basicListening'",
