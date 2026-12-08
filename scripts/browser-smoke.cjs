@@ -30,6 +30,8 @@ function assert(condition, message) {
   page.on('pageerror', error => pageErrors.push(error.message));
   await page.addInitScript(() => {
     window.__failIndustryLanguageCompletionSave = false;
+    window.__failIndustryQuizCompletionSave = false;
+    window.__failIndustryListeningCompletionSave = false;
     window.__failIndustrySafetyCompletionSave = false;
     window.__failLessonCompletionSave = false;
     const originalSetItem = Storage.prototype.setItem;
@@ -38,6 +40,12 @@ function assert(condition, message) {
         const next = JSON.parse(value);
         if (window.__failLessonCompletionSave && next.lessonStatus?.['n5-l09'] === 'completed' && next.lessonStatus?.['n5-l10'] === 'in_progress' && next.courseResults?.['n5-l09']) {
           throw new DOMException('Simulated lesson completion quota failure', 'QuotaExceededError');
+        }
+        if (window.__failIndustryQuizCompletionSave && (next.industryQuizSessions || []).length > 0) {
+          throw new DOMException('Simulated food-manufacturing quiz quota failure', 'QuotaExceededError');
+        }
+        if (window.__failIndustryListeningCompletionSave && (next.industryListeningSessions || []).length > 0) {
+          throw new DOMException('Simulated supervisor-listening quota failure', 'QuotaExceededError');
         }
         if (window.__failIndustrySafetyCompletionSave && (next.industrySafetySessions || []).length > 0) {
           throw new DOMException('Simulated food-safety session quota failure', 'QuotaExceededError');
@@ -263,7 +271,22 @@ function assert(condition, message) {
         : (answerInfo.answer + 1) % answerInfo.count;
       await page.locator('#industryChoices button').nth(choice).click();
       await page.locator('#industryFeedback button').waitFor({ state: 'visible' });
-      await page.locator('#industryFeedback button').click();
+      if (question === 4) {
+        await page.evaluate(() => { window.__failIndustryQuizCompletionSave = true; });
+        await page.locator('#industryFeedback button').click();
+        await page.locator('#industryQuiz button', { hasText: '重试保存成绩' }).waitFor({ state: 'visible' });
+        const failedQuizSave = await page.evaluate(() => ({
+          sessions: state.industryQuizSessions?.length || 0,
+          active: state.activePractice?.module,
+          persisted: JSON.parse(localStorage.getItem('jpStudyApp_v1')).activePractice?.module
+        }));
+        assert(failedQuizSave.sessions === 0 && failedQuizSave.active === 'industryQuiz' && failedQuizSave.persisted === 'industryQuiz',
+          'Failed food-manufacturing quiz completion did not roll back its score and preserve the checkpoint');
+        await page.evaluate(() => { window.__failIndustryQuizCompletionSave = false; });
+        await page.locator('#industryQuiz button', { hasText: '重试保存成绩' }).click();
+      } else {
+        await page.locator('#industryFeedback button').click();
+      }
     }
     await page.getByText('小测完成！').waitFor({ state: 'visible' });
     const industryState = await page.evaluate(() => {
@@ -283,7 +306,22 @@ function assert(condition, message) {
       const correctAnswer = await page.evaluate(() => INDUSTRY_LISTENING[industryListenIndex].a);
       await page.locator('#industryListenChoices button').nth(correctAnswer).click();
       await page.locator('#industryListenFeedback button').waitFor({ state: 'visible' });
-      await page.locator('#industryListenFeedback button').click();
+      if (question === 5) {
+        await page.evaluate(() => { window.__failIndustryListeningCompletionSave = true; });
+        await page.locator('#industryListenFeedback button').click();
+        await page.locator('#industryListening button', { hasText: '重试保存成绩' }).waitFor({ state: 'visible' });
+        const failedListeningSave = await page.evaluate(() => ({
+          sessions: state.industryListeningSessions?.length || 0,
+          active: state.activePractice?.module,
+          persisted: JSON.parse(localStorage.getItem('jpStudyApp_v1')).activePractice?.module
+        }));
+        assert(failedListeningSave.sessions === 0 && failedListeningSave.active === 'industryListening' && failedListeningSave.persisted === 'industryListening',
+          'Failed supervisor-listening completion did not roll back its score and preserve the checkpoint');
+        await page.evaluate(() => { window.__failIndustryListeningCompletionSave = false; });
+        await page.locator('#industryListening button', { hasText: '重试保存成绩' }).click();
+      } else {
+        await page.locator('#industryListenFeedback button').click();
+      }
     }
     await page.getByText('听力训练完成！答对 6 / 6 题').waitFor({ state: 'visible' });
     const industryListeningState = await page.evaluate(() => {
