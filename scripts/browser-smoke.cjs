@@ -1128,6 +1128,8 @@ function assert(condition, message) {
     // An interrupted study timer must be closed at the last recorded activity and not counted twice after reload.
     const timerRecoveryContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
     await timerRecoveryContext.addInitScript(() => {
+      if (sessionStorage.getItem('__kotonohaTimerSeeded') === '1') return;
+      sessionStorage.setItem('__kotonohaTimerSeeded', '1');
       const now = Date.now();
       const initial = {
         known: [],
