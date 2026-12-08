@@ -539,6 +539,32 @@ for (const [label, guard] of [
   ['industry language pairing', 'function nextIndustryLanguageSafety(){if(!industryLangAnswered)return;']
 ]) assert(html.includes(guard), label + ' must not advance before an answer is recorded');
 
+// Resuming an answered question must replay its feedback in restoring mode only.
+for (const [label, marker] of [
+  ['mock exam', 'answerMockQuestion(state.activePractice.selected,true)'],
+  ['basic listening', 'answerListening(state.activePractice.selected,true)'],
+  ['industry supervisor listening', 'answerIndustryListening(state.activePractice.selected,true)'],
+  ['industry roleplay', 'answerIndustryRoleplay(p.selected,true)'],
+  ['industry safety', 'answerIndustrySafety(state.activePractice.selected,true)'],
+  ['industry quiz', 'answerIndustryQuestion(state.activePractice.selected,true)'],
+  ['industry practical', 'answerIndustryPractical(state.activePractice.selected,true)'],
+  ['industry knowledge', 'answerIndustryKnowledge(state.activePractice.selected,true)'],
+  ['industry language pairing', 'answerIndustryLanguageSafety(state.activePractice.selected,true)']
+]) assert(html.includes(marker), label + ' must restore answered feedback without recording a second answer');
+
+// Completion handlers must use one-shot guards before saving session history.
+for (const [label, marker] of [
+  ['mock exam', 'if(!examActive)return;examActive=false;clearActivePractice(\'mockExam\')'],
+  ['basic listening', 'if(!listenActive)return;listenActive=false;clearActivePractice(\'basicListening\')'],
+  ['industry supervisor listening', 'if(industryListenSaved)return;industryListenSaved=true;clearActivePractice(\'industryListening\')'],
+  ['industry roleplay', 'if(industryRoleSaved)return;industryRoleSaved=true;clearActivePractice(\'industryRoleplay\')'],
+  ['industry safety', 'if(industrySafetySaved)return;industrySafetySaved=true;clearActivePractice(\'industrySafety\')'],
+  ['industry quiz', 'if(industryQuizSaved)return;industryQuizSaved=true;clearActivePractice(\'industryQuiz\')'],
+  ['industry practical', 'if(industryPracticalSaved)return;industryPracticalSaved=true;clearActivePractice(\'industryPractical\')'],
+  ['industry knowledge', 'if(industryKnowledgeSaved)return;industryKnowledgeSaved=true;clearActivePractice(\'industryKnowledge\')'],
+  ['industry language pairing', 'if(industryLangSaved)return;industryLangSaved=true;clearActivePractice(\'industryLanguage\')']
+]) assert(html.includes(marker), label + ' completion must be guarded against duplicate session records');
+
 // Unified wrong-answer review coverage for general and food-manufacturing practice.
 for (const marker of [
   "function recordIndustryWrong(module,index,q,selected,choices,answerIndex)",
