@@ -590,7 +590,7 @@ function renderMockQuestion(){
  const choices=$('examChoices');q.choices.forEach((c,i)=>{const b=document.createElement('button');b.className='secondary';b.style.textAlign='left';b.textContent=String.fromCharCode(65+i)+'. '+c;b.onclick=()=>answerMockQuestion(i);choices.append(b);});if(examAnswered&&Number.isInteger(state.activePractice.selected))answerMockQuestion(state.activePractice.selected,true);
 }
 function answerMockQuestion(choice,restoring=false){
- if(examAnswered&&!restoring)return;const q=examQuestions[examIndex];examAnswered=true;const correct=choice===q.answer;if(correct&&!restoring)examScore++;if(!restoring)storeActivePractice({module:'mockExam',index:examIndex,score:examScore,questions:examQuestions,answered:true,selected:choice});
+ if(examAnswered&&!restoring)return;const q=examQuestions[examIndex];if(!q||!Number.isInteger(choice)||choice<0||choice>=q.choices.length)return;examAnswered=true;const correct=choice===q.answer;if(correct&&!restoring)examScore++;if(!restoring)storeActivePractice({module:'mockExam',index:examIndex,score:examScore,questions:examQuestions,answered:true,selected:choice});
  const key=q.lessonId+'-q'+q.index;
  if(!restoring){if(correct){delete state.courseWrong[key];}else{state.courseWrong[key]={lessonId:q.lessonId,question:q.question,selected:q.choices[choice],answer:q.choices[q.answer],why:q.why,updatedAt:new Date().toISOString()};}}
  if(!restoring)save();$('examChoices').querySelectorAll('button').forEach((b,i)=>{b.disabled=true;if(i===q.answer){b.style.border='2px solid #6f9b73';b.style.background='#e8f2e7';}else if(i===choice){b.style.border='2px solid #d18b76';b.style.background='#faece7';}});
