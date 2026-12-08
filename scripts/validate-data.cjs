@@ -505,6 +505,8 @@ for (const [label, guard] of completionGuards) {
   assert(html.includes(guard), 'Missing duplicate-completion guard for ' + label);
 }
 
+assert(html.includes('function nextMockQuestion(){if(!examAnswered)return;'), 'Mock exam must ignore repeated advance clicks before the current question is answered');
+
 // Unified wrong-answer review coverage for general and food-manufacturing practice.
 for (const marker of [
   "function recordIndustryWrong(module,index,q,selected,choices,answerIndex)",
