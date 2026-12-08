@@ -189,7 +189,20 @@ function assert(condition, message) {
     assert((await page.locator('#foundationPractice .notice').innerText()).includes('N5 7/7题（100%）') &&
       (await page.locator('#foundationPractice .notice').innerText()).includes('N4 0/3题（0%）'),
       'Lesson 25 completion screen did not display separate N5/N4 results');
-
+    
+    // Older lesson results without levelBreakdown must remain readable beside newly tagged results.
+    await page.evaluate(() => {
+      state.courseResults['n5-l08'] = { score: 4, total: 5, percentage: 80, completedAt: '2026-12-01T00:00:00.000Z' };
+      save();
+      renderCourseProgress();
+    });
+    await page.locator('.tabs button[data-page="progress"]').click();
+    const courseProgressText = await page.locator('#courseProgress').innerText();
+    assert(courseProgressText.includes('4/5 题（80%）'),
+      'Legacy course result without levelBreakdown was not displayed');
+    assert(courseProgressText.includes('N5 7/7题（100%）') && courseProgressText.includes('N4 0/3题（0%）'),
+      'New N5/N4 breakdown was not retained in course progress');
+    await page.locator('.tabs button[data-page="courses"]').click();
     await page.locator('#modal button', { hasText: '关闭' }).click();
     await page.locator('.tabs button[data-page="listening"]').click();
     await page.locator('#listenArea button', { hasText: '开始听力练习' }).click();
