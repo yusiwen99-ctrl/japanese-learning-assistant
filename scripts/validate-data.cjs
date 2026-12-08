@@ -568,3 +568,8 @@ console.log('Validated ' + vocabulary.length + ' vocabulary items, ' + verbs.len
 
 // Keep exported Blob URLs alive long enough for slower mobile browser download handoff.
 assert(html.includes('setTimeout(()=>URL.revokeObjectURL(url),60000)'), 'Backup export must not revoke its object URL too early on mobile browsers');
+assert(html.includes('let backupImportInProgress=false;'), 'Backup import must prevent overlapping FileReader operations');
+assert(html.includes('if(backupImportInProgress)return;'), 'Repeated import clicks must be ignored while a file is being read');
+assert(html.includes('importButton.disabled=true;') && html.includes('importButton.disabled=false;'), 'Import button must be disabled during asynchronous file reading and restored afterwards');
+assert(html.includes('reader.onabort=()=>{finishImport();'), 'Aborted file reads must release the import lock without changing state');
+assert(html.includes('finally{finishImport();}'), 'All completed import paths, including cancellation and validation errors, must release the import lock');
