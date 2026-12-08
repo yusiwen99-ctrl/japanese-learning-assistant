@@ -340,6 +340,11 @@ for (const marker of ["let recordingFailed=false","recorder.onerror=e=>{recordin
 for(const marker of [".page .row>*{min-width:0;max-width:100%}",".page .field,.page input,.page select,.page textarea{min-width:0;max-width:100%}",".page table{display:block;max-width:100%;overflow-x:auto}",".tabs button{min-height:44px}"]){
  assert(html.includes(marker),'Missing small-screen overflow/touch safeguard: '+marker);
 }
+const mobileTabsMatch=html.match(/<nav class="tabs">([\\s\\S]*?)<\\/nav>/);
+assert(mobileTabsMatch,'The seven-item bottom navigation must remain present');
+assert((mobileTabsMatch[1].match(/<button\\b/g)||[]).length===7,'Bottom navigation must retain all seven destinations');
+assert(html.includes(".tabs button{min-width:0;flex:1;padding:5px 2px;font-size:10px}"),'Bottom navigation must compact evenly on narrow screens');
+assert(html.includes(".tabs{padding-left:2px;padding-right:2px}"),'Narrow bottom navigation must use compact horizontal padding');
 for (const marker of ["<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">","@media(max-width:560px)","@media(max-width:420px)","@media(max-width:380px)","@media(prefers-reduced-motion:reduce)","calc(9px + env(safe-area-inset-bottom))"]) {
   assert(html.includes(marker), 'Missing mobile layout/accessibility safeguard: ' + marker);
 }
