@@ -564,17 +564,27 @@ for (const [label, marker] of [
   ['industry language pairing', 'answerIndustryLanguageSafety(state.activePractice.selected,true)']
 ]) assert(html.includes(marker), label + ' must restore answered feedback without recording a second answer');
 
+const clearFnStart=html.indexOf('function clearActivePractice(module,persist=true){');
+const clearFnEnd=html.indexOf('function preparePracticeStart(module)',clearFnStart);
+assert(clearFnStart>=0&&clearFnEnd>clearFnStart,'Clear active practice helper must support deferred persistence');
+const clearContext={state:{activePractice:{module:'mockExam'}},saveCalls:0,save(){this.saveCalls++;},renderResumePracticeNotice(){}};
+require('node:vm').runInNewContext(html.slice(clearFnStart,clearFnEnd),clearContext);
+clearContext.clearActivePractice('mockExam',false);
+assert(clearContext.state.activePractice===null&&clearContext.saveCalls===0,'Deferred completion clear must not persist progress separately');
+clearContext.state.examSessions=[{score:3,total:5}];
+clearContext.save();
+assert(clearContext.saveCalls===1&&clearContext.state.examSessions.length===1,'Completed history and cleared progress must be persisted together in one save');
 // Completion handlers must use one-shot guards before saving session history.
 for (const [label, marker] of [
-  ['mock exam', 'if(!examActive)return;examActive=false;clearActivePractice(\'mockExam\')'],
-  ['basic listening', 'if(!listenActive)return;listenActive=false;clearActivePractice(\'basicListening\')'],
-  ['industry supervisor listening', 'if(industryListenSaved)return;industryListenSaved=true;clearActivePractice(\'industryListening\')'],
-  ['industry roleplay', 'if(industryRoleSaved)return;industryRoleSaved=true;clearActivePractice(\'industryRoleplay\')'],
-  ['industry safety', 'if(industrySafetySaved)return;industrySafetySaved=true;clearActivePractice(\'industrySafety\')'],
-  ['industry quiz', 'if(industryQuizSaved)return;industryQuizSaved=true;clearActivePractice(\'industryQuiz\')'],
-  ['industry practical', 'if(industryPracticalSaved)return;industryPracticalSaved=true;clearActivePractice(\'industryPractical\')'],
-  ['industry knowledge', 'if(industryKnowledgeSaved)return;industryKnowledgeSaved=true;clearActivePractice(\'industryKnowledge\')'],
-  ['industry language pairing', 'if(industryLangSaved)return;industryLangSaved=true;clearActivePractice(\'industryLanguage\')']
+  ['mock exam', 'if(!examActive)return;examActive=false;clearActivePractice(\'mockExam\',false)'],
+  ['basic listening', 'if(!listenActive)return;listenActive=false;clearActivePractice(\'basicListening\',false)'],
+  ['industry supervisor listening', 'if(industryListenSaved)return;industryListenSaved=true;clearActivePractice(\'industryListening\',false)'],
+  ['industry roleplay', 'if(industryRoleSaved)return;industryRoleSaved=true;clearActivePractice(\'industryRoleplay\',false)'],
+  ['industry safety', 'if(industrySafetySaved)return;industrySafetySaved=true;clearActivePractice(\'industrySafety\',false)'],
+  ['industry quiz', 'if(industryQuizSaved)return;industryQuizSaved=true;clearActivePractice(\'industryQuiz\',false)'],
+  ['industry practical', 'if(industryPracticalSaved)return;industryPracticalSaved=true;clearActivePractice(\'industryPractical\',false)'],
+  ['industry knowledge', 'if(industryKnowledgeSaved)return;industryKnowledgeSaved=true;clearActivePractice(\'industryKnowledge\',false)'],
+  ['industry language pairing', 'if(industryLangSaved)return;industryLangSaved=true;clearActivePractice(\'industryLanguage\',false)']
 ]) assert(html.includes(marker), label + ' completion must be guarded against duplicate session records');
 
 // Unified wrong-answer review coverage for general and food-manufacturing practice.
