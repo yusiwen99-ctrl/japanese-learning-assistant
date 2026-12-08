@@ -347,6 +347,9 @@ const mobileTabsHtml=html.slice(mobileTabsStart,mobileTabsEnd);
 assert(mobileTabsHtml.split('<button').length-1===7,'Bottom navigation must retain all seven destinations');
 assert(html.includes(".tabs button{min-width:0;flex:1;padding:5px 2px;font-size:10px}"),'Bottom navigation must compact evenly on narrow screens');
 assert(html.includes(".tabs{padding-left:2px;padding-right:2px}"),'Narrow bottom navigation must use compact horizontal padding');
+assert(html.includes('id="modal" class="hide" style="position:fixed;inset:0;'),'The modal overlay must cover the mobile viewport');
+assert(html.includes('max-height:80vh;overflow:auto'),'Modal content must remain scrollable within a small viewport');
+assert(html.includes('.app{max-width:980px;margin:auto;min-height:100vh;padding-bottom:90px}'),'Main content must reserve space above the fixed bottom navigation');
 for (const marker of ["<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">","@media(max-width:560px)","@media(max-width:420px)","@media(max-width:380px)","@media(prefers-reduced-motion:reduce)","calc(9px + env(safe-area-inset-bottom))"]) {
   assert(html.includes(marker), 'Missing mobile layout/accessibility safeguard: ' + marker);
 }
