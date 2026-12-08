@@ -243,6 +243,25 @@ function assert(condition, message) {
       'Food-factory roleplay score was not saved exactly once');
     assert(roleplayState.activePractice === null, 'Completed food-factory roleplay left a stale checkpoint');
 
+    // Complete the food-factory Japanese vocabulary and food-safety matching exercise.
+    await page.locator('#industryLanguageSafety button', { hasText: '开始配对训练' }).click();
+    const languageTotal = await page.evaluate(() => INDUSTRY_LANGUAGE_SAFETY.length);
+    for (let question = 0; question < languageTotal; question++) {
+      const correctAnswer = await page.evaluate(() => INDUSTRY_LANGUAGE_SAFETY[industryLangIndex].a);
+      await page.locator('#industryLanguageChoices button').nth(correctAnswer).click();
+      await page.locator('#industryLanguageFeedback button').waitFor({ state: 'visible' });
+      await page.locator('#industryLanguageFeedback button').click();
+    }
+    await page.getByText(new RegExp('配对训练完成：' + languageTotal + ' / ' + languageTotal)).waitFor({ state: 'visible' });
+    const languageState = await page.evaluate(() => {
+      const saved = JSON.parse(localStorage.getItem('jpStudyApp_v1'));
+      return { sessions: saved.industryLanguageSessions.length, score: saved.industryLanguageSessions[0]?.score, activePractice: saved.activePractice };
+    });
+    assert(languageState.sessions === 1 && languageState.score === languageTotal,
+      'Food-factory Japanese vocabulary and safety matching result was not saved exactly once');
+    assert(languageState.activePractice === null,
+      'Completed food-factory Japanese vocabulary and safety matching left a stale checkpoint');
+
     // Complete the food hygiene and quality knowledge examination.
     await page.locator('#industryKnowledgeExam button', { hasText: '开始专业知识考核' }).click();
     const knowledgeTotal = await page.evaluate(() => INDUSTRY_KNOWLEDGE_QUESTIONS.length);
@@ -335,6 +354,7 @@ function assert(condition, message) {
     assert(backupData.schemaVersion === '1.3.0', 'Exported backup schema version was unexpected');
     assert(backupData.state.examSessions.length === 1, 'Exported backup omitted the completed exam');
     assert(backupData.state.industryQuizSessions.length === 1, 'Exported backup omitted the food-manufacturing quiz result');
+    assert(backupData.state.industryLanguageSessions.length === 1, 'Exported backup omitted the food-factory language matching result');
     assert(backupData.state.industryListeningSessions.length === 1, 'Exported backup omitted the food-factory listening result');
     assert(backupData.state.industryRoleplaySessions.length === 1, 'Exported backup omitted the food-factory roleplay result');
     assert(backupData.state.industryKnowledgeSessions.length === 1, 'Exported backup omitted the food hygiene knowledge result');
@@ -366,6 +386,7 @@ function assert(condition, message) {
     const restored = await restorePage.evaluate(() => JSON.parse(localStorage.getItem('jpStudyApp_v1')));
     assert(restored.examSessions.length === 1, 'Imported backup did not restore exam history');
     assert(restored.industryQuizSessions.length === 1, 'Imported backup did not restore food-manufacturing quiz history');
+    assert(restored.industryLanguageSessions.length === 1, 'Imported backup did not restore food-factory language matching history');
     assert(restored.industryListeningSessions.length === 1, 'Imported backup did not restore food-factory listening history');
     assert(restored.industryRoleplaySessions.length === 1, 'Imported backup did not restore food-factory roleplay history');
     assert(restored.industryKnowledgeSessions.length === 1, 'Imported backup did not restore food hygiene knowledge history');
@@ -381,6 +402,7 @@ function assert(condition, message) {
       return {
         exams: saved.examSessions.length,
         quizzes: saved.industryQuizSessions.length,
+        language: saved.industryLanguageSessions.length,
         listening: saved.industryListeningSessions.length,
         roleplay: saved.industryRoleplaySessions.length,
         knowledge: saved.industryKnowledgeSessions.length,
