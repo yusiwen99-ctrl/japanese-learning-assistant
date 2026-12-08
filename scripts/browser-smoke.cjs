@@ -31,10 +31,14 @@ function assert(condition, message) {
   await page.addInitScript(() => {
     window.__failIndustryLanguageCompletionSave = false;
     window.__failIndustrySafetyCompletionSave = false;
+    window.__failLessonCompletionSave = false;
     const originalSetItem = Storage.prototype.setItem;
     Storage.prototype.setItem = function(key, value) {
       if (key === 'jpStudyApp_v1') {
         const next = JSON.parse(value);
+        if (window.__failLessonCompletionSave && next.lessonStatus?.['n5-l09'] === 'completed' && next.lessonStatus?.['n5-l10'] === 'in_progress' && next.courseResults?.['n5-l09']) {
+          throw new DOMException('Simulated lesson completion quota failure', 'QuotaExceededError');
+        }
         if (window.__failIndustrySafetyCompletionSave && (next.industrySafetySessions || []).length > 0) {
           throw new DOMException('Simulated food-safety session quota failure', 'QuotaExceededError');
         }
@@ -80,8 +84,16 @@ function assert(condition, message) {
     for (let i = 0; i < 15; i++) {
       const answer = await page.evaluate(() => KARA_QUESTIONS[karaIndex].a);
       await page.locator('#karaChoices button').nth(answer).click();
+      if (i === 14) await page.evaluate(() => { window.__failLessonCompletionSave = true; });
       await page.locator('#karaFeedback button').click();
     }
+    assert((await page.locator('#karaPractice .notice').innerText()).includes('成绩暂时未能保存'),
+      'Lesson completion save failure was incorrectly shown as completed');
+    const failedLessonNineState = await page.evaluate(() => JSON.parse(localStorage.getItem('jpStudyApp_v1')));
+    assert(failedLessonNineState.lessonStatus['n5-l09'] !== 'completed' && failedLessonNineState.lessonStatus['n5-l10'] !== 'in_progress',
+      'Lesson progression was persisted despite the simulated storage failure');
+    await page.evaluate(() => { window.__failLessonCompletionSave = false; });
+    await page.locator('#karaPractice button', { hasText: '重试保存成绩' }).click();
     const lessonNineProgress = await page.evaluate(() => {
       const saved = JSON.parse(localStorage.getItem('jpStudyApp_v1'));
       return { current: saved.lessonStatus['n5-l09'], next: saved.lessonStatus['n5-l10'], score: saved.courseResults['n5-l09'] };
