@@ -1,6 +1,6 @@
 # KOTONOHA Motion Design Plan
 
-Status: approved product direction; implementation not yet started
+Status: Phase 1 motion foundation implemented and CI-verified; Phases 2–4 pending
 Created: 2026-12-09
 Scope: iOS-inspired, brand-led motion and interaction quality for 言和 · ことのは
 
@@ -10,14 +10,13 @@ Build a calm, tactile, polished interaction language that feels at home on iPhon
 
 ## Existing implementation inventory
 
-- Buttons already have approximately 180 ms color, border, transform, and shadow transitions.
-- Course tiles already have hover elevation and a small active scale response.
-- Page sections already use a 240 ms opacity/vertical-entry animation, but page changes hide the outgoing section immediately; there is no coordinated exit/entry transition.
-- The modal has a blurred scrim and bottom-sheet visual treatment, but show/hide is immediate.
+- The app loads a dedicated `assets/motion.css` after `assets/app.css`; the dedicated file already contained button/tile feedback, page entrance, modal/sheet entrance, focus styling, and a reduced-motion rule. The two stylesheets previously had overlapping interaction rules and independent timing values.
+- Page changes still hide the outgoing section immediately; there is no coordinated exit/entry transition.
+- The modal has a blurred scrim and entrance animation, but closing remains immediate because the modal is hidden directly.
 - Flashcard front/back content currently switches with the `.hide` class; there is no 3D flip.
 - Quiz answers already receive correct/incorrect color styling and textual explanations, but no consistent feedback motion.
-- Progress bars currently change width without a dedicated transition token.
-- `prefers-reduced-motion: reduce` already disables most animation and transition durations; this needs dedicated automated verification and review for any new motion.
+- Progress bars previously changed width without a dedicated transition; Phase 1 now gives them a shared emphasis token.
+- `prefers-reduced-motion: reduce` was present but only shortened durations. Phase 1 now disables nonessential animations/transitions and touch transforms, with a dedicated Playwright emulation test.
 - No animation library is currently required. Keep the implementation dependency-free unless a later measured need justifies otherwise.
 
 ## Motion principles
@@ -33,12 +32,12 @@ Build a calm, tactile, polished interaction language that feels at home on iPhon
 
 Introduce shared CSS custom properties in `:root` and use them consistently:
 
-- Fast interaction: 120–160 ms.
-- Standard state transition: 180–240 ms.
-- Emphasized surface transition: 260–320 ms.
+- Fast interaction: 140 ms.
+- Standard state transition: 200 ms.
+- Emphasized surface transition: 280 ms.
 - Standard easing: `cubic-bezier(0.2, 0.7, 0.2, 1)`.
 - Gentle spring-like easing: `cubic-bezier(0.2, 0.85, 0.25, 1)`; use sparingly for surface entry, not every control.
-- Touch response: scale around 0.98–0.99 with a restrained color/background shift.
+- Touch response: scale 0.985 with a restrained color/background shift.
 - Page/sheet movement: small vertical offsets (roughly 6–12 px) combined with opacity.
 - Motion should use transform and opacity wherever practical. Do not claim a guaranteed 60 fps; profile on representative devices and treat 60 fps as a target.
 
@@ -46,13 +45,13 @@ Exact values may be tuned after device testing, but components should consume to
 
 ## Delivery phases
 
-### Phase 1 — Motion foundation
-- Add semantic motion tokens and shared interaction-state rules.
-- Consolidate existing button/tile/page timings onto the tokens without changing behavior.
-- Refine touch feedback for primary, secondary, tab, and disabled buttons.
-- Keep hover-only elevation for pointer devices; use press feedback for touch devices.
-- Expand reduced-motion rules and add a test fixture that emulates `prefers-reduced-motion: reduce`.
-- Add browser checks for token presence, reduced-motion behavior, and no horizontal overflow at existing iPhone widths.
+### Phase 1 — Motion foundation <done>
+- Added semantic tokens (140/200/280 ms), standard and gentle easing, and a shared 0.985 press scale in `assets/motion.css`.
+- Consolidated the existing dedicated motion stylesheet as the single source of truth; removed the duplicate Phase 1 motion block from `assets/app.css`.
+- Applied shared timings to buttons, tiles, page/sheet entrance, tabs, fields, vocabulary rows, and progress bars.
+- Kept hover elevation restricted to fine pointer devices and aligned touch press feedback across buttons, tiles, words, lessons, and tabs.
+- Strengthened `prefers-reduced-motion: reduce` to disable nonessential animation and transitions and suppress press transforms.
+- Added Playwright checks for shared token values and reduced-motion behavior. Existing iPhone-width overflow checks remain in the same browser suite.
 
 ### Phase 2 — Navigation and modal continuity
 - Implement coordinated page exit/entry while keeping current page IDs, event handlers, and navigation semantics.
@@ -92,4 +91,4 @@ Exact values may be tuned after device testing, but components should consume to
 
 ## Current status
 
-Planning and code inventory are complete. No runtime animation code has been changed as part of this planning step. The latest timer-service extraction at `b3573e9feb6266dfb0305bc64476d0a30cdd639d` passed both JavaScript/data validation and Chromium browser smoke checks. PR #1 remains open, Draft, and unmerged.
+Phase 1 is implemented on the existing Draft PR branch. The initial browser check caught the later-loaded `assets/motion.css` overriding a token from `assets/app.css`; the styles were consolidated into the dedicated motion stylesheet rather than weakening the test. The final Phase 1 commit `7ac1186a4a70320345d069ec8c15395dec866d21` passed JavaScript/data validation (run `48129113594`) and Chromium browser smoke (run `48129113611`). No application data schema, lesson/question IDs, storage keys, backup format, or learner records were changed. Physical iPhone Safari/Chrome testing has not yet been performed. PR #1 remains open, Draft, and unmerged.
