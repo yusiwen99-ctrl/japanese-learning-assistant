@@ -440,6 +440,21 @@ const newerLessonStatusMerge=mergeBackupState(
 assert(newerLessonStatusMerge.lessonStatus['n5-l09']==='review','A newer intentional lesson status change must replace an older local status');
 const legacyCourseResultMerge=mergeBackupState({courseResults:{'n5-l09':{score:9,total:10}}},{courseResults:{'n5-l09':{score:2,total:10,completedAt:'2026-12-08T09:00:00.000Z'}}});
 assert(legacyCourseResultMerge.courseResults['n5-l09'].score===9,'A timestamped backup must not overwrite a legacy local course result with no completion timestamp');
+const newerCourseWrongMerge=mergeBackupState(
+ {courseWrong:{'n5-l09-q2':{question:'Q',selected:'C',answer:'B',updatedAt:'2026-12-08T12:00:00.000Z'}}},
+ {courseWrong:{'n5-l09-q2':{question:'Q',selected:'A',answer:'B',updatedAt:'2026-12-08T09:00:00.000Z'}}}
+);
+assert(newerCourseWrongMerge.courseWrong['n5-l09-q2'].selected==='C','An older backup must not overwrite a newer course wrong-answer record');
+const newerIncomingCourseWrongMerge=mergeBackupState(
+ {courseWrong:{'n5-l09-q2':{question:'Q',selected:'A',answer:'B',updatedAt:'2026-12-08T09:00:00.000Z'}}},
+ {courseWrong:{'n5-l09-q2':{question:'Q',selected:'C',answer:'B',updatedAt:'2026-12-08T12:00:00.000Z'}}}
+);
+assert(newerIncomingCourseWrongMerge.courseWrong['n5-l09-q2'].selected==='C','A newer course wrong-answer record must replace an older local record');
+const legacyCourseWrongMerge=mergeBackupState(
+ {courseWrong:{'n5-l09-q2':{question:'Q',selected:'C',answer:'B'}}},
+ {courseWrong:{'n5-l09-q2':{question:'Q',selected:'A',answer:'B',updatedAt:'2026-12-08T12:00:00.000Z'}}}
+);
+assert(legacyCourseWrongMerge.courseWrong['n5-l09-q2'].selected==='C','A timestamped backup must not overwrite a legacy local wrong-answer record with no update timestamp');
 
 
 // Distinct session IDs preserve two identical-looking exam attempts, while a repeated export of the same ID merges.
