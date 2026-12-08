@@ -304,9 +304,18 @@ function renderFoundationQuestion(){
  if(foundationIndex>=d.questions.length){const pct=Math.round(foundationScore/d.questions.length*100),levelCounts={};d.questions.forEach(q=>{const level=q[4]||'review';levelCounts[level]=(levelCounts[level]||0)+1;});const levelBreakdown={};Object.entries(levelCounts).forEach(([level,total])=>{const correct=foundationLevelScores[level]||0;levelBreakdown[level]={correct,total,percentage:Math.round(correct/total*100)};});const levelSummary=Object.entries(levelBreakdown).map(([level,result])=>level+' '+result.correct+'/'+result.total+'题（'+result.percentage+'%）').join('；');state.courseResults[foundationCurrent]={score:foundationScore,total:d.questions.length,percentage:pct,levelBreakdown,completedAt:new Date().toISOString()};if(!completeLessonAndUnlockNext(foundationCurrent)){renderPracticeSaveRetry(host,'renderFoundationQuestion');return;}host.innerHTML='<div class="notice">本课练习完成！答对 '+foundationScore+' / '+d.questions.length+' 题，正确率 '+pct+'%。<br>分级表现：'+levelSummary+'<br>'+(pct===100?'全部答对！':pct>=60?'基础理解基本正确，建议复习错题。':'建议重新阅读讲解，再练习一次。')+'</div><button class="btn" onclick="startFoundationPractice(\''+foundationCurrent+'\')">重新练习</button>';return}
  const q=d.questions[foundationIndex];host.innerHTML='<div class="lesson"><p>第 '+(foundationIndex+1)+' / '+d.questions.length+' 题</p><b>'+q[0]+'</b><div id="foundationChoices" style="display:grid;gap:8px;margin-top:12px">'+q[1].map((c,i)=>'<button class="secondary" style="text-align:left;white-space:normal" onclick="answerFoundation('+i+')">'+String.fromCharCode(65+i)+'. '+c+'</button>').join('')+'</div><div id="foundationFeedback"></div></div>';
 }
+function applyAnswerFeedback(container,correctIndex,selectedIndex){
+ const buttons=container?container.querySelectorAll('button'):[];
+ buttons.forEach((button,index)=>{
+  button.disabled=true;
+  button.classList.remove('answer-correct','answer-incorrect');
+  if(index===correctIndex)button.classList.add('answer-correct');
+  else if(index===selectedIndex)button.classList.add('answer-incorrect');
+ });
+}
 function answerFoundation(choice){
  if(foundationAnswered)return;const q=FOUNDATION_LESSONS[foundationCurrent].questions[foundationIndex];foundationAnswered=true;const correct=choice===q[2],level=q[4]||'review';if(correct){foundationScore++;foundationLevelScores[level]=(foundationLevelScores[level]||0)+1;}const wrongKey=foundationCurrent+'-q'+foundationIndex;if(correct){clearCourseWrong(wrongKey)}else{delete state.courseWrongTombstones?.[wrongKey];state.courseWrong[wrongKey]={lessonId:foundationCurrent,question:q[0],selected:q[1][choice],answer:q[1][q[2]],why:q[3],updatedAt:new Date().toISOString()}}save();
- const buttons=$('foundationChoices').querySelectorAll('button');buttons.forEach((b,i)=>{b.disabled=true;if(i===q[2]){b.style.border='2px solid #6f9b73';b.style.background='#e8f2e7'}else if(i===choice){b.style.border='2px solid #d18b76';b.style.background='#faece7'}});
+ applyAnswerFeedback($('foundationChoices'),q[2],choice);
  $('foundationFeedback').innerHTML='<div class="notice" style="margin-top:12px">'+(correct?'回答正确！':'这题答错了。')+'<br>正确答案：'+String.fromCharCode(65+q[2])+'. '+q[1][q[2]]+'<br>'+q[3]+'</div><button class="btn" style="margin-top:10px" onclick="nextFoundationQuestion()">'+(foundationIndex===FOUNDATION_LESSONS[foundationCurrent].questions.length-1?'查看成绩':'下一题')+'</button>';
 }
 function nextFoundationQuestion(){foundationIndex++;foundationAnswered=false;renderFoundationQuestion()}
@@ -337,7 +346,7 @@ function renderAdjQuestion(){
 }
 function answerAdj(choice){
  if(adjAnswered)return;const q=ADJ_QUESTIONS[adjIndex];adjAnswered=true;const correct=choice===q.a;if(correct){adjScore++;clearCourseWrong('n5-l08-q'+adjIndex);}else{delete state.courseWrongTombstones?.['n5-l08-q'+adjIndex];state.courseWrong['n5-l08-q'+adjIndex]={lessonId:'n5-l08',question:q.q,selected:q.choices[choice],answer:q.choices[q.a],why:q.why,updatedAt:new Date().toISOString()};}save();
- const buttons=$('adjChoices').querySelectorAll('button');buttons.forEach((b,i)=>{b.disabled=true;if(i===q.a){b.style.border='2px solid #6f9b73';b.style.background='#e8f2e7'}else if(i===choice){b.style.border='2px solid #d18b76';b.style.background='#faece7'}});
+ applyAnswerFeedback($('adjChoices'),q.a,choice);
  $('adjFeedback').innerHTML=`<div class="notice" style="margin-top:12px">${correct?'回答正确！':'这题答错了。'}<br>正确答案：${String.fromCharCode(65+q.a)}. ${q.choices[q.a]}<br>${q.why}</div><button class="btn" style="margin-top:10px" onclick="adjNext()">${adjIndex===ADJ_QUESTIONS.length-1?'查看成绩':'下一题'}</button>`;
 }
 function adjNext(){adjIndex++;adjAnswered=false;renderAdjQuestion()}
@@ -367,7 +376,7 @@ function renderKaraQuestion(){
 }
 function answerKara(choice){
  if(karaAnswered)return;const q=KARA_QUESTIONS[karaIndex];karaAnswered=true;const correct=choice===q.a;if(correct){karaScore++;clearCourseWrong('n5-l09-q'+karaIndex);}else{delete state.courseWrongTombstones?.['n5-l09-q'+karaIndex];state.courseWrong['n5-l09-q'+karaIndex]={lessonId:'n5-l09',question:q.q,selected:q.choices[choice],answer:q.choices[q.a],why:q.why,updatedAt:new Date().toISOString()};}save();
- const buttons=$('karaChoices').querySelectorAll('button');buttons.forEach((b,i)=>{b.disabled=true;if(i===q.a){b.style.border='2px solid #6f9b73';b.style.background='#e8f2e7'}else if(i===choice){b.style.border='2px solid #d18b76';b.style.background='#faece7'}});
+ applyAnswerFeedback($('karaChoices'),q.a,choice);
  $('karaFeedback').innerHTML=`<div class="notice" style="margin-top:12px">${correct?'回答正确！':'这题答错了。'}<br>正确答案：${String.fromCharCode(65+q.a)}. ${q.choices[q.a]}<br>${q.why}</div><button class="btn" style="margin-top:10px" onclick="karaNext()">${karaIndex===KARA_QUESTIONS.length-1?'查看成绩':'下一题'}</button>`;
 }
 function karaNext(){karaIndex++;karaAnswered=false;renderKaraQuestion()}
@@ -415,7 +424,33 @@ function renderWords(){let q=$('search').value.trim().toLowerCase(),f=$('filter'
 let flashcardDeck=[],flashcardIndex=0,flashcardFlipped=false,flashcardFilterKey='';
 function getFilteredFlashcardWords(){const q=$('search').value.trim().toLowerCase(),f=$('filter').value;return WORDS.filter(w=>(!q||[w.jp,w.kana,w.zh].join(' ').toLowerCase().includes(q))&&(!f||w.category===f));}
 function syncFlashcardDeck(){const list=getFilteredFlashcardWords(),key=list.map(w=>w.id).join('|');if(key!==flashcardFilterKey){flashcardDeck=list;flashcardFilterKey=key;flashcardIndex=0;flashcardFlipped=false;}}
-function renderFlashcard(){const root=$('flashcardCard');if(!root)return;syncFlashcardDeck();const w=flashcardDeck[flashcardIndex];const empty=!w;$('flashcardFront').classList.toggle('hide',flashcardFlipped&&!empty);$('flashcardBack').classList.toggle('hide',!flashcardFlipped||empty);if(empty){$('flashcardProgress').textContent='没有匹配词汇';$('flashcardJapanese').textContent='请调整搜索或分类';['flashcardFlip','flashcardKnown','flashcardAudio','flashcardPrevious','flashcardNext','flashcardShuffle'].forEach(id=>$(id).disabled=true);return;}$('flashcardProgress').textContent=(flashcardIndex+1)+' / '+flashcardDeck.length;$('flashcardJapanese').textContent=w.jp;$('flashcardKana').textContent=w.kana;$('flashcardMeaning').textContent=w.zh;$('flashcardMeta').textContent=(w.category||'词性待核验')+' · '+w.lesson;const extra=w.category==='动词'?'动词分类：'+(w.verbType||w.verbClass||'待核验')+' · 辞书形：'+(w.dictionary||w.jp):w.category==='い形容词'||w.category==='な形容词'?'形容词分类：'+w.category:'记住读音、词义和使用场景。';$('flashcardExtra').textContent=extra;['flashcardFlip','flashcardAudio','flashcardPrevious','flashcardNext','flashcardShuffle'].forEach(id=>$(id).disabled=false);$('flashcardFlip').textContent=flashcardFlipped?'收起答案':'查看中文';const known=state.known.includes(w.id);$('flashcardKnown').disabled=false;$('flashcardKnown').textContent=known?'取消已掌握':'标记已掌握';}
+function renderFlashcard(){
+ const root=$('flashcardCard');if(!root)return;
+ syncFlashcardDeck();
+ const w=flashcardDeck[flashcardIndex],empty=!w;
+ const flipped=flashcardFlipped&&!empty;
+ root.classList.toggle('is-flipped',flipped);
+ $('flashcardFront').setAttribute('aria-hidden',String(flipped));
+ $('flashcardBack').setAttribute('aria-hidden',String(!flipped));
+ if(empty){
+  $('flashcardProgress').textContent='没有匹配词汇';
+  $('flashcardJapanese').textContent='请调整搜索或分类';
+  ['flashcardFlip','flashcardKnown','flashcardAudio','flashcardPrevious','flashcardNext','flashcardShuffle'].forEach(id=>$(id).disabled=true);
+  return;
+ }
+ $('flashcardProgress').textContent=(flashcardIndex+1)+' / '+flashcardDeck.length;
+ $('flashcardJapanese').textContent=w.jp;
+ $('flashcardKana').textContent=w.kana;
+ $('flashcardMeaning').textContent=w.zh;
+ $('flashcardMeta').textContent=(w.category||'词性待核验')+' · '+w.lesson;
+ const extra=w.category==='动词'?'动词分类：'+(w.verbType||w.verbClass||'待核验')+' · 辞书形：'+(w.dictionary||w.jp):w.category==='い形容词'||w.category==='な形容词'?'形容词分类：'+w.category:'记住读音、词义和使用场景。';
+ $('flashcardExtra').textContent=extra;
+ ['flashcardFlip','flashcardAudio','flashcardPrevious','flashcardNext','flashcardShuffle'].forEach(id=>$(id).disabled=false);
+ $('flashcardFlip').textContent=flashcardFlipped?'收起答案':'查看中文';
+ const known=state.known.includes(w.id);
+ $('flashcardKnown').disabled=false;
+ $('flashcardKnown').textContent=known?'取消已掌握':'标记已掌握';
+}
 function flipFlashcard(){if(!flashcardDeck.length)return;flashcardFlipped=!flashcardFlipped;renderFlashcard();}
 function nextFlashcard(){if(!flashcardDeck.length)return;flashcardIndex=(flashcardIndex+1)%flashcardDeck.length;flashcardFlipped=false;renderFlashcard();}
 function previousFlashcard(){if(!flashcardDeck.length)return;flashcardIndex=(flashcardIndex-1+flashcardDeck.length)%flashcardDeck.length;flashcardFlipped=false;renderFlashcard();}
@@ -594,7 +629,7 @@ function answerMockQuestion(choice,restoring=false){
  if(examAnswered&&!restoring)return;const q=examQuestions[examIndex];if(!q||!Number.isInteger(choice)||choice<0||choice>=q.choices.length)return;examAnswered=true;const correct=choice===q.answer;if(correct&&!restoring)examScore++;if(!restoring)storeActivePractice({module:'mockExam',index:examIndex,score:examScore,questions:examQuestions,answered:true,selected:choice});
  const key=q.lessonId+'-q'+q.index;
  if(!restoring){if(correct){clearCourseWrong(key);}else{delete state.courseWrongTombstones?.[key];state.courseWrong[key]={lessonId:q.lessonId,question:q.question,selected:q.choices[choice],answer:q.choices[q.answer],why:q.why,updatedAt:new Date().toISOString()};}}
- if(!restoring)save();$('examChoices').querySelectorAll('button').forEach((b,i)=>{b.disabled=true;if(i===q.answer){b.style.border='2px solid #6f9b73';b.style.background='#e8f2e7';}else if(i===choice){b.style.border='2px solid #d18b76';b.style.background='#faece7';}});
+ if(!restoring)save();applyAnswerFeedback($('examChoices'),q.answer,choice);
  $('examFeedback').innerHTML='<div class="notice" style="margin-top:12px">'+(correct?'回答正确！':'回答错误。')+'<br>正确答案：'+q.choices[q.answer]+'<br>'+q.why+'</div><button class="btn" style="margin-top:10px" onclick="nextMockQuestion()">'+(examIndex===examQuestions.length-1?'查看成绩':'下一题')+'</button>';
 }
 function nextMockQuestion(){if(!examAnswered)return;examIndex++;examAnswered=false;if(examIndex<examQuestions.length)storeActivePractice({module:'mockExam',index:examIndex,score:examScore,questions:examQuestions,answered:false,selected:null});renderMockQuestion();}
@@ -641,7 +676,7 @@ function answerIndustryRoleplay(choice,restoring=false){
  const q=INDUSTRY_ROLEPLAY[industryRoleIndex];if(!q||!Number.isInteger(choice)||choice<0||choice>=q.choices.length)return;
  industryRoleAnswered=true;const ok=choice===q.a;if(ok&&!restoring)industryRoleScore++;if(!restoring&&!ok)recordIndustryWrong('industryRoleplay',industryRoleIndex,q,choice,q.choices,q.a);
  if(!restoring)storeActivePractice({module:'industryRoleplay',index:industryRoleIndex,score:industryRoleScore,answered:true,selected:choice});
- $('industryRoleChoices').querySelectorAll('button').forEach((b,i)=>{b.disabled=true;if(i===q.a){b.style.border='2px solid #6f9b73';b.style.background='#e8f2e7';}else if(i===choice){b.style.border='2px solid #d18b76';b.style.background='#faece7';}});
+ applyAnswerFeedback($('industryRoleChoices'),q.a,choice);
  $('industryRoleFeedback').innerHTML='<div class="notice" style="margin-top:12px">'+(ok?'回应合适！':'这次回应不太合适。')+'<br><b>推荐回答：</b>'+q.answer+'<br><b>中文：</b>'+q.translation+'<br><b>表达解析：</b>'+q.why+'</div><button class="secondary" style="margin-top:8px" onclick="speak(INDUSTRY_ROLEPLAY[industryRoleIndex].answer)">🔊 跟读推荐回答</button><button class="btn" style="margin-top:8px" onclick="nextIndustryRoleplay()">'+(industryRoleIndex===INDUSTRY_ROLEPLAY.length-1?'完成并查看成绩':'下一轮对话')+'</button>';
 }
 function nextIndustryRoleplay(){if(!industryRoleAnswered)return;industryRoleIndex++;industryRoleAnswered=false;if(industryRoleIndex<INDUSTRY_ROLEPLAY.length)storeActivePractice({module:'industryRoleplay',index:industryRoleIndex,score:industryRoleScore,answered:false,selected:null});renderIndustryRoleplay();}
@@ -678,7 +713,7 @@ function resumeIndustryListening(){const p=state.activePractice;if(!p||p.module!
 function nextIndustryListening(){if(!industryListenAnswered)return;industryListenIndex++;industryListenAnswered=false;if(industryListenIndex<INDUSTRY_LISTENING.length)storeActivePractice({module:'industryListening',index:industryListenIndex,score:industryListenScore,answered:false,selected:null});renderIndustryListening();}
 function answerIndustryListening(choice,restoring=false){
  if(industryListenAnswered&&!restoring)return;const q=INDUSTRY_LISTENING[industryListenIndex];if(!q||!Number.isInteger(choice)||choice<0||choice>=q.choices.length)return;industryListenAnswered=true;const ok=choice===q.a;if(ok&&!restoring)industryListenScore++;if(!restoring&&!ok)recordIndustryWrong('industryListening',industryListenIndex,q,choice,q.choices,q.a);if(!restoring)storeActivePractice({module:'industryListening',index:industryListenIndex,score:industryListenScore,answered:true,selected:choice});
- $('industryListenChoices').querySelectorAll('button').forEach((b,i)=>{b.disabled=true;if(i===q.a){b.style.border='2px solid #6f9b73';b.style.background='#e8f2e7';}else if(i===choice){b.style.border='2px solid #d18b76';b.style.background='#faece7';}});
+ applyAnswerFeedback($('industryListenChoices'),q.a,choice);
  $('industryListenFeedback').innerHTML='<div class="notice" style="margin-top:12px">'+(ok?'回答正确！':'回答错误。')+'<br><b>日语原文：</b>'+q.audio+'<br><b>中文：</b>'+q.zh+'<br><b>解析：</b>'+q.why+'</div><button class="btn" style="margin-top:10px" onclick="nextIndustryListening()">'+(industryListenIndex===INDUSTRY_LISTENING.length-1?'查看成绩':'下一题')+'</button>';
 }
 
@@ -709,7 +744,7 @@ function renderIndustryLanguageSafety(){
 function answerIndustryLanguageSafety(choice,restoring=false){
  if(industryLangAnswered&&!restoring)return;const q=INDUSTRY_LANGUAGE_SAFETY[industryLangIndex];if(!q||!Number.isInteger(choice)||choice<0||choice>=q.c.length)return;
  industryLangAnswered=true;const ok=choice===q.a;if(ok&&!restoring)industryLangScore++;if(!restoring&&!ok)recordIndustryWrong('industryLanguage',industryLangIndex,q,choice,q.c,q.a);if(!restoring)storeActivePractice({module:'industryLanguage',index:industryLangIndex,score:industryLangScore,answered:true,selected:choice});
- $('industryLanguageChoices').querySelectorAll('button').forEach((b,i)=>{b.disabled=true;if(i===q.a){b.style.border='2px solid #6e9c78';b.style.background='#e8f2e7';}else if(i===choice){b.style.border='2px solid #d18b76';b.style.background='#faece7';}});
+ applyAnswerFeedback($('industryLanguageChoices'),q.a,choice);
  $('industryLanguageFeedback').innerHTML='<div class="lesson" style="margin-top:12px"><b>'+(ok?'回答正确！':'回答错误。')+'</b><p>'+q.why+'</p><p><b>现场日语：</b>'+q.jp+'</p><p><b>中文：</b>'+q.zh+'</p><button class="secondary" onclick="speak('+JSON.stringify(q.jp)+')">🔊 听标准发音</button></div><button class="btn" style="margin-top:10px" onclick="nextIndustryLanguageSafety()">'+(industryLangIndex===INDUSTRY_LANGUAGE_SAFETY.length-1?'查看成绩':'下一题')+'</button>';
 }
 function nextIndustryLanguageSafety(){if(!industryLangAnswered)return;industryLangIndex++;industryLangAnswered=false;if(industryLangIndex<INDUSTRY_LANGUAGE_SAFETY.length)storeActivePractice({module:'industryLanguage',index:industryLangIndex,score:industryLangScore,answered:false,selected:null});renderIndustryLanguageSafety();}
@@ -748,7 +783,7 @@ function answerIndustryKnowledge(choice,restoring=false){
  if(industryKnowledgeAnswered&&!restoring)return;const q=INDUSTRY_KNOWLEDGE_QUESTIONS[industryKnowledgeIndex];if(!q||!Number.isInteger(choice)||choice<0||choice>=q.c.length)return;
  industryKnowledgeAnswered=true;const ok=choice===q.a;if(ok&&!restoring)industryKnowledgeScore++;else if(!ok&&!restoring){state.industryKnowledgeWrong=state.industryKnowledgeWrong||[];state.industryKnowledgeWrong.push({id:state.industryKnowledgeSessionId+':'+industryKnowledgeIndex,session:state.industryKnowledgeSessionId,q:q.q,selected:q.c[choice],answer:q.c[q.a],why:q.why,reviewed:false,updatedAt:new Date().toISOString()});}
  if(!restoring)storeActivePractice({module:'industryKnowledge',sessionId:state.industryKnowledgeSessionId,index:industryKnowledgeIndex,score:industryKnowledgeScore,answered:true,selected:choice});
- $('industryKnowledgeChoices').querySelectorAll('button').forEach((b,i)=>{b.disabled=true;if(i===q.a){b.style.border='2px solid #6f9b73';b.style.background='#e8f2e7';}else if(i===choice){b.style.border='2px solid #d18b76';b.style.background='#faece7';}});
+ applyAnswerFeedback($('industryKnowledgeChoices'),q.a,choice);
  $('industryKnowledgeFeedback').innerHTML='<div class="notice" style="margin-top:12px">'+(ok?'回答正确！':'回答错误。')+'<br><b>正确答案：</b>'+q.c[q.a]+'<br><b>知识解析：</b>'+q.why+'</div><button class="btn" style="margin-top:10px" onclick="nextIndustryKnowledgeQuestion()">'+(industryKnowledgeIndex===INDUSTRY_KNOWLEDGE_QUESTIONS.length-1?'查看成绩':'下一题')+'</button>';
 }
 function nextIndustryKnowledgeQuestion(){if(!industryKnowledgeAnswered)return;industryKnowledgeIndex++;industryKnowledgeAnswered=false;if(industryKnowledgeIndex<INDUSTRY_KNOWLEDGE_QUESTIONS.length)storeActivePractice({module:'industryKnowledge',sessionId:state.industryKnowledgeSessionId,index:industryKnowledgeIndex,score:industryKnowledgeScore,answered:false,selected:null});renderIndustryKnowledgeQuestion();}
@@ -776,7 +811,7 @@ function renderIndustrySafetyQuestion(){
 function answerIndustrySafety(choice,restoring=false){
  if(industrySafetyAnswered&&!restoring)return;const q=INDUSTRY_SAFETY_QUESTIONS[industrySafetyIndex];if(!q||!Number.isInteger(choice)||choice<0||choice>=q.c.length)return;
  industrySafetyAnswered=true;const ok=choice===q.a;if(ok&&!restoring)industrySafetyScore++;if(!restoring&&!ok)recordIndustryWrong('industrySafety',industrySafetyIndex,q,choice,q.c,q.a);if(!restoring)storeActivePractice({module:'industrySafety',index:industrySafetyIndex,score:industrySafetyScore,answered:true,selected:choice});
- $('industrySafetyChoices').querySelectorAll('button').forEach((b,i)=>{b.disabled=true;if(i===q.a){b.style.border='2px solid #6f9b73';b.style.background='#e8f2e7';}else if(i===choice){b.style.border='2px solid #d18b76';b.style.background='#faece7';}});
+ applyAnswerFeedback($('industrySafetyChoices'),q.a,choice);
  $('industrySafetyFeedback').innerHTML='<div class="notice" style="margin-top:12px">'+(ok?'回答正确！':'回答错误。')+'<br><b>正确答案：</b>'+q.c[q.a]+'<br><b>解析：</b>'+q.why+'</div><button class="btn" style="margin-top:10px" onclick="nextIndustrySafetyQuestion()">'+(industrySafetyIndex===INDUSTRY_SAFETY_QUESTIONS.length-1?'查看成绩':'下一题')+'</button>';
 }
 function nextIndustrySafetyQuestion(){if(!industrySafetyAnswered)return;industrySafetyIndex++;industrySafetyAnswered=false;if(industrySafetyIndex<INDUSTRY_SAFETY_QUESTIONS.length)storeActivePractice({module:'industrySafety',index:industrySafetyIndex,score:industrySafetyScore,answered:false,selected:null});renderIndustrySafetyQuestion();}
@@ -803,7 +838,7 @@ function renderIndustryQuestion(){
  q.c.forEach((v,i)=>{const b=document.createElement('button');b.className='secondary';b.style.textAlign='left';b.textContent=String.fromCharCode(65+i)+'. '+v;b.onclick=()=>answerIndustryQuestion(i);$('industryChoices').append(b);});
  if(industryAnswered&&Number.isInteger(state.activePractice.selected))answerIndustryQuestion(state.activePractice.selected,true);
 }
-function answerIndustryQuestion(choice,restoring=false){if(industryAnswered&&!restoring)return;const q=INDUSTRY_QUESTIONS[industryIndex];if(!q||!Number.isInteger(choice)||choice<0||choice>=q.c.length)return;industryAnswered=true;if(choice===q.a&&!restoring)industryScore++;if(!restoring&&choice!==q.a)recordIndustryWrong('industryQuiz',industryIndex,q,choice,q.c,q.a);if(!restoring)storeActivePractice({module:'industryQuiz',index:industryIndex,score:industryScore,answered:true,selected:choice});$('industryChoices').querySelectorAll('button').forEach((b,i)=>{b.disabled=true;if(i===q.a)b.style.border='2px solid #6f9b73';else if(i===choice)b.style.border='2px solid #d18b76';});$('industryFeedback').innerHTML='<div class="notice" style="margin-top:12px">'+(choice===q.a?'回答正确！':'回答错误。')+'<br>正确答案：'+q.c[q.a]+'<br>'+q.why+'</div><button class="btn" style="margin-top:10px" onclick="nextIndustryQuizQuestion()">'+(industryIndex===INDUSTRY_QUESTIONS.length-1?'查看成绩':'下一题')+'</button>';}
+function answerIndustryQuestion(choice,restoring=false){if(industryAnswered&&!restoring)return;const q=INDUSTRY_QUESTIONS[industryIndex];if(!q||!Number.isInteger(choice)||choice<0||choice>=q.c.length)return;industryAnswered=true;if(choice===q.a&&!restoring)industryScore++;if(!restoring&&choice!==q.a)recordIndustryWrong('industryQuiz',industryIndex,q,choice,q.c,q.a);if(!restoring)storeActivePractice({module:'industryQuiz',index:industryIndex,score:industryScore,answered:true,selected:choice});applyAnswerFeedback($('industryChoices'),q.a,choice);$('industryFeedback').innerHTML='<div class="notice" style="margin-top:12px">'+(choice===q.a?'回答正确！':'回答错误。')+'<br>正确答案：'+q.c[q.a]+'<br>'+q.why+'</div><button class="btn" style="margin-top:10px" onclick="nextIndustryQuizQuestion()">'+(industryIndex===INDUSTRY_QUESTIONS.length-1?'查看成绩':'下一题')+'</button>';}
 function nextIndustryQuizQuestion(){if(!industryAnswered)return;industryIndex++;industryAnswered=false;if(industryIndex<INDUSTRY_QUESTIONS.length)storeActivePractice({module:'industryQuiz',index:industryIndex,score:industryScore,answered:false,selected:null});renderIndustryQuestion();}
 
 
@@ -846,7 +881,7 @@ function answerIndustryPractical(choice,restoring=false){
  if(industryPracticalAnswered&&!restoring)return;const q=INDUSTRY_PRACTICAL_QUESTIONS[industryPracticalOrder[industryPracticalIndex]];if(!q||!Number.isInteger(choice)||choice<0||choice>=q.c.length)return;
  industryPracticalAnswered=true;const ok=choice===q.a;if(ok&&!restoring)industryPracticalScore++;if(!restoring&&!ok)recordIndustryWrong('industryPractical',industryPracticalOrder[industryPracticalIndex],q,choice,q.c,q.a);
  if(!restoring)storeActivePractice({module:'industryPractical',order:industryPracticalOrder.slice(),index:industryPracticalIndex,score:industryPracticalScore,answered:true,selected:choice});
- $('industryPracticalChoices').querySelectorAll('button').forEach((b,i)=>{b.disabled=true;if(i===q.a){b.style.border='2px solid #6f9b73';b.style.background='#e8f2e7';}else if(i===choice){b.style.border='2px solid #d18b76';b.style.background='#faece7';}});
+ applyAnswerFeedback($('industryPracticalChoices'),q.a,choice);
  $('industryPracticalFeedback').innerHTML='<div class="notice" style="margin-top:12px">'+(ok?'回答正确！':'回答错误。')+'<br><b>正确答案：</b>'+q.c[q.a]+'<br><b>解析：</b>'+q.why+'</div><button class="btn" style="margin-top:10px" onclick="nextIndustryPracticalQuestion()">'+(industryPracticalIndex===industryPracticalOrder.length-1?'查看成绩':'下一题')+'</button>';
 }
 function nextIndustryPracticalQuestion(){if(!industryPracticalAnswered)return;industryPracticalIndex++;industryPracticalAnswered=false;if(industryPracticalIndex<industryPracticalOrder.length)storeActivePractice({module:'industryPractical',order:industryPracticalOrder.slice(),index:industryPracticalIndex,score:industryPracticalScore,answered:false,selected:null});renderIndustryPracticalQuestion();}
@@ -876,7 +911,7 @@ function renderListeningQuestion(){
 }
 function answerListening(choice,restoring=false){
  if(listenAnswered&&!restoring)return;const q=LISTENING_QUESTIONS[listenIndex];if(!q||!Number.isInteger(choice)||choice<0||choice>=q.choices.length)return;listenAnswered=true;const ok=choice===q.a;if(ok&&!restoring)listenScore++;if(!restoring&&!ok)recordIndustryWrong('basicListening',listenIndex,q,choice,q.choices,q.a);if(!restoring)storeActivePractice({module:'basicListening',index:listenIndex,score:listenScore,answered:true,selected:choice});
- document.querySelectorAll('#listenChoices button').forEach((b,i)=>{b.disabled=true;if(i===q.a){b.style.border='2px solid #6f9b73';b.style.background='#e8f2e7'}else if(i===choice){b.style.border='2px solid #d18b76';b.style.background='#faece7'}});
+ applyAnswerFeedback($('listenChoices'),q.a,choice);
  $('listenFeedback').innerHTML='<div class="notice" style="margin-top:12px">'+(ok?'回答正确！':'这题答错了。')+'<br>正确答案：'+q.choices[q.a]+'<br><b>听力原文：</b>'+q.audio+'<br><b>中文：</b>'+q.zh+'</div><button class="btn" style="margin-top:10px" onclick="nextListeningQuestion()">'+(listenIndex===LISTENING_QUESTIONS.length-1?'查看成绩':'下一题')+'</button>';
 }
 function nextListeningQuestion(){if(!listenAnswered)return;listenIndex++;listenAnswered=false;if(listenIndex<LISTENING_QUESTIONS.length)storeActivePractice({module:'basicListening',index:listenIndex,score:listenScore,answered:false,selected:null});renderListeningQuestion();}
