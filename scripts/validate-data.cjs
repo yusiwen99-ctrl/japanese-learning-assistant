@@ -373,6 +373,7 @@ assert(html.includes('state=merged;storageReadError=null;const notice=$(\'storag
 // Validate every whitelisted backup field by its actual persisted data type.
 const validationStart=html.indexOf('function validateBackupState(incoming){');
 const validationEnd=html.indexOf('return true;}',validationStart)+'return true;}'.length;
+const validationSource=html.slice(validationStart,validationEnd+'return true;}'.length);
 assert(validationStart>=0&&validationEnd>validationStart,'Could not isolate validateBackupState for behavioral tests');
 const validateBackupState=vm.runInNewContext('('+html.slice(validationStart,validationEnd)+')');
 validateBackupState({industryKnowledgeSessionId:'ik-session-1'});
@@ -741,8 +742,8 @@ for(const [module,collection] of Object.entries(atomicCompletionCollections)){
 const completionCollections=[...new Set(Object.values(atomicCompletionCollections))];
 const migrationSource=html.slice(html.indexOf('function migrateBackupPayload(data){'),html.indexOf('function clearCourseWrong('));
 const migrationKeys=migrationSource.match(/const allowedKeys=\[([^\]]+)\]/)?.[1]||'';
-const validationSource=html.slice(html.indexOf('function validateBackupState(incoming){'),html.indexOf('return true;}')+'return true;}'.length);
-const validationKeys=validationSource.match(/const arrayKeys=\[([^\]]+)\]/)?.[1]||'';
+const validationStart=html.indexOf('function validateBackupState(incoming){');
+const validationEnd=html.indexOf('return true;}',validationStart);
 for(const collection of completionCollections){
   assert(migrationKeys.includes("'"+collection+"'"),'Backup migration allowlist must include completed practice results: '+collection);
   assert(validationKeys.includes("'"+collection+"'"),'Backup type validation must include completed practice results: '+collection);
