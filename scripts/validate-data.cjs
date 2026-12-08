@@ -992,13 +992,14 @@ const resumeCases=[
  ['industryLanguage','resumeIndustryLanguageSafety','industry','renderIndustryLanguageSafety']
 ];
 for(const [module,resumeFn,page,renderFn] of resumeCases){
- assert(resumeNotice.includes(module+':\''+resumeFn+'()\''),'Resume notice must expose the correct action for '+module);
+ assert(resumeNotice.includes(module+':\\''+resumeFn+'()\\''),'Resume notice must expose the correct action for '+module);
  const fnStart=html.indexOf('function '+resumeFn+'(');
  const fnEnd=html.indexOf('\nfunction ',fnStart+10);
  assert(fnStart>=0&&fnEnd>fnStart,'Missing resume handler for '+module);
  const fnSource=html.slice(fnStart,fnEnd);
  const ctx={
   state:{activePractice:{module,index:1,score:1,answered:true,selected:0,questions:[{question:'q1',choices:['a','b'],answer:0},{question:'q2',choices:['a','b'],answer:0}],order:[1,0],sessionId:'session-fixture'}},
+  visited:null,rendered:null,
   LISTENING_QUESTIONS:[{choices:['a','b']},{choices:['a','b']}],
   INDUSTRY_LISTENING:[{choices:['a','b']},{choices:['a','b']}],
   INDUSTRY_ROLEPLAY:[{choices:['a','b']},{choices:['a','b']}],
@@ -1007,21 +1008,20 @@ for(const [module,resumeFn,page,renderFn] of resumeCases){
   INDUSTRY_PRACTICAL_QUESTIONS:[{c:['a','b']},{c:['a','b']}],
   INDUSTRY_KNOWLEDGE_QUESTIONS:[{c:['a','b']},{c:['a','b']}],
   INDUSTRY_LANGUAGE_SAFETY:[{c:['a','b']},{c:['a','b']}],
-  go(pageName){this.visited=pageName;},
-  renderMockQuestion(){this.rendered='renderMockQuestion';},
-  renderListeningQuestion(){this.rendered='renderListeningQuestion';},
-  renderIndustryListening(){this.rendered='renderIndustryListening';},
-  renderIndustryRoleplay(){this.rendered='renderIndustryRoleplay';},
-  renderIndustrySafetyQuestion(){this.rendered='renderIndustrySafetyQuestion';},
-  renderIndustryQuestion(){this.rendered='renderIndustryQuestion';},
-  renderIndustryPracticalQuestion(){this.rendered='renderIndustryPracticalQuestion';},
-  renderIndustryKnowledgeQuestion(){this.rendered='renderIndustryKnowledgeQuestion';},
-  renderIndustryLanguageSafety(){this.rendered='renderIndustryLanguageSafety';},
+  go(pageName){visited=pageName;},
+  renderMockQuestion(){rendered='renderMockQuestion';},
+  renderListeningQuestion(){rendered='renderListeningQuestion';},
+  renderIndustryListening(){rendered='renderIndustryListening';},
+  renderIndustryRoleplay(){rendered='renderIndustryRoleplay';},
+  renderIndustrySafetyQuestion(){rendered='renderIndustrySafetyQuestion';},
+  renderIndustryQuestion(){rendered='renderIndustryQuestion';},
+  renderIndustryPracticalQuestion(){rendered='renderIndustryPracticalQuestion';},
+  renderIndustryKnowledgeQuestion(){rendered='renderIndustryKnowledgeQuestion';},
+  renderIndustryLanguageSafety(){rendered='renderIndustryLanguageSafety';},
   clearActivePractice(){this.cleared=true;},
   renderResumePracticeNotice(){this.noticeRendered=true;}
  };
- vm.runInNewContext(fnSource,ctx);
- ctx[resumeFn]();
+ vm.runInNewContext(fnSource+';'+resumeFn+'();',ctx);
  assert(ctx.visited===page,'Resume handler must navigate to the correct page: '+module);
  assert(ctx.rendered===renderFn,'Resume handler must render the correct exercise: '+module);
  assert(ctx[({mockExam:'examIndex',basicListening:'listenIndex',industryListening:'industryListenIndex',industryRoleplay:'industryRoleIndex',industrySafety:'industrySafetyIndex',industryQuiz:'industryIndex',industryPractical:'industryPracticalIndex',industryKnowledge:'industryKnowledgeIndex',industryLanguage:'industryLangIndex'})[module]]===1,'Resume handler must restore the saved question index: '+module);
