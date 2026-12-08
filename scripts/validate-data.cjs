@@ -661,6 +661,20 @@ assert(salvage.includes('其他词汇、成绩和错题记录均予以保留'), 
 assert(html.includes('function mergeBackupState(current,incoming)'), 'Backup import must merge rather than replace the existing learning state');
 assert(html.includes("if(key==='activePractice'){if(b&&typeof b==='object'&&!Array.isArray(b)){"), 'Active practice must be merged as an isolated resumable snapshot');
 
+// Course wrong-answer deletions need tombstones so an older browser backup cannot resurrect reviewed/corrected items.
+assert(html.includes('courseWrongTombstones:{}'), 'New learning states must initialize course wrong-answer tombstones');
+assert(html.includes('function clearCourseWrong(key){'), 'Clearing a course wrong answer must record a deletion timestamp');
+assert(html.includes('state.courseWrongTombstones[key]=new Date().toISOString();'), 'Course wrong-answer deletion must be timestamped');
+assert(html.includes('Object.entries(merged.courseWrongTombstones||{}).forEach'), 'Backup merge must apply course wrong-answer deletion tombstones');
+assert(html.includes("if(entry&&Number.isFinite(removed)&&(!Number.isFinite(updated)||removed>=updated))delete merged.courseWrong[key];"), 'An older wrong-answer entry must not override a newer deletion tombstone');
+assert(html.includes("schemaVersion:'1.2.0'"), 'New exports must use schema version 1.2.0');
+assert(html.includes("['1.0.0','1.1.0','1.2.0'].includes(sourceVersion)"), 'Backup migration must continue accepting older schemas while supporting 1.2.0');
+assert(html.includes("courseWrongTombstones','timer'"), 'Backup validation must accept and validate tombstone maps');
+assert(html.includes("courseWrongTombstones','activePractice'"), 'Backup migration must allow tombstone maps');
+assert(html.includes("clearCourseWrong('n5-l08-q'+adjIndex)"), 'Correct answers in adjective practice must record deletion tombstones');
+assert(html.includes("clearCourseWrong('n5-l09-q'+karaIndex)"), 'Correct answers in kara practice must record deletion tombstones');
+assert(html.includes("if(x.kind==='course')clearCourseWrong(x.key);"), 'Marking a course wrong answer reviewed must record deletion tombstones');
+
 // Cross-browser merge invariants: preserve independent keys and never regress a reviewed wrong-answer record.
 assert(html.includes('const combined={...previous,...item};'), 'Duplicate records with the same stable signature must merge their fields');
 assert(html.includes('combined.reviewed=previous.reviewed===true||item.reviewed===true;'), 'A reviewed wrong-answer flag must remain reviewed when merging an older unreviewed copy');
