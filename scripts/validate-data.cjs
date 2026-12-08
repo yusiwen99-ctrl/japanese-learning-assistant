@@ -425,9 +425,9 @@ const latestSessionEnd=html.indexOf('\nfunction renderIndustryProgress()',latest
 assert(latestSessionStart>=0&&latestSessionEnd>latestSessionStart,'Latest completed-session selector is missing');
 const latestSessionContext={Date};
 vm.runInNewContext(html.slice(latestSessionStart,latestSessionEnd),latestSessionContext);
+const chronologicalSessions=[{id:'newer',date:'2026-12-08',completedAt:'2026-12-08T12:00:00.000Z',score:9},{id:'older',date:'2026-12-08',completedAt:'2026-12-08T09:00:00.000Z',score:4}];
 assert(latestSessionContext.sortPracticeSessionsByCompletion(chronologicalSessions).map(x=>x.id).join(',')==='older,newer','N5 exam history must sort imported sessions by completion time rather than backup insertion order');
 assert(html.includes('sortPracticeSessionsByCompletion(exams).slice(-5).reverse()'),'N5 learning report must display the five most recent exam sessions chronologically');
-const chronologicalSessions=[{id:'newer',date:'2026-12-08',completedAt:'2026-12-08T12:00:00.000Z',score:9},{id:'older',date:'2026-12-08',completedAt:'2026-12-08T09:00:00.000Z',score:4}];
 assert(latestSessionContext.latestPracticeSession(chronologicalSessions).id==='newer','Progress report must display the chronologically latest session after out-of-order cross-browser imports');
 assert(latestSessionContext.latestPracticeSession([{id:'legacy-a',date:'2026-12-07',score:2},{id:'legacy-b',date:'2026-12-08',score:3}]).id==='legacy-b','Legacy sessions without completion timestamps must retain date-based latest-session behavior');
 // Execute the actual browser merge function against repeat-import and cross-browser migration fixtures.
