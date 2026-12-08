@@ -419,7 +419,15 @@ const sessionIdContext={Date,Math};
 vm.runInNewContext(html.slice(sessionIdStart,sessionIdEnd),sessionIdContext);
 const generatedSessionIds=[sessionIdContext.createSessionId(),sessionIdContext.createSessionId()];
 assert(generatedSessionIds.every(id=>typeof id==='string'&&id.startsWith('session-'))&&generatedSessionIds[0]!==generatedSessionIds[1],'Completed practice sessions must receive distinct stable merge identities');
-assert((html.match(/id:createSessionId\(\),date:today\(\),score:/g)||[]).length===9,'All nine completed practice session record types must carry unique IDs for cross-browser merging');
+assert((html.match(/id:createSessionId\(\),date:today\(\),completedAt:new Date\(\)\.toISOString\(\),score:/g)||[]).length===9,'All nine completed practice session record types must carry unique IDs and completion timestamps for cross-browser merging');
+const latestSessionStart=html.indexOf('function latestPracticeSession(list){');
+const latestSessionEnd=html.indexOf('\nfunction renderIndustryProgress()',latestSessionStart);
+assert(latestSessionStart>=0&&latestSessionEnd>latestSessionStart,'Latest completed-session selector is missing');
+const latestSessionContext={Date};
+vm.runInNewContext(html.slice(latestSessionStart,latestSessionEnd),latestSessionContext);
+const chronologicalSessions=[{id:'newer',date:'2026-12-08',completedAt:'2026-12-08T12:00:00.000Z',score:9},{id:'older',date:'2026-12-08',completedAt:'2026-12-08T09:00:00.000Z',score:4}];
+assert(latestSessionContext.latestPracticeSession(chronologicalSessions).id==='newer','Progress report must display the chronologically latest session after out-of-order cross-browser imports');
+assert(latestSessionContext.latestPracticeSession([{id:'legacy-a',date:'2026-12-07',score:2},{id:'legacy-b',date:'2026-12-08',score:3}]).id==='legacy-b','Legacy sessions without completion timestamps must retain date-based latest-session behavior');
 // Execute the actual browser merge function against repeat-import and cross-browser migration fixtures.
 const mergeStart = html.indexOf('function mergeBackupState(');
 const mergeEnd = html.indexOf('return merged;}', mergeStart) + 'return merged;}'.length;
