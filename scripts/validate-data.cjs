@@ -646,7 +646,7 @@ assert(html.includes('reader.onabort=()=>{finishImport();'), 'Aborted file reads
 assert(html.includes('finally{finishImport();}'), 'All completed import paths, including cancellation and validation errors, must release the import lock');
 
 // Backup import must validate completely before touching current data, and persist before swapping in-memory state.
-const importHandler = html.slice(html.indexOf("$('import').onclick="), html.indexOf("\nrenderLessons();", html.indexOf("$('import').onclick="));
+const importStart = html.indexOf("$('import').onclick="); const importEnd = html.indexOf("\\nrenderLessons();", importStart); const importHandler = html.slice(importStart, importEnd);
 assert(importHandler.indexOf('migrateBackupPayload(data);validateBackupState(backup.state);') >= 0, 'Backup import must migrate and validate the entire payload before merging');
 assert(importHandler.indexOf('const merged=mergeBackupState(state,backup.state);') < importHandler.indexOf('localStorage.setItem(KEY,JSON.stringify(merged));'), 'Backup merge must be prepared before writing');
 assert(importHandler.indexOf('localStorage.setItem(KEY,JSON.stringify(merged));') < importHandler.indexOf('state=merged;'), 'In-memory learning state must change only after storage write succeeds');
