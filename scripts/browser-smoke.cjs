@@ -175,7 +175,9 @@ function assert(condition, message) {
     const listeningCheckpointAfterReload = await page.evaluate(() => ({
       activePractice: JSON.parse(localStorage.getItem('jpStudyApp_v1'))?.activePractice || null,
       notice: document.querySelector('#resumePracticeNotice')?.innerText || '',
-      homeClass: document.querySelector('#home')?.className || ''
+      homeClass: document.querySelector('#home')?.className || '',
+      storageNotice: document.querySelector('#storageNotice')?.innerText || '',
+      pageErrors: window.__smokePageErrors || []
     }));
     assert(listeningCheckpointAfterReload.activePractice?.module === 'basicListening',
       'Listening checkpoint did not survive reload: ' + JSON.stringify(listeningCheckpointAfterReload));
