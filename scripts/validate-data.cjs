@@ -342,7 +342,7 @@ for (const marker of ["schemaVersion:'1.1.0'","app:'japanese-learning-assistant'
   assert(html.includes(marker), 'Missing backup import/export safeguard: ' + marker);
 }
 assert(html.includes("['__proto__','prototype','constructor'].includes(key)"), 'Backup merge must ignore prototype-polluting keys');
-assert(html.includes("if(key==='activePractice'){if(b&&typeof b==='object'&&!Array.isArray(b))merged[key]={...b};return;}"), 'Backup merge must preserve the current unfinished practice when the imported backup has no active practice');
+assert(html.includes("if(key==='activePractice'){if(b&&typeof b==='object'&&!Array.isArray(b)){const currentTime=Date.parse(a?.updatedAt||'')"), 'Backup merge must preserve current or newer unfinished practice when importing a backup');
 assert(html.includes("reviewed:previous.reviewed===true||item.reviewed===true"), 'Backup merge must not revert an already-reviewed mistake when importing an older backup');
 
 assert(html.includes("currentTime>incomingTime"), 'Backup merge must preserve newer in-progress practice over a stale imported backup');
