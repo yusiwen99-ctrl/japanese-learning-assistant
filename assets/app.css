@@ -93,9 +93,6 @@ button:disabled{opacity:.48;cursor:not-allowed;transform:none}
 }
 
 /* Bring the industry-learning area into the same quiet KOTONOHA palette. */
-#industry>.card[style*="linear-gradient"]{background:linear-gradient(125deg,#F3F0E8,#E9EEE7)!important;border:1px solid #E2E2D8!important;box-shadow:0 5px 20px #343B3608}
-#industry>.card[style*="linear-gradient"] b{color:#3D463F}
-#industry>.card[style*="linear-gradient"] .sub{color:#737B71!important}
 #industry .card{margin-bottom:12px}
 #industry .row button{max-width:100%}
 #courses .lesson{background:linear-gradient(145deg,#FFFEFB,#F9F8F3)}
@@ -221,13 +218,6 @@ body{background:linear-gradient(180deg,var(--color-page-tint) 0,var(--color-page
 .stat strong{color:var(--color-brand-strong)}
 .notice{background:var(--color-warning-soft);border:1px solid #E8E0D1;color:var(--color-warning)}
 .empty{background:var(--color-surface);border-color:var(--color-border-strong);color:var(--color-muted)}
-#industry>.card[style*="linear-gradient"]{
-  background:linear-gradient(125deg,var(--color-page-tint),var(--color-brand-soft))!important;
-  border:1px solid var(--color-line)!important;
-  box-shadow:var(--shadow-card);
-}
-#industry>.card[style*="linear-gradient"] b{color:var(--color-ink)}
-#industry>.card[style*="linear-gradient"] .sub{color:var(--color-muted)!important}
 #courses .lesson{background:linear-gradient(145deg,var(--color-surface),var(--color-surface-soft))}
 #vocab .detail,#grammar .detail{background:var(--color-surface-soft)}
 #progress .card,#progress .stat{background:var(--color-surface)}
@@ -273,9 +263,3 @@ body{background:linear-gradient(180deg,var(--color-page-tint) 0,var(--color-page
 .transcript-notice{margin-top:12px}
 .modal-overlay{position:fixed;inset:0;background:#343B3675;z-index:10;display:flex;align-items:end;padding:12px;backdrop-filter:blur(5px)}
 .modal-sheet{width:100%;max-height:min(80dvh,calc(100dvh - 24px));overflow:auto;overscroll-behavior:contain;border:1px solid var(--color-line);border-radius:var(--radius-large);box-shadow:var(--shadow-floating);padding:18px}
-@media(min-width:900px){
-  #home .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-}
-@media(max-width:560px){
-  .modal-sheet{max-height:min(80dvh,calc(100dvh - 24px))}
-}
