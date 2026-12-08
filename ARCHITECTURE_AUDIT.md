@@ -160,3 +160,19 @@ These are hosted CI results only. iPhone Safari/Chrome, microphone permissions, 
   - JavaScript syntax and curriculum/data validation run `48114325762`: success.
   - Playwright Chromium browser smoke run `48114341808`: success.
 - This verifies the malformed-storage protection in the automated Chromium environment. It does not establish iPhone Safari/Chrome or physical-device storage behavior.
+
+
+## Stage C implementation — backup service extraction (2026-12-09)
+
+- Added `assets/backup.js` as a dedicated classic-script service for `migrateBackupPayload()` and `mergeBackupState()`.
+- Loaded the backup service after `assets/storage.js` and before `assets/app.js`; the application continues to call the same global function names from its existing import handler.
+- Removed the migration and merge implementations from `assets/app.js`; backup schema allowlists, supported schema versions, timer-pausing behavior, conflict resolution, deduplication, and tombstone semantics were moved without intentional behavior changes.
+- Extended `scripts/validate-data.cjs` to verify service ownership and script order. Existing behavioral fixtures continue to exercise legacy schema migration, unknown-field rejection, cross-device merges, repeat-import idempotency, reviewed mistakes, resumable practice, and all nine practice-result collections.
+- Verified head for this extraction: `f6e3a0625561f6a8cbec04884dd809341adf2cf0`.
+- CI: JavaScript syntax + curriculum/data validation — run `48121618211`, success; Playwright Chromium browser smoke — run `48121618125`, success.
+- Scope remains deliberately narrow: backup schema validation still depends on application question-bank constants and remains in `assets/app.js`; only migration and merge policy have been extracted. The storage adapter remains a thin I/O boundary. No learner-data format, storage key, or backup schema version was changed.
+- These are hosted CI checks, not physical-device acceptance. iPhone Safari/Chrome, microphone permission, and lock-screen/background behavior remain unverified on real devices.
+
+### Next safe Stage C step
+
+Before extracting progress/session services, add explicit browser-level fault-injection coverage for storage read/write failures and failed practice-completion persistence. Keep transaction rollback behavior unchanged, then extract only a boundary whose dependencies and recovery contract are covered by tests.
