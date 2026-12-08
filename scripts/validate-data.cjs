@@ -666,6 +666,9 @@ assert(html.includes('courseWrongTombstones:{}'), 'New learning states must init
 assert(html.includes('function clearCourseWrong(key){'), 'Clearing a course wrong answer must record a deletion timestamp');
 assert(html.includes('state.courseWrongTombstones[key]=new Date().toISOString();'), 'Course wrong-answer deletion must be timestamped');
 assert(html.includes('Object.entries(merged.courseWrongTombstones||{}).forEach'), 'Backup merge must apply course wrong-answer deletion tombstones');
+assert(html.includes("if(key==='courseWrongTombstones'){const combined={...(a||{})};"), 'Merging backups must compare tombstone timestamps rather than blindly replacing them');
+assert(html.includes("const objectKeys=['wrong','lessonStatus','courseResults','courseWrong','courseWrongTombstones','timer'];"), 'Backup payload validation must validate tombstone maps as objects');
+assert(html.includes("delete state.courseWrongTombstones?.[key];state.courseWrong[key]={"), 'A newly incorrect answer must clear an older deletion tombstone before saving');
 assert(html.includes("if(entry&&Number.isFinite(removed)&&(!Number.isFinite(updated)||removed>=updated))delete merged.courseWrong[key];"), 'An older wrong-answer entry must not override a newer deletion tombstone');
 assert(html.includes("schemaVersion:'1.2.0'"), 'New exports must use schema version 1.2.0');
 assert(html.includes("['1.0.0','1.1.0','1.2.0'].includes(sourceVersion)"), 'Backup migration must continue accepting older schemas while supporting 1.2.0');
