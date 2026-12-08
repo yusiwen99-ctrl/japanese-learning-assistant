@@ -999,7 +999,6 @@ for(const [module,resumeFn,page,renderFn] of resumeCases){
  const fnSource=html.slice(fnStart,fnEnd);
  const ctx={
   state:{activePractice:{module,index:1,score:1,answered:true,selected:0,questions:[{question:'q1',choices:['a','b'],answer:0},{question:'q2',choices:['a','b'],answer:0}],order:[1,0],sessionId:'session-fixture'}},
-  visited:null,rendered:null,
   LISTENING_QUESTIONS:[{choices:['a','b']},{choices:['a','b']}],
   INDUSTRY_LISTENING:[{choices:['a','b']},{choices:['a','b']}],
   INDUSTRY_ROLEPLAY:[{choices:['a','b']},{choices:['a','b']}],
@@ -1008,22 +1007,24 @@ for(const [module,resumeFn,page,renderFn] of resumeCases){
   INDUSTRY_PRACTICAL_QUESTIONS:[{c:['a','b']},{c:['a','b']}],
   INDUSTRY_KNOWLEDGE_QUESTIONS:[{c:['a','b']},{c:['a','b']}],
   INDUSTRY_LANGUAGE_SAFETY:[{c:['a','b']},{c:['a','b']}],
-  go(pageName){visited=pageName;},
-  renderMockQuestion(){rendered='renderMockQuestion';},
-  renderListeningQuestion(){rendered='renderListeningQuestion';},
-  renderIndustryListening(){rendered='renderIndustryListening';},
-  renderIndustryRoleplay(){rendered='renderIndustryRoleplay';},
-  renderIndustrySafetyQuestion(){rendered='renderIndustrySafetyQuestion';},
-  renderIndustryQuestion(){rendered='renderIndustryQuestion';},
-  renderIndustryPracticalQuestion(){rendered='renderIndustryPracticalQuestion';},
-  renderIndustryKnowledgeQuestion(){rendered='renderIndustryKnowledgeQuestion';},
-  renderIndustryLanguageSafety(){rendered='renderIndustryLanguageSafety';},
+  go(pageName){resumeVisitedPages.push(pageName);},
+  renderMockQuestion(){resumeRenderedViews.push('renderMockQuestion');},
+  renderListeningQuestion(){resumeRenderedViews.push('renderListeningQuestion');},
+  renderIndustryListening(){resumeRenderedViews.push('renderIndustryListening');},
+  renderIndustryRoleplay(){resumeRenderedViews.push('renderIndustryRoleplay');},
+  renderIndustrySafetyQuestion(){resumeRenderedViews.push('renderIndustrySafetyQuestion');},
+  renderIndustryQuestion(){resumeRenderedViews.push('renderIndustryQuestion');},
+  renderIndustryPracticalQuestion(){resumeRenderedViews.push('renderIndustryPracticalQuestion');},
+  renderIndustryKnowledgeQuestion(){resumeRenderedViews.push('renderIndustryKnowledgeQuestion');},
+  renderIndustryLanguageSafety(){resumeRenderedViews.push('renderIndustryLanguageSafety');},
   clearActivePractice(){this.cleared=true;},
   renderResumePracticeNotice(){this.noticeRendered=true;}
  };
+ const resumeVisitedPages=[],resumeRenderedViews=[];
+ ctx.resumeVisitedPages=resumeVisitedPages;ctx.resumeRenderedViews=resumeRenderedViews;
  vm.runInNewContext(fnSource+';'+resumeFn+'();',ctx);
- assert(ctx.visited===page,'Resume handler must navigate to the correct page: '+module);
- assert(ctx.rendered===renderFn,'Resume handler must render the correct exercise: '+module);
+ assert(resumeVisitedPages[0]===page,'Resume handler must navigate to the correct page: '+module);
+ assert(resumeRenderedViews[0]===renderFn,'Resume handler must render the correct exercise: '+module);
  assert(ctx[({mockExam:'examIndex',basicListening:'listenIndex',industryListening:'industryListenIndex',industryRoleplay:'industryRoleIndex',industrySafety:'industrySafetyIndex',industryQuiz:'industryIndex',industryPractical:'industryPracticalIndex',industryKnowledge:'industryKnowledgeIndex',industryLanguage:'industryLangIndex'})[module]]===1,'Resume handler must restore the saved question index: '+module);
  assert(ctx[({mockExam:'examScore',basicListening:'listenScore',industryListening:'industryListenScore',industryRoleplay:'industryRoleScore',industrySafety:'industrySafetyScore',industryQuiz:'industryScore',industryPractical:'industryPracticalScore',industryKnowledge:'industryKnowledgeScore',industryLanguage:'industryLangScore'})[module]]===1,'Resume handler must restore the saved score: '+module);
 }
