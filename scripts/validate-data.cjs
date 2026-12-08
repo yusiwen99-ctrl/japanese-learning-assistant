@@ -272,12 +272,17 @@ for (const marker of [
   "clearActivePractice('mockExam')",
   "clearActivePractice('basicListening')",
   "module:'industryListening'",
+  "module:'industryRoleplay'",
+  'resumeIndustryRoleplay()',
+  'nextIndustryRoleplay()',
+  'answerIndustryRoleplay(p.selected,true)',
   'nextIndustryListening()',
   'answerIndustryListening(state.activePractice.selected,true)'
 ]) {
   assert(html.includes(marker), 'Missing resumable practice wiring: ' + marker);
 }
 assert(html.includes('id="resumePracticeNotice"'), 'Homepage resume-practice notice is missing');
+assert(html.includes("'industryRoleplay'"), 'Roleplay resume module is missing from homepage recovery');
 assert(html.includes('state.activePractice.questions'), 'Mock exam question order is not persisted');
 
 const completionGuards = [
