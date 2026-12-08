@@ -1104,6 +1104,27 @@ function assert(condition, message) {
       'Microphone track was not released after MediaRecorder.stop threw');
     await mediaContext.close();
 
+    // Malformed local storage must be preserved byte-for-byte; the app must never replace it with defaults.
+    for (const malformedRaw of ['{', '[]', '"not-a-learning-state"']) {
+      const corruptContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
+      await corruptContext.addInitScript(raw => {
+        Storage.prototype.setItem.call(localStorage, 'jpStudyApp_v1', raw);
+      }, malformedRaw);
+      const corruptPage = await corruptContext.newPage();
+      corruptPage.on('pageerror', error => pageErrors.push(error.message));
+      await corruptPage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
+      await corruptPage.locator('#storageNotice').waitFor({ state: 'visible' });
+      assert((await corruptPage.locator('#storageNotice').innerText()).includes('为避免覆盖原始数据'),
+        'Corrupt local storage did not explain that original data is protected');
+      assert(await corruptPage.evaluate(() => localStorage.getItem('jpStudyApp_v1')) === malformedRaw,
+        'Startup replaced malformed local storage instead of preserving the original bytes');
+      await corruptPage.locator('.tabs button[data-page="vocab"]').click();
+      await corruptPage.locator('#flashcardKnown').click();
+      assert(await corruptPage.evaluate(() => localStorage.getItem('jpStudyApp_v1')) === malformedRaw,
+        'A normal learner interaction overwrote malformed local storage after startup');
+      await corruptContext.close();
+    }
+
     // Check for document-level horizontal overflow at common iPhone CSS widths.
     for (const width of [320, 375, 390, 430]) {
       await page.setViewportSize({ width, height: 844 });
