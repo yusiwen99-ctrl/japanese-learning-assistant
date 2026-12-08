@@ -186,6 +186,11 @@ assert(grammarEnd >= 0, 'N5 grammar library is not closed');
 const grammarSource = html.slice(grammarStart, grammarEnd);
 const grammarIds = [...grammarSource.matchAll(/\{id:'(g\d+)',lessonId:'(n5-l\d+)'/g)];
 assert(grammarIds.length >= 20, 'N5 grammar library has fewer than 20 grammar points');
+const grammarLevelTags = [...grammarSource.matchAll(/\{id:'(g\d+)',lessonId:'(n5-l\d+)',lesson:'第\d+课',levelTag:'([^']+)'/g)];
+assert(grammarLevelTags.length === grammarIds.length, 'Every grammar point must declare an individual levelTag');
+for (const match of grammarLevelTags) {
+  assert(['N5', 'N4', 'N5_N4', 'review'].includes(match[3]), 'Invalid levelTag for grammar point ' + match[1] + ': ' + match[3]);
+}
 for (const lesson of curriculum) {
   const lessonNumber = Number(lesson.id.slice(-2));
   const expectedVocabularyIds = vocabulary.filter(word => word.lesson === '第' + lessonNumber + '课').map(word => word.id);
