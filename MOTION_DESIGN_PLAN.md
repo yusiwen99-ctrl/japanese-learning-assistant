@@ -1,6 +1,6 @@
 # KOTONOHA Motion Design Plan
 
-Status: Phase 1 motion foundation implemented and CI-verified; Phases 2–4 pending
+Status: Phases 1–2 implemented and CI-verified; Phases 3–4 pending
 Created: 2026-12-09
 Scope: iOS-inspired, brand-led motion and interaction quality for 言和 · ことのは
 
@@ -53,11 +53,12 @@ Exact values may be tuned after device testing, but components should consume to
 - Strengthened `prefers-reduced-motion: reduce` to disable nonessential animation and transitions and suppress press transforms.
 - Added Playwright checks for shared token values and reduced-motion behavior. Existing iPhone-width overflow checks remain in the same browser suite.
 
-### Phase 2 — Navigation and modal continuity
-- Implement coordinated page exit/entry while keeping current page IDs, event handlers, and navigation semantics.
-- Add modal bottom-sheet entrance and exit, including scrim opacity.
-- Ensure closing is not delayed indefinitely, repeated taps cannot strand the modal, and focus/keyboard behavior remains usable.
-- Reduced-motion mode must make navigation and modal changes immediate or near-immediate.
+### Phase 2 — Navigation and modal continuity <done>
+- Added coordinated page exit/entry while preserving page IDs, tab state, section rendering, and existing navigation cleanup (including speech and shadowing teardown).
+- Added a short page-exit animation; outgoing sections are hidden after the visual transition, while rapid navigation cancels stale exit timers and settles on exactly one visible page.
+- Added modal fade/sheet dismissal. Closing begins immediately and does not delay save or learning logic; reopening cancels the pending close timer so a stale callback cannot hide the reopened modal.
+- Reduced-motion mode bypasses page and modal exit delays and hides surfaces immediately.
+- Added Playwright coverage for rapid page switching, modal close/reopen during dismissal, final hidden state, and reduced-motion navigation/modal behavior.
 
 ### Phase 3 — Learning interactions
 - Implement a restrained 3D flashcard flip with front/back accessibility and no duplicated content.
@@ -91,4 +92,4 @@ Exact values may be tuned after device testing, but components should consume to
 
 ## Current status
 
-Phase 1 is implemented on the existing Draft PR branch. The initial browser check caught the later-loaded `assets/motion.css` overriding a token from `assets/app.css`; the styles were consolidated into the dedicated motion stylesheet rather than weakening the test. The final Phase 1 commit `7ac1186a4a70320345d069ec8c15395dec866d21` passed JavaScript/data validation (run `48129113594`) and Chromium browser smoke (run `48129113611`). No application data schema, lesson/question IDs, storage keys, backup format, or learner records were changed. Physical iPhone Safari/Chrome testing has not yet been performed. PR #1 remains open, Draft, and unmerged.
+Phases 1 and 2 are implemented on the existing Draft PR branch. Phase 1 runtime commit `7ac1186a4a70320345d069ec8c15395dec866d21` passed JavaScript/data validation (run `48129113594`) and Chromium browser smoke (run `48129113611`). Phase 2 final commit `b7095b8b121e38d5419c4ebfb327eb955505b8da` passed JavaScript/data validation (push run `48130802789`, PR run `48130816311`) and Chromium browser smoke (push run `48130802784`, PR run `48130816384`). During validation, a static regression check correctly caught a speech-cancellation assertion that needed to follow the updated navigation variable; a browser fixture was also updated to use the modal lifecycle helper rather than bypassing it. The final runs are green. No application data schema, lesson/question IDs, storage keys, backup format, or learner records were changed. Physical iPhone Safari/Chrome testing has not yet been performed. PR #1 remains open, Draft, and unmerged.
