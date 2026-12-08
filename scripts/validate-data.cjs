@@ -418,9 +418,26 @@ for(const version of ['1.0.0','1.1.0','1.2.0','1.3.0']){
 }
 const backupValidationStart=html.indexOf('function validateBackupState(incoming){');
 const backupValidationEnd=html.indexOf('return true;}',backupValidationStart)+'return true;}'.length;
-const validationContext={Error,LISTENING_QUESTIONS:[],INDUSTRY_LISTENING:[],INDUSTRY_ROLEPLAY:[],INDUSTRY_SAFETY_QUESTIONS:[],INDUSTRY_QUESTIONS:[],INDUSTRY_PRACTICAL_QUESTIONS:[],INDUSTRY_KNOWLEDGE_QUESTIONS:[],INDUSTRY_LANGUAGE_SAFETY:[]};
+const practiceFixture=[{choices:['A','B'],c:['A','B']}];
+const validationContext={Error,LISTENING_QUESTIONS:practiceFixture,INDUSTRY_LISTENING:practiceFixture,INDUSTRY_ROLEPLAY:practiceFixture,INDUSTRY_SAFETY_QUESTIONS:practiceFixture,INDUSTRY_QUESTIONS:practiceFixture,INDUSTRY_PRACTICAL_QUESTIONS:practiceFixture,INDUSTRY_KNOWLEDGE_QUESTIONS:practiceFixture,INDUSTRY_LANGUAGE_SAFETY:practiceFixture};
 vm.runInNewContext(html.slice(backupValidationStart,backupValidationEnd),validationContext);
 assert(validationContext.validateBackupState({examSessions:[{date:'2026-12-08',score:8,total:10}]}),'Legacy session records without IDs must remain importable');
+const practiceModules=['mockExam','basicListening','industryListening','industryRoleplay','industrySafety','industryQuiz','industryPractical','industryKnowledge','industryLanguage'];
+const validPractice=(module,overrides={})=>({module,index:0,score:0,answered:false,selected:null,...(module==='industryPractical'?{order:[0]}:{}),...(module==='industryKnowledge'?{sessionId:'ik-session-1'}:{}),...(module==='mockExam'?{questions:[{question:'Question?',choices:['A','B'],answer:0}]}:{}),...overrides});
+for(const module of practiceModules){
+ assert(validationContext.validateBackupState({activePractice:validPractice(module)}),'Valid resumable practice state must pass validation: '+module);
+ let rejectedIndex=false;try{validationContext.validateBackupState({activePractice:validPractice(module,{index:1})});}catch(error){rejectedIndex=true;}
+ assert(rejectedIndex,'Out-of-range resumable practice index must be rejected: '+module);
+ let rejectedChoice=false;try{validationContext.validateBackupState({activePractice:validPractice(module,{answered:true,selected:2})});}catch(error){rejectedChoice=true;}
+ assert(rejectedChoice,'Out-of-range selected answer must be rejected: '+module);
+ let rejectedScore=false;try{validationContext.validateBackupState({activePractice:validPractice(module,{answered:true,selected:0,score:2})});}catch(error){rejectedScore=true;}
+ assert(rejectedScore,'Impossible resumable practice score must be rejected: '+module);
+}
+for(const order of [[0,0],[1],[-1],[2]]){
+ let rejected=false;try{validationContext.validateBackupState({activePractice:validPractice('industryPractical',{order})});}catch(error){rejected=true;}
+ assert(rejected,'Invalid practical exam order must be rejected: '+JSON.stringify(order));
+}
+console.log('Validated resumable practice bounds and answer integrity across all nine modules.');
 for(const field of ['lessonStatusUpdatedAt','courseWrongTombstones']){
  const valid=field==='lessonStatusUpdatedAt'?{[field]:{'n5-l09':'2026-12-08T08:00:00.000Z'}}:{[field]:{'n5-l09-q1':'2026-12-08T08:00:00.000Z'}};
 for(const field of ['wrong','lessonStatus','lessonStatusUpdatedAt','courseResults','courseWrong','courseWrongTombstones']){
