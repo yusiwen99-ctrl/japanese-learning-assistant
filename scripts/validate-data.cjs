@@ -925,3 +925,12 @@ assert(recordingUiSync.includes("$('recordStart').disabled=recording")&&recordin
 assert(html.includes("else if(activePage==='shadowing'){syncShadowRecordingControls();}"),'Returning to the visible tab must resynchronize recording controls');
 assert(html.includes("if(!recording&&$('recordStatus').textContent.startsWith('正在录音'))"),'An interrupted recording must not leave a misleading active-recording status');
 console.log('Validated recording-control recovery after tab visibility interruptions.');
+const shadowNavigationStart=html.indexOf('function shadowRecordingActive()');
+const shadowNavigationEnd=html.indexOf('async function startShadowRecording()',shadowNavigationStart);
+assert(shadowNavigationStart>=0&&shadowNavigationEnd>shadowNavigationStart,'Recording guards must be defined before recording startup');
+const shadowNavigation=html.slice(shadowNavigationStart,shadowNavigationEnd);
+assert(shadowNavigation.includes("if(shadowRecordingActive()){$('recordStatus').textContent='请先停止当前录音，再切换句子。';return false;}"),'Sentence navigation must be blocked while a recording is active');
+assert(shadowNavigation.includes("if(shadowRecordingActive()){$('recordStatus').textContent='录音进行中，请先停止录音再切换跟读模式。';return;}"),'Changing shadowing mode must be blocked while a recording is active');
+assert(shadowNavigation.includes('URL.revokeObjectURL(shadowUrl)')&&shadowNavigation.includes("$('playUserRecording').disabled=true"),'Changing sentences must discard the previous sentence recording to prevent mismatched playback');
+assert(html.includes("recorder.onerror=e=>{")&&html.includes("recordingFailed=true;console.warn('跟读录音发生错误'")&&html.includes("recordingStream.getTracks().forEach(t=>t.stop())"),'Recorder errors must release microphone tracks if recorder shutdown fails');
+console.log('Validated recorder error cleanup and sentence-to-recording association safeguards.');
