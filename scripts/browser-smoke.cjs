@@ -1125,6 +1125,73 @@ function assert(condition, message) {
       await corruptContext.close();
     }
 
+    // Storage read exceptions must block all automatic writes and preserve the original bytes.
+    const readFailureContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    await readFailureContext.addInitScript(() => {
+      const key = 'jpStudyApp_v1';
+      const originalGetItem = Storage.prototype.getItem;
+      const originalSetItem = Storage.prototype.setItem;
+      originalSetItem.call(localStorage, key, JSON.stringify({ known: ['preserve-read-failure'] }));
+      window.__readOriginalStorage = () => originalGetItem.call(localStorage, key);
+      window.__storageWriteAttempts = 0;
+      Storage.prototype.getItem = function(requestedKey) {
+        if (requestedKey === key) throw new DOMException('Simulated storage read denial', 'SecurityError');
+        return originalGetItem.call(this, requestedKey);
+      };
+      Storage.prototype.setItem = function(requestedKey, value) {
+        if (requestedKey === key) window.__storageWriteAttempts++;
+        return originalSetItem.call(this, requestedKey, value);
+      };
+    });
+    const readFailurePage = await readFailureContext.newPage();
+    const readFailureErrors = [];
+    readFailurePage.on('pageerror', error => readFailureErrors.push(error.message));
+    await readFailurePage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
+    await readFailurePage.locator('#storageNotice').waitFor({ state: 'visible' });
+    assert((await readFailurePage.locator('#storageNotice').innerText()).includes('无法正常读取'),
+      'A denied storage read did not show the protected-data recovery notice');
+    await readFailurePage.locator('.tabs button[data-page="vocab"]').click();
+    await readFailurePage.locator('#flashcardKnown').click();
+    assert(await readFailurePage.evaluate(() => window.__storageWriteAttempts) === 0,
+      'A denied initial storage read was followed by an automatic write');
+    assert(await readFailurePage.evaluate(() => window.__readOriginalStorage()) === JSON.stringify({ known: ['preserve-read-failure'] }),
+      'A denied storage read changed the original persisted learner data');
+    assert(readFailureErrors.length === 0, 'Storage read recovery caused browser runtime errors: ' + readFailureErrors.join(' | '));
+    await readFailureContext.close();
+
+    // Storage write exceptions must surface a warning without changing the stored bytes.
+    const writeFailureContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    await writeFailureContext.addInitScript(() => {
+      const key = 'jpStudyApp_v1';
+      const originalGetItem = Storage.prototype.getItem;
+      const originalSetItem = Storage.prototype.setItem;
+      originalSetItem.call(localStorage, key, JSON.stringify({ known: [] }));
+      window.__readOriginalStorage = () => originalGetItem.call(localStorage, key);
+      window.__storageWriteAttempts = 0;
+      Storage.prototype.setItem = function(requestedKey, value) {
+        if (requestedKey === key) {
+          window.__storageWriteAttempts++;
+          throw new DOMException('Simulated storage write quota failure', 'QuotaExceededError');
+        }
+        return originalSetItem.call(this, requestedKey, value);
+      };
+    });
+    const writeFailurePage = await writeFailureContext.newPage();
+    const writeFailureErrors = [];
+    writeFailurePage.on('pageerror', error => writeFailureErrors.push(error.message));
+    await writeFailurePage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
+    await writeFailurePage.locator('.tabs button[data-page="vocab"]').click();
+    await writeFailurePage.locator('#flashcardKnown').click();
+    await writeFailurePage.locator('#storageNotice').waitFor({ state: 'visible' });
+    assert((await writeFailurePage.locator('#storageNotice').innerText()).includes('暂时无法保存'),
+      'A denied storage write did not show a recoverable save warning');
+    assert(await writeFailurePage.evaluate(() => window.__storageWriteAttempts) === 1,
+      'The learner action did not exercise exactly one failed storage write');
+    assert(await writeFailurePage.evaluate(() => window.__readOriginalStorage()) === JSON.stringify({ known: [] }),
+      'A denied storage write changed the original persisted learner data');
+    assert(writeFailureErrors.length === 0, 'Storage write recovery caused browser runtime errors: ' + writeFailureErrors.join(' | '));
+    await writeFailureContext.close();
+
     // Check for document-level horizontal overflow at common iPhone CSS widths.
     for (const width of [320, 375, 390, 430]) {
       await page.setViewportSize({ width, height: 844 });
@@ -1146,7 +1213,7 @@ function assert(condition, message) {
     }
 
     assert(pageErrors.length === 0, 'Browser runtime errors: ' + pageErrors.join(' | '));
-    console.log('Browser E2E passed: navigation, vocabulary, grammar, listening answer/reload recovery and six-question completion, mock-exam checkpoint recovery and completion, score persistence, wrong-answer review, food-manufacturing quiz, supervisor-listening, roleplay, hygiene knowledge, safety scenario and practical examination completion, backup export and isolated-profile restore, unsafe-backup rejection without data mutation, legacy 1.0.0 backup migration, and 320/375/390/430px responsive overflow checks.');
+    console.log('Browser E2E passed: navigation, vocabulary, grammar, listening answer/reload recovery and six-question completion, mock-exam checkpoint recovery and completion, score persistence, wrong-answer review, food-manufacturing quiz, supervisor-listening, roleplay, hygiene knowledge, safety scenario and practical examination completion, backup export and isolated-profile restore, unsafe-backup rejection without data mutation, legacy 1.0.0 backup migration, denied storage read/write recovery without data mutation, and 320/375/390/430px responsive overflow checks.');
   } finally {
     await browser.close();
     await new Promise(resolve => server.close(resolve));
