@@ -429,7 +429,7 @@ function renderFlashcard(){
  syncFlashcardDeck();
  const w=flashcardDeck[flashcardIndex],empty=!w;
  const flipped=flashcardFlipped&&!empty;
- root.classList.toggle('is-flipped',flipped);
+ $('flashcardInner').classList.toggle('is-flipped',flipped);
  $('flashcardFront').setAttribute('aria-hidden',String(flipped));
  $('flashcardBack').setAttribute('aria-hidden',String(!flipped));
  if(empty){
