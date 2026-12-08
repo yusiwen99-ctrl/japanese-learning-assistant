@@ -736,6 +736,37 @@ for(const [module,collection] of Object.entries(atomicCompletionCollections)){
   assert(html.includes("persistPracticeCompletion('"+module+"','"+collection+"'"),module+' completion must atomically save its result and clear resumable progress');
 }
 
+// Every completed practice result collection must survive backup migration, validation,
+// and cross-browser merge. This keeps the nine completion handlers and backup schema in sync.
+const completionCollections=[...new Set(Object.values(atomicCompletionCollections))];
+const migrationSource=html.slice(html.indexOf('function migrateBackupPayload(data){'),html.indexOf('function clearCourseWrong('));
+const migrationKeys=migrationSource.match(/const allowedKeys=\\[([^\\]]+)\\]/)?.[1]||'';
+const validationSource=html.slice(html.indexOf('function validateBackupState(incoming){'),html.indexOf('return true;}')+'return true;}'.length);
+const validationKeys=validationSource.match(/const arrayKeys=\\[([^\\]]+)\\]/)?.[1]||'';
+for(const collection of completionCollections){
+  assert(migrationKeys.includes("'"+collection+"'"),'Backup migration allowlist must include completed practice results: '+collection);
+  assert(validationKeys.includes("'"+collection+"'"),'Backup type validation must include completed practice results: '+collection);
+}
+const completionBackupState={};
+for(const collection of completionCollections){
+  completionBackupState[collection]=[{id:collection+'-attempt-a',date:'2026-12-08',score:2,total:3,percent:67}];
+}
+const migratedCompletionBackup=migrationContext.migrateBackupPayload({
+  schemaVersion:'1.3.0',app:'japanese-learning-assistant',state:completionBackupState
+});
+assert(validationContext.validateBackupState(migratedCompletionBackup.state),'All completed practice collections must pass backup validation together');
+const mergedCompletionBackup=mergeBackupState({},migratedCompletionBackup.state);
+for(const collection of completionCollections){
+  assert(mergedCompletionBackup[collection]?.length===1&&mergedCompletionBackup[collection][0].id===collection+'-attempt-a',
+    'A fresh browser must restore the completed practice collection: '+collection);
+  const duplicate=mergeBackupState(mergedCompletionBackup,{[collection]:[{id:collection+'-attempt-a',date:'2026-12-08',score:3,total:3,percent:100}]});
+  assert(duplicate[collection].length===1&&duplicate[collection][0].score===3,
+    'Repeated import must update rather than duplicate the same completed attempt: '+collection);
+  const distinct=mergeBackupState(duplicate,{[collection]:[{id:collection+'-attempt-b',date:'2026-12-08',score:1,total:3,percent:33}]});
+  assert(distinct[collection].length===2,'Different completed attempts must remain separate: '+collection);
+}
+console.log('Validated all nine practice-result collections through backup migration, validation, restore, deduplication, and distinct-session preservation.');
+
 // Unified wrong-answer review coverage for general and food-manufacturing practice.
 for (const marker of [
   "function recordIndustryWrong(module,index,q,selected,choices,answerIndex)",
