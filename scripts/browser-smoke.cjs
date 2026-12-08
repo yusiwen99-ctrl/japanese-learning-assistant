@@ -1473,6 +1473,21 @@ async function visitSection(page, name) {
     const desktopColumns = await page.locator('#home .grid').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
     assert(desktopColumns === 3, `Wide desktop home dashboard should use three columns when content width permits: ${desktopColumns}`);
 
+    // Check both sides of the 900px breakpoint and ensure three-column cards remain readable.
+    await page.setViewportSize({ width: 900, height: 900 });
+    await visitSection(page, 'home');
+    const wideTabletMetrics = await page.locator('#home .tile').first().evaluate(node => ({
+      columns: getComputedStyle(document.querySelector('#home .grid')).gridTemplateColumns.split(' ').length,
+      tileWidth: node.getBoundingClientRect().width
+    }));
+    assert(wideTabletMetrics.columns === 3 && wideTabletMetrics.tileWidth >= 260,
+      `Three-column layout at 900px is too compressed: ${JSON.stringify(wideTabletMetrics)}`);
+    await page.setViewportSize({ width: 899, height: 900 });
+    await visitSection(page, 'home');
+    const narrowDesktopColumns = await page.locator('#home .grid').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
+    assert(narrowDesktopColumns === 2,
+      `Layout below 900px should retain two columns: ${narrowDesktopColumns}`);
+
     // Verify usable touch target dimensions and the modal's actual viewport constraint.
     await page.setViewportSize({ width: 390, height: 844 });
     await visitSection(page, 'vocab');
