@@ -1357,6 +1357,60 @@ function assert(condition, message) {
       assert(industryOverflow <= 1, `Horizontal page overflow at ${width}px on industry: ${industryOverflow}px`);
     }
 
+    // Shared component visual integration: assert actual computed styles, not token declarations alone.
+    await page.setViewportSize({ width: 1024, height: 900 });
+    await page.locator('.tabs button[data-page="home"]').click();
+    await page.locator('#home').waitFor({ state: 'visible' });
+    const componentVisual = await page.evaluate(() => {
+      const style = selector => {
+        const node = document.querySelector(selector);
+        const css = getComputedStyle(node);
+        return {
+          background: css.backgroundColor,
+          border: css.borderColor,
+          radius: css.borderRadius,
+          shadow: css.boxShadow
+        };
+      };
+      return {
+        card: style('.tile'),
+        button: style('#home .btn'),
+        field: style('#vocab .field'),
+        navigation: style('.tabs'),
+        notice: style('.notice'),
+        desktopColumns: getComputedStyle(document.querySelector('#home .grid')).gridTemplateColumns.split(' ').length
+      };
+    });
+    assert(componentVisual.card.radius === '18px' && componentVisual.card.shadow !== 'none',
+      'Shared card surface did not adopt the integrated visual system: ' + JSON.stringify(componentVisual));
+    assert(componentVisual.button.background === 'rgb(89, 109, 92)',
+      'Primary action did not adopt the semantic brand color: ' + JSON.stringify(componentVisual));
+    assert(componentVisual.field.background === 'rgb(255, 254, 251)' && componentVisual.field.radius === '12px',
+      'Learning form fields did not adopt shared surface/control tokens: ' + JSON.stringify(componentVisual));
+    assert(componentVisual.navigation.background === 'rgb(255, 254, 251)',
+      'Bottom navigation did not adopt the shared surface color: ' + JSON.stringify(componentVisual));
+    assert(componentVisual.notice.background === 'rgb(243, 239, 229)',
+      'Learning notices did not adopt the shared feedback surface: ' + JSON.stringify(componentVisual));
+    assert(componentVisual.desktopColumns === 3,
+      'Desktop home dashboard should use the three-column layout: ' + JSON.stringify(componentVisual));
+
+    // Desktop layout smoke test complements the existing 320–430px mobile sweep.
+    for (const pageName of ['home', 'courses', 'listening', 'shadowing', 'vocab', 'grammar', 'progress']) {
+      await page.locator(`.tabs button[data-page="${pageName}"]`).click();
+      await page.locator(`#${pageName}`).waitFor({ state: 'visible' });
+      const desktopOverflow = await page.evaluate(() =>
+        document.documentElement.scrollWidth - document.documentElement.clientWidth
+      );
+      assert(desktopOverflow <= 1, `Horizontal page overflow at 1024px on ${pageName}: ${desktopOverflow}px`);
+    }
+    await page.locator('.tabs button[data-page="home"]').click();
+    await page.locator('.tile', { hasText: '食品制造业' }).click();
+    await page.locator('#industry').waitFor({ state: 'visible' });
+    const desktopIndustryOverflow = await page.evaluate(() =>
+      document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    assert(desktopIndustryOverflow <= 1, `Horizontal page overflow at 1024px on industry: ${desktopIndustryOverflow}px`);
+
     assert(pageErrors.length === 0, 'Browser runtime errors: ' + pageErrors.join(' | '));
     console.log('Browser E2E passed: navigation, vocabulary, grammar, listening answer/reload recovery and six-question completion, mock-exam checkpoint recovery and completion, score persistence, wrong-answer review, food-manufacturing quiz, supervisor-listening, roleplay, hygiene knowledge, safety scenario and practical examination completion, backup export and isolated-profile restore, unsafe-backup rejection without data mutation, legacy 1.0.0 backup migration, interrupted study-timer recovery with reload idempotency, denied storage read/write recovery without data mutation, and 320/375/390/430px responsive overflow checks.');
   } finally {
