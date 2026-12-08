@@ -866,7 +866,7 @@ const completionHelperEnd=html.indexOf('function preparePracticeStart(',completi
 assert(completionHelperStart>=0&&completionHelperEnd>completionHelperStart,'Practice completion transaction helper is missing');
 const completionHelper=html.slice(completionHelperStart,completionHelperEnd);
 const previousPractice={module:'basicListening',index:2,answered:true,selected:1};
-const completionFixture={state:{activePractice:previousPractice,listeningSessions:[{id:'existing'}]},saveResult:false,save(){return this.saveResult;},renderResumePracticeNotice(){this.noticeCount=(this.noticeCount||0)+1;}};
+const completionFixture={state:{activePractice:previousPractice,listeningSessions:[{id:'existing'}]},saveResult:false,save(){return saveResult;},renderResumePracticeNotice(){noticeCount=(noticeCount||0)+1;}};
 vm.runInNewContext(completionHelper,completionFixture);
 const failedCommit=completionFixture.persistPracticeCompletion('basicListening','listeningSessions',{id:'new',score:2});
 assert(failedCommit===false,'A failed localStorage write must report completion as uncommitted');
