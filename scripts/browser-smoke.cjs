@@ -33,12 +33,12 @@ function assert(condition, message) {
     window.__failIndustrySafetyCompletionSave = false;
     const originalSetItem = Storage.prototype.setItem;
     Storage.prototype.setItem = function(key, value) {
-      if (key === 'jpStudyApp_v1' && window.__failIndustryLanguageCompletionSave) {
+      if (key === 'jpStudyApp_v1') {
         const next = JSON.parse(value);
-        if ((next.industryLanguageSessions || []).length > 0) {
-          if (window.__failIndustrySafetyCompletionSave && (next.industrySafetySessions || []).length > 0) {
-            throw new DOMException('Simulated food-safety session quota failure', 'QuotaExceededError');
-          }
+        if (window.__failIndustrySafetyCompletionSave && (next.industrySafetySessions || []).length > 0) {
+          throw new DOMException('Simulated food-safety session quota failure', 'QuotaExceededError');
+        }
+        if (window.__failIndustryLanguageCompletionSave && (next.industryLanguageSessions || []).length > 0) {
           throw new DOMException('Simulated language-session quota failure', 'QuotaExceededError');
         }
       }
