@@ -191,3 +191,14 @@ Before extracting progress/session services, add explicit browser-level fault-in
 ### Next safe Stage C step
 
 Review startup state initialization and timer recovery as a single dependency boundary before extracting either. Keep the malformed-storage preservation, denied-read/no-write behavior, legacy state compatibility, and idle-timer recovery tests as mandatory regression gates. Do not move feature modules until this shared state boundary is explicit.
+
+
+## Stage C implementation — study timer service extraction (2026-12-09)
+
+- Added `assets/timer.js` as a classic-script service containing local-day session segmentation, daily elapsed-time calculation, display formatting, and start/pause controls.
+- Loaded the timer service after storage, backup, and practice-progress services and before `assets/app.js`. Existing application event wiring, startup recovery trigger, idle timeout, visibility/page-exit hooks, and DOM IDs remain in the application script and call the same global timer function names.
+- Kept `today()` in the application because it is also used by unrelated date and backup UI; the timer service calls that existing helper at runtime. The service likewise retains the existing shared `state`, `save()`, and DOM callback contract.
+- Extended data validation with runtime fixtures for cross-midnight splitting, local date attribution, duplicate interval idempotency, timer start/pause persistence, and display formatting. Existing Chromium startup-recovery test remains the end-to-end gate for last-activity cutoff and reload idempotency.
+- No persisted field names, storage key, session ID format, backup schema, course IDs, or question IDs were changed. No learner records were modified.
+- Extraction commit sequence: timer service `ba513e6eb833afbdf3720367b7499ae49b1cab34`; application, script-order, and validator updates follow on the same Draft PR branch. Hosted CI must pass before treating the extraction as complete.
+- Physical iPhone Safari/Chrome, microphone permissions, and lock-screen/background behavior remain unverified; Chromium CI is not device acceptance.
