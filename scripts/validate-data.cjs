@@ -382,7 +382,7 @@ for (const marker of ["schemaVersion:'1.2.0'","app:'japanese-learning-assistant'
 assert(html.includes("['__proto__','prototype','constructor'].includes(key)"), 'Backup merge must ignore prototype-polluting keys');
 assert(html.includes("if(key==='activePractice'){if(b&&typeof b==='object'&&!Array.isArray(b)){const currentTime=Date.parse(a?.updatedAt||'')"), 'Backup merge must preserve current or newer unfinished practice when importing a backup');
 assert(html.includes("if(state.activePractice!==null){try{validateBackupState({activePractice:state.activePractice});}catch(practiceError){") && html.includes("state.activePractice=null;save();showStorageNotice('检测到一条无法恢复的未完成练习记录"), 'Malformed locally stored practice progress must be discarded without blocking other learning records');
-assert(html.includes("const latest= incomingIsNewer?item:previous;const combined=hasTimestamp?{...(incomingIsNewer?previous:item),...latest}:{...previous,...item};"), 'Backup merge must apply the newest timestamped record while preserving legacy merge behavior');
+assert(html.includes("const latest=incomingIsNewer?item:previous;const combined=(key==='industryWrong'||key==='industryKnowledgeWrong')&&hasTimestamp?{...(incomingIsNewer?previous:item),...latest}:{...previous,...item};"), 'Backup merge must apply the newest timestamped industry mistake while preserving generic record merging');
 
 assert(html.includes("(!Number.isFinite(incomingTime)||currentTime>incomingTime)"), 'Backup merge must preserve newer in-progress practice when an older backup has no timestamp');
 // Execute the actual browser merge function against repeat-import and cross-browser migration fixtures.
