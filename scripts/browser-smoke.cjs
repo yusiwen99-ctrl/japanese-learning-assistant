@@ -90,6 +90,43 @@ function assert(condition, message) {
     await page.locator('#home').waitFor({ state: 'visible' });
     assert((await page.locator('#homeWords').textContent()).trim() !== '0', 'Home vocabulary count did not initialize');
 
+    // Shared motion tokens must be present, and reduced-motion must remove nonessential animation.
+    const motionTokens = await page.evaluate(() => {
+      const root = getComputedStyle(document.documentElement);
+      return {
+        fast: root.getPropertyValue('--motion-fast').trim(),
+        standard: root.getPropertyValue('--motion-standard').trim(),
+        emphasis: root.getPropertyValue('--motion-emphasis').trim(),
+        easing: root.getPropertyValue('--ease-standard').trim()
+      };
+    });
+    assert(motionTokens.fast === '140ms' && motionTokens.standard === '200ms' && motionTokens.emphasis === '280ms',
+      'Shared motion duration tokens were missing or unexpected: ' + JSON.stringify(motionTokens));
+    assert(motionTokens.easing.includes('cubic-bezier'), 'Shared motion easing token was not applied');
+
+    const reducedMotionContext = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      reducedMotion: 'reduce'
+    });
+    const reducedMotionPage = await reducedMotionContext.newPage();
+    const reducedMotionErrors = [];
+    reducedMotionPage.on('pageerror', error => reducedMotionErrors.push(error.message));
+    await reducedMotionPage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
+    await reducedMotionPage.locator('#home').waitFor({ state: 'visible' });
+    const reducedMotionState = await reducedMotionPage.evaluate(() => ({
+      preference: matchMedia('(prefers-reduced-motion: reduce)').matches,
+      pageAnimation: getComputedStyle(document.querySelector('.page')).animationName,
+      pageAnimationDuration: getComputedStyle(document.querySelector('.page')).animationDuration,
+      buttonTransitionDuration: getComputedStyle(document.querySelector('.btn')).transitionDuration
+    }));
+    assert(reducedMotionState.preference, 'Playwright reduced-motion preference was not active');
+    assert(reducedMotionState.pageAnimation === 'none' && reducedMotionState.pageAnimationDuration === '0s',
+      'Nonessential page animation was not disabled for reduced motion: ' + JSON.stringify(reducedMotionState));
+    assert(reducedMotionState.buttonTransitionDuration.split(',').every(value => parseFloat(value) === 0),
+      'Button transitions were not disabled for reduced motion: ' + JSON.stringify(reducedMotionState));
+    assert(reducedMotionErrors.length === 0, 'Reduced-motion browser runtime errors: ' + reducedMotionErrors.join(' | '));
+    await reducedMotionContext.close();
+
     for (const pageName of ['courses', 'listening', 'shadowing', 'vocab', 'grammar', 'progress']) {
       await page.locator(`.tabs button[data-page="${pageName}"]`).click();
       await page.locator(`#${pageName}`).waitFor({ state: 'visible' });
