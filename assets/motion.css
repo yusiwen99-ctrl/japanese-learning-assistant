@@ -41,7 +41,7 @@ button:active:not(:disabled) { transform: scale(var(--motion-press-scale)); }
 }
 .tile:active, .word:active, .lesson:active { transform: scale(var(--motion-press-scale)); }
 button:focus-visible, .tile:focus-visible, .word:focus-visible, .lesson:focus-visible {
-  outline: 2px solid #82917D;
+  outline: 2px solid var(--color-focus);
   outline-offset: 3px;
 }
 
@@ -65,9 +65,9 @@ button:focus-visible, .tile:focus-visible, .word:focus-visible, .lesson:focus-vi
 @media (hover: hover) and (pointer: fine) {
   .tile:hover, .word:hover, .lesson:hover {
     transform: translateY(-2px);
-    box-shadow: 0 12px 28px #343B3610;
+    box-shadow: var(--shadow-card-hover);
   }
-  .card:hover { border-color: #D8DCD2; }
+  .card:hover { border-color: var(--color-border-hover); }
 }
 
 /* Native-feeling translucent bottom navigation, including iPhone safe areas. */
@@ -83,7 +83,7 @@ button:focus-visible, .tile:focus-visible, .word:focus-visible, .lesson:focus-vi
     transform var(--motion-fast) var(--motion-spring);
 }
 .tabs button:active { transform: scale(var(--motion-press-scale)); }
-.tabs button.active { background: #EDF1EAD9; }
+.tabs button.active { background: var(--color-brand-tint-translucent); }
 
 /* Modal entrance uses a gentle bottom-sheet motion. */
 #modal:not(.hide) {
@@ -115,8 +115,8 @@ button:focus-visible, .tile:focus-visible, .word:focus-visible, .lesson:focus-vi
     background-color var(--motion-medium) var(--motion-ease);
 }
 .field:focus {
-  border-color: #82917D;
-  box-shadow: 0 0 0 4px #82917D20;
+  border-color: var(--color-focus);
+  box-shadow: var(--focus-ring-strong);
 }
 
 /* Coordinated exits keep the outgoing surface visible only for the short transition window. */
