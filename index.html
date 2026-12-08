@@ -392,7 +392,7 @@ function renderFoundationLesson(id){
 function startFoundationPractice(id){foundationCurrent=id;foundationIndex=0;foundationScore=0;foundationAnswered=false;renderFoundationQuestion()}
 function renderFoundationQuestion(){
  const host=$('foundationPractice'),d=FOUNDATION_LESSONS[foundationCurrent];if(!host||!d)return;
- if(foundationIndex>=d.questions.length){const pct=Math.round(foundationScore/d.questions.length*100);state.courseResults[foundationCurrent]={score:foundationScore,total:d.questions.length,percentage:pct,completedAt:new Date().toISOString()};save();host.innerHTML='<div class="notice">本课练习完成！答对 '+foundationScore+' / '+d.questions.length+' 题，正确率 '+pct+'%。'+(pct===100?'全部答对！':pct>=60?'基础理解基本正确，建议复习错题。':'建议重新阅读讲解，再练习一次。')+'</div><button class="btn" onclick="startFoundationPractice(\''+foundationCurrent+'\')">重新练习</button>';return}
+ if(foundationIndex>=d.questions.length){const pct=Math.round(foundationScore/d.questions.length*100);state.courseResults[foundationCurrent]={score:foundationScore,total:d.questions.length,percentage:pct,completedAt:new Date().toISOString()};completeLessonAndUnlockNext(foundationCurrent);host.innerHTML='<div class="notice">本课练习完成！答对 '+foundationScore+' / '+d.questions.length+' 题，正确率 '+pct+'%。'+(pct===100?'全部答对！':pct>=60?'基础理解基本正确，建议复习错题。':'建议重新阅读讲解，再练习一次。')+'</div><button class="btn" onclick="startFoundationPractice(\''+foundationCurrent+'\')">重新练习</button>';return}
  const q=d.questions[foundationIndex];host.innerHTML='<div class="lesson"><p>第 '+(foundationIndex+1)+' / '+d.questions.length+' 题</p><b>'+q[0]+'</b><div id="foundationChoices" style="display:grid;gap:8px;margin-top:12px">'+q[1].map((c,i)=>'<button class="secondary" style="text-align:left;white-space:normal" onclick="answerFoundation('+i+')">'+String.fromCharCode(65+i)+'. '+c+'</button>').join('')+'</div><div id="foundationFeedback"></div></div>';
 }
 function answerFoundation(choice){
@@ -453,7 +453,7 @@ let karaIndex=0,karaScore=0,karaAnswered=false;
 function startKaraPractice(){karaIndex=0;karaScore=0;karaAnswered=false;renderKaraQuestion()}
 function renderKaraQuestion(){
  const host=$('karaPractice');if(!host)return;
- if(karaIndex>=KARA_QUESTIONS.length){const pct=Math.round(karaScore/KARA_QUESTIONS.length*100);state.courseResults['n5-l09']={score:karaScore,total:KARA_QUESTIONS.length,percentage:pct,completedAt:new Date().toISOString()};save();host.innerHTML=`<div class="notice">练习完成！正确 ${karaScore} / ${KARA_QUESTIONS.length} 题，正确率 ${pct}%。${pct===100?'全部答对，掌握得很好！':pct>=60?'基本理解了，建议复习错题。':'建议再看一遍结构说明，然后重新练习。'}</div><button class="btn" onclick="startKaraPractice()">重新练习</button>`;return}
+ if(karaIndex>=KARA_QUESTIONS.length){const pct=Math.round(karaScore/KARA_QUESTIONS.length*100);state.courseResults['n5-l09']={score:karaScore,total:KARA_QUESTIONS.length,percentage:pct,completedAt:new Date().toISOString()};completeLessonAndUnlockNext('n5-l09');host.innerHTML=`<div class="notice">练习完成！正确 ${karaScore} / ${KARA_QUESTIONS.length} 题，正确率 ${pct}%。${pct===100?'全部答对，掌握得很好！':pct>=60?'基本理解了，建议复习错题。':'建议再看一遍结构说明，然后重新练习。'}</div><button class="btn" onclick="startKaraPractice()">重新练习</button>`;return}
  const q=KARA_QUESTIONS[karaIndex];host.innerHTML=`<div class="lesson"><p>第 ${karaIndex+1} / ${KARA_QUESTIONS.length} 题</p><b>${q.q}</b><div id="karaChoices" style="display:grid;gap:8px;margin-top:12px">${q.choices.map((c,i)=>`<button class="secondary" style="text-align:left;white-space:normal" onclick="answerKara(${i})">${String.fromCharCode(65+i)}. ${c}</button>`).join('')}</div><div id="karaFeedback"></div></div>`;
 }
 function answerKara(choice){
@@ -463,6 +463,22 @@ function answerKara(choice){
 }
 function karaNext(){karaIndex++;karaAnswered=false;renderKaraQuestion()}
 function setLessonStatus(id,status){state.lessonStatus[id]=status;if(!state.lessonStatusUpdatedAt||typeof state.lessonStatusUpdatedAt!=='object'||Array.isArray(state.lessonStatusUpdatedAt))state.lessonStatusUpdatedAt={};state.lessonStatusUpdatedAt[id]=new Date().toISOString();save();renderLessons();closeModal()}
+function completeLessonAndUnlockNext(id){
+ const index=LESSONS.findIndex(lesson=>lesson.id===id);if(index<0)return false;
+ const next=LESSONS[index+1],previousStatus=state.lessonStatus[id],previousTimestamp=state.lessonStatusUpdatedAt?.[id],nextStatus=next?state.lessonStatus[next.id]:undefined,nextTimestamp=next?state.lessonStatusUpdatedAt?.[next.id]:undefined,stamp=new Date().toISOString();
+ state.lessonStatus[id]='completed';
+ if(!state.lessonStatusUpdatedAt||typeof state.lessonStatusUpdatedAt!=='object'||Array.isArray(state.lessonStatusUpdatedAt))state.lessonStatusUpdatedAt={};
+ state.lessonStatusUpdatedAt[id]=stamp;
+ if(next&&((state.lessonStatus[next.id]||next.status)==='locked')&&!next.placeholder){state.lessonStatus[next.id]='in_progress';state.lessonStatusUpdatedAt[next.id]=stamp;}
+ if(!save()){
+  if(previousStatus===undefined)delete state.lessonStatus[id];else state.lessonStatus[id]=previousStatus;
+  if(previousTimestamp===undefined)delete state.lessonStatusUpdatedAt[id];else state.lessonStatusUpdatedAt[id]=previousTimestamp;
+  if(next){if(nextStatus===undefined)delete state.lessonStatus[next.id];else state.lessonStatus[next.id]=nextStatus;if(nextTimestamp===undefined)delete state.lessonStatusUpdatedAt[next.id];else state.lessonStatusUpdatedAt[next.id]=nextTimestamp;}
+  return false;
+ }
+ renderLessons();return true;
+}
+
 const GRAMMAR_ITEMS=[
 {id:'g01',lessonId:'n5-l01',lesson:'第1课',category:'句型',title:'名词判断句：A は B です',structure:'名词 + は + 名词 + です。',explanation:'「は」提示句子的主题，写作「は」但读作 wa；「です」放在句尾，使名词判断句更礼貌。',examples:[['私は学生です。','我是学生。'],['私は中国人です。','我是中国人。']]},
 {id:'g02',lessonId:'n5-l01',lesson:'第1课',category:'句型',title:'名词否定：ではありません',structure:'名词 + は + 名词 + ではありません。',explanation:'礼貌地表达“不是……”。口语中也常听到「じゃありません」。',examples:[['私は先生ではありません。','我不是老师。'],['田中さんは学生じゃありません。','田中不是学生。']]},

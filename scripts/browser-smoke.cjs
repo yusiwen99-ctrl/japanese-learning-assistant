@@ -73,6 +73,38 @@ function assert(condition, message) {
     await page.locator('#grammarSearch').fill('から');
     assert(await page.locator('#grammarList .lesson').count() > 0, 'Grammar search did not return the から entry');
 
+    await page.locator('.tabs button[data-page="courses"]').click();
+    await page.locator('#lessonList .lesson').nth(8).click();
+    await page.locator('#modal').waitFor({ state: 'visible' });
+    await page.locator('#modal button', { hasText: '开始15题练习' }).click();
+    for (let i = 0; i < 15; i++) {
+      const answer = await page.evaluate(() => KARA_QUESTIONS[karaIndex].a);
+      await page.locator('#karaChoices button').nth(answer).click();
+      await page.locator('#karaFeedback button').click();
+    }
+    const lessonNineProgress = await page.evaluate(() => {
+      const saved = JSON.parse(localStorage.getItem('jpStudyApp_v1'));
+      return { current: saved.lessonStatus['n5-l09'], next: saved.lessonStatus['n5-l10'], score: saved.courseResults['n5-l09'] };
+    });
+    assert(lessonNineProgress.current === 'completed' && lessonNineProgress.next === 'in_progress',
+      'Completing N5 lesson 9 did not unlock lesson 10');
+    assert(lessonNineProgress.score?.total === 15, 'N5 lesson 9 completion score was not saved');
+    await page.locator('#modal button', { hasText: '关闭' }).click();
+    await page.locator('#lessonList .lesson').nth(9).click();
+    await page.locator('#modal').waitFor({ state: 'visible' });
+    assert((await page.locator('#modalContent').innerText()).includes('N5 第10课'),
+      'Newly unlocked N5 lesson 10 did not open its lesson content');
+    await page.locator('#modal button', { hasText: '开始本课练习' }).click();
+    for (let i = 0; i < 3; i++) {
+      const answer = await page.evaluate(() => FOUNDATION_LESSONS['n5-l10'].questions[foundationIndex][2]);
+      await page.locator('#foundationChoices button').nth(answer).click();
+      await page.locator('#foundationFeedback button').click();
+    }
+    const lessonTenProgress = await page.evaluate(() => JSON.parse(localStorage.getItem('jpStudyApp_v1')).lessonStatus);
+    assert(lessonTenProgress['n5-l10'] === 'completed' && lessonTenProgress['n5-l11'] === 'in_progress',
+      'Completing N5 lesson 10 did not unlock lesson 11');
+    await page.locator('#modal button', { hasText: '关闭' }).click();
+
     await page.locator('.tabs button[data-page="listening"]').click();
     await page.locator('#listenArea button', { hasText: '开始听力练习' }).click();
     assert(await page.locator('#listenArea button').count() >= 2, 'Listening exercise did not render its answer choices');
