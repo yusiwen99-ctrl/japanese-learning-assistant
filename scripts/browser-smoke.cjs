@@ -433,6 +433,10 @@ function assert(condition, message) {
     assert(reportState.summary.includes('专项练习累计 ' + reportState.expectedAttempts + ' 次'),
       'Learning-progress report total does not match the restored practice-session collections');
 
+    // Return to the backup page before exercising the rejected-import path.
+    await restorePage.locator('.tabs button[data-page="home"]').click();
+    await restorePage.locator('.tile', { hasText: '数据备份' }).click();
+
     // Reject an unsafe backup without mutating the already-restored learning state.
     const beforeRejectedImport = await restorePage.evaluate(() => localStorage.getItem('jpStudyApp_v1'));
     const dialogCountBeforeReject = importDialogs.length;
