@@ -114,7 +114,7 @@ button:disabled{opacity:.48;cursor:not-allowed;transform:none}
 /* Keep focused controls and bottom-sheet dialogs usable with the iOS dynamic viewport. */
 @media(max-width:560px){
  .page .field,.page input,.page select,.page textarea{scroll-margin-bottom:calc(96px + env(safe-area-inset-bottom))}
- #modal>.card{max-height:min(80dvh,calc(100dvh - 24px));overscroll-behavior:contain}
+ #modal>.card{max-height:min(80dvh,calc(100dvh - 24px))!important;overscroll-behavior:contain}
 }
 /* Small-screen overflow and touch-target safeguards for iPhone layouts. */
 @media(max-width:560px){
@@ -124,7 +124,7 @@ button:disabled{opacity:.48;cursor:not-allowed;transform:none}
  .brand-tagline{flex:0 1 104px;overflow-wrap:anywhere}
  .page .row,.page .row>*{min-width:0;max-width:100%}
  .page .field,.page input,.page select,.page textarea{min-width:0;max-width:100%}
- .page button,.page .btn{max-width:100%;white-space:normal}
+ .page button,.page .btn{max-width:100%;min-height:42px;white-space:normal}
  .page img,.page svg,.page video,.page canvas{max-width:100%}
  .page pre,.page code{max-width:100%;overflow-x:auto}
  .page table{display:block;max-width:100%;overflow-x:auto}
@@ -233,8 +233,9 @@ body{background:linear-gradient(180deg,var(--color-page-tint) 0,var(--color-page
 #progress .card,#progress .stat{background:var(--color-surface)}
 #modal{background:#343B3675!important;backdrop-filter:blur(5px)}
 #modal>.card{border:1px solid var(--color-line);border-radius:var(--radius-large);box-shadow:var(--shadow-floating)}
-@media(min-width:700px){
+@media(min-width:900px){
   .page{padding:24px 24px}
+  /* Three columns are reserved for wide desktop widths; tablets retain two readable columns. */
   #home .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 }
 @media(max-width:560px){
