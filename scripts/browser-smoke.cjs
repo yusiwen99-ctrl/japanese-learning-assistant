@@ -215,8 +215,28 @@ function assert(condition, message) {
     assert(restored.activePractice === null, 'Imported backup unexpectedly restored a completed practice checkpoint');
     await restoreContext.close();
 
+    // Check for document-level horizontal overflow at common iPhone CSS widths.
+    for (const width of [320, 375, 390, 430]) {
+      await page.setViewportSize({ width, height: 844 });
+      for (const pageName of ['home', 'courses', 'listening', 'shadowing', 'vocab', 'grammar', 'progress']) {
+        await page.locator(`.tabs button[data-page="${pageName}"]`).click();
+        await page.locator(`#${pageName}`).waitFor({ state: 'visible' });
+        const overflow = await page.evaluate(() =>
+          document.documentElement.scrollWidth - document.documentElement.clientWidth
+        );
+        assert(overflow <= 1, `Horizontal page overflow at ${width}px on ${pageName}: ${overflow}px`);
+      }
+      await page.locator('.tabs button[data-page="home"]').click();
+      await page.locator('.tile', { hasText: '食品制造业' }).click();
+      await page.locator('#industry').waitFor({ state: 'visible' });
+      const industryOverflow = await page.evaluate(() =>
+        document.documentElement.scrollWidth - document.documentElement.clientWidth
+      );
+      assert(industryOverflow <= 1, `Horizontal page overflow at ${width}px on industry: ${industryOverflow}px`);
+    }
+
     assert(pageErrors.length === 0, 'Browser runtime errors: ' + pageErrors.join(' | '));
-    console.log('Browser E2E passed: navigation, vocabulary, grammar, listening resume, mock-exam checkpoint recovery and completion, score persistence, wrong-answer review, food-manufacturing quiz completion, backup export and isolated-profile restore.');
+    console.log('Browser E2E passed: navigation, vocabulary, grammar, listening resume, mock-exam checkpoint recovery and completion, score persistence, wrong-answer review, food-manufacturing quiz completion, backup export and isolated-profile restore, and 320/375/390/430px responsive overflow checks.');
   } finally {
     await browser.close();
     await new Promise(resolve => server.close(resolve));
