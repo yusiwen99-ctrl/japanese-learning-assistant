@@ -191,6 +191,8 @@ function assert(condition, message) {
       'Lesson 25 completion screen did not display separate N5/N4 results');
     
     // Older lesson results without levelBreakdown must remain readable beside newly tagged results.
+    // Dismiss the lesson modal through its visible UI control before navigating to progress.
+    await page.locator('#modal button', { hasText: '关闭' }).click();
     await page.evaluate(() => {
       state.courseResults['n5-l08'] = { score: 4, total: 5, percentage: 80, completedAt: '2026-12-01T00:00:00.000Z' };
       save();
@@ -203,7 +205,6 @@ function assert(condition, message) {
     assert(courseProgressText.includes('N5 7/7题（100%）') && courseProgressText.includes('N4 0/3题（0%）'),
       'New N5/N4 breakdown was not retained in course progress');
     await page.locator('.tabs button[data-page="courses"]').click();
-    await page.locator('#modal button', { hasText: '关闭' }).click();
     await page.locator('.tabs button[data-page="listening"]').click();
     await page.locator('#listenArea button', { hasText: '开始听力练习' }).click();
     assert(await page.locator('#listenArea button').count() >= 2, 'Listening exercise did not render its answer choices');
