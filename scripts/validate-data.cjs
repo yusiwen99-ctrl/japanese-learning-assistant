@@ -465,6 +465,8 @@ console.log('Validated backup merge behavior: repeat import is idempotent, revie
 assert(html.includes('id="resumePracticeNotice"'), 'Homepage resume-practice notice is missing');
 assert(html.includes('id="storageNotice"') && html.includes('function showStorageNotice(message)'), 'Visible local-storage failure notice is missing');
 assert(html.includes("const rawSaved=localStorage.getItem(KEY);const saved=rawSaved===null?null:JSON.parse(rawSaved);if(rawSaved!==null&&(!saved||typeof saved!=='object'||Array.isArray(saved)))throw Error('本机学习记录结构不正确')"), 'A valid JSON primitive or array in local storage must be treated as corrupted data instead of silently replaced');
+assert(html.includes("const arrayKeys=['known','sessions','listeningSessions','examSessions','industryWrong'" ) && html.includes("throw Error('本机学习记录字段损坏：'+key)"), 'Malformed persisted learning fields must be rejected before sanitization can silently discard records');
+assert(html.includes("throw Error('本机未完成练习记录损坏')") && html.includes("throw Error('本机食品制造业错题记录损坏')"), 'Malformed active practice and industry mistake records must block automatic overwrite');
 assert(html.includes('if(storageReadError){showStorageNotice('), 'Unreadable local storage must not be overwritten automatically');
 assert(html.includes('Safari 与 Chrome 的网站数据彼此独立'), 'Cross-browser backup migration guidance is missing');
 assert(html.includes('备份未能保存到浏览器，当前页面的学习数据未更改'), 'Backup import must not report success or mutate in-memory state when persistence fails');
