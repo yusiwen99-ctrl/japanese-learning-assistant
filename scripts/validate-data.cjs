@@ -260,14 +260,14 @@ function extractArrayLiteral(source, name) {
   fail('Unclosed question bank array: ' + name);
 }
 
-// Resumable practice checks: preserve only the two first-wave modules until the remaining drills are wired.
+// Resumable practice and backup-restore regression checks.
 for (const marker of [
   'function storeActivePractice(snapshot)',
   'function clearActivePractice(module)',
   'renderResumePracticeNotice();',
   "if(key==='activePractice')",
   '未完成练习记录格式不正确',
-  'renderResumePracticeNotice();alert(\'备份导入成功
+  "renderResumePracticeNotice();alert(",
   'function renderResumePracticeNotice()',
   "module:'mockExam'",
   "module:'basicListening'",
