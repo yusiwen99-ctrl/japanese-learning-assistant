@@ -321,6 +321,10 @@ for (const marker of [
   assert(html.includes(marker), 'Missing resumable practice wiring: ' + marker);
 }
 
+// Responsive and mobile accessibility regression checks.
+for (const marker of ["<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">","@media(max-width:560px)","@media(max-width:420px)","@media(max-width:380px)","@media(prefers-reduced-motion:reduce)","calc(9px + env(safe-area-inset-bottom))"]) {
+  assert(html.includes(marker), 'Missing mobile layout/accessibility safeguard: ' + marker);
+}
 // Backup export/import contract checks: preserve portable data, validate source/version, and never resume a running timer.
 for (const marker of ["schemaVersion:'1.1.0'","app:'japanese-learning-assistant'","state:{...state,timer:{...(state.timer||{}),active:false,startedAt:null}}","a.download='言和_KOTONOHA_学习记录备份-'+today()+'.json'","if(f.size>10*1024*1024)","reader.onerror=()=>alert('文件读取失败，请重新选择备份文件。')","if(data.app&&data.app!=='japanese-learning-assistant'&&data.app!=='日语学习助手')","if(data.schemaVersion&&!['1.0.0','1.1.0'].includes(data.schemaVersion))","validateBackupState(data.state)","state=mergeBackupState(state,data.state)","merged.timer={...(merged.timer||{}),active:false,startedAt:null,lastActivity:0}"]) {
   assert(html.includes(marker), 'Missing backup import/export safeguard: ' + marker);
