@@ -992,7 +992,7 @@ const resumeCases=[
  ['industryLanguage','resumeIndustryLanguageSafety','industry','renderIndustryLanguageSafety']
 ];
 for(const [module,resumeFn,page,renderFn] of resumeCases){
- assert(resumeNotice.includes(module+':\\''+resumeFn+'()\\''),'Resume notice must expose the correct action for '+module);
+ assert(resumeNotice.includes(module+":'"+resumeFn+"()'"),'Resume notice must expose the correct action for '+module);
  const fnStart=html.indexOf('function '+resumeFn+'(');
  const fnEnd=html.indexOf('\nfunction ',fnStart+10);
  assert(fnStart>=0&&fnEnd>fnStart,'Missing resume handler for '+module);
