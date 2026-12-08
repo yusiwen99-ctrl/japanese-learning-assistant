@@ -956,7 +956,7 @@ vm.runInNewContext(shadowRuntimeSource,shadowRuntime);
 shadowRuntime.previousShadowSentence();
 assert(shadowRuntime.shadowIndex===1,'Previous sentence navigation must not change the active sentence while recording');
 assert(shadowRuntime.shadowMode==='sentence','Changing shadow mode must not take effect while recording');
-assert(shadowElements.recordStatus.textContent.includes('先停止录音'),'Active recording must explain why navigation is blocked');
+assert(shadowElements.recordStatus.textContent.includes('先停止当前录音'),'Active recording must explain why navigation is blocked');
 shadowRuntime.setShadowMode('shadow');
 assert(shadowRuntime.shadowMode==='sentence','Shadowing mode must remain unchanged during an active recording');
 shadowRuntime.shadowRecorder.state='inactive';
