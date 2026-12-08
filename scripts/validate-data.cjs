@@ -269,7 +269,7 @@ function extractArrayLiteral(source, name) {
 // Resumable practice and backup-restore regression checks.
 for (const marker of [
   'function storeActivePractice(snapshot)',
-  'function clearActivePractice(module)',
+  'function clearActivePractice(module,persist=true)',
   'renderResumePracticeNotice();',
   "if(key==='activePractice')",
   '未完成练习记录格式不正确',
