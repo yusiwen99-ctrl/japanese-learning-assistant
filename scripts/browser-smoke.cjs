@@ -758,6 +758,7 @@ function assert(condition, message) {
     await mediaPage.waitForFunction(() => document.querySelector('#recordStatus').textContent.includes('麦克风权限被拒绝'));
     assert(await mediaPage.locator('#recordStart').isEnabled(), 'Recording start control remained disabled after simulated permission denial');
 
+    await mediaPage.evaluate(() => { window.__denyMic = false; });
     for (const mode of ['constructor', 'start']) {
       const tracksBeforeFailure = await mediaPage.evaluate(() => window.__trackStops);
       await mediaPage.evaluate(value => { window.__recorderMode = value; }, mode);
