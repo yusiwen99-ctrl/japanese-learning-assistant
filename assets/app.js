@@ -65,7 +65,7 @@ function go(page){
  const outgoing=document.getElementById(previousPage);
  const incoming=document.getElementById(page);
  if(previousPage==='shadowing'&&page!=='shadowing'){shadowSessionToken++;stopShadowPlayback();if(shadowRecorder&&shadowRecorder.state!=='inactive')stopShadowRecording();if(shadowRecognition){try{shadowRecognition.abort();}catch(e){}shadowRecognition=null;}speakToken++;if('speechSynthesis'in window)window.speechSynthesis.cancel();}
- else if(previousPage!==page&&'speechSynthesis'in window){speakToken++;window.speechSynthesis.cancel();}
+ else if(activePage!==page&&'speechSynthesis'in window){speakToken++;window.speechSynthesis.cancel();}
  if(pageExitTimer!==null){window.clearTimeout(pageExitTimer);pageExitTimer=null;}
  const sections=[...document.querySelectorAll('main section')];
  sections.forEach(section=>{section.classList.remove('is-exiting');if(section!==outgoing&&section!==incoming)section.classList.add('hide');});
