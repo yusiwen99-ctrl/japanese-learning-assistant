@@ -534,7 +534,7 @@ for (const [label, guard] of [
   ['industry roleplay', 'function nextIndustryRoleplay(){if(!industryRoleAnswered)return;'],
   ['industry knowledge', 'function nextIndustryKnowledgeQuestion(){if(!industryKnowledgeAnswered)return;'],
   ['industry safety', 'function nextIndustrySafetyQuestion(){if(!industrySafetyAnswered)return;'],
-  ['industry quiz', 'function nextIndustryQuestion(){if(!industryAnswered)return;'],
+  ['industry quiz', 'function nextIndustryQuizQuestion(){if(!industryAnswered)return;'],
   ['industry practical', 'function nextIndustryPracticalQuestion(){if(!industryPracticalAnswered)return;'],
   ['industry language pairing', 'function nextIndustryLanguageSafety(){if(!industryLangAnswered)return;']
 ]) assert(html.includes(guard), label + ' must not advance before an answer is recorded');
