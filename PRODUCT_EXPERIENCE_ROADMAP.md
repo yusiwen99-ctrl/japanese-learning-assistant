@@ -30,7 +30,7 @@
 - 当前分支：`codex/upgrade-japanese-learning-assistant-2026-12-08`
 - 当前分支 HEAD：以 PR #1 当前 head 为准；阶段1代码与视觉测试基准：`29da53152810bca8b0e7a76e75cb36b9969ce408`。
 - PR #1：Open、Draft、未合并；目标分支为现有主分支。
-- 阶段1代码基准 `29da531` 的 JavaScript 语法与数据校验、Chromium Browser Smoke 均已在 Push 与 PR 两种触发下完成并通过；最新规划同步提交 `e63b0ac` 的 Push/PR 检查也均已通过。
+- 阶段1代码基准 `29da531` 的 JavaScript 语法与数据校验、Chromium Browser Smoke 均已在 Push 与 PR 两种触发下完成并通过；最新规划同步提交 `64ab98f` 的 Push/PR 检查也均已通过。
 - 当前自动化覆盖课程、词汇、语法、听力、跟读、考试、错题、食品制造业练习、录音生命周期、计时、备份导入导出与恢复。
 - 视觉检查覆盖 11 个主要页面；移动端 320/375/390/430 CSS px、768px 平板双列、900px 三列临界宽度可读性、899px 回落双列、1024px 桌面三列布局均有 Chromium 自动化检查；触控模拟覆盖导航、课程弹窗、闪卡、输入框和滚动。
 - 自动化结果仅代表 GitHub Actions / Chromium 环境，不代表 iPhone Safari 或 iPhone Chrome 真机验收；真实设备验收仍未完成。
