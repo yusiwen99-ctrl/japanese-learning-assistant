@@ -73,8 +73,9 @@ function assert(condition, message) {
     await page.locator('#courseProgress').waitFor({ state: 'visible' });
 
     // Complete a real 15-question mock exam, alternating correct and incorrect answers.
-    await page.locator('.tabs button[data-page="home"]').click();
-    await page.locator('.tile', { hasText: '模拟考试' }).click();
+    await page.locator('.tabs button[data-page="progress"]').click();
+    await page.locator('#courseProgress').waitFor({ state: 'visible' });
+    await page.locator('button', { hasText: '开始模拟考试' }).click();
     await page.locator('#exam').waitFor({ state: 'visible' });
     for (let question = 0; question < 15; question++) {
       await page.locator('#examChoices button').first().waitFor({ state: 'visible' });
@@ -129,14 +130,22 @@ function assert(condition, message) {
     await restorePage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
     await restorePage.locator('.tabs button[data-page="home"]').click();
     await restorePage.locator('.tile', { hasText: '数据备份' }).click();
-    restorePage.once('dialog', dialog => dialog.accept());
+    const importDialogs = [];
+    restorePage.on('dialog', async dialog => {
+      importDialogs.push(dialog.message());
+      await dialog.accept();
+    });
     await restorePage.locator('#importFile').setInputFiles({
       name: 'kotonoha-test-backup.json',
       mimeType: 'application/json',
       buffer: backupBuffer
     });
     await restorePage.locator('#import').click();
-    await restorePage.getByText('备份导入成功').waitFor({ state: 'visible' });
+    await restorePage.waitForFunction(() => {
+      const raw = localStorage.getItem('jpStudyApp_v1');
+      return raw && JSON.parse(raw).examSessions?.length === 1;
+    });
+    assert(importDialogs.some(message => message.includes('备份导入成功')), 'Backup import did not report success');
     const restored = await restorePage.evaluate(() => JSON.parse(localStorage.getItem('jpStudyApp_v1')));
     assert(restored.examSessions.length === 1, 'Imported backup did not restore exam history');
     assert(Object.keys(restored.courseWrong || {}).length === examState.wrongCount, 'Imported backup did not restore course wrong answers');
