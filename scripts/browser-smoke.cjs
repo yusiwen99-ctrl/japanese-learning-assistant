@@ -1433,6 +1433,22 @@ async function visitSection(page, name) {
     assert(componentVisual.desktopColumns === 3,
       'Desktop home dashboard should use the three-column layout: ' + JSON.stringify(componentVisual));
 
+    // Correct/incorrect answer states must use the semantic feedback palette.
+    const feedbackVisual = await page.evaluate(() => {
+      const button = document.createElement('button');
+      document.body.append(button);
+      button.className = 'answer-correct';
+      const correct = { background: getComputedStyle(button).backgroundColor, border: getComputedStyle(button).borderTopColor };
+      button.className = 'answer-incorrect';
+      const incorrect = { background: getComputedStyle(button).backgroundColor, border: getComputedStyle(button).borderTopColor };
+      button.remove();
+      return { correct, incorrect };
+    });
+    assert(feedbackVisual.correct.background === 'rgb(232, 242, 231)' && feedbackVisual.correct.border === 'rgb(111, 143, 112)',
+      'Correct-answer feedback did not use the semantic success palette: ' + JSON.stringify(feedbackVisual));
+    assert(feedbackVisual.incorrect.background === 'rgb(250, 236, 231)' && feedbackVisual.incorrect.border === 'rgb(185, 111, 91)',
+      'Incorrect-answer feedback did not use the semantic danger palette: ' + JSON.stringify(feedbackVisual));
+
     // Tablet widths retain two readable home columns; wide desktop may use three.
     await page.setViewportSize({ width: 768, height: 900 });
     await visitSection(page, 'home');
@@ -1512,7 +1528,7 @@ async function visitSection(page, name) {
     await touchContext.close();
 
     assert(pageErrors.length === 0, 'Browser runtime errors: ' + pageErrors.join(' | '));
-    console.log('Browser E2E passed: navigation, vocabulary, grammar, listening answer/reload recovery and six-question completion, mock-exam checkpoint recovery and completion, score persistence, wrong-answer review, food-manufacturing quiz, supervisor-listening, roleplay, hygiene knowledge, safety scenario and practical examination completion, backup export and isolated-profile restore, unsafe-backup rejection without data mutation, legacy 1.0.0 backup migration, interrupted study-timer recovery with reload idempotency, denied storage read/write recovery without data mutation, and 320/375/390/430px responsive overflow checks.');
+    console.log('Browser E2E passed: existing course, vocabulary, grammar, listening, exam scoring, wrong-answer, food-manufacturing practice, recording lifecycle, timer recovery, backup export/import/restore and storage-failure preservation; visual surfaces and answer feedback; all 11 major pages at 320/375/390/430px and desktop widths; 768px two-column tablet and 1024px three-column desktop layout; 44px touch targets, bounded modal, focused fields, and touch-emulated navigation/flashcard/scroll checks.');
   } finally {
     await browser.close();
     await new Promise(resolve => server.close(resolve));
