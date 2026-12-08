@@ -406,6 +406,14 @@ for(const version of ['1.0.0','1.1.0','1.2.0']){
  assert(migrated.schemaVersion==='1.2.0'&&migrated.state.known[0]==='a'&&migrated.state.sessions.length===1,'Legacy schema '+version+' must migrate without losing learning history');
  assert(migrated.state.timer.active===false&&migrated.state.timer.startedAt===null&&migrated.state.timer.lastActivity===0,'Migrated backup timers must always start paused');
 }
+const backupValidationStart=html.indexOf('function validateBackupState(incoming){');
+const backupValidationEnd=html.indexOf('function migrateBackupPayload(data){',backupValidationStart);
+const validationContext={Error,LISTENING_QUESTIONS:[],INDUSTRY_LISTENING:[],INDUSTRY_ROLEPLAY:[],INDUSTRY_SAFETY_QUESTIONS:[],INDUSTRY_QUESTIONS:[],INDUSTRY_PRACTICAL_QUESTIONS:[],INDUSTRY_KNOWLEDGE_QUESTIONS:[],INDUSTRY_LANGUAGE_SAFETY:[]};
+vm.runInNewContext(html.slice(backupValidationStart,backupValidationEnd),validationContext);
+assert(validationContext.validateBackupState({examSessions:[{date:'2026-12-08',score:8,total:10}]}),'Legacy session records without IDs must remain importable');
+let invalidSessionIdRejected=false;
+try{validationContext.validateBackupState({examSessions:[{id:123,date:'2026-12-08',score:8,total:10}]});}catch(error){invalidSessionIdRejected=true;}
+assert(invalidSessionIdRejected,'A malformed non-string session ID must be rejected during backup validation');
 let rejectedFutureSchema=false;
 try{migrationContext.migrateBackupPayload({schemaVersion:'9.9.9',state:{}});}catch(error){rejectedFutureSchema=error.message==='备份版本暂不兼容';}
 assert(rejectedFutureSchema,'Unknown future backup schemas must be rejected rather than partially imported');
