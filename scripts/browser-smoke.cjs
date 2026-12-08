@@ -6,15 +6,39 @@ const path = require('node:path');
 const { chromium } = require('playwright');
 
 const root = path.resolve(__dirname, '..');
-const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const mimeTypes = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8'
+};
 const server = http.createServer((req, res) => {
-  if (req.url !== '/' && req.url !== '/index.html') {
-    res.writeHead(404);
-    res.end('Not found');
+  let pathname;
+  try {
+    pathname = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
+  } catch {
+    res.writeHead(400);
+    res.end('Bad request');
     return;
   }
-  res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
-  res.end(html);
+  const relativePath = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
+  const filePath = path.resolve(root, relativePath);
+  if (filePath !== root && !filePath.startsWith(root + path.sep)) {
+    res.writeHead(403);
+    res.end('Forbidden');
+    return;
+  }
+  fs.readFile(filePath, (error, content) => {
+    if (error) {
+      res.writeHead(error.code === 'ENOENT' ? 404 : 500);
+      res.end(error.code === 'ENOENT' ? 'Not found' : 'Unable to read file');
+      return;
+    }
+    res.writeHead(200, {
+      'content-type': mimeTypes[path.extname(filePath)] || 'application/octet-stream',
+      'cache-control': 'no-store'
+    });
+    res.end(content);
+  });
 });
 
 function assert(condition, message) {

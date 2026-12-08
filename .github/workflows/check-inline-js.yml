@@ -1,4 +1,4 @@
-name: Check inline JavaScript
+name: Check application JavaScript
 
 on:
   push:
@@ -16,10 +16,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Extract inline JavaScript
-        run: |
-          node -e "const fs=require('fs'); const html=fs.readFileSync('index.html','utf8'); const scripts=[...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)]; if(!scripts.length) throw new Error('No inline script found'); fs.writeFileSync('/tmp/app-inline.js', scripts.map(x=>x[1]).join('\\n'));"
-      - name: Check JavaScript syntax
-        run: node --check /tmp/app-inline.js
+      - name: Check application JavaScript syntax
+        run: node --check assets/app.js
       - name: Validate vocabulary, curriculum, and question banks
         run: node scripts/validate-data.cjs

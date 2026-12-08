@@ -12,7 +12,10 @@ function assert(condition, message) {
 
 const vocabulary = JSON.parse(fs.readFileSync('vocabulary.json', 'utf8'));
 const curriculum = JSON.parse(fs.readFileSync('curriculum_n5.json', 'utf8'));
-const html = fs.readFileSync('index.html', 'utf8');
+const markup = fs.readFileSync('index.html', 'utf8');
+const appJs = fs.readFileSync('assets/app.js', 'utf8');
+const appCss = fs.readFileSync('assets/app.css', 'utf8');
+const html = markup + '\n' + appJs + '\n' + appCss;
 
 assert(Array.isArray(vocabulary), 'vocabulary.json must contain an array');
 assert(Array.isArray(curriculum), 'curriculum_n5.json must contain an array');
@@ -231,14 +234,14 @@ for (const name of ['ADJ_QUESTIONS', 'KARA_QUESTIONS']) {
   assert(countTopLevelArrayItems(html, start) >= 15, name + ' has fewer than 15 review questions');
 }
 
-const staticDomIds = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
+const staticDomIds = [...markup.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
 const uniqueDomIds = new Set(staticDomIds);
 assert(uniqueDomIds.size === staticDomIds.length, 'index.html contains duplicate DOM ids');
 for (const match of html.matchAll(/\$\(['"]([^'"]+)['"]\)/g)) {
   assert(uniqueDomIds.has(match[1]), 'Static DOM reference has no matching element: ' + match[1]);
 }
-const pageIds = new Set([...html.matchAll(/<section\b[^>]*\bid=["']([^"']+)["']/g)].map(match => match[1]));
-for (const match of html.matchAll(/data-page=["']([^"']+)["']/g)) {
+const pageIds = new Set([...markup.matchAll(/<section\b[^>]*\bid=["']([^"']+)["']/g)].map(match => match[1]));
+for (const match of markup.matchAll(/data-page=["']([^"']+)["']/g)) {
   assert(pageIds.has(match[1]), 'Tab points to a missing page: ' + match[1]);
 }
 for (const match of html.matchAll(/\bgo\(['"]([^'"]+)['"]\)/g)) {
@@ -358,10 +361,10 @@ for (const marker of ["let recordingFailed=false","recorder.onerror=e=>{","if(re
 for(const marker of [".page .row>*{min-width:0;max-width:100%}",".page .field,.page input,.page select,.page textarea{min-width:0;max-width:100%}",".page table{display:block;max-width:100%;overflow-x:auto}",".tabs button{min-height:44px}"]){
  assert(html.includes(marker),'Missing small-screen overflow/touch safeguard: '+marker);
 }
-const mobileTabsStart=html.indexOf('<nav class="tabs">');
-const mobileTabsEnd=html.indexOf('</nav>',mobileTabsStart);
+const mobileTabsStart=markup.indexOf('<nav class="tabs">');
+const mobileTabsEnd=markup.indexOf('</nav>',mobileTabsStart);
 assert(mobileTabsStart>=0&&mobileTabsEnd>mobileTabsStart,'The seven-item bottom navigation must remain present');
-const mobileTabsHtml=html.slice(mobileTabsStart,mobileTabsEnd);
+const mobileTabsHtml=markup.slice(mobileTabsStart,mobileTabsEnd);
 assert(mobileTabsHtml.split('<button').length-1===7,'Bottom navigation must retain all seven destinations');
 assert(html.includes(".tabs button{min-width:0;flex:1;padding:5px 2px;font-size:10px}"),'Bottom navigation must compact evenly on narrow screens');
 assert(html.includes(".tabs{padding-left:2px;padding-right:2px}"),'Narrow bottom navigation must use compact horizontal padding');

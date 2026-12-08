@@ -1,0 +1,112 @@
+
+:root{--bg:#F1EEE7;--card:#FFFEFB;--ink:#343B36;--muted:#7D8279;--green:#82917D;--mint:#E8EDE6;--line:#E4E0D7;--peach:#F1E5DC;--lav:#ECE9E2;--blue:#E8EDF0;--terra:#B98270;--shadow:0 10px 30px #343B360D}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",sans-serif}.app{max-width:980px;margin:auto;min-height:100vh;padding-bottom:90px}.hero{padding:22px 22px 18px;background:linear-gradient(135deg,#F7F4ED,#EAEDE5);border-bottom:1px solid #E4E0D7;border-radius:0 0 26px 26px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px}.brand-lockup{display:flex;align-items:center;gap:12px;min-width:0}.brand-symbol{width:48px;height:48px;flex:0 0 48px}.brand-copy{display:flex;flex-direction:column;gap:1px}.brand-cn{font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif;font-size:25px;line-height:1.15;letter-spacing:5px;color:var(--ink);font-weight:600}.brand-jp{font-family:Georgia,"Yu Mincho","Hiragino Mincho ProN",serif;font-size:13px;letter-spacing:4px;color:#728174}.brand-en{font-size:9px;letter-spacing:4px;color:#858176;margin-top:3px}.brand-tagline{font-size:12px;color:var(--muted);letter-spacing:1px;margin-top:5px}.hero h1{font-size:26px;margin:6px 0}.hero p{font-size:13px;color:#718174;margin:0}.hero .timer{max-width:520px;margin:18px auto 0}.timer{margin-top:18px;background:#fff9;border:1px solid #fff;border-radius:18px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}.timer small{display:block;color:var(--muted);font-size:12px}.timer strong{font-size:25px;letter-spacing:1px;color:#527558;font-variant-numeric:tabular-nums}.timer button,.btn{border:0;border-radius:12px;padding:10px 14px;background:var(--green);color:white;font-weight:600}.timer button.secondary,.secondary{background:white;color:var(--green);border:1px solid var(--line)}.page{padding:18px 16px}.home-intro{position:relative;overflow:hidden;padding:34px 28px 27px;margin:8px 0 20px;border:1px solid #E4E0D7;border-radius:24px;background:linear-gradient(115deg,#F8F6F0 0%,#F0EEE6 58%,#E8EDE5 100%)}.home-intro:after{content:"ことのは";position:absolute;right:18px;bottom:-20px;font-family:Georgia,serif;font-size:clamp(54px,10vw,112px);letter-spacing:5px;color:#82917D;opacity:.09;pointer-events:none}.home-kicker{font-size:10px;letter-spacing:2.5px;color:#82917D;font-weight:700}.home-intro h2{position:relative;margin:12px 0 8px;font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif;font-size:clamp(27px,5vw,42px);font-weight:500;letter-spacing:3px;color:#343B36}.home-intro>p{margin:0;color:#777D74;font-size:14px;letter-spacing:1px}.home-intro-note{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px;color:#727A70;font-size:11px}.home-intro-note i{width:3px;height:3px;border-radius:50%;background:#B98270}.banner{background:#E8EDE6;border:1px solid #E0E6DC;color:#424C43}.banner .sub{color:#70796F}.btn{background:#596D5C;border-radius:999px;padding:11px 18px;letter-spacing:.3px}.secondary{color:#596D5C}.tile,.card{border-color:#E4E0D7;border-radius:18px;box-shadow:0 8px 24px #343B3609}.tile{transition:transform .18s ease,border-color .18s ease}.tile:active{transform:scale(.985)}.tabs{background:#FFFEFBF2;border-color:#E4E0D7}.tabs button.active{color:#596D5C}@media(min-width:700px){.page{padding:24px 24px}.grid{gap:14px}.home-intro{padding:46px 42px 34px}}@media(max-width:420px){.hero{padding:17px 16px 15px}.brand-symbol{width:42px;height:42px;flex-basis:42px}.brand-cn{font-size:22px}.brand-jp{font-size:12px}.brand-en{font-size:8px;letter-spacing:3px}.brand-tagline{font-size:10px}.home-intro{padding:27px 20px 23px}.home-intro-note{gap:7px;font-size:10px}}.hide{display:none!important}.section{font-size:18px;margin:4px 0 12px}.sub{font-size:12px;color:var(--muted);line-height:1.6}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.tile,.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow)}.tile{cursor:pointer;min-height:130px}.tile .emoji{font-size:30px}.tile b{display:block;margin:8px 0 4px}.banner{background:#e7efe3;border-radius:18px;padding:16px;margin:14px 0}.banner b{font-size:15px}.pill{display:inline-block;padding:4px 9px;border-radius:30px;background:var(--mint);font-size:11px;color:#55765b;margin:3px 3px 0 0}.tabs{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;justify-content:space-around;background:#fffF;border-top:1px solid var(--line);padding:9px 6px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(14px)}.tabs button{border:0;background:transparent;color:#89958a;font-size:11px;padding:5px 8px}.tabs button.active{color:#4f7857;font-weight:700}.tabs span{display:block;font-size:20px;margin-bottom:2px}.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;margin:5px 0}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.word{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-radius:15px;padding:12px;margin:8px 0}.jp{font-size:21px;font-weight:700}.kana,.meaning{font-size:12px;color:var(--muted);margin-top:3px}.word button{border:1px solid var(--line);border-radius:10px;background:#fff;padding:9px}.lesson{padding:14px;background:#fff;border:1px solid var(--line);border-radius:16px;margin:9px 0}.lesson h3{font-size:15px;margin:0 0 7px}.lesson p{font-size:12px;color:var(--muted);margin:0 0 8px}.progress{height:8px;background:#e7ebe3;border-radius:20px;overflow:hidden}.progress i{display:block;height:100%;background:#83a487}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.stat{background:white;border-radius:14px;padding:12px}.stat strong{font-size:20px;display:block}.stat small{color:var(--muted)}.notice{padding:12px;background:#fff7e9;border-radius:13px;font-size:12px;line-height:1.6;color:#796344}.detail{padding:16px;background:white;border-radius:17px;margin:10px 0}.detail h2{font-size:28px;margin:0}.detailgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.detailgrid div{background:#f4f7f2;border-radius:11px;padding:10px;font-size:12px}.detailgrid small{display:block;color:var(--muted);margin-bottom:4px}.empty{padding:24px;text-align:center;color:var(--muted)}
+
+/* KOTONOHA design system: shared components and accessible interaction states */
+:root{color-scheme:light;--radius-card:18px;--radius-control:12px;--focus-ring:0 0 0 3px #82917D35}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{background:linear-gradient(180deg,#F4F1EA 0,#F1EEE7 260px);-webkit-font-smoothing:antialiased}
+button,.tile,.word,.lesson,.card{ -webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer;transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+button:focus-visible,.tile:focus-visible,.field:focus-visible{outline:none;box-shadow:var(--focus-ring);border-color:var(--green)}
+button:disabled{opacity:.48;cursor:not-allowed;transform:none}
+.btn{background:#596D5C;box-shadow:0 3px 10px #596D5C1A}
+.btn:hover:not(:disabled){background:#465B4A;box-shadow:0 5px 14px #465B4A24}
+.secondary{background:#FFFEFB;color:#596D5C;border:1px solid #DCDDD3;border-radius:999px;padding:10px 15px}
+.secondary:hover:not(:disabled){background:#EDF1EA;border-color:#B9C5B5}
+.timer{background:#FFFEFBEF;border-color:#E5E1D8;box-shadow:0 8px 24px #343B3608}
+.timer strong{color:#596D5C}
+.page{animation:kotobaPageIn .24s ease both}
+@keyframes kotobaPageIn{from{opacity:.72;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.section{font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif;font-weight:600;letter-spacing:.5px;color:#39423B}
+.grid{gap:12px}
+.tile{position:relative;overflow:hidden;background:linear-gradient(145deg,#FFFEFB,#FAF9F4);border-color:#E4E0D7;box-shadow:0 5px 18px #343B3608;min-height:126px;padding:16px}
+.tile:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:#82917D;opacity:0;transition:opacity .18s ease}
+.tile:hover{border-color:#C8D0C4;box-shadow:0 9px 24px #343B3610;transform:translateY(-2px)}
+.tile:hover:before{opacity:1}
+.tile .emoji{font-size:27px;filter:saturate(.72)}
+.tile b{font-size:14px;letter-spacing:.2px;color:#3D463F}
+.tile .sub{font-size:11px}
+.card{background:#FFFEFB;border-color:#E4E0D7;box-shadow:0 5px 20px #343B3608}
+.card+.card{margin-top:12px}
+.banner{background:linear-gradient(120deg,#E8EDE6,#F0F0E8);border:1px solid #DDE4D9;box-shadow:0 5px 18px #343B3607}
+.pill{background:#E8EDE6;color:#596D5C;border:1px solid #DCE4D9}
+.tabs{background:#FFFEF2F2;border-top:1px solid #E1DDD4;box-shadow:0 -5px 22px #343B3608;padding-top:10px}
+.tabs button{position:relative;min-width:48px;border-radius:12px;color:#858B81;transition:color .18s ease,background .18s ease}
+.tabs button.active{color:#526A57;background:#EDF1EA}
+.tabs button.active:before{content:"";position:absolute;top:-10px;left:30%;right:30%;height:2px;background:#82917D;border-radius:0 0 3px 3px}
+.tabs span{font-size:19px}
+.field{background:#FFFEFB;border-color:#DFDED5;border-radius:12px;color:#343B36;transition:border-color .18s ease,box-shadow .18s ease}
+.field:focus{outline:none;border-color:#82917D;box-shadow:var(--focus-ring)}
+.field::placeholder{color:#A1A39B}
+.word,.lesson{background:#FFFEFB;border-color:#E4E0D7;box-shadow:0 3px 12px #343B3606}
+.word{transition:border-color .18s ease,box-shadow .18s ease}
+.word:hover,.lesson:hover{border-color:#C8D0C4}
+.lesson{padding:16px;border-radius:17px}
+.lesson h3{color:#3D463F;font-weight:650}
+.progress{background:#E8EAE3}
+.progress i{background:linear-gradient(90deg,#82917D,#A7B59F);border-radius:20px}
+.stats{gap:10px}
+.stat{background:#FFFEFB;border:1px solid #E4E0D7;border-radius:15px;box-shadow:0 4px 14px #343B3606}
+.stat strong{color:#596D5C;font-variant-numeric:tabular-nums}
+.stat small{font-size:10px}
+.notice{background:#F3EFE5;border:1px solid #E8E0D1;color:#766B57}
+.detail{background:#F8F7F2;border:1px solid #E8E5DC}
+.detailgrid div{background:#EDF1EA}
+.empty{background:#FFFEFB;border:1px dashed #DCDDD3;border-radius:16px}
+@media(hover:none){.tile:hover{transform:none;box-shadow:0 5px 18px #343B3608}.tile:active{background:#F4F5EF}}
+@media(max-width:560px){
+ .top{align-items:flex-start}
+ .brand-tagline{max-width:104px;text-align:right;line-height:1.6;letter-spacing:.4px}
+ .timer{gap:12px;padding:12px}
+ .timer strong{font-size:22px}
+ .timer button{white-space:nowrap}
+ .page{padding:16px 13px}
+ .tile{min-height:118px;padding:13px}
+ .stats{gap:6px}
+ .stat{padding:10px 8px}
+ .stat strong{font-size:18px}
+ .stat small{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+/* Bring the industry-learning area into the same quiet KOTONOHA palette. */
+#industry>.card[style*="linear-gradient"]{background:linear-gradient(125deg,#F3F0E8,#E9EEE7)!important;border:1px solid #E2E2D8!important;box-shadow:0 5px 20px #343B3608}
+#industry>.card[style*="linear-gradient"] b{color:#3D463F}
+#industry>.card[style*="linear-gradient"] .sub{color:#737B71!important}
+#industry .card{margin-bottom:12px}
+#industry .row button{max-width:100%}
+#courses .lesson{background:linear-gradient(145deg,#FFFEFB,#F9F8F3)}
+#courses .lesson button{border-radius:999px}
+#vocab .detail,#grammar .detail{background:#F8F7F2}
+#progress .card,#progress .stat{background:#FFFEFB}
+#modal{background:#343B3675!important;backdrop-filter:blur(5px)}
+#modal>.card{border-radius:22px 22px 16px 16px;border:1px solid #E4E0D7;box-shadow:0 18px 60px #20282030;padding:18px}
+@media(max-width:380px){
+ .tabs{padding-left:2px;padding-right:2px}
+ .tabs button{min-width:0;flex:1;padding:5px 2px;font-size:10px}
+ .tabs span{font-size:18px}
+ .brand-tagline{max-width:84px}
+}
+
+/* Keep focused controls and bottom-sheet dialogs usable with the iOS dynamic viewport. */
+@media(max-width:560px){
+ .page .field,.page input,.page select,.page textarea{scroll-margin-bottom:calc(96px + env(safe-area-inset-bottom))}
+ #modal>.card{max-height:min(80dvh,calc(100dvh - 24px));overscroll-behavior:contain}
+}
+/* Small-screen overflow and touch-target safeguards for iPhone layouts. */
+@media(max-width:560px){
+ .app,.hero,.page,.page>.card,.page>.grid{min-width:0;max-width:100%}
+ .top{gap:10px;min-width:0}
+ .brand-copy,.brand-tagline,.timer,.timer>div{min-width:0}
+ .brand-tagline{flex:0 1 104px;overflow-wrap:anywhere}
+ .page .row,.page .row>*{min-width:0;max-width:100%}
+ .page .field,.page input,.page select,.page textarea{min-width:0;max-width:100%}
+ .page button,.page .btn{max-width:100%;white-space:normal}
+ .page img,.page svg,.page video,.page canvas{max-width:100%}
+ .page pre,.page code{max-width:100%;overflow-x:auto}
+ .page table{display:block;max-width:100%;overflow-x:auto}
+ .tabs button{min-height:44px}
+}
