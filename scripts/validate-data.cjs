@@ -570,6 +570,10 @@ console.log('Validated ' + vocabulary.length + ' vocabulary items, ' + verbs.len
 
 // Keep exported Blob URLs alive long enough for slower mobile browser download handoff.
 assert(html.includes('setTimeout(()=>URL.revokeObjectURL(url),60000)'), 'Backup export must not revoke its object URL too early on mobile browsers');
+assert(html.includes('if(!shadowBlob.size){shadowBlob=null;') && html.includes('没有采集到有效音频'), 'Empty microphone recordings must not be exposed as playable recordings');
+assert(html.includes('let acquiredStream=null,createdRecorder=null;') && html.includes('if(createdRecorder&&shadowRecorder===createdRecorder)shadowRecorder=null;'), 'Recorder startup failures must clear stale recorder references');
+assert(html.includes('try{shadowRecorder.stop();}catch(e){') && html.includes('麦克风已释放'), 'Recorder stop exceptions must release microphone tracks and restore controls');
+assert(html.includes("$('recordStart').disabled=true;\n let acquiredStream=null,createdRecorder=null;"), 'The record-start control must disable immediately to prevent overlapping permission requests');
 assert(html.includes('let backupImportInProgress=false;'), 'Backup import must prevent overlapping FileReader operations');
 assert(html.includes('if(backupImportInProgress)return;'), 'Repeated import clicks must be ignored while a file is being read');
 assert(html.includes('importButton.disabled=true;') && html.includes('importButton.disabled=false;'), 'Import button must be disabled during asynchronous file reading and restored afterwards');
