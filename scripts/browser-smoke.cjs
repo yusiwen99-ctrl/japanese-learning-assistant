@@ -460,6 +460,71 @@ function assert(condition, message) {
     assert(afterRejectedImport.raw === beforeRejectedImport, 'Rejected unsafe backup changed existing learning data');
     assert(afterRejectedImport.polluted === undefined, 'Unsafe backup polluted the JavaScript object prototype');
     assert(await restorePage.locator('#import').isEnabled(), 'Import button remained disabled after rejecting an unsafe backup');
+
+    // Reject malformed JSON and unsupported schema versions without changing existing data.
+    const invalidBackupCases = [
+      {
+        name: 'kotonoha-malformed-backup.json',
+        buffer: Buffer.from('{"app":"japanese-learning-assistant","state":', 'utf8'),
+        expected: '无法读取备份文件'
+      },
+      {
+        name: 'kotonoha-unsupported-version.json',
+        buffer: Buffer.from(JSON.stringify({
+          app: 'japanese-learning-assistant',
+          schemaVersion: '9.9.9',
+          state: { known: ['日本語'] }
+        }), 'utf8'),
+        expected: '该备份版本暂不兼容'
+      }
+    ];
+    for (const invalidCase of invalidBackupCases) {
+      const beforeInvalidImport = await restorePage.evaluate(() => localStorage.getItem('jpStudyApp_v1'));
+      const priorDialogCount = importDialogs.length;
+      await restorePage.locator('#importFile').setInputFiles({
+        name: invalidCase.name,
+        mimeType: 'application/json',
+        buffer: invalidCase.buffer
+      });
+      await restorePage.locator('#import').click();
+      await restorePage.waitForFunction(() => !document.querySelector('#import').disabled);
+      assert(importDialogs.length > priorDialogCount, invalidCase.name + ' did not show validation feedback');
+      assert(importDialogs.at(-1).includes(invalidCase.expected),
+        invalidCase.name + ' did not show the expected validation message');
+      assert(await restorePage.evaluate(() => localStorage.getItem('jpStudyApp_v1')) === beforeInvalidImport,
+        invalidCase.name + ' changed existing learning data');
+      assert(await restorePage.locator('#import').isEnabled(),
+        invalidCase.name + ' left the import button disabled');
+    }
+
+    // Cancel the final confirmation dialog and verify the merge is not applied.
+    const cancelContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const cancelPage = await cancelContext.newPage();
+    cancelPage.on('pageerror', error => pageErrors.push(error.message));
+    const cancelDialogs = [];
+    cancelPage.on('dialog', async dialog => {
+      cancelDialogs.push({ type: dialog.type(), message: dialog.message() });
+      if (dialog.type() === 'confirm') await dialog.dismiss();
+      else await dialog.accept();
+    });
+    await cancelPage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
+    await cancelPage.locator('.tabs button[data-page="home"]').click();
+    await cancelPage.locator('.tile', { hasText: '数据备份' }).click();
+    const beforeCancelledImport = await cancelPage.evaluate(() => localStorage.getItem('jpStudyApp_v1'));
+    await cancelPage.locator('#importFile').setInputFiles({
+      name: 'kotonoha-cancelled-import.json',
+      mimeType: 'application/json',
+      buffer: backupBuffer
+    });
+    await cancelPage.locator('#import').click();
+    await cancelPage.waitForFunction(() => !document.querySelector('#import').disabled);
+    assert(cancelDialogs.some(dialog => dialog.type === 'confirm'),
+      'Backup import did not request confirmation before applying changes');
+    assert(await cancelPage.evaluate(() => localStorage.getItem('jpStudyApp_v1')) === beforeCancelledImport,
+      'Cancelling backup import changed local learning data');
+    assert(await cancelPage.locator('#import').isEnabled(),
+      'Import button remained disabled after cancelling backup import');
+    await cancelContext.close();
     await restoreContext.close();
 
     // Import a legacy 1.0.0 backup and verify safe defaults are supplied.
