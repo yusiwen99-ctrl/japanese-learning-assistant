@@ -62,6 +62,39 @@ function assert(condition, message) {
     await page.reload({ waitUntil: 'domcontentloaded' });
     await page.locator('#resumePracticeNotice').waitFor({ state: 'visible' });
     assert((await page.locator('#resumePracticeNotice').innerText()).includes('继续'), 'Saved listening practice did not offer a resume action');
+    await page.locator('#resumePracticeNotice button', { hasText: '继续练习' }).click();
+    await page.locator('#listenChoices button').first().waitFor({ state: 'visible' });
+    const firstListeningAnswer = await page.evaluate(() => LISTENING_QUESTIONS[listenIndex].a);
+    await page.locator('#listenChoices button').nth(firstListeningAnswer).click();
+    const answeredListening = await page.evaluate(() => JSON.parse(localStorage.getItem('jpStudyApp_v1')).activePractice);
+    assert(answeredListening.module === 'basicListening' && answeredListening.answered === true,
+      'Listening answer was not persisted before reload');
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('#resumePracticeNotice').waitFor({ state: 'visible' });
+    await page.locator('#resumePracticeNotice button', { hasText: '继续练习' }).click();
+    await page.locator('#listenFeedback button').waitFor({ state: 'visible' });
+    const restoredListening = await page.evaluate(() => ({
+      index: listenIndex,
+      score: listenScore,
+      answered: listenAnswered
+    }));
+    assert(restoredListening.index === 0 && restoredListening.score === 1 && restoredListening.answered,
+      'Listening answered state and score did not restore exactly after reload');
+    await page.locator('#listenFeedback button').click();
+    for (let question = 1; question < 6; question++) {
+      const correctAnswer = await page.evaluate(() => LISTENING_QUESTIONS[listenIndex].a);
+      await page.locator('#listenChoices button').nth(correctAnswer).click();
+      await page.locator('#listenFeedback button').waitFor({ state: 'visible' });
+      await page.locator('#listenFeedback button').click();
+    }
+    await page.getByText('完成！答对 6 / 6 题').waitFor({ state: 'visible' });
+    const listeningState = await page.evaluate(() => {
+      const saved = JSON.parse(localStorage.getItem('jpStudyApp_v1'));
+      return { sessions: saved.listeningSessions.length, activePractice: saved.activePractice, score: saved.listeningSessions[0]?.score };
+    });
+    assert(listeningState.sessions === 1 && listeningState.score === 6,
+      'Completed listening result was not saved exactly once with the expected score');
+    assert(listeningState.activePractice === null, 'Completed listening exercise left a stale checkpoint');
 
     await page.locator('.tabs button[data-page="home"]').click();
     await page.locator('.tile', { hasText: '食品制造业' }).click();
@@ -297,7 +330,7 @@ function assert(condition, message) {
     }
 
     assert(pageErrors.length === 0, 'Browser runtime errors: ' + pageErrors.join(' | '));
-    console.log('Browser E2E passed: navigation, vocabulary, grammar, listening resume, mock-exam checkpoint recovery and completion, score persistence, wrong-answer review, food-manufacturing quiz completion, backup export and isolated-profile restore, unsafe-backup rejection without data mutation, legacy 1.0.0 backup migration, and 320/375/390/430px responsive overflow checks.');
+    console.log('Browser E2E passed: navigation, vocabulary, grammar, listening answer/reload recovery and six-question completion, mock-exam checkpoint recovery and completion, score persistence, wrong-answer review, food-manufacturing quiz completion, backup export and isolated-profile restore, unsafe-backup rejection without data mutation, legacy 1.0.0 backup migration, and 320/375/390/430px responsive overflow checks.');
   } finally {
     await browser.close();
     await new Promise(resolve => server.close(resolve));
