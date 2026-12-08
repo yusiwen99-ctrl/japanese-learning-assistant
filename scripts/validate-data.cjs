@@ -265,6 +265,9 @@ for (const marker of [
   'function storeActivePractice(snapshot)',
   'function clearActivePractice(module)',
   'renderResumePracticeNotice();',
+  "if(key==='activePractice')",
+  '未完成练习记录格式不正确',
+  'renderResumePracticeNotice();alert(\'备份导入成功
   'function renderResumePracticeNotice()',
   "module:'mockExam'",
   "module:'basicListening'",
