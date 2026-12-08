@@ -421,6 +421,15 @@ const backupValidationEnd=html.indexOf('return true;}',backupValidationStart)+'r
 const validationContext={Error,LISTENING_QUESTIONS:[],INDUSTRY_LISTENING:[],INDUSTRY_ROLEPLAY:[],INDUSTRY_SAFETY_QUESTIONS:[],INDUSTRY_QUESTIONS:[],INDUSTRY_PRACTICAL_QUESTIONS:[],INDUSTRY_KNOWLEDGE_QUESTIONS:[],INDUSTRY_LANGUAGE_SAFETY:[]};
 vm.runInNewContext(html.slice(backupValidationStart,backupValidationEnd),validationContext);
 assert(validationContext.validateBackupState({examSessions:[{date:'2026-12-08',score:8,total:10}]}),'Legacy session records without IDs must remain importable');
+for(const field of ['lessonStatusUpdatedAt','courseWrongTombstones']){
+ const valid=field==='lessonStatusUpdatedAt'?{[field]:{'n5-l09':'2026-12-08T08:00:00.000Z'}}:{[field]:{'n5-l09-q1':'2026-12-08T08:00:00.000Z'}};
+ assert(validationContext.validateBackupState(valid),'Valid ISO timestamp map '+field+' must remain importable');
+ for(const invalidValue of [123,null,{},'not-a-date']){
+  let rejected=false;try{validationContext.validateBackupState({[field]:{'n5-l09':invalidValue}});}catch(e){rejected=true;}
+  assert(rejected,'Malformed timestamp value in '+field+' must be rejected');
+ }
+}
+
 let invalidSessionIdRejected=false;
 try{validationContext.validateBackupState({examSessions:[{id:123,date:'2026-12-08',score:8,total:10}]});}catch(error){invalidSessionIdRejected=true;}
 assert(invalidSessionIdRejected,'A malformed non-string session ID must be rejected during backup validation');
