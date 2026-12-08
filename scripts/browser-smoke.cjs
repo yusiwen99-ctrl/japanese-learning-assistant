@@ -1435,13 +1435,16 @@ async function visitSection(page, name) {
 
     // Correct/incorrect answer states must use the semantic feedback palette.
     const feedbackVisual = await page.evaluate(() => {
-      const button = document.createElement('button');
-      document.body.append(button);
-      button.className = 'answer-correct';
-      const correct = { background: getComputedStyle(button).backgroundColor, border: getComputedStyle(button).borderTopColor };
-      button.className = 'answer-incorrect';
-      const incorrect = { background: getComputedStyle(button).backgroundColor, border: getComputedStyle(button).borderTopColor };
-      button.remove();
+      // Separate elements avoid measuring an in-flight color transition between states.
+      const correctButton = document.createElement('button');
+      const incorrectButton = document.createElement('button');
+      correctButton.className = 'answer-correct';
+      incorrectButton.className = 'answer-incorrect';
+      document.body.append(correctButton, incorrectButton);
+      const correct = { background: getComputedStyle(correctButton).backgroundColor, border: getComputedStyle(correctButton).borderTopColor };
+      const incorrect = { background: getComputedStyle(incorrectButton).backgroundColor, border: getComputedStyle(incorrectButton).borderTopColor };
+      correctButton.remove();
+      incorrectButton.remove();
       return { correct, incorrect };
     });
     assert(feedbackVisual.correct.background === 'rgb(232, 242, 231)' && feedbackVisual.correct.border === 'rgb(111, 143, 112)',
