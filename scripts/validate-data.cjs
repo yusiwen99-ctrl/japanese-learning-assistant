@@ -343,6 +343,7 @@ assert(html.includes("const sourceVersion=data.schemaVersion||'1.0.0'"), 'Versio
 assert(html.includes("const allowedKeys=['known','wrong','sessions'"), 'Backup migration must enforce the supported state-key whitelist');
 assert(html.includes("e.message&&e.message.startsWith('备份包含不支持的数据字段：')"), 'Unsupported backup fields must produce a clear user-facing error');
 assert(html.includes("replace(/^\\uFEFF/,'')"), 'Backup import must strip an actual leading Unicode BOM');
+assert(html.includes("let reader;try{reader=new FileReader();}catch(constructorError){finishImport();"), 'FileReader construction failure must release the import lock and restore the button');
 const stripLeadingBom=vm.runInNewContext('(text)=>String(text||"").replace(/^\\uFEFF/,"")');
 assert(stripLeadingBom("\uFEFF{\"state\":{}}")==="{\"state\":{}}", 'A UTF-8 BOM must be removed before JSON parsing');
 assert(html.includes("return {...data,schemaVersion:'1.1.0',state:migratedState}"), 'Legacy backups must be normalized to the current schema and pause timers');
