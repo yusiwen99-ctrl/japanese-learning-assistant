@@ -535,7 +535,7 @@ function assert(condition, message) {
     });
     await writeFailurePage.locator('#import').click();
     await writeFailurePage.waitForFunction(() => !document.querySelector('#import').disabled);
-    assert(writeFailureDialogs.some(message => message.includes('备份导入失败') && message.includes('当前学习数据未更改')),
+    assert(writeFailureDialogs.some(message => message.includes('备份导入失败') && message.includes('当前页面的学习数据未更改')),
       'Storage write failure did not report that the current learning data was preserved');
     const afterWriteFailure = await writeFailurePage.evaluate(() => ({
       state: JSON.stringify(state),
