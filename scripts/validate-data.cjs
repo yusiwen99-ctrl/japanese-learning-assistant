@@ -916,3 +916,12 @@ for(const [module,retryFlag] of Object.entries(completionRetryFlags)){
 }
 console.log('Validated atomic practice completion and failed-save rollback.');
 console.log('Validated study timer reload recovery and local-midnight session splitting.');
+const recordingUiSyncStart=html.indexOf('function syncShadowRecordingControls()');
+const recordingUiSyncEnd=html.indexOf('function renderShadowing()',recordingUiSyncStart);
+assert(recordingUiSyncStart>=0&&recordingUiSyncEnd>recordingUiSyncStart,'Recording controls must have a dedicated state synchronizer');
+const recordingUiSync=html.slice(recordingUiSyncStart,recordingUiSyncEnd);
+assert(recordingUiSync.includes("shadowRecorder&&shadowRecorder.state!=='inactive'"),'Recording UI must derive button state from the actual recorder state');
+assert(recordingUiSync.includes("$('recordStart').disabled=recording")&&recordingUiSync.includes("$('recordStop').disabled=!recording"),'Start and stop controls must be restored consistently after interruption');
+assert(html.includes("else if(activePage==='shadowing'){syncShadowRecordingControls();}"),'Returning to the visible tab must resynchronize recording controls');
+assert(html.includes("if(!recording&&$('recordStatus').textContent.startsWith('正在录音'))"),'An interrupted recording must not leave a misleading active-recording status');
+console.log('Validated recording-control recovery after tab visibility interruptions.');
