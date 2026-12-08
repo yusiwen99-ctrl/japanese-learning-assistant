@@ -19,6 +19,8 @@ assert(Array.isArray(curriculum), 'curriculum_n5.json must contain an array');
 
 // KOTONOHA brand identity checks: protect the approved product naming and core homepage lockup.
 assert(html.includes('<title>言和 · ことのは | KOTONOHA</title>'), 'KOTONOHA document title is missing');
+const storageNoticePosition=html.indexOf('id="storageNotice"');
+assert(storageNoticePosition>html.indexOf('</header>')&&storageNoticePosition<html.indexOf('<main>'),'Storage failure notice must remain visible outside individual page sections');
 assert(html.includes('class="brand-lockup"') && html.includes('class="brand-symbol"'), 'KOTONOHA header brand lockup is missing');
 assert(html.includes('class="home-intro"') && html.includes('让语言连接世界'), 'KOTONOHA homepage brand introduction is missing');
 assert(html.includes('--terra:#B98270') && html.includes('--green:#82917D'), 'KOTONOHA brand color tokens are missing');
