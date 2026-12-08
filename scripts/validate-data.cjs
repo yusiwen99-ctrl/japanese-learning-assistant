@@ -488,7 +488,19 @@ assert(html.includes("'industryKnowledge'"), 'Industry knowledge exam resume mod
 assert(html.includes("'industryLanguage'"), 'Industry language pairing resume module is missing from homepage recovery');
 assert(html.includes('state.activePractice.questions'), 'Mock exam question order is not persisted');
 
-for (const marker of ["function preparePracticeStart(module)","if(!preparePracticeStart('mockExam'))return;","if(!preparePracticeStart('basicListening'))return;","if(!preparePracticeStart('industryListening'))return;","if(!preparePracticeStart('industryRoleplay'))return;","if(!preparePracticeStart('industrySafety'))return;","if(!preparePracticeStart('industryQuiz'))return;","if(!preparePracticeStart('industryPractical'))return;","if(!preparePracticeStart('industryKnowledge'))return;","if(!preparePracticeStart('industryLanguage'))return;","开始新的练习会替换这条未完成进度，历史成绩不会受影响。"]){assert(html.includes(marker),'Missing unfinished-practice switch guard: '+marker);}
+const guardStart=html.indexOf('function preparePracticeStart(module){');
+const guardEnd=html.indexOf('function renderResumePracticeNotice()',guardStart);
+assert(guardStart>=0&&guardEnd>guardStart,'Practice start confirmation guard must be extractable');
+const guardSource=html.slice(guardStart,guardEnd);
+let guardConfirmed=false,guardCleared=false;
+const guardContext={state:{activePractice:{module:'mockExam',index:4}},confirm:message=>{guardConfirmed=message.includes('重新开始');return false;},clearActivePractice:()=>{guardCleared=true;}};
+require('node:vm').runInNewContext(guardSource,guardContext);
+assert(guardContext.preparePracticeStart('mockExam')===false&&guardConfirmed&&!guardCleared,'Restarting the same unfinished module must ask for confirmation and preserve progress when declined');
+guardConfirmed=false;guardCleared=false;guardContext.confirm=message=>{guardConfirmed=message.includes('替换这条未完成进度');return true;};
+assert(guardContext.preparePracticeStart('industryQuiz')===true&&guardConfirmed&&guardCleared,'Switching modules must still confirm and clear the previous unfinished progress when accepted');
+guardCleared=false;guardContext.state.activePractice=null;
+assert(guardContext.preparePracticeStart('mockExam')===true&&!guardCleared,'Starting practice with no unfinished progress must not show a destructive confirmation');
+for (const marker of ["function preparePracticeStart(module)","if(!preparePracticeStart('mockExam'))return;","if(!preparePracticeStart('basicListening'))return;","if(!preparePracticeStart('industryListening'))return;","if(!preparePracticeStart('industryRoleplay'))return;","if(!preparePracticeStart('industrySafety'))return;","if(!preparePracticeStart('industryQuiz'))return;","if(!preparePracticeStart('industryPractical'))return;","if(!preparePracticeStart('industryKnowledge'))return;","if(!preparePracticeStart('industryLanguage'))return;","重新开始会丢弃当前未完成进度，但不会影响历史成绩。"]){assert(html.includes(marker),'Missing unfinished-practice switch guard: '+marker);}
 
 const completionGuards = [
   ['mock exam', 'if(!examActive)return;examActive=false;'],
