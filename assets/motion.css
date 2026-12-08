@@ -10,7 +10,6 @@
 
 /* Respect the system's scroll and touch conventions. */
 html { scroll-behavior: smooth; }
-body { overscroll-behavior-y: contain; }
 button, .tile, .word, .lesson {
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
