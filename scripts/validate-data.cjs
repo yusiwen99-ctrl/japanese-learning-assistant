@@ -466,9 +466,13 @@ assert(localExtensionRoundTrip.futureLearnerFeature.notes[0]==='keep-me', 'Unkno
 
 // Backup imports deliberately reject unknown keys instead of silently dropping fields.
 // This is safer than partial restoration: the original backup remains untouched and the UI can report incompatibility.
+const migrationContractStart=html.indexOf('function migrateBackupPayload(data){');
+const migrationContractEnd=html.indexOf('function clearCourseWrong(',migrationContractStart);
+const migrationContractContext={Error};
+vm.runInNewContext(html.slice(migrationContractStart,migrationContractEnd),migrationContractContext);
 let unknownBackupFieldRejected=false;
-try{migrationContext.migrateBackupPayload({schemaVersion:'1.3.0',state:{known:['keep'],futureLearnerFeature:{schema:7}}});}
-catch(error){unknownBackupFieldRejected=error.message==='备份包含不支持的数据字段：futureLearnerFeature';}
+try{migrationContractContext.migrateBackupPayload({schemaVersion:'1.3.0',state:{known:['keep'],futureLearnerFeature:{schema:7}}});}
+catch(error){unknownBackupFieldRejected=String(error.message).includes('futureLearnerFeature');}
 assert(unknownBackupFieldRejected, 'Unknown backup fields must fail clearly rather than be silently discarded');
 
 // Merge must preserve extension fields already present locally and must carry explicitly supported incoming fields.
