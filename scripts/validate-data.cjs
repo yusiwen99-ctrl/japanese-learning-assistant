@@ -508,6 +508,37 @@ for (const [label, guard] of completionGuards) {
 assert(html.includes('function nextMockQuestion(){if(!examAnswered)return;'), 'Mock exam must ignore repeated advance clicks before the current question is answered');
 assert(html.includes('if(!q||!Number.isInteger(choice)||choice<0||choice>=q.choices.length)return;examAnswered=true;'), 'Mock exam must reject missing questions and out-of-range answer selections');
 
+// Every scored practice must reject invalid choices before mutating answered state or scores.
+for (const [label, guard] of [
+  ['basic listening', "if(!q||!Number.isInteger(choice)||choice<0||choice>=q.choices.length)return;"],
+  ['industry supervisor listening', "if(!q||!Number.isInteger(choice)||choice<0||choice>=q.choices.length)return;"],
+  ['industry roleplay', "if(!q||!Number.isInteger(choice)||choice<0||choice>=q.choices.length)return;"],
+  ['industry knowledge', "if(!q||!Number.isInteger(choice)||choice<0||choice>=q.c.length)return;"],
+  ['industry safety', "if(!q||!Number.isInteger(choice)||choice<0||choice>=q.c.length)return;"],
+  ['industry quiz', "if(!q||!Number.isInteger(choice)||choice<0||choice>=q.c.length)return;"],
+  ['industry practical', "if(!q||!Number.isInteger(choice)||choice<0||choice>=q.c.length)return;"],
+  ['industry language pairing', "if(!q||!Number.isInteger(choice)||choice<0||choice>=q.c.length)return;"]
+]) {
+  const handler = label === 'basic listening' ? 'function answerListening(' :
+    label === 'industry supervisor listening' ? 'function answerIndustryListening(' :
+    label === 'industry roleplay' ? 'function answerIndustryRoleplay(' :
+    label === 'industry knowledge' ? 'function answerIndustryKnowledge(' :
+    label === 'industry safety' ? 'function answerIndustrySafety(' :
+    label === 'industry quiz' ? 'function answerIndustryQuestion(' :
+    label === 'industry practical' ? 'function answerIndustryPractical(' : 'function answerIndustryLanguageSafety(';
+  const start = html.indexOf(handler);
+  assert(start >= 0 && html.slice(start, start + 700).includes(guard), label + ' must reject invalid answer selections');
+}
+for (const [label, guard] of [
+  ['industry supervisor listening', 'function nextIndustryListening(){if(!industryListenAnswered)return;'],
+  ['industry roleplay', 'function nextIndustryRoleplay(){if(!industryRoleAnswered)return;'],
+  ['industry knowledge', 'function nextIndustryKnowledgeQuestion(){if(!industryKnowledgeAnswered)return;'],
+  ['industry safety', 'function nextIndustrySafetyQuestion(){if(!industrySafetyAnswered)return;'],
+  ['industry quiz', 'function nextIndustryQuestion(){if(!industryAnswered)return;'],
+  ['industry practical', 'function nextIndustryPracticalQuestion(){if(!industryPracticalAnswered)return;'],
+  ['industry language pairing', 'function nextIndustryLanguageSafety(){if(!industryLangAnswered)return;']
+]) assert(html.includes(guard), label + ' must not advance before an answer is recorded');
+
 // Unified wrong-answer review coverage for general and food-manufacturing practice.
 for (const marker of [
   "function recordIndustryWrong(module,index,q,selected,choices,answerIndex)",
