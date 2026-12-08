@@ -396,7 +396,7 @@ assert(html.includes('id="modal" class="hide" style="position:fixed;inset:0;'),'
 assert(html.includes('max-height:80vh;overflow:auto'),'Modal content must remain scrollable within a small viewport');
 assert(html.includes('.app{max-width:980px;margin:auto;min-height:100vh;padding-bottom:90px}'),'Main content must reserve space above the fixed bottom navigation');
 assert(html.includes('scroll-margin-bottom:calc(96px + env(safe-area-inset-bottom))'),'Focused form controls must scroll clear of the fixed bottom navigation on small screens');
-assert(html.includes('max-height:min(80dvh,calc(100dvh - 24px));overscroll-behavior:contain'),'Mobile modal height must follow the dynamic viewport and contain its own overscroll');
+assert(/max-height:min\(80dvh,calc\(100dvh - 24px\)\)(?:!important)?;overscroll-behavior:contain/.test(html),'Mobile modal height must follow the dynamic viewport and contain its own overscroll');
 assert(html.includes('padding:9px 6px calc(9px + env(safe-area-inset-bottom))'),'Fixed bottom navigation must respect the iOS safe-area inset');
 for (const marker of ["<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">","@media(max-width:560px)","@media(max-width:420px)","@media(max-width:380px)","@media(prefers-reduced-motion:reduce)","calc(9px + env(safe-area-inset-bottom))"]) {
   assert(html.includes(marker), 'Missing mobile layout/accessibility safeguard: ' + marker);
