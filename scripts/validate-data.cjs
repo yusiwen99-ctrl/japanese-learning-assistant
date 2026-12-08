@@ -181,7 +181,7 @@ const lesson25Source=foundationSource.slice(lesson25Start,lesson25End);
 const lesson25Tags=[...lesson25Source.matchAll(/,\s*'(N5|N4|review)'\]/g)].map(match=>match[1]);
 assert(lesson25Tags.length===10,'Every Lesson 25 question must have an individual levelTag');
 assert(JSON.stringify(lesson25Tags)===JSON.stringify(['N5','N5','N5','N5','N4','N5','N5','N5','N4','N4']),'Lesson 25 question-level classifications changed unexpectedly');
-assert(html.includes('levelBreakdown')&&html.includes('分级表现：'),'Foundation test results must report N5/N4 performance separately');
+assert(html.includes('levelBreakdown')&&html.includes('分级表现：')&&html.includes('｜分级：'),'Foundation test results and saved progress history must report N5/N4 performance separately');
 
 for (let i = 0; i < foundationEntries.length; i++) {
   const start = foundationEntries[i].index;
