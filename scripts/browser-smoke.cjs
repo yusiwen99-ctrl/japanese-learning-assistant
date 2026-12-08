@@ -168,7 +168,21 @@ function assert(condition, message) {
     await page.locator('#search').fill('日本語');
     assert(await page.locator('#wordList .word').count() > 0, 'Vocabulary search returned no matching entries');
     await page.locator('#flashcardFlip').click();
-    await page.locator('#flashcardBack').waitFor({ state: 'visible' });
+    const flippedCard = await page.evaluate(() => ({
+      flipped: document.querySelector('#flashcardInner').classList.contains('is-flipped'),
+      frontHidden: document.querySelector('#flashcardFront').getAttribute('aria-hidden'),
+      backHidden: document.querySelector('#flashcardBack').getAttribute('aria-hidden')
+    }));
+    assert(flippedCard.flipped && flippedCard.frontHidden === 'true' && flippedCard.backHidden === 'false',
+      'Flashcard flip did not update its visual and accessible face state: ' + JSON.stringify(flippedCard));
+    await page.locator('#flashcardFlip').click();
+    const unflippedCard = await page.evaluate(() => ({
+      flipped: document.querySelector('#flashcardInner').classList.contains('is-flipped'),
+      frontHidden: document.querySelector('#flashcardFront').getAttribute('aria-hidden'),
+      backHidden: document.querySelector('#flashcardBack').getAttribute('aria-hidden')
+    }));
+    assert(!unflippedCard.flipped && unflippedCard.frontHidden === 'false' && unflippedCard.backHidden === 'true',
+      'Flashcard reverse flip did not restore the front face: ' + JSON.stringify(unflippedCard));
 
     await page.locator('.tabs button[data-page="grammar"]').click();
     assert(await page.locator('#grammarList .lesson').count() > 0, 'Grammar knowledge list did not render');
@@ -180,8 +194,15 @@ function assert(condition, message) {
     await page.locator('#modal').waitFor({ state: 'visible' });
     await page.locator('#modal button', { hasText: '开始15题练习' }).click();
     for (let i = 0; i < 15; i++) {
-      const answer = await page.evaluate(() => KARA_QUESTIONS[karaIndex].a);
+      const correctAnswer = await page.evaluate(() => KARA_QUESTIONS[karaIndex].a);
+      const answer = i === 0 ? (correctAnswer + 1) % 4 : correctAnswer;
       await page.locator('#karaChoices button').nth(answer).click();
+      if (i === 0) {
+        assert(await page.locator('#karaChoices button.answer-correct').count() === 1,
+          'Correct answer feedback class was not applied');
+        assert(await page.locator('#karaChoices button.answer-incorrect').count() === 1,
+          'Incorrect selected-answer feedback class was not applied');
+      }
       if (i === 14) await page.evaluate(() => { window.__failLessonCompletionSave = true; });
       await page.locator('#karaFeedback button').click();
     }
