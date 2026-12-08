@@ -78,7 +78,7 @@ function assert(condition, message) {
     page.once('dialog', dialog => dialog.accept());
     await page.locator('button', { hasText: '开始模拟考试' }).click();
     await page.locator('#exam').waitFor({ state: 'visible' });
-    for (let question = 0; question < 15; question++) {
+    const chooseAndAnswer = async question => {
       await page.locator('#examChoices button').first().waitFor({ state: 'visible' });
       const answerInfo = await page.evaluate(() => ({
         answer: examQuestions[examIndex].answer,
@@ -89,6 +89,33 @@ function assert(condition, message) {
         : (answerInfo.answer + 1) % answerInfo.count;
       await page.locator('#examChoices button').nth(choice).click();
       await page.locator('#examFeedback button').waitFor({ state: 'visible' });
+    };
+
+    // Interrupt after an answered question and verify the exact checkpoint survives reload.
+    await chooseAndAnswer(0);
+    await page.locator('#examFeedback button').click();
+    await chooseAndAnswer(1);
+    const interrupted = await page.evaluate(() => JSON.parse(localStorage.getItem('jpStudyApp_v1')).activePractice);
+    assert(interrupted.module === 'mockExam' && interrupted.index === 1 && interrupted.answered === true,
+      'Mock exam did not persist the answered-question checkpoint');
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('#resumePracticeNotice').waitFor({ state: 'visible' });
+    await page.locator('#resumePracticeNotice button', { hasText: '继续练习' }).click();
+    await page.locator('#exam').waitFor({ state: 'visible' });
+    const resumedExam = await page.evaluate(() => ({
+      index: examIndex,
+      score: examScore,
+      answered: examAnswered,
+      stored: JSON.parse(localStorage.getItem('jpStudyApp_v1')).activePractice
+    }));
+    assert(resumedExam.index === interrupted.index && resumedExam.score === interrupted.score && resumedExam.answered,
+      'Reloaded mock exam did not restore its question, score and answered state exactly');
+    assert(resumedExam.stored.index === 1 && resumedExam.stored.answered === true,
+      'Resumed mock exam checkpoint changed unexpectedly');
+    await page.locator('#examFeedback button').click();
+
+    for (let question = 2; question < 15; question++) {
+      await chooseAndAnswer(question);
       await page.locator('#examFeedback button').click();
     }
     await page.getByText('考试完成！').waitFor({ state: 'visible' });
