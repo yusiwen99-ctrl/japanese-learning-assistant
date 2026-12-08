@@ -724,7 +724,8 @@ assert(html.includes("summary.textContent='全部模块待复习错题：'+count
 const wrongReviewStart=html.indexOf('function renderWrongReview(){');
 const wrongReviewEnd=html.indexOf('function renderListeningHome(){',wrongReviewStart);
 assert(wrongReviewStart>=0&&wrongReviewEnd>wrongReviewStart,'Unified wrong-answer review renderer is missing');
-const reviewHost={children:[],innerHTML:'',append(...items){this.children.push(...items);}};
+const reviewHost={children:[],_innerHTML:'',append(...items){this.children.push(...items);}};
+Object.defineProperty(reviewHost,'innerHTML',{get(){return this._innerHTML;},set(value){this._innerHTML=value;this.children=[];}});
 const makeReviewNode=()=>({children:[],style:{},append(...items){this.children.push(...items);}});
 const reviewState={courseWrong:{a:{question:'Course Q',selected:'A',answer:'B',why:'reason'},b:{question:'Course Q2',selected:'A',answer:'C'}},industryWrong:[{id:'i1',question:'Industry Q',selected:'A',answer:'B',reviewed:false},{id:'i2',question:'Reviewed Q',selected:'B',answer:'B',reviewed:true}],industryKnowledgeWrong:[{id:'k1',q:'Knowledge Q',selected:'A',answer:'C',why:'why',reviewed:false},{id:'k2',q:'Knowledge Q2',selected:'B',answer:'A',reviewed:false},{id:'k3',q:'Done Q',reviewed:true}]};
 let reviewSaveCalls=0;
