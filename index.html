@@ -90,6 +90,21 @@ button:disabled{opacity:.48;cursor:not-allowed;transform:none}
  .tabs span{font-size:18px}
  .brand-tagline{max-width:84px}
 }
+
+/* Small-screen overflow and touch-target safeguards for iPhone layouts. */
+@media(max-width:560px){
+ .app,.hero,.page,.page>.card,.page>.grid{min-width:0;max-width:100%}
+ .top{gap:10px;min-width:0}
+ .brand-copy,.brand-tagline,.timer,.timer>div{min-width:0}
+ .brand-tagline{flex:0 1 104px;overflow-wrap:anywhere}
+ .page .row,.page .row>*{min-width:0;max-width:100%}
+ .page .field,.page input,.page select,.page textarea{min-width:0;max-width:100%}
+ .page button,.page .btn{max-width:100%;white-space:normal}
+ .page img,.page svg,.page video,.page canvas{max-width:100%}
+ .page pre,.page code{max-width:100%;overflow-x:auto}
+ .page table{display:block;max-width:100%;overflow-x:auto}
+ .tabs button{min-height:44px}
+}
 </style></head><body><div class="app"><header class="hero"><div class="top"><div class="brand-lockup"><svg class="brand-symbol" viewBox="0 0 64 64" role="img" aria-label="言和品牌叶形标志"><path d="M8 43C11 23 24 11 39 10C39 27 29 39 8 43Z" fill="#82917D"/><path d="M25 53C31 32 45 20 57 20C57 38 44 50 25 53Z" fill="#B98270"/></svg><div class="brand-copy"><div class="brand-cn">言和</div><div class="brand-jp">ことのは</div><div class="brand-en">K O T O N O H A</div></div></div><div class="brand-tagline">让语言连接世界</div></div><div class="timer"><div><small>今日有效学习时间</small><strong id="timer">00:00:00</strong><small id="timerState">尚未开始学习</small></div><button id="toggleTimer">开始学习</button></div></header>
 <div id="storageNotice" class="notice hide" role="alert" style="margin:10px 0"></div>
 <main><section id="home" class="page"><div id="resumePracticeNotice"></div><div class="home-intro"><div class="home-kicker">KOTONOHA · JAPANESE LEARNING</div><h2>让语言连接世界</h2><p>从日语入门，到走向更广阔的世界。</p><div class="home-intro-note"><span>课程学习</span><i></i><span>听说训练</span><i></i><span>JLPT 备考</span><i></i><span>职业日语</span></div></div><div class="banner"><b>继续上次的学习</b><p class="sub">N5 · 第9课「から」原因与理由表达</p><button class="btn" onclick="go('courses')">继续课程 →</button></div><h2 class="section">今天想学习什么？</h2><div class="grid"><div class="tile" onclick="go('courses')"><div class="emoji">📚</div><b>课程学习</b><div class="sub">N5 → N4 → N3</div></div><div class="tile" onclick="go('vocab')"><div class="emoji">🍡</div><b>词汇记忆</b><div class="sub">查词、分类、动词变形</div></div><div class="tile" onclick="go('grammar')"><div class="emoji">🧩</div><b>语法知识</b><div class="sub">结构图解与例句</div></div><div class="tile" onclick="go('progress')"><div class="emoji">🌱</div><b>学习成长</b><div class="sub">进度、错题、学习时间</div></div><div class="tile" onclick="go('industry')"><div class="emoji">🏭</div><b>食品制造业</b><div class="sub">卫生、安全、包装与现场表达</div></div><div class="tile" onclick="go('backup')"><div class="emoji">☁️</div><b>数据备份</b><div class="sub">导出与恢复学习记录</div></div></div><div class="stats"><div class="stat"><strong id="homeWords">0</strong><small>词汇条目</small></div><div class="stat"><strong id="homeKnown">0</strong><small>已掌握</small></div><div class="stat"><strong id="homeWrong">0</strong><small>待复习</small></div></div></section>
