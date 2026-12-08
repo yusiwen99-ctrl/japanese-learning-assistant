@@ -344,6 +344,8 @@ assert(html.includes("'industryKnowledge'"), 'Industry knowledge exam resume mod
 assert(html.includes("'industryLanguage'"), 'Industry language pairing resume module is missing from homepage recovery');
 assert(html.includes('state.activePractice.questions'), 'Mock exam question order is not persisted');
 
+for (const marker of ["function preparePracticeStart(module)","if(!preparePracticeStart('mockExam'))return;","if(!preparePracticeStart('basicListening'))return;","if(!preparePracticeStart('industryListening'))return;","if(!preparePracticeStart('industryRoleplay'))return;","if(!preparePracticeStart('industrySafety'))return;","if(!preparePracticeStart('industryQuiz'))return;","if(!preparePracticeStart('industryPractical'))return;","if(!preparePracticeStart('industryKnowledge'))return;","if(!preparePracticeStart('industryLanguage'))return;","开始新的练习会替换这条未完成进度，历史成绩不会受影响。"]){assert(html.includes(marker),'Missing unfinished-practice switch guard: '+marker);}
+
 const completionGuards = [
   ['mock exam', 'if(!examActive)return;examActive=false;'],
   ['roleplay', 'if(industryRoleSaved)return;industryRoleSaved=true;'],
