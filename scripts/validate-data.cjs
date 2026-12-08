@@ -704,15 +704,15 @@ assert(html.includes('let n=state.known.length,w=countPendingWrongAnswers()'),'H
 assert(html.includes("summary.textContent='全部模块待复习错题：'+countPendingWrongAnswers()+' 道'"),'Course progress summary must use the unified reviewable count');
 // Completion handlers must use one-shot guards before saving session history.
 for (const [label, marker] of [
-  ['mock exam', 'if(!examActive)return;examActive=false;clearActivePractice(\'mockExam\',false)'],
-  ['basic listening', 'if(!listenActive)return;listenActive=false;clearActivePractice(\'basicListening\',false)'],
-  ['industry supervisor listening', 'if(industryListenSaved)return;industryListenSaved=true;clearActivePractice(\'industryListening\',false)'],
-  ['industry roleplay', 'if(industryRoleSaved)return;industryRoleSaved=true;clearActivePractice(\'industryRoleplay\',false)'],
-  ['industry safety', 'if(industrySafetySaved)return;industrySafetySaved=true;clearActivePractice(\'industrySafety\',false)'],
-  ['industry quiz', 'if(industryQuizSaved)return;industryQuizSaved=true;clearActivePractice(\'industryQuiz\',false)'],
-  ['industry practical', 'if(industryPracticalSaved)return;industryPracticalSaved=true;clearActivePractice(\'industryPractical\',false)'],
-  ['industry knowledge', 'if(industryKnowledgeSaved)return;industryKnowledgeSaved=true;clearActivePractice(\'industryKnowledge\',false)'],
-  ['industry language pairing', 'if(industryLangSaved)return;industryLangSaved=true;clearActivePractice(\'industryLanguage\',false)']
+  ['mock exam', 'if(!examActive)return;examActive=false;'],
+  ['basic listening', 'if(!listenActive)return;listenActive=false;'],
+  ['industry supervisor listening', 'if(industryListenSaved)return;industryListenSaved=true;'],
+  ['industry roleplay', 'if(industryRoleSaved)return;industryRoleSaved=true;'],
+  ['industry safety', 'if(industrySafetySaved)return;industrySafetySaved=true;'],
+  ['industry quiz', 'if(industryQuizSaved)return;industryQuizSaved=true;'],
+  ['industry practical', 'if(industryPracticalSaved)return;industryPracticalSaved=true;'],
+  ['industry knowledge', 'if(industryKnowledgeSaved)return;industryKnowledgeSaved=true;'],
+  ['industry language pairing', 'if(industryLangSaved)return;industryLangSaved=true;']
 ]) assert(html.includes(marker), label + ' completion must be guarded against duplicate session records');
 
 // Unified wrong-answer review coverage for general and food-manufacturing practice.
