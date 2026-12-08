@@ -90,10 +90,15 @@ function assert(condition, message) {
       'Completing N5 lesson 9 did not unlock lesson 10');
     assert(lessonNineProgress.score?.total === 15, 'N5 lesson 9 completion score was not saved');
     await page.locator('#modal button', { hasText: '关闭' }).click();
-    await page.locator('#lessonList .lesson').nth(9).click();
+    await page.locator('#modal').waitFor({ state: 'hidden' });
+    const lessonTenCard = page.locator('#lessonList .lesson').filter({ hasText: '第10课' });
+    assert(await lessonTenCard.count() === 1, 'Unlocked N5 lesson 10 card was not rendered');
+    assert((await lessonTenCard.innerText()).includes('正在学习'), 'Unlocked N5 lesson 10 card did not show its active status');
+    await lessonTenCard.click();
     await page.locator('#modal').waitFor({ state: 'visible' });
-    assert((await page.locator('#modalContent').innerText()).includes('N5 第10课'),
-      'Newly unlocked N5 lesson 10 did not open its lesson content');
+    const lessonTenModalText = await page.locator('#modalContent').innerText();
+    assert(lessonTenModalText.includes('第10课') && lessonTenModalText.includes('て形请求与动作连接'),
+      'Newly unlocked N5 lesson 10 did not open its lesson content: ' + lessonTenModalText.slice(0, 350));
     await page.locator('#modal button', { hasText: '开始本课练习' }).click();
     for (let i = 0; i < 3; i++) {
       const answer = await page.evaluate(() => FOUNDATION_LESSONS['n5-l10'].questions[foundationIndex][2]);
