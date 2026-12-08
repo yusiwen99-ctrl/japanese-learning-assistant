@@ -35,6 +35,7 @@ function assert(condition, message) {
     window.__failIndustrySafetyCompletionSave = false;
     window.__failLessonCompletionSave = false;
     const originalSetItem = Storage.prototype.setItem;
+    originalSetItem.call(localStorage, 'jpStudyApp_v1', JSON.stringify({ lessonStatus: { 'n5-l08': 'review' } }));
     Storage.prototype.setItem = function(key, value) {
       if (key === 'jpStudyApp_v1') {
         const next = JSON.parse(value);
