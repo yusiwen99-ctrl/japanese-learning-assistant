@@ -45,6 +45,13 @@ function assert(condition, message) {
   if (!condition) throw new Error(message);
 }
 
+async function visitSection(page, name) {
+  await page.evaluate(sectionName => go(sectionName), name);
+  await page.locator(`#${name}`).waitFor({ state: 'visible' });
+  // Let the existing page transition settle before measuring the rendered layout.
+  await page.waitForTimeout(260);
+}
+
 (async () => {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const address = server.address();
@@ -1337,24 +1344,53 @@ function assert(condition, message) {
     assert(writeFailureErrors.length === 0, 'Storage write recovery caused browser runtime errors: ' + writeFailureErrors.join(' | '));
     await storageSetDeniedContext.close();
 
-    // Check for document-level horizontal overflow at common iPhone CSS widths.
+    // Check every major learning and utility page at common iPhone CSS widths.
+    const visualPageNames = ['home', 'courses', 'vocab', 'grammar', 'industry', 'progress', 'backup', 'listening', 'shadowing', 'exam', 'review'];
     for (const width of [320, 375, 390, 430]) {
       await page.setViewportSize({ width, height: 844 });
-      for (const pageName of ['home', 'courses', 'listening', 'shadowing', 'vocab', 'grammar', 'progress']) {
-        await page.locator(`.tabs button[data-page="${pageName}"]`).click();
-        await page.locator(`#${pageName}`).waitFor({ state: 'visible' });
-        const overflow = await page.evaluate(() =>
-          document.documentElement.scrollWidth - document.documentElement.clientWidth
-        );
-        assert(overflow <= 1, `Horizontal page overflow at ${width}px on ${pageName}: ${overflow}px`);
+      for (const pageName of visualPageNames) {
+        await visitSection(page, pageName);
+        const metrics = await page.evaluate(name => {
+          const section = document.getElementById(name);
+          const subtitle = section.querySelector('.sub');
+          const subtitleStyle = subtitle ? getComputedStyle(subtitle) : null;
+          return {
+            overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+            heading: Boolean(section.querySelector('.section')),
+            subtitleFontSize: subtitleStyle ? parseFloat(subtitleStyle.fontSize) : 0,
+            subtitleLineHeight: subtitleStyle ? parseFloat(subtitleStyle.lineHeight) : 0,
+            cardRadius: getComputedStyle(section.querySelector('.card, .lesson, .tile') || section).borderRadius
+          };
+        }, pageName);
+        assert(metrics.overflow <= 1, `Horizontal page overflow at ${width}px on ${pageName}: ${metrics.overflow}px`);
+        assert(metrics.heading, `Page heading is missing on ${pageName}`);
+        if (metrics.subtitleFontSize > 0 && metrics.subtitleLineHeight > 0) {
+          assert(metrics.subtitleLineHeight / metrics.subtitleFontSize >= 1.4,
+            `Subtitle line spacing is too tight at ${width}px on ${pageName}: ${JSON.stringify(metrics)}`);
+        }
+        assert(metrics.cardRadius === '18px' || metrics.cardRadius === '12px' || metrics.cardRadius === '16px',
+          `Page surface radius is inconsistent on ${pageName}: ${metrics.cardRadius}`);
       }
-      await page.locator('.tabs button[data-page="home"]').click();
-      await page.locator('.tile', { hasText: '食品制造业' }).click();
-      await page.locator('#industry').waitFor({ state: 'visible' });
-      const industryOverflow = await page.evaluate(() =>
-        document.documentElement.scrollWidth - document.documentElement.clientWidth
-      );
-      assert(industryOverflow <= 1, `Horizontal page overflow at ${width}px on industry: ${industryOverflow}px`);
+      await visitSection(page, 'vocab');
+      await page.locator('#search').focus();
+      const focusedInput = await page.locator('#search').evaluate(node => {
+        const rect = node.getBoundingClientRect();
+        return { top: rect.top, bottom: rect.bottom, height: rect.height, scrollMarginBottom: getComputedStyle(node).scrollMarginBottom };
+      });
+      assert(focusedInput.height >= 40 && focusedInput.bottom <= 844,
+        `Vocabulary search field is not comfortably visible at ${width}px: ${JSON.stringify(focusedInput)}`);
+      await visitSection(page, 'courses');
+      await page.locator('#lessonList .lesson').first().click();
+      await page.locator('#modal').waitFor({ state: 'visible' });
+      const modalMetrics = await page.locator('#modal>.card').evaluate(node => ({
+        height: node.getBoundingClientRect().height,
+        maxHeight: getComputedStyle(node).maxHeight,
+        overflowY: getComputedStyle(node).overflowY
+      }));
+      assert(modalMetrics.height <= 820 && modalMetrics.overflowY === 'auto',
+        `Course detail modal is not viewport-bounded and scrollable at ${width}px: ${JSON.stringify(modalMetrics)}`);
+      await page.locator('#modal button', { hasText: '关闭' }).click();
+      await page.locator('#modal').waitFor({ state: 'hidden' });
     }
 
     // Shared component visual integration: assert actual computed styles, not token declarations alone.
@@ -1394,22 +1430,35 @@ function assert(condition, message) {
     assert(componentVisual.desktopColumns === 3,
       'Desktop home dashboard should use the three-column layout: ' + JSON.stringify(componentVisual));
 
-    // Desktop layout smoke test complements the existing 320–430px mobile sweep.
-    for (const pageName of ['home', 'courses', 'listening', 'shadowing', 'vocab', 'grammar', 'progress']) {
-      await page.locator(`.tabs button[data-page="${pageName}"]`).click();
-      await page.locator(`#${pageName}`).waitFor({ state: 'visible' });
-      const desktopOverflow = await page.evaluate(() =>
-        document.documentElement.scrollWidth - document.documentElement.clientWidth
-      );
-      assert(desktopOverflow <= 1, `Horizontal page overflow at 1024px on ${pageName}: ${desktopOverflow}px`);
+    // Tablet widths retain two readable home columns; wide desktop may use three.
+    await page.setViewportSize({ width: 768, height: 900 });
+    await visitSection(page, 'home');
+    const tabletColumns = await page.locator('#home .grid').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
+    assert(tabletColumns === 2, `Tablet home layout should retain two columns: ${tabletColumns}`);
+
+    // Desktop checks cover all main pages and utility screens, not just tab destinations.
+    await page.setViewportSize({ width: 1024, height: 900 });
+    for (const pageName of visualPageNames) {
+      await visitSection(page, pageName);
+      const desktopMetrics = await page.evaluate(name => ({
+        overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        heading: Boolean(document.querySelector(`#${name} .section`))
+      }), pageName);
+      assert(desktopMetrics.overflow <= 1, `Horizontal page overflow at 1024px on ${pageName}: ${desktopMetrics.overflow}px`);
+      assert(desktopMetrics.heading, `Desktop page heading is missing on ${pageName}`);
     }
-    await page.locator('.tabs button[data-page="home"]').click();
-    await page.locator('.tile', { hasText: '食品制造业' }).click();
-    await page.locator('#industry').waitFor({ state: 'visible' });
-    const desktopIndustryOverflow = await page.evaluate(() =>
-      document.documentElement.scrollWidth - document.documentElement.clientWidth
-    );
-    assert(desktopIndustryOverflow <= 1, `Horizontal page overflow at 1024px on industry: ${desktopIndustryOverflow}px`);
+    await visitSection(page, 'home');
+    const desktopColumns = await page.locator('#home .grid').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
+    assert(desktopColumns === 3, `Wide desktop home dashboard should use three columns when content width permits: ${desktopColumns}`);
+
+    // Verify usable touch target dimensions and the modal's actual viewport constraint.
+    await visitSection(page, 'vocab');
+    const touchTargets = await page.evaluate(() => ({
+      navMinHeight: Math.min(...[...document.querySelectorAll('.tabs button')].map(node => node.getBoundingClientRect().height)),
+      pageButtonMinHeight: Math.min(...[...document.querySelectorAll('#vocab button')].map(node => node.getBoundingClientRect().height))
+    }));
+    assert(touchTargets.navMinHeight >= 44 && touchTargets.pageButtonMinHeight >= 42,
+      `Interactive controls are below the target size: ${JSON.stringify(touchTargets)}`);
 
     assert(pageErrors.length === 0, 'Browser runtime errors: ' + pageErrors.join(' | '));
     console.log('Browser E2E passed: navigation, vocabulary, grammar, listening answer/reload recovery and six-question completion, mock-exam checkpoint recovery and completion, score persistence, wrong-answer review, food-manufacturing quiz, supervisor-listening, roleplay, hygiene knowledge, safety scenario and practical examination completion, backup export and isolated-profile restore, unsafe-backup rejection without data mutation, legacy 1.0.0 backup migration, interrupted study-timer recovery with reload idempotency, denied storage read/write recovery without data mutation, and 320/375/390/430px responsive overflow checks.');
