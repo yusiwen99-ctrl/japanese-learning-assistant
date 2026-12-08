@@ -403,7 +403,7 @@ const migrationFnStart=html.indexOf('function migrateBackupPayload(data){');
 const migrationFnEnd=html.indexOf('function clearCourseWrong(',migrationFnStart);
 const migrationContext={Error};
 vm.runInNewContext(html.slice(migrationFnStart,migrationFnEnd),migrationContext);
-for(const version of ['1.0.0','1.1.0','1.2.0']){
+for(const version of ['1.0.0','1.1.0','1.2.0','1.3.0']){
  const migrated=migrationContext.migrateBackupPayload({schemaVersion:version,app:'japanese-learning-assistant',state:{known:['a'],sessions:[{score:5}],timer:{active:true,startedAt:123,lastActivity:456}}});
  assert(migrated.schemaVersion==='1.3.0'&&migrated.state.known[0]==='a'&&migrated.state.sessions.length===1,'Legacy schema '+version+' must migrate without losing learning history');
  assert(migrated.state.timer.active===false&&migrated.state.timer.startedAt===null&&migrated.state.timer.lastActivity===0,'Migrated backup timers must always start paused');
@@ -763,8 +763,8 @@ assert(html.includes("if(key==='courseWrongTombstones'){const combined={...(a||{
 assert(html.includes("const objectKeys=['wrong','lessonStatus','lessonStatusUpdatedAt','courseResults','courseWrong','courseWrongTombstones','timer'];"), 'Backup payload validation must validate tombstone maps as objects');
 assert(html.includes("delete state.courseWrongTombstones?.[key];state.courseWrong[key]={"), 'A newly incorrect answer must clear an older deletion tombstone before saving');
 assert(html.includes("if(entry&&Number.isFinite(removed)&&(!Number.isFinite(updated)||removed>=updated))delete merged.courseWrong[key];"), 'An older wrong-answer entry must not override a newer deletion tombstone');
-assert(html.includes("schemaVersion:'1.2.0'"), 'New exports must use schema version 1.2.0');
-assert(html.includes("['1.0.0','1.1.0','1.2.0','1.3.0'].includes(sourceVersion)"), 'Backup migration must continue accepting older schemas while supporting 1.2.0');
+assert(html.includes("schemaVersion:'1.3.0'"), 'New exports must use schema version 1.3.0');
+assert(html.includes("['1.0.0','1.1.0','1.2.0','1.3.0'].includes(sourceVersion)"), 'Backup migration must continue accepting older schemas while supporting 1.3.0');
 assert(html.includes("courseWrongTombstones','timer'"), 'Backup validation must accept and validate tombstone maps');
 assert(html.includes("courseWrongTombstones','activePractice'"), 'Backup migration must allow tombstone maps');
 assert(html.includes("clearCourseWrong('n5-l08-q'+adjIndex)"), 'Correct answers in adjective practice must record deletion tombstones');
