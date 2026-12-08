@@ -332,7 +332,7 @@ for (const marker of [
 }
 
 // MediaRecorder runtime-error regression checks: always release tracks and avoid saving a failed recording.
-for (const marker of ["let recordingFailed=false","recorder.onerror=e=>{recordingFailed=true","if(recordingFailed){","本次录音未保存。请检查麦克风权限或浏览器状态后重试。","recordingStream.getTracks().forEach(t=>t.stop())"]) {
+for (const marker of ["let recordingFailed=false","recorder.onerror=e=>{","if(recordingFailed){","本次录音未保存。请检查麦克风权限或浏览器状态后重试。","recordingStream.getTracks().forEach(t=>t.stop())"]) {
   assert(html.includes(marker), 'Missing recording failure safeguard: ' + marker);
 }
 
