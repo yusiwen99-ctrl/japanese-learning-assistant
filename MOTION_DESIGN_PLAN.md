@@ -1,6 +1,6 @@
 # KOTONOHA Motion Design Plan
 
-Status: Phases 1–2 implemented and CI-verified; Phases 3–4 pending
+Status: Phases 1–3 implemented and CI-verified; Phase 4 device/performance acceptance pending
 Created: 2026-12-09
 Scope: iOS-inspired, brand-led motion and interaction quality for 言和 · ことのは
 
@@ -60,11 +60,12 @@ Exact values may be tuned after device testing, but components should consume to
 - Reduced-motion mode bypasses page and modal exit delays and hides surfaces immediately.
 - Added Playwright coverage for rapid page switching, modal close/reopen during dismissal, final hidden state, and reduced-motion navigation/modal behavior.
 
-### Phase 3 — Learning interactions
-- Implement a restrained 3D flashcard flip with front/back accessibility and no duplicated content.
-- Add concise correct/incorrect answer feedback (color, subtle opacity/transform cue, and existing explanatory text).
-- Animate progress-bar width and selected progress indicators without changing stored scores or completion timing.
-- Preserve all current question IDs, scoring, resumable checkpoints, save/rollback behavior, and vocabulary mastery state.
+### Phase 3 — Learning interactions <done>
+- Rebuilt the vocabulary card faces as a single 3D rotating surface. Front/back visibility is conveyed with `aria-hidden`, while the flip uses transform and preserves the existing vocabulary content and controls.
+- Added one shared answer-feedback helper and applied it across all 12 course, exam, listening, roleplay, and food-manufacturing answer handlers. Correct and selected-incorrect choices receive restrained, distinct feedback motion and retain the existing explanatory text.
+- Progress-bar width already consumes the shared emphasis timing token introduced in Phase 1.
+- Preserved all current question IDs, scoring, resumable checkpoints, save/rollback behavior, vocabulary mastery state, and backup structure.
+- Added Playwright coverage for forward/reverse flashcard flips, accessible face state, and both correct and incorrect answer feedback.
 
 ### Phase 4 — Performance and device acceptance
 - Measure animation frame behavior and interaction responsiveness on representative iPhone Safari and desktop browsers.
@@ -92,4 +93,4 @@ Exact values may be tuned after device testing, but components should consume to
 
 ## Current status
 
-Phases 1 and 2 are implemented on the existing Draft PR branch. Phase 1 runtime commit `7ac1186a4a70320345d069ec8c15395dec866d21` passed JavaScript/data validation (run `48129113594`) and Chromium browser smoke (run `48129113611`). Phase 2 final commit `b7095b8b121e38d5419c4ebfb327eb955505b8da` passed JavaScript/data validation (push run `48130802789`, PR run `48130816311`) and Chromium browser smoke (push run `48130802784`, PR run `48130816384`). During validation, a static regression check correctly caught a speech-cancellation assertion that needed to follow the updated navigation variable; a browser fixture was also updated to use the modal lifecycle helper rather than bypassing it. The final runs are green. No application data schema, lesson/question IDs, storage keys, backup format, or learner records were changed. Physical iPhone Safari/Chrome testing has not yet been performed. PR #1 remains open, Draft, and unmerged.
+Phases 1–3 are implemented on the existing Draft PR branch. Phase 1 runtime commit `7ac1186a4a70320345d069ec8c15395dec866d21` passed JavaScript/data validation (run `48129113594`) and Chromium browser smoke (run `48129113611`). Phase 2 final commit `b7095b8b121e38d5419c4ebfb327eb955505b8da` passed JavaScript/data validation (push run `48130802789`, PR run `48130816311`) and Chromium browser smoke (push run `48130802784`, PR run `48130816384`). Phase 3 final runtime commit `dc5acccd50d8c67ac09bcb939bec5c2a57fabcc2` passed JavaScript/data validation (run `48132032548`) and Chromium browser smoke (run `48132032578`). Browser tests cover reduced motion, rapid page changes, modal close/reopen, flashcard forward/reverse flips, accessible face state, and correct/incorrect answer feedback. Validation caught and corrected a flip-state binding and a test fixture that bypassed the modal lifecycle. No application data schema, lesson/question IDs, storage keys, backup format, or learner records were changed. Physical iPhone Safari/Chrome testing and real-device frame profiling have not yet been performed; 60 fps remains a target, not a verified guarantee. PR #1 remains open, Draft, and unmerged.
