@@ -344,6 +344,7 @@ assert(html.includes("const allowedKeys=['known','wrong','sessions'"), 'Backup m
 assert(html.includes("e.message&&e.message.startsWith('备份包含不支持的数据字段：')"), 'Unsupported backup fields must produce a clear user-facing error');
 assert(html.includes("replace(/^\\uFEFF/,'')"), 'Backup import must strip an actual leading Unicode BOM');
 assert(html.includes("let reader;try{reader=new FileReader();}catch(constructorError){finishImport();"), 'FileReader construction failure must release the import lock and restore the button');
+assert(html.includes('accept=".json,application/json,text/json"'), 'Backup picker must accept JSON files by extension and common MIME types');
 const stripLeadingBom=vm.runInNewContext('(text)=>String(text||"").replace(/^\\uFEFF/,"")');
 assert(stripLeadingBom("\uFEFF{\"state\":{}}")==="{\"state\":{}}", 'A UTF-8 BOM must be removed before JSON parsing');
 assert(html.includes("return {...data,schemaVersion:'1.1.0',state:migratedState}"), 'Legacy backups must be normalized to the current schema and pause timers');
