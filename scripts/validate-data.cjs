@@ -740,9 +740,9 @@ for(const [module,collection] of Object.entries(atomicCompletionCollections)){
 // and cross-browser merge. This keeps the nine completion handlers and backup schema in sync.
 const completionCollections=[...new Set(Object.values(atomicCompletionCollections))];
 const migrationSource=html.slice(html.indexOf('function migrateBackupPayload(data){'),html.indexOf('function clearCourseWrong('));
-const migrationKeys=migrationSource.match(/const allowedKeys=\\[([^\\]]+)\\]/)?.[1]||'';
+const migrationKeys=migrationSource.match(/const allowedKeys=\[([^\]]+)\]/)?.[1]||'';
 const validationSource=html.slice(html.indexOf('function validateBackupState(incoming){'),html.indexOf('return true;}')+'return true;}'.length);
-const validationKeys=validationSource.match(/const arrayKeys=\\[([^\\]]+)\\]/)?.[1]||'';
+const validationKeys=validationSource.match(/const arrayKeys=\[([^\]]+)\]/)?.[1]||'';
 for(const collection of completionCollections){
   assert(migrationKeys.includes("'"+collection+"'"),'Backup migration allowlist must include completed practice results: '+collection);
   assert(validationKeys.includes("'"+collection+"'"),'Backup type validation must include completed practice results: '+collection);
