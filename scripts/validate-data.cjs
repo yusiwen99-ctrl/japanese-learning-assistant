@@ -234,7 +234,7 @@ for (const name of ['ADJ_QUESTIONS', 'KARA_QUESTIONS']) {
   assert(countTopLevelArrayItems(html, start) >= 15, name + ' has fewer than 15 review questions');
 }
 
-const staticDomIds = [...markup.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
+const staticDomIds = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
 const uniqueDomIds = new Set(staticDomIds);
 assert(uniqueDomIds.size === staticDomIds.length, 'index.html contains duplicate DOM ids');
 for (const match of html.matchAll(/\$\(['"]([^'"]+)['"]\)/g)) {
