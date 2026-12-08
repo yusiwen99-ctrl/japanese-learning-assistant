@@ -168,7 +168,17 @@ function assert(condition, message) {
     await page.locator('.tabs button[data-page="listening"]').click();
     await page.locator('#listenArea button', { hasText: '开始听力练习' }).click();
     assert(await page.locator('#listenArea button').count() >= 2, 'Listening exercise did not render its answer choices');
+    const listeningCheckpointBeforeReload = await page.evaluate(() => JSON.parse(localStorage.getItem('jpStudyApp_v1'))?.activePractice || null);
+    assert(listeningCheckpointBeforeReload?.module === 'basicListening' && listeningCheckpointBeforeReload.index === 0,
+      'Listening checkpoint was not persisted before reload: ' + JSON.stringify(listeningCheckpointBeforeReload));
     await page.reload({ waitUntil: 'domcontentloaded' });
+    const listeningCheckpointAfterReload = await page.evaluate(() => ({
+      activePractice: JSON.parse(localStorage.getItem('jpStudyApp_v1'))?.activePractice || null,
+      notice: document.querySelector('#resumePracticeNotice')?.innerText || '',
+      homeClass: document.querySelector('#home')?.className || ''
+    }));
+    assert(listeningCheckpointAfterReload.activePractice?.module === 'basicListening',
+      'Listening checkpoint did not survive reload: ' + JSON.stringify(listeningCheckpointAfterReload));
     await page.locator('#resumePracticeNotice').waitFor({ state: 'visible' });
     assert((await page.locator('#resumePracticeNotice').innerText()).includes('继续'), 'Saved listening practice did not offer a resume action');
     await page.locator('#resumePracticeNotice button', { hasText: '继续练习' }).click();
