@@ -703,15 +703,26 @@ function assert(condition, message) {
         return { getTracks: () => [track] };
       };
       class TestMediaRecorder {
-        constructor(stream, options) { this.stream = stream; this.mimeType = options?.mimeType || 'audio/webm'; this.state = 'inactive'; }
+        constructor(stream, options) {
+          if (window.__recorderMode === 'constructor') throw new DOMException('Recorder construction failed', 'NotReadableError');
+          this.stream = stream; this.mimeType = options?.mimeType || 'audio/webm'; this.state = 'inactive';
+          window.__activeTestRecorder = this;
+        }
         static isTypeSupported() { return true; }
-        start() { this.state = 'recording'; }
+        start() {
+          if (window.__recorderMode === 'start') throw new DOMException('Recorder start failed', 'NotReadableError');
+          this.state = 'recording';
+        }
         stop() {
+          if (window.__recorderMode === 'stop') throw new DOMException('Recorder stop failed', 'InvalidStateError');
           this.state = 'inactive';
-          this.ondataavailable?.({ data: new Blob(['mock-audio'], { type: this.mimeType }) });
+          const data = window.__recorderMode === 'empty' ? new Blob([], { type: this.mimeType }) : new Blob(['mock-audio'], { type: this.mimeType });
+          this.ondataavailable?.({ data });
           this.onstop?.();
         }
       }
+      window.__recorderMode = '';
+      window.__activeTestRecorder = null;
       window.MediaRecorder = TestMediaRecorder;
       const revoke = URL.revokeObjectURL.bind(URL);
       URL.revokeObjectURL = url => { window.__revokedUrls.push(url); revoke(url); };
@@ -746,6 +757,56 @@ function assert(condition, message) {
     await mediaPage.locator('#recordStart').click();
     await mediaPage.waitForFunction(() => document.querySelector('#recordStatus').textContent.includes('麦克风权限被拒绝'));
     assert(await mediaPage.locator('#recordStart').isEnabled(), 'Recording start control remained disabled after simulated permission denial');
+
+    for (const mode of ['constructor', 'start']) {
+      await mediaPage.evaluate(value => { window.__recorderMode = value; }, mode);
+      await mediaPage.locator('#recordStart').click();
+      await mediaPage.waitForFunction(() => document.querySelector('#recordStart').isEnabled());
+      assert((await mediaPage.locator('#recordStatus').textContent()).includes('无法启用麦克风'),
+        'MediaRecorder ' + mode + ' failure did not show a recoverable error');
+      assert(await mediaPage.locator('#recordStop').isDisabled(),
+        'MediaRecorder ' + mode + ' failure left the stop button enabled');
+      assert(await mediaPage.evaluate(() => window.__trackStops) === (mode === 'constructor' ? 3 : 4),
+        'Microphone track was not released after MediaRecorder ' + mode + ' failure');
+    }
+
+    await mediaPage.evaluate(() => { window.__recorderMode = 'empty'; });
+    await mediaPage.locator('#recordStart').click();
+    await mediaPage.waitForFunction(() => document.querySelector('#recordStatus').textContent.startsWith('正在录音'));
+    await mediaPage.locator('#recordStop').click();
+    await mediaPage.waitForFunction(() => document.querySelector('#recordStatus').textContent.includes('没有采集到有效音频'));
+    assert(await mediaPage.locator('#playUserRecording').isDisabled(),
+      'Empty recording was incorrectly offered for playback');
+    assert(await mediaPage.locator('#recordStart').isEnabled(),
+      'Start button did not recover after an empty recording');
+    assert(await mediaPage.evaluate(() => window.__trackStops) === 5,
+      'Microphone track was not released after an empty recording');
+
+    await mediaPage.evaluate(() => { window.__recorderMode = ''; });
+    await mediaPage.locator('#recordStart').click();
+    await mediaPage.waitForFunction(() => document.querySelector('#recordStatus').textContent.startsWith('正在录音'));
+    await mediaPage.evaluate(() => window.__activeTestRecorder.onerror?.({ error: new DOMException('Recorder data error', 'UnknownError') }));
+    await mediaPage.waitForFunction(() => document.querySelector('#recordStatus').textContent.includes('录音过程中发生错误'));
+    assert(await mediaPage.locator('#recordStart').isEnabled(),
+      'Start button did not recover after a MediaRecorder error event');
+    assert(await mediaPage.locator('#recordStop').isDisabled(),
+      'Stop button remained enabled after a MediaRecorder error event');
+    assert(await mediaPage.locator('#playUserRecording').isDisabled(),
+      'Failed recording was incorrectly offered for playback');
+    assert(await mediaPage.evaluate(() => window.__trackStops) === 6,
+      'Microphone track was not released after a MediaRecorder error event');
+
+    await mediaPage.evaluate(() => { window.__recorderMode = 'stop'; });
+    await mediaPage.locator('#recordStart').click();
+    await mediaPage.waitForFunction(() => document.querySelector('#recordStatus').textContent.startsWith('正在录音'));
+    await mediaPage.locator('#recordStop').click();
+    await mediaPage.waitForFunction(() => document.querySelector('#recordStatus').textContent.includes('录音未能正常结束'));
+    assert(await mediaPage.locator('#recordStart').isEnabled(),
+      'Start button did not recover after MediaRecorder.stop threw');
+    assert(await mediaPage.locator('#recordStop').isDisabled(),
+      'Stop button remained enabled after MediaRecorder.stop threw');
+    assert(await mediaPage.evaluate(() => window.__trackStops) === 7,
+      'Microphone track was not released after MediaRecorder.stop threw');
     await mediaContext.close();
 
     // Check for document-level horizontal overflow at common iPhone CSS widths.
