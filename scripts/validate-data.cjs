@@ -1,4 +1,5 @@
 const fs = require('node:fs');
+const vm = require('node:vm');
 
 function fail(message) {
   console.error('Data validation failed: ' + message);
@@ -343,6 +344,43 @@ for (const marker of ["schemaVersion:'1.1.0'","app:'japanese-learning-assistant'
 assert(html.includes("['__proto__','prototype','constructor'].includes(key)"), 'Backup merge must ignore prototype-polluting keys');
 assert(html.includes("if(key==='activePractice'){if(b&&typeof b==='object'&&!Array.isArray(b))merged[key]={...b};return;}"), 'Backup merge must preserve the current unfinished practice when the imported backup has no active practice');
 assert(html.includes("reviewed:previous.reviewed===true||item.reviewed===true"), 'Backup merge must not revert an already-reviewed mistake when importing an older backup');
+
+assert(html.includes("currentTime>incomingTime"), 'Backup merge must preserve newer in-progress practice over a stale imported backup');
+// Execute the actual browser merge function against repeat-import and cross-browser migration fixtures.
+const mergeStart = html.indexOf('function mergeBackupState(');
+const mergeEnd = html.indexOf("\\n$('import').onclick", mergeStart);
+assert(mergeStart >= 0 && mergeEnd > mergeStart, 'Could not isolate mergeBackupState for behavioral tests');
+const mergeBackupState = vm.runInNewContext('(' + html.slice(mergeStart, mergeEnd) + ')');
+const currentFixture = {
+  known: ['w1'],
+  sessions: [{ id: 'session-1', score: 8 }],
+  listeningSessions: [{ score: 2 }, { score: 2 }],
+  industryWrong: [{ id: 'wrong-1', module: 'industryQuiz', reviewed: true, question: 'Q' }],
+  industryKnowledgeWrong: [{ session: 'exam-1', q: 3, reviewed: true }],
+  activePractice: { module: 'mockExam', index: 4, score: 3, answered: false, selected: null, updatedAt: '2026-12-08T10:00:00.000Z' },
+  timer: { active: true, startedAt: 123, lastActivity: 456 }
+};
+const portableBackup = {
+  known: ['w1', 'w2'],
+  sessions: [{ id: 'session-1', score: 9 }],
+  listeningSessions: [{ score: 2 }, { score: 2 }],
+  industryWrong: [{ id: 'wrong-1', module: 'industryQuiz', reviewed: false, question: 'Q (older backup)' }],
+  industryKnowledgeWrong: [{ session: 'exam-1', q: 3, reviewed: false }],
+  activePractice: { module: 'mockExam', index: 1, score: 1, answered: true, selected: 0, updatedAt: '2026-12-08T09:00:00.000Z' },
+  timer: { active: true, startedAt: 999 }
+};
+const onceMerged = mergeBackupState(currentFixture, portableBackup);
+const twiceMerged = mergeBackupState(onceMerged, portableBackup);
+assert(onceMerged.known.length === 2 && twiceMerged.known.length === 2, 'Repeated backup import duplicated known vocabulary');
+assert(onceMerged.sessions.length === 1 && twiceMerged.sessions.length === 1 && twiceMerged.sessions[0].score === 9, 'Repeated backup import duplicated or failed to update identified session records');
+assert(onceMerged.listeningSessions.length === 2 && twiceMerged.listeningSessions.length === 2, 'Repeated backup import changed the count of identical no-ID historical records');
+assert(onceMerged.industryWrong.length === 1 && twiceMerged.industryWrong.length === 1 && twiceMerged.industryWrong[0].reviewed === true, 'Repeated backup import duplicated or reverted reviewed industry mistakes');
+assert(onceMerged.industryKnowledgeWrong.length === 1 && twiceMerged.industryKnowledgeWrong[0].reviewed === true, 'Repeated backup import duplicated or reverted session/question mistakes');
+assert(onceMerged.activePractice.index === 4 && twiceMerged.activePractice.index === 4, 'A stale backup rewound newer in-progress practice');
+assert(onceMerged.timer.active === false && onceMerged.timer.startedAt === null, 'Backup merge must leave the learning timer paused');
+const freshTarget = mergeBackupState({}, portableBackup);
+assert(freshTarget.known.length === 2 && freshTarget.sessions.length === 1 && freshTarget.activePractice.index === 1, 'A fresh browser could not restore a portable backup');
+console.log('Validated backup merge behavior: repeat import is idempotent, reviewed flags persist, newer practice is protected, and fresh-browser restore works.');
 assert(html.includes('id="resumePracticeNotice"'), 'Homepage resume-practice notice is missing');
 assert(html.includes('id="storageNotice"') && html.includes('function showStorageNotice(message)'), 'Visible local-storage failure notice is missing');
 assert(html.includes('if(storageReadError){showStorageNotice('), 'Unreadable local storage must not be overwritten automatically');
