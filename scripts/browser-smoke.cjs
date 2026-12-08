@@ -145,6 +145,16 @@ function assert(condition, message) {
     const lessonElevenProgress = await page.evaluate(() => JSON.parse(localStorage.getItem('jpStudyApp_v1')).lessonStatus);
     assert(lessonElevenProgress['n5-l11'] === 'completed' && lessonElevenProgress['n5-l12'] === 'in_progress',
       'Completing N5 lesson 11 did not unlock lesson 12');
+    assert(lessonElevenProgress['n5-l08'] === 'review',
+      'Completing a later lesson unexpectedly changed the lesson 8 review status');
+    const repeatedUnlockState = await page.evaluate(() => {
+      const result = completeLessonAndUnlockNext('n5-l11');
+      const saved = JSON.parse(localStorage.getItem('jpStudyApp_v1'));
+      return { result, current: saved.lessonStatus['n5-l11'], next: saved.lessonStatus['n5-l12'], review: saved.lessonStatus['n5-l08'] };
+    });
+    assert(repeatedUnlockState.result === true && repeatedUnlockState.current === 'completed' &&
+      repeatedUnlockState.next === 'in_progress' && repeatedUnlockState.review === 'review',
+      'Repeating lesson completion downgraded an unlocked or review lesson');
     await page.locator('#modal button', { hasText: '关闭' }).click();
     const lessonTwelveCard = page.locator('#lessonList .lesson').filter({ hasText: '第12课' });
     assert((await lessonTwelveCard.innerText()).includes('正在学习'), 'Unlocked N5 lesson 12 card did not show its active status');
