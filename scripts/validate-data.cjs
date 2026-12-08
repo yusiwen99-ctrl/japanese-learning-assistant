@@ -337,6 +337,9 @@ for (const marker of ["let recordingFailed=false","recorder.onerror=e=>{recordin
 }
 
 // Responsive and mobile accessibility regression checks.
+for(const marker of [".page .row>*{min-width:0;max-width:100%}",".page .field,.page input,.page select,.page textarea{min-width:0;max-width:100%}",".page table{display:block;max-width:100%;overflow-x:auto}",".tabs button{min-height:44px}"]){
+ assert(html.includes(marker),'Missing small-screen overflow/touch safeguard: '+marker);
+}
 for (const marker of ["<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">","@media(max-width:560px)","@media(max-width:420px)","@media(max-width:380px)","@media(prefers-reduced-motion:reduce)","calc(9px + env(safe-area-inset-bottom))"]) {
   assert(html.includes(marker), 'Missing mobile layout/accessibility safeguard: ' + marker);
 }
