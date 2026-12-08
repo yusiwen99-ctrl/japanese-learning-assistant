@@ -177,13 +177,13 @@ button:focus-visible, .tile:focus-visible, .word:focus-visible, .lesson:focus-vi
 button.answer-correct,
 button.answer-incorrect { opacity: 1 !important; }
 button.answer-correct {
-  border: 2px solid #6f9b73 !important;
-  background: #e8f2e7 !important;
+  border: 2px solid var(--color-success) !important;
+  background: var(--color-success-soft) !important;
   animation: kotonoha-answer-correct 240ms var(--motion-ease) both;
 }
 button.answer-incorrect {
-  border: 2px solid #d18b76 !important;
-  background: #faece7 !important;
+  border: 2px solid var(--color-danger) !important;
+  background: var(--color-danger-soft) !important;
   animation: kotonoha-answer-incorrect 220ms var(--motion-ease) both;
 }
 @keyframes kotonoha-answer-correct {
