@@ -346,6 +346,18 @@ assert(html.includes("replace(/^\\\\uFEFF/,'')"), 'Backup import must tolerate a
 assert(html.includes("return {...data,schemaVersion:'1.1.0',state:migratedState}"), 'Legacy backups must be normalized to the current schema and pause timers');
 assert(html.includes('localStorage.setItem(KEY,JSON.stringify(merged));}catch(writeError)'), 'Backup must be persisted before replacing in-memory state');
 assert(html.indexOf('localStorage.setItem(KEY,JSON.stringify(merged));}catch(writeError)') < html.indexOf('state=merged;storageReadError=null'), 'Failed persistence must leave the current in-memory state unchanged');
+// Validate every whitelisted backup field by its actual persisted data type.
+const validationStart=html.indexOf('function validateBackupState(incoming){');
+const validationEnd=html.indexOf('return true;}',validationStart)+'return true;}'.length;
+assert(validationStart>=0&&validationEnd>validationStart,'Could not isolate validateBackupState for behavioral tests');
+const validateBackupState=vm.runInNewContext('('+html.slice(validationStart,validationEnd)+')');
+validateBackupState({industryKnowledgeSessionId:'ik-session-1'});
+assert.throws(()=>validateBackupState({industryKnowledgeSessionId:123}),/专业考核场次标识格式不正确/,'Numeric industry session identifiers must be rejected');
+assert.throws(()=>validateBackupState({industryKnowledgeSessionId:null}),/专业考核场次标识格式不正确/,'Null industry session identifiers must be rejected when explicitly present');
+for(const key of ['sessions','listeningSessions','examSessions','industryWrong','industryKnowledgeSessions','industryKnowledgeWrong','industryLanguageSessions','industryRoleplaySessions','industryExamSessions','industrySafetySessions','industryQuizSessions','industryListeningSessions']){const invalid={};invalid[key]={};assert.throws(()=>validateBackupState(invalid),new RegExp('备份数据格式不正确：'+key),'Array backup field must reject object values: '+key);}
+for(const key of ['wrong','lessonStatus','courseResults','courseWrong','timer']){const invalid={};invalid[key]=[];assert.throws(()=>validateBackupState(invalid),new RegExp('备份数据格式不正确：'+key),'Object backup field must reject array values: '+key);}
+console.log('Validated backup schema field types, including the industry session identifier.');
+
 const migrationStart=html.indexOf('function migrateBackupPayload(data){');
 const migrationEnd=html.indexOf("return {...data,schemaVersion:'1.1.0',state:migratedState};}", migrationStart) + "return {...data,schemaVersion:'1.1.0',state:migratedState};}".length;
 const migrateBackupPayload=vm.runInNewContext('(' + html.slice(migrationStart, migrationEnd) + ')');
