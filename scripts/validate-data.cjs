@@ -380,6 +380,7 @@ for (const marker of ["schemaVersion:'1.1.0'","app:'japanese-learning-assistant'
 }
 assert(html.includes("['__proto__','prototype','constructor'].includes(key)"), 'Backup merge must ignore prototype-polluting keys');
 assert(html.includes("if(key==='activePractice'){if(b&&typeof b==='object'&&!Array.isArray(b)){const currentTime=Date.parse(a?.updatedAt||'')"), 'Backup merge must preserve current or newer unfinished practice when importing a backup');
+assert(html.includes("if(state.activePractice!==null){try{validateBackupState({activePractice:state.activePractice});}catch(practiceError){") && html.includes("state.activePractice=null;save();showStorageNotice('检测到一条无法恢复的未完成练习记录"), 'Malformed locally stored practice progress must be discarded without blocking other learning records');
 assert(html.includes("if(Object.prototype.hasOwnProperty.call(previous,'reviewed')||Object.prototype.hasOwnProperty.call(item,'reviewed'))combined.reviewed=previous.reviewed===true||item.reviewed===true"), 'Backup merge must preserve reviewed flags without mutating unrelated record signatures');
 
 assert(html.includes("(!Number.isFinite(incomingTime)||currentTime>incomingTime)"), 'Backup merge must preserve newer in-progress practice when an older backup has no timestamp');
