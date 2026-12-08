@@ -345,7 +345,7 @@ assert(html.includes("['__proto__','prototype','constructor'].includes(key)"), '
 assert(html.includes("if(key==='activePractice'){if(b&&typeof b==='object'&&!Array.isArray(b)){const currentTime=Date.parse(a?.updatedAt||'')"), 'Backup merge must preserve current or newer unfinished practice when importing a backup');
 assert(html.includes("if(Object.prototype.hasOwnProperty.call(previous,'reviewed')||Object.prototype.hasOwnProperty.call(item,'reviewed'))combined.reviewed=previous.reviewed===true||item.reviewed===true"), 'Backup merge must preserve reviewed flags without mutating unrelated record signatures');
 
-assert(html.includes("currentTime>incomingTime"), 'Backup merge must preserve newer in-progress practice over a stale imported backup');
+assert(html.includes("(!Number.isFinite(incomingTime)||currentTime>incomingTime)"), 'Backup merge must preserve newer in-progress practice when an older backup has no timestamp');
 // Execute the actual browser merge function against repeat-import and cross-browser migration fixtures.
 const mergeStart = html.indexOf('function mergeBackupState(');
 const mergeEnd = html.indexOf('return merged;}', mergeStart) + 'return merged;}'.length;
@@ -377,6 +377,9 @@ assert(onceMerged.listeningSessions.length === 2 && twiceMerged.listeningSession
 assert(onceMerged.industryWrong.length === 1 && twiceMerged.industryWrong.length === 1 && twiceMerged.industryWrong[0].reviewed === true, 'Repeated backup import duplicated or reverted reviewed industry mistakes');
 assert(onceMerged.industryKnowledgeWrong.length === 1 && twiceMerged.industryKnowledgeWrong[0].reviewed === true, 'Repeated backup import duplicated or reverted session/question mistakes');
 assert(onceMerged.activePractice.index === 4 && twiceMerged.activePractice.index === 4, 'A stale backup rewound newer in-progress practice');
+const legacyPracticeBackup = { activePractice: { module: 'mockExam', index: 0, score: 0, answered: false, selected: null } };
+const legacyPracticeMerge = mergeBackupState(currentFixture, legacyPracticeBackup);
+assert(legacyPracticeMerge.activePractice.index === 4, 'A legacy backup without an update timestamp rewound newer in-progress practice');
 assert(onceMerged.timer.active === false && onceMerged.timer.startedAt === null, 'Backup merge must leave the learning timer paused');
 const freshTarget = mergeBackupState({}, portableBackup);
 assert(freshTarget.known.length === 2 && freshTarget.sessions.length === 1 && freshTarget.activePractice.index === 1, 'A fresh browser could not restore a portable backup');
