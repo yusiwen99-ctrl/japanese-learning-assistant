@@ -702,18 +702,21 @@ vm.runInNewContext(html.slice(pendingCountStart,pendingCountEnd),countContext);
 assert(countContext.countPendingWrongAnswers()===5,'Pending wrong-answer count must include all active review queues and exclude legacy/reviewed records');
 assert(html.includes('let n=state.known.length,w=countPendingWrongAnswers()'),'Homepage pending count must use the unified reviewable count');
 assert(html.includes("summary.textContent='全部模块待复习错题：'+countPendingWrongAnswers()+' 道'"),'Course progress summary must use the unified reviewable count');
-// Completion handlers must use one-shot guards before saving session history.
-for (const [label, marker] of [
-  ['mock exam', 'if(!examActive)return;examActive=false;'],
-  ['basic listening', 'if(!listenActive)return;listenActive=false;'],
-  ['industry supervisor listening', 'if(industryListenSaved)return;industryListenSaved=true;'],
-  ['industry roleplay', 'if(industryRoleSaved)return;industryRoleSaved=true;'],
-  ['industry safety', 'if(industrySafetySaved)return;industrySafetySaved=true;'],
-  ['industry quiz', 'if(industryQuizSaved)return;industryQuizSaved=true;'],
-  ['industry practical', 'if(industryPracticalSaved)return;industryPracticalSaved=true;'],
-  ['industry knowledge', 'if(industryKnowledgeSaved)return;industryKnowledgeSaved=true;'],
-  ['industry language pairing', 'if(industryLangSaved)return;industryLangSaved=true;']
-]) assert(html.includes(marker), label + ' completion must be guarded against duplicate session records');
+// Every completion handler must use the atomic commit helper; duplicate guards remain separately verified above.
+const atomicCompletionCollections={
+  mockExam:'examSessions',
+  basicListening:'listeningSessions',
+  industryListening:'industryListeningSessions',
+  industryRoleplay:'industryRoleplaySessions',
+  industrySafety:'industrySafetySessions',
+  industryQuiz:'industryQuizSessions',
+  industryPractical:'industryExamSessions',
+  industryKnowledge:'industryKnowledgeSessions',
+  industryLanguage:'industryLanguageSessions'
+};
+for(const [module,collection] of Object.entries(atomicCompletionCollections)){
+  assert(html.includes("persistPracticeCompletion('"+module+"','"+collection+"'"),module+' completion must atomically save its result and clear resumable progress');
+}
 
 // Unified wrong-answer review coverage for general and food-manufacturing practice.
 for (const marker of [
