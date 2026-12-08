@@ -1466,6 +1466,51 @@ async function visitSection(page, name) {
     assert(touchTargets.navMinHeight >= 44 && touchTargets.pageButtonCssMinHeight >= 44 && touchTargets.pageButtonMinHeight >= 43.9,
       `Interactive controls are below the 44px target after accounting for subpixel rounding: ${JSON.stringify(touchTargets)}`);
 
+    // Use Chromium's touch-capable mobile emulation for real tap-event paths.
+    // This is still not a substitute for physical iPhone Safari/Chrome acceptance.
+    const touchContext = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      isMobile: true,
+      hasTouch: true,
+      deviceScaleFactor: 3
+    });
+    const touchPage = await touchContext.newPage();
+    const touchErrors = [];
+    touchPage.on('pageerror', error => touchErrors.push(error.message));
+    await touchPage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
+    const touchCapabilities = await touchPage.evaluate(() => ({
+      coarsePointer: matchMedia('(pointer: coarse)').matches,
+      maxTouchPoints: navigator.maxTouchPoints,
+      devicePixelRatio
+    }));
+    assert(touchCapabilities.coarsePointer && touchCapabilities.maxTouchPoints > 0 && touchCapabilities.devicePixelRatio === 3,
+      `Mobile touch emulation was not configured as expected: ${JSON.stringify(touchCapabilities)}`);
+    await touchPage.locator('.tabs button[data-page="courses"]').tap();
+    await touchPage.locator('#courses').waitFor({ state: 'visible' });
+    await touchPage.locator('#lessonList .lesson').first().tap();
+    await touchPage.locator('#modal').waitFor({ state: 'visible' });
+    await touchPage.locator('#modal button', { hasText: '关闭' }).tap();
+    await touchPage.locator('#modal').waitFor({ state: 'hidden' });
+    await touchPage.locator('.tabs button[data-page="vocab"]').tap();
+    await touchPage.locator('#flashcardFlip').tap();
+    await touchPage.waitForFunction(() => document.querySelector('#flashcardInner').classList.contains('is-flipped'));
+    await touchPage.locator('#flashcardNext').tap();
+    await touchPage.locator('#search').focus();
+    const touchInput = await touchPage.locator('#search').evaluate(node => ({
+      focused: document.activeElement === node,
+      visible: node.getBoundingClientRect().top >= 0 && node.getBoundingClientRect().bottom <= innerHeight
+    }));
+    assert(touchInput.focused && touchInput.visible, `Mobile search field did not remain visible after focus: ${JSON.stringify(touchInput)}`);
+    await touchPage.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    const fixedNavigation = await touchPage.locator('.tabs').evaluate(node => {
+      const rect = node.getBoundingClientRect();
+      return { bottom: rect.bottom, viewport: innerHeight, height: rect.height };
+    });
+    assert(Math.abs(fixedNavigation.bottom - fixedNavigation.viewport) <= 1 && fixedNavigation.height >= 44,
+      `Mobile bottom navigation did not remain anchored and usable while scrolling: ${JSON.stringify(fixedNavigation)}`);
+    assert(touchErrors.length === 0, 'Touch-emulated browser runtime errors: ' + touchErrors.join(' | '));
+    await touchContext.close();
+
     assert(pageErrors.length === 0, 'Browser runtime errors: ' + pageErrors.join(' | '));
     console.log('Browser E2E passed: navigation, vocabulary, grammar, listening answer/reload recovery and six-question completion, mock-exam checkpoint recovery and completion, score persistence, wrong-answer review, food-manufacturing quiz, supervisor-listening, roleplay, hygiene knowledge, safety scenario and practical examination completion, backup export and isolated-profile restore, unsafe-backup rejection without data mutation, legacy 1.0.0 backup migration, interrupted study-timer recovery with reload idempotency, denied storage read/write recovery without data mutation, and 320/375/390/430px responsive overflow checks.');
   } finally {
