@@ -660,3 +660,12 @@ assert(salvage.includes('state.activePractice=null;save();'), 'Corrupt resumable
 assert(salvage.includes('其他词汇、成绩和错题记录均予以保留'), 'Corrupt resumable practice recovery must explicitly preserve other learning records');
 assert(html.includes('function mergeBackupState(current,incoming)'), 'Backup import must merge rather than replace the existing learning state');
 assert(html.includes("if(key==='activePractice'){if(b&&typeof b==='object'&&!Array.isArray(b)){"), 'Active practice must be merged as an isolated resumable snapshot');
+
+// Cross-browser merge invariants: preserve independent keys and never regress a reviewed wrong-answer record.
+assert(html.includes('const combined={...previous,...item};'), 'Duplicate records with the same stable signature must merge their fields');
+assert(html.includes('combined.reviewed=previous.reviewed===true||item.reviewed===true;'), 'A reviewed wrong-answer flag must remain reviewed when merging an older unreviewed copy');
+assert(html.includes('merged[key]={...(a||{}),...b};'), 'Keyed learning maps must preserve keys that exist only in the current browser');
+assert(html.includes('const currentTime=Date.parse(a?.updatedAt||\'\');const incomingTime=Date.parse(b.updatedAt||\'\');'), 'Active practice conflict resolution must compare saved timestamps');
+assert(html.includes('merged.timer={...(merged.timer||{}),active:false,startedAt:null,lastActivity:0};'), 'Merged backups must always leave the study timer paused');
+assert(html.includes("const payload={schemaVersion:'1.1.0',exportedAt:new Date().toISOString(),app:'japanese-learning-assistant'"), 'Exports must carry the current schema version and application identity');
+assert(html.includes("if(!['1.0.0','1.1.0'].includes(sourceVersion))throw Error('备份版本暂不兼容');"), 'Backup migration must explicitly constrain supported schema versions');
