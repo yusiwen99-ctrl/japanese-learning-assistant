@@ -141,6 +141,35 @@ function assert(condition, message) {
       Object.keys(JSON.parse(localStorage.getItem('jpStudyApp_v1')).courseWrong || {}).length
     );
 
+    // Complete the food-manufacturing knowledge quiz and verify its result is saved.
+    await page.locator('.tabs button[data-page="home"]').click();
+    await page.locator('.tile', { hasText: '食品制造业' }).click();
+    await page.locator('#industry').waitFor({ state: 'visible' });
+    await page.locator('#industryQuiz button', { hasText: '开始小测' }).click();
+    for (let question = 0; question < 5; question++) {
+      const answerInfo = await page.evaluate(() => ({
+        answer: INDUSTRY_QUESTIONS[industryIndex].a,
+        count: INDUSTRY_QUESTIONS[industryIndex].c.length
+      }));
+      const choice = question % 2 === 0
+        ? answerInfo.answer
+        : (answerInfo.answer + 1) % answerInfo.count;
+      await page.locator('#industryChoices button').nth(choice).click();
+      await page.locator('#industryFeedback button').waitFor({ state: 'visible' });
+      await page.locator('#industryFeedback button').click();
+    }
+    await page.getByText('小测完成！').waitFor({ state: 'visible' });
+    const industryState = await page.evaluate(() => {
+      const saved = JSON.parse(localStorage.getItem('jpStudyApp_v1'));
+      return {
+        sessions: saved.industryQuizSessions.length,
+        activePractice: saved.activePractice,
+        wrongCount: (saved.industryWrong || []).length
+      };
+    });
+    assert(industryState.sessions === 1, 'Food-manufacturing quiz result was not saved exactly once');
+    assert(industryState.activePractice === null, 'Completed food-manufacturing quiz left a stale checkpoint');
+
     // Export the resulting learning state and import it into an isolated browser profile.
     await page.locator('.tabs button[data-page="home"]').click();
     await page.locator('.tile', { hasText: '数据备份' }).click();
@@ -154,6 +183,7 @@ function assert(condition, message) {
     const backupData = JSON.parse(backupBuffer.toString('utf8'));
     assert(backupData.schemaVersion === '1.3.0', 'Exported backup schema version was unexpected');
     assert(backupData.state.examSessions.length === 1, 'Exported backup omitted the completed exam');
+    assert(backupData.state.industryQuizSessions.length === 1, 'Exported backup omitted the food-manufacturing quiz result');
 
     const restoreContext = await browser.newContext({ viewport: { width: 390, height: 844 }, acceptDownloads: true });
     const restorePage = await restoreContext.newPage();
@@ -179,12 +209,14 @@ function assert(condition, message) {
     assert(importDialogs.some(message => message.includes('备份导入成功')), 'Backup import did not report success');
     const restored = await restorePage.evaluate(() => JSON.parse(localStorage.getItem('jpStudyApp_v1')));
     assert(restored.examSessions.length === 1, 'Imported backup did not restore exam history');
+    assert(restored.industryQuizSessions.length === 1, 'Imported backup did not restore food-manufacturing quiz history');
+    assert((restored.industryWrong || []).length === industryState.wrongCount, 'Imported backup did not restore food-manufacturing wrong answers');
     assert(Object.keys(restored.courseWrong || {}).length === reviewedWrongCount, 'Imported backup did not restore the post-review course wrong-answer state');
     assert(restored.activePractice === null, 'Imported backup unexpectedly restored a completed practice checkpoint');
     await restoreContext.close();
 
     assert(pageErrors.length === 0, 'Browser runtime errors: ' + pageErrors.join(' | '));
-    console.log('Browser E2E passed: navigation, vocabulary, grammar, listening resume, industry, 15-question mock exam, score persistence, wrong-answer review, backup export and isolated-profile restore.');
+    console.log('Browser E2E passed: navigation, vocabulary, grammar, listening resume, mock-exam checkpoint recovery and completion, score persistence, wrong-answer review, food-manufacturing quiz completion, backup export and isolated-profile restore.');
   } finally {
     await browser.close();
     await new Promise(resolve => server.close(resolve));
