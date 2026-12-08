@@ -361,7 +361,7 @@ const assertThrows=(fn,pattern,message)=>{let error=null;try{fn();}catch(e){erro
 assertThrows(()=>validateBackupState({industryKnowledgeSessionId:123}),/专业考核场次标识格式不正确/,'Numeric industry session identifiers must be rejected');
 assertThrows(()=>validateBackupState({industryKnowledgeSessionId:null}),/专业考核场次标识格式不正确/,'Null industry session identifiers must be rejected when explicitly present');
 for(const key of ['sessions','listeningSessions','examSessions','industryWrong','industryKnowledgeSessions','industryKnowledgeWrong','industryLanguageSessions','industryRoleplaySessions','industryExamSessions','industrySafetySessions','industryQuizSessions','industryListeningSessions']){const invalid={};invalid[key]={};assertThrows(()=>validateBackupState(invalid),new RegExp('备份数据格式不正确：'+key),'Array backup field must reject object values: '+key);}
-for(const key of ['wrong','lessonStatus','courseResults','courseWrong','timer']){const invalid={};invalid[key]=[];assertThrows(()=>validateBackupState(invalid),new RegExp('备份数据格式不正确：'+key),'Object backup field must reject array values: '+key);}
+for(const key of ['wrong','lessonStatus','lessonStatusUpdatedAt','courseResults','courseWrong','timer']){const invalid={};invalid[key]=[];assertThrows(()=>validateBackupState(invalid),new RegExp('备份数据格式不正确：'+key),'Object backup field must reject array values: '+key);}
 console.log('Validated backup schema field types, including the industry session identifier.');
 
 const migrationStart=html.indexOf('function migrateBackupPayload(data){');
