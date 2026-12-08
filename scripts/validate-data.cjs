@@ -277,6 +277,10 @@ for (const marker of [
   "module:'industryQuiz'",
   "module:'industryPractical'",
   "module:'industryKnowledge'",
+  "module:'industryLanguage'",
+  'resumeIndustryLanguageSafety()',
+  'nextIndustryLanguageSafety()',
+  'answerIndustryLanguageSafety(state.activePractice.selected,true)'
   'resumeIndustryKnowledgeExam()',
   'nextIndustryKnowledgeQuestion()',
   'answerIndustryKnowledge(state.activePractice.selected,true)',
@@ -305,6 +309,7 @@ assert(html.includes("'industrySafety'"), 'Food safety resume module is missing 
 assert(html.includes("'industryQuiz'"), 'Industry quiz resume module is missing from homepage recovery');
 assert(html.includes("'industryPractical'"), 'Practical exam resume module is missing from homepage recovery');
 assert(html.includes("'industryKnowledge'"), 'Industry knowledge exam resume module is missing from homepage recovery');
+assert(html.includes("'industryLanguage'"), 'Industry language pairing resume module is missing from homepage recovery');
 assert(html.includes('state.activePractice.questions'), 'Mock exam question order is not persisted');
 
 const completionGuards = [
