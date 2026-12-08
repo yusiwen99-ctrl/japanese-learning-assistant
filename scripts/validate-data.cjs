@@ -348,7 +348,7 @@ assert(html.includes("reviewed:previous.reviewed===true||item.reviewed===true"),
 assert(html.includes("currentTime>incomingTime"), 'Backup merge must preserve newer in-progress practice over a stale imported backup');
 // Execute the actual browser merge function against repeat-import and cross-browser migration fixtures.
 const mergeStart = html.indexOf('function mergeBackupState(');
-const mergeEnd = html.indexOf("\\n$('import').onclick", mergeStart);
+const mergeEnd = html.indexOf('return merged;}', mergeStart) + 'return merged;}'.length;
 assert(mergeStart >= 0 && mergeEnd > mergeStart, 'Could not isolate mergeBackupState for behavioral tests');
 const mergeBackupState = vm.runInNewContext('(' + html.slice(mergeStart, mergeEnd) + ')');
 const currentFixture = {
