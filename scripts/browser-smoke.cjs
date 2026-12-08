@@ -250,6 +250,25 @@ function assert(condition, message) {
       const correctAnswer = await page.evaluate(() => INDUSTRY_LANGUAGE_SAFETY[industryLangIndex].a);
       await page.locator('#industryLanguageChoices button').nth(correctAnswer).click();
       await page.locator('#industryLanguageFeedback button').last().waitFor({ state: 'visible' });
+      if (question === 0) {
+        const checkpoint = await page.evaluate(() => JSON.parse(localStorage.getItem('jpStudyApp_v1')).activePractice);
+        assert(checkpoint.module === 'industryLanguage' && checkpoint.index === 0 && checkpoint.answered === true,
+          'Food-factory language matching did not persist its answered checkpoint');
+        await page.reload({ waitUntil: 'domcontentloaded' });
+        await page.locator('#resumePracticeNotice button', { hasText: '继续练习' }).waitFor({ state: 'visible' });
+        await page.locator('#resumePracticeNotice button', { hasText: '继续练习' }).click();
+        await page.locator('#industryLanguageFeedback button').last().waitFor({ state: 'visible' });
+        const restored = await page.evaluate(() => ({
+          index: industryLangIndex,
+          score: industryLangScore,
+          answered: industryLangAnswered,
+          selected: state.activePractice?.selected
+        }));
+        assert(restored.index === 0 && restored.score === 1 && restored.answered,
+          'Food-factory language matching answered checkpoint did not restore its exact progress');
+        assert(restored.selected === correctAnswer,
+          'Food-factory language matching selected answer did not restore correctly');
+      }
       await page.locator('#industryLanguageFeedback button').last().click();
     }
     await page.getByText(new RegExp('配对训练完成：' + languageTotal + ' / ' + languageTotal)).waitFor({ state: 'visible' });
