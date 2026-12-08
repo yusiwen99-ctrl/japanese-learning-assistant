@@ -4,7 +4,7 @@
 >
 > 审查基准：2026-12-09  
 > 审查分支：`codex/upgrade-japanese-learning-assistant-2026-12-08`  
-> 审查提交：`29da53152810bca8b0e7a76e75cb36b9969ce408`  
+> 审查提交：`e63b0ac632469c8ac4c084401f5fc25db9b4a9f1`  
 > 当前 PR：#1（Draft、Open、未合并）
 
 ## 1. 产品目标与执行原则
@@ -28,9 +28,9 @@
 ### 2.1 分支、PR 与 CI
 
 - 当前分支：`codex/upgrade-japanese-learning-assistant-2026-12-08`
-- 阶段1代码基准 HEAD：`29da53152810bca8b0e7a76e75cb36b9969ce408`（本规划文档更新提交另行记录）。
+- 当前分支 HEAD：`e63b0ac632469c8ac4c084401f5fc25db9b4a9f1`（规划/PR 状态同步提交）；阶段1代码与视觉测试基准：`29da53152810bca8b0e7a76e75cb36b9969ce408`。
 - PR #1：Open、Draft、未合并；目标分支为现有主分支。
-- 阶段1代码基准 `29da531` 的 JavaScript 语法与数据校验、Chromium Browser Smoke 均已在 Push 与 PR 两种触发下完成并通过。
+- 阶段1代码基准 `29da531` 的 JavaScript 语法与数据校验、Chromium Browser Smoke 均已在 Push 与 PR 两种触发下完成并通过；最新规划同步提交 `e63b0ac` 的 Push/PR 检查也均已通过。
 - 当前自动化覆盖课程、词汇、语法、听力、跟读、考试、错题、食品制造业练习、录音生命周期、计时、备份导入导出与恢复。
 - 视觉检查覆盖 11 个主要页面；移动端 320/375/390/430 CSS px、768px 平板双列、900px 三列临界宽度可读性、899px 回落双列、1024px 桌面三列布局均有 Chromium 自动化检查；触控模拟覆盖导航、课程弹窗、闪卡、输入框和滚动。
 - 自动化结果仅代表 GitHub Actions / Chromium 环境，不代表 iPhone Safari 或 iPhone Chrome 真机验收；真实设备验收仍未完成。
@@ -92,7 +92,7 @@
 - `scripts/validate-data.cjs`：新增静态 HTML 不得重新引入内联 `style` 属性的回归断言；继续保留既有数据结构与备份兼容断言。
 - 最新阶段1代码基准 `29da53152810bca8b0e7a76e75cb36b9969ce408` 的 JavaScript 语法/数据校验与 Chromium Browser Smoke，在 Push 和 PR 两种触发下均已完成并通过。
 - 自动化覆盖不等于真实设备验收。真实 iPhone Safari 与 iPhone Chrome 的字形、键盘、弹窗、滚动、触控手感、语音/麦克风和后台行为仍需在实体设备上检查，因此阶段1暂不标记为完成。
-- 真机预览采用开发分支本机静态服务 + Cloudflare Quick Tunnel 临时 HTTPS 地址；不修改 GitHub Pages 发布来源或正式网站。使用支持 `--allowed-mail` 的 `cloudflared` 版本限制邮箱访问，测试使用空白数据，不导入真实学习备份；完成后停止本机服务和隧道。
+- 真机预览采用开发分支本机静态服务 + iPhone 与电脑同一 Wi-Fi 的局域网地址；不使用公网隧道、不做端口转发、不修改 GitHub Pages 发布来源或正式网站。测试使用空白数据，不导入真实学习备份；完成后停止本机服务。
 
 目标：把已有品牌规范落实为全站一致的可复用组件规范，而不是另起一套 UI。
 
