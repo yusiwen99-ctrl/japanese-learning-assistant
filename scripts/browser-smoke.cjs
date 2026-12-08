@@ -28,6 +28,19 @@ function assert(condition, message) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
   const pageErrors = [];
   page.on('pageerror', error => pageErrors.push(error.message));
+  await page.addInitScript(() => {
+    window.__failIndustryLanguageCompletionSave = false;
+    const originalSetItem = Storage.prototype.setItem;
+    Storage.prototype.setItem = function(key, value) {
+      if (key === 'jpStudyApp_v1' && window.__failIndustryLanguageCompletionSave) {
+        const next = JSON.parse(value);
+        if ((next.industryLanguageSessions || []).length > 0) {
+          throw new DOMException('Simulated language-session quota failure', 'QuotaExceededError');
+        }
+      }
+      return originalSetItem.call(this, key, value);
+    };
+  });
 
   try {
     await page.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
@@ -269,7 +282,25 @@ function assert(condition, message) {
         assert(restored.selected === correctAnswer,
           'Food-factory language matching selected answer did not restore correctly');
       }
-      await page.locator('#industryLanguageFeedback button').last().click();
+      if (question === languageTotal - 1) {
+        await page.evaluate(() => { window.__failIndustryLanguageCompletionSave = true; });
+        await page.locator('#industryLanguageFeedback button').last().click();
+        await page.locator('#industryLanguageSafety button', { hasText: '重试保存成绩' }).waitFor({ state: 'visible' });
+        const failedCompletion = await page.evaluate(() => ({
+          sessions: state.industryLanguageSessions?.length || 0,
+          activePractice: state.activePractice,
+          persisted: JSON.parse(localStorage.getItem('jpStudyApp_v1')).activePractice
+        }));
+        assert(failedCompletion.sessions === 0, 'Failed language-session persistence retained an in-memory score');
+        assert(failedCompletion.activePractice?.module === 'industryLanguage',
+          'Failed language-session persistence discarded the in-memory checkpoint');
+        assert(failedCompletion.persisted?.module === 'industryLanguage',
+          'Failed language-session persistence discarded the saved checkpoint');
+        await page.evaluate(() => { window.__failIndustryLanguageCompletionSave = false; });
+        await page.locator('#industryLanguageSafety button', { hasText: '重试保存成绩' }).click();
+      } else {
+        await page.locator('#industryLanguageFeedback button').last().click();
+      }
     }
     await page.getByText(new RegExp('配对训练完成：' + languageTotal + ' / ' + languageTotal)).waitFor({ state: 'visible' });
     const languageState = await page.evaluate(() => {
