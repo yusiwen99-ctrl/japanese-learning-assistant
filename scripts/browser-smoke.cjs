@@ -225,6 +225,80 @@ function assert(condition, message) {
     assert(industryListeningState.activePractice === null,
       'Completed food-factory supervisor listening left a stale checkpoint');
 
+    // Complete all food-factory roleplay rounds and verify saved score/checkpoint cleanup.
+    await page.locator('#industryRoleplay button', { hasText: '开始角色扮演' }).click();
+    const roleplayTotal = await page.evaluate(() => INDUSTRY_ROLEPLAY.length);
+    for (let question = 0; question < roleplayTotal; question++) {
+      const correctAnswer = await page.evaluate(() => INDUSTRY_ROLEPLAY[industryRoleIndex].a);
+      await page.locator('#industryRoleChoices button').nth(correctAnswer).click();
+      await page.locator('#industryRoleFeedback button').last().waitFor({ state: 'visible' });
+      await page.locator('#industryRoleFeedback button').last().click();
+    }
+    await page.getByText(new RegExp(`角色扮演完成！答对 ${roleplayTotal} / ${roleplayTotal} 轮`)).waitFor({ state: 'visible' });
+    const roleplayState = await page.evaluate(() => {
+      const saved = JSON.parse(localStorage.getItem('jpStudyApp_v1'));
+      return { sessions: saved.industryRoleplaySessions.length, score: saved.industryRoleplaySessions[0]?.score, activePractice: saved.activePractice };
+    });
+    assert(roleplayState.sessions === 1 && roleplayState.score === roleplayTotal,
+      'Food-factory roleplay score was not saved exactly once');
+    assert(roleplayState.activePractice === null, 'Completed food-factory roleplay left a stale checkpoint');
+
+    // Complete the food hygiene and quality knowledge examination.
+    await page.locator('#industryKnowledgeExam button', { hasText: '开始专业知识考核' }).click();
+    const knowledgeTotal = await page.evaluate(() => INDUSTRY_KNOWLEDGE_QUESTIONS.length);
+    for (let question = 0; question < knowledgeTotal; question++) {
+      const correctAnswer = await page.evaluate(() => INDUSTRY_KNOWLEDGE_QUESTIONS[industryKnowledgeIndex].a);
+      await page.locator('#industryKnowledgeChoices button').nth(correctAnswer).click();
+      await page.locator('#industryKnowledgeFeedback button').waitFor({ state: 'visible' });
+      await page.locator('#industryKnowledgeFeedback button').click();
+    }
+    await page.getByText(new RegExp(`专业知识考核完成！答对 ${knowledgeTotal} / ${knowledgeTotal} 题`)).waitFor({ state: 'visible' });
+    const knowledgeState = await page.evaluate(() => {
+      const saved = JSON.parse(localStorage.getItem('jpStudyApp_v1'));
+      return { sessions: saved.industryKnowledgeSessions.length, score: saved.industryKnowledgeSessions[0]?.score, activePractice: saved.activePractice };
+    });
+    assert(knowledgeState.sessions === 1 && knowledgeState.score === knowledgeTotal,
+      'Food hygiene knowledge examination score was not saved exactly once');
+    assert(knowledgeState.activePractice === null, 'Completed food hygiene knowledge examination left a stale checkpoint');
+
+    // Complete the food safety scenario examination.
+    await page.locator('#industrySafetyExam button', { hasText: '开始情景考试' }).click();
+    const safetyTotal = await page.evaluate(() => INDUSTRY_SAFETY_QUESTIONS.length);
+    for (let question = 0; question < safetyTotal; question++) {
+      const correctAnswer = await page.evaluate(() => INDUSTRY_SAFETY_QUESTIONS[industrySafetyIndex].a);
+      await page.locator('#industrySafetyChoices button').nth(correctAnswer).click();
+      await page.locator('#industrySafetyFeedback button').waitFor({ state: 'visible' });
+      await page.locator('#industrySafetyFeedback button').click();
+    }
+    await page.getByText(new RegExp(`情景考试完成！答对 ${safetyTotal} / ${safetyTotal} 题`)).waitFor({ state: 'visible' });
+    const safetyState = await page.evaluate(() => {
+      const saved = JSON.parse(localStorage.getItem('jpStudyApp_v1'));
+      return { sessions: saved.industrySafetySessions.length, score: saved.industrySafetySessions[0]?.score, activePractice: saved.activePractice };
+    });
+    assert(safetyState.sessions === 1 && safetyState.score === safetyTotal,
+      'Food safety scenario examination score was not saved exactly once');
+    assert(safetyState.activePractice === null, 'Completed food safety scenario examination left a stale checkpoint');
+
+    // Complete the randomized food-factory practical examination.
+    await page.locator('#industryPracticalExam button', { hasText: '开始综合测验' }).click();
+    const practicalTotal = await page.evaluate(() => INDUSTRY_PRACTICAL_QUESTIONS.length);
+    for (let question = 0; question < practicalTotal; question++) {
+      const correctAnswer = await page.evaluate(() =>
+        INDUSTRY_PRACTICAL_QUESTIONS[industryPracticalOrder[industryPracticalIndex]].a
+      );
+      await page.locator('#industryPracticalChoices button').nth(correctAnswer).click();
+      await page.locator('#industryPracticalFeedback button').waitFor({ state: 'visible' });
+      await page.locator('#industryPracticalFeedback button').click();
+    }
+    await page.getByText(new RegExp(`综合测验完成！答对 ${practicalTotal} / ${practicalTotal} 题`)).waitFor({ state: 'visible' });
+    const practicalState = await page.evaluate(() => {
+      const saved = JSON.parse(localStorage.getItem('jpStudyApp_v1'));
+      return { sessions: saved.industryExamSessions.length, score: saved.industryExamSessions[0]?.score, activePractice: saved.activePractice };
+    });
+    assert(practicalState.sessions === 1 && practicalState.score === practicalTotal,
+      'Food-factory practical examination score was not saved exactly once');
+    assert(practicalState.activePractice === null, 'Completed food-factory practical examination left a stale checkpoint');
+
     // Export the resulting learning state and import it into an isolated browser profile.
     await page.locator('.tabs button[data-page="home"]').click();
     await page.locator('.tile', { hasText: '数据备份' }).click();
@@ -240,6 +314,10 @@ function assert(condition, message) {
     assert(backupData.state.examSessions.length === 1, 'Exported backup omitted the completed exam');
     assert(backupData.state.industryQuizSessions.length === 1, 'Exported backup omitted the food-manufacturing quiz result');
     assert(backupData.state.industryListeningSessions.length === 1, 'Exported backup omitted the food-factory listening result');
+    assert(backupData.state.industryRoleplaySessions.length === 1, 'Exported backup omitted the food-factory roleplay result');
+    assert(backupData.state.industryKnowledgeSessions.length === 1, 'Exported backup omitted the food hygiene knowledge result');
+    assert(backupData.state.industrySafetySessions.length === 1, 'Exported backup omitted the food safety scenario result');
+    assert(backupData.state.industryExamSessions.length === 1, 'Exported backup omitted the food-factory practical result');
 
     const restoreContext = await browser.newContext({ viewport: { width: 390, height: 844 }, acceptDownloads: true });
     const restorePage = await restoreContext.newPage();
@@ -267,6 +345,10 @@ function assert(condition, message) {
     assert(restored.examSessions.length === 1, 'Imported backup did not restore exam history');
     assert(restored.industryQuizSessions.length === 1, 'Imported backup did not restore food-manufacturing quiz history');
     assert(restored.industryListeningSessions.length === 1, 'Imported backup did not restore food-factory listening history');
+    assert(restored.industryRoleplaySessions.length === 1, 'Imported backup did not restore food-factory roleplay history');
+    assert(restored.industryKnowledgeSessions.length === 1, 'Imported backup did not restore food hygiene knowledge history');
+    assert(restored.industrySafetySessions.length === 1, 'Imported backup did not restore food safety scenario history');
+    assert(restored.industryExamSessions.length === 1, 'Imported backup did not restore food-factory practical history');
     assert((restored.industryWrong || []).length === industryState.wrongCount, 'Imported backup did not restore food-manufacturing wrong answers');
     assert(Object.keys(restored.courseWrong || {}).length === reviewedWrongCount, 'Imported backup did not restore the post-review course wrong-answer state');
     assert(restored.activePractice === null, 'Imported backup unexpectedly restored a completed practice checkpoint');
@@ -354,7 +436,7 @@ function assert(condition, message) {
     }
 
     assert(pageErrors.length === 0, 'Browser runtime errors: ' + pageErrors.join(' | '));
-    console.log('Browser E2E passed: navigation, vocabulary, grammar, listening answer/reload recovery and six-question completion, mock-exam checkpoint recovery and completion, score persistence, wrong-answer review, food-manufacturing quiz and supervisor-listening completion, backup export and isolated-profile restore, unsafe-backup rejection without data mutation, legacy 1.0.0 backup migration, and 320/375/390/430px responsive overflow checks.');
+    console.log('Browser E2E passed: navigation, vocabulary, grammar, listening answer/reload recovery and six-question completion, mock-exam checkpoint recovery and completion, score persistence, wrong-answer review, food-manufacturing quiz, supervisor-listening, roleplay, hygiene knowledge, safety scenario and practical examination completion, backup export and isolated-profile restore, unsafe-backup rejection without data mutation, legacy 1.0.0 backup migration, and 320/375/390/430px responsive overflow checks.');
   } finally {
     await browser.close();
     await new Promise(resolve => server.close(resolve));
