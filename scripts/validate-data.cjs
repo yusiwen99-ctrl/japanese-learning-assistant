@@ -23,6 +23,11 @@ assert(html.includes('class="home-intro"') && html.includes('让语言连接世�
 assert(html.includes('--terra:#B98270') && html.includes('--green:#82917D'), 'KOTONOHA brand color tokens are missing');
 assert(!html.includes('<title>日语学习助手</title>'), 'Legacy generic document title must not replace the approved brand');
 
+// iOS Safari/Chrome recording compatibility: type detection must be optional and Blob MIME must reflect the actual recording.
+assert(html.includes("typeof MediaRecorder.isTypeSupported==='function'"), 'MediaRecorder type support detection must tolerate browsers without isTypeSupported');
+assert(html.includes("recordingChunks.find(chunk=>chunk.type)?.type"), 'Recording Blob MIME must fall back to the actual chunk type');
+assert(html.includes("if(document.hidden)") && html.includes("window.addEventListener('pagehide'"), 'Background and page-exit recording cleanup hooks are missing');
+
 
 const wordsMatch = html.match(/const WORDS\s*=\s*(\[[\s\S]*?\]);/);
 assert(wordsMatch, 'Could not locate the embedded WORDS array in index.html');
