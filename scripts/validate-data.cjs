@@ -342,7 +342,9 @@ assert(html.includes('function migrateBackupPayload(data)'), 'Backup imports mus
 assert(html.includes("const sourceVersion=data.schemaVersion||'1.0.0'"), 'Versionless legacy backups must be treated as schema 1.0.0');
 assert(html.includes("const allowedKeys=['known','wrong','sessions'"), 'Backup migration must enforce the supported state-key whitelist');
 assert(html.includes("e.message&&e.message.startsWith('备份包含不支持的数据字段：')"), 'Unsupported backup fields must produce a clear user-facing error');
-assert(html.includes("replace(/^\\\\uFEFF/,'')"), 'Backup import must tolerate a UTF-8 BOM');
+assert(html.includes("replace(/^\\uFEFF/,'')"), 'Backup import must strip an actual leading Unicode BOM');
+const stripLeadingBom=vm.runInNewContext('(text)=>String(text||"").replace(/^\\uFEFF/,"")');
+assert(stripLeadingBom("\uFEFF{\"state\":{}}")==="{\"state\":{}}", 'A UTF-8 BOM must be removed before JSON parsing');
 assert(html.includes("return {...data,schemaVersion:'1.1.0',state:migratedState}"), 'Legacy backups must be normalized to the current schema and pause timers');
 assert(html.includes('localStorage.setItem(KEY,JSON.stringify(merged));}catch(writeError)'), 'Backup must be persisted before replacing in-memory state');
 assert(html.indexOf('localStorage.setItem(KEY,JSON.stringify(merged));}catch(writeError)') < html.indexOf('state=merged;storageReadError=null'), 'Failed persistence must leave the current in-memory state unchanged');
