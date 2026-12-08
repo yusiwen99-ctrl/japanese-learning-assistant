@@ -122,6 +122,13 @@ function assert(condition, message) {
     assert(lessonTenProgress['n5-l10'] === 'completed' && lessonTenProgress['n5-l11'] === 'in_progress',
       'Completing N5 lesson 10 did not unlock lesson 11');
     await page.locator('#modal button', { hasText: '关闭' }).click();
+    const lessonElevenCard = page.locator('#lessonList .lesson').filter({ hasText: '第11课' });
+    assert((await lessonElevenCard.innerText()).includes('正在学习'), 'Unlocked N5 lesson 11 card did not show its active status');
+    await lessonElevenCard.click();
+    const lessonElevenModalText = await page.locator('#modalContent').innerText();
+    assert(lessonElevenModalText.includes('N5 第11课｜许可与禁止') && await page.locator('#modalContent #foundationPractice button').count() === 1,
+      'Unlocked N5 lesson 11 did not render its lesson content and practice entry');
+    await page.locator('#modal button', { hasText: '关闭' }).click();
 
     await page.locator('.tabs button[data-page="listening"]').click();
     await page.locator('#listenArea button', { hasText: '开始听力练习' }).click();
