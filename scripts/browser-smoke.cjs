@@ -75,6 +75,7 @@ function assert(condition, message) {
     // Complete a real 15-question mock exam, alternating correct and incorrect answers.
     await page.locator('.tabs button[data-page="progress"]').click();
     await page.locator('#courseProgress').waitFor({ state: 'visible' });
+    page.once('dialog', dialog => dialog.accept());
     await page.locator('button', { hasText: '开始模拟考试' }).click();
     await page.locator('#exam').waitFor({ state: 'visible' });
     for (let question = 0; question < 15; question++) {
