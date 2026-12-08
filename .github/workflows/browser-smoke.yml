@@ -1,0 +1,25 @@
+name: Browser smoke test
+
+on:
+  push:
+    branches:
+      - codex/upgrade-japanese-learning-assistant-2026-12-08
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  browser-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: npm install --no-save playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run browser smoke test
+        run: node scripts/browser-smoke.cjs
