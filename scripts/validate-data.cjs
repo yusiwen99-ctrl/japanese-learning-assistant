@@ -395,6 +395,14 @@ assert(courseResultMerge.courseResults['n5-l08'].score===8,'A newer backup cours
 assert(courseResultMerge.courseResults['n5-l07'].score===7,'A course result missing locally must be preserved from backup');
 const legacyCourseResultMerge=mergeBackupState({courseResults:{'n5-l09':{score:9,total:10}}},{courseResults:{'n5-l09':{score:2,total:10,completedAt:'2026-12-08T09:00:00.000Z'}}});
 assert(legacyCourseResultMerge.courseResults['n5-l09'].score===9,'A timestamped backup must not overwrite a legacy local course result with no completion timestamp');
+const sessionIdStart=html.indexOf('function createSessionId(){');
+const sessionIdEnd=html.indexOf('function mergeBackupState(',sessionIdStart);
+assert(sessionIdStart>=0&&sessionIdEnd>sessionIdStart,'Unique practice session ID helper is missing');
+const sessionIdContext={Date,Math};
+vm.runInNewContext(html.slice(sessionIdStart,sessionIdEnd),sessionIdContext);
+const generatedSessionIds=[sessionIdContext.createSessionId(),sessionIdContext.createSessionId()];
+assert(generatedSessionIds.every(id=>typeof id==='string'&&id.startsWith('session-'))&&generatedSessionIds[0]!==generatedSessionIds[1],'Completed practice sessions must receive distinct stable merge identities');
+assert((html.match(/id:createSessionId\(\),date:today\(\),score:/g)||[]).length===9,'All nine completed practice session record types must carry unique IDs for cross-browser merging');
 // Execute the actual browser merge function against repeat-import and cross-browser migration fixtures.
 const mergeStart = html.indexOf('function mergeBackupState(');
 const mergeEnd = html.indexOf('return merged;}', mergeStart) + 'return merged;}'.length;
