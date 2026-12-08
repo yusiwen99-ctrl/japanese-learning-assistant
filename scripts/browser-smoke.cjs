@@ -412,6 +412,27 @@ function assert(condition, message) {
     assert(JSON.stringify(afterDuplicateImport) === JSON.stringify(beforeDuplicateImport),
       'Repeated import duplicated one or more practice sessions');
 
+    // Verify the learning-progress report renders every practice category and its total count after restore.
+    await restorePage.locator('.tabs button[data-page="progress"]').click();
+    await restorePage.locator('#industryProgressSummary').waitFor({ state: 'visible' });
+    const reportState = await restorePage.evaluate(() => {
+      const saved = JSON.parse(localStorage.getItem('jpStudyApp_v1'));
+      const arrays = [
+        saved.industryKnowledgeSessions, saved.industrySafetySessions,
+        saved.industryQuizSessions, saved.industryLanguageSessions,
+        saved.industryRoleplaySessions, saved.industryExamSessions,
+        saved.listeningSessions, saved.industryListeningSessions
+      ];
+      return {
+        expectedAttempts: arrays.reduce((sum, list) => sum + (Array.isArray(list) ? list.length : 0), 0),
+        rows: document.querySelectorAll('#industryProgressSummary .row').length,
+        summary: document.querySelector('#industryProgressSummary').textContent
+      };
+    });
+    assert(reportState.rows === 8, 'Learning-progress report did not render all eight practice categories');
+    assert(reportState.summary.includes('专项练习累计 ' + reportState.expectedAttempts + ' 次'),
+      'Learning-progress report total does not match the restored practice-session collections');
+
     // Reject an unsafe backup without mutating the already-restored learning state.
     const beforeRejectedImport = await restorePage.evaluate(() => localStorage.getItem('jpStudyApp_v1'));
     const dialogCountBeforeReject = importDialogs.length;
