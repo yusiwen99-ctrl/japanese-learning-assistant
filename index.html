@@ -603,7 +603,7 @@ const INDUSTRY_ROLEPLAY=[
 ];
 let industryRoleIndex=0,industryRoleScore=0,industryRoleAnswered=false,industryRoleSaved=false;
 function startIndustryRoleplay(){clearActivePractice('industryRoleplay');industryRoleIndex=0;industryRoleScore=0;industryRoleAnswered=false;industryRoleSaved=false;storeActivePractice({module:'industryRoleplay',index:0,score:0,answered:false,selected:null});renderIndustryRoleplay();}
-function resumeIndustryRoleplay(){const p=state.activePractice;if(!p||p.module!=='industryRoleplay')return;industryRoleIndex=Math.max(0,Math.min(INDUSTRY_ROLEPLAY.length-1,Number.isInteger(p.index)?p.index:0));industryRoleScore=Math.max(0,Math.min(industryRoleIndex,Number.isInteger(p.score)?p.score:0));industryRoleAnswered=p.answered===true&&Number.isInteger(p.selected)&&p.selected>=0&&p.selected<INDUSTRY_ROLEPLAY[industryRoleIndex].choices.length;industryRoleSaved=false;go('industry');renderIndustryRoleplay();}
+function resumeIndustryRoleplay(){const p=state.activePractice;if(!p||p.module!=='industryRoleplay')return;industryRoleIndex=Math.max(0,Math.min(INDUSTRY_ROLEPLAY.length-1,Number.isInteger(p.index)?p.index:0));industryRoleScore=Math.max(0,Math.min(industryRoleIndex+(p.answered===true?1:0),Number.isInteger(p.score)?p.score:0));industryRoleAnswered=p.answered===true&&Number.isInteger(p.selected)&&p.selected>=0&&p.selected<INDUSTRY_ROLEPLAY[industryRoleIndex].choices.length;industryRoleSaved=false;go('industry');renderIndustryRoleplay();}
 function renderIndustryRoleplay(){
  const host=$('industryRoleplay');if(!host)return;
  if(industryRoleIndex>=INDUSTRY_ROLEPLAY.length){
