@@ -423,6 +423,13 @@ vm.runInNewContext(html.slice(backupValidationStart,backupValidationEnd),validat
 assert(validationContext.validateBackupState({examSessions:[{date:'2026-12-08',score:8,total:10}]}),'Legacy session records without IDs must remain importable');
 for(const field of ['lessonStatusUpdatedAt','courseWrongTombstones']){
  const valid=field==='lessonStatusUpdatedAt'?{[field]:{'n5-l09':'2026-12-08T08:00:00.000Z'}}:{[field]:{'n5-l09-q1':'2026-12-08T08:00:00.000Z'}};
+for(const field of ['wrong','lessonStatus','lessonStatusUpdatedAt','courseResults','courseWrong','courseWrongTombstones']){
+ for(const unsafeKey of ['__proto__','prototype','constructor']){
+  const hostile=JSON.parse('{"'+field+'":{"'+unsafeKey+'":"2026-12-08T08:00:00.000Z"}}');
+  let rejected=false;try{validationContext.validateBackupState(hostile[field]);}catch(e){rejected=true;}
+  assert(rejected,'Unsafe object key '+unsafeKey+' must be rejected in '+field);
+ }
+}
  assert(validationContext.validateBackupState(valid),'Valid ISO timestamp map '+field+' must remain importable');
  for(const invalidValue of [123,null,{},'not-a-date']){
   let rejected=false;try{validationContext.validateBackupState({[field]:{'n5-l09':invalidValue}});}catch(e){rejected=true;}
