@@ -176,3 +176,18 @@ These are hosted CI results only. iPhone Safari/Chrome, microphone permissions, 
 ### Next safe Stage C step
 
 Before extracting progress/session services, add explicit browser-level fault-injection coverage for storage read/write failures and failed practice-completion persistence. Keep transaction rollback behavior unchanged, then extract only a boundary whose dependencies and recovery contract are covered by tests.
+
+
+## Stage C implementation — practice completion transaction (2026-12-09)
+
+- Added `assets/progress.js` containing the shared `persistPracticeCompletion()` transaction. The helper still appends one result and clears the active checkpoint before saving; if persistence fails, it removes the tentative result and restores the exact prior checkpoint. The existing success/failure contract is unchanged.
+- Loaded `progress.js` after storage and backup services and before `app.js`. This preserves the classic-script global function contract; the state, save function, and resume-notice renderer are resolved when the transaction is called.
+- Extended the data validator to verify service ownership and script order. Its behavioral regression fixture continues to prove failed-write rollback and successful commit semantics.
+- Browser smoke coverage now also injects denied localStorage reads and writes, verifies the warning UI, and asserts that the original persisted bytes remain unchanged. Existing browser scenarios still cover failed lesson and practice completion writes, including retryable checkpoints.
+- Verified head: `b2ddefd35fc146324236e525025f4928a45e85b0`.
+- CI: JavaScript syntax + vocabulary/curriculum/question-bank and service validation — run `48122909777`, success; Playwright Chromium browser smoke — run `48122909813`, success. The storage read/write fault-injection suite also passed in the same browser run.
+- No persisted state fields, storage key, backup schema version, lesson IDs, question IDs, or practice-module identifiers were changed.
+
+### Next safe Stage C step
+
+Review startup state initialization and timer recovery as a single dependency boundary before extracting either. Keep the malformed-storage preservation, denied-read/no-write behavior, legacy state compatibility, and idle-timer recovery tests as mandatory regression gates. Do not move feature modules until this shared state boundary is explicit.
