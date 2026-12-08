@@ -72,6 +72,77 @@ function assert(condition, message) {
     await page.locator('.tabs button[data-page="progress"]').click();
     await page.locator('#courseProgress').waitFor({ state: 'visible' });
 
+    // Complete a real 15-question mock exam, alternating correct and incorrect answers.
+    await page.locator('.tabs button[data-page="home"]').click();
+    await page.locator('.tile', { hasText: '模拟考试' }).click();
+    await page.locator('#exam').waitFor({ state: 'visible' });
+    for (let question = 0; question < 15; question++) {
+      await page.locator('#examChoices button').first().waitFor({ state: 'visible' });
+      const answerInfo = await page.evaluate(() => ({
+        answer: examQuestions[examIndex].answer,
+        count: examQuestions[examIndex].choices.length
+      }));
+      const choice = question % 2 === 0
+        ? answerInfo.answer
+        : (answerInfo.answer + 1) % answerInfo.count;
+      await page.locator('#examChoices button').nth(choice).click();
+      await page.locator('#examFeedback button').waitFor({ state: 'visible' });
+      await page.locator('#examFeedback button').click();
+    }
+    await page.getByText('考试完成！').waitFor({ state: 'visible' });
+    const examState = await page.evaluate(() => {
+      const saved = JSON.parse(localStorage.getItem('jpStudyApp_v1'));
+      return {
+        sessions: saved.examSessions.length,
+        activePractice: saved.activePractice,
+        wrongCount: Object.keys(saved.courseWrong || {}).length
+      };
+    });
+    assert(examState.sessions === 1, 'Completed mock exam was not saved exactly once');
+    assert(examState.activePractice === null, 'Completed mock exam left a stale resume checkpoint');
+    assert(examState.wrongCount > 0, 'Incorrect mock exam answers were not recorded');
+
+    await page.locator('#examArea button', { hasText: '查看错题' }).click();
+    await page.locator('#wrongReviewArea button', { hasText: '标记已复习' }).first().waitFor({ state: 'visible' });
+    const pendingBefore = await page.locator('#wrongReviewArea button', { hasText: '标记已复习' }).count();
+    await page.locator('#wrongReviewArea button', { hasText: '标记已复习' }).first().click();
+    const pendingAfter = await page.locator('#wrongReviewArea button', { hasText: '标记已复习' }).count();
+    assert(pendingAfter === pendingBefore - 1, 'Marking a wrong answer as reviewed did not update the review list');
+
+    // Export the resulting learning state and import it into an isolated browser profile.
+    await page.locator('.tabs button[data-page="home"]').click();
+    await page.locator('.tile', { hasText: '数据备份' }).click();
+    const [download] = await Promise.all([
+      page.waitForEvent('download'),
+      page.locator('#export').click()
+    ]);
+    const backupPath = await download.path();
+    assert(backupPath, 'Backup export did not produce a downloadable file');
+    const backupBuffer = fs.readFileSync(backupPath);
+    const backupData = JSON.parse(backupBuffer.toString('utf8'));
+    assert(backupData.schemaVersion === '1.3.0', 'Exported backup schema version was unexpected');
+    assert(backupData.state.examSessions.length === 1, 'Exported backup omitted the completed exam');
+
+    const restoreContext = await browser.newContext({ viewport: { width: 390, height: 844 }, acceptDownloads: true });
+    const restorePage = await restoreContext.newPage();
+    restorePage.on('pageerror', error => pageErrors.push(error.message));
+    await restorePage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
+    await restorePage.locator('.tabs button[data-page="home"]').click();
+    await restorePage.locator('.tile', { hasText: '数据备份' }).click();
+    restorePage.once('dialog', dialog => dialog.accept());
+    await restorePage.locator('#importFile').setInputFiles({
+      name: 'kotonoha-test-backup.json',
+      mimeType: 'application/json',
+      buffer: backupBuffer
+    });
+    await restorePage.locator('#import').click();
+    await restorePage.getByText('备份导入成功').waitFor({ state: 'visible' });
+    const restored = await restorePage.evaluate(() => JSON.parse(localStorage.getItem('jpStudyApp_v1')));
+    assert(restored.examSessions.length === 1, 'Imported backup did not restore exam history');
+    assert(Object.keys(restored.courseWrong || {}).length === examState.wrongCount, 'Imported backup did not restore course wrong answers');
+    assert(restored.activePractice === null, 'Imported backup unexpectedly restored a completed practice checkpoint');
+    await restoreContext.close();
+
     assert(pageErrors.length === 0, 'Browser runtime errors: ' + pageErrors.join(' | '));
     console.log('Browser smoke test passed: navigation, course modal, vocabulary search/flashcard, grammar search, listening start/resume, industry, backup, and progress.');
   } finally {
