@@ -506,6 +506,7 @@ for (const [label, guard] of completionGuards) {
 }
 
 assert(html.includes('function nextMockQuestion(){if(!examAnswered)return;'), 'Mock exam must ignore repeated advance clicks before the current question is answered');
+assert(html.includes('if(!q||!Number.isInteger(choice)||choice<0||choice>=q.choices.length)return;examAnswered=true;'), 'Mock exam must reject missing questions and out-of-range answer selections');
 
 // Unified wrong-answer review coverage for general and food-manufacturing practice.
 for (const marker of [
