@@ -279,7 +279,7 @@ function assert(condition, message) {
       'Food safety scenario examination score was not saved exactly once');
     assert(safetyState.activePractice === null, 'Completed food safety scenario examination left a stale checkpoint');
 
-    // Complete the randomized food-factory practical examination.
+    // Complete the randomized food-factory practical examination with answered checkpoint reload recovery.
     await page.locator('#industryPracticalExam button', { hasText: '开始综合测验' }).click();
     const practicalTotal = await page.evaluate(() => INDUSTRY_PRACTICAL_QUESTIONS.length);
     for (let question = 0; question < practicalTotal; question++) {
@@ -288,6 +288,28 @@ function assert(condition, message) {
       );
       await page.locator('#industryPracticalChoices button').nth(correctAnswer).click();
       await page.locator('#industryPracticalFeedback button').waitFor({ state: 'visible' });
+      if (question === 0) {
+        const checkpointBeforeReload = await page.evaluate(() => JSON.parse(localStorage.getItem('jpStudyApp_v1')).activePractice);
+        assert(Array.isArray(checkpointBeforeReload.order) && checkpointBeforeReload.order.length === practicalTotal,
+          'Practical examination did not persist its randomized question order');
+        await page.reload({ waitUntil: 'domcontentloaded' });
+        await page.locator('#resumePracticeNotice button', { hasText: '继续练习' }).waitFor({ state: 'visible' });
+        await page.locator('#resumePracticeNotice button', { hasText: '继续练习' }).click();
+        await page.locator('#industryPracticalFeedback button').waitFor({ state: 'visible' });
+        const restoredPractical = await page.evaluate(() => ({
+          order: industryPracticalOrder,
+          index: industryPracticalIndex,
+          score: industryPracticalScore,
+          answered: industryPracticalAnswered,
+          selected: state.activePractice?.selected
+        }));
+        assert(JSON.stringify(restoredPractical.order) === JSON.stringify(checkpointBeforeReload.order),
+          'Practical examination randomized order changed after reload');
+        assert(restoredPractical.index === 0 && restoredPractical.score === 1 && restoredPractical.answered,
+          'Practical examination answered checkpoint did not restore its exact question and score');
+        assert(restoredPractical.selected === correctAnswer,
+          'Practical examination selected answer did not restore correctly');
+      }
       await page.locator('#industryPracticalFeedback button').click();
     }
     await page.getByText(new RegExp(`综合测验完成！答对 ${practicalTotal} / ${practicalTotal} 题`)).waitFor({ state: 'visible' });
