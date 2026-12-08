@@ -257,7 +257,7 @@ function assert(condition, message) {
     // Lesson 25 reports the learner's result by the individual N5/N4 tags, not only the overall score.
     await page.evaluate(() => {
       $('modalContent').innerHTML = renderFoundationLesson('n5-l25');
-      $('modal').classList.remove('hide');
+      showModal();
     });
     await page.locator('#modalContent #foundationPractice button').click();
     for (let i = 0; i < 10; i++) {
