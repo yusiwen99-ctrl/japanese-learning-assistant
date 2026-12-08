@@ -596,7 +596,7 @@ function answerMockQuestion(choice,restoring=false){
  if(!restoring)save();$('examChoices').querySelectorAll('button').forEach((b,i)=>{b.disabled=true;if(i===q.answer){b.style.border='2px solid #6f9b73';b.style.background='#e8f2e7';}else if(i===choice){b.style.border='2px solid #d18b76';b.style.background='#faece7';}});
  $('examFeedback').innerHTML='<div class="notice" style="margin-top:12px">'+(correct?'回答正确！':'回答错误。')+'<br>正确答案：'+q.choices[q.answer]+'<br>'+q.why+'</div><button class="btn" style="margin-top:10px" onclick="nextMockQuestion()">'+(examIndex===examQuestions.length-1?'查看成绩':'下一题')+'</button>';
 }
-function nextMockQuestion(){examIndex++;examAnswered=false;if(examIndex<examQuestions.length)storeActivePractice({module:'mockExam',index:examIndex,score:examScore,questions:examQuestions,answered:false,selected:null});renderMockQuestion();}
+function nextMockQuestion(){if(!examAnswered)return;examIndex++;examAnswered=false;if(examIndex<examQuestions.length)storeActivePractice({module:'mockExam',index:examIndex,score:examScore,questions:examQuestions,answered:false,selected:null});renderMockQuestion();}
 
 const INDUSTRY_SCENES=[
 {id:'arrival',title:'① 入厂与早会',emoji:'🌅',color:'#fff0d9',summary:'到岗问候、确认当天工作安排',lines:[['リーダー','おはようございます。今日もよろしくお願いします。','早上好。今天也请多关照。'],['あなた','おはようございます。よろしくお願いします。','早上好。请多关照。'],['リーダー','今日は包装ラインを担当してください。','今天请负责包装生产线。'],['あなた','はい、わかりました。','好的，我明白了。']],words:[['担当する','たんとうする','负责'],['包装ライン','ほうそうライン','包装生产线'],['よろしくお願いします','よろしくおねがいします','请多关照']]},
