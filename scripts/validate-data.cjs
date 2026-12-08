@@ -417,6 +417,50 @@ assert(onceMerged.timer.active === false && onceMerged.timer.startedAt === null,
 const mapCurrent={wrong:{'n5-q1':{mistakes:2,reviewed:false},'n5-q2':{mistakes:1}},courseWrong:{'lesson-8-q1':{answer:'A'}},courseResults:{n5:{score:10,total:15}},lessonStatus:{lesson8:'in-progress'},industryKnowledgeSessionId:'session-old'};const mapBackup={wrong:{'n5-q1':{mistakes:3,reviewed:true},'n5-q3':{mistakes:1}},courseWrong:{'lesson-9-q2':{answer:'B'}},courseResults:{n5:{score:12,total:15}},lessonStatus:{lesson8:'completed'},industryKnowledgeSessionId:'session-new'};const mapMerged=mergeBackupState(mapCurrent,mapBackup);assert(mapMerged.wrong['n5-q2'].mistakes===1&&mapMerged.wrong['n5-q3'].mistakes===1&&mapMerged.wrong['n5-q1'].mistakes===3,'Merging wrong-answer maps must preserve unrelated entries and apply backup values to matching keys');assert(mapMerged.courseWrong['lesson-8-q1']&&mapMerged.courseWrong['lesson-9-q2'],'Merging course wrong-answer maps must retain records from both devices');assert(mapMerged.courseResults.n5.score===12&&mapMerged.lessonStatus.lesson8==='completed'&&mapMerged.industryKnowledgeSessionId==='session-new','Backup conflict policy must apply incoming values to matching settings and result keys');const mergeWithoutIncomingMaps=mergeBackupState(mapCurrent,{});assert(JSON.stringify(mergeWithoutIncomingMaps.wrong)===JSON.stringify(mapCurrent.wrong)&&JSON.stringify(mergeWithoutIncomingMaps.courseWrong)===JSON.stringify(mapCurrent.courseWrong),'Missing backup maps must not erase current learning history');
 const freshTarget = mergeBackupState({}, portableBackup);
 assert(freshTarget.known.length === 2 && freshTarget.sessions.length === 1 && freshTarget.activePractice.index === 1, 'A fresh browser could not restore a portable backup');
+
+// A -> B -> A must remain stable; the last imported copy may update matching records,
+// but it must not create duplicate vocabulary, sessions, or wrong-answer history.
+const backupA = {
+  known: ['w1', 'w2'],
+  sessions: [{ id: 'session-A', score: 6, label: 'A' }],
+  industryWrong: [{ id: 'wrong-A', module: 'industryQuiz', question: 'QA', selected: 'x', answer: 'y', reviewed: true }]
+};
+const backupB = {
+  known: ['w2', 'w3'],
+  sessions: [{ id: 'session-B', score: 7, label: 'B' }],
+  industryWrong: [{ id: 'wrong-B', module: 'industryQuiz', question: 'QB', selected: 'x', answer: 'y', reviewed: false }]
+};
+const afterA = mergeBackupState({}, backupA);
+const afterAB = mergeBackupState(afterA, backupB);
+const afterABA = mergeBackupState(afterAB, backupA);
+assert(afterAB.known.length === 3 && afterABA.known.length === 3, 'A -> B -> A duplicated mastered vocabulary');
+assert(afterAB.sessions.length === 2 && afterABA.sessions.length === 2, 'A -> B -> A duplicated identified exam sessions');
+assert(afterAB.industryWrong.length === 2 && afterABA.industryWrong.length === 2, 'A -> B -> A duplicated wrong-answer history');
+assert(afterABA.industryWrong.find(x => x.id === 'wrong-A').reviewed === true, 'A -> B -> A lost a reviewed flag');
+
+// Explicitly define the conflict policy for matching IDs: the last imported record
+// supplies ordinary fields, while reviewed=true is monotonic and cannot be undone.
+const sameIdA = { sessions: [{ id: 'same-session', score: 5, note: 'from A' }] };
+const sameIdB = { sessions: [{ id: 'same-session', score: 9, note: 'from B' }] };
+const aThenB = mergeBackupState(mergeBackupState({}, sameIdA), sameIdB);
+const bThenA = mergeBackupState(mergeBackupState({}, sameIdB), sameIdA);
+assert(aThenB.sessions.length === 1 && aThenB.sessions[0].score === 9, 'A then B must apply B to a matching session ID');
+assert(bThenA.sessions.length === 1 && bThenA.sessions[0].score === 5, 'B then A must apply A to a matching session ID');
+const reviewedThenUnreviewed = mergeBackupState(
+  { industryWrong: [{ id: 'review-state', module: 'industryQuiz', question: 'Q', selected: 'x', answer: 'y', reviewed: true }] },
+  { industryWrong: [{ id: 'review-state', module: 'industryQuiz', question: 'Q updated', selected: 'x', answer: 'y', reviewed: false }] }
+);
+assert(reviewedThenUnreviewed.industryWrong[0].question === 'Q updated' && reviewedThenUnreviewed.industryWrong[0].reviewed === true, 'Incoming record details should update without reverting a completed review');
+
+// A newer portable backup must replace older in-progress practice; equal timestamps
+// use the incoming backup as the deterministic tie-breaker.
+const olderPractice = { activePractice: { module: 'mockExam', index: 1, score: 0, answered: false, selected: null, updatedAt: '2026-12-08T08:00:00.000Z' } };
+const newerPractice = { activePractice: { module: 'mockExam', index: 6, score: 4, answered: false, selected: null, updatedAt: '2026-12-08T11:00:00.000Z' } };
+assert(mergeBackupState(olderPractice, newerPractice).activePractice.index === 6, 'A newer backup must restore the newer in-progress practice');
+const equalTimePractice = { activePractice: { module: 'mockExam', index: 3, score: 2, answered: false, selected: null, updatedAt: '2026-12-08T08:00:00.000Z' } };
+assert(mergeBackupState(olderPractice, equalTimePractice).activePractice.index === 3, 'Equal practice timestamps must use the incoming backup as tie-breaker');
+const invalidTimePractice = { activePractice: { module: 'mockExam', index: 2, score: 1, answered: false, selected: null, updatedAt: 'not-a-date' } };
+assert(mergeBackupState(olderPractice, invalidTimePractice).activePractice.index === 1, 'An invalid incoming timestamp must not overwrite a valid current practice timestamp');
 console.log('Validated backup merge behavior: repeat import is idempotent, reviewed flags persist, newer practice is protected, and fresh-browser restore works.');
 assert(html.includes('id="resumePracticeNotice"'), 'Homepage resume-practice notice is missing');
 assert(html.includes('id="storageNotice"') && html.includes('function showStorageNotice(message)'), 'Visible local-storage failure notice is missing');
