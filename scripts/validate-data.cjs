@@ -307,7 +307,13 @@ for (const marker of [
   'answerIndustrySafety(state.activePractice.selected,true)',
   'resumeIndustryRoleplay()',
   'nextIndustryRoleplay()',
+  'answerIndustryListening(state.activePractice.selected,true)',
   'answerIndustryRoleplay(p.selected,true)',
+  'answerIndustrySafety(state.activePractice.selected,true)',
+  'answerIndustryQuestion(state.activePractice.selected,true)',
+  'answerIndustryPractical(state.activePractice.selected,true)',
+  'answerIndustryKnowledge(state.activePractice.selected,true)',
+  'answerIndustryLanguageSafety(state.activePractice.selected,true)',
   'nextIndustryListening()',
   'answerIndustryListening(state.activePractice.selected,true)'
   , 'else if(state.activePractice){renderResumePracticeNotice();}'
