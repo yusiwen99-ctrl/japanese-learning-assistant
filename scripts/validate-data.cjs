@@ -405,7 +405,7 @@ const stripLeadingBom=vm.runInNewContext('(text)=>String(text||"").replace(/^\\u
 assert(stripLeadingBom("\uFEFF{\"state\":{}}")==="{\"state\":{}}", 'A UTF-8 BOM must be removed before JSON parsing');
 assert(html.includes("return {...data,schemaVersion:'1.3.0',state:migratedState}"), 'Legacy backups must be normalized to the current schema and pause timers');
 assert(html.includes('KotonohaStorage.setItem(KEY,JSON.stringify(merged));}catch(writeError)'), 'Backup must be persisted before replacing in-memory state');
-assert(html.indexOf('localStorage.setItem(KEY,JSON.stringify(merged));}catch(writeError)') < html.indexOf('state=merged;storageReadError=null'), 'Failed persistence must leave the current in-memory state unchanged');
+assert(html.indexOf('KotonohaStorage.setItem(KEY,JSON.stringify(merged));}catch(writeError)') < html.indexOf('state=merged;storageReadError=null'), 'Failed persistence must leave the current in-memory state unchanged');
 assert(html.includes('state=merged;storageReadError=null;const notice=$(\'storageNotice\');if(notice)notice.classList.add(\'hide\');renderLessons();renderWords();renderFlashcard();renderIndustryProgress();renderWrongReview();renderResumePracticeNotice();stats();'), 'Successful backup import must refresh course status, vocabulary, flashcards, industry progress, wrong review, resume notice, and statistics');
 // Validate every whitelisted backup field by its actual persisted data type.
 const validationStart=html.indexOf('function validateBackupState(incoming){');
@@ -689,7 +689,7 @@ assert(html.includes("throw Error('本机未完成练习记录损坏')") && html
 assert(html.includes('if(storageReadError){showStorageNotice('), 'Unreadable local storage must not be overwritten automatically');
 assert(html.includes('Safari 与 Chrome 的网站数据彼此独立'), 'Cross-browser backup migration guidance is missing');
 assert(html.includes('备份未能保存到浏览器，当前页面的学习数据未更改'), 'Backup import must not report success or mutate in-memory state when persistence fails');
-assert(html.includes('localStorage.setItem(KEY,JSON.stringify(merged));}catch(writeError)')&&html.includes('state=merged;storageReadError=null'), 'Explicit backup import must persist before adopting the restored state');
+assert(html.includes('KotonohaStorage.setItem(KEY,JSON.stringify(merged));}catch(writeError)')&&html.includes('state=merged;storageReadError=null'), 'Explicit backup import must persist before adopting the restored state');
 assert(html.includes("if(storageReadError){alert('本机原有学习记录无法读取"), 'Export must not create a misleading empty backup after storage read failure');
 assert(html.includes('NotReadableError') && html.includes('NotFoundError') && html.includes('OverconstrainedError'), 'Microphone failures need actionable device-specific guidance');
 assert(html.includes("'no-speech':'没有检测到清晰语音") && html.includes("'language-not-supported':'当前设备不支持日语语音识别"), 'Speech recognition errors need actionable guidance');
@@ -954,7 +954,7 @@ assert(html.includes('finally{finishImport();}'), 'All completed import paths, i
 const importStart = html.indexOf("$('import').onclick="); const importEnd = html.indexOf("\nrenderLessons();", importStart); const importHandler = html.slice(importStart, importEnd);
 assert(importHandler.indexOf('migrateBackupPayload(data);validateBackupState(backup.state);') >= 0, 'Backup import must migrate and validate the entire payload before merging');
 assert(importHandler.indexOf('const merged=mergeBackupState(state,backup.state);') < importHandler.indexOf('KotonohaStorage.setItem(KEY,JSON.stringify(merged));'), 'Backup merge must be prepared before writing');
-assert(importHandler.indexOf('localStorage.setItem(KEY,JSON.stringify(merged));') < importHandler.indexOf('state=merged;'), 'In-memory learning state must change only after storage write succeeds');
+assert(importHandler.indexOf('KotonohaStorage.setItem(KEY,JSON.stringify(merged));') < importHandler.indexOf('state=merged;'), 'In-memory learning state must change only after storage write succeeds');
 assert(importHandler.includes('catch(writeError)') && importHandler.includes('当前页面的学习数据未更改'), 'Failed backup writes must preserve the current in-memory learning state');
 
 // A corrupt resumable exercise must be isolated: only the active-practice pointer is cleared.
