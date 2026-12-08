@@ -340,6 +340,8 @@ for (const marker of ["<meta name=\"viewport\" content=\"width=device-width,init
 // Backup export/import contract checks: preserve portable data, validate source/version, and never resume a running timer.
 assert(html.includes('function migrateBackupPayload(data)'), 'Backup imports must pass through an explicit version migration step');
 assert(html.includes("const sourceVersion=data.schemaVersion||'1.0.0'"), 'Versionless legacy backups must be treated as schema 1.0.0');
+assert(html.includes("const allowedKeys=['known','wrong','sessions'"), 'Backup migration must enforce the supported state-key whitelist');
+assert(html.includes("replace(/^\\\\uFEFF/,'')"), 'Backup import must tolerate a UTF-8 BOM');
 assert(html.includes("return {...data,schemaVersion:'1.1.0',state:migratedState}"), 'Legacy backups must be normalized to the current schema and pause timers');
 assert(html.includes('localStorage.setItem(KEY,JSON.stringify(merged));}catch(writeError)'), 'Backup must be persisted before replacing in-memory state');
 assert(html.indexOf('localStorage.setItem(KEY,JSON.stringify(merged));}catch(writeError)') < html.indexOf('state=merged;storageReadError=null'), 'Failed persistence must leave the current in-memory state unchanged');
@@ -353,6 +355,7 @@ assert(migrateBackupPayload({schemaVersion:'1.0.0',state:{known:[]}}).schemaVers
 assert(migrateBackupPayload({schemaVersion:'1.1.0',state:{known:[]}}).schemaVersion==='1.1.0', 'Schema 1.1.0 backup was not accepted');
 let rejectedUnknownVersion=false;try{migrateBackupPayload({schemaVersion:'9.9.9',state:{}});}catch(e){rejectedUnknownVersion=e.message==='备份版本暂不兼容';}assert(rejectedUnknownVersion, 'Unknown backup schema must be rejected');
 let rejectedForeignApp=false;try{migrateBackupPayload({app:'another-app',state:{}});}catch(e){rejectedForeignApp=e.message==='备份来源不匹配';}assert(rejectedForeignApp, 'Foreign application backup must be rejected');
+let rejectedUnknownField=false;try{migrateBackupPayload({schemaVersion:'1.1.0',state:{unexpectedInjectedField:true}});}catch(e){rejectedUnknownField=e.message.includes('不支持的数据字段');}assert(rejectedUnknownField, 'Unknown state fields must be rejected');
 for (const marker of ["schemaVersion:'1.1.0'","app:'japanese-learning-assistant'","state:{...state,timer:{...(state.timer||{}),active:false,startedAt:null}}","a.download='言和_KOTONOHA_学习记录备份-'+today()+'.json'","if(f.size>10*1024*1024)","reader.onerror=()=>alert('文件读取失败，请重新选择备份文件。')","if(data.app&&data.app!=='japanese-learning-assistant'&&data.app!=='日语学习助手')","const sourceVersion=data.schemaVersion||'1.0.0'","validateBackupState(backup.state)","const merged=mergeBackupState(state,backup.state)","merged.timer={...(merged.timer||{}),active:false,startedAt:null,lastActivity:0}"]) {
   assert(html.includes(marker), 'Missing backup import/export safeguard: ' + marker);
 }
