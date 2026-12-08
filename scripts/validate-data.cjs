@@ -279,7 +279,7 @@ for (const marker of [
   'resumeIndustryPracticalExam()',
   'nextIndustryPracticalQuestion()',
   'answerIndustryPractical(state.activePractice.selected,true)',
-  'order:industryPracticalOrder.slice()'
+  'order:industryPracticalOrder.slice()',
   'resumeIndustryQuiz()',
   'nextIndustryQuizQuestion()',
   'answerIndustryQuestion(state.activePractice.selected,true)',
