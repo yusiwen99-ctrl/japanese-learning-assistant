@@ -174,6 +174,15 @@ const foundationEntries = [...foundationSource.matchAll(/'(n5-l\d+)':\{title:/g)
 const expectedFoundationIds = curriculum.map(item => item.id).filter(id => id !== 'n5-l08' && id !== 'n5-l09').sort();
 const actualFoundationIds = foundationEntries.map(match => match[1]).sort();
 assert(JSON.stringify(actualFoundationIds) === JSON.stringify(expectedFoundationIds), 'Foundation lesson content IDs do not cover the expected 23 N5 lessons');
+const lesson25Start=foundationSource.indexOf("'n5-l25':{title:");
+const lesson25End=foundationSource.indexOf("\n}};",lesson25Start);
+assert(lesson25Start>=0&&lesson25End>lesson25Start,'Lesson 25 review bank is missing or malformed');
+const lesson25Source=foundationSource.slice(lesson25Start,lesson25End);
+const lesson25Tags=[...lesson25Source.matchAll(/,\s*'(N5|N4|review)'\]/g)].map(match=>match[1]);
+assert(lesson25Tags.length===10,'Every Lesson 25 question must have an individual levelTag');
+assert(JSON.stringify(lesson25Tags)===JSON.stringify(['N5','N5','N5','N5','N4','N5','N5','N5','N4','N4']),'Lesson 25 question-level classifications changed unexpectedly');
+assert(html.includes('levelBreakdown')&&html.includes('分级表现：'),'Foundation test results must report N5/N4 performance separately');
+
 for (let i = 0; i < foundationEntries.length; i++) {
   const start = foundationEntries[i].index;
   const end = i + 1 < foundationEntries.length ? foundationEntries[i + 1].index : foundationSource.length;

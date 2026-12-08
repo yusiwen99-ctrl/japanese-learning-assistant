@@ -371,31 +371,31 @@ questions:[
 ['二、动词活用','ます形／ない形／て形／た形／辞书形','先判断动词类别，再按类别变化。五段、一段和不规则动词的变化规则不同。','食べる → 食べます → 食べない → 食べて → 食べた','書く → 書きます → 書かない → 書いて → 書いた'],
 ['三、综合阅读','理解原因、时间、愿望、许可、经历与计划','读句子时先找谓语，再确认助词、活用和前后逻辑。','日本語が好きですから、毎日勉強しています。｜因为喜欢日语，所以每天都在学习。','来年、日本へ行くつもりです。｜我打算明年去日本。']],
 questions:[
-['「私は学生（　）。」',['です','ます','あります','います'],0,'名词判断句使用「です」。'],
-['“我在图书馆学习。”地点助词应选？',['に','で','を','の'],1,'动作发生的场所使用「で」。'],
-['「食べる」的ない形是哪一个？',['食べない','食べらない','食べりない','食べてない'],0,'一段动词去掉る加ない：食べない。'],
-['“请不要拍照。”正确表达是？',['写真を撮ってください。','写真を撮らないでください。','写真を撮ってもいいです。','写真を撮りました。'],1,'禁止请求用「ない形 + でください」。'],
-['「日本へ行ったことがあります」表示什么？',['打算去日本','正在去日本','曾经去过日本','必须去日本'],2,'「た形 + ことがあります」表示过去经历。'],
-['“我想要水。”正确表达是？',['水をほしいです。','水がほしいです。','水にほしいです。','水でほしいです。'],1,'想要某物时，名词通常用「が」。'],
-['「雨が降りますから、出かけません」中原因是哪一部分？',['出かけません','雨が降ります','两个部分都是结果','没有原因'],1,'「から」前面说明原因，后面说明结果。'],
-['「もう宿題をしました」是什么意思？',['还没做作业','已经做了作业','不必做作业','请做作业'],1,'「もう + ました」表示已经完成。'],
-['“我打算明天学习。”正确表达是？',['明日勉強するつもりです。','明日勉強してつもりです。','明日勉強しますつもりです。','明日勉強しないつもりでした。'],0,'「つもりです」前面接动词辞书形。'],
-['「友達は私に本をくれました」表示什么？',['我送书给朋友','朋友送书给我','我从朋友那里借书','朋友向我借书'],1,'「くれました」表示别人把东西给说话人或说话人一方。']]
+['「私は学生（　）。」',['です','ます','あります','います'],0,'名词判断句使用「です」。','N5'],
+['“我在图书馆学习。”地点助词应选？',['に','で','を','の'],1,'动作发生的场所使用「で」。','N5'],
+['「食べる」的ない形是哪一个？',['食べない','食べらない','食べりない','食べてない'],0,'一段动词去掉る加ない：食べない。','N5'],
+['“请不要拍照。”正确表达是？',['写真を撮ってください。','写真を撮らないでください。','写真を撮ってもいいです。','写真を撮りました。'],1,'禁止请求用「ない形 + でください」。','N5'],
+['「日本へ行ったことがあります」表示什么？',['打算去日本','正在去日本','曾经去过日本','必须去日本'],2,'「た形 + ことがあります」表示过去经历。','N4'],
+['“我想要水。”正确表达是？',['水をほしいです。','水がほしいです。','水にほしいです。','水でほしいです。'],1,'想要某物时，名词通常用「が」。','N5'],
+['「雨が降りますから、出かけません」中原因是哪一部分？',['出かけません','雨が降ります','两个部分都是结果','没有原因'],1,'「から」前面说明原因，后面说明结果。','N5'],
+['「もう宿題をしました」是什么意思？',['还没做作业','已经做了作业','不必做作业','请做作业'],1,'「もう + ました」表示已经完成。','N5'],
+['“我打算明天学习。”正确表达是？',['明日勉強するつもりです。','明日勉強してつもりです。','明日勉強しますつもりです。','明日勉強しないつもりでした。'],0,'「つもりです」前面接动词辞书形。','N4'],
+['「友達は私に本をくれました」表示什么？',['我送书给朋友','朋友送书给我','我从朋友那里借书','朋友向我借书'],1,'「くれました」表示别人把东西给说话人或说话人一方。','N4']]
 }};
-let foundationIndex=0,foundationScore=0,foundationAnswered=false,foundationCurrent='';
+let foundationIndex=0,foundationScore=0,foundationAnswered=false,foundationCurrent='',foundationLevelScores={};
 function speakFoundationExample(id,index){const d=FOUNDATION_LESSONS[id];if(d&&d.sections[index])speak(d.sections[index][3].split('｜')[0])}
 function renderFoundationLesson(id){
  const d=FOUNDATION_LESSONS[id];if(!d)return '';
  return '<div class="detail"><h2>'+d.title+'</h2><p>'+d.intro+'</p>'+d.sections.map((x,i)=>'<div class="lesson"><h3>'+x[0]+'</h3><p><b>'+x[1]+'</b></p><p>'+x[2]+'</p><p>'+x[3]+'</p><p>'+x[4]+'</p><button class="secondary" onclick="speakFoundationExample(\''+id+'\','+i+')">🔊 听第一条例句</button></div>').join('')+'<div class="notice">先阅读讲解和例句，再进行练习。答题前不显示提示；提交后会显示正确答案与原因。</div><h3>四、互动练习</h3><p class="sub">本课'+d.questions.length+'题，逐题作答。</p><div id="foundationPractice"><button class="btn" onclick="startFoundationPractice(\''+id+'\')">开始本课练习</button></div></div>';
 }
-function startFoundationPractice(id){foundationCurrent=id;foundationIndex=0;foundationScore=0;foundationAnswered=false;renderFoundationQuestion()}
+function startFoundationPractice(id){foundationCurrent=id;foundationIndex=0;foundationScore=0;foundationLevelScores={};foundationAnswered=false;renderFoundationQuestion()}
 function renderFoundationQuestion(){
  const host=$('foundationPractice'),d=FOUNDATION_LESSONS[foundationCurrent];if(!host||!d)return;
- if(foundationIndex>=d.questions.length){const pct=Math.round(foundationScore/d.questions.length*100);state.courseResults[foundationCurrent]={score:foundationScore,total:d.questions.length,percentage:pct,completedAt:new Date().toISOString()};if(!completeLessonAndUnlockNext(foundationCurrent)){renderPracticeSaveRetry(host,'renderFoundationQuestion');return;}host.innerHTML='<div class="notice">本课练习完成！答对 '+foundationScore+' / '+d.questions.length+' 题，正确率 '+pct+'%。'+(pct===100?'全部答对！':pct>=60?'基础理解基本正确，建议复习错题。':'建议重新阅读讲解，再练习一次。')+'</div><button class="btn" onclick="startFoundationPractice(\''+foundationCurrent+'\')">重新练习</button>';return}
+ if(foundationIndex>=d.questions.length){const pct=Math.round(foundationScore/d.questions.length*100),levelCounts={};d.questions.forEach(q=>{const level=q[4]||'review';levelCounts[level]=(levelCounts[level]||0)+1;});const levelBreakdown={};Object.entries(levelCounts).forEach(([level,total])=>{const correct=foundationLevelScores[level]||0;levelBreakdown[level]={correct,total,percentage:Math.round(correct/total*100)};});const levelSummary=Object.entries(levelBreakdown).map(([level,result])=>level+' '+result.correct+'/'+result.total+'题（'+result.percentage+'%）').join('；');state.courseResults[foundationCurrent]={score:foundationScore,total:d.questions.length,percentage:pct,levelBreakdown,completedAt:new Date().toISOString()};if(!completeLessonAndUnlockNext(foundationCurrent)){renderPracticeSaveRetry(host,'renderFoundationQuestion');return;}host.innerHTML='<div class="notice">本课练习完成！答对 '+foundationScore+' / '+d.questions.length+' 题，正确率 '+pct+'%。<br>分级表现：'+levelSummary+'<br>'+(pct===100?'全部答对！':pct>=60?'基础理解基本正确，建议复习错题。':'建议重新阅读讲解，再练习一次。')+'</div><button class="btn" onclick="startFoundationPractice(\''+foundationCurrent+'\')">重新练习</button>';return}
  const q=d.questions[foundationIndex];host.innerHTML='<div class="lesson"><p>第 '+(foundationIndex+1)+' / '+d.questions.length+' 题</p><b>'+q[0]+'</b><div id="foundationChoices" style="display:grid;gap:8px;margin-top:12px">'+q[1].map((c,i)=>'<button class="secondary" style="text-align:left;white-space:normal" onclick="answerFoundation('+i+')">'+String.fromCharCode(65+i)+'. '+c+'</button>').join('')+'</div><div id="foundationFeedback"></div></div>';
 }
 function answerFoundation(choice){
- if(foundationAnswered)return;const q=FOUNDATION_LESSONS[foundationCurrent].questions[foundationIndex];foundationAnswered=true;const correct=choice===q[2];if(correct)foundationScore++;const wrongKey=foundationCurrent+'-q'+foundationIndex;if(correct){clearCourseWrong(wrongKey)}else{delete state.courseWrongTombstones?.[wrongKey];state.courseWrong[wrongKey]={lessonId:foundationCurrent,question:q[0],selected:q[1][choice],answer:q[1][q[2]],why:q[3],updatedAt:new Date().toISOString()}}save();
+ if(foundationAnswered)return;const q=FOUNDATION_LESSONS[foundationCurrent].questions[foundationIndex];foundationAnswered=true;const correct=choice===q[2],level=q[4]||'review';if(correct){foundationScore++;foundationLevelScores[level]=(foundationLevelScores[level]||0)+1;}const wrongKey=foundationCurrent+'-q'+foundationIndex;if(correct){clearCourseWrong(wrongKey)}else{delete state.courseWrongTombstones?.[wrongKey];state.courseWrong[wrongKey]={lessonId:foundationCurrent,question:q[0],selected:q[1][choice],answer:q[1][q[2]],why:q[3],updatedAt:new Date().toISOString()}}save();
  const buttons=$('foundationChoices').querySelectorAll('button');buttons.forEach((b,i)=>{b.disabled=true;if(i===q[2]){b.style.border='2px solid #6f9b73';b.style.background='#e8f2e7'}else if(i===choice){b.style.border='2px solid #d18b76';b.style.background='#faece7'}});
  $('foundationFeedback').innerHTML='<div class="notice" style="margin-top:12px">'+(correct?'回答正确！':'这题答错了。')+'<br>正确答案：'+String.fromCharCode(65+q[2])+'. '+q[1][q[2]]+'<br>'+q[3]+'</div><button class="btn" style="margin-top:10px" onclick="nextFoundationQuestion()">'+(foundationIndex===FOUNDATION_LESSONS[foundationCurrent].questions.length-1?'查看成绩':'下一题')+'</button>';
 }
