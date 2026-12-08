@@ -15,13 +15,16 @@ const curriculum = JSON.parse(fs.readFileSync('curriculum_n5.json', 'utf8'));
 const markup = fs.readFileSync('index.html', 'utf8');
 const appJs = fs.readFileSync('assets/app.js', 'utf8');
 const storageJs = fs.readFileSync('assets/storage.js', 'utf8');
+const backupJs = fs.readFileSync('assets/backup.js', 'utf8');
 const appCss = fs.readFileSync('assets/app.css', 'utf8');
-const html = markup + '\n' + storageJs + '\n' + appJs + '\n' + appCss;
+const html = markup + '\n' + storageJs + '\n' + backupJs + '\n' + appJs + '\n' + appCss;
 
 assert(Array.isArray(vocabulary), 'vocabulary.json must contain an array');
 assert(Array.isArray(curriculum), 'curriculum_n5.json must contain an array');
 
-assert(markup.includes('<script src="./assets/storage.js"></script><script src="./assets/app.js"></script>'), 'Storage adapter must load before the classic application script');
+assert(markup.includes('<script src="./assets/storage.js"></script><script src="./assets/backup.js"></script><script src="./assets/app.js"></script>'), 'Storage and backup services must load before the classic application script');
+assert(backupJs.includes('function migrateBackupPayload(data)') && backupJs.includes('function mergeBackupState(current,incoming)'), 'Backup migration and merge policies must live in the extracted backup service');
+assert(!appJs.includes('function migrateBackupPayload(data)') && !appJs.includes('function mergeBackupState(current,incoming)'), 'Application code must not duplicate the extracted backup service');
 assert(appJs.includes('KotonohaStorage.getItem(KEY)') && appJs.includes('KotonohaStorage.setItem(KEY,JSON.stringify(state))'), 'Startup reads and ordinary saves must use the shared storage adapter');
 assert(!appJs.includes('localStorage.getItem(KEY)') && !appJs.includes('localStorage.setItem(KEY,'), 'Application persistence must not bypass the storage adapter');
 const adapterContext={window:{localStorage:{values:new Map([['jpStudyApp_v1','legacy']]),getItem(key){return this.values.has(key)?this.values.get(key):null;},setItem(key,value){this.values.set(key,String(value));}}}};
@@ -450,7 +453,7 @@ assert(html.includes("const latest=incomingIsNewer?item:previous;const combined=
 
 assert(html.includes("(!Number.isFinite(incomingTime)||currentTime>incomingTime)"), 'Backup merge must preserve newer in-progress practice when an older backup has no timestamp');
 const sessionIdStart=html.indexOf('function createSessionId(){');
-const sessionIdEnd=html.indexOf('function mergeBackupState(',sessionIdStart);
+const sessionIdEnd=html.indexOf('}',sessionIdStart)+1;
 assert(sessionIdStart>=0&&sessionIdEnd>sessionIdStart,'Unique practice session ID helper is missing');
 const sessionIdContext={Date,Math};
 vm.runInNewContext(html.slice(sessionIdStart,sessionIdEnd),sessionIdContext);
@@ -483,7 +486,7 @@ assert(localExtensionRoundTrip.futureLearnerFeature.notes[0]==='keep-me', 'Unkno
 // Backup imports deliberately reject unknown keys instead of silently dropping fields.
 // This is safer than partial restoration: the original backup remains untouched and the UI can report incompatibility.
 const migrationContractStart=html.indexOf('function migrateBackupPayload(data){');
-const migrationContractEnd=html.indexOf('function clearCourseWrong(',migrationContractStart);
+const migrationContractEnd=html.indexOf("return {...data,schemaVersion:'1.3.0',state:migratedState};}",migrationContractStart)+60;
 const migrationContractContext={Error};
 vm.runInNewContext(html.slice(migrationContractStart,migrationContractEnd),migrationContractContext);
 let unknownBackupFieldRejected=false;
@@ -502,7 +505,7 @@ assert(mergeBackupState(extensionMerge,{known:['v2']}).anotherFutureField[0]==='
 
 // Verify legacy backup migrations preserve data while normalizing timer state.
 const migrationFnStart=html.indexOf('function migrateBackupPayload(data){');
-const migrationFnEnd=html.indexOf('function clearCourseWrong(',migrationFnStart);
+const migrationFnEnd=html.indexOf("return {...data,schemaVersion:'1.3.0',state:migratedState};}",migrationFnStart)+60;
 const migrationContext={Error};
 vm.runInNewContext(html.slice(migrationFnStart,migrationFnEnd),migrationContext);
 for(const version of ['1.0.0','1.1.0','1.2.0','1.3.0']){
@@ -840,7 +843,7 @@ for(const [module,collection] of Object.entries(atomicCompletionCollections)){
 // Every completed practice result collection must survive backup migration, validation,
 // and cross-browser merge. This keeps the nine completion handlers and backup schema in sync.
 const completionCollections=[...new Set(Object.values(atomicCompletionCollections))];
-const migrationSource=html.slice(html.indexOf('function migrateBackupPayload(data){'),html.indexOf('function clearCourseWrong('));
+const migrationSource=html.slice(html.indexOf('function migrateBackupPayload(data){'),html.indexOf("return {...data,schemaVersion:'1.3.0',state:migratedState};}")+ 60);
 const migrationKeys=migrationSource.match(/const allowedKeys=\[([^\]]+)\]/)?.[1]||'';
 const resultCollectionValidationStart=html.indexOf('function validateBackupState(incoming){');
 const resultCollectionValidationEnd=html.indexOf('return true;}',resultCollectionValidationStart);
