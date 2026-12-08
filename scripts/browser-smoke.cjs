@@ -1160,8 +1160,8 @@ function assert(condition, message) {
     await readFailureContext.close();
 
     // Storage write exceptions must surface a warning without changing the stored bytes.
-    const writeFailureContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
-    await writeFailureContext.addInitScript(() => {
+    const storageSetDeniedContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    await storageSetDeniedContext.addInitScript(() => {
       const key = 'jpStudyApp_v1';
       const originalGetItem = Storage.prototype.getItem;
       const originalSetItem = Storage.prototype.setItem;
@@ -1176,21 +1176,21 @@ function assert(condition, message) {
         return originalSetItem.call(this, requestedKey, value);
       };
     });
-    const writeFailurePage = await writeFailureContext.newPage();
+    const storageSetDeniedPage = await storageSetDeniedContext.newPage();
     const writeFailureErrors = [];
-    writeFailurePage.on('pageerror', error => writeFailureErrors.push(error.message));
-    await writeFailurePage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
-    await writeFailurePage.locator('.tabs button[data-page="vocab"]').click();
-    await writeFailurePage.locator('#flashcardKnown').click();
-    await writeFailurePage.locator('#storageNotice').waitFor({ state: 'visible' });
-    assert((await writeFailurePage.locator('#storageNotice').innerText()).includes('暂时无法保存'),
+    storageSetDeniedPage.on('pageerror', error => writeFailureErrors.push(error.message));
+    await storageSetDeniedPage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
+    await storageSetDeniedPage.locator('.tabs button[data-page="vocab"]').click();
+    await storageSetDeniedPage.locator('#flashcardKnown').click();
+    await storageSetDeniedPage.locator('#storageNotice').waitFor({ state: 'visible' });
+    assert((await storageSetDeniedPage.locator('#storageNotice').innerText()).includes('暂时无法保存'),
       'A denied storage write did not show a recoverable save warning');
-    assert(await writeFailurePage.evaluate(() => window.__storageWriteAttempts) === 1,
+    assert(await storageSetDeniedPage.evaluate(() => window.__storageWriteAttempts) === 1,
       'The learner action did not exercise exactly one failed storage write');
-    assert(await writeFailurePage.evaluate(() => window.__readOriginalStorage()) === JSON.stringify({ known: [] }),
+    assert(await storageSetDeniedPage.evaluate(() => window.__readOriginalStorage()) === JSON.stringify({ known: [] }),
       'A denied storage write changed the original persisted learner data');
     assert(writeFailureErrors.length === 0, 'Storage write recovery caused browser runtime errors: ' + writeFailureErrors.join(' | '));
-    await writeFailureContext.close();
+    await storageSetDeniedContext.close();
 
     // Check for document-level horizontal overflow at common iPhone CSS widths.
     for (const width of [320, 375, 390, 430]) {
