@@ -91,6 +91,11 @@ button:disabled{opacity:.48;cursor:not-allowed;transform:none}
  .brand-tagline{max-width:84px}
 }
 
+/* Keep focused controls and bottom-sheet dialogs usable with the iOS dynamic viewport. */
+@media(max-width:560px){
+ .page .field,.page input,.page select,.page textarea{scroll-margin-bottom:calc(96px + env(safe-area-inset-bottom))}
+ #modal>.card{max-height:min(80dvh,calc(100dvh - 24px));overscroll-behavior:contain}
+}
 /* Small-screen overflow and touch-target safeguards for iPhone layouts. */
 @media(max-width:560px){
  .app,.hero,.page,.page>.card,.page>.grid{min-width:0;max-width:100%}
