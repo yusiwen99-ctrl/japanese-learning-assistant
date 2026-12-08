@@ -115,3 +115,39 @@ These are hosted CI results, not physical-device results. iPhone Safari/Chrome, 
 ### Current decision
 
 Stage A is complete and CI-green at the recorded commit. The next implementation task is a persistence-compatibility review, not further mechanical asset splitting. No learner data or production deployment was modified by this audit update.
+
+## Persistence compatibility review — 2026-12-09
+
+This review is based on source inspection of `assets/app.js` and the behavioral/static contracts in `scripts/validate-data.cjs`. It does not claim physical-device validation.
+
+### Confirmed contracts
+
+- The storage key remains `jpStudyApp_v1`.
+- Startup overlays saved data onto defaults with `state={...state,...saved}`, retaining extension properties not known to the current build.
+- Normal saves serialize the complete in-memory `state` object.
+- Backup import migrates and validates the payload, prepares a merged state, writes that merged state to localStorage, and only then swaps the in-memory `state`. A failed import write therefore leaves the current in-memory state unchanged.
+- Practice completion uses a transaction-like helper: it appends the result and clears the active checkpoint, then restores both in-memory values if `save()` reports failure.
+- Merge behavior has substantial existing regression coverage for legacy schema migration, timestamp conflicts, tombstones, duplicate attempts, reviewed wrong answers, and resumable practice checkpoints.
+- The importer intentionally rejects state keys outside its explicit allowlist rather than silently discarding them.
+
+### Compatibility risks to resolve before extraction
+
+1. **Forward-added local fields versus backup allowlist.** Startup and ordinary saves preserve unknown local fields, and export serializes the full state. However, the backup migration allowlist rejects fields it does not recognize. If a later application version adds a persisted field and an older version opens that data and exports it, that older version may produce a backup that its own importer rejects. This is a forward-compatibility risk, not evidence that current known-schema backups are broken. Before changing the policy, define a versioned rule for extension fields, unsafe property names, and validation of unknown values; do not simply remove the allowlist.
+2. **General save failure semantics.** `save()` reports a failed localStorage write but does not generically roll back every preceding in-memory mutation. The practice-completion helper and backup-import handler provide explicit rollback/order guarantees for their own transactions. Each other write path must be reviewed before moving persistence behind a service facade.
+3. **Startup recovery side effects.** State normalization and active-practice validation occur during initialization, and recovery may save a corrected checkpoint. A storage-service extraction must preserve the current no-overwrite behavior when initial storage parsing fails.
+
+### Stage C entry criteria
+
+- Add behavioral tests for startup with a valid legacy record, malformed storage JSON, unavailable/throwing storage reads, and throwing writes.
+- Add an explicit compatibility decision and fixtures for an exported payload containing a future extension field; preserve current rejection behavior until the migration policy is deliberately changed.
+- Exercise failed-write behavior for both transactional practice completion and backup import, asserting that the original in-memory state and persisted value remain unchanged where promised.
+- Only after those contracts are tested, extract the smallest storage adapter boundary. Keep the classic-script global interface, `jpStudyApp_v1`, serialized field names, lesson/question/session IDs, and existing UI callbacks unchanged.
+
+### Latest hosted CI evidence
+
+At branch head `eb4c256dddd7cb3f0869d9f628d55d59523ccc3b`:
+
+- JavaScript syntax and data validation run `48112063598`: success.
+- Playwright Chromium browser smoke run `48112063534`: success.
+
+These are hosted CI results only. iPhone Safari/Chrome, microphone permissions, and lock-screen/background behavior remain unverified on physical devices. This review changed no runtime code and no learner data.
