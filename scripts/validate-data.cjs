@@ -341,6 +341,11 @@ assert(html.includes('id="resumePracticeNotice"'), 'Homepage resume-practice not
 assert(html.includes('id="storageNotice"') && html.includes('function showStorageNotice(message)'), 'Visible local-storage failure notice is missing');
 assert(html.includes('if(storageReadError){showStorageNotice('), 'Unreadable local storage must not be overwritten automatically');
 assert(html.includes('Safari 与 Chrome 的网站数据彼此独立'), 'Cross-browser backup migration guidance is missing');
+assert(html.includes('备份数据已载入当前页面，但尚未保存到浏览器'), 'Backup import must not report success when persistence fails');
+assert(html.includes('localStorage.setItem(KEY,JSON.stringify(state));storageReadError=null'), 'Explicit backup import must recover unreadable local storage');
+assert(html.includes("if(storageReadError){alert('本机原有学习记录无法读取"), 'Export must not create a misleading empty backup after storage read failure');
+assert(html.includes('NotReadableError') && html.includes('NotFoundError') && html.includes('OverconstrainedError'), 'Microphone failures need actionable device-specific guidance');
+assert(html.includes("'no-speech':'没有检测到清晰语音") && html.includes("'language-not-supported':'当前设备不支持日语语音识别"), 'Speech recognition errors need actionable guidance');
 assert(html.includes("'industryRoleplay'"), 'Roleplay resume module is missing from homepage recovery');
 assert(html.includes("'industrySafety'"), 'Food safety resume module is missing from homepage recovery');
 assert(html.includes("'industryQuiz'"), 'Industry quiz resume module is missing from homepage recovery');
