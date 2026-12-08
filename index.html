@@ -113,6 +113,7 @@ let activePage='home',ticker=null;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){console.warn('学习数据暂时无法写入本机存储：',e);}stats()}
 function storeActivePractice(snapshot){state.activePractice={...snapshot,updatedAt:new Date().toISOString()};save();renderResumePracticeNotice();}
 function clearActivePractice(module){if(!module||state.activePractice?.module===module){state.activePractice=null;save();renderResumePracticeNotice();}}
+function preparePracticeStart(module){const current=state.activePractice;if(current&&current.module!==module){const titles={mockExam:'N5模拟考试',basicListening:'N5基础听力',industryListening:'食品工厂主管指令听力',industryRoleplay:'食品工厂现场角色扮演',industrySafety:'卫生管理与食品安全情景考试',industryQuiz:'食品工厂基础小测',industryPractical:'食品工厂现场综合测验',industryKnowledge:'食品卫生与质量专业考核',industryLanguage:'日语词汇×食品安全配对'};const oldTitle=titles[current.module]||'当前练习';if(!confirm('你还有未完成的「'+oldTitle+'」。开始新的练习会替换这条未完成进度，历史成绩不会受影响。确定切换吗？'))return false;clearActivePractice();}return true;}
 function renderResumePracticeNotice(){const host=$('resumePracticeNotice');if(!host)return;const p=state.activePractice;if(!p||!['mockExam','basicListening','industryListening','industryRoleplay','industrySafety','industryQuiz','industryPractical','industryKnowledge','industryLanguage'].includes(p.module)){host.innerHTML='';return;}const titles={mockExam:'N5模拟考试',basicListening:'N5基础听力',industryListening:'食品工厂主管指令听力',industryRoleplay:'食品工厂现场角色扮演',industrySafety:'卫生管理与食品安全情景考试',industryQuiz:'食品工厂基础小测',industryPractical:'食品工厂现场综合测验',industryKnowledge:'食品卫生与质量专业考核',industryLanguage:'日语词汇×食品安全配对'};const pages={mockExam:'exam',basicListening:'listening',industryListening:'industry',industryRoleplay:'industry',industrySafety:'industry',industryQuiz:'industry',industryPractical:'industry',industryKnowledge:'industry',industryLanguage:'industry'};const title=titles[p.module],page=pages[p.module],actions={mockExam:'resumeMockExam()',basicListening:'resumeBasicListening()',industryListening:'resumeIndustryListening()',industryRoleplay:'resumeIndustryRoleplay()',industrySafety:'resumeIndustrySafetyExam()',industryQuiz:'resumeIndustryQuiz()',industryPractical:'resumeIndustryPracticalExam()',industryKnowledge:'resumeIndustryKnowledgeExam()',industryLanguage:'resumeIndustryLanguageSafety()'},progress=p.answered?'第 '+(p.index+1)+' 题已作答':'准备回答第 '+(p.index+1)+' 题';host.innerHTML='<div class="banner"><b>继续上次未完成的练习</b><p class="sub">'+title+' · '+progress+'（进度保存在本机）</p><button class="btn" onclick="'+actions[p.module]+'">继续练习 →</button><button class="secondary" style="margin-left:8px" onclick="discardSavedPractice()">放弃本次</button></div>';}
 function discardSavedPractice(){if(!state.activePractice)return;if(!confirm('确定放弃这次未完成的练习吗？不会计入成绩。'))return;clearActivePractice();examActive=false;examAnswered=false;listenActive=false;listenAnswered=false;renderResumePracticeNotice();renderMockQuestionHomeIfIdle();renderListeningHome();}
 function renderMockQuestionHomeIfIdle(){if(state.activePractice?.module!=='mockExam'&&!examActive){$('examArea').innerHTML='<button class="btn" onclick="startMockExam()">开始考试</button>'; $('examProgress').textContent='尚未开始';}}
@@ -558,7 +559,7 @@ function playShadowRecording(){if(!shadowUrl){$('recordStatus').textContent='请
 
 
 let examQuestions=[],examIndex=0,examScore=0,examAnswered=false,examActive=false;
-function startMockExam(){
+function startMockExam(){if(!preparePracticeStart('mockExam'))return;
  const pool=[];Object.entries(FOUNDATION_LESSONS).filter(([lessonId])=>/^n5-l0[1-7]$/.test(lessonId)).forEach(([lessonId,lesson])=>(lesson.questions||[]).forEach((q,index)=>pool.push({lessonId,index,question:q[0],choices:q[1],answer:q[2],why:q[3]})));ADJ_QUESTIONS.forEach((q,index)=>pool.push({lessonId:'n5-l08',index,question:q.q,choices:q.choices,answer:q.a,why:q.why}));KARA_QUESTIONS.forEach((q,index)=>pool.push({lessonId:'n5-l09',index,question:q.q,choices:q.choices,answer:q.a,why:q.why}));
  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
  examQuestions=pool.slice(0,Math.min(15,pool.length));examIndex=0;examScore=0;examAnswered=false;examActive=true;storeActivePractice({module:'mockExam',index:examIndex,score:examScore,questions:examQuestions,answered:false,selected:null});renderMockQuestion();
@@ -604,7 +605,7 @@ const INDUSTRY_ROLEPLAY=[
 {scene:'没有听懂指示',manager:'わからないことはありますか。',meaning:'有不明白的地方吗？',q:'你希望主管再说明一次，怎么礼貌地说？',choices:['もう一度説明していただけますか。','早く帰ってください。','説明しません。'],a:0,answer:'もう一度説明していただけますか。',translation:'可以请您再说明一次吗？',why:'「～ていただけますか」是礼貌请求表达，适合向主管或前辈请教。'}
 ];
 let industryRoleIndex=0,industryRoleScore=0,industryRoleAnswered=false,industryRoleSaved=false;
-function startIndustryRoleplay(){clearActivePractice('industryRoleplay');industryRoleIndex=0;industryRoleScore=0;industryRoleAnswered=false;industryRoleSaved=false;storeActivePractice({module:'industryRoleplay',index:0,score:0,answered:false,selected:null});renderIndustryRoleplay();}
+function startIndustryRoleplay(){if(!preparePracticeStart('industryRoleplay'))return;clearActivePractice('industryRoleplay');industryRoleIndex=0;industryRoleScore=0;industryRoleAnswered=false;industryRoleSaved=false;storeActivePractice({module:'industryRoleplay',index:0,score:0,answered:false,selected:null});renderIndustryRoleplay();}
 function resumeIndustryRoleplay(){const p=state.activePractice;if(!p||p.module!=='industryRoleplay')return;industryRoleIndex=Math.max(0,Math.min(INDUSTRY_ROLEPLAY.length-1,Number.isInteger(p.index)?p.index:0));industryRoleScore=Math.max(0,Math.min(industryRoleIndex+(p.answered===true?1:0),Number.isInteger(p.score)?p.score:0));industryRoleAnswered=p.answered===true&&Number.isInteger(p.selected)&&p.selected>=0&&p.selected<INDUSTRY_ROLEPLAY[industryRoleIndex].choices.length;industryRoleSaved=false;go('industry');renderIndustryRoleplay();}
 function renderIndustryRoleplay(){
  const host=$('industryRoleplay');if(!host)return;
@@ -648,7 +649,7 @@ const INDUSTRY_LISTENING=[
 {audio:'作業が終わったら、記録をつけてください。',q:'工作结束后要做什么？',choices:['清点现金','填写记录','马上离开','关闭所有照明'],a:1,zh:'工作结束后，请做好记录。',why:'「～たら」在这里表示工作结束之后；「記録をつける」是填写/做好记录。'}
 ];
 let industryListenIndex=0,industryListenScore=0,industryListenAnswered=false,industryListenSaved=false;
-function startIndustryListening(){industryListenIndex=0;industryListenScore=0;industryListenAnswered=false;industryListenSaved=false;storeActivePractice({module:'industryListening',index:0,score:0,answered:false,selected:null});renderIndustryListening();}
+function startIndustryListening(){if(!preparePracticeStart('industryListening'))return;industryListenIndex=0;industryListenScore=0;industryListenAnswered=false;industryListenSaved=false;storeActivePractice({module:'industryListening',index:0,score:0,answered:false,selected:null});renderIndustryListening();}
 function renderIndustryListening(){
  const host=$('industryListening');if(!host)return;
  if(industryListenIndex>=INDUSTRY_LISTENING.length){if(industryListenSaved)return;industryListenSaved=true;clearActivePractice('industryListening');renderResumePracticeNotice();const pct=Math.round(industryListenScore/INDUSTRY_LISTENING.length*100);state.industryListeningSessions=state.industryListeningSessions||[];state.industryListeningSessions.push({date:today(),score:industryListenScore,total:INDUSTRY_LISTENING.length,percent:pct});save();host.innerHTML='<div class="notice">听力训练完成！答对 '+industryListenScore+' / '+INDUSTRY_LISTENING.length+' 题，正确率 '+pct+'%。建议把答错的指令再听一遍。</div><button class="btn" onclick="startIndustryListening()">重新练习</button>';return;}
@@ -680,7 +681,7 @@ const INDUSTRY_LANGUAGE_SAFETY=[
 {q:'「追跡（ついせき）」在食品质量管理中最接近什么含义？',c:['追踪、追溯','加热','消毒','混合'],a:0,why:'追跡是追踪。结合批次记录，可追查原料来源、加工信息和产品去向。',jp:'記録を使って製品の流れを追跡します。',zh:'使用记录追踪产品流向。'}
 ];
 let industryLangIndex=0,industryLangScore=0,industryLangAnswered=false,industryLangSaved=false;
-function startIndustryLanguageSafety(){clearActivePractice('industryLanguage');industryLangIndex=0;industryLangScore=0;industryLangAnswered=false;industryLangSaved=false;storeActivePractice({module:'industryLanguage',index:0,score:0,answered:false,selected:null});renderIndustryLanguageSafety();}
+function startIndustryLanguageSafety(){if(!preparePracticeStart('industryLanguage'))return;clearActivePractice('industryLanguage');industryLangIndex=0;industryLangScore=0;industryLangAnswered=false;industryLangSaved=false;storeActivePractice({module:'industryLanguage',index:0,score:0,answered:false,selected:null});renderIndustryLanguageSafety();}
 function resumeIndustryLanguageSafety(){const p=state.activePractice;if(!p||p.module!=='industryLanguage')return;industryLangIndex=Math.max(0,Math.min(INDUSTRY_LANGUAGE_SAFETY.length-1,Number.isInteger(p.index)?p.index:0));industryLangScore=Math.max(0,Math.min(industryLangIndex+(p.answered===true?1:0),Number.isInteger(p.score)?p.score:0));industryLangAnswered=p.answered===true&&Number.isInteger(p.selected)&&p.selected>=0&&p.selected<INDUSTRY_LANGUAGE_SAFETY[industryLangIndex].c.length;industryLangSaved=false;go('industry');renderIndustryLanguageSafety();}
 function renderIndustryLanguageSafety(){
  const host=$('industryLanguageSafety');if(!host)return;
@@ -712,7 +713,7 @@ const INDUSTRY_KNOWLEDGE_QUESTIONS=[
 {q:'记录发现填写错误时，正确处理方式是什么？',c:['涂掉原内容且不留痕迹','按企业记录更正规定修正，保留可追溯性','撕掉整页','请同事代签'],a:1,why:'记录更正应遵守企业文件控制要求，保留原记录可辨识性及必要的更正信息，不得代签或伪造。'}
 ];
 let industryKnowledgeIndex=0,industryKnowledgeScore=0,industryKnowledgeAnswered=false,industryKnowledgeSaved=false;
-function startIndustryKnowledgeExam(){clearActivePractice('industryKnowledge');industryKnowledgeIndex=0;industryKnowledgeScore=0;industryKnowledgeAnswered=false;industryKnowledgeSaved=false;state.industryKnowledgeSessionId='ik-'+Date.now();storeActivePractice({module:'industryKnowledge',sessionId:state.industryKnowledgeSessionId,index:0,score:0,answered:false,selected:null});renderIndustryKnowledgeQuestion();}
+function startIndustryKnowledgeExam(){if(!preparePracticeStart('industryKnowledge'))return;clearActivePractice('industryKnowledge');industryKnowledgeIndex=0;industryKnowledgeScore=0;industryKnowledgeAnswered=false;industryKnowledgeSaved=false;state.industryKnowledgeSessionId='ik-'+Date.now();storeActivePractice({module:'industryKnowledge',sessionId:state.industryKnowledgeSessionId,index:0,score:0,answered:false,selected:null});renderIndustryKnowledgeQuestion();}
 function resumeIndustryKnowledgeExam(){const p=state.activePractice;if(!p||p.module!=='industryKnowledge')return;if(typeof p.sessionId!=='string'||!p.sessionId){clearActivePractice('industryKnowledge');renderResumePracticeNotice();return;}state.industryKnowledgeSessionId=p.sessionId;industryKnowledgeIndex=Math.max(0,Math.min(INDUSTRY_KNOWLEDGE_QUESTIONS.length-1,Number.isInteger(p.index)?p.index:0));industryKnowledgeScore=Math.max(0,Math.min(industryKnowledgeIndex+(p.answered===true?1:0),Number.isInteger(p.score)?p.score:0));industryKnowledgeAnswered=p.answered===true&&Number.isInteger(p.selected)&&p.selected>=0&&p.selected<INDUSTRY_KNOWLEDGE_QUESTIONS[industryKnowledgeIndex].c.length;industryKnowledgeSaved=false;go('industry');renderIndustryKnowledgeQuestion();}
 function renderIndustryKnowledgeQuestion(){
  const host=$('industryKnowledgeExam');if(!host)return;
@@ -747,7 +748,7 @@ const INDUSTRY_SAFETY_QUESTIONS=[
 {q:'发现标签上的日期与生产记录不一致，应该怎么做？',c:['自己随便改日期','先报告并按规定暂停相关产品流转，等待核实','忽略差异','只检查其中一件产品'],a:1,why:'日期信息关系到产品标识与管理，应报告并等待核实，不得擅自更改。'}
 ];
 let industrySafetyIndex=0,industrySafetyScore=0,industrySafetyAnswered=false,industrySafetySaved=false;
-function startIndustrySafetyExam(){clearActivePractice('industrySafety');industrySafetyIndex=0;industrySafetyScore=0;industrySafetyAnswered=false;industrySafetySaved=false;storeActivePractice({module:'industrySafety',index:0,score:0,answered:false,selected:null});renderIndustrySafetyQuestion();}
+function startIndustrySafetyExam(){if(!preparePracticeStart('industrySafety'))return;clearActivePractice('industrySafety');industrySafetyIndex=0;industrySafetyScore=0;industrySafetyAnswered=false;industrySafetySaved=false;storeActivePractice({module:'industrySafety',index:0,score:0,answered:false,selected:null});renderIndustrySafetyQuestion();}
 function resumeIndustrySafetyExam(){const p=state.activePractice;if(!p||p.module!=='industrySafety')return;industrySafetyIndex=Math.max(0,Math.min(INDUSTRY_SAFETY_QUESTIONS.length-1,Number.isInteger(p.index)?p.index:0));industrySafetyScore=Math.max(0,Math.min(industrySafetyIndex+(p.answered===true?1:0),Number.isInteger(p.score)?p.score:0));industrySafetyAnswered=p.answered===true&&Number.isInteger(p.selected)&&p.selected>=0&&p.selected<INDUSTRY_SAFETY_QUESTIONS[industrySafetyIndex].c.length;industrySafetySaved=false;go('industry');renderIndustrySafetyQuestion();}
 function renderIndustrySafetyQuestion(){
  const host=$('industrySafetyExam');if(!host)return;
@@ -778,7 +779,7 @@ const INDUSTRY_QUESTIONS=[
 {q:'「温度を確認してください」是什么意思？',c:['请记录日期','请确认温度','请停止机器','请清洗原料'],a:1,why:'温度を確認してください，是礼貌的工作指令。'}
 ];
 let industryIndex=0,industryScore=0,industryAnswered=false,industryQuizSaved=false;
-function startIndustryQuiz(){clearActivePractice('industryQuiz');industryIndex=0;industryScore=0;industryAnswered=false;industryQuizSaved=false;storeActivePractice({module:'industryQuiz',index:0,score:0,answered:false,selected:null});renderIndustryQuestion();}
+function startIndustryQuiz(){if(!preparePracticeStart('industryQuiz'))return;clearActivePractice('industryQuiz');industryIndex=0;industryScore=0;industryAnswered=false;industryQuizSaved=false;storeActivePractice({module:'industryQuiz',index:0,score:0,answered:false,selected:null});renderIndustryQuestion();}
 function resumeIndustryQuiz(){const p=state.activePractice;if(!p||p.module!=='industryQuiz')return;industryIndex=Math.max(0,Math.min(INDUSTRY_QUESTIONS.length-1,Number.isInteger(p.index)?p.index:0));industryScore=Math.max(0,Math.min(industryIndex+(p.answered===true?1:0),Number.isInteger(p.score)?p.score:0));industryAnswered=p.answered===true&&Number.isInteger(p.selected)&&p.selected>=0&&p.selected<INDUSTRY_QUESTIONS[industryIndex].c.length;industryQuizSaved=false;go('industry');renderIndustryQuestion();}
 function renderIndustryQuestion(){
  const host=$('industryQuiz');if(!host)return;
@@ -805,6 +806,7 @@ const INDUSTRY_PRACTICAL_QUESTIONS=[
 ];
 let industryPracticalIndex=0,industryPracticalScore=0,industryPracticalAnswered=false,industryPracticalOrder=[],industryPracticalSaved=false;
 function startIndustryPracticalExam(){
+ if(!preparePracticeStart('industryPractical'))return;
  clearActivePractice('industryPractical');
  industryPracticalOrder=INDUSTRY_PRACTICAL_QUESTIONS.map((_,i)=>i).sort(()=>Math.random()-.5);
  industryPracticalIndex=0;industryPracticalScore=0;industryPracticalAnswered=false;industryPracticalSaved=false;
@@ -850,7 +852,7 @@ function renderWrongReview(){
 }
 
 function renderListeningHome(){if(!listenActive){$('listenProgress').textContent='准备开始';$('listenArea').innerHTML='<button class="btn" onclick="startListeningQuiz()">开始听力练习</button>';}}
-function startListeningQuiz(){listenIndex=0;listenScore=0;listenAnswered=false;listenActive=true;storeActivePractice({module:'basicListening',index:listenIndex,score:listenScore,answered:false,selected:null});renderListeningQuestion();}
+function startListeningQuiz(){if(!preparePracticeStart('basicListening'))return;listenIndex=0;listenScore=0;listenAnswered=false;listenActive=true;storeActivePractice({module:'basicListening',index:listenIndex,score:listenScore,answered:false,selected:null});renderListeningQuestion();}
 function playListeningAudio(){const q=LISTENING_QUESTIONS[listenIndex];if(q)speak(q.audio);}
 function renderListeningQuestion(){
  const host=$('listenArea');if(!host)return;
