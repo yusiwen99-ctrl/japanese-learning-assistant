@@ -167,6 +167,30 @@ function assert(condition, message) {
       'Unlocked N5 lesson 12 did not render its lesson content');
     await page.locator('#modal button', { hasText: '关闭' }).click();
 
+    // Lesson 25 reports the learner's result by the individual N5/N4 tags, not only the overall score.
+    await page.evaluate(() => {
+      $('modalContent').innerHTML = renderFoundationLesson('n5-l25');
+      $('modal').classList.remove('hide');
+    });
+    await page.locator('#modalContent #foundationPractice button').click();
+    for (let i = 0; i < 10; i++) {
+      const answer = await page.evaluate(() => {
+        const q = FOUNDATION_LESSONS['n5-l25'].questions[foundationIndex];
+        return q[4] === 'N5' ? q[2] : (q[2] + 1) % q[1].length;
+      });
+      await page.locator('#foundationChoices button').nth(answer).click();
+      await page.locator('#foundationFeedback button').click();
+    }
+    const level25Result = await page.evaluate(() => JSON.parse(localStorage.getItem('jpStudyApp_v1')).courseResults['n5-l25']);
+    assert(level25Result?.levelBreakdown?.N5?.correct === 7 && level25Result.levelBreakdown.N5.total === 7,
+      'Lesson 25 did not save the N5 score breakdown correctly: ' + JSON.stringify(level25Result));
+    assert(level25Result?.levelBreakdown?.N4?.correct === 0 && level25Result.levelBreakdown.N4.total === 3,
+      'Lesson 25 did not save the N4 score breakdown correctly: ' + JSON.stringify(level25Result));
+    assert((await page.locator('#foundationPractice .notice').innerText()).includes('N5 7/7题（100%）') &&
+      (await page.locator('#foundationPractice .notice').innerText()).includes('N4 0/3题（0%）'),
+      'Lesson 25 completion screen did not display separate N5/N4 results');
+
+    await page.locator('#modal button', { hasText: '关闭' }).click();
     await page.locator('.tabs button[data-page="listening"]').click();
     await page.locator('#listenArea button', { hasText: '开始听力练习' }).click();
     assert(await page.locator('#listenArea button').count() >= 2, 'Listening exercise did not render its answer choices');
