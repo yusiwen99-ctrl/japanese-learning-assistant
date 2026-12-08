@@ -50,7 +50,7 @@ const storageNoticePosition=html.indexOf('id="storageNotice"');
 assert(storageNoticePosition>html.indexOf('</header>')&&storageNoticePosition<html.indexOf('<main>'),'Storage failure notice must remain visible outside individual page sections');
 assert(html.includes('class="brand-lockup"') && html.includes('class="brand-symbol"'), 'KOTONOHA header brand lockup is missing');
 assert(html.includes('class="home-intro"') && html.includes('让语言连接世界'), 'KOTONOHA homepage brand introduction is missing');
-assert(html.includes('--terra:#B98270') && html.includes('--green:#82917D'), 'KOTONOHA brand color tokens are missing');
+assert(html.includes('--color-accent:#B98270') && html.includes('--color-brand:#82917D') && html.includes('--terra:var(--color-accent)') && html.includes('--green:var(--color-brand)'), 'KOTONOHA semantic brand color tokens or legacy aliases are missing');
 assert(!html.includes('<title>日语学习助手</title>'), 'Legacy generic document title must not replace the approved brand');
 
 // iOS Safari/Chrome recording compatibility: type detection must be optional and Blob MIME must reflect the actual recording.
