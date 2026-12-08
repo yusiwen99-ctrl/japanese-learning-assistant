@@ -437,6 +437,93 @@ function assert(condition, message) {
       'Legacy backup migration did not initialize lesson status timestamps');
     await legacyContext.close();
 
+    // Exercise the vocabulary mastery state and progress summary across a reload.
+    const vocabContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const vocabPage = await vocabContext.newPage();
+    vocabPage.on('pageerror', error => pageErrors.push(error.message));
+    await vocabPage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
+    await vocabPage.locator('.tabs button[data-page="vocab"]').click();
+    const vocabBefore = await vocabPage.evaluate(() => ({
+      id: flashcardDeck[flashcardIndex]?.id,
+      known: [...state.known]
+    }));
+    assert(vocabBefore.id, 'Vocabulary flashcard did not provide a stable word id');
+    assert(!vocabBefore.known.includes(vocabBefore.id), 'Fresh vocabulary profile unexpectedly starts with the current word mastered');
+    await vocabPage.locator('#flashcardKnown').click();
+    const vocabAfterMark = await vocabPage.evaluate(() => ({
+      known: [...state.known],
+      stored: JSON.parse(localStorage.getItem('jpStudyApp_v1')).known
+    }));
+    assert(vocabAfterMark.known.includes(vocabBefore.id), 'Mark-as-mastered did not update in-memory vocabulary state');
+    assert(vocabAfterMark.stored.includes(vocabBefore.id), 'Mark-as-mastered was not persisted to localStorage');
+    await vocabPage.reload({ waitUntil: 'domcontentloaded' });
+    const vocabAfterReload = await vocabPage.evaluate(() => ({
+      known: [...state.known],
+      progress: document.querySelector('#progressText')?.textContent || ''
+    }));
+    assert(vocabAfterReload.known.includes(vocabBefore.id), 'Vocabulary mastery state did not survive a page reload');
+    assert(vocabAfterReload.progress.includes('已掌握 1 /'), 'Progress summary did not reflect the persisted vocabulary mastery state');
+    await vocabContext.close();
+
+    // Simulate MediaRecorder and microphone tracks to exercise recording lifecycle without claiming real hardware access.
+    const mediaContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    await mediaContext.addInitScript(() => {
+      window.__trackStops = 0;
+      window.__revokedUrls = [];
+      window.__testHidden = false;
+      window.__denyMic = false;
+      Object.defineProperty(document, 'hidden', { configurable: true, get: () => window.__testHidden });
+      navigator.mediaDevices.getUserMedia = async () => {
+        if (window.__denyMic) throw new DOMException('Permission denied', 'NotAllowedError');
+        const track = { stop: () => { window.__trackStops += 1; } };
+        return { getTracks: () => [track] };
+      };
+      class TestMediaRecorder {
+        constructor(stream, options) { this.stream = stream; this.mimeType = options?.mimeType || 'audio/webm'; this.state = 'inactive'; }
+        static isTypeSupported() { return true; }
+        start() { this.state = 'recording'; }
+        stop() {
+          this.state = 'inactive';
+          this.ondataavailable?.({ data: new Blob(['mock-audio'], { type: this.mimeType }) });
+          this.onstop?.();
+        }
+      }
+      window.MediaRecorder = TestMediaRecorder;
+      const revoke = URL.revokeObjectURL.bind(URL);
+      URL.revokeObjectURL = url => { window.__revokedUrls.push(url); revoke(url); };
+    });
+    const mediaPage = await mediaContext.newPage();
+    mediaPage.on('pageerror', error => pageErrors.push(error.message));
+    await mediaPage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
+    await mediaPage.locator('.tabs button[data-page="shadowing"]').click();
+    await mediaPage.locator('#recordStart').click();
+    await mediaPage.waitForFunction(() => document.querySelector('#recordStatus').textContent.startsWith('正在录音'));
+    await mediaPage.locator('button', { hasText: '下一句' }).click();
+    assert((await mediaPage.locator('#recordStatus').textContent()).includes('请先停止当前录音'), 'Sentence switching was not blocked while recording');
+    await mediaPage.locator('#modeShadow').click();
+    assert((await mediaPage.locator('#recordStatus').textContent()).includes('请先停止录音'), 'Mode switching was not blocked while recording');
+    await mediaPage.locator('#recordStop').click();
+    await mediaPage.waitForFunction(() => document.querySelector('#recordStatus').textContent.includes('录音完成'));
+    assert(await mediaPage.locator('#playUserRecording').isEnabled(), 'Completed recording was not made available for playback');
+    assert(await mediaPage.evaluate(() => window.__trackStops) === 1, 'Microphone track was not released after a normal recording stop');
+    await mediaPage.locator('button', { hasText: '下一句' }).click();
+    assert(await mediaPage.locator('#playUserRecording').isDisabled(), 'Previous sentence recording remained available after changing sentences');
+    assert(await mediaPage.evaluate(() => window.__revokedUrls.length) >= 1, 'Previous sentence object URL was not revoked');
+
+    await mediaPage.locator('#recordStart').click();
+    await mediaPage.waitForFunction(() => document.querySelector('#recordStatus').textContent.startsWith('正在录音'));
+    await mediaPage.evaluate(() => { window.__testHidden = true; document.dispatchEvent(new Event('visibilitychange')); });
+    await mediaPage.waitForFunction(() => window.__trackStops === 2);
+    await mediaPage.evaluate(() => { window.__testHidden = false; document.dispatchEvent(new Event('visibilitychange')); });
+    assert(await mediaPage.locator('#recordStart').isEnabled(), 'Recording start control did not recover after simulated background interruption');
+    assert(await mediaPage.locator('#recordStop').isDisabled(), 'Recording stop control remained active after simulated background interruption');
+
+    await mediaPage.evaluate(() => { window.__denyMic = true; });
+    await mediaPage.locator('#recordStart').click();
+    await mediaPage.waitForFunction(() => document.querySelector('#recordStatus').textContent.includes('麦克风权限被拒绝'));
+    assert(await mediaPage.locator('#recordStart').isEnabled(), 'Recording start control remained disabled after simulated permission denial');
+    await mediaContext.close();
+
     // Check for document-level horizontal overflow at common iPhone CSS widths.
     for (const width of [320, 375, 390, 430]) {
       await page.setViewportSize({ width, height: 844 });
