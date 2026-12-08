@@ -270,7 +270,7 @@ for (const marker of [
   'p.score>p.index+(p.answered?1:0)',
   'p.index>=total',
   'p.selected>=choices.length',
-  "renderResumePracticeNotice();alert(",
+  "renderResumePracticeNotice();stats();alert(",
   'function renderResumePracticeNotice()',
   "module:'mockExam'",
   "module:'basicListening'",
