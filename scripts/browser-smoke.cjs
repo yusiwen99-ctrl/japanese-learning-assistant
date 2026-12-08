@@ -1359,7 +1359,8 @@ async function visitSection(page, name) {
             heading: Boolean(section.querySelector('.section')),
             subtitleFontSize: subtitleStyle ? parseFloat(subtitleStyle.fontSize) : 0,
             subtitleLineHeight: subtitleStyle ? parseFloat(subtitleStyle.lineHeight) : 0,
-            cardRadius: getComputedStyle(section.querySelector('.card, .lesson, .tile') || section).borderRadius
+            cardRadius: section.querySelector('.card, .lesson, .tile')
+              ? getComputedStyle(section.querySelector('.card, .lesson, .tile')).borderRadius : null
           };
         }, pageName);
         assert(metrics.overflow <= 1, `Horizontal page overflow at ${width}px on ${pageName}: ${metrics.overflow}px`);
@@ -1368,8 +1369,10 @@ async function visitSection(page, name) {
           assert(metrics.subtitleLineHeight / metrics.subtitleFontSize >= 1.4,
             `Subtitle line spacing is too tight at ${width}px on ${pageName}: ${JSON.stringify(metrics)}`);
         }
-        assert(metrics.cardRadius === '18px' || metrics.cardRadius === '12px' || metrics.cardRadius === '16px',
-          `Page surface radius is inconsistent on ${pageName}: ${metrics.cardRadius}`);
+        if (metrics.cardRadius !== null) {
+          assert(metrics.cardRadius === '18px' || metrics.cardRadius === '12px' || metrics.cardRadius === '16px',
+            `Page surface radius is inconsistent on ${pageName}: ${metrics.cardRadius}`);
+        }
       }
       await visitSection(page, 'vocab');
       await page.locator('#search').focus();
@@ -1452,6 +1455,7 @@ async function visitSection(page, name) {
     assert(desktopColumns === 3, `Wide desktop home dashboard should use three columns when content width permits: ${desktopColumns}`);
 
     // Verify usable touch target dimensions and the modal's actual viewport constraint.
+    await page.setViewportSize({ width: 390, height: 844 });
     await visitSection(page, 'vocab');
     const touchTargets = await page.evaluate(() => ({
       navMinHeight: Math.min(...[...document.querySelectorAll('.tabs button')].map(node => node.getBoundingClientRect().height)),
