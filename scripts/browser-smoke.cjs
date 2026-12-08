@@ -1461,7 +1461,7 @@ async function visitSection(page, name) {
       navMinHeight: Math.min(...[...document.querySelectorAll('.tabs button')].map(node => node.getBoundingClientRect().height)),
       pageButtonMinHeight: Math.min(...[...document.querySelectorAll('#vocab button')].map(node => node.getBoundingClientRect().height))
     }));
-    assert(touchTargets.navMinHeight >= 44 && touchTargets.pageButtonMinHeight >= 42,
+    assert(touchTargets.navMinHeight >= 44 && touchTargets.pageButtonMinHeight >= 44,
       `Interactive controls are below the target size: ${JSON.stringify(touchTargets)}`);
 
     assert(pageErrors.length === 0, 'Browser runtime errors: ' + pageErrors.join(' | '));
