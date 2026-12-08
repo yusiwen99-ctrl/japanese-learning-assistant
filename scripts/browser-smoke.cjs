@@ -213,6 +213,30 @@ function assert(condition, message) {
     assert((restored.industryWrong || []).length === industryState.wrongCount, 'Imported backup did not restore food-manufacturing wrong answers');
     assert(Object.keys(restored.courseWrong || {}).length === reviewedWrongCount, 'Imported backup did not restore the post-review course wrong-answer state');
     assert(restored.activePractice === null, 'Imported backup unexpectedly restored a completed practice checkpoint');
+
+    // Reject an unsafe backup without mutating the already-restored learning state.
+    const beforeRejectedImport = await restorePage.evaluate(() => localStorage.getItem('jpStudyApp_v1'));
+    const dialogCountBeforeReject = importDialogs.length;
+    const unsafeBackup = Buffer.from(
+      '{"app":"japanese-learning-assistant","schemaVersion":"1.3.0","state":{"wrong":{"__proto__":{"polluted":true}}}}',
+      'utf8'
+    );
+    await restorePage.locator('#importFile').setInputFiles({
+      name: 'kotonoha-unsafe-backup.json',
+      mimeType: 'application/json',
+      buffer: unsafeBackup
+    });
+    await restorePage.locator('#import').click();
+    await restorePage.waitForFunction(() => !document.querySelector('#import').disabled);
+    assert(importDialogs.length > dialogCountBeforeReject, 'Unsafe backup import did not show a rejection dialog');
+    assert(importDialogs.at(-1).includes('无法读取备份文件'), 'Unsafe backup was not rejected with the expected validation feedback');
+    const afterRejectedImport = await restorePage.evaluate(() => ({
+      raw: localStorage.getItem('jpStudyApp_v1'),
+      polluted: ({}).polluted
+    }));
+    assert(afterRejectedImport.raw === beforeRejectedImport, 'Rejected unsafe backup changed existing learning data');
+    assert(afterRejectedImport.polluted === undefined, 'Unsafe backup polluted the JavaScript object prototype');
+    assert(await restorePage.locator('#import').isEnabled(), 'Import button remained disabled after rejecting an unsafe backup');
     await restoreContext.close();
 
     // Check for document-level horizontal overflow at common iPhone CSS widths.
@@ -236,7 +260,7 @@ function assert(condition, message) {
     }
 
     assert(pageErrors.length === 0, 'Browser runtime errors: ' + pageErrors.join(' | '));
-    console.log('Browser E2E passed: navigation, vocabulary, grammar, listening resume, mock-exam checkpoint recovery and completion, score persistence, wrong-answer review, food-manufacturing quiz completion, backup export and isolated-profile restore, and 320/375/390/430px responsive overflow checks.');
+    console.log('Browser E2E passed: navigation, vocabulary, grammar, listening resume, mock-exam checkpoint recovery and completion, score persistence, wrong-answer review, food-manufacturing quiz completion, backup export and isolated-profile restore, unsafe-backup rejection without data mutation, and 320/375/390/430px responsive overflow checks.');
   } finally {
     await browser.close();
     await new Promise(resolve => server.close(resolve));
