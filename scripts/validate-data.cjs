@@ -338,6 +338,21 @@ for (const marker of ["<meta name=\"viewport\" content=\"width=device-width,init
   assert(html.includes(marker), 'Missing mobile layout/accessibility safeguard: ' + marker);
 }
 // Backup export/import contract checks: preserve portable data, validate source/version, and never resume a running timer.
+assert(html.includes('function migrateBackupPayload(data)'), 'Backup imports must pass through an explicit version migration step');
+assert(html.includes("const sourceVersion=data.schemaVersion||'1.0.0'"), 'Versionless legacy backups must be treated as schema 1.0.0');
+assert(html.includes("return {...data,schemaVersion:'1.1.0',state:migratedState}"), 'Legacy backups must be normalized to the current schema and pause timers');
+assert(html.includes('localStorage.setItem(KEY,JSON.stringify(merged));}catch(writeError)'), 'Backup must be persisted before replacing in-memory state');
+assert(html.indexOf('localStorage.setItem(KEY,JSON.stringify(merged));}catch(writeError)') < html.indexOf('state=merged;storageReadError=null'), 'Failed persistence must leave the current in-memory state unchanged');
+const migrationStart=html.indexOf('function migrateBackupPayload(data){');
+const migrationEnd=html.indexOf("return {...data,schemaVersion:'1.1.0',state:migratedState};}", migrationStart) + "return {...data,schemaVersion:'1.1.0',state:migratedState};}".length;
+const migrateBackupPayload=vm.runInNewContext('(' + html.slice(migrationStart, migrationEnd) + ')');
+const legacyPayload=migrateBackupPayload({state:{known:['legacy'],timer:{active:true,startedAt:123}}});
+assert(legacyPayload.schemaVersion==='1.1.0' && legacyPayload.state.known[0]==='legacy', 'Versionless legacy backup was not migrated');
+assert(legacyPayload.state.timer.active===false && legacyPayload.state.timer.startedAt===null, 'Migration must never resume an imported timer');
+assert(migrateBackupPayload({schemaVersion:'1.0.0',state:{known:[]}}).schemaVersion==='1.1.0', 'Schema 1.0.0 backup was not migrated');
+assert(migrateBackupPayload({schemaVersion:'1.1.0',state:{known:[]}}).schemaVersion==='1.1.0', 'Schema 1.1.0 backup was not accepted');
+assert.throws(()=>migrateBackupPayload({schemaVersion:'9.9.9',state:{}}), /备份版本暂不兼容/, 'Unknown backup schema must be rejected');
+assert.throws(()=>migrateBackupPayload({app:'another-app',state:{}}), /备份来源不匹配/, 'Foreign application backup must be rejected');
 for (const marker of ["schemaVersion:'1.1.0'","app:'japanese-learning-assistant'","state:{...state,timer:{...(state.timer||{}),active:false,startedAt:null}}","a.download='言和_KOTONOHA_学习记录备份-'+today()+'.json'","if(f.size>10*1024*1024)","reader.onerror=()=>alert('文件读取失败，请重新选择备份文件。')","if(data.app&&data.app!=='japanese-learning-assistant'&&data.app!=='日语学习助手')","if(data.schemaVersion&&!['1.0.0','1.1.0'].includes(data.schemaVersion))","validateBackupState(data.state)","const merged=mergeBackupState(state,data.state)","merged.timer={...(merged.timer||{}),active:false,startedAt:null,lastActivity:0}"]) {
   assert(html.includes(marker), 'Missing backup import/export safeguard: ' + marker);
 }
