@@ -239,6 +239,43 @@ function assert(condition, message) {
     assert(await restorePage.locator('#import').isEnabled(), 'Import button remained disabled after rejecting an unsafe backup');
     await restoreContext.close();
 
+    // Import a legacy 1.0.0 backup and verify safe defaults are supplied.
+    const legacyContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const legacyPage = await legacyContext.newPage();
+    legacyPage.on('pageerror', error => pageErrors.push(error.message));
+    await legacyPage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
+    await legacyPage.locator('.tabs button[data-page="home"]').click();
+    await legacyPage.locator('.tile', { hasText: '数据备份' }).click();
+    const legacyDialogs = [];
+    legacyPage.on('dialog', async dialog => {
+      legacyDialogs.push(dialog.message());
+      await dialog.accept();
+    });
+    const legacyBackup = Buffer.from(
+      JSON.stringify({
+        app: 'japanese-learning-assistant',
+        schemaVersion: '1.0.0',
+        state: { known: ['日本語'] }
+      }),
+      'utf8'
+    );
+    await legacyPage.locator('#importFile').setInputFiles({
+      name: 'kotonoha-legacy-1.0.0.json',
+      mimeType: 'application/json',
+      buffer: legacyBackup
+    });
+    await legacyPage.locator('#import').click();
+    await legacyPage.waitForFunction(() => {
+      const raw = localStorage.getItem('jpStudyApp_v1');
+      return raw && JSON.parse(raw).known?.includes('日本語');
+    });
+    assert(legacyDialogs.some(message => message.includes('备份导入成功')), 'Legacy 1.0.0 backup did not migrate successfully');
+    const migratedLegacy = await legacyPage.evaluate(() => JSON.parse(localStorage.getItem('jpStudyApp_v1')));
+    assert(migratedLegacy.timer?.active === false, 'Legacy backup migration did not default the learning timer to paused');
+    assert(migratedLegacy.lessonStatusUpdatedAt && typeof migratedLegacy.lessonStatusUpdatedAt === 'object',
+      'Legacy backup migration did not initialize lesson status timestamps');
+    await legacyContext.close();
+
     // Check for document-level horizontal overflow at common iPhone CSS widths.
     for (const width of [320, 375, 390, 430]) {
       await page.setViewportSize({ width, height: 844 });
@@ -260,7 +297,7 @@ function assert(condition, message) {
     }
 
     assert(pageErrors.length === 0, 'Browser runtime errors: ' + pageErrors.join(' | '));
-    console.log('Browser E2E passed: navigation, vocabulary, grammar, listening resume, mock-exam checkpoint recovery and completion, score persistence, wrong-answer review, food-manufacturing quiz completion, backup export and isolated-profile restore, unsafe-backup rejection without data mutation, and 320/375/390/430px responsive overflow checks.');
+    console.log('Browser E2E passed: navigation, vocabulary, grammar, listening resume, mock-exam checkpoint recovery and completion, score persistence, wrong-answer review, food-manufacturing quiz completion, backup export and isolated-profile restore, unsafe-backup rejection without data mutation, legacy 1.0.0 backup migration, and 320/375/390/430px responsive overflow checks.');
   } finally {
     await browser.close();
     await new Promise(resolve => server.close(resolve));
