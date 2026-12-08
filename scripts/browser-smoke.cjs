@@ -424,6 +424,7 @@ function assert(condition, message) {
       return {
         exams: saved.examSessions.length,
         quizzes: saved.industryQuizSessions.length,
+        language: saved.industryLanguageSessions.length,
         listening: saved.industryListeningSessions.length,
         roleplay: saved.industryRoleplaySessions.length,
         knowledge: saved.industryKnowledgeSessions.length,
