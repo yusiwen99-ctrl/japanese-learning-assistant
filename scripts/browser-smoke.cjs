@@ -103,6 +103,28 @@ function assert(condition, message) {
     assert(motionTokens.fast === '140ms' && motionTokens.standard === '200ms' && motionTokens.emphasis === '280ms',
       'Shared motion duration tokens were missing or unexpected: ' + JSON.stringify(motionTokens));
     assert(motionTokens.easing.includes('cubic-bezier'), 'Shared motion easing token was not applied');
+    // KOTONOHA visual tokens and Japanese type stacks must resolve without external font services.
+    const visualTokens = await page.evaluate(() => {
+      const root = getComputedStyle(document.documentElement);
+      return {
+        page: root.getPropertyValue('--color-page').trim(),
+        surface: root.getPropertyValue('--color-surface').trim(),
+        ink: root.getPropertyValue('--color-ink').trim(),
+        brand: root.getPropertyValue('--color-brand').trim(),
+        accent: root.getPropertyValue('--color-accent').trim(),
+        bodyFont: getComputedStyle(document.body).fontFamily,
+        japaneseFont: getComputedStyle(document.querySelector('#flashcardJapanese')).fontFamily,
+        cardRadius: getComputedStyle(document.querySelector('.card')).borderRadius
+      };
+    });
+    assert(visualTokens.page.toLowerCase() === '#f1eee7' && visualTokens.surface.toLowerCase() === '#fffefb'
+      && visualTokens.ink.toLowerCase() === '#343b36' && visualTokens.brand.toLowerCase() === '#82917d'
+      && visualTokens.accent.toLowerCase() === '#b98270',
+      'KOTONOHA semantic color tokens were missing or changed: ' + JSON.stringify(visualTokens));
+    assert(visualTokens.bodyFont.includes('PingFang SC') && visualTokens.japaneseFont.includes('Hiragino Sans'),
+      'System-first Chinese/Japanese typography stacks were not applied: ' + JSON.stringify(visualTokens));
+    assert(visualTokens.cardRadius === '18px', 'Existing card geometry changed during token introduction: ' + JSON.stringify(visualTokens));
+
 
     const reducedMotionContext = await browser.newContext({
       viewport: { width: 390, height: 844 },
