@@ -399,8 +399,10 @@ const mergeEnd = html.indexOf('return merged;}', mergeStart) + 'return merged;}'
 assert(mergeStart >= 0 && mergeEnd > mergeStart, 'Could not isolate mergeBackupState for behavioral tests');
 const mergeBackupState = vm.runInNewContext('(' + html.slice(mergeStart, mergeEnd) + ')');
 // Verify legacy backup migrations preserve data while normalizing timer state.
+const migrationStart=html.indexOf('function migrateBackupPayload(data){');
+const migrationEnd=html.indexOf('function clearCourseWrong(',migrationStart);
 const migrationContext={Error};
-vm.runInNewContext(html.slice(204595,205937),migrationContext);
+vm.runInNewContext(html.slice(migrationStart,migrationEnd),migrationContext);
 for(const version of ['1.0.0','1.1.0','1.2.0']){
  const migrated=migrationContext.migrateBackupPayload({schemaVersion:version,app:'japanese-learning-assistant',state:{known:['a'],sessions:[{score:5}],timer:{active:true,startedAt:123,lastActivity:456}}});
  assert(migrated.schemaVersion==='1.2.0'&&migrated.state.known[0]==='a'&&migrated.state.sessions.length===1,'Legacy schema '+version+' must migrate without losing learning history');
