@@ -1459,10 +1459,12 @@ async function visitSection(page, name) {
     await visitSection(page, 'vocab');
     const touchTargets = await page.evaluate(() => ({
       navMinHeight: Math.min(...[...document.querySelectorAll('.tabs button')].map(node => node.getBoundingClientRect().height)),
-      pageButtonMinHeight: Math.min(...[...document.querySelectorAll('#vocab button')].map(node => node.getBoundingClientRect().height))
+      pageButtonMinHeight: Math.min(...[...document.querySelectorAll('#vocab button')].map(node => node.getBoundingClientRect().height)),
+      pageButtonCssMinHeight: Math.min(...[...document.querySelectorAll('#vocab button')].map(node => parseFloat(getComputedStyle(node).minHeight)))
     }));
-    assert(touchTargets.navMinHeight >= 44 && touchTargets.pageButtonMinHeight >= 44,
-      `Interactive controls are below the target size: ${JSON.stringify(touchTargets)}`);
+    // Chromium may return a fractional layout rectangle (e.g. 43.998px) for a declared 44px target.
+    assert(touchTargets.navMinHeight >= 44 && touchTargets.pageButtonCssMinHeight >= 44 && touchTargets.pageButtonMinHeight >= 43.9,
+      `Interactive controls are below the 44px target after accounting for subpixel rounding: ${JSON.stringify(touchTargets)}`);
 
     assert(pageErrors.length === 0, 'Browser runtime errors: ' + pageErrors.join(' | '));
     console.log('Browser E2E passed: navigation, vocabulary, grammar, listening answer/reload recovery and six-question completion, mock-exam checkpoint recovery and completion, score persistence, wrong-answer review, food-manufacturing quiz, supervisor-listening, roleplay, hygiene knowledge, safety scenario and practical examination completion, backup export and isolated-profile restore, unsafe-backup rejection without data mutation, legacy 1.0.0 backup migration, interrupted study-timer recovery with reload idempotency, denied storage read/write recovery without data mutation, and 320/375/390/430px responsive overflow checks.');
