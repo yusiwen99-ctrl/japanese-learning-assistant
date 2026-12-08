@@ -1,9 +1,6 @@
 name: Browser smoke test
 
 on:
-  push:
-    branches:
-      - codex/upgrade-japanese-learning-assistant-2026-12-08
   pull_request:
     branches:
       - main
