@@ -570,6 +570,9 @@ console.log('Validated ' + vocabulary.length + ' vocabulary items, ' + verbs.len
 
 // Keep exported Blob URLs alive long enough for slower mobile browser download handoff.
 assert(html.includes('setTimeout(()=>URL.revokeObjectURL(url),60000)'), 'Backup export must not revoke its object URL too early on mobile browsers');
+assert(html.includes("else if(activePage!==page&&'speechSynthesis'in window){speakToken++;window.speechSynthesis.cancel();}"), 'Changing sections must cancel pending and active speech playback');
+assert(html.includes("speakToken++;if('speechSynthesis'in window)window.speechSynthesis.cancel();}});"), 'Backgrounding the browser must stop speech playback from every section');
+assert(html.includes("speakToken++;if('speechSynthesis'in window)window.speechSynthesis.cancel();});setInterval"), 'Leaving the page must cancel pending speech playback');
 assert(html.includes('if(!shadowBlob.size){shadowBlob=null;') && html.includes('没有采集到有效音频'), 'Empty microphone recordings must not be exposed as playable recordings');
 assert(html.includes('let acquiredStream=null,createdRecorder=null;') && html.includes('if(createdRecorder&&shadowRecorder===createdRecorder)shadowRecorder=null;'), 'Recorder startup failures must clear stale recorder references');
 assert(html.includes('try{shadowRecorder.stop();}catch(e){') && html.includes('麦克风已释放'), 'Recorder stop exceptions must release microphone tracks and restore controls');
