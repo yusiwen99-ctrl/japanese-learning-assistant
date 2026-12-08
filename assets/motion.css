@@ -1,0 +1,126 @@
+/* KOTONOHA motion system — iOS-inspired, lightweight, and accessible.
+   CSS-only enhancement: no dependencies, no application-state or storage changes. */
+:root {
+  --motion-ease: cubic-bezier(.22, .61, .36, 1);
+  --motion-spring: cubic-bezier(.2, .85, .25, 1.12);
+  --motion-fast: 160ms;
+  --motion-medium: 260ms;
+  --motion-page: 380ms;
+}
+
+/* Respect the system's scroll and touch conventions. */
+html { scroll-behavior: smooth; }
+body { overscroll-behavior-y: contain; }
+button, .tile, .word, .lesson {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Quiet, responsive press feedback. */
+button {
+  transition:
+    transform var(--motion-fast) var(--motion-spring),
+    background-color var(--motion-medium) var(--motion-ease),
+    border-color var(--motion-medium) var(--motion-ease),
+    color var(--motion-medium) var(--motion-ease),
+    box-shadow var(--motion-medium) var(--motion-ease),
+    opacity var(--motion-fast) var(--motion-ease);
+}
+button:active:not(:disabled) { transform: scale(.975); }
+.tile, .word, .lesson {
+  transition:
+    transform var(--motion-medium) var(--motion-spring),
+    border-color var(--motion-medium) var(--motion-ease),
+    box-shadow var(--motion-medium) var(--motion-ease),
+    background-color var(--motion-medium) var(--motion-ease);
+}
+.tile:active, .word:active, .lesson:active { transform: scale(.988); }
+button:focus-visible, .tile:focus-visible, .word:focus-visible, .lesson:focus-visible {
+  outline: 2px solid #82917D;
+  outline-offset: 3px;
+}
+
+/* Page entry: short and restrained rather than a dramatic full-screen transition. */
+.page:not(.hide) {
+  animation: kotonoha-page-enter var(--motion-page) var(--motion-ease) both;
+  transform-origin: 50% 0;
+}
+@keyframes kotonoha-page-enter {
+  from { opacity: 0; transform: translateY(9px) scale(.995); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Soft depth for the home dashboard and learning surfaces. */
+.home-intro, .banner, .card, .tile, .stat {
+  transition:
+    border-color var(--motion-medium) var(--motion-ease),
+    box-shadow var(--motion-medium) var(--motion-ease),
+    background-color var(--motion-medium) var(--motion-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .tile:hover, .word:hover, .lesson:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px #343B3610;
+  }
+  .card:hover { border-color: #D8DCD2; }
+}
+
+/* Native-feeling translucent bottom navigation, including iPhone safe areas. */
+.tabs {
+  -webkit-backdrop-filter: blur(20px) saturate(155%);
+  backdrop-filter: blur(20px) saturate(155%);
+  padding-bottom: calc(9px + env(safe-area-inset-bottom));
+}
+.tabs button {
+  transition:
+    color var(--motion-medium) var(--motion-ease),
+    background-color var(--motion-medium) var(--motion-ease),
+    transform var(--motion-fast) var(--motion-spring);
+}
+.tabs button:active { transform: scale(.94); }
+.tabs button.active { background: #EDF1EAD9; }
+
+/* Modal entrance uses a gentle bottom-sheet motion. */
+#modal:not(.hide) {
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+  animation: kotonoha-modal-fade var(--motion-medium) var(--motion-ease) both;
+}
+#modal:not(.hide) > .card {
+  animation: kotonoha-sheet-rise 340ms var(--motion-spring) both;
+  padding-bottom: max(18px, env(safe-area-inset-bottom));
+}
+@keyframes kotonoha-modal-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes kotonoha-sheet-rise {
+  from { opacity: .7; transform: translateY(22px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* A clear, calm focus state for search and form controls. */
+.field {
+  transition:
+    border-color var(--motion-medium) var(--motion-ease),
+    box-shadow var(--motion-medium) var(--motion-ease),
+    background-color var(--motion-medium) var(--motion-ease);
+}
+.field:focus {
+  border-color: #82917D;
+  box-shadow: 0 0 0 4px #82917D20;
+}
+
+/* Avoid motion for visitors who request reduced motion at OS level. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+  button:active, .tile:active, .word:active, .lesson:active {
+    transform: none !important;
+  }
+}
