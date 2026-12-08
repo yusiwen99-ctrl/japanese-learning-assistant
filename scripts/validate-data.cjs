@@ -320,6 +320,12 @@ for (const marker of [
 ]) {
   assert(html.includes(marker), 'Missing resumable practice wiring: ' + marker);
 }
+
+// Backup export/import contract checks: preserve portable data, validate source/version, and never resume a running timer.
+for (const marker of ["schemaVersion:'1.1.0'","app:'japanese-learning-assistant'","state:{...state,timer:{...(state.timer||{}),active:false,startedAt:null}}","a.download='言和_KOTONOHA_学习记录备份-'+today()+'.json'","if(f.size>10*1024*1024)","reader.onerror=()=>alert('文件读取失败，请重新选择备份文件。')","if(data.app&&data.app!=='japanese-learning-assistant'&&data.app!=='日语学习助手')","if(data.schemaVersion&&!['1.0.0','1.1.0'].includes(data.schemaVersion))","validateBackupState(data.state)","state=mergeBackupState(state,data.state)","merged.timer={...(merged.timer||{}),active:false,startedAt:null,lastActivity:0}"]) {
+  assert(html.includes(marker), 'Missing backup import/export safeguard: ' + marker);
+}
+assert(html.includes("['__proto__','prototype','constructor'].includes(key)"), 'Backup merge must ignore prototype-polluting keys');
 assert(html.includes('id="resumePracticeNotice"'), 'Homepage resume-practice notice is missing');
 assert(html.includes("'industryRoleplay'"), 'Roleplay resume module is missing from homepage recovery');
 assert(html.includes("'industrySafety'"), 'Food safety resume module is missing from homepage recovery');
