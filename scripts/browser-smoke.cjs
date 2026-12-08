@@ -761,7 +761,7 @@ function assert(condition, message) {
     for (const mode of ['constructor', 'start']) {
       await mediaPage.evaluate(value => { window.__recorderMode = value; }, mode);
       await mediaPage.locator('#recordStart').click();
-      await mediaPage.waitForFunction(() => document.querySelector('#recordStart').isEnabled());
+      await mediaPage.waitForFunction(() => document.querySelector('#recordStart') && !document.querySelector('#recordStart').disabled);
       assert((await mediaPage.locator('#recordStatus').textContent()).includes('无法启用麦克风'),
         'MediaRecorder ' + mode + ' failure did not show a recoverable error');
       assert(await mediaPage.locator('#recordStop').isDisabled(),
