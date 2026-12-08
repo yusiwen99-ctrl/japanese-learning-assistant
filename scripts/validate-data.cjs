@@ -347,7 +347,7 @@ assert(html.includes("let reader;try{reader=new FileReader();}catch(constructorE
 assert(html.includes('accept=".json,application/json,text/json"'), 'Backup picker must accept JSON files by extension and common MIME types');
 const stripLeadingBom=vm.runInNewContext('(text)=>String(text||"").replace(/^\\uFEFF/,"")');
 assert(stripLeadingBom("\uFEFF{\"state\":{}}")==="{\"state\":{}}", 'A UTF-8 BOM must be removed before JSON parsing');
-assert(html.includes("return {...data,schemaVersion:'1.2.0',state:migratedState}"), 'Legacy backups must be normalized to the current schema and pause timers');
+assert(html.includes("return {...data,schemaVersion:'1.3.0',state:migratedState}"), 'Legacy backups must be normalized to the current schema and pause timers');
 assert(html.includes('localStorage.setItem(KEY,JSON.stringify(merged));}catch(writeError)'), 'Backup must be persisted before replacing in-memory state');
 assert(html.indexOf('localStorage.setItem(KEY,JSON.stringify(merged));}catch(writeError)') < html.indexOf('state=merged;storageReadError=null'), 'Failed persistence must leave the current in-memory state unchanged');
 assert(html.includes('state=merged;storageReadError=null;const notice=$(\'storageNotice\');if(notice)notice.classList.add(\'hide\');renderLessons();renderWords();renderFlashcard();renderIndustryProgress();renderWrongReview();renderResumePracticeNotice();stats();'), 'Successful backup import must refresh course status, vocabulary, flashcards, industry progress, wrong review, resume notice, and statistics');
@@ -365,18 +365,18 @@ for(const key of ['wrong','lessonStatus','courseResults','courseWrong','timer'])
 console.log('Validated backup schema field types, including the industry session identifier.');
 
 const migrationStart=html.indexOf('function migrateBackupPayload(data){');
-const migrationEnd=html.indexOf("return {...data,schemaVersion:'1.2.0',state:migratedState};}", migrationStart) + "return {...data,schemaVersion:'1.2.0',state:migratedState};}".length;
+const migrationEnd=html.indexOf("return {...data,schemaVersion:'1.3.0',state:migratedState};}", migrationStart) + "return {...data,schemaVersion:'1.3.0',state:migratedState};}".length;
 const migrateBackupPayload=vm.runInNewContext('(' + html.slice(migrationStart, migrationEnd) + ')');
 const legacyPayload=migrateBackupPayload({state:{known:['legacy'],timer:{active:true,startedAt:123}}});
-assert(legacyPayload.schemaVersion==='1.2.0' && legacyPayload.state.known[0]==='legacy', 'Versionless legacy backup was not migrated');
+assert(legacyPayload.schemaVersion==='1.3.0' && legacyPayload.state.known[0]==='legacy', 'Versionless legacy backup was not migrated');
 assert(legacyPayload.state.timer.active===false && legacyPayload.state.timer.startedAt===null, 'Migration must never resume an imported timer');
 const fidelityFixture={schemaVersion:'1.1.0',exportedAt:'2026-12-08T06:00:00.000Z',app:'japanese-learning-assistant',state:{known:['食べ物','衛生管理','ことのは 🍊'],wrong:{'n5-q1':{question:'日本語を勉強します。',answer:'study 📚'}},sessions:[{id:'成績-01',score:14}],activePractice:{module:'mockExam',index:2,score:1,answered:false,selected:null,updatedAt:'2026-12-08T05:00:00.000Z'},timer:{active:true,startedAt:123}}};const decodedFixture=JSON.parse(JSON.stringify(fidelityFixture));const restoredFixture=migrateBackupPayload(decodedFixture);assert(restoredFixture.app===fidelityFixture.app&&restoredFixture.exportedAt===fidelityFixture.exportedAt,'Backup round-trip lost app or export metadata');assert(JSON.stringify(restoredFixture.state.known)===JSON.stringify(fidelityFixture.state.known),'Backup round-trip corrupted Japanese, Chinese, or emoji vocabulary');assert(restoredFixture.state.wrong['n5-q1'].question===fidelityFixture.state.wrong['n5-q1'].question&&restoredFixture.state.wrong['n5-q1'].answer===fidelityFixture.state.wrong['n5-q1'].answer,'Backup round-trip corrupted wrong-answer text');assert(restoredFixture.state.sessions[0].id==='成績-01'&&restoredFixture.state.sessions[0].score===14,'Backup round-trip corrupted exam history');assert(restoredFixture.state.activePractice.index===2&&restoredFixture.state.activePractice.updatedAt===fidelityFixture.state.activePractice.updatedAt,'Backup round-trip corrupted unfinished practice progress');assert(restoredFixture.state.timer.active===false&&restoredFixture.state.timer.startedAt===null,'Backup round-trip must keep timer paused');
-assert(migrateBackupPayload({schemaVersion:'1.0.0',state:{known:[]}}).schemaVersion==='1.2.0', 'Schema 1.0.0 backup was not migrated');
-assert(migrateBackupPayload({schemaVersion:'1.1.0',state:{known:[]}}).schemaVersion==='1.2.0', 'Schema 1.1.0 backup was not accepted');
+assert(migrateBackupPayload({schemaVersion:'1.0.0',state:{known:[]}}).schemaVersion==='1.3.0', 'Schema 1.0.0 backup was not migrated');
+assert(migrateBackupPayload({schemaVersion:'1.1.0',state:{known:[]}}).schemaVersion==='1.3.0', 'Schema 1.1.0 backup was not accepted');
 let rejectedUnknownVersion=false;try{migrateBackupPayload({schemaVersion:'9.9.9',state:{}});}catch(e){rejectedUnknownVersion=e.message==='备份版本暂不兼容';}assert(rejectedUnknownVersion, 'Unknown backup schema must be rejected');
 let rejectedForeignApp=false;try{migrateBackupPayload({app:'another-app',state:{}});}catch(e){rejectedForeignApp=e.message==='备份来源不匹配';}assert(rejectedForeignApp, 'Foreign application backup must be rejected');
 let rejectedUnknownField=false;try{migrateBackupPayload({schemaVersion:'1.1.0',state:{unexpectedInjectedField:true}});}catch(e){rejectedUnknownField=e.message.includes('不支持的数据字段');}assert(rejectedUnknownField, 'Unknown state fields must be rejected');
-for (const marker of ["schemaVersion:'1.2.0'","app:'japanese-learning-assistant'","state:{...state,timer:{...(state.timer||{}),active:false,startedAt:null}}","a.download='言和_KOTONOHA_学习记录备份-'+today()+'.json'","if(f.size>10*1024*1024)", "if(blob.size>10*1024*1024)", "reader.readAsText(f,'UTF-8')", "type:'application/json;charset=utf-8'","reader.onerror=()=>{finishImport();alert('文件读取失败，请重新选择备份文件。')}","if(data.app&&data.app!=='japanese-learning-assistant'&&data.app!=='日语学习助手')","const sourceVersion=data.schemaVersion||'1.0.0'","validateBackupState(backup.state)","const merged=mergeBackupState(state,backup.state)","merged.timer={...(merged.timer||{}),active:false,startedAt:null,lastActivity:0}"]) {
+for (const marker of ["schemaVersion:'1.3.0'","app:'japanese-learning-assistant'","state:{...state,timer:{...(state.timer||{}),active:false,startedAt:null}}","a.download='言和_KOTONOHA_学习记录备份-'+today()+'.json'","if(f.size>10*1024*1024)", "if(blob.size>10*1024*1024)", "reader.readAsText(f,'UTF-8')", "type:'application/json;charset=utf-8'","reader.onerror=()=>{finishImport();alert('文件读取失败，请重新选择备份文件。')}","if(data.app&&data.app!=='japanese-learning-assistant'&&data.app!=='日语学习助手')","const sourceVersion=data.schemaVersion||'1.0.0'","validateBackupState(backup.state)","const merged=mergeBackupState(state,backup.state)","merged.timer={...(merged.timer||{}),active:false,startedAt:null,lastActivity:0}"]) {
   assert(html.includes(marker), 'Missing backup import/export safeguard: ' + marker);
 }
 assert(html.includes("['__proto__','prototype','constructor'].includes(key)"), 'Backup merge must ignore prototype-polluting keys');
@@ -405,7 +405,7 @@ const migrationContext={Error};
 vm.runInNewContext(html.slice(migrationFnStart,migrationFnEnd),migrationContext);
 for(const version of ['1.0.0','1.1.0','1.2.0']){
  const migrated=migrationContext.migrateBackupPayload({schemaVersion:version,app:'japanese-learning-assistant',state:{known:['a'],sessions:[{score:5}],timer:{active:true,startedAt:123,lastActivity:456}}});
- assert(migrated.schemaVersion==='1.2.0'&&migrated.state.known[0]==='a'&&migrated.state.sessions.length===1,'Legacy schema '+version+' must migrate without losing learning history');
+ assert(migrated.schemaVersion==='1.3.0'&&migrated.state.known[0]==='a'&&migrated.state.sessions.length===1,'Legacy schema '+version+' must migrate without losing learning history');
  assert(migrated.state.timer.active===false&&migrated.state.timer.startedAt===null&&migrated.state.timer.lastActivity===0,'Migrated backup timers must always start paused');
 }
 const backupValidationStart=html.indexOf('function validateBackupState(incoming){');
@@ -428,6 +428,16 @@ const courseResultMerge=mergeBackupState(
 assert(courseResultMerge.courseResults['n5-l09'].score===8,'An older backup must not overwrite a newer course result');
 assert(courseResultMerge.courseResults['n5-l08'].score===8,'A newer backup course result must replace an older local result');
 assert(courseResultMerge.courseResults['n5-l07'].score===7,'A course result missing locally must be preserved from backup');
+const lessonStatusMerge=mergeBackupState(
+ {lessonStatus:{'n5-l09':'completed'},lessonStatusUpdatedAt:{'n5-l09':'2026-12-08T12:00:00.000Z'}},
+ {lessonStatus:{'n5-l09':'in_progress'},lessonStatusUpdatedAt:{'n5-l09':'2026-12-08T09:00:00.000Z'}}
+);
+assert(lessonStatusMerge.lessonStatus['n5-l09']==='completed','An older backup must not regress a newer lesson status');
+const newerLessonStatusMerge=mergeBackupState(
+ {lessonStatus:{'n5-l09':'in_progress'},lessonStatusUpdatedAt:{'n5-l09':'2026-12-08T09:00:00.000Z'}},
+ {lessonStatus:{'n5-l09':'review'},lessonStatusUpdatedAt:{'n5-l09':'2026-12-08T12:00:00.000Z'}}
+);
+assert(newerLessonStatusMerge.lessonStatus['n5-l09']==='review','A newer intentional lesson status change must replace an older local status');
 const legacyCourseResultMerge=mergeBackupState({courseResults:{'n5-l09':{score:9,total:10}}},{courseResults:{'n5-l09':{score:2,total:10,completedAt:'2026-12-08T09:00:00.000Z'}}});
 assert(legacyCourseResultMerge.courseResults['n5-l09'].score===9,'A timestamped backup must not overwrite a legacy local course result with no completion timestamp');
 
@@ -750,11 +760,11 @@ assert(html.includes('function clearCourseWrong(key){'), 'Clearing a course wron
 assert(html.includes('state.courseWrongTombstones[key]=new Date().toISOString();'), 'Course wrong-answer deletion must be timestamped');
 assert(html.includes('Object.entries(merged.courseWrongTombstones||{}).forEach'), 'Backup merge must apply course wrong-answer deletion tombstones');
 assert(html.includes("if(key==='courseWrongTombstones'){const combined={...(a||{})};"), 'Merging backups must compare tombstone timestamps rather than blindly replacing them');
-assert(html.includes("const objectKeys=['wrong','lessonStatus','courseResults','courseWrong','courseWrongTombstones','timer'];"), 'Backup payload validation must validate tombstone maps as objects');
+assert(html.includes("const objectKeys=['wrong','lessonStatus','lessonStatusUpdatedAt','courseResults','courseWrong','courseWrongTombstones','timer'];"), 'Backup payload validation must validate tombstone maps as objects');
 assert(html.includes("delete state.courseWrongTombstones?.[key];state.courseWrong[key]={"), 'A newly incorrect answer must clear an older deletion tombstone before saving');
 assert(html.includes("if(entry&&Number.isFinite(removed)&&(!Number.isFinite(updated)||removed>=updated))delete merged.courseWrong[key];"), 'An older wrong-answer entry must not override a newer deletion tombstone');
 assert(html.includes("schemaVersion:'1.2.0'"), 'New exports must use schema version 1.2.0');
-assert(html.includes("['1.0.0','1.1.0','1.2.0'].includes(sourceVersion)"), 'Backup migration must continue accepting older schemas while supporting 1.2.0');
+assert(html.includes("['1.0.0','1.1.0','1.2.0','1.3.0'].includes(sourceVersion)"), 'Backup migration must continue accepting older schemas while supporting 1.2.0');
 assert(html.includes("courseWrongTombstones','timer'"), 'Backup validation must accept and validate tombstone maps');
 assert(html.includes("courseWrongTombstones','activePractice'"), 'Backup migration must allow tombstone maps');
 assert(html.includes("clearCourseWrong('n5-l08-q'+adjIndex)"), 'Correct answers in adjective practice must record deletion tombstones');
@@ -767,8 +777,8 @@ assert(html.includes('combined.reviewed=hasTimestamp?latest.reviewed===true:prev
 assert(html.includes('merged[key]={...(a||{}),...b};'), 'Keyed learning maps must preserve keys that exist only in the current browser');
 assert(html.includes('const currentTime=Date.parse(a?.updatedAt||\'\');const incomingTime=Date.parse(b.updatedAt||\'\');'), 'Active practice conflict resolution must compare saved timestamps');
 assert(html.includes('merged.timer={...(merged.timer||{}),active:false,startedAt:null,lastActivity:0};'), 'Merged backups must always leave the study timer paused');
-assert(html.includes("const payload={schemaVersion:'1.2.0',exportedAt:new Date().toISOString(),app:'japanese-learning-assistant'"), 'Exports must carry the current schema version and application identity');
-assert(html.includes("if(!['1.0.0','1.1.0','1.2.0'].includes(sourceVersion))throw Error('备份版本暂不兼容');"), 'Backup migration must explicitly constrain supported schema versions');
+assert(html.includes("const payload={schemaVersion:'1.3.0',exportedAt:new Date().toISOString(),app:'japanese-learning-assistant'"), 'Exports must carry the current schema version and application identity');
+assert(html.includes("if(!['1.0.0','1.1.0','1.2.0','1.3.0'].includes(sourceVersion))throw Error('备份版本暂不兼容');"), 'Backup migration must explicitly constrain supported schema versions');
 
 assert(html.includes('function studyDateKey(timestamp){'), 'Study sessions must use a stable local calendar date');
 assert(html.includes('if(recoverTimerOnBoot)pauseTimer(\'idle\');'), 'A timer left active by a reload must be closed on startup');
