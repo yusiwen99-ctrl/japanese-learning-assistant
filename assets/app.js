@@ -59,7 +59,39 @@ function renderIndustryProgress(){
  host.append(review);
 }
 
-function go(page){if(activePage==='shadowing'&&page!=='shadowing'){shadowSessionToken++;stopShadowPlayback();if(shadowRecorder&&shadowRecorder.state!=='inactive')stopShadowRecording();if(shadowRecognition){try{shadowRecognition.abort();}catch(e){}shadowRecognition=null;}speakToken++;if('speechSynthesis'in window)window.speechSynthesis.cancel();}else if(activePage!==page&&'speechSynthesis'in window){speakToken++;window.speechSynthesis.cancel();}activePage=page;document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hide',s.id!==page));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page==='vocab'){renderWords();renderFlashcard();}if(page==='courses')renderLessons();if(page==='grammar')renderGrammar();if(page==='listening')renderListeningHome();if(page==='shadowing')renderShadowing();if(page==='review')renderWrongReview();if(page==='industry')renderIndustryWords('全部');if(page==='progress')renderIndustryProgress();}
+let pageExitTimer=null;
+function go(page){
+ const previousPage=activePage;
+ const outgoing=document.getElementById(previousPage);
+ const incoming=document.getElementById(page);
+ if(previousPage==='shadowing'&&page!=='shadowing'){shadowSessionToken++;stopShadowPlayback();if(shadowRecorder&&shadowRecorder.state!=='inactive')stopShadowRecording();if(shadowRecognition){try{shadowRecognition.abort();}catch(e){}shadowRecognition=null;}speakToken++;if('speechSynthesis'in window)window.speechSynthesis.cancel();}
+ else if(previousPage!==page&&'speechSynthesis'in window){speakToken++;window.speechSynthesis.cancel();}
+ if(pageExitTimer!==null){window.clearTimeout(pageExitTimer);pageExitTimer=null;}
+ const sections=[...document.querySelectorAll('main section')];
+ sections.forEach(section=>{section.classList.remove('is-exiting');if(section!==outgoing&&section!==incoming)section.classList.add('hide');});
+ const reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(previousPage!==page&&outgoing&&incoming&&!reduceMotion){
+  outgoing.classList.remove('hide');
+  outgoing.classList.add('is-exiting');
+  incoming.classList.remove('hide');
+  pageExitTimer=window.setTimeout(()=>{
+   if(activePage===page){outgoing.classList.add('hide');outgoing.classList.remove('is-exiting');}
+   pageExitTimer=null;
+  },160);
+ }else{
+  sections.forEach(section=>section.classList.toggle('hide',section.id!==page));
+ }
+ activePage=page;
+ document.querySelectorAll('.tabs button').forEach(button=>button.classList.toggle('active',button.dataset.page===page));
+ if(page==='vocab'){renderWords();renderFlashcard();}
+ if(page==='courses')renderLessons();
+ if(page==='grammar')renderGrammar();
+ if(page==='listening')renderListeningHome();
+ if(page==='shadowing')renderShadowing();
+ if(page==='review')renderWrongReview();
+ if(page==='industry')renderIndustryWords('全部');
+ if(page==='progress')renderIndustryProgress();
+}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.page));
 function renderLessons(){let el=$('lessonList');el.innerHTML='';LESSONS.forEach(l=>{let status=state.lessonStatus[l.id]||l.status;let locked=status==='locked'||l.placeholder;let levelLabel=({N5:'N5核心候选',N5_N4:'N5/N4边界',N4:'N4衔接',review:'综合复习'})[l.levelTag]||'等级待复核';let d=document.createElement('div');d.className='lesson';d.style.cursor='pointer';d.setAttribute('role','button');d.setAttribute('tabindex','0');d.innerHTML=`<h3>${l.title}</h3><p>${l.topics.join(' · ')||'课程内容待编排'}</p><span class="pill">${levelLabel}</span> <span class="pill">${status==='completed'?'已完成':status==='review'?'持续复习':status==='in_progress'?'正在学习':locked?(l.placeholder?'待编排':'按顺序解锁'):'待学习'}</span><p class="sub" style="margin-top:8px">${locked?(l.placeholder?'课程内容待编排':'完成前序课程后开放'):'点击查看课程详情 →'}</p>`;d.addEventListener('click',()=>openLesson(l.id));d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLesson(l.id)}});el.append(d)})}
 const FOUNDATION_LESSONS={
@@ -278,7 +310,7 @@ function answerFoundation(choice){
  $('foundationFeedback').innerHTML='<div class="notice" style="margin-top:12px">'+(correct?'回答正确！':'这题答错了。')+'<br>正确答案：'+String.fromCharCode(65+q[2])+'. '+q[1][q[2]]+'<br>'+q[3]+'</div><button class="btn" style="margin-top:10px" onclick="nextFoundationQuestion()">'+(foundationIndex===FOUNDATION_LESSONS[foundationCurrent].questions.length-1?'查看成绩':'下一题')+'</button>';
 }
 function nextFoundationQuestion(){foundationIndex++;foundationAnswered=false;renderFoundationQuestion()}
-function openLesson(id){const l=LESSONS.find(x=>x.id===id);if(!l)return;const status=state.lessonStatus[l.id]||l.status;$('modalTitle').textContent='课程详情';let body='';if(l.placeholder||status==='locked'){body=`<div class="detail"><h2>${l.title}</h2><p>${l.placeholder?'这节课的内容还在编排中。':'本课内容已准备，按学习顺序开放。请先完成前面的课程。'}</p><p class="sub">我们会按照 N5 → N4 → N3 的顺序逐课开放，不会跳过尚未完成的前序课程。</p></div>`}else if(id==='n5-l08'){body=`<div class="detail"><h2>N5 第8课｜形容词复习</h2><p>い形容词与な形容词：分类、活用和连接</p><div class="notice">这节课按你的学习记录保留为复习课。重点不是重新学习，而是检查容易混淆的变化规则。</div><h3>一、先分清两类形容词</h3><div class="detailgrid"><div><small>い形容词</small>おいしい → おいしくない<br>寒い → 寒かった</div><div><small>な形容词</small>静かです → 静かではありません<br>便利でした</div></div><h3 style="margin-top:18px">二、变化规则</h3><div class="lesson"><b>い形容词</b><p>肯定：おいしいです</p><p>否定：おいしくないです／おいしくありません</p><p>过去：おいしかったです</p><p>过去否定：おいしくなかったです</p><p>连接：おいしくて、安いです</p></div><div class="lesson"><b>な形容词</b><p>肯定：静かです</p><p>否定：静かではありません</p><p>过去：静かでした</p><p>过去否定：静かではありませんでした</p><p>连接：静かで、きれいです</p></div><div class="notice">特别注意：「きれい」虽然以「い」结尾，但它是な形容词，所以不能说「きれいくない」。</div><h3 style="margin-top:18px">三、互动复习</h3><p class="sub">共15题，不提前给提示。每题提交后显示答案和详细解释。</p><div id="adjPractice"><button class="btn" onclick="startAdjPractice()">开始15题复习</button></div><button class="secondary" style="margin-top:12px" onclick="setLessonStatus('n5-l08','review')">保持为持续复习</button></div>`}else if(id==='n5-l09'){body=`<div class="detail"><h2>N5 第9课｜第三部分「から」</h2><p>用「から」说明原因和理由</p><div class="notice">你的前两部分学习进度予以保留。本页面直接进入第三部分，不重新讲解已学内容。</div><h3>一、核心意思</h3><p>「から」放在原因或理由句之后，表示“因为……”。后半句说明结果、判断或行动。</p><div class="detailgrid"><div><small>基本结构</small>原因句 + から、结果句</div><div><small>名词／な形容词</small>雨ですから、行きません。</div><div><small>い形容词</small>寒いですから、窓を閉めます。</div><div><small>动词ます形</small>雨が降りますから、出かけません。</div></div><h3 style="margin-top:18px">二、例句</h3><div class="lesson"><b>今日は雨ですから、出かけません。</b><p>因为今天下雨，所以不出门。</p><button class="secondary" onclick="speak('今日は雨ですから、出かけません。')">🔊 听例句</button></div><div class="lesson"><b>日本語が好きですから、毎日勉強します。</b><p>因为喜欢日语，所以每天学习。</p><button class="secondary" onclick="speak('日本語が好きですから、毎日勉強します。')">🔊 听例句</button></div><div class="lesson"><b>昨日は寒かったですから、窓を開けませんでした。</b><p>因为昨天很冷，所以没有开窗。</p><button class="secondary" onclick="speak('昨日は寒かったですから、窓を開けませんでした。')">🔊 听例句</button></div><h3 style="margin-top:18px">三、容易出错的地方</h3><ul><li>「から」前面必须先说出原因，不能把原因和结果顺序弄反。</li><li>本课先按礼貌体练习：です／ます形式 + から。</li><li>「から」后面通常接结果或说话人的判断、请求等内容。</li></ul><div class="notice">学习顺序：先理解句子结构，再做题。答题前不会显示提示；提交后会显示正确答案和原因。</div><h3 style="margin-top:18px">四、互动练习</h3><p class="sub">共15题，逐题作答，系统会统计本次正确率。</p><div id="karaPractice"><button class="btn" onclick="startKaraPractice()">开始15题练习</button></div><button class="secondary" style="margin-top:12px" onclick="setLessonStatus('n5-l09','in_progress')">保存为正在学习</button></div>`}else if(FOUNDATION_LESSONS[id]){body=renderFoundationLesson(id)}else{body=`<div class="detail"><h2>${l.title}</h2><p>${l.topics.join(' · ')||'课程内容待编排'}</p><p class="sub">本课程内容正在按学习顺序制作。</p></div>`}$('modalContent').innerHTML=body;$('modal').classList.remove('hide')}
+function openLesson(id){const l=LESSONS.find(x=>x.id===id);if(!l)return;const status=state.lessonStatus[l.id]||l.status;$('modalTitle').textContent='课程详情';let body='';if(l.placeholder||status==='locked'){body=`<div class="detail"><h2>${l.title}</h2><p>${l.placeholder?'这节课的内容还在编排中。':'本课内容已准备，按学习顺序开放。请先完成前面的课程。'}</p><p class="sub">我们会按照 N5 → N4 → N3 的顺序逐课开放，不会跳过尚未完成的前序课程。</p></div>`}else if(id==='n5-l08'){body=`<div class="detail"><h2>N5 第8课｜形容词复习</h2><p>い形容词与な形容词：分类、活用和连接</p><div class="notice">这节课按你的学习记录保留为复习课。重点不是重新学习，而是检查容易混淆的变化规则。</div><h3>一、先分清两类形容词</h3><div class="detailgrid"><div><small>い形容词</small>おいしい → おいしくない<br>寒い → 寒かった</div><div><small>な形容词</small>静かです → 静かではありません<br>便利でした</div></div><h3 style="margin-top:18px">二、变化规则</h3><div class="lesson"><b>い形容词</b><p>肯定：おいしいです</p><p>否定：おいしくないです／おいしくありません</p><p>过去：おいしかったです</p><p>过去否定：おいしくなかったです</p><p>连接：おいしくて、安いです</p></div><div class="lesson"><b>な形容词</b><p>肯定：静かです</p><p>否定：静かではありません</p><p>过去：静かでした</p><p>过去否定：静かではありませんでした</p><p>连接：静かで、きれいです</p></div><div class="notice">特别注意：「きれい」虽然以「い」结尾，但它是な形容词，所以不能说「きれいくない」。</div><h3 style="margin-top:18px">三、互动复习</h3><p class="sub">共15题，不提前给提示。每题提交后显示答案和详细解释。</p><div id="adjPractice"><button class="btn" onclick="startAdjPractice()">开始15题复习</button></div><button class="secondary" style="margin-top:12px" onclick="setLessonStatus('n5-l08','review')">保持为持续复习</button></div>`}else if(id==='n5-l09'){body=`<div class="detail"><h2>N5 第9课｜第三部分「から」</h2><p>用「から」说明原因和理由</p><div class="notice">你的前两部分学习进度予以保留。本页面直接进入第三部分，不重新讲解已学内容。</div><h3>一、核心意思</h3><p>「から」放在原因或理由句之后，表示“因为……”。后半句说明结果、判断或行动。</p><div class="detailgrid"><div><small>基本结构</small>原因句 + から、结果句</div><div><small>名词／な形容词</small>雨ですから、行きません。</div><div><small>い形容词</small>寒いですから、窓を閉めます。</div><div><small>动词ます形</small>雨が降りますから、出かけません。</div></div><h3 style="margin-top:18px">二、例句</h3><div class="lesson"><b>今日は雨ですから、出かけません。</b><p>因为今天下雨，所以不出门。</p><button class="secondary" onclick="speak('今日は雨ですから、出かけません。')">🔊 听例句</button></div><div class="lesson"><b>日本語が好きですから、毎日勉強します。</b><p>因为喜欢日语，所以每天学习。</p><button class="secondary" onclick="speak('日本語が好きですから、毎日勉強します。')">🔊 听例句</button></div><div class="lesson"><b>昨日は寒かったですから、窓を開けませんでした。</b><p>因为昨天很冷，所以没有开窗。</p><button class="secondary" onclick="speak('昨日は寒かったですから、窓を開けませんでした。')">🔊 听例句</button></div><h3 style="margin-top:18px">三、容易出错的地方</h3><ul><li>「から」前面必须先说出原因，不能把原因和结果顺序弄反。</li><li>本课先按礼貌体练习：です／ます形式 + から。</li><li>「から」后面通常接结果或说话人的判断、请求等内容。</li></ul><div class="notice">学习顺序：先理解句子结构，再做题。答题前不会显示提示；提交后会显示正确答案和原因。</div><h3 style="margin-top:18px">四、互动练习</h3><p class="sub">共15题，逐题作答，系统会统计本次正确率。</p><div id="karaPractice"><button class="btn" onclick="startKaraPractice()">开始15题练习</button></div><button class="secondary" style="margin-top:12px" onclick="setLessonStatus('n5-l09','in_progress')">保存为正在学习</button></div>`}else if(FOUNDATION_LESSONS[id]){body=renderFoundationLesson(id)}else{body=`<div class="detail"><h2>${l.title}</h2><p>${l.topics.join(' · ')||'课程内容待编排'}</p><p class="sub">本课程内容正在按学习顺序制作。</p></div>`}$('modalContent').innerHTML=body;showModal()}
 const ADJ_QUESTIONS=[
  {q:"「おいしい」的否定形式是哪一个？",choices:["おいしいくないです","おいしくないです","おいしないです","おいしかないです"],a:1,why:"い形容词否定：去掉词尾「い」再加「くない」：おいしい → おいしくないです。"},
  {q:"「きれい」属于哪一类形容词？",choices:["い形容词","な形容词","动词","名词"],a:1,why:"「きれい」是な形容词。虽然以「い」结尾，但不能按い形容词规则变化。"},
@@ -406,9 +438,35 @@ function detail(w){
  }
  const grid=rows.map(([k,v])=>`<div><small>${k}</small>${v||'待核验'}</div>`).join('');
  $('modalContent').innerHTML=`<div class="detail"><h2>${w.jp}</h2><p>${w.kana}</p><p>${w.zh}</p><div class="detailgrid">${grid}</div>${extra}<button class="btn" onclick="markKnown('${w.id}')">标记已掌握</button></div>`;
- $('modal').classList.remove('hide')
+ showModal()
 }
-function closeModal(){$('modal').classList.add('hide')}function markKnown(id){if(!state.known.includes(id))state.known.push(id);save();closeModal()}
+let modalCloseTimer=null,modalCloseToken=0;
+function showModal(){
+ const modal=$('modal');
+ if(modalCloseTimer!==null){window.clearTimeout(modalCloseTimer);modalCloseTimer=null;}
+ modalCloseToken++;
+ modal.classList.remove('is-closing','hide');
+}
+function closeModal(){
+ const modal=$('modal');
+ if(modal.classList.contains('hide')||modal.classList.contains('is-closing'))return;
+ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  modalCloseToken++;
+  modal.classList.remove('is-closing');
+  modal.classList.add('hide');
+  return;
+ }
+ modal.classList.add('is-closing');
+ const token=++modalCloseToken;
+ modalCloseTimer=window.setTimeout(()=>{
+  if(token===modalCloseToken&&modal.classList.contains('is-closing')){
+   modal.classList.remove('is-closing');
+   modal.classList.add('hide');
+  }
+  if(token===modalCloseToken)modalCloseTimer=null;
+ },180);
+}
+function markKnown(id){if(!state.known.includes(id))state.known.push(id);save();closeModal()}
 let speakToken=0;function speak(t){
  if(!('speechSynthesis'in window)){alert('当前浏览器不支持日语朗读');return}
  const synth=window.speechSynthesis, token=++speakToken;
