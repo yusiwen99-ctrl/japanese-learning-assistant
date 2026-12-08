@@ -565,3 +565,6 @@ for (const name of questionBanks) {
 
 console.log('Validated ' + checkedQuestions + ' questions across ' + questionBanks.length + ' question banks.');
 console.log('Validated ' + vocabulary.length + ' vocabulary items, ' + verbs.length + ' verb conjugation sets, ' + adjectives.length + ' adjective sets, ' + vocabulary.filter(word => word.category === '行业词汇').length + ' industry terms, ' + grammarIds.length + ' grammar points, and ' + curriculum.length + ' linked N5 lesson entries.');
+
+// Keep exported Blob URLs alive long enough for slower mobile browser download handoff.
+assert(html.includes('setTimeout(()=>URL.revokeObjectURL(url),60000)'), 'Backup export must not revoke its object URL too early on mobile browsers');
