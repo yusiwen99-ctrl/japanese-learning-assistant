@@ -744,6 +744,8 @@ const migrationSource=html.slice(html.indexOf('function migrateBackupPayload(dat
 const migrationKeys=migrationSource.match(/const allowedKeys=\[([^\]]+)\]/)?.[1]||'';
 const validationStart=html.indexOf('function validateBackupState(incoming){');
 const validationEnd=html.indexOf('return true;}',validationStart);
+const validationSource=html.slice(validationStart,validationEnd+'return true;}'.length);
+const validationKeys=validationSource.match(/const arrayKeys=\[([^\]]+)\]/)?.[1]||'';
 for(const collection of completionCollections){
   assert(migrationKeys.includes("'"+collection+"'"),'Backup migration allowlist must include completed practice results: '+collection);
   assert(validationKeys.includes("'"+collection+"'"),'Backup type validation must include completed practice results: '+collection);
