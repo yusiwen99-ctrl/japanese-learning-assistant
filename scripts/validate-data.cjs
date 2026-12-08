@@ -934,3 +934,44 @@ assert(shadowNavigation.includes("if(shadowRecordingActive()){$('recordStatus').
 assert(shadowNavigation.includes('URL.revokeObjectURL(shadowUrl)')&&shadowNavigation.includes("$('playUserRecording').disabled=true"),'Changing sentences must discard the previous sentence recording to prevent mismatched playback');
 assert(html.includes("recorder.onerror=e=>{")&&html.includes("recordingFailed=true;console.warn('跟读录音发生错误'")&&html.includes("recordingStream.getTracks().forEach(t=>t.stop())"),'Recorder errors must release microphone tracks if recorder shutdown fails');
 console.log('Validated recorder error cleanup and sentence-to-recording association safeguards.');
+
+ // Phase 4 runtime regression fixtures for sentence/recording association and mode locks.
+const shadowRuntimeStart=html.indexOf('function shadowRecordingActive(){');
+const shadowRuntimeEnd=html.indexOf('async function startShadowRecording()',shadowRuntimeStart);
+assert(shadowRuntimeStart>=0&&shadowRuntimeEnd>shadowRuntimeStart,'Shadowing runtime helpers are missing');
+const shadowRuntimeSource=html.slice(shadowRuntimeStart,shadowRuntimeEnd);
+const shadowElements={recordStatus:{textContent:''},playUserRecording:{disabled:false},shadowTranscript:{textContent:''}};
+const shadowRuntime={
+  shadowRecorder:{state:'recording'},shadowMode:'sentence',shadowIndex:1,
+  shadowUrl:'blob:previous-recording',shadowBlob:{size:123},shadowChunks:[{size:123}],
+  shadowPlayback:{pause(){this.paused=true;},currentTime:0},
+  SHADOW_LINES:[{jp:'一つ目',zh:'第一句'},{jp:'二つ目',zh:'第二句'},{jp:'三つ目',zh:'第三句'}],
+  $:id=>shadowElements[id],
+  URL:{revoked:[],revokeObjectURL(url){this.revoked.push(url);}},
+  stopShadowPlayback(){this.playbackStopped=true;this.shadowPlayback=null;},
+  updateShadowMode(){this.modeUpdated=true;},
+  updateShadowSentence(){this.sentenceUpdated=true;}
+};
+vm.runInNewContext(shadowRuntimeSource,shadowRuntime);
+shadowRuntime.previousShadowSentence();
+assert(shadowRuntime.shadowIndex===1,'Previous sentence navigation must not change the active sentence while recording');
+assert(shadowRuntime.shadowMode==='sentence','Changing shadow mode must not take effect while recording');
+assert(shadowElements.recordStatus.textContent.includes('先停止录音'),'Active recording must explain why navigation is blocked');
+shadowRuntime.setShadowMode('shadow');
+assert(shadowRuntime.shadowMode==='sentence','Shadowing mode must remain unchanged during an active recording');
+shadowRuntime.shadowRecorder.state='inactive';
+shadowRuntime.previousShadowSentence();
+assert(shadowRuntime.shadowIndex===0,'Previous sentence navigation must work after recording stops');
+assert(shadowRuntime.shadowUrl===null&&shadowRuntime.shadowBlob===null&&shadowRuntime.shadowChunks.length===0,'Changing sentences must clear the prior recording payload');
+assert(shadowRuntime.URL.revoked.includes('blob:previous-recording'),'Changing sentences must revoke the previous recording URL');
+assert(shadowElements.playUserRecording.disabled===true,'Previous sentence recording must not remain playable for a new sentence');
+shadowRuntime.shadowUrl='blob:second-recording';shadowRuntime.shadowBlob={size:88};shadowRuntime.shadowChunks=[{size:88}];
+shadowRuntime.shadowIndex=0;
+shadowRuntime.nextShadowSentence();
+assert(shadowRuntime.shadowIndex===1,'Next sentence navigation must work after recording stops');
+assert(shadowRuntime.shadowUrl===null&&shadowRuntime.shadowBlob===null,'Next sentence navigation must also clear the previous recording');
+shadowRuntime.shadowIndex=shadowRuntime.SHADOW_LINES.length-1;
+shadowRuntime.nextShadowSentence();
+assert(shadowRuntime.shadowIndex===shadowRuntime.SHADOW_LINES.length-1,'Next sentence navigation must respect the final sentence boundary');
+console.log('Phase 4 runtime checks passed: recording locks, sentence navigation, and stale-audio cleanup.');
+
