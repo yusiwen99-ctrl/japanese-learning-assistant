@@ -77,3 +77,41 @@ Move one boundary at a time and keep the browser smoke suite green after each ch
 ## Audit conclusion
 
 The safest next implementation step is Stage A: extract CSS and JavaScript as static assets while updating the test server, syntax workflow, and data validator in the same change. Feature-level modularization should follow only after that compatibility-preserving boundary is proven by CI.
+
+
+## Implementation status — 2026-12-09
+
+The Stage A extraction described above is now implemented on the development branch. This section supersedes the earlier statement that Stage A is the next implementation step.
+
+### Verified repository state
+
+- Branch: `codex/upgrade-japanese-learning-assistant-2026-12-08`
+- Verified head at audit time: `537657e8ab574b4448eabc31c40f3c11726052bd`
+- `index.html`: 19,073 bytes; application stylesheet and script are external assets.
+- `assets/app.css`: 13,059 bytes.
+- `assets/app.js`: 271,458 bytes.
+- The app remains a classic script so existing inline event handlers can continue to resolve global functions.
+- The browser smoke server serves HTML, CSS, and JavaScript with explicit MIME types and rejects paths outside the repository root.
+- The data validator reads the extracted application assets and still compares embedded vocabulary/curriculum data with their JSON counterparts.
+
+### CI evidence
+
+For the verified head above, the GitHub Actions PR checks completed successfully:
+
+- Check application JavaScript — run `48108242529`, conclusion `success`; both the JavaScript syntax check and data/question-bank validation steps passed.
+- Browser smoke test — run `48108242466`, conclusion `success`; Playwright Chromium browser smoke step passed.
+
+These are hosted CI results, not physical-device results. iPhone Safari/Chrome, real microphone permission behavior, and lock-screen/background behavior remain pending manual device acceptance.
+
+### Next safe sequence
+
+1. Treat Stage A as complete; do not repeat the extraction.
+2. Before moving shared persistence code, finish reviewing the existing backup schema, migration, merge, rollback, and active-practice checkpoint contracts in `assets/app.js` and `scripts/validate-data.cjs`.
+3. Add focused regression fixtures for storage-key preservation, unknown-field handling, legacy backup restoration, merge idempotency, and failed-write rollback where coverage is not already explicit.
+4. Only then begin Stage C by extracting one persistence boundary at a time. Keep `jpStudyApp_v1`, serialized field names, lesson/question/session IDs, and unknown learner data behavior compatible.
+5. For every code change, require both CI workflows to pass before the next extraction. Do not treat a documentation-only update as proof of runtime behavior.
+6. Keep PR #1 open and Draft. Do not merge, mark ready, or publish Pages without explicit owner approval.
+
+### Current decision
+
+Stage A is complete and CI-green at the recorded commit. The next implementation task is a persistence-compatibility review, not further mechanical asset splitting. No learner data or production deployment was modified by this audit update.
