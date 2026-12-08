@@ -16,15 +16,17 @@ const markup = fs.readFileSync('index.html', 'utf8');
 const appJs = fs.readFileSync('assets/app.js', 'utf8');
 const storageJs = fs.readFileSync('assets/storage.js', 'utf8');
 const backupJs = fs.readFileSync('assets/backup.js', 'utf8');
+const progressJs = fs.readFileSync('assets/progress.js', 'utf8');
 const appCss = fs.readFileSync('assets/app.css', 'utf8');
-const html = markup + '\n' + storageJs + '\n' + backupJs + '\n' + appJs + '\n' + appCss;
+const html = markup + '\n' + storageJs + '\n' + backupJs + '\n' + progressJs + '\n' + appJs + '\n' + appCss;
 
 assert(Array.isArray(vocabulary), 'vocabulary.json must contain an array');
 assert(Array.isArray(curriculum), 'curriculum_n5.json must contain an array');
 
-assert(markup.includes('<script src="./assets/storage.js"></script><script src="./assets/backup.js"></script><script src="./assets/app.js"></script>'), 'Storage and backup services must load before the classic application script');
+assert(markup.includes('<script src="./assets/storage.js"></script><script src="./assets/backup.js"></script><script src="./assets/progress.js"></script><script src="./assets/app.js"></script>'), 'Storage, backup, and progress services must load before the classic application script');
 assert(backupJs.includes('function migrateBackupPayload(data)') && backupJs.includes('function mergeBackupState(current,incoming)'), 'Backup migration and merge policies must live in the extracted backup service');
 assert(!appJs.includes('function migrateBackupPayload(data)') && !appJs.includes('function mergeBackupState(current,incoming)'), 'Application code must not duplicate the extracted backup service');
+assert(progressJs.includes('function persistPracticeCompletion(module,collection,record)') && !appJs.includes('function persistPracticeCompletion(module,collection,record)'), 'Atomic practice completion must live in the extracted progress service');
 assert(appJs.includes('KotonohaStorage.getItem(KEY)') && appJs.includes('KotonohaStorage.setItem(KEY,JSON.stringify(state))'), 'Startup reads and ordinary saves must use the shared storage adapter');
 assert(!appJs.includes('localStorage.getItem(KEY)') && !appJs.includes('localStorage.setItem(KEY,'), 'Application persistence must not bypass the storage adapter');
 const adapterContext={window:{localStorage:{values:new Map([['jpStudyApp_v1','legacy']]),getItem(key){return this.values.has(key)?this.values.get(key):null;},setItem(key,value){this.values.set(key,String(value));}}}};
@@ -1017,7 +1019,7 @@ timerFixture.appendStudyInterval(timerEnd,timerStart);
 assert(timerFixture.state.sessions.length===beforeTimerRecords,'Invalid or reversed timer intervals must not create study records');
 // Practice completion must commit the result and clear the resumable snapshot atomically.
 const completionHelperStart=html.indexOf('function persistPracticeCompletion(');
-const completionHelperEnd=html.indexOf('function preparePracticeStart(',completionHelperStart);
+const completionHelperEnd=html.indexOf('\n',completionHelperStart);
 assert(completionHelperStart>=0&&completionHelperEnd>completionHelperStart,'Practice completion transaction helper is missing');
 const completionHelper=html.slice(completionHelperStart,completionHelperEnd);
 const previousPractice={module:'basicListening',index:2,answered:true,selected:1};
