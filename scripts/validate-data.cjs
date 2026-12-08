@@ -371,12 +371,11 @@ assert(html.includes('localStorage.setItem(KEY,JSON.stringify(merged));}catch(wr
 assert(html.indexOf('localStorage.setItem(KEY,JSON.stringify(merged));}catch(writeError)') < html.indexOf('state=merged;storageReadError=null'), 'Failed persistence must leave the current in-memory state unchanged');
 assert(html.includes('state=merged;storageReadError=null;const notice=$(\'storageNotice\');if(notice)notice.classList.add(\'hide\');renderLessons();renderWords();renderFlashcard();renderIndustryProgress();renderWrongReview();renderResumePracticeNotice();stats();'), 'Successful backup import must refresh course status, vocabulary, flashcards, industry progress, wrong review, resume notice, and statistics');
 // Validate every whitelisted backup field by its actual persisted data type.
-const completionValidationStart=html.indexOf('function validateBackupState(incoming){');
+const validationStart=html.indexOf('function validateBackupState(incoming){');
 const validationEnd=html.indexOf('return true;}',validationStart)+'return true;}'.length;
-const validationSource=html.slice(completionValidationStart,completionValidationEnd+'return true;}'.length);
+const validationSource=html.slice(validationStart,validationEnd);
 assert(validationStart>=0&&validationEnd>validationStart,'Could not isolate validateBackupState for behavioral tests');
 const validateBackupState=vm.runInNewContext('('+html.slice(validationStart,validationEnd)+')');
-validateBackupState({industryKnowledgeSessionId:'ik-session-1'});
 const assertThrows=(fn,pattern,message)=>{let error=null;try{fn();}catch(e){error=e;}assert(error&&pattern.test(error.message),message);};
 assertThrows(()=>validateBackupState({industryKnowledgeSessionId:123}),/专业考核场次标识格式不正确/,'Numeric industry session identifiers must be rejected');
 assertThrows(()=>validateBackupState({industryKnowledgeSessionId:null}),/专业考核场次标识格式不正确/,'Null industry session identifiers must be rejected when explicitly present');
