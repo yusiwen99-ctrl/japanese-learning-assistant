@@ -273,6 +273,10 @@ for (const marker of [
   "clearActivePractice('basicListening')",
   "module:'industryListening'",
   "module:'industryRoleplay'",
+  "module:'industrySafety'",
+  'resumeIndustrySafetyExam()',
+  'nextIndustrySafetyQuestion()',
+  'answerIndustrySafety(state.activePractice.selected,true)',
   'resumeIndustryRoleplay()',
   'nextIndustryRoleplay()',
   'answerIndustryRoleplay(p.selected,true)',
@@ -283,6 +287,7 @@ for (const marker of [
 }
 assert(html.includes('id="resumePracticeNotice"'), 'Homepage resume-practice notice is missing');
 assert(html.includes("'industryRoleplay'"), 'Roleplay resume module is missing from homepage recovery');
+assert(html.includes("'industrySafety'"), 'Food safety resume module is missing from homepage recovery');
 assert(html.includes('state.activePractice.questions'), 'Mock exam question order is not persisted');
 
 const completionGuards = [
