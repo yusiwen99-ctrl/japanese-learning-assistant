@@ -341,6 +341,7 @@ for (const marker of ["<meta name=\"viewport\" content=\"width=device-width,init
 assert(html.includes('function migrateBackupPayload(data)'), 'Backup imports must pass through an explicit version migration step');
 assert(html.includes("const sourceVersion=data.schemaVersion||'1.0.0'"), 'Versionless legacy backups must be treated as schema 1.0.0');
 assert(html.includes("const allowedKeys=['known','wrong','sessions'"), 'Backup migration must enforce the supported state-key whitelist');
+assert(html.includes("e.message&&e.message.startsWith('备份包含不支持的数据字段：')"), 'Unsupported backup fields must produce a clear user-facing error');
 assert(html.includes("replace(/^\\\\uFEFF/,'')"), 'Backup import must tolerate a UTF-8 BOM');
 assert(html.includes("return {...data,schemaVersion:'1.1.0',state:migratedState}"), 'Legacy backups must be normalized to the current schema and pause timers');
 assert(html.includes('localStorage.setItem(KEY,JSON.stringify(merged));}catch(writeError)'), 'Backup must be persisted before replacing in-memory state');
