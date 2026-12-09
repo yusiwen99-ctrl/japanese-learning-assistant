@@ -302,7 +302,8 @@
     "status": "locked",
     "vocabularyIds": [],
     "grammarIds": [],
-    "levelTag": "N5"
+    "levelTag": "N5",
+    "placeholder": true
   },
   {
     "id": "n5-l11",
@@ -315,7 +316,8 @@
     "status": "locked",
     "vocabularyIds": [],
     "grammarIds": [],
-    "levelTag": "N5"
+    "levelTag": "N5",
+    "placeholder": true
   },
   {
     "id": "n5-l12",
@@ -328,7 +330,8 @@
     "status": "locked",
     "vocabularyIds": [],
     "grammarIds": [],
-    "levelTag": "N5_N4"
+    "levelTag": "N5_N4",
+    "placeholder": true
   },
   {
     "id": "n5-l13",
@@ -341,7 +344,8 @@
     "status": "locked",
     "vocabularyIds": [],
     "grammarIds": [],
-    "levelTag": "N5_N4"
+    "levelTag": "N5_N4",
+    "placeholder": true
   },
   {
     "id": "n5-l14",
@@ -364,7 +368,8 @@
     "status": "locked",
     "vocabularyIds": [],
     "grammarIds": [],
-    "levelTag": "N4"
+    "levelTag": "N4",
+    "placeholder": true
   },
   {
     "id": "n5-l16",
@@ -376,7 +381,8 @@
     "status": "locked",
     "vocabularyIds": [],
     "grammarIds": [],
-    "levelTag": "N5"
+    "levelTag": "N5",
+    "placeholder": true
   },
   {
     "id": "n5-l17",
@@ -388,7 +394,8 @@
     "status": "locked",
     "vocabularyIds": [],
     "grammarIds": [],
-    "levelTag": "N5"
+    "levelTag": "N5",
+    "placeholder": true
   },
   {
     "id": "n5-l18",
@@ -400,7 +407,8 @@
     "status": "locked",
     "vocabularyIds": [],
     "grammarIds": [],
-    "levelTag": "N5"
+    "levelTag": "N5",
+    "placeholder": true
   },
   {
     "id": "n5-l19",
@@ -413,7 +421,8 @@
     "status": "locked",
     "vocabularyIds": [],
     "grammarIds": [],
-    "levelTag": "N5_N4"
+    "levelTag": "N5_N4",
+    "placeholder": true
   },
   {
     "id": "n5-l20",
@@ -426,7 +435,8 @@
     "status": "locked",
     "vocabularyIds": [],
     "grammarIds": [],
-    "levelTag": "N5_N4"
+    "levelTag": "N5_N4",
+    "placeholder": true
   },
   {
     "id": "n5-l21",
@@ -440,7 +450,8 @@
     "status": "locked",
     "vocabularyIds": [],
     "grammarIds": [],
-    "levelTag": "N4"
+    "levelTag": "N4",
+    "placeholder": true
   },
   {
     "id": "n5-l22",
@@ -452,7 +463,8 @@
     "status": "locked",
     "vocabularyIds": [],
     "grammarIds": [],
-    "levelTag": "N4"
+    "levelTag": "N4",
+    "placeholder": true
   },
   {
     "id": "n5-l23",
@@ -465,7 +477,8 @@
     "status": "locked",
     "vocabularyIds": [],
     "grammarIds": [],
-    "levelTag": "N5"
+    "levelTag": "N5",
+    "placeholder": true
   },
   {
     "id": "n5-l24",
@@ -480,7 +493,8 @@
     "status": "locked",
     "vocabularyIds": [],
     "grammarIds": [],
-    "levelTag": "N5_N4"
+    "levelTag": "N5_N4",
+    "placeholder": true
   },
   {
     "id": "n5-l25",
@@ -494,6 +508,7 @@
     "status": "locked",
     "vocabularyIds": [],
     "grammarIds": [],
-    "levelTag": "review"
+    "levelTag": "review",
+    "placeholder": true
   }
 ]
