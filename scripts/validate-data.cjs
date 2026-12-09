@@ -32,7 +32,7 @@ assert(!appJs.includes('function appendStudyInterval(startAt,endAt)') && !appJs.
 assert(backupJs.includes('function migrateBackupPayload(data)') && backupJs.includes('function mergeBackupState(current,incoming)'), 'Backup migration and merge policies must live in the extracted backup service');
 assert(!appJs.includes('function migrateBackupPayload(data)') && !appJs.includes('function mergeBackupState(current,incoming)'), 'Application code must not duplicate the extracted backup service');
 assert(progressJs.includes('function persistPracticeCompletion(module,collection,record)') && !appJs.includes('function persistPracticeCompletion(module,collection,record)'), 'Atomic practice completion must live in the extracted progress service');
-assert(appJs.includes('KotonohaStorage.getItem(KEY)') && appJs.includes('KotonohaStorage.setItem(KEY,JSON.stringify(state))'), 'Startup reads and ordinary saves must use the shared storage adapter');
+assert(appJs.includes('KotonohaStorage.getItem(KEY)') && appJs.includes('KotonohaStorage.commitState('), 'Startup reads and state updates must use the shared transactional storage adapter');
 assert(!appJs.includes('localStorage.getItem(KEY)') && !appJs.includes('localStorage.setItem(KEY,'), 'Application persistence must not bypass the storage adapter');
 assert(appJs.includes("const TEST_MODE=new URLSearchParams(window.location.search).get('mode')==='test';const KEY=TEST_MODE?'jpStudyApp_test_v1':'jpStudyApp_v1';"), 'Formal and test sandbox modes must use independent storage keys');
 assert(appJs.includes("badge.textContent='[测试沙盒模式 - 数据不计入正式学习]'"), 'Test sandbox mode must display its data-isolation warning');
