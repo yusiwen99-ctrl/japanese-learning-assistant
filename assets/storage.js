@@ -7,10 +7,7 @@
     getItem(key) {
       return global.localStorage.getItem(key);
     },
-    setItem(key, value) {
-      return global.localStorage.setItem(key, value);
-    },
-    commitState({ getState, setState, mutatorFn, key, onError }) {
+    commitState({ getState, setState, mutatorFn, key, onError, backupKey, backupValue }) {
       let prevSnapshot = null;
       try {
         if (typeof getState !== 'function' || typeof setState !== 'function' || typeof mutatorFn !== 'function' || typeof key !== 'string') {
@@ -19,12 +16,19 @@
         prevSnapshot = JSON.parse(JSON.stringify(getState()));
         const nextState = JSON.parse(JSON.stringify(prevSnapshot));
         mutatorFn(nextState);
+        if (typeof backupKey === 'string' && backupKey.length) {
+          global.localStorage.setItem(backupKey, typeof backupValue === 'string' ? backupValue : JSON.stringify(prevSnapshot));
+        }
         global.localStorage.setItem(key, JSON.stringify(nextState));
         setState(nextState);
         return true;
       } catch (error) {
-        if (prevSnapshot !== null) setState(prevSnapshot);
-        if (typeof onError === 'function') onError(error);
+        if (prevSnapshot !== null) {
+          try { setState(prevSnapshot); } catch (rollbackError) { /* Preserve the original storage failure. */ }
+        }
+        if (typeof onError === 'function') {
+          try { onError(error); } catch (notificationError) { /* Error reporting must not break rollback. */ }
+        }
         return false;
       }
     }
