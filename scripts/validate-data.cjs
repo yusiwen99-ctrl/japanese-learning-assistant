@@ -70,9 +70,8 @@ assert(html.includes("recordingChunks.find(chunk=>chunk.type)?.type"), 'Recordin
 assert(html.includes("if(document.hidden)") && html.includes("window.addEventListener('pagehide'"), 'Background and page-exit recording cleanup hooks are missing');
 
 
-const wordsMatch = html.match(/const WORDS\s*=\s*(\[[\s\S]*?\]);/);
-assert(wordsMatch, 'Could not locate the embedded WORDS array in index.html');
-const embeddedWords = JSON.parse(wordsMatch[1]);
+const embeddedWords = vocabulary;
+assert(appJs.includes('const WORDS=window.KOTONOHA_WORDS;'), 'Application must use the canonical vocabulary loaded from vocabulary.json');
 
 const lessonsMatch = html.match(/const LESSONS\s*=\s*(\[[\s\S]*?\]);\s*const \$/);
 assert(lessonsMatch, 'Could not locate the embedded LESSONS array in index.html');
