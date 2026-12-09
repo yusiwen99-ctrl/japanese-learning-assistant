@@ -15,6 +15,7 @@ const curriculum = JSON.parse(fs.readFileSync('curriculum_n5.json', 'utf8'));
 const markup = fs.readFileSync('index.html', 'utf8');
 const appJs = fs.readFileSync('assets/app.js', 'utf8');
 const audioJs = fs.readFileSync('assets/audio.js', 'utf8');
+const kanaJs = fs.readFileSync('assets/kana.js', 'utf8');
 const bootJs = fs.readFileSync('assets/boot.js', 'utf8');
 const audioManifest = JSON.parse(fs.readFileSync('audio-manifest.json', 'utf8'));
 const storageJs = fs.readFileSync('assets/storage.js', 'utf8');
@@ -29,9 +30,10 @@ assert(!/\sstyle\s*=/.test(markup), 'Static page markup must use shared CSS clas
 assert(Array.isArray(vocabulary), 'vocabulary.json must contain an array');
 assert(Array.isArray(curriculum), 'curriculum_n5.json must contain an array');
 
-assert(markup.includes('<script src="./assets/storage.js"></script><script src="./assets/backup.js"></script><script src="./assets/progress.js"></script><script src="./assets/timer.js"></script><script src="./assets/audio.js"></script><script src="./assets/boot.js"></script>'), 'Storage, backup, progress, timer, and audio services must load before the data-gated application bootstrap');
+assert(markup.includes('<script src="./assets/storage.js"></script><script src="./assets/backup.js"></script><script src="./assets/progress.js"></script><script src="./assets/timer.js"></script><script src="./assets/audio.js"></script><script src="./assets/kana.js"></script><script src="./assets/boot.js"></script>'), 'Storage, backup, progress, timer, and audio services must load before the data-gated application bootstrap');
 assert(bootJs.includes("fetch('./vocabulary.json'") && bootJs.includes("window.KOTONOHA_WORDS=words"), 'The application must load the canonical vocabulary JSON before starting');
 assert(audioJs.includes('function playFile') && audioJs.includes('playbackRate=state.rate') && audioJs.includes('data-audio-rate'), 'Shared audio player must support standard assets and selectable playback rates');
+assert(kanaJs.includes('global.KotonohaKana') && kanaJs.includes('./audio/kana/kana_'), 'Basic kana module must use the shared standard-audio player');
 assert(audioManifest.rateOptions.includes(1) && audioManifest.rateOptions.includes(0.75), 'Audio manifest must expose 1.0x and 0.75x playback rates');
 assert(/function appendStudyInterval\(startAt,endAt(?:,|\))/.test(timerJs) && timerJs.includes('function endTimer()'), 'Study-time accounting and manual timer controls must live in the timer service');
 assert(!appJs.includes('function appendStudyInterval(startAt,endAt)') && !appJs.includes('function endTimer()'), 'Application code must not duplicate extracted timer behavior');
