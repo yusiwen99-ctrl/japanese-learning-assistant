@@ -354,9 +354,71 @@
 | verb_v147.mp3 | 起きる | おきる | v147 | 一段 | 起きます | 起きない | 起きて | 起きた |
 | verb_v150.mp3 | 洗う | あらう | v150 | 五段 | 洗います | 洗わない | 洗って | 洗った |
 
-## 6. 现有第1～9课核心例句文本（从课程现有结构提取）
+## 6. 已有课程例句与基础听力逐字稿
 
-### 现有基础听力题文本
+### 第1～7课核心例句
+
+#### 第1课
+
+- `audio/lesson01/example_01.mp3` — 私は学生です。
+- `audio/lesson01/example_02.mp3` — 私は中国人です。
+- `audio/lesson01/example_03.mp3` — 私は先生ではありません。
+- `audio/lesson01/example_04.mp3` — 田中さんは学生じゃありません。
+- `audio/lesson01/example_05.mp3` — あなたは会社員ですか。
+- `audio/lesson01/example_06.mp3` — はい、会社員です。
+
+#### 第2课
+
+- `audio/lesson02/example_01.mp3` — これは何ですか。
+- `audio/lesson02/example_02.mp3` — 何を食べますか。
+- `audio/lesson02/example_03.mp3` — 私も学生です。
+- `audio/lesson02/example_04.mp3` — 田中さんも日本人です。
+- `audio/lesson02/example_05.mp3` — これは私の本です。
+- `audio/lesson02/example_06.mp3` — 日本語の先生です。
+
+#### 第3课
+
+- `audio/lesson03/example_01.mp3` — これは本です。
+- `audio/lesson03/example_02.mp3` — それは何ですか。
+- `audio/lesson03/example_03.mp3` — この本は私のです。
+- `audio/lesson03/example_04.mp3` — どのかばんですか。
+- `audio/lesson03/example_05.mp3` — あれは山田さんの車です。
+- `audio/lesson03/example_06.mp3` — そうですか。
+
+#### 第4课
+
+- `audio/lesson04/example_01.mp3` — ここは教室です。
+- `audio/lesson04/example_02.mp3` — トイレはどこですか。
+- `audio/lesson04/example_03.mp3` — 受付はこちらです。
+- `audio/lesson04/example_04.mp3` — 駅はどちらですか。
+- `audio/lesson04/example_05.mp3` — 銀行はどこですか。
+- `audio/lesson04/example_06.mp3` — あそこです。
+
+#### 第5课
+
+- `audio/lesson05/example_01.mp3` — 机の上に本があります。
+- `audio/lesson05/example_02.mp3` — 部屋にテレビがあります。
+- `audio/lesson05/example_03.mp3` — 教室に先生がいます。
+- `audio/lesson05/example_04.mp3` — 公園に犬がいます。
+- `audio/lesson05/example_05.mp3` — 冷蔵庫に牛乳があります。
+- `audio/lesson05/example_06.mp3` — 部屋に誰がいますか。
+
+#### 第6课
+
+- `audio/lesson06/example_01.mp3` — 毎日水を飲みます。
+- `audio/lesson06/example_02.mp3` — 昨日は勉強しませんでした。
+- `audio/lesson06/example_03.mp3` — ご飯を食べます。
+- `audio/lesson06/example_04.mp3` — 日本語を勉強します。
+- `audio/lesson06/example_05.mp3` — 七時に起きます。
+- `audio/lesson06/example_06.mp3` — 毎日日本語を勉強します。
+
+#### 第7课
+
+- `audio/lesson07/example_01.mp3` — 学校に行きます。
+- `audio/lesson07/example_02.mp3` — 図書館で勉強します。
+- `audio/lesson07/example_03.mp3` — ここに名前を書いてください。
+- `audio/lesson07/example_04.mp3` — 少し待ってください。
+### 现有基础听力题
 
 - `audio/listening/basic_listen_01.mp3` — 私は毎日、日本語を勉強します。
 - `audio/listening/basic_listen_02.mp3` — 今日は雨ですから、出かけません。
@@ -365,14 +427,14 @@
 - `audio/listening/basic_listen_05.mp3` — 日曜日は働きません。家で本を読みます。
 - `audio/listening/basic_listen_06.mp3` — 日本の食べ物が好きです。特に、すしが好きです。
 
-## 6. 尚待补齐的文本范围（不允许凭空制作音频）
+## 7. 尚待补齐的文本范围（不允许凭空制作音频）
 
 - 第8课形容词复习和第9课「から」的逐课例句、听力材料，需要在对应练习与题库核对后补充。
 - 第1～9课逐课双人对话：当前课程结构没有完整、统一的逐课对话文本，后续由课程内容定稿后另行交付。
 - 第8～9课专项听力盲听脚本需单独整理。
 - 基础假名本批先列46个清音；浊音、半浊音、拗音、促音和长音另行列清单，避免把尚未审定的扩展读音混入首批。
 
-## 7. 制作要求
+## 8. 制作要求
 
 1. 发音采用标准日语、自然语调；假名按单个音节清晰朗读。
 2. 词汇音频只读词条展示读音；动词专项音频统一读辞书形。
