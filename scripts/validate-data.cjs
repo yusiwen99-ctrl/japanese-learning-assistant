@@ -174,7 +174,7 @@ for (const lesson of curriculum) {
 for (const lesson of curriculum) {
   const embedded = embeddedLessons.find(item => item.id === lesson.id);
   assert(embedded, 'Lesson id missing from HTML: ' + lesson.id);
-  for (const field of ['level', 'levelTag', 'title', 'topics', 'status']) {
+  for (const field of ['level', 'levelTag', 'title', 'topics', 'status', 'placeholder']) {
     assert(JSON.stringify(embedded[field] ?? null) === JSON.stringify(lesson[field] ?? null), 'Lesson metadata mismatch for ' + lesson.id + ' field ' + field);
   }
 }
