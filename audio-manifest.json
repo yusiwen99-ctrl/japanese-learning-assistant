@@ -1253,6 +1253,114 @@
       "text": "日本の食べ物が好きです。特に、すしが好きです。",
       "lesson": "基础听力",
       "category": "听力"
+    },
+    "lesson08_example_01": {
+      "src": "audio/lesson08/example_01.mp3",
+      "text": "このりんごはおいしいです。",
+      "lesson": "第8课",
+      "category": "例句"
+    },
+    "lesson08_example_02": {
+      "src": "audio/lesson08/example_02.mp3",
+      "text": "この店は高くないです。",
+      "lesson": "第8课",
+      "category": "例句"
+    },
+    "lesson08_example_03": {
+      "src": "audio/lesson08/example_03.mp3",
+      "text": "この部屋は静かです。",
+      "lesson": "第8课",
+      "category": "例句"
+    },
+    "lesson08_example_04": {
+      "src": "audio/lesson08/example_04.mp3",
+      "text": "昨日は寒かったです。",
+      "lesson": "第8课",
+      "category": "例句"
+    },
+    "lesson08_example_05": {
+      "src": "audio/lesson08/example_05.mp3",
+      "text": "昨日は寒くなかったです。",
+      "lesson": "第8课",
+      "category": "例句"
+    },
+    "lesson08_example_06": {
+      "src": "audio/lesson08/example_06.mp3",
+      "text": "この部屋は便利ではありませんでした。",
+      "lesson": "第8课",
+      "category": "例句"
+    },
+    "lesson08_example_07": {
+      "src": "audio/lesson08/example_07.mp3",
+      "text": "この部屋は静かで、きれいです。",
+      "lesson": "第8课",
+      "category": "例句"
+    },
+    "lesson08_example_08": {
+      "src": "audio/lesson08/example_08.mp3",
+      "text": "このりんごはおいしくて、大きいです。",
+      "lesson": "第8课",
+      "category": "例句"
+    },
+    "lesson09_example_01": {
+      "src": "audio/lesson09/example_01.mp3",
+      "text": "日本語が少しわかります。",
+      "lesson": "第9课",
+      "category": "例句"
+    },
+    "lesson09_example_02": {
+      "src": "audio/lesson09/example_02.mp3",
+      "text": "英語があまりわかりません。",
+      "lesson": "第9课",
+      "category": "例句"
+    },
+    "lesson09_example_03": {
+      "src": "audio/lesson09/example_03.mp3",
+      "text": "日本語が好きですから、毎日勉強します。",
+      "lesson": "第9课",
+      "category": "例句"
+    },
+    "lesson09_example_04": {
+      "src": "audio/lesson09/example_04.mp3",
+      "text": "納豆はあまり好きではありません。",
+      "lesson": "第9课",
+      "category": "例句"
+    },
+    "lesson09_example_05": {
+      "src": "audio/lesson09/example_05.mp3",
+      "text": "水をよく飲みます。",
+      "lesson": "第9课",
+      "category": "例句"
+    },
+    "lesson09_example_06": {
+      "src": "audio/lesson09/example_06.mp3",
+      "text": "毎日、日本語を四時間勉強します。",
+      "lesson": "第9课",
+      "category": "例句"
+    },
+    "lesson08_listen_01": {
+      "src": "audio/lesson08/listen_01.mp3",
+      "text": "この部屋は静かで、きれいです。",
+      "lesson": "第8课",
+      "category": "听力"
+    },
+    "lesson08_listen_02": {
+      "src": "audio/lesson08/listen_02.mp3",
+      "text": "昨日は寒くなかったです。",
+      "lesson": "第8课",
+      "category": "听力"
+    },
+    "lesson09_listen_01": {
+      "src": "audio/lesson09/listen_01.mp3",
+      "text": "日本語が好きですから、毎日四時間勉強します。",
+      "lesson": "第9课",
+      "category": "听力"
+    },
+    "lesson09_listen_02": {
+      "src": "audio/lesson09/listen_02.mp3",
+      "text": "納豆はあまり好きではありませんが、すしは好きです。",
+      "lesson": "第9课",
+      "category": "听力"
     }
   },
   "textToEntry": {
@@ -1564,6 +1672,22 @@
     "朝七時に起きて、朝ご飯を食べます。": "basic_listen_03",
     "このりんごは大きくて、おいしいです。": "basic_listen_04",
     "日曜日は働きません。家で本を読みます。": "basic_listen_05",
-    "日本の食べ物が好きです。特に、すしが好きです。": "basic_listen_06"
+    "日本の食べ物が好きです。特に、すしが好きです。": "basic_listen_06",
+    "このりんごはおいしいです。": "lesson08_example_01",
+    "この店は高くないです。": "lesson08_example_02",
+    "この部屋は静かです。": "lesson08_example_03",
+    "昨日は寒かったです。": "lesson08_example_04",
+    "昨日は寒くなかったです。": "lesson08_listen_02",
+    "この部屋は便利ではありませんでした。": "lesson08_example_06",
+    "この部屋は静かで、きれいです。": "lesson08_listen_01",
+    "このりんごはおいしくて、大きいです。": "lesson08_example_08",
+    "日本語が少しわかります。": "lesson09_example_01",
+    "英語があまりわかりません。": "lesson09_example_02",
+    "日本語が好きですから、毎日勉強します。": "lesson09_example_03",
+    "納豆はあまり好きではありません。": "lesson09_example_04",
+    "水をよく飲みます。": "lesson09_example_05",
+    "毎日、日本語を四時間勉強します。": "lesson09_example_06",
+    "日本語が好きですから、毎日四時間勉強します。": "lesson09_listen_01",
+    "納豆はあまり好きではありませんが、すしは好きです。": "lesson09_listen_02"
   }
 }
