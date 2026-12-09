@@ -1030,7 +1030,7 @@ assert(completionHelperStart>=0&&completionHelperEnd>completionHelperStart,'Prac
 const completionHelper=html.slice(completionHelperStart,completionHelperEnd);
 const previousPractice={module:'basicListening',index:2,answered:true,selected:1};
 const completionFixture={state:{activePractice:previousPractice,listeningSessions:[{id:'existing'}]}};
-vm.runInNewContext("let saveResult=false;let noticeCount=0;function save(){return saveResult;}function renderResumePracticeNotice(){noticeCount++;}"+completionHelper,completionFixture);
+vm.runInNewContext("let saveResult=false;let noticeCount=0;function commitState(mutatorFn){const draft=JSON.parse(JSON.stringify(state));mutatorFn(draft);if(!saveResult)return false;state=draft;return true;}function renderResumePracticeNotice(){noticeCount++;}"+completionHelper,completionFixture);
 const failedCommit=completionFixture.persistPracticeCompletion('basicListening','listeningSessions',{id:'new',score:2});
 assert(failedCommit===false,'A failed localStorage write must report completion as uncommitted');
 assert(completionFixture.state.activePractice===previousPractice,'A failed completion save must retain the resumable practice snapshot');
