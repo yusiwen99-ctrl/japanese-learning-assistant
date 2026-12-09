@@ -418,8 +418,8 @@ assert(html.includes('accept=".json,application/json,text/json"'), 'Backup picke
 const stripLeadingBom=vm.runInNewContext('(text)=>String(text||"").replace(/^\\uFEFF/,"")');
 assert(stripLeadingBom("\uFEFF{\"state\":{}}")==="{\"state\":{}}", 'A UTF-8 BOM must be removed before JSON parsing');
 assert(html.includes("return {...data,schemaVersion:'1.3.0',state:migratedState}"), 'Legacy backups must be normalized to the current schema and pause timers');
-assert(html.includes('KotonohaStorage.setItem(KEY,JSON.stringify(merged));}catch(writeError)'), 'Backup must be persisted before replacing in-memory state');
-assert(html.indexOf('KotonohaStorage.setItem(KEY,JSON.stringify(merged));}catch(writeError)') < html.indexOf('state=merged;storageReadError=null'), 'Failed persistence must leave the current in-memory state unchanged');
+assert(html.includes("backupKey:KEY+'_autobackup_pre_import',backupValue:preImportBackup"), 'Backup import must pass the pre-import snapshot to transactional storage');
+assert(html.includes("if(!commitState(next=>{Object.keys(next).forEach(key=>delete next[key]);Object.assign(next,merged);},{allowRecovery:true,backupKey:KEY+'_autobackup_pre_import',backupValue:preImportBackup})") && html.indexOf('if(!commitState(') < html.indexOf('storageReadError=null;'), 'Backup import must commit the merged state before updating in-memory recovery status');
 assert(html.includes('state=merged;storageReadError=null;const notice=$(\'storageNotice\');if(notice)notice.classList.add(\'hide\');renderLessons();renderWords();renderFlashcard();renderIndustryProgress();renderWrongReview();renderResumePracticeNotice();stats();'), 'Successful backup import must refresh course status, vocabulary, flashcards, industry progress, wrong review, resume notice, and statistics');
 // Validate every whitelisted backup field by its actual persisted data type.
 const validationStart=html.indexOf('function validateBackupState(incoming){');
