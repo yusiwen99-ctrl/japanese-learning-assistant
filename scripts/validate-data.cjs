@@ -803,7 +803,7 @@ for (const [label, marker] of [
 const clearFnStart=html.indexOf('function clearActivePractice(module){');
 const clearFnEnd=html.indexOf('function preparePracticeStart(module)',clearFnStart);
 assert(clearFnStart>=0&&clearFnEnd>clearFnStart,'Clear active practice helper is missing');
-const clearContext={state:{activePractice:{module:'mockExam'}},commitCalls:0,commitResult:false,noticeCalls:0,commitState(mutatorFn){this.commitCalls++;const draft=JSON.parse(JSON.stringify(this.state));mutatorFn(draft);if(!this.commitResult)return false;this.state=draft;return true;},renderResumePracticeNotice(){this.noticeCalls++;}};
+const clearContext={state:{activePractice:{module:'mockExam'}},commitCalls:0,commitResult:false,noticeCalls:0,commitState:mutatorFn=>{clearContext.commitCalls++;const draft=JSON.parse(JSON.stringify(clearContext.state));mutatorFn(draft);if(!clearContext.commitResult)return false;clearContext.state=draft;return true;},renderResumePracticeNotice(){clearContext.noticeCalls++;}};
 require('node:vm').runInNewContext(html.slice(clearFnStart,clearFnEnd),clearContext);
 const failedClear=clearContext.clearActivePractice('mockExam');
 assert(failedClear===false&&clearContext.state.activePractice.module==='mockExam','A failed clear transaction must retain the resumable practice snapshot');
