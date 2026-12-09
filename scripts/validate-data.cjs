@@ -1060,7 +1060,7 @@ for(const [module,retryFlag] of Object.entries(completionRetryFlags)){
   assert(guardedCompletion.includes(retryFlag),'A failed completion save must reset its one-shot guard for retry: '+module);
 }
 console.log('Validated atomic practice completion and failed-save rollback.');
-console.log('Validated study timer reload recovery and local-midnight session splitting.');
+console.log('Validated manual study timer lifecycle and local-midnight session splitting.');
 const recordingUiSyncStart=html.indexOf('function syncShadowRecordingControls()');
 const recordingUiSyncEnd=html.indexOf('function renderShadowing()',recordingUiSyncStart);
 assert(recordingUiSyncStart>=0&&recordingUiSyncEnd>recordingUiSyncStart,'Recording controls must have a dedicated state synchronizer');
