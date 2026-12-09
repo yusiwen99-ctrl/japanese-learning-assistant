@@ -1206,5 +1206,5 @@ assert(timerState.timer.active===true&&timerElements.toggleTimer.textContent==='
 timerNow+=6500;
 timerRuntime.endTimer();
 assert(timerState.timer.active===false&&timerState.timer.startedAt===null&&timerElements.timerState.textContent==='本次学习已结束'&&timerSaveCount===2,'Manually ending the timer must clear the active start and persist the ended state');
-assert(timerState.sessions.length===1&&timerState.sessions[0].seconds===6,'Manual timer completion must persist the full elapsed session exactly once');
+assert(timerState.sessions.length===3&&timerState.sessions[2].seconds===6,'Manual timer completion must persist the full elapsed session exactly once without disturbing earlier sessions');
 console.log('Validated timer service runtime behavior: midnight splitting, idempotent intervals, manual start/end, session persistence, and formatting.');
