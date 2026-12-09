@@ -361,79 +361,79 @@
       "category": "名词"
     },
     "v060": {
-      "src": "audio/verbs/verb_v060.mp3",
+      "src": "audio/lesson04/word_v060.mp3",
       "text": "あります",
       "lesson": "第4课",
       "category": "动词"
     },
     "v061": {
-      "src": "audio/verbs/verb_v061.mp3",
+      "src": "audio/lesson04/word_v061.mp3",
       "text": "います",
       "lesson": "第4课",
       "category": "动词"
     },
     "v062": {
-      "src": "audio/verbs/verb_v062.mp3",
+      "src": "audio/lesson05/word_v062.mp3",
       "text": "たべます",
       "lesson": "第5课",
       "category": "动词"
     },
     "v063": {
-      "src": "audio/verbs/verb_v063.mp3",
+      "src": "audio/lesson05/word_v063.mp3",
       "text": "のみます",
       "lesson": "第5课",
       "category": "动词"
     },
     "v064": {
-      "src": "audio/verbs/verb_v064.mp3",
+      "src": "audio/lesson05/word_v064.mp3",
       "text": "みます",
       "lesson": "第5课",
       "category": "动词"
     },
     "v065": {
-      "src": "audio/verbs/verb_v065.mp3",
+      "src": "audio/lesson05/word_v065.mp3",
       "text": "ききます",
       "lesson": "第5课",
       "category": "动词"
     },
     "v066": {
-      "src": "audio/verbs/verb_v066.mp3",
+      "src": "audio/lesson05/word_v066.mp3",
       "text": "よみます",
       "lesson": "第5课",
       "category": "动词"
     },
     "v067": {
-      "src": "audio/verbs/verb_v067.mp3",
+      "src": "audio/lesson05/word_v067.mp3",
       "text": "かきます",
       "lesson": "第5课",
       "category": "动词"
     },
     "v068": {
-      "src": "audio/verbs/verb_v068.mp3",
+      "src": "audio/lesson05/word_v068.mp3",
       "text": "かいます",
       "lesson": "第5课",
       "category": "动词"
     },
     "v069": {
-      "src": "audio/verbs/verb_v069.mp3",
+      "src": "audio/lesson05/word_v069.mp3",
       "text": "いきます",
       "lesson": "第5课",
       "category": "动词"
     },
     "v070": {
-      "src": "audio/verbs/verb_v070.mp3",
+      "src": "audio/lesson05/word_v070.mp3",
       "text": "きます",
       "lesson": "第5课",
       "category": "动词"
     },
     "v071": {
-      "src": "audio/verbs/verb_v071.mp3",
+      "src": "audio/lesson05/word_v071.mp3",
       "text": "べんきょうします",
       "lesson": "第5课",
       "category": "动词"
     },
     "v072": {
-      "src": "audio/verbs/verb_v072.mp3",
+      "src": "audio/lesson05/word_v072.mp3",
       "text": "します",
       "lesson": "第5课",
       "category": "动词"
@@ -505,7 +505,7 @@
       "category": "名词"
     },
     "v084": {
-      "src": "audio/verbs/verb_v084.mp3",
+      "src": "audio/lesson06/word_v084.mp3",
       "text": "むかえます",
       "lesson": "第6课",
       "category": "动词"
@@ -517,49 +517,49 @@
       "category": "名词"
     },
     "v086": {
-      "src": "audio/verbs/verb_v086.mp3",
+      "src": "audio/lesson07/word_v086.mp3",
       "text": "はたらきます",
       "lesson": "第7课",
       "category": "动词"
     },
     "v087": {
-      "src": "audio/verbs/verb_v087.mp3",
+      "src": "audio/lesson07/word_v087.mp3",
       "text": "あそびます",
       "lesson": "第7课",
       "category": "动词"
     },
     "v088": {
-      "src": "audio/verbs/verb_v088.mp3",
+      "src": "audio/lesson07/word_v088.mp3",
       "text": "およぎます",
       "lesson": "第7课",
       "category": "动词"
     },
     "v089": {
-      "src": "audio/verbs/verb_v089.mp3",
+      "src": "audio/lesson07/word_v089.mp3",
       "text": "いそぎます",
       "lesson": "第7课",
       "category": "动词"
     },
     "v090": {
-      "src": "audio/verbs/verb_v090.mp3",
+      "src": "audio/lesson07/word_v090.mp3",
       "text": "はなします",
       "lesson": "第7课",
       "category": "动词"
     },
     "v091": {
-      "src": "audio/verbs/verb_v091.mp3",
+      "src": "audio/lesson07/word_v091.mp3",
       "text": "けします",
       "lesson": "第7课",
       "category": "动词"
     },
     "v092": {
-      "src": "audio/verbs/verb_v092.mp3",
+      "src": "audio/lesson07/word_v092.mp3",
       "text": "まちます",
       "lesson": "第7课",
       "category": "动词"
     },
     "v093": {
-      "src": "audio/verbs/verb_v093.mp3",
+      "src": "audio/lesson07/word_v093.mp3",
       "text": "かえります",
       "lesson": "第7课",
       "category": "动词"
@@ -745,7 +745,7 @@
       "category": "名词"
     },
     "v124": {
-      "src": "audio/verbs/verb_v124.mp3",
+      "src": "audio/lesson09/word_v124.mp3",
       "text": "わかります",
       "lesson": "第9课",
       "category": "动词"
@@ -793,28 +793,190 @@
       "category": "表达/指示词"
     },
     "v132": {
-      "src": "audio/verbs/verb_v086.mp3",
+      "src": "audio/lesson09/word_v132.mp3",
       "text": "はたらきたいです",
       "lesson": "第9课",
       "category": "动词"
     },
     "v133": {
-      "src": "audio/verbs/verb_v062.mp3",
+      "src": "audio/lesson09/word_v133.mp3",
       "text": "たべたいです",
       "lesson": "第9课",
       "category": "动词"
     },
     "v134": {
-      "src": "audio/verbs/verb_v063.mp3",
+      "src": "audio/lesson09/word_v134.mp3",
       "text": "のみたいです",
       "lesson": "第9课",
       "category": "动词"
     },
     "v135": {
-      "src": "audio/verbs/verb_v071.mp3",
+      "src": "audio/lesson09/word_v135.mp3",
       "text": "べんきょうしたいです",
       "lesson": "第9课",
       "category": "动词"
+    },
+    "verb_dict_v060": {
+      "src": "audio/verbs/verb_v060.mp3",
+      "text": "ある",
+      "lesson": "动词专项",
+      "category": "五段"
+    },
+    "verb_dict_v061": {
+      "src": "audio/verbs/verb_v061.mp3",
+      "text": "いる",
+      "lesson": "动词专项",
+      "category": "一段"
+    },
+    "verb_dict_v062": {
+      "src": "audio/verbs/verb_v062.mp3",
+      "text": "食べる",
+      "lesson": "动词专项",
+      "category": "一段"
+    },
+    "verb_dict_v063": {
+      "src": "audio/verbs/verb_v063.mp3",
+      "text": "飲む",
+      "lesson": "动词专项",
+      "category": "五段"
+    },
+    "verb_dict_v064": {
+      "src": "audio/verbs/verb_v064.mp3",
+      "text": "見る",
+      "lesson": "动词专项",
+      "category": "一段"
+    },
+    "verb_dict_v065": {
+      "src": "audio/verbs/verb_v065.mp3",
+      "text": "聞く",
+      "lesson": "动词专项",
+      "category": "五段"
+    },
+    "verb_dict_v066": {
+      "src": "audio/verbs/verb_v066.mp3",
+      "text": "読む",
+      "lesson": "动词专项",
+      "category": "五段"
+    },
+    "verb_dict_v067": {
+      "src": "audio/verbs/verb_v067.mp3",
+      "text": "書く",
+      "lesson": "动词专项",
+      "category": "五段"
+    },
+    "verb_dict_v068": {
+      "src": "audio/verbs/verb_v068.mp3",
+      "text": "買う",
+      "lesson": "动词专项",
+      "category": "五段"
+    },
+    "verb_dict_v069": {
+      "src": "audio/verbs/verb_v069.mp3",
+      "text": "行く",
+      "lesson": "动词专项",
+      "category": "五段"
+    },
+    "verb_dict_v070": {
+      "src": "audio/verbs/verb_v070.mp3",
+      "text": "来る",
+      "lesson": "动词专项",
+      "category": "不规则"
+    },
+    "verb_dict_v071": {
+      "src": "audio/verbs/verb_v071.mp3",
+      "text": "勉強する",
+      "lesson": "动词专项",
+      "category": "不规则"
+    },
+    "verb_dict_v072": {
+      "src": "audio/verbs/verb_v072.mp3",
+      "text": "する",
+      "lesson": "动词专项",
+      "category": "不规则"
+    },
+    "verb_dict_v084": {
+      "src": "audio/verbs/verb_v084.mp3",
+      "text": "迎える",
+      "lesson": "动词专项",
+      "category": "一段"
+    },
+    "verb_dict_v086": {
+      "src": "audio/verbs/verb_v086.mp3",
+      "text": "働く",
+      "lesson": "动词专项",
+      "category": "五段"
+    },
+    "verb_dict_v087": {
+      "src": "audio/verbs/verb_v087.mp3",
+      "text": "遊ぶ",
+      "lesson": "动词专项",
+      "category": "五段"
+    },
+    "verb_dict_v088": {
+      "src": "audio/verbs/verb_v088.mp3",
+      "text": "泳ぐ",
+      "lesson": "动词专项",
+      "category": "五段"
+    },
+    "verb_dict_v089": {
+      "src": "audio/verbs/verb_v089.mp3",
+      "text": "急ぐ",
+      "lesson": "动词专项",
+      "category": "五段"
+    },
+    "verb_dict_v090": {
+      "src": "audio/verbs/verb_v090.mp3",
+      "text": "話す",
+      "lesson": "动词专项",
+      "category": "五段"
+    },
+    "verb_dict_v091": {
+      "src": "audio/verbs/verb_v091.mp3",
+      "text": "消す",
+      "lesson": "动词专项",
+      "category": "五段"
+    },
+    "verb_dict_v092": {
+      "src": "audio/verbs/verb_v092.mp3",
+      "text": "待つ",
+      "lesson": "动词专项",
+      "category": "五段"
+    },
+    "verb_dict_v093": {
+      "src": "audio/verbs/verb_v093.mp3",
+      "text": "帰る",
+      "lesson": "动词专项",
+      "category": "五段"
+    },
+    "verb_dict_v124": {
+      "src": "audio/verbs/verb_v124.mp3",
+      "text": "分かる",
+      "lesson": "动词专项",
+      "category": "五段"
+    },
+    "verb_dict_v137": {
+      "src": "audio/verbs/verb_v137.mp3",
+      "text": "作る",
+      "lesson": "动词专项",
+      "category": "五段"
+    },
+    "verb_dict_v139": {
+      "src": "audio/verbs/verb_v139.mp3",
+      "text": "走る",
+      "lesson": "动词专项",
+      "category": "五段"
+    },
+    "verb_dict_v147": {
+      "src": "audio/verbs/verb_v147.mp3",
+      "text": "起きる",
+      "lesson": "动词专项",
+      "category": "一段"
+    },
+    "verb_dict_v150": {
+      "src": "audio/verbs/verb_v150.mp3",
+      "text": "洗う",
+      "lesson": "动词专项",
+      "category": "五段"
     },
     "example_n5_l01_01": {
       "src": "audio/lesson01/example_01.mp3",
@@ -1207,41 +1369,28 @@
     "部屋": "v059",
     "へや": "v059",
     "あります": "v060",
-    "ある": "v060",
     "います": "v061",
-    "いる": "v061",
     "食べます": "v062",
     "たべます": "v062",
-    "食べる": "v062",
     "飲みます": "v063",
     "のみます": "v063",
-    "飲む": "v063",
     "見ます": "v064",
     "みます": "v064",
-    "見る": "v064",
     "聞きます": "v065",
     "ききます": "v065",
-    "聞く": "v065",
     "読みます": "v066",
     "よみます": "v066",
-    "読む": "v066",
     "書きます": "v067",
     "かきます": "v067",
-    "書く": "v067",
     "買います": "v068",
     "かいます": "v068",
-    "買う": "v068",
     "行きます": "v069",
     "いきます": "v069",
-    "行く": "v069",
     "来ます": "v070",
     "きます": "v070",
-    "来る": "v070",
     "勉強します": "v071",
     "べんきょうします": "v071",
-    "勉強する": "v071",
     "します": "v072",
-    "する": "v072",
     "ご飯": "v073",
     "ごはん": "v073",
     "水": "v074",
@@ -1265,33 +1414,24 @@
     "かいもの": "v083",
     "迎えます": "v084",
     "むかえます": "v084",
-    "迎える": "v084",
     "食堂": "v085",
     "しょくどう": "v085",
     "働きます": "v086",
     "はたらきます": "v086",
-    "働く": "v086",
     "遊びます": "v087",
     "あそびます": "v087",
-    "遊ぶ": "v087",
     "泳ぎます": "v088",
     "およぎます": "v088",
-    "泳ぐ": "v088",
     "急ぎます": "v089",
     "いそぎます": "v089",
-    "急ぐ": "v089",
     "話します": "v090",
     "はなします": "v090",
-    "話す": "v090",
     "消します": "v091",
     "けします": "v091",
-    "消す": "v091",
     "待ちます": "v092",
     "まちます": "v092",
-    "待つ": "v092",
     "帰ります": "v093",
     "かえります": "v093",
-    "帰る": "v093",
     "おいしい": "v094",
     "高い": "v095",
     "たかい": "v095",
@@ -1348,7 +1488,6 @@
     "おかね": "v123",
     "分かります": "v124",
     "わかります": "v124",
-    "分かる": "v124",
     "少し": "v125",
     "すこし": "v125",
     "あまり": "v126",
@@ -1365,6 +1504,33 @@
     "のみたいです": "v134",
     "勉強したいです": "v135",
     "べんきょうしたいです": "v135",
+    "ある": "verb_dict_v060",
+    "いる": "verb_dict_v061",
+    "食べる": "verb_dict_v062",
+    "飲む": "verb_dict_v063",
+    "見る": "verb_dict_v064",
+    "聞く": "verb_dict_v065",
+    "読む": "verb_dict_v066",
+    "書く": "verb_dict_v067",
+    "買う": "verb_dict_v068",
+    "行く": "verb_dict_v069",
+    "来る": "verb_dict_v070",
+    "勉強する": "verb_dict_v071",
+    "する": "verb_dict_v072",
+    "迎える": "verb_dict_v084",
+    "働く": "verb_dict_v086",
+    "遊ぶ": "verb_dict_v087",
+    "泳ぐ": "verb_dict_v088",
+    "急ぐ": "verb_dict_v089",
+    "話す": "verb_dict_v090",
+    "消す": "verb_dict_v091",
+    "待つ": "verb_dict_v092",
+    "帰る": "verb_dict_v093",
+    "分かる": "verb_dict_v124",
+    "作る": "verb_dict_v137",
+    "走る": "verb_dict_v139",
+    "起きる": "verb_dict_v147",
+    "洗う": "verb_dict_v150",
     "私は学生です。": "example_n5_l01_01",
     "私は中国人です。": "example_n5_l01_02",
     "私は先生ではありません。": "example_n5_l01_03",
