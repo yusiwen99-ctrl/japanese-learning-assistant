@@ -1,0 +1,211 @@
+/* KOTONOHA motion system — iOS-inspired, lightweight, and accessible.
+   CSS-only enhancement: no dependencies, no application-state or storage changes. */
+:root {
+  --motion-fast: 140ms;
+  --motion-standard: 200ms;
+  --motion-emphasis: 280ms;
+  --motion-press-scale: .985;
+  --motion-ease: cubic-bezier(.2, .7, .2, 1);
+  --motion-spring: cubic-bezier(.2, .85, .25, 1);
+  /* Compatibility aliases keep existing components on the same shared scale. */
+  --motion-medium: var(--motion-standard);
+  --motion-page: var(--motion-emphasis);
+  --ease-standard: var(--motion-ease);
+  --ease-gentle: var(--motion-spring);
+}
+
+/* Respect the system's scroll and touch conventions. */
+html { scroll-behavior: smooth; }
+button, .tile, .word, .lesson {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Quiet, responsive press feedback. */
+button {
+  transition:
+    transform var(--motion-fast) var(--motion-spring),
+    background-color var(--motion-medium) var(--motion-ease),
+    border-color var(--motion-medium) var(--motion-ease),
+    color var(--motion-medium) var(--motion-ease),
+    box-shadow var(--motion-medium) var(--motion-ease),
+    opacity var(--motion-fast) var(--motion-ease);
+}
+button:active:not(:disabled) { transform: scale(var(--motion-press-scale)); }
+.tile, .word, .lesson {
+  transition:
+    transform var(--motion-medium) var(--motion-spring),
+    border-color var(--motion-medium) var(--motion-ease),
+    box-shadow var(--motion-medium) var(--motion-ease),
+    background-color var(--motion-medium) var(--motion-ease);
+}
+.tile:active, .word:active, .lesson:active { transform: scale(var(--motion-press-scale)); }
+button:focus-visible, .tile:focus-visible, .word:focus-visible, .lesson:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+/* Page entry: short and restrained rather than a dramatic full-screen transition. */
+.page:not(.hide) {
+  animation: kotonoha-page-enter var(--motion-page) var(--motion-ease) both;
+  transform-origin: 50% 0;
+}
+@keyframes kotonoha-page-enter {
+  from { opacity: 0; transform: translateY(9px) scale(.995); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Soft depth for the home dashboard and learning surfaces. */
+.home-intro, .banner, .card, .tile, .stat {
+  transition:
+    border-color var(--motion-medium) var(--motion-ease),
+    box-shadow var(--motion-medium) var(--motion-ease),
+    background-color var(--motion-medium) var(--motion-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .tile:hover, .word:hover, .lesson:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card-hover);
+  }
+  .card:hover { border-color: var(--color-border-hover); }
+}
+
+/* Native-feeling translucent bottom navigation, including iPhone safe areas. */
+.tabs {
+  -webkit-backdrop-filter: blur(20px) saturate(155%);
+  backdrop-filter: blur(20px) saturate(155%);
+  padding-bottom: calc(9px + env(safe-area-inset-bottom));
+}
+.tabs button {
+  transition:
+    color var(--motion-medium) var(--motion-ease),
+    background-color var(--motion-medium) var(--motion-ease),
+    transform var(--motion-fast) var(--motion-spring);
+}
+.tabs button:active { transform: scale(var(--motion-press-scale)); }
+.tabs button.active { background: var(--color-brand-tint-translucent); }
+
+/* Modal entrance uses a gentle bottom-sheet motion. */
+#modal:not(.hide) {
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+  animation: kotonoha-modal-fade var(--motion-medium) var(--motion-ease) both;
+}
+#modal:not(.hide) > .card {
+  animation: kotonoha-sheet-rise 340ms var(--motion-spring) both;
+  padding-bottom: max(18px, env(safe-area-inset-bottom));
+}
+@keyframes kotonoha-modal-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes kotonoha-sheet-rise {
+  from { opacity: .7; transform: translateY(22px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Progress changes share the same restrained timing as other learning feedback. */
+.progress i { transition: width var(--motion-emphasis) var(--motion-ease); }
+
+/* A clear, calm focus state for search and form controls. */
+.field {
+  transition:
+    border-color var(--motion-medium) var(--motion-ease),
+    box-shadow var(--motion-medium) var(--motion-ease),
+    background-color var(--motion-medium) var(--motion-ease);
+}
+.field:focus {
+  border-color: var(--color-focus);
+  box-shadow: var(--focus-ring-strong);
+}
+
+/* Coordinated exits keep the outgoing surface visible only for the short transition window. */
+.page.is-exiting {
+  animation: kotonoha-page-exit var(--motion-fast) var(--motion-ease) both;
+  pointer-events: none;
+}
+@keyframes kotonoha-page-exit {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(-5px) scale(.997); }
+}
+
+/* Modal close motion is visual only; the close action and save logic run immediately. */
+#modal.is-closing {
+  animation: kotonoha-modal-fade-out var(--motion-fast) var(--motion-ease) both;
+  pointer-events: none;
+}
+#modal.is-closing > .card {
+  animation: kotonoha-sheet-dismiss var(--motion-fast) var(--motion-ease) both;
+}
+@keyframes kotonoha-modal-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes kotonoha-sheet-dismiss {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: .75; transform: translateY(12px) scale(.99); }
+}
+
+/* Accessible 3D vocabulary card: both faces stay in the layout and only the inner surface rotates. */
+.flashcard-stage {
+  perspective: 900px;
+  min-height: 168px;
+  margin: 10px 0;
+}
+.flashcard-inner {
+  position: relative;
+  min-height: 168px;
+  transform-style: preserve-3d;
+  transition: transform var(--motion-emphasis) var(--motion-spring);
+}
+.flashcard-inner.is-flipped { transform: rotateY(180deg); }
+.flashcard-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 168px;
+  margin: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flashcard-back { transform: rotateY(180deg); }
+
+/* One feedback language across course, exam, listening, and food-manufacturing questions. */
+button.answer-correct,
+button.answer-incorrect { opacity: 1 !important; }
+button.answer-correct {
+  border: 2px solid var(--color-success) !important;
+  background: var(--color-success-soft) !important;
+  animation: kotonoha-answer-correct 240ms var(--motion-ease) both;
+}
+button.answer-incorrect {
+  border: 2px solid var(--color-danger) !important;
+  background: var(--color-danger-soft) !important;
+  animation: kotonoha-answer-incorrect 220ms var(--motion-ease) both;
+}
+@keyframes kotonoha-answer-correct {
+  from { transform: scale(.985); }
+  to { transform: scale(1); }
+}
+@keyframes kotonoha-answer-incorrect {
+  0%, 100% { transform: translateX(0); }
+  35% { transform: translateX(-2px); }
+  70% { transform: translateX(2px); }
+}
+
+/* Avoid motion for visitors who request reduced motion at OS level. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  button:active, .tile:active, .word:active, .lesson:active,
+  .tabs button:active {
+    transform: none !important;
+  }
+}

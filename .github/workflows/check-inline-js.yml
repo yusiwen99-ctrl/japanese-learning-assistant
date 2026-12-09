@@ -1,0 +1,22 @@
+name: Check application JavaScript
+
+on:
+  push:
+    branches:
+      - codex/upgrade-japanese-learning-assistant-2026-12-08
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check application JavaScript syntax
+        run: node --check assets/app.js
+      - name: Validate vocabulary, curriculum, and question banks
+        run: node scripts/validate-data.cjs
