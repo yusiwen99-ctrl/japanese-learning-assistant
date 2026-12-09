@@ -27,8 +27,8 @@ assert(Array.isArray(vocabulary), 'vocabulary.json must contain an array');
 assert(Array.isArray(curriculum), 'curriculum_n5.json must contain an array');
 
 assert(markup.includes('<script src="./assets/storage.js"></script><script src="./assets/backup.js"></script><script src="./assets/progress.js"></script><script src="./assets/timer.js"></script><script src="./assets/app.js"></script>'), 'Storage, backup, progress, and timer services must load before the classic application script');
-assert(timerJs.includes('function appendStudyInterval(startAt,endAt)') && timerJs.includes('function pauseTimer(reason)'), 'Study-time accounting and timer controls must live in the timer service');
-assert(!appJs.includes('function appendStudyInterval(startAt,endAt)') && !appJs.includes('function pauseTimer(reason)'), 'Application code must not duplicate extracted timer behavior');
+assert(timerJs.includes('function appendStudyInterval(startAt,endAt)') && timerJs.includes('function endTimer()'), 'Study-time accounting and manual timer controls must live in the timer service');
+assert(!appJs.includes('function appendStudyInterval(startAt,endAt)') && !appJs.includes('function endTimer()'), 'Application code must not duplicate extracted timer behavior');
 assert(backupJs.includes('function migrateBackupPayload(data)') && backupJs.includes('function mergeBackupState(current,incoming)'), 'Backup migration and merge policies must live in the extracted backup service');
 assert(!appJs.includes('function migrateBackupPayload(data)') && !appJs.includes('function mergeBackupState(current,incoming)'), 'Application code must not duplicate the extracted backup service');
 assert(progressJs.includes('function persistPracticeCompletion(module,collection,record)') && !appJs.includes('function persistPracticeCompletion(module,collection,record)'), 'Atomic practice completion must live in the extracted progress service');
@@ -1004,8 +1004,8 @@ assert(html.includes("const payload={schemaVersion:'1.3.0',exportedAt:new Date()
 assert(html.includes("if(!['1.0.0','1.1.0','1.2.0','1.3.0'].includes(sourceVersion))throw Error('备份版本暂不兼容');"), 'Backup migration must explicitly constrain supported schema versions');
 
 assert(html.includes('function studyDateKey(timestamp){'), 'Study sessions must use a stable local calendar date');
-assert(html.includes('if(recoverTimerOnBoot)pauseTimer(\'idle\');'), 'A timer left active by a reload must be closed on startup');
-assert(html.includes('Math.max(startedAt,lastActivity)'), 'Idle recovery must never record time before the last observed activity');
+assert(timerJs.includes('function endTimer()') && appJs.includes("$('toggleTimer').onclick=()=>state.timer.active?endTimer():startTimer();"), 'The timer must expose explicit manual start/end controls');
+assert(!html.includes('recoverTimerOnBoot') && !html.includes("pauseTimer('idle')") && !html.includes('Math.max(startedAt,lastActivity)'), 'Legacy idle-pause and startup auto-stop behavior must not return');
 assert(html.includes('Math.max(state.timer.startedAt,midnight)'), 'The live daily timer must count only time elapsed since local midnight');
 const timerHelperStart=html.indexOf('function studyDateKey(timestamp){');
 const timerHelperEnd=html.indexOf('function secondsToday()',timerHelperStart);
@@ -1182,11 +1182,14 @@ console.log('Phase 4 runtime checks passed: all nine practice modules restore th
 const timerElements={toggleTimer:{textContent:''},timerState:{textContent:''}};
 const timerState={sessions:[],timer:{active:false,startedAt:null,lastActivity:0}};
 let timerSaveCount=0;
+let timerNow=new Date(2026,11,9,12,0,0).getTime();
+const TimerDate=class extends Date{static now(){return timerNow;}};
 const timerRuntime={
  state:timerState,
+ Date:TimerDate,
  today(){return '2026-12-09';},
  $(id){return timerElements[id];},
- save(){timerSaveCount++;return true;}
+ commitState(mutator){const draft=JSON.parse(JSON.stringify(timerState));mutator(draft);Object.assign(timerState,draft);timerSaveCount++;return true;}
 };
 vm.runInNewContext(timerJs,timerRuntime);
 const midnightStart=new Date(2026,11,8,23,59,58).getTime();
@@ -1200,6 +1203,8 @@ assert(timerState.sessions.length===2,'Repeated interval recovery must not dupli
 assert(timerRuntime.fmt(3661)==='01:01:01','Timer display formatting must preserve hours, minutes, and seconds');
 timerRuntime.startTimer();
 assert(timerState.timer.active===true&&timerElements.toggleTimer.textContent==='结束学习'&&timerSaveCount===1,'Starting the timer must update state, controls, and persistence');
-timerRuntime.pauseTimer('idle');
-assert(timerState.timer.active===false&&timerState.timer.startedAt===null&&timerElements.timerState.textContent==='已暂停'&&timerSaveCount===2,'Pausing the timer must clear the active start and persist the paused state');
-console.log('Validated timer service runtime behavior: midnight splitting, idempotent intervals, timer controls, and formatting.');
+timerNow+=6500;
+timerRuntime.endTimer();
+assert(timerState.timer.active===false&&timerState.timer.startedAt===null&&timerElements.timerState.textContent==='本次学习已结束'&&timerSaveCount===2,'Manually ending the timer must clear the active start and persist the ended state');
+assert(timerState.sessions.length===1&&timerState.sessions[0].seconds===6,'Manual timer completion must persist the full elapsed session exactly once');
+console.log('Validated timer service runtime behavior: midnight splitting, idempotent intervals, manual start/end, session persistence, and formatting.');
