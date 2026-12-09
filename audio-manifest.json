@@ -1,0 +1,1081 @@
+{
+  "version": 1,
+  "basePath": "./",
+  "rateOptions": [
+    1,
+    0.75
+  ],
+  "entries": {
+    "v001": {
+      "src": "audio/lesson01/word_v001.mp3",
+      "text": "わたし",
+      "lesson": "第1课",
+      "category": "名词"
+    },
+    "v002": {
+      "src": "audio/lesson01/word_v002.mp3",
+      "text": "あなた",
+      "lesson": "第1课",
+      "category": "名词"
+    },
+    "v003": {
+      "src": "audio/lesson01/word_v003.mp3",
+      "text": "あのひと",
+      "lesson": "第1课",
+      "category": "名词"
+    },
+    "v004": {
+      "src": "audio/lesson01/word_v004.mp3",
+      "text": "ひと",
+      "lesson": "第1课",
+      "category": "名词"
+    },
+    "v005": {
+      "src": "audio/lesson01/word_v005.mp3",
+      "text": "なまえ",
+      "lesson": "第1课",
+      "category": "名词"
+    },
+    "v006": {
+      "src": "audio/lesson01/word_v006.mp3",
+      "text": "なん／なに",
+      "lesson": "第1课",
+      "category": "表达/指示词"
+    },
+    "v007": {
+      "src": "audio/lesson01/word_v007.mp3",
+      "text": "ちゅうごくじん",
+      "lesson": "第1课",
+      "category": "名词"
+    },
+    "v008": {
+      "src": "audio/lesson01/word_v008.mp3",
+      "text": "にほんじん",
+      "lesson": "第1课",
+      "category": "名词"
+    },
+    "v009": {
+      "src": "audio/lesson01/word_v009.mp3",
+      "text": "がくせい",
+      "lesson": "第1课",
+      "category": "名词"
+    },
+    "v010": {
+      "src": "audio/lesson01/word_v010.mp3",
+      "text": "せんせい",
+      "lesson": "第1课",
+      "category": "名词"
+    },
+    "v011": {
+      "src": "audio/lesson01/word_v011.mp3",
+      "text": "かいしゃいん",
+      "lesson": "第1课",
+      "category": "名词"
+    },
+    "v012": {
+      "src": "audio/lesson01/word_v012.mp3",
+      "text": "いしゃ",
+      "lesson": "第1课",
+      "category": "名词"
+    },
+    "v013": {
+      "src": "audio/lesson01/word_v013.mp3",
+      "text": "けんきゅうしゃ",
+      "lesson": "第1课",
+      "category": "名词"
+    },
+    "v014": {
+      "src": "audio/lesson01/word_v014.mp3",
+      "text": "エンジニア",
+      "lesson": "第1课",
+      "category": "名词"
+    },
+    "v015": {
+      "src": "audio/lesson01/word_v015.mp3",
+      "text": "りょうりにん",
+      "lesson": "第1课",
+      "category": "名词"
+    },
+    "v016": {
+      "src": "audio/lesson01/word_v016.mp3",
+      "text": "コック",
+      "lesson": "第1课",
+      "category": "名词"
+    },
+    "v017": {
+      "src": "audio/lesson01/word_v017.mp3",
+      "text": "にほん",
+      "lesson": "第1课",
+      "category": "名词"
+    },
+    "v018": {
+      "src": "audio/lesson01/word_v018.mp3",
+      "text": "ちゅうごく",
+      "lesson": "第1课",
+      "category": "名词"
+    },
+    "v019": {
+      "src": "audio/lesson02/word_v019.mp3",
+      "text": "これ",
+      "lesson": "第2课",
+      "category": "表达/指示词"
+    },
+    "v020": {
+      "src": "audio/lesson02/word_v020.mp3",
+      "text": "それ",
+      "lesson": "第2课",
+      "category": "表达/指示词"
+    },
+    "v021": {
+      "src": "audio/lesson02/word_v021.mp3",
+      "text": "あれ",
+      "lesson": "第2课",
+      "category": "表达/指示词"
+    },
+    "v022": {
+      "src": "audio/lesson02/word_v022.mp3",
+      "text": "この",
+      "lesson": "第2课",
+      "category": "表达/指示词"
+    },
+    "v023": {
+      "src": "audio/lesson02/word_v023.mp3",
+      "text": "その",
+      "lesson": "第2课",
+      "category": "表达/指示词"
+    },
+    "v024": {
+      "src": "audio/lesson02/word_v024.mp3",
+      "text": "あの",
+      "lesson": "第2课",
+      "category": "表达/指示词"
+    },
+    "v025": {
+      "src": "audio/lesson02/word_v025.mp3",
+      "text": "どれ",
+      "lesson": "第2课",
+      "category": "表达/指示词"
+    },
+    "v026": {
+      "src": "audio/lesson02/word_v026.mp3",
+      "text": "どの",
+      "lesson": "第2课",
+      "category": "表达/指示词"
+    },
+    "v027": {
+      "src": "audio/lesson02/word_v027.mp3",
+      "text": "ほん",
+      "lesson": "第2课",
+      "category": "名词"
+    },
+    "v028": {
+      "src": "audio/lesson02/word_v028.mp3",
+      "text": "じしょ",
+      "lesson": "第2课",
+      "category": "名词"
+    },
+    "v029": {
+      "src": "audio/lesson02/word_v029.mp3",
+      "text": "ざっし",
+      "lesson": "第2课",
+      "category": "名词"
+    },
+    "v030": {
+      "src": "audio/lesson02/word_v030.mp3",
+      "text": "しんぶん",
+      "lesson": "第2课",
+      "category": "名词"
+    },
+    "v031": {
+      "src": "audio/lesson02/word_v031.mp3",
+      "text": "とけい",
+      "lesson": "第2课",
+      "category": "名词"
+    },
+    "v032": {
+      "src": "audio/lesson02/word_v032.mp3",
+      "text": "かさ",
+      "lesson": "第2课",
+      "category": "名词"
+    },
+    "v033": {
+      "src": "audio/lesson02/word_v033.mp3",
+      "text": "かばん",
+      "lesson": "第2课",
+      "category": "名词"
+    },
+    "v034": {
+      "src": "audio/lesson02/word_v034.mp3",
+      "text": "つくえ",
+      "lesson": "第2课",
+      "category": "名词"
+    },
+    "v035": {
+      "src": "audio/lesson02/word_v035.mp3",
+      "text": "いす",
+      "lesson": "第2课",
+      "category": "名词"
+    },
+    "v036": {
+      "src": "audio/lesson02/word_v036.mp3",
+      "text": "にほんご",
+      "lesson": "第2课",
+      "category": "名词"
+    },
+    "v037": {
+      "src": "audio/lesson03/word_v037.mp3",
+      "text": "ここ",
+      "lesson": "第3课",
+      "category": "表达/指示词"
+    },
+    "v038": {
+      "src": "audio/lesson03/word_v038.mp3",
+      "text": "そこ",
+      "lesson": "第3课",
+      "category": "表达/指示词"
+    },
+    "v039": {
+      "src": "audio/lesson03/word_v039.mp3",
+      "text": "あそこ",
+      "lesson": "第3课",
+      "category": "表达/指示词"
+    },
+    "v040": {
+      "src": "audio/lesson03/word_v040.mp3",
+      "text": "どこ",
+      "lesson": "第3课",
+      "category": "表达/指示词"
+    },
+    "v041": {
+      "src": "audio/lesson03/word_v041.mp3",
+      "text": "えき",
+      "lesson": "第3课",
+      "category": "名词"
+    },
+    "v042": {
+      "src": "audio/lesson03/word_v042.mp3",
+      "text": "びょういん",
+      "lesson": "第3课",
+      "category": "名词"
+    },
+    "v043": {
+      "src": "audio/lesson03/word_v043.mp3",
+      "text": "としょかん",
+      "lesson": "第3课",
+      "category": "名词"
+    },
+    "v044": {
+      "src": "audio/lesson03/word_v044.mp3",
+      "text": "かいしゃ",
+      "lesson": "第3课",
+      "category": "名词"
+    },
+    "v045": {
+      "src": "audio/lesson03/word_v045.mp3",
+      "text": "きょうしつ",
+      "lesson": "第3课",
+      "category": "名词"
+    },
+    "v046": {
+      "src": "audio/lesson03/word_v046.mp3",
+      "text": "がっこう",
+      "lesson": "第3课",
+      "category": "名词"
+    },
+    "v047": {
+      "src": "audio/lesson03/word_v047.mp3",
+      "text": "トイレ",
+      "lesson": "第3课",
+      "category": "名词"
+    },
+    "v048": {
+      "src": "audio/lesson03/word_v048.mp3",
+      "text": "いえ／うち",
+      "lesson": "第3课",
+      "category": "名词"
+    },
+    "v049": {
+      "src": "audio/lesson03/word_v049.mp3",
+      "text": "スーパー",
+      "lesson": "第3课",
+      "category": "名词"
+    },
+    "v050": {
+      "src": "audio/lesson04/word_v050.mp3",
+      "text": "うえ",
+      "lesson": "第4课",
+      "category": "名词"
+    },
+    "v051": {
+      "src": "audio/lesson04/word_v051.mp3",
+      "text": "した",
+      "lesson": "第4课",
+      "category": "名词"
+    },
+    "v052": {
+      "src": "audio/lesson04/word_v052.mp3",
+      "text": "なか",
+      "lesson": "第4课",
+      "category": "名词"
+    },
+    "v053": {
+      "src": "audio/lesson04/word_v053.mp3",
+      "text": "まえ",
+      "lesson": "第4课",
+      "category": "名词"
+    },
+    "v054": {
+      "src": "audio/lesson04/word_v054.mp3",
+      "text": "うしろ",
+      "lesson": "第4课",
+      "category": "名词"
+    },
+    "v055": {
+      "src": "audio/lesson04/word_v055.mp3",
+      "text": "となり",
+      "lesson": "第4课",
+      "category": "名词"
+    },
+    "v056": {
+      "src": "audio/lesson04/word_v056.mp3",
+      "text": "ねこ",
+      "lesson": "第4课",
+      "category": "名词"
+    },
+    "v057": {
+      "src": "audio/lesson04/word_v057.mp3",
+      "text": "いぬ",
+      "lesson": "第4课",
+      "category": "名词"
+    },
+    "v058": {
+      "src": "audio/lesson04/word_v058.mp3",
+      "text": "こうえん",
+      "lesson": "第4课",
+      "category": "名词"
+    },
+    "v059": {
+      "src": "audio/lesson04/word_v059.mp3",
+      "text": "へや",
+      "lesson": "第4课",
+      "category": "名词"
+    },
+    "v060": {
+      "src": "audio/verbs/verb_v060.mp3",
+      "text": "あります",
+      "lesson": "第4课",
+      "category": "动词"
+    },
+    "v061": {
+      "src": "audio/verbs/verb_v061.mp3",
+      "text": "います",
+      "lesson": "第4课",
+      "category": "动词"
+    },
+    "v062": {
+      "src": "audio/verbs/verb_v062.mp3",
+      "text": "たべます",
+      "lesson": "第5课",
+      "category": "动词"
+    },
+    "v063": {
+      "src": "audio/verbs/verb_v063.mp3",
+      "text": "のみます",
+      "lesson": "第5课",
+      "category": "动词"
+    },
+    "v064": {
+      "src": "audio/verbs/verb_v064.mp3",
+      "text": "みます",
+      "lesson": "第5课",
+      "category": "动词"
+    },
+    "v065": {
+      "src": "audio/verbs/verb_v065.mp3",
+      "text": "ききます",
+      "lesson": "第5课",
+      "category": "动词"
+    },
+    "v066": {
+      "src": "audio/verbs/verb_v066.mp3",
+      "text": "よみます",
+      "lesson": "第5课",
+      "category": "动词"
+    },
+    "v067": {
+      "src": "audio/verbs/verb_v067.mp3",
+      "text": "かきます",
+      "lesson": "第5课",
+      "category": "动词"
+    },
+    "v068": {
+      "src": "audio/verbs/verb_v068.mp3",
+      "text": "かいます",
+      "lesson": "第5课",
+      "category": "动词"
+    },
+    "v069": {
+      "src": "audio/verbs/verb_v069.mp3",
+      "text": "いきます",
+      "lesson": "第5课",
+      "category": "动词"
+    },
+    "v070": {
+      "src": "audio/verbs/verb_v070.mp3",
+      "text": "きます",
+      "lesson": "第5课",
+      "category": "动词"
+    },
+    "v071": {
+      "src": "audio/verbs/verb_v071.mp3",
+      "text": "べんきょうします",
+      "lesson": "第5课",
+      "category": "动词"
+    },
+    "v072": {
+      "src": "audio/verbs/verb_v072.mp3",
+      "text": "します",
+      "lesson": "第5课",
+      "category": "动词"
+    },
+    "v073": {
+      "src": "audio/lesson06/word_v073.mp3",
+      "text": "ごはん",
+      "lesson": "第6课",
+      "category": "名词"
+    },
+    "v074": {
+      "src": "audio/lesson06/word_v074.mp3",
+      "text": "みず",
+      "lesson": "第6课",
+      "category": "名词"
+    },
+    "v075": {
+      "src": "audio/lesson06/word_v075.mp3",
+      "text": "テレビ",
+      "lesson": "第6课",
+      "category": "名词"
+    },
+    "v076": {
+      "src": "audio/lesson06/word_v076.mp3",
+      "text": "きのう",
+      "lesson": "第6课",
+      "category": "名词"
+    },
+    "v077": {
+      "src": "audio/lesson06/word_v077.mp3",
+      "text": "きょう",
+      "lesson": "第6课",
+      "category": "名词"
+    },
+    "v078": {
+      "src": "audio/lesson06/word_v078.mp3",
+      "text": "あした",
+      "lesson": "第6课",
+      "category": "名词"
+    },
+    "v079": {
+      "src": "audio/lesson06/word_v079.mp3",
+      "text": "まいにち",
+      "lesson": "第6课",
+      "category": "名词"
+    },
+    "v080": {
+      "src": "audio/lesson06/word_v080.mp3",
+      "text": "あさ",
+      "lesson": "第6课",
+      "category": "名词"
+    },
+    "v081": {
+      "src": "audio/lesson06/word_v081.mp3",
+      "text": "よる",
+      "lesson": "第6课",
+      "category": "名词"
+    },
+    "v082": {
+      "src": "audio/lesson06/word_v082.mp3",
+      "text": "えいが",
+      "lesson": "第6课",
+      "category": "名词"
+    },
+    "v083": {
+      "src": "audio/lesson06/word_v083.mp3",
+      "text": "かいもの",
+      "lesson": "第6课",
+      "category": "名词"
+    },
+    "v084": {
+      "src": "audio/verbs/verb_v084.mp3",
+      "text": "むかえます",
+      "lesson": "第6课",
+      "category": "动词"
+    },
+    "v085": {
+      "src": "audio/lesson07/word_v085.mp3",
+      "text": "しょくどう",
+      "lesson": "第7课",
+      "category": "名词"
+    },
+    "v086": {
+      "src": "audio/verbs/verb_v086.mp3",
+      "text": "はたらきます",
+      "lesson": "第7课",
+      "category": "动词"
+    },
+    "v087": {
+      "src": "audio/verbs/verb_v087.mp3",
+      "text": "あそびます",
+      "lesson": "第7课",
+      "category": "动词"
+    },
+    "v088": {
+      "src": "audio/verbs/verb_v088.mp3",
+      "text": "およぎます",
+      "lesson": "第7课",
+      "category": "动词"
+    },
+    "v089": {
+      "src": "audio/verbs/verb_v089.mp3",
+      "text": "いそぎます",
+      "lesson": "第7课",
+      "category": "动词"
+    },
+    "v090": {
+      "src": "audio/verbs/verb_v090.mp3",
+      "text": "はなします",
+      "lesson": "第7课",
+      "category": "动词"
+    },
+    "v091": {
+      "src": "audio/verbs/verb_v091.mp3",
+      "text": "けします",
+      "lesson": "第7课",
+      "category": "动词"
+    },
+    "v092": {
+      "src": "audio/verbs/verb_v092.mp3",
+      "text": "まちます",
+      "lesson": "第7课",
+      "category": "动词"
+    },
+    "v093": {
+      "src": "audio/verbs/verb_v093.mp3",
+      "text": "かえります",
+      "lesson": "第7课",
+      "category": "动词"
+    },
+    "v094": {
+      "src": "audio/lesson08/word_v094.mp3",
+      "text": "おいしい",
+      "lesson": "第8课",
+      "category": "い形容词"
+    },
+    "v095": {
+      "src": "audio/lesson08/word_v095.mp3",
+      "text": "たかい",
+      "lesson": "第8课",
+      "category": "い形容词"
+    },
+    "v096": {
+      "src": "audio/lesson08/word_v096.mp3",
+      "text": "やすい",
+      "lesson": "第8课",
+      "category": "い形容词"
+    },
+    "v097": {
+      "src": "audio/lesson08/word_v097.mp3",
+      "text": "おおきい",
+      "lesson": "第8课",
+      "category": "い形容词"
+    },
+    "v098": {
+      "src": "audio/lesson08/word_v098.mp3",
+      "text": "ちいさい",
+      "lesson": "第8课",
+      "category": "い形容词"
+    },
+    "v099": {
+      "src": "audio/lesson08/word_v099.mp3",
+      "text": "あたらしい",
+      "lesson": "第8课",
+      "category": "い形容词"
+    },
+    "v100": {
+      "src": "audio/lesson08/word_v100.mp3",
+      "text": "ふるい",
+      "lesson": "第8课",
+      "category": "い形容词"
+    },
+    "v101": {
+      "src": "audio/lesson08/word_v101.mp3",
+      "text": "さむい",
+      "lesson": "第8课",
+      "category": "い形容词"
+    },
+    "v102": {
+      "src": "audio/lesson08/word_v102.mp3",
+      "text": "あつい",
+      "lesson": "第8课",
+      "category": "い形容词"
+    },
+    "v103": {
+      "src": "audio/lesson08/word_v103.mp3",
+      "text": "しずか",
+      "lesson": "第8课",
+      "category": "な形容词"
+    },
+    "v104": {
+      "src": "audio/lesson08/word_v104.mp3",
+      "text": "きれい",
+      "lesson": "第8课",
+      "category": "な形容词"
+    },
+    "v105": {
+      "src": "audio/lesson08/word_v105.mp3",
+      "text": "べんり",
+      "lesson": "第8课",
+      "category": "な形容词"
+    },
+    "v106": {
+      "src": "audio/lesson08/word_v106.mp3",
+      "text": "ゆうめい",
+      "lesson": "第8课",
+      "category": "な形容词"
+    },
+    "v107": {
+      "src": "audio/lesson08/word_v107.mp3",
+      "text": "げんき",
+      "lesson": "第8课",
+      "category": "な形容词"
+    },
+    "v108": {
+      "src": "audio/lesson09/word_v108.mp3",
+      "text": "すき",
+      "lesson": "第9课",
+      "category": "な形容词"
+    },
+    "v109": {
+      "src": "audio/lesson09/word_v109.mp3",
+      "text": "きらい",
+      "lesson": "第9课",
+      "category": "な形容词"
+    },
+    "v110": {
+      "src": "audio/lesson09/word_v110.mp3",
+      "text": "だいすき",
+      "lesson": "第9课",
+      "category": "な形容词"
+    },
+    "v111": {
+      "src": "audio/lesson09/word_v111.mp3",
+      "text": "じょうず",
+      "lesson": "第9课",
+      "category": "な形容词"
+    },
+    "v112": {
+      "src": "audio/lesson09/word_v112.mp3",
+      "text": "へた",
+      "lesson": "第9课",
+      "category": "な形容词"
+    },
+    "v113": {
+      "src": "audio/lesson09/word_v113.mp3",
+      "text": "りょうり",
+      "lesson": "第9课",
+      "category": "名词"
+    },
+    "v114": {
+      "src": "audio/lesson09/word_v114.mp3",
+      "text": "さかな",
+      "lesson": "第9课",
+      "category": "名词"
+    },
+    "v115": {
+      "src": "audio/lesson09/word_v115.mp3",
+      "text": "なっとう",
+      "lesson": "第9课",
+      "category": "名词"
+    },
+    "v116": {
+      "src": "audio/lesson09/word_v116.mp3",
+      "text": "サーモン",
+      "lesson": "第9课",
+      "category": "名词"
+    },
+    "v117": {
+      "src": "audio/lesson09/word_v117.mp3",
+      "text": "すし",
+      "lesson": "第9课",
+      "category": "名词"
+    },
+    "v118": {
+      "src": "audio/lesson09/word_v118.mp3",
+      "text": "ラーメン",
+      "lesson": "第9课",
+      "category": "名词"
+    },
+    "v119": {
+      "src": "audio/lesson09/word_v119.mp3",
+      "text": "カレーライス",
+      "lesson": "第9课",
+      "category": "名词"
+    },
+    "v120": {
+      "src": "audio/lesson09/word_v120.mp3",
+      "text": "コーヒー",
+      "lesson": "第9课",
+      "category": "名词"
+    },
+    "v121": {
+      "src": "audio/lesson09/word_v121.mp3",
+      "text": "えいご",
+      "lesson": "第9课",
+      "category": "名词"
+    },
+    "v122": {
+      "src": "audio/lesson09/word_v122.mp3",
+      "text": "じかん",
+      "lesson": "第9课",
+      "category": "名词"
+    },
+    "v123": {
+      "src": "audio/lesson09/word_v123.mp3",
+      "text": "おかね",
+      "lesson": "第9课",
+      "category": "名词"
+    },
+    "v124": {
+      "src": "audio/verbs/verb_v124.mp3",
+      "text": "わかります",
+      "lesson": "第9课",
+      "category": "动词"
+    },
+    "v125": {
+      "src": "audio/lesson09/word_v125.mp3",
+      "text": "すこし",
+      "lesson": "第9课",
+      "category": "副词"
+    },
+    "v126": {
+      "src": "audio/lesson09/word_v126.mp3",
+      "text": "あまり",
+      "lesson": "第9课",
+      "category": "副词"
+    },
+    "v127": {
+      "src": "audio/lesson09/word_v127.mp3",
+      "text": "とても",
+      "lesson": "第9课",
+      "category": "副词"
+    },
+    "v128": {
+      "src": "audio/lesson09/word_v128.mp3",
+      "text": "よく",
+      "lesson": "第9课",
+      "category": "副词"
+    },
+    "v129": {
+      "src": "audio/lesson09/word_v129.mp3",
+      "text": "たくさん",
+      "lesson": "第9课",
+      "category": "副词"
+    },
+    "v130": {
+      "src": "audio/lesson09/word_v130.mp3",
+      "text": "どんな",
+      "lesson": "第9课",
+      "category": "名词"
+    },
+    "v131": {
+      "src": "audio/lesson09/word_v131.mp3",
+      "text": "でも",
+      "lesson": "第9课",
+      "category": "表达/指示词"
+    },
+    "v132": {
+      "src": "audio/verbs/verb_v086.mp3",
+      "text": "はたらきたいです",
+      "lesson": "第9课",
+      "category": "动词"
+    },
+    "v133": {
+      "src": "audio/verbs/verb_v062.mp3",
+      "text": "たべたいです",
+      "lesson": "第9课",
+      "category": "动词"
+    },
+    "v134": {
+      "src": "audio/verbs/verb_v063.mp3",
+      "text": "のみたいです",
+      "lesson": "第9课",
+      "category": "动词"
+    },
+    "v135": {
+      "src": "audio/verbs/verb_v071.mp3",
+      "text": "べんきょうしたいです",
+      "lesson": "第9课",
+      "category": "动词"
+    }
+  },
+  "textToEntry": {
+    "私": "v001",
+    "わたし": "v001",
+    "あなた": "v002",
+    "あの人": "v003",
+    "あのひと": "v003",
+    "人": "v004",
+    "ひと": "v004",
+    "名前": "v005",
+    "なまえ": "v005",
+    "何": "v006",
+    "なん／なに": "v006",
+    "中国人": "v007",
+    "ちゅうごくじん": "v007",
+    "日本人": "v008",
+    "にほんじん": "v008",
+    "学生": "v009",
+    "がくせい": "v009",
+    "先生": "v010",
+    "せんせい": "v010",
+    "会社員": "v011",
+    "かいしゃいん": "v011",
+    "医者": "v012",
+    "いしゃ": "v012",
+    "研究者": "v013",
+    "けんきゅうしゃ": "v013",
+    "エンジニア": "v014",
+    "料理人": "v015",
+    "りょうりにん": "v015",
+    "コック": "v016",
+    "日本": "v017",
+    "にほん": "v017",
+    "中国": "v018",
+    "ちゅうごく": "v018",
+    "これ": "v019",
+    "それ": "v020",
+    "あれ": "v021",
+    "この": "v022",
+    "その": "v023",
+    "あの": "v024",
+    "どれ": "v025",
+    "どの": "v026",
+    "本": "v027",
+    "ほん": "v027",
+    "辞書": "v028",
+    "じしょ": "v028",
+    "雑誌": "v029",
+    "ざっし": "v029",
+    "新聞": "v030",
+    "しんぶん": "v030",
+    "時計": "v031",
+    "とけい": "v031",
+    "傘": "v032",
+    "かさ": "v032",
+    "かばん": "v033",
+    "机": "v034",
+    "つくえ": "v034",
+    "椅子": "v035",
+    "いす": "v035",
+    "日本語": "v036",
+    "にほんご": "v036",
+    "ここ": "v037",
+    "そこ": "v038",
+    "あそこ": "v039",
+    "どこ": "v040",
+    "駅": "v041",
+    "えき": "v041",
+    "病院": "v042",
+    "びょういん": "v042",
+    "図書館": "v043",
+    "としょかん": "v043",
+    "会社": "v044",
+    "かいしゃ": "v044",
+    "教室": "v045",
+    "きょうしつ": "v045",
+    "学校": "v046",
+    "がっこう": "v046",
+    "トイレ": "v047",
+    "家": "v048",
+    "いえ／うち": "v048",
+    "スーパー": "v049",
+    "上": "v050",
+    "うえ": "v050",
+    "下": "v051",
+    "した": "v051",
+    "中": "v052",
+    "なか": "v052",
+    "前": "v053",
+    "まえ": "v053",
+    "後ろ": "v054",
+    "うしろ": "v054",
+    "隣": "v055",
+    "となり": "v055",
+    "猫": "v056",
+    "ねこ": "v056",
+    "犬": "v057",
+    "いぬ": "v057",
+    "公園": "v058",
+    "こうえん": "v058",
+    "部屋": "v059",
+    "へや": "v059",
+    "あります": "v060",
+    "ある": "v060",
+    "います": "v061",
+    "いる": "v061",
+    "食べます": "v062",
+    "たべます": "v062",
+    "食べる": "v062",
+    "飲みます": "v063",
+    "のみます": "v063",
+    "飲む": "v063",
+    "見ます": "v064",
+    "みます": "v064",
+    "見る": "v064",
+    "聞きます": "v065",
+    "ききます": "v065",
+    "聞く": "v065",
+    "読みます": "v066",
+    "よみます": "v066",
+    "読む": "v066",
+    "書きます": "v067",
+    "かきます": "v067",
+    "書く": "v067",
+    "買います": "v068",
+    "かいます": "v068",
+    "買う": "v068",
+    "行きます": "v069",
+    "いきます": "v069",
+    "行く": "v069",
+    "来ます": "v070",
+    "きます": "v070",
+    "来る": "v070",
+    "勉強します": "v071",
+    "べんきょうします": "v071",
+    "勉強する": "v071",
+    "します": "v072",
+    "する": "v072",
+    "ご飯": "v073",
+    "ごはん": "v073",
+    "水": "v074",
+    "みず": "v074",
+    "テレビ": "v075",
+    "昨日": "v076",
+    "きのう": "v076",
+    "今日": "v077",
+    "きょう": "v077",
+    "明日": "v078",
+    "あした": "v078",
+    "毎日": "v079",
+    "まいにち": "v079",
+    "朝": "v080",
+    "あさ": "v080",
+    "夜": "v081",
+    "よる": "v081",
+    "映画": "v082",
+    "えいが": "v082",
+    "買い物": "v083",
+    "かいもの": "v083",
+    "迎えます": "v084",
+    "むかえます": "v084",
+    "迎える": "v084",
+    "食堂": "v085",
+    "しょくどう": "v085",
+    "働きます": "v086",
+    "はたらきます": "v086",
+    "働く": "v086",
+    "遊びます": "v087",
+    "あそびます": "v087",
+    "遊ぶ": "v087",
+    "泳ぎます": "v088",
+    "およぎます": "v088",
+    "泳ぐ": "v088",
+    "急ぎます": "v089",
+    "いそぎます": "v089",
+    "急ぐ": "v089",
+    "話します": "v090",
+    "はなします": "v090",
+    "話す": "v090",
+    "消します": "v091",
+    "けします": "v091",
+    "消す": "v091",
+    "待ちます": "v092",
+    "まちます": "v092",
+    "待つ": "v092",
+    "帰ります": "v093",
+    "かえります": "v093",
+    "帰る": "v093",
+    "おいしい": "v094",
+    "高い": "v095",
+    "たかい": "v095",
+    "安い": "v096",
+    "やすい": "v096",
+    "大きい": "v097",
+    "おおきい": "v097",
+    "小さい": "v098",
+    "ちいさい": "v098",
+    "新しい": "v099",
+    "あたらしい": "v099",
+    "古い": "v100",
+    "ふるい": "v100",
+    "寒い": "v101",
+    "さむい": "v101",
+    "暑い": "v102",
+    "あつい": "v102",
+    "静か": "v103",
+    "しずか": "v103",
+    "きれい": "v104",
+    "便利": "v105",
+    "べんり": "v105",
+    "有名": "v106",
+    "ゆうめい": "v106",
+    "元気": "v107",
+    "げんき": "v107",
+    "好き": "v108",
+    "すき": "v108",
+    "嫌い": "v109",
+    "きらい": "v109",
+    "大好き": "v110",
+    "だいすき": "v110",
+    "上手": "v111",
+    "じょうず": "v111",
+    "下手": "v112",
+    "へた": "v112",
+    "料理": "v113",
+    "りょうり": "v113",
+    "魚": "v114",
+    "さかな": "v114",
+    "納豆": "v115",
+    "なっとう": "v115",
+    "サーモン": "v116",
+    "寿司": "v117",
+    "すし": "v117",
+    "ラーメン": "v118",
+    "カレーライス": "v119",
+    "コーヒー": "v120",
+    "英語": "v121",
+    "えいご": "v121",
+    "時間": "v122",
+    "じかん": "v122",
+    "お金": "v123",
+    "おかね": "v123",
+    "分かります": "v124",
+    "わかります": "v124",
+    "分かる": "v124",
+    "少し": "v125",
+    "すこし": "v125",
+    "あまり": "v126",
+    "とても": "v127",
+    "よく": "v128",
+    "たくさん": "v129",
+    "どんな": "v130",
+    "でも": "v131",
+    "働きたいです": "v132",
+    "はたらきたいです": "v132",
+    "食べたいです": "v133",
+    "たべたいです": "v133",
+    "飲みたいです": "v134",
+    "のみたいです": "v134",
+    "勉強したいです": "v135",
+    "べんきょうしたいです": "v135"
+  }
+}
