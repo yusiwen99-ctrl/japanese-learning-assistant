@@ -39,7 +39,8 @@ assert(appJs.includes("badge.textContent='[测试沙盒模式 - 数据不计入�
 const adapterContext={window:{localStorage:{values:new Map([['jpStudyApp_v1','legacy']]),getItem(key){return this.values.has(key)?this.values.get(key):null;},setItem(key,value){this.values.set(key,String(value));}}}};
 vm.runInNewContext(storageJs,adapterContext);
 assert(adapterContext.window.KotonohaStorage.getItem('jpStudyApp_v1')==='legacy','Storage adapter must delegate reads without transforming persisted data');
-adapterContext.window.KotonohaStorage.setItem('jpStudyApp_v1','{"known":["日本語"]}');
+let adapterState={known:[]};
+assert(adapterContext.window.KotonohaStorage.commitState({getState:()=>adapterState,setState:nextState=>{adapterState=nextState;},mutatorFn:nextState=>{nextState.known.push('日本語');},key:'jpStudyApp_v1'})===true,'Storage adapter must commit learner state successfully');
 assert(adapterContext.window.localStorage.values.get('jpStudyApp_v1')==='{"known":["日本語"]}','Storage adapter must write the exact serialized learner state');
 const deniedContext={window:{get localStorage(){throw new Error('storage denied');}}};
 vm.runInNewContext(storageJs,deniedContext);
