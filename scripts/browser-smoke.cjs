@@ -1238,7 +1238,7 @@ async function visitSection(page, name) {
       await corruptContext.close();
     }
 
-    // An interrupted study timer must be closed at the last recorded activity and not counted twice after reload.
+    // An active study timer must survive reload and stop only after the learner ends it.
     const timerRecoveryContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
     await timerRecoveryContext.addInitScript(() => {
       if (sessionStorage.getItem('__kotonohaTimerSeeded') !== '1') {
@@ -1247,7 +1247,7 @@ async function visitSection(page, name) {
         const initial = {
           known: [],
           sessions: [],
-          timer: { active: true, startedAt: now - 60000, lastActivity: now - 15000 }
+          timer: { active: true, startedAt: now - 65000, lastActivity: now - 15000 }
         };
         localStorage.setItem('jpStudyApp_v1', JSON.stringify(initial));
       }
@@ -1258,23 +1258,32 @@ async function visitSection(page, name) {
     await timerRecoveryPage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
     await timerRecoveryPage.waitForFunction(() => {
       const saved = JSON.parse(localStorage.getItem('jpStudyApp_v1') || '{}');
-      return saved.timer?.active === false && saved.timer?.startedAt === null && Array.isArray(saved.sessions) && saved.sessions.length === 1;
+      const button = document.querySelector('#toggleTimer');
+      return saved.timer?.active === true && saved.timer?.startedAt !== null &&
+        Array.isArray(saved.sessions) && saved.sessions.length === 0 &&
+        button?.textContent === '结束学习';
     });
-    const recoveredTimerOnce = await timerRecoveryPage.evaluate(() => {
-      const saved = JSON.parse(localStorage.getItem('jpStudyApp_v1'));
-      return { timer: saved.timer, sessions: saved.sessions };
+    const activeTimerAfterReload = await timerRecoveryPage.evaluate(() => JSON.parse(localStorage.getItem('jpStudyApp_v1')));
+    assert(activeTimerAfterReload.timer.active === true && activeTimerAfterReload.timer.startedAt <= Date.now() - 60000,
+      'Reloading must preserve the active timer session without prematurely closing it');
+    assert(activeTimerAfterReload.sessions.length === 0,
+      'Reloading an active timer must not prematurely write a completed session');
+    await timerRecoveryPage.locator('#toggleTimer').click();
+    await timerRecoveryPage.waitForFunction(() => {
+      const saved = JSON.parse(localStorage.getItem('jpStudyApp_v1') || '{}');
+      return saved.timer?.active === false && saved.timer?.startedAt === null &&
+        Array.isArray(saved.sessions) && saved.sessions.length === 1;
     });
-    assert(recoveredTimerOnce.timer.active === false && recoveredTimerOnce.timer.startedAt === null,
-      'An interrupted timer remained active after startup recovery');
-    assert(recoveredTimerOnce.sessions[0].seconds >= 44 && recoveredTimerOnce.sessions[0].seconds <= 46,
-      'Startup timer recovery did not stop at the last recorded activity');
+    const manuallyEndedTimer = await timerRecoveryPage.evaluate(() => JSON.parse(localStorage.getItem('jpStudyApp_v1')));
+    assert(manuallyEndedTimer.sessions[0].seconds >= 64 && manuallyEndedTimer.sessions[0].seconds <= 90,
+      'Manual timer completion must count the full session from its original start time');
     await timerRecoveryPage.reload({ waitUntil: 'domcontentloaded' });
-    const recoveredTimerAfterReload = await timerRecoveryPage.evaluate(() => JSON.parse(localStorage.getItem('jpStudyApp_v1')));
-    assert(recoveredTimerAfterReload.sessions.length === 1 &&
-      recoveredTimerAfterReload.sessions[0].id === recoveredTimerOnce.sessions[0].id,
-      'Reloading after timer recovery duplicated the recovered study interval');
+    const timerAfterCompletedReload = await timerRecoveryPage.evaluate(() => JSON.parse(localStorage.getItem('jpStudyApp_v1')));
+    assert(timerAfterCompletedReload.sessions.length === 1 &&
+      timerAfterCompletedReload.sessions[0].id === manuallyEndedTimer.sessions[0].id,
+      'Reloading after manual completion duplicated the saved study interval');
     assert(timerRecoveryErrors.length === 0,
-      'Startup timer recovery caused browser runtime errors: ' + timerRecoveryErrors.join(' | '));
+      'Timer reload/manual completion caused browser runtime errors: ' + timerRecoveryErrors.join(' | '));
     await timerRecoveryContext.close();
 
     // Storage read exceptions must block all automatic writes and preserve the original bytes.
@@ -1573,7 +1582,7 @@ async function visitSection(page, name) {
     await touchContext.close();
 
     assert(pageErrors.length === 0, 'Browser runtime errors: ' + pageErrors.join(' | '));
-    console.log('Browser E2E passed: existing course, vocabulary, grammar, listening, exam scoring, wrong-answer, food-manufacturing practice, recording lifecycle, timer recovery, backup export/import/restore and storage-failure preservation; visual surfaces and answer feedback; all 11 major pages at 320/375/390/430px and desktop widths; 768px two-column tablet and 1024px three-column desktop layout; 44px touch targets, bounded modal, focused fields, and touch-emulated navigation/flashcard/scroll checks.');
+    console.log('Browser E2E passed: existing course, vocabulary, grammar, listening, exam scoring, wrong-answer, food-manufacturing practice, recording lifecycle, manual timer reload recovery/completion, backup export/import/restore and storage-failure preservation; visual surfaces and answer feedback; all 11 major pages at 320/375/390/430px and desktop widths; 768px two-column tablet and 1024px three-column desktop layout; 44px touch targets, bounded modal, focused fields, and touch-emulated navigation/flashcard/scroll checks.');
   } finally {
     await browser.close();
     await new Promise(resolve => server.close(resolve));
