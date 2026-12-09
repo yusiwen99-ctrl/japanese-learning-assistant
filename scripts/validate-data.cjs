@@ -23,7 +23,7 @@ const backupJs = fs.readFileSync('assets/backup.js', 'utf8');
 const progressJs = fs.readFileSync('assets/progress.js', 'utf8');
 const timerJs = fs.readFileSync('assets/timer.js', 'utf8');
 const appCss = fs.readFileSync('assets/app.css', 'utf8');
-const html = markup + '\n' + storageJs + '\n' + backupJs + '\n' + progressJs + '\n' + timerJs + '\n' + audioJs + '\n' + bootJs + '\n' + appJs + '\n' + appCss;
+const html = markup + '\n' + storageJs + '\n' + backupJs + '\n' + progressJs + '\n' + timerJs + '\n' + audioJs + '\n' + kanaJs + '\n' + bootJs + '\n' + appJs + '\n' + appCss;
 
 assert(!/\sstyle\s*=/.test(markup), 'Static page markup must use shared CSS classes instead of inline presentation styles');
 
