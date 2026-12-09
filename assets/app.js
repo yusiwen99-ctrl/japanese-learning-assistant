@@ -503,7 +503,7 @@ let speakToken=0;function speakFallback(t){
  if(!('speechSynthesis'in window)){alert('当前浏览器不支持日语朗读');return}
  const synth=window.speechSynthesis, token=++speakToken;
  synth.cancel();
- const utter=new SpeechSynthesisUtterance(String(t));utter.lang='ja-JP';utter.rate=0.82;utter.pitch=1;utter.volume=1;
+ const utter=new SpeechSynthesisUtterance(String(t));utter.lang='ja-JP';utter.rate=window.KotonohaAudio?window.KotonohaAudio.getRate():1;utter.pitch=1;utter.volume=1;
  const chooseVoice=()=>{const vs=synth.getVoices?synth.getVoices():[];return vs.find(v=>/^ja(-|_)/i.test(v.lang)&&/premium|enhanced/i.test(v.name))||vs.find(v=>/^ja(-|_)/i.test(v.lang))};
  const voice=chooseVoice();if(voice)utter.voice=voice;
  utter.onerror=(e)=>console.warn('日语语音播放异常',e.error);
