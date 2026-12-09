@@ -321,7 +321,7 @@ function extractArrayLiteral(source, name) {
 // Resumable practice and backup-restore regression checks.
 for (const marker of [
   'function storeActivePractice(snapshot)',
-  'function clearActivePractice(module,persist=true)',
+  'function clearActivePractice(module)',
   'renderResumePracticeNotice();',
   "if(key==='activePractice')",
   '未完成练习记录格式不正确',
@@ -798,16 +798,21 @@ for (const [label, marker] of [
   ['industry language pairing', 'answerIndustryLanguageSafety(state.activePractice.selected,true)']
 ]) assert(html.includes(marker), label + ' must restore answered feedback without recording a second answer');
 
-const clearFnStart=html.indexOf('function clearActivePractice(module,persist=true){');
+const clearFnStart=html.indexOf('function clearActivePractice(module){');
 const clearFnEnd=html.indexOf('function preparePracticeStart(module)',clearFnStart);
-assert(clearFnStart>=0&&clearFnEnd>clearFnStart,'Clear active practice helper must support deferred persistence');
-const clearContext={state:{activePractice:{module:'mockExam'}},saveCalls:0,save(){this.saveCalls++;},renderResumePracticeNotice(){}};
+assert(clearFnStart>=0&&clearFnEnd>clearFnStart,'Clear active practice helper is missing');
+const clearContext={state:{activePractice:{module:'mockExam'}},commitCalls:0,commitResult:false,noticeCalls:0,commitState(mutatorFn){this.commitCalls++;const draft=JSON.parse(JSON.stringify(this.state));mutatorFn(draft);if(!this.commitResult)return false;this.state=draft;return true;},renderResumePracticeNotice(){this.noticeCalls++;}};
 require('node:vm').runInNewContext(html.slice(clearFnStart,clearFnEnd),clearContext);
-clearContext.clearActivePractice('mockExam',false);
-assert(clearContext.state.activePractice===null&&clearContext.saveCalls===0,'Deferred completion clear must not persist progress separately');
-clearContext.state.examSessions=[{score:3,total:5}];
-clearContext.save();
-assert(clearContext.saveCalls===1&&clearContext.state.examSessions.length===1,'Completed history and cleared progress must be persisted together in one save');
+const failedClear=clearContext.clearActivePractice('mockExam');
+assert(failedClear===false&&clearContext.state.activePractice.module==='mockExam','A failed clear transaction must retain the resumable practice snapshot');
+assert(clearContext.noticeCalls===0,'Resume status must not refresh after a failed clear transaction');
+clearContext.commitResult=true;
+const successfulClear=clearContext.clearActivePractice('mockExam');
+assert(successfulClear===true&&clearContext.state.activePractice===null,'A successful clear transaction must remove the matching resumable practice snapshot');
+assert(clearContext.commitCalls===2&&clearContext.noticeCalls===1,'A successful clear must commit once and refresh resume status once');
+clearContext.state.activePractice={module:'basicListening'};
+const unrelatedClear=clearContext.clearActivePractice('mockExam');
+assert(unrelatedClear===false&&clearContext.state.activePractice.module==='basicListening'&&clearContext.commitCalls===2,'Clearing another module must not alter its resumable practice snapshot');
 const pendingCountStart=html.indexOf('function countPendingWrongAnswers(){');
 const pendingCountEnd=html.indexOf('function stats(){',pendingCountStart);
 assert(pendingCountStart>=0&&pendingCountEnd>pendingCountStart,'Pending wrong-answer count helper is missing');
