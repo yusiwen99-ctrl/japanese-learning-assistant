@@ -1344,8 +1344,8 @@ async function visitSection(page, name) {
     await storageSetDeniedPage.locator('.tabs button[data-page="vocab"]').click();
     await storageSetDeniedPage.locator('#flashcardKnown').click();
     await storageSetDeniedPage.locator('#storageNotice').waitFor({ state: 'visible' });
-    assert((await storageSetDeniedPage.locator('#storageNotice').innerText()).includes('暂时无法保存'),
-      'A denied storage write did not show a recoverable save warning');
+    assert((await storageSetDeniedPage.locator('#storageNotice').innerText()).includes('学习记录保存失败'),
+      'A denied storage write did not show the current recoverable save warning');
     assert(await storageSetDeniedPage.evaluate(() => window.__storageWriteAttempts) === 1,
       'The learner action did not exercise exactly one failed storage write');
     assert(await storageSetDeniedPage.evaluate(() => window.__readOriginalStorage()) === JSON.stringify({ known: [] }),

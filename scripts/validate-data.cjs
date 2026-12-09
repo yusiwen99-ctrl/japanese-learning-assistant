@@ -27,7 +27,7 @@ assert(Array.isArray(vocabulary), 'vocabulary.json must contain an array');
 assert(Array.isArray(curriculum), 'curriculum_n5.json must contain an array');
 
 assert(markup.includes('<script src="./assets/storage.js"></script><script src="./assets/backup.js"></script><script src="./assets/progress.js"></script><script src="./assets/timer.js"></script><script src="./assets/app.js"></script>'), 'Storage, backup, progress, and timer services must load before the classic application script');
-assert(timerJs.includes('function appendStudyInterval(startAt,endAt)') && timerJs.includes('function endTimer()'), 'Study-time accounting and manual timer controls must live in the timer service');
+assert(/function appendStudyInterval\(startAt,endAt(?:,|\))/.test(timerJs) && timerJs.includes('function endTimer()'), 'Study-time accounting and manual timer controls must live in the timer service');
 assert(!appJs.includes('function appendStudyInterval(startAt,endAt)') && !appJs.includes('function endTimer()'), 'Application code must not duplicate extracted timer behavior');
 assert(backupJs.includes('function migrateBackupPayload(data)') && backupJs.includes('function mergeBackupState(current,incoming)'), 'Backup migration and merge policies must live in the extracted backup service');
 assert(!appJs.includes('function migrateBackupPayload(data)') && !appJs.includes('function mergeBackupState(current,incoming)'), 'Application code must not duplicate the extracted backup service');
