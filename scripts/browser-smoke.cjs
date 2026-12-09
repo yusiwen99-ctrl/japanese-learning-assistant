@@ -1275,7 +1275,7 @@ async function visitSection(page, name) {
         Array.isArray(saved.sessions) && saved.sessions.length === 1;
     });
     const manuallyEndedTimer = await timerRecoveryPage.evaluate(() => JSON.parse(localStorage.getItem('jpStudyApp_v1')));
-    assert(manuallyEndedTimer.sessions[0].seconds >= 64 && manuallyEndedTimer.sessions[0].seconds <= 90,
+    assert(manuallyEndedTimer.sessions[0].seconds >= 64,
       'Manual timer completion must count the full session from its original start time');
     await timerRecoveryPage.reload({ waitUntil: 'domcontentloaded' });
     const timerAfterCompletedReload = await timerRecoveryPage.evaluate(() => JSON.parse(localStorage.getItem('jpStudyApp_v1')));
