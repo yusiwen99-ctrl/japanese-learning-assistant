@@ -43,6 +43,12 @@ assert(!listeningRenderSource.includes('q.audio') && !listeningRenderSource.incl
 assert(listeningAnswerSource.includes('q.audio') && listeningAnswerSource.includes('q.zh'), 'Listening transcript and translation must be revealed after answer submission');
 assert(appJs.includes('utter.rate=window.KotonohaAudio?window.KotonohaAudio.getRate():1'), 'Speech fallback must follow the shared playback-speed setting');
 assert(audioManifest.rateOptions.includes(1) && audioManifest.rateOptions.includes(0.75), 'Audio manifest must expose 1.0x and 0.75x playback rates');
+const audioCourseWords = vocabulary.filter(word => /^第[1-9]课$/.test(word.lesson));
+assert(audioCourseWords.length === 135, 'The first nine lessons must retain all 135 current vocabulary audio mappings');
+for (const word of audioCourseWords) assert(audioManifest.entries[word.id], 'Missing standard audio manifest entry for vocabulary id ' + word.id);
+assert(Object.keys(audioManifest.entries).length >= 220, 'Shared audio manifest is missing the first-batch lesson and verb mappings');
+assert(bootJs.includes("const STATIC_CACHE='kotonoha-static-v1'") && bootJs.includes('window.caches.open'), 'Canonical course data must be cached for subsequent offline startup');
+for (const lesson of curriculum.filter(item => /^n5-l(1[0-9]|2[0-5])$/.test(item.id))) assert(lesson.placeholder === true, 'Unrebuilt lesson content must remain gated: ' + lesson.id);
 assert(/function appendStudyInterval\(startAt,endAt(?:,|\))/.test(timerJs) && timerJs.includes('function endTimer()'), 'Study-time accounting and manual timer controls must live in the timer service');
 assert(!appJs.includes('function appendStudyInterval(startAt,endAt)') && !appJs.includes('function endTimer()'), 'Application code must not duplicate extracted timer behavior');
 assert(backupJs.includes('function migrateBackupPayload(data)') && backupJs.includes('function mergeBackupState(current,incoming)'), 'Backup migration and merge policies must live in the extracted backup service');
