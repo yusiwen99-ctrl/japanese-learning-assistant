@@ -966,9 +966,10 @@ assert(html.includes('finally{finishImport();}'), 'All completed import paths, i
 // Backup import must validate completely before touching current data, and persist before swapping in-memory state.
 const importStart = html.indexOf("$('import').onclick="); const importEnd = html.indexOf("\nrenderLessons();", importStart); const importHandler = html.slice(importStart, importEnd);
 assert(importHandler.indexOf('migrateBackupPayload(data);validateBackupState(backup.state);') >= 0, 'Backup import must migrate and validate the entire payload before merging');
-assert(importHandler.indexOf('const merged=mergeBackupState(state,backup.state);') < importHandler.indexOf('KotonohaStorage.setItem(KEY,JSON.stringify(merged));'), 'Backup merge must be prepared before writing');
-assert(importHandler.indexOf('KotonohaStorage.setItem(KEY,JSON.stringify(merged));') < importHandler.indexOf('state=merged;'), 'In-memory learning state must change only after storage write succeeds');
-assert(importHandler.includes('catch(writeError)') && importHandler.includes('当前页面的学习数据未更改'), 'Failed backup writes must preserve the current in-memory learning state');
+assert(importHandler.indexOf('const merged=mergeBackupState(state,backup.state);') < importHandler.indexOf('if(!commitState('), 'Backup merge must be prepared before transactional persistence');
+assert(importHandler.includes("backupKey:KEY+'_autobackup_pre_import'") && importHandler.includes('backupValue:preImportBackup'), 'Backup import must preserve the pre-import state before committing the merged backup');
+assert(importHandler.indexOf('if(!commitState(') < importHandler.indexOf('storageReadError=null;'), 'In-memory recovery status must change only after the transactional backup write succeeds');
+assert(importHandler.includes('if(!commitState(') && importHandler.includes('当前页面的学习数据未更改'), 'Failed backup writes must preserve the current in-memory learning state');
 
 // A corrupt resumable exercise must be isolated: only the active-practice pointer is cleared.
 const salvageStart = html.indexOf('if(state.activePractice!==null){try{validateBackupState({activePractice:state.activePractice});');
