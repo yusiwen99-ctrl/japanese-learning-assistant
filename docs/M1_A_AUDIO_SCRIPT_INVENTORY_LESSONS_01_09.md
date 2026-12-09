@@ -63,7 +63,82 @@
 | kana_wo.mp3 | を | wo |
 | kana_n.mp3 | ん | n |
 
-## 3. 第1～9课词汇（135条）
+## 3. 浊音、半浊音与拗音（58个）
+
+### 浊音（20个）
+
+| 文件名 | 日文 | 罗马字 |
+|---|---|---|
+| kana_ga.mp3 | が | ga |
+| kana_gi.mp3 | ぎ | gi |
+| kana_gu.mp3 | ぐ | gu |
+| kana_ge.mp3 | げ | ge |
+| kana_go.mp3 | ご | go |
+| kana_za.mp3 | ざ | za |
+| kana_ji.mp3 | じ | ji |
+| kana_zu.mp3 | ず | zu |
+| kana_ze.mp3 | ぜ | ze |
+| kana_zo.mp3 | ぞ | zo |
+| kana_da.mp3 | だ | da |
+| kana_di.mp3 | ぢ | di |
+| kana_du.mp3 | づ | du |
+| kana_de.mp3 | で | de |
+| kana_do.mp3 | ど | do |
+| kana_ba.mp3 | ば | ba |
+| kana_bi.mp3 | び | bi |
+| kana_bu.mp3 | ぶ | bu |
+| kana_be.mp3 | べ | be |
+| kana_bo.mp3 | ぼ | bo |
+
+### 半浊音（5个）
+
+| 文件名 | 日文 | 罗马字 |
+|---|---|---|
+| kana_pa.mp3 | ぱ | pa |
+| kana_pi.mp3 | ぴ | pi |
+| kana_pu.mp3 | ぷ | pu |
+| kana_pe.mp3 | ぺ | pe |
+| kana_po.mp3 | ぽ | po |
+
+### 拗音（33个）
+
+| 文件名 | 日文 | 罗马字 |
+|---|---|---|
+| kana_kya.mp3 | きゃ | kya |
+| kana_kyu.mp3 | きゅ | kyu |
+| kana_kyo.mp3 | きょ | kyo |
+| kana_sha.mp3 | しゃ | sha |
+| kana_shu.mp3 | しゅ | shu |
+| kana_sho.mp3 | しょ | sho |
+| kana_cha.mp3 | ちゃ | cha |
+| kana_chu.mp3 | ちゅ | chu |
+| kana_cho.mp3 | ちょ | cho |
+| kana_nya.mp3 | にゃ | nya |
+| kana_nyu.mp3 | にゅ | nyu |
+| kana_nyo.mp3 | にょ | nyo |
+| kana_hya.mp3 | ひゃ | hya |
+| kana_hyu.mp3 | ひゅ | hyu |
+| kana_hyo.mp3 | ひょ | hyo |
+| kana_mya.mp3 | みゃ | mya |
+| kana_myu.mp3 | みゅ | myu |
+| kana_myo.mp3 | みょ | myo |
+| kana_rya.mp3 | りゃ | rya |
+| kana_ryu.mp3 | りゅ | ryu |
+| kana_ryo.mp3 | りょ | ryo |
+| kana_gya.mp3 | ぎゃ | gya |
+| kana_gyu.mp3 | ぎゅ | gyu |
+| kana_gyo.mp3 | ぎょ | gyo |
+| kana_ja.mp3 | じゃ | ja |
+| kana_ju.mp3 | じゅ | ju |
+| kana_jo.mp3 | じょ | jo |
+| kana_bya.mp3 | びゃ | bya |
+| kana_byu.mp3 | びゅ | byu |
+| kana_byo.mp3 | びょ | byo |
+| kana_pya.mp3 | ぴゃ | pya |
+| kana_pyu.mp3 | ぴゅ | pyu |
+| kana_pyo.mp3 | ぴょ | pyo |
+
+## 4. 第1～9课词汇（135条）
 
 ### 第1课（18条）
 
@@ -245,7 +320,7 @@
 | verb_v063.mp3 | 飲みたいです | のみたいです | 想喝 |
 | verb_v071.mp3 | 勉強したいです | べんきょうしたいです | 想学习 |
 
-## 4. 现有动词表（52条记录，按辞书形去重为27个）
+## 5. 现有动词表（52条记录，按辞书形去重为27个）
 
 每个不同辞书形只制作一份标准发音，读辞书形；表中列出所有关联记录ID，供网站词条共用同一音频资源。
 
@@ -279,7 +354,7 @@
 | verb_v147.mp3 | 起きる | おきる | v147 | 一段 | 起きます | 起きない | 起きて | 起きた |
 | verb_v150.mp3 | 洗う | あらう | v150 | 五段 | 洗います | 洗わない | 洗って | 洗った |
 
-## 5. 现有第1～9课核心例句文本（从课程现有结构提取）
+## 6. 现有第1～9课核心例句文本（从课程现有结构提取）
 
 ### 现有基础听力题文本
 
