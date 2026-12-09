@@ -279,3 +279,5 @@ body{background:linear-gradient(180deg,var(--color-page-tint) 0,var(--color-page
 .tile:before{background:var(--color-brand)}
 .word:hover,.lesson:hover{border-color:var(--color-border-hover)}
 @media(hover:hover){.tile:hover{border-color:var(--color-border-hover);box-shadow:var(--shadow-card-hover)}}
+
+.mode-badge{margin:10px 14px 0;padding:10px 12px;border:1px solid #C58B42;border-radius:12px;background:#FFF1D8;color:#7B451B;font-size:12px;font-weight:700;text-align:center;letter-spacing:.2px}.storage-notice--error{position:sticky;top:0;z-index:20;background:#FCE8E6!important;border:2px solid #B3261E!important;color:#8C1D18!important;font-weight:700;box-shadow:0 3px 14px #8C1D1820}
