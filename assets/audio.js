@@ -1,0 +1,11 @@
+(function(global){'use strict';
+ const state={manifest:null,audio:null,rate:1,onFallback:null};
+ function stop(){if(state.audio){try{state.audio.pause();state.audio.currentTime=0;}catch(e){}state.audio=null;}}
+ function setRate(rate){state.rate=rate===0.75?0.75:1;if(state.audio)state.audio.playbackRate=state.rate;document.querySelectorAll('[data-audio-rate]').forEach(b=>{const active=Number(b.dataset.audioRate)===state.rate;b.setAttribute('aria-pressed',String(active));b.classList.toggle('active',active);});return state.rate;}
+ function configure(manifest){state.manifest=manifest||null;mountControls();}
+ function mountControls(){if(!document.body||document.getElementById('audioSpeedControls'))return;const wrap=document.createElement('div');wrap.id='audioSpeedControls';wrap.className='audio-speed-controls';wrap.setAttribute('aria-label','音频播放速度');wrap.innerHTML='<span>语速</span><button type="button" data-audio-rate="1" aria-pressed="true">1.0x</button><button type="button" data-audio-rate="0.75" aria-pressed="false">0.75x</button>';wrap.addEventListener('click',e=>{const b=e.target.closest('[data-audio-rate]');if(b)setRate(Number(b.dataset.audioRate));});document.body.append(wrap);setRate(state.rate);}
+ function playFile(src,fallback){stop();const audio=new Audio(src);state.audio=audio;audio.playbackRate=state.rate;audio.addEventListener('ended',()=>{if(state.audio===audio)state.audio=null;},{once:true});audio.addEventListener('error',()=>{if(state.audio===audio)state.audio=null;if(typeof fallback==='function')fallback();},{once:true});const p=audio.play();if(p&&typeof p.catch==='function')p.catch(()=>{if(state.audio===audio)state.audio=null;if(typeof fallback==='function')fallback();});return true;}
+ function playText(text,fallback){const id=state.manifest&&state.manifest.textToEntry&&state.manifest.textToEntry[String(text)];const entry=id&&state.manifest.entries&&state.manifest.entries[id];if(!entry||!entry.src)return false;return playFile(entry.src,fallback);}
+ function playEntry(id,fallback){const entry=state.manifest&&state.manifest.entries&&state.manifest.entries[id];if(!entry||!entry.src)return false;return playFile(entry.src,fallback);}
+ global.KotonohaAudio=Object.freeze({configure,playText,playEntry,playFile,setRate,stop,getRate:()=>state.rate});
+})(window);
