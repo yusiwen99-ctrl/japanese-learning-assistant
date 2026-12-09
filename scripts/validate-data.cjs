@@ -489,7 +489,7 @@ const mergeEnd = html.indexOf('return merged;}', mergeStart) + 'return merged;}'
 assert(mergeStart >= 0 && mergeEnd > mergeStart, 'Could not isolate mergeBackupState for behavioral tests');
 const mergeBackupState = vm.runInNewContext('(' + html.slice(mergeStart, mergeEnd) + ')');
 // Persistence compatibility contract: keep the established local key and retain unknown local fields.
-assert(html.includes("const KEY='jpStudyApp_v1'"), 'The established learner localStorage key must not change');
+assert(html.includes("const TEST_MODE=new URLSearchParams(window.location.search).get('mode')==='test'") && html.includes("const KEY=TEST_MODE?'jpStudyApp_test_v1':'jpStudyApp_v1'"), 'Formal and test learner storage keys must remain distinct and unchanged');
 assert(html.includes('state={...state,...saved};'), 'Unknown fields in locally stored learner state must survive initialization');
 assert(html.includes('JSON.stringify(state)'), 'Saving learner state must serialize the complete state object, including forward-compatible fields');
 const localExtensionFixture={known:['vocab-1'],futureLearnerFeature:{schema:7,notes:['keep-me']}};
