@@ -34,6 +34,8 @@ assert(!appJs.includes('function migrateBackupPayload(data)') && !appJs.includes
 assert(progressJs.includes('function persistPracticeCompletion(module,collection,record)') && !appJs.includes('function persistPracticeCompletion(module,collection,record)'), 'Atomic practice completion must live in the extracted progress service');
 assert(appJs.includes('KotonohaStorage.getItem(KEY)') && appJs.includes('KotonohaStorage.setItem(KEY,JSON.stringify(state))'), 'Startup reads and ordinary saves must use the shared storage adapter');
 assert(!appJs.includes('localStorage.getItem(KEY)') && !appJs.includes('localStorage.setItem(KEY,'), 'Application persistence must not bypass the storage adapter');
+assert(appJs.includes("const TEST_MODE=new URLSearchParams(window.location.search).get('mode')==='test';const KEY=TEST_MODE?'jpStudyApp_test_v1':'jpStudyApp_v1';"), 'Formal and test sandbox modes must use independent storage keys');
+assert(appJs.includes("badge.textContent='[测试沙盒模式 - 数据不计入正式学习]'"), 'Test sandbox mode must display its data-isolation warning');
 const adapterContext={window:{localStorage:{values:new Map([['jpStudyApp_v1','legacy']]),getItem(key){return this.values.has(key)?this.values.get(key):null;},setItem(key,value){this.values.set(key,String(value));}}}};
 vm.runInNewContext(storageJs,adapterContext);
 assert(adapterContext.window.KotonohaStorage.getItem('jpStudyApp_v1')==='legacy','Storage adapter must delegate reads without transforming persisted data');
