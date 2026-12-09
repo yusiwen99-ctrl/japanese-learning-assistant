@@ -298,7 +298,7 @@ let foundationIndex=0,foundationScore=0,foundationAnswered=false,foundationCurre
 function speakFoundationExample(id,index){const d=FOUNDATION_LESSONS[id];if(d&&d.sections[index])speak(d.sections[index][3].split('｜')[0])}
 function renderFoundationLesson(id){
  const d=FOUNDATION_LESSONS[id];if(!d)return '';
- const lessonNumber=Number((id.match(/l(\\d+)/)||[])[1]||0),lessonLabel='第'+lessonNumber+'课';
+ const lessonNumber=Number(id.slice(-2)),lessonLabel='第'+lessonNumber+'课';
  const vocabulary=WORDS.filter(w=>w.lesson===lessonLabel).map(w=>'<div class="word"><div><div class="jp">'+w.jp+'</div><div class="kana">'+w.kana+'</div><div class="meaning">'+w.zh+'</div></div><button class="secondary" aria-label="播放 '+w.jp+'" onclick="speak('+JSON.stringify(w.jp)+')">🔊</button></div>').join('');
  return '<div class="detail"><h2>'+d.title+'</h2><p>'+d.intro+'</p><h3>本课词汇（'+WORDS.filter(w=>w.lesson===lessonLabel).length+'）</h3>'+vocabulary+d.sections.map((x,i)=>'<div class="lesson"><h3>'+x[0]+'</h3><p><b>'+x[1]+'</b></p><p>'+x[2]+'</p><p>'+x[3]+'</p><p>'+x[4]+'</p><button class="secondary" onclick="speakFoundationExample(\''+id+'\','+i+')">🔊 听第一条例句</button></div>').join('')+'<div class="notice">先学习本课词汇，再阅读语法讲解和例句，最后进行互动练习。答题前不显示提示；提交后会显示正确答案与原因。</div><h3>四、互动练习</h3><p class="sub">本课'+d.questions.length+'题，逐题作答。</p><div id="foundationPractice"><button class="btn" onclick="startFoundationPractice(\''+id+'\')">开始本课练习</button></div></div>';
 }
