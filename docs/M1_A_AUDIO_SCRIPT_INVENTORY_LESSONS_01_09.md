@@ -80,8 +80,8 @@
 | kana_ze.mp3 | ぜ | ze |
 | kana_zo.mp3 | ぞ | zo |
 | kana_da.mp3 | だ | da |
-| kana_di.mp3 | ぢ | di |
-| kana_du.mp3 | づ | du |
+| kana_ji.mp3 | ぢ | di |
+| kana_zu.mp3 | づ | du |
 | kana_de.mp3 | で | de |
 | kana_do.mp3 | ど | do |
 | kana_ba.mp3 | ば | ba |
