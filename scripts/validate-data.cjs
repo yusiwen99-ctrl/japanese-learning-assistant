@@ -34,6 +34,14 @@ assert(markup.includes('<script src="./assets/storage.js"></script><script src="
 assert(bootJs.includes("fetch('./vocabulary.json'") && bootJs.includes("window.KOTONOHA_WORDS=words"), 'The application must load the canonical vocabulary JSON before starting');
 assert(audioJs.includes('function playFile') && audioJs.includes('playbackRate=state.rate') && audioJs.includes('data-audio-rate'), 'Shared audio player must support standard assets and selectable playback rates');
 assert(kanaJs.includes('global.KotonohaKana') && kanaJs.includes('./audio/kana/kana_'), 'Basic kana module must use the shared standard-audio player');
+const listeningRenderStart = appJs.indexOf('function renderListeningQuestion()');
+const listeningAnswerStart = appJs.indexOf('function answerListening(choice', listeningRenderStart);
+assert(listeningRenderStart >= 0 && listeningAnswerStart > listeningRenderStart, 'Basic listening render and answer handlers must exist');
+const listeningRenderSource = appJs.slice(listeningRenderStart, listeningAnswerStart);
+const listeningAnswerSource = appJs.slice(listeningAnswerStart, appJs.indexOf('function nextListeningQuestion()', listeningAnswerStart));
+assert(!listeningRenderSource.includes('q.audio') && !listeningRenderSource.includes('q.zh'), 'Listening transcript and translation must remain hidden before answer submission');
+assert(listeningAnswerSource.includes('q.audio') && listeningAnswerSource.includes('q.zh'), 'Listening transcript and translation must be revealed after answer submission');
+assert(appJs.includes('utter.rate=window.KotonohaAudio?window.KotonohaAudio.getRate():1'), 'Speech fallback must follow the shared playback-speed setting');
 assert(audioManifest.rateOptions.includes(1) && audioManifest.rateOptions.includes(0.75), 'Audio manifest must expose 1.0x and 0.75x playback rates');
 assert(/function appendStudyInterval\(startAt,endAt(?:,|\))/.test(timerJs) && timerJs.includes('function endTimer()'), 'Study-time accounting and manual timer controls must live in the timer service');
 assert(!appJs.includes('function appendStudyInterval(startAt,endAt)') && !appJs.includes('function endTimer()'), 'Application code must not duplicate extracted timer behavior');
