@@ -8,7 +8,7 @@ const ENGINE = process.env.VOICEVOX_URL || 'http://127.0.0.1:50021';
 const PRIMARY_NAME = process.env.VOICEVOX_PRIMARY || '四国めたん';
 const SECONDARY_NAME = process.env.VOICEVOX_SECONDARY || '青山龍星';
 const STYLE_NAME = process.env.VOICEVOX_STYLE || 'ノーマル';
-const TARGET = new Set(['第8课', '第9课', '第10课']);
+const TARGET = new Set(String(process.env.TARGET_LESSONS || '第8课,第9课,第10课').split(',').map(x=>x.trim()).filter(Boolean));
 const TMP = path.join(ROOT, '.tmp-voicevox-audio');
 
 function run(command, args) {
@@ -43,7 +43,7 @@ function makeMp3(wavs, output) {
   const args = ['-y'];
   wavs.forEach(file => args.push('-i', file));
   if (wavs.length === 1) {
-    args.push('-vn', '-codec:a', 'libmp3lame', '-b:a', '128k', '-ar', '24000', '-ac', '1', output);
+    args.push('-af', 'loudnorm=I=-18:TP=-2:LRA=7', '-vn', '-codec:a', 'libmp3lame', '-b:a', '128k', '-ar', '24000', '-ac', '1', output);
   } else {
     const filters = [];
     for (let i = 0; i < wavs.length; i++) {
@@ -55,7 +55,8 @@ function makeMp3(wavs, output) {
       chain.push('[a' + i + ']');
       if (i < wavs.length - 1) chain.push('[s' + i + ']');
     }
-    filters.push(chain.join('') + 'concat=n=' + (wavs.length * 2 - 1) + ':v=0:a=1[out]');
+    filters.push(chain.join('') + 'concat=n=' + (wavs.length * 2 - 1) + ':v=0:a=1[joined]');
+    filters.push('[joined]loudnorm=I=-18:TP=-2:LRA=7[out]');
     args.push('-filter_complex', filters.join(';'), '-map', '[out]', '-vn', '-codec:a', 'libmp3lame', '-b:a', '128k', '-ar', '24000', '-ac', '1', output);
   }
   run('ffmpeg', args);
@@ -63,7 +64,8 @@ function makeMp3(wavs, output) {
 async function main() {
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'audio-manifest.json'), 'utf8'));
   const selected = Object.entries(manifest.entries || {}).filter(([, e]) => TARGET.has(e.lesson));
-  if (selected.length !== 93) throw new Error('Expected exactly 93 entries, found ' + selected.length);
+  const expectedCount = [...TARGET].reduce((sum, lesson) => sum + ({'第8课':24,'第9课':41,'第10课':31}[lesson] || 0), 0);
+  if (!expectedCount || selected.length !== expectedCount) throw new Error('Expected ' + expectedCount + ' selected entries, found ' + selected.length);
   fs.mkdirSync(TMP, { recursive: true });
   const speakers = await json(new URL('/speakers', ENGINE));
   const primary = resolveStyle(speakers, PRIMARY_NAME);
@@ -95,6 +97,6 @@ async function main() {
     console.log('[' + (generated + skipped) + '/93] ' + id + ' -> ' + entry.src + ' (' + size + ' bytes)');
   }
   fs.rmSync(TMP, { recursive: true, force: true });
-  console.log('BATCH COMPLETE generated=' + generated + ' skipped=' + skipped + ' total=93');
+  console.log('BATCH COMPLETE generated=' + generated + ' skipped=' + skipped + ' total=' + selected.length);
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

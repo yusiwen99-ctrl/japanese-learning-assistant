@@ -1,0 +1,91 @@
+name: Lesson 9-10 VOICEVOX audio quality
+
+on:
+  push:
+    branches:
+      - fix/m1-lesson-audio-title-quality
+  pull_request:
+    branches:
+      - main
+
+concurrency:
+  group: lesson-audio-quality-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  regenerate-and-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    services:
+      voicevox:
+        image: voicevox/voicevox_engine:cpu-ubuntu20.04-latest
+        ports:
+          - 50021:50021
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cancel superseded audio quality runs
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run list --workflow lesson-audio-quality.yml --branch "$GITHUB_REF_NAME" --status in_progress --json databaseId --jq '.[].databaseId' | while read -r run_id; do
+            if [ "$run_id" != "$GITHUB_RUN_ID" ]; then gh run cancel "$run_id" || true; fi
+          done
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Chromium and FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Wait for VOICEVOX engine
+        run: |
+          for i in $(seq 1 90); do
+            if curl -fsS http://127.0.0.1:50021/version >/dev/null; then
+              curl -fsS http://127.0.0.1:50021/version
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "VOICEVOX engine did not become ready"
+          exit 1
+      - name: Verify protected M0 core files are unchanged
+        run: |
+          test "$(git rev-parse HEAD:assets/timer.js)" = "730263bcef60e1c45f3bd9d49fdd263e5d9c6fb9"
+          test "$(git rev-parse HEAD:assets/storage.js)" = "241d3714c4cbdc9d95fbd2ad74835fad887f2db4"
+          test "$(git rev-parse HEAD:assets/backup.js)" = "d422c8f85c360b8ee6285a26c1b98936270f55ac"
+      - name: Record original lesson 10 peak levels
+        run: node scripts/audio-peak-audit.cjs --lesson=10 --report-only
+      - name: Regenerate lesson 9 and 10 with VOICEVOX
+        if: github.event_name == 'push'
+        env:
+          VOICEVOX_URL: http://127.0.0.1:50021
+          TARGET_LESSONS: 第9课,第10课
+          FORCE_AUDIO: '1'
+        run: node scripts/generate-lesson-audio.cjs
+      - name: Validate lesson 10 peak headroom
+        run: node scripts/audio-peak-audit.cjs --lesson=10
+      - name: Verify all 96 manifest audio files and HTTP delivery
+        run: node scripts/audio-smoke.cjs
+      - name: Verify lesson 9 and 10 titles, translations, and MP3 playback
+        run: node scripts/audio-title-quality-smoke.cjs
+      - name: Verify all 96 audio IDs remain aligned
+        run: node scripts/audio-key-align-smoke.cjs
+      - name: Commit regenerated lesson audio
+        if: github.event_name == 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audio/lesson09 audio/lesson10
+          if git diff --cached --quiet; then
+            echo "No regenerated audio changes to commit."
+          else
+            git commit -m "Regenerate lesson 9 and 10 VOICEVOX audio"
+            git push origin HEAD:$GITHUB_REF_NAME
+          fi

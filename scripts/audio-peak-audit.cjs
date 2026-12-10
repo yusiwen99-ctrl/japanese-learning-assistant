@@ -1,0 +1,30 @@
+'use strict';
+const fs=require('node:fs');
+const path=require('node:path');
+const {spawnSync}=require('node:child_process');
+const root=path.resolve(__dirname,'..');
+const manifest=JSON.parse(fs.readFileSync(path.join(root,'audio-manifest.json'),'utf8'));
+const lessonArg=process.argv.find(x=>x.startsWith('--lesson='));
+const lesson=lessonArg?Number(lessonArg.split('=')[1]):10;
+const reportOnly=process.argv.includes('--report-only');
+const entries=Object.entries(manifest.entries||{}).filter(([,e])=>e.lesson==='第'+lesson+'课');
+if(!entries.length)throw new Error('No manifest entries for lesson '+lesson);
+let worstSample=-Infinity,worstTrue=-Infinity,failures=[];
+for(const [id,entry] of entries){
+ const file=path.join(root,entry.src);
+ if(!fs.existsSync(file))throw new Error('Missing audio file: '+entry.src);
+ const r=spawnSync('ffmpeg',['-hide_banner','-nostats','-i',file,'-af','ebur128=peak=true,volumedetect','-f','null','-'],{encoding:'utf8'});
+ if(r.status!==0)throw new Error('ffmpeg analysis failed for '+id+': '+(r.stderr||r.stdout).slice(-1000));
+ const log=(r.stderr||'')+'\n'+(r.stdout||'');
+ const samples=[...log.matchAll(/max_volume:\s*(-?\d+(?:\.\d+)?)\s*dB/gi)];
+ const peaks=[...log.matchAll(/Peak:\s*(-?\d+(?:\.\d+)?)\s*dBFS/gi)];
+ if(!samples.length||!peaks.length)throw new Error('Could not parse sample/true peak for '+id+'\n'+log.slice(-1600));
+ const sample=Number(samples[samples.length-1][1]),truePeak=Number(peaks[peaks.length-1][1]);
+ worstSample=Math.max(worstSample,sample);worstTrue=Math.max(worstTrue,truePeak);
+ const bad=sample>-1.0||truePeak>-1.5;
+ if(bad)failures.push({id,src:entry.src,samplePeakDb:sample,truePeakDb:truePeak});
+ console.log(id+' | sample peak '+sample.toFixed(2)+' dBFS | true peak '+truePeak.toFixed(2)+' dBFS'+(bad?' | OVER LIMIT':''));
+}
+console.log('PEAK SUMMARY lesson='+lesson+' entries='+entries.length+' worstSample='+worstSample.toFixed(2)+' dBFS worstTruePeak='+worstTrue.toFixed(2)+' dBFS');
+if(!reportOnly&&failures.length)throw new Error('Peak limits exceeded: '+JSON.stringify(failures));
+console.log(reportOnly?'PEAK REPORT COMPLETE':'PEAK VALIDATION PASSED: all files <= -1.0 dBFS sample peak and <= -1.5 dBFS true peak.');
