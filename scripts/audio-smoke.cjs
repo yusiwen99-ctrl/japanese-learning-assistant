@@ -92,7 +92,7 @@ async function main() {
       assert(bytes.byteLength > 0, 'HTTP returned empty audio body: ' + src);
       assert((response.headers.get('content-type') || '').startsWith('audio/mpeg'), 'Wrong MIME type for ' + src);
     }
-    console.log('HTTP CHECK PASSED: all 93 MP3 src paths return 200 with non-empty audio/mpeg bodies.');
+    console.log('HTTP CHECK PASSED: all 96 MP3 src paths return 200 with non-empty audio/mpeg bodies.');
 
     await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => window.KotonohaAudio && document.getElementById('audioSpeedControls'));
