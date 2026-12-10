@@ -28,21 +28,33 @@ function resolveStyle(speakers, preferred) {
   if (!style) throw new Error('No style for ' + candidate.name);
   return { name: candidate.name, id: style.id };
 }
-async function synthesize(text, speakerId, output) {
+function toKatakana(value) {
+  return String(value).replace(/[\u3041-\u3096]/g, char => String.fromCharCode(char.charCodeAt(0) + 0x60));
+}
+async function synthesize(text, speakerId, output, isKana = false) {
   const qurl = new URL('/audio_query', ENGINE);
   qurl.searchParams.set('text', text);
   qurl.searchParams.set('speaker', String(speakerId));
   const query = await json(qurl, { method: 'POST' });
+  if (isKana) {
+    query.speedScale = 0.95;
+    query.intonationScale = 0.7;
+    query.prePhonemeLength = 0.15;
+    query.postPhonemeLength = 0.15;
+    query.outputSamplingRate = 44100;
+  }
   const surl = new URL('/synthesis', ENGINE);
   surl.searchParams.set('speaker', String(speakerId));
   const response = await fetch(surl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(query) });
   if (!response.ok) throw new Error('Synthesis failed: ' + (await response.text()).slice(0, 500));
   fs.writeFileSync(output, Buffer.from(await response.arrayBuffer()));
 }
-function makeMp3(wavs, output) {
+function makeMp3(wavs, output, isKana = false) {
   const args = ['-y'];
   wavs.forEach(file => args.push('-i', file));
-  const outputFilter = 'aresample=44100,aformat=sample_rates=44100:channel_layouts=mono,adelay=50:all=1,apad=pad_dur=0.05,loudnorm=I=-20:TP=-2:LRA=7,alimiter=limit=0.89:level=false:attack=5:release=50';
+  const outputFilter = isKana
+    ? 'aresample=44100,aformat=sample_rates=44100:channel_layouts=mono,volume=0.9,adelay=50:all=1,apad=pad_dur=0.05'
+    : 'aresample=44100,aformat=sample_rates=44100:channel_layouts=mono,adelay=50:all=1,apad=pad_dur=0.05,loudnorm=I=-20:TP=-2:LRA=7,alimiter=limit=0.89:level=false:attack=5:release=50';
   if (wavs.length === 1) {
     args.push('-af', outputFilter, '-map_metadata', '-1', '-vn', '-codec:a', 'libmp3lame', '-b:a', '128k', '-ar', '44100', '-ac', '1', output);
   } else {
@@ -82,7 +94,9 @@ async function main() {
     const output = path.join(ROOT, entry.src);
     fs.mkdirSync(path.dirname(output), { recursive: true });
     if (fs.existsSync(output) && fs.statSync(output).size > 1000 && process.env.FORCE_AUDIO !== '1' && !forceIds.has(id)) { skipped++; continue; }
-    const source = String(entry.reading || entry.text || '').trim();
+    const isKana = entry.lesson === '基础假名';
+    const rawSource = String(entry.reading || entry.text || '').trim();
+    const source = isKana ? toKatakana(rawSource) : rawSource;
     if (!source) throw new Error('Missing Japanese text for ' + id);
     const dialogue = entry.category === '双人对话';
     const segments = dialogue
@@ -91,10 +105,10 @@ async function main() {
     const wavs = [];
     for (let i = 0; i < segments.length; i++) {
       const wav = path.join(TMP, id + '-' + i + '.wav');
-      await synthesize(segments[i], dialogue && i % 2 === 1 ? secondary.id : primary.id, wav);
+      await synthesize(segments[i], dialogue && i % 2 === 1 ? secondary.id : primary.id, wav, isKana);
       wavs.push(wav);
     }
-    makeMp3(wavs, output);
+    makeMp3(wavs, output, isKana);
     const size = fs.statSync(output).size;
     if (size < 1000) throw new Error('Generated MP3 too small for ' + id);
     generated++;
