@@ -469,7 +469,8 @@ function detail(w){
    extra='<p class="sub">这是非动词词条，不适用动词活用。</p>';
  }
  const grid=rows.map(([k,v])=>`<div><small>${k}</small>${v||'待核验'}</div>`).join('');
- $('modalContent').innerHTML=`<div class="detail"><h2>${w.jp}</h2><p>${w.kana}</p><p>${w.zh}</p><div class="detailgrid">${grid}</div>${extra}<button class="btn" onclick="markKnown('${w.id}')">标记已掌握</button></div>`;
+ const verbAudio=w.category==='动词'?'<button class="secondary" onclick="playVerbDictionaryAudio('+JSON.stringify(w.dictionary||w.jp)+')">🔊 听辞书形</button>':'';
+ $('modalContent').innerHTML=`<div class="detail"><h2>${w.jp}</h2><p>${w.kana}</p><p>${w.zh}</p><div class="detailgrid">${grid}</div>${extra}${verbAudio}<button class="btn" onclick="markKnown('${w.id}')">标记已掌握</button></div>`;
  showModal()
 }
 let modalCloseTimer=null,modalCloseToken=0;
@@ -511,6 +512,7 @@ let speakToken=0;function speakFallback(t){
  window.setTimeout(()=>{if(token===speakToken)synth.speak(utter)},140);
 }
 function speak(t){const fallback=()=>speakFallback(t);if(window.KotonohaAudio&&window.KotonohaAudio.playText(String(t),fallback))return;fallback();}
+function playVerbDictionaryAudio(text){const fallback=()=>speakFallback(text);if(window.KotonohaAudio&&window.KotonohaAudio.playDictionary(String(text),fallback))return;fallback();}
 
 
 const LISTENING_QUESTIONS=[
