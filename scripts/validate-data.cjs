@@ -43,6 +43,15 @@ assert(!(markup + appJs).includes(String.fromCodePoint(0x1f50a)), 'A legacy spea
 assert((markup + appJs).includes('class="speaker-icon"'), 'Unified SVG speaker controls are missing');
 assert(markup.includes('data-action="review"') && markup.includes('data-action="course-records"') && markup.includes('class="tile data-center-card"'), 'My-page review, course-record, or data-management entries are missing');
 assert(['home-brand-card','home-resume-card','home-training-card','home-industry-card'].every(name=>markup.includes(name)), 'The four full-width homepage cards are incomplete');
+assert(vocabulary.length === 231, 'The core vocabulary set must contain 231 entries');
+assert(vocabulary.every(word => typeof word.accent === 'string' && typeof word.example === 'string' && typeof word.exampleZh === 'string'), 'All 231 vocabulary entries must carry explicit accent/example fields');
+assert(vocabulary.every(word => word.example.length >= 5 && word.example.length <= 12), 'Every vocabulary example must stay within 5–12 Japanese characters');
+const industryWords = vocabulary.filter(word => word.category === '行业词汇');
+assert(industryWords.length === 50, 'The food-manufacturing vocabulary set must contain exactly 50 entries');
+const industryAudioEntries = industryWords.filter(word => audioManifest.entries[word.id] && audioManifest.entries[word.id].src === 'audio/industry/word_' + word.id + '.mp3');
+assert(industryAudioEntries.length === 50, 'All 50 industry words must map to dedicated MP3 manifest entries');
+assert(markup.includes('profile-title') && markup.includes('profile-subtitle') && !markup.includes('マイページ｜我的'), 'My page header must use the refined two-line Japanese hierarchy');
+
 assert(['n5LevelTrigger','n4LevelTrigger','n3LevelTrigger'].every(id=>markup.includes('id="'+id+'"')), 'N5/N4/N3 course level panels are incomplete');
 assert(appJs.includes('function openCoursePracticeRecords('), 'Course practice records modal handler is missing');
 
