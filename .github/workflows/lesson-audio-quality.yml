@@ -8,8 +8,13 @@ on:
     branches:
       - main
 
+concurrency:
+  group: lesson-audio-quality-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: write
+  actions: write
 
 jobs:
   regenerate-and-verify:
@@ -22,8 +27,14 @@ jobs:
           - 50021:50021
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
+      - name: Cancel superseded audio quality runs
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run list --workflow lesson-audio-quality.yml --branch "$GITHUB_REF_NAME" --status in_progress --json databaseId --jq '.[].databaseId' | while read -r run_id; do
+            if [ "$run_id" != "$GITHUB_RUN_ID" ]; then gh run cancel "$run_id" || true; fi
+          done
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -46,9 +57,9 @@ jobs:
           exit 1
       - name: Verify protected M0 core files are unchanged
         run: |
-          test "$(sha256sum assets/timer.js | cut -d' ' -f1)" = "730263bcef60e1c45f3bd9d49fdd263e5d9c6fb9"
-          test "$(sha256sum assets/storage.js | cut -d' ' -f1)" = "241d3714c4cbdc9d95fbd2ad74835fad887f2db4"
-          test "$(sha256sum assets/backup.js | cut -d' ' -f1)" = "d422c8f85c360b8ee6285a26c1b98936270f55ac"
+          test "$(git rev-parse HEAD:assets/timer.js)" = "730263bcef60e1c45f3bd9d49fdd263e5d9c6fb9"
+          test "$(git rev-parse HEAD:assets/storage.js)" = "241d3714c4cbdc9d95fbd2ad74835fad887f2db4"
+          test "$(git rev-parse HEAD:assets/backup.js)" = "d422c8f85c360b8ee6285a26c1b98936270f55ac"
       - name: Record original lesson 10 peak levels
         run: node scripts/audio-peak-audit.cjs --lesson=10 --report-only
       - name: Regenerate lesson 9 and 10 with VOICEVOX
