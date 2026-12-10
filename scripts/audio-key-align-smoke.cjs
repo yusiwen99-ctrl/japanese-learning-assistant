@@ -42,7 +42,7 @@ function assert(ok, message) { if (!ok) throw new Error(message); }
     let total = 0;
     for (const [lessonId, count] of Object.entries(expected)) {
       await page.evaluate(id => window.__KOTONOHA_TEST__.openLesson(id), lessonId);
-      const buttons = page.locator('#modalContent button[data-audio-entry]');
+      const buttons = page.locator('#modalContent .lesson-audio-library button[data-audio-entry]');
       const actual = await buttons.count();
       assert(actual === count, lessonId + ': expected ' + count + ' explicit-ID audio buttons, found ' + actual);
       for (let index = 0; index < actual; index++) {
