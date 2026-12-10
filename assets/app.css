@@ -522,3 +522,7 @@ button:active:not(:disabled),[role="button"]:active,.tile:active,.lesson:active{
 #industry .industry-word-list .jp{font-size:19px;font-weight:700;}
 #industry .industry-word-list .meaning{font-size:14px;color:#59645A;}
 @media(max-width:420px){.timer #toggleTimer{width:120px;min-width:120px;flex-basis:120px;font-size:13px;}}
+
+#industry .industry-scene-content .card{border-radius:20px;}
+#industry .industry-chip-row button{font-weight:700;letter-spacing:.1px;}
+#industry .industry-word-list .word:active{background:#F5F8F3;border-color:#C9D7C8;}
