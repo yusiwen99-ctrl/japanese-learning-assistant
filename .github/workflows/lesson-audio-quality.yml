@@ -1,0 +1,75 @@
+name: Lesson 9-10 VOICEVOX audio quality
+
+on:
+  push:
+    branches:
+      - fix/m1-lesson-audio-title-quality
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  regenerate-and-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    services:
+      voicevox:
+        image: voicevox/voicevox_engine:cpu-ubuntu20.04-latest
+        ports:
+          - 50021:50021
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: \${{ github.event.pull_request.head.ref || github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Chromium and FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Wait for VOICEVOX engine
+        run: |
+          for i in $(seq 1 90); do
+            if curl -fsS http://127.0.0.1:50021/version >/dev/null; then
+              curl -fsS http://127.0.0.1:50021/version
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "VOICEVOX engine did not become ready"
+          exit 1
+      - name: Record original lesson 10 peak levels
+        run: node scripts/audio-peak-audit.cjs --lesson=10 --report-only
+      - name: Regenerate lesson 9 and 10 with VOICEVOX
+        if: github.event_name == 'push'
+        env:
+          VOICEVOX_URL: http://127.0.0.1:50021
+          TARGET_LESSONS: 第9课,第10课
+          FORCE_AUDIO: '1'
+        run: node scripts/generate-lesson-audio.cjs
+      - name: Validate lesson 10 peak headroom
+        run: node scripts/audio-peak-audit.cjs --lesson=10
+      - name: Verify all 96 manifest audio files and HTTP delivery
+        run: node scripts/audio-smoke.cjs
+      - name: Verify lesson 9 and 10 titles, translations, and MP3 playback
+        run: node scripts/audio-title-quality-smoke.cjs
+      - name: Verify all 96 audio IDs remain aligned
+        run: node scripts/audio-key-align-smoke.cjs
+      - name: Commit regenerated lesson audio
+        if: github.event_name == 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audio/lesson09 audio/lesson10
+          if git diff --cached --quiet; then
+            echo "No regenerated audio changes to commit."
+          else
+            git commit -m "Regenerate lesson 9 and 10 VOICEVOX audio"
+            git push origin HEAD:\${GITHUB_REF_NAME}
+          fi
