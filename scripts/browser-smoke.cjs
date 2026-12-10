@@ -277,9 +277,12 @@ async function visitPracticeSection(page, name) {
     await page.locator('#modal').waitFor({ state: 'hidden' });
     await visitSection(page, 'home');
     assert(await page.locator('#home .stats, #home .home-quick-links, #home .section').count() === 0, 'Removed home summary tiles or transition heading are still present');
+    assert(!(await page.locator('#home').innerText()).includes('世界名片'), 'Redundant World Business Card category module must not appear on the home page');
+    assert(await page.locator('#home .home-main-card').count() === 4, 'Home should retain only its four primary learning cards after removing redundant category modules');
     await page.locator('.home-brand-card').click();
     await page.locator('#modal').waitFor({ state: 'visible' });
     assert(await page.locator('#modalTitle').isHidden(), 'Category menu must not show the redundant 学習メニュー title');
+    assert(await page.locator('#modal .modal-sheet>.row button').count() === 1 && await page.locator('#modal .modal-sheet>.row button').innerText() === '关闭', 'Category modal header must contain only the close control');
     assert(await page.locator('#modal .home-category-option').count() === 7, 'Category menu should expose six existing categories plus short reading');
     assert(await page.locator('#modal .home-category-option .menu-icon').count() === 7, 'Each category card must have a clear icon');
     assert(await page.locator('#modal .home-category-option[data-category-page="shortReading"] svg[aria-label="東京タワー"]').count() === 1, 'Short-reading category must use its custom Tokyo Tower SVG icon');
