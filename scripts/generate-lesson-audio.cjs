@@ -82,7 +82,8 @@ async function synthesize(text, speakerId, output, isKana = false, expected = nu
   if (!response.ok) throw new Error('Synthesis failed: ' + (await response.text()).slice(0, 500));
   fs.writeFileSync(output, Buffer.from(await response.arrayBuffer()));
 }
-// Measure peak after the low-pass stage so final output normalizes to -12 dBFS.\nfunction kanaOutputFilter(wavs) {
+// Measure peak after the low-pass stage so final output normalizes to -12 dBFS.
+function kanaOutputFilter(wavs) {
   const peakValues = wavs.map(file => {
     const measured = run('ffmpeg', ['-hide_banner','-nostats','-i',file,'-af','lowpass=f=7500,volumedetect','-f','null','-']);
     const match = (measured.stderr || '').match(/max_volume:\s*(-?\d+(?:\.\d+)?)\s*dB/);
