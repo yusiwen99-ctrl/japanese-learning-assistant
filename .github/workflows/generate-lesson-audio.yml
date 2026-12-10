@@ -5,10 +5,8 @@ on:
     branches:
       - feat/phase2-uiux-audio-fullsite
     paths:
-      - '.github/workflows/generate-lesson-audio.yml'
       - 'scripts/generate-lesson-audio.cjs'
-      - 'scripts/kana-audio-verify.cjs'
-      - 'audio-manifest.json'
+      - '.github/workflows/generate-lesson-audio.yml'
   workflow_dispatch:
 
 permissions:
