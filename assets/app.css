@@ -370,3 +370,9 @@ body{line-height:1.6}
 .card,.tile,.lesson{padding:16px}
 .kana-cell:active,.tile:active,button:active{transform:scale(.985)}
 @media(max-width:380px){.kana-grid--yoon{column-gap:10px;row-gap:12px}.kana-grid--yoon .kana-cell{min-height:88px;padding:15px 2px 10px}.kana-grid--yoon .kana-cell .kana-main{font-size:25px}.kana-grid--yoon .kana-cell .kana-meta{font-size:12px}}
+
+/* Immediate tactile feedback while a standard audio file is loading. */
+button.is-loading .speaker-icon{animation:kotonoha-audio-loading .48s ease-in-out infinite alternate;opacity:.72}
+button.is-audio-error .speaker-icon{color:var(--color-danger, #b96f5b);transform:scale(.92)}
+@keyframes kotonoha-audio-loading{from{transform:scale(.92);opacity:.58}to{transform:scale(1.12);opacity:1}}
+@media(prefers-reduced-motion:reduce){button.is-loading .speaker-icon{animation:none;opacity:1}}
