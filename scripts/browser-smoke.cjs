@@ -217,6 +217,7 @@ async function visitPracticeSection(page, name) {
     assert(await page.locator('#modalTitle').innerText() === '课程详情', 'Home resume action did not open the active lesson');
     await page.locator('#modal button', { hasText: '关闭' }).click();
     await page.locator('#modal').waitFor({ state: 'hidden' });
+    await visitSection(page, 'home');
     assert(await page.locator('#home .stats, #home .home-quick-links, #home .section').count() === 0, 'Removed home summary tiles or transition heading are still present');
     await page.locator('.home-brand-card').click();
     await page.locator('#modal').waitFor({ state: 'visible' });
