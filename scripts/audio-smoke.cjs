@@ -60,7 +60,12 @@ function createServer() {
 async function main() {
   assert(entries.length === 389, 'Expected all 389 manifest audio entries, found ' + entries.length);
   assert(kanaEntries.length === 104, 'Expected all 104 basic kana manifest entries, found ' + kanaEntries.length);
-  assert(expected.every(src => typeof src === 'string' && /^audio\\/(?:lesson(?:0[1-9]|10)|listening|verbs|kana)\\/.+\\.mp3$/.test(src) && !src.includes('..')), 'Manifest contains an invalid full-site audio path');
+  const allowedAudioPath = src => {
+    if (typeof src !== 'string' || !src.startsWith('audio/') || !src.endsWith('.mp3') || src.includes('..')) return false;
+    const folder = src.split('/')[1];
+    return /^lesson(0[1-9]|10)$/.test(folder) || ['listening', 'verbs', 'kana'].includes(folder);
+  };
+  assert(expected.every(allowedAudioPath), 'Manifest contains an invalid full-site audio path');
   assert(new Set(expected).size === 389, 'Expected 389 unique audio src paths across the full manifest');
   const shippedExpected = expected;
   for (const src of shippedExpected) {
