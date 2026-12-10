@@ -170,7 +170,7 @@ async function visitPracticeSection(page, name) {
       'Brand SVG is not constrained to its intended compact size: ' + JSON.stringify(homeStyleHealth));
     assert((await page.locator('#home .home-brand-card button').textContent()).trim() === 'メニュー'
       && (await page.locator('#home .home-resume-card button').textContent()).trim() === 'ツヅキ'
-      && (await page.locator('#home .home-training-card button').textContent()).trim() === 'トレ開始'
+      && (await page.locator('#home .home-reading-card button').textContent()).trim() === '読む'
       && (await page.locator('#home .home-industry-card button').textContent()).trim() === 'テーマ開始',
       'Home primary-card action labels are inconsistent');
     assert((await page.locator('#myWords').textContent()).trim() !== '0', 'Home vocabulary count did not initialize');
@@ -283,8 +283,11 @@ async function visitPracticeSection(page, name) {
     await page.locator('#modal').waitFor({ state: 'visible' });
     assert(await page.locator('#modalTitle').isHidden(), 'Category menu must not show the redundant 学習メニュー title');
     assert(await page.locator('#modal .modal-sheet>.row button').count() === 1 && await page.locator('#modal .modal-sheet>.row button').innerText() === '关闭', 'Category modal header must contain only the close control');
-    assert(await page.locator('#modal .home-category-option').count() === 7, 'Category menu should expose six existing categories plus short reading');
-    assert(await page.locator('#modal .home-category-option .menu-icon').count() === 7, 'Each category card must have a clear icon');
+    assert(await page.locator('#modal .home-category-option').count() === 5, 'Category menu should expose only five refined core destinations');
+    assert(await page.locator('#modal .home-category-option .menu-icon svg').count() === 5, 'Each category card must use a custom SVG icon');
+    const menuText = await page.locator('#modal .home-category-menu').innerText();
+    assert(!['课程学习','単語トレーニング','语法知识','听力训练','跟读训练','基础假名'].some(label => menuText.includes(label)), 'Legacy learning menu entries must be removed');
+    assert(await page.locator('#modal .home-category-option').evaluateAll(nodes => nodes.every(node => node.querySelector('svg') && !/\\p{Extended_Pictographic}/u.test(node.innerText))), 'Menu entries must use clean SVG icons without emoji');
     assert(await page.locator('#modal .home-category-option[data-category-page="shortReading"] svg[aria-label="東京タワー"]').count() === 1, 'Short-reading category must use its custom Tokyo Tower SVG icon');
     assert(await page.locator('#modal .menu-modal, #modal.menu-modal').count() === 1, 'Category menu must use the clean header style');
     assert(await page.locator('#modal .home-category-option strong').first().evaluate(node => getComputedStyle(node).fontSize) === '20px', 'Category menu titles must use 20px bold typography');
@@ -293,6 +296,33 @@ async function visitPracticeSection(page, name) {
     assert((await page.locator('#shortReading').innerText()).includes('日本語の短文読解'), 'Short-reading page did not open');
     assert((await page.locator('#shortReading').innerText()).includes('JR東京駅・車内アナウンス'), 'Short-reading page must reserve the JR Tokyo Station announcement module');
     assert((await page.locator('#shortReading').innerText()).includes('職場での会話'), 'Short-reading page must reserve workplace dialogue modules');
+    assert(await page.locator('#readingCategoryFilters .reading-category-chip').count() === 3, 'Short-reading page must show three category filters');
+    assert(await page.locator('#readingList .reading-story-card').count() === 1, 'Transport category must show the active JR Tokyo article');
+    await page.locator('#readingCategoryFilters .reading-category-chip', { hasText: '職場・ビジネス' }).click();
+    assert(await page.locator('#readingList .reading-story-card').count() === 1 && await page.locator('#readingList .reading-story-card').isDisabled(), 'Workplace article 02 must remain a disabled preparing preview');
+    await page.locator('#readingCategoryFilters .reading-category-chip', { hasText: '交通・移動' }).click();
+    await page.locator('#readingList .reading-story-card').first().click();
+    await page.locator('#readingDetail').waitFor({state:'visible'});
+    assert(await page.locator('#readingSentenceList .reading-sentence-card').count() === 5, 'JR Tokyo article must contain five sentence cards');
+    assert(await page.locator('#readingSentenceList .reading-japanese').count() === 5 && await page.locator('#readingSentenceList .reading-chinese').count() === 5, 'Japanese and Chinese dimensions must be visible by default');
+    assert(await page.locator('#readingSentenceList .reading-kana').count() === 0 && await page.locator('#readingSentenceList .reading-romaji').count() === 0, 'Hiragana and romaji dimensions must be folded by default');
+    await page.locator('.reading-toggle[data-key="kana"]').click();
+    await page.locator('.reading-toggle[data-key="romaji"]').click();
+    assert(await page.locator('#readingSentenceList .reading-kana').count() === 5 && await page.locator('#readingSentenceList .reading-romaji').count() === 5, 'Hiragana and romaji toggles must expand their dimensions');
+    await page.locator('.reading-speed-button[data-rate="0.8"]').click();
+    assert(await page.evaluate(() => window.KotonohaAudio.getRate()) === 0.8, 'Reading page 0.8x slow listening control failed');
+    await page.locator('.reading-speed-button[data-rate="1"]').click();
+    const readerOverflow = await page.evaluate(() => ({width:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,glass:getComputedStyle(document.querySelector('.tabs')).backdropFilter,paddingBottom:getComputedStyle(document.querySelector('.app')).paddingBottom}));
+    assert(readerOverflow.scrollWidth <= readerOverflow.width, 'Reading page must not overflow the mobile Chrome viewport: ' + JSON.stringify(readerOverflow));
+    assert(readerOverflow.glass.includes('blur(18px)') && readerOverflow.glass.includes('saturate(1.6)'), 'Bottom navigation must use the requested Liquid Glass blur and saturation: ' + JSON.stringify(readerOverflow));
+    await page.reload({waitUntil:'domcontentloaded'});
+    await page.waitForFunction(() => typeof window.go === 'function' && typeof window.openReadingArticle === 'function');
+    await page.evaluate(() => window.go('shortReading'));
+    await page.locator('#shortReading').waitFor({state:'visible'});
+    await page.locator('#readingList .reading-story-card').first().click();
+    await page.locator('#readingDetail').waitFor({state:'visible'});
+    assert(await page.locator('#readingSentenceList .reading-kana').count() === 5 && await page.locator('#readingSentenceList .reading-romaji').count() === 5, 'Reading display preferences must persist after reload');
+
     await page.locator('#modal').waitFor({ state: 'hidden' });
     await visitSection(page, 'home');
     await visitSection(page, 'courses');
@@ -1703,7 +1733,7 @@ async function visitPracticeSection(page, name) {
         };
       };
       return {
-        card: style('.home-training-card'),
+        card: style('.home-reading-card'),
         button: style('#home .btn'),
         field: style('#vocab .field'),
         navigation: style('.tabs'),
