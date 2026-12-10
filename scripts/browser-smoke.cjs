@@ -158,7 +158,7 @@ async function visitPracticeSection(page, name) {
       };
     });
     assert(visualTokens.page.toLowerCase() === '#f1eee7' && visualTokens.surface.toLowerCase() === '#fffefb'
-      && visualTokens.ink.toLowerCase() === '#343b36' && visualTokens.brand.toLowerCase() === '#82917d'
+      && visualTokens.ink.toLowerCase() === '#111827' && visualTokens.brand.toLowerCase() === '#82917d'
       && visualTokens.accent.toLowerCase() === '#b98270',
       'KOTONOHA semantic color tokens were missing or changed: ' + JSON.stringify(visualTokens));
     assert(visualTokens.bodyFont.includes('PingFang SC') && visualTokens.japaneseFont.includes('Hiragino Sans'),
