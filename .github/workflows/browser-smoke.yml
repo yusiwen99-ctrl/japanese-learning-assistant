@@ -5,6 +5,7 @@ on:
     branches:
       - feat/m1-lessons-8-13
       - fix/m1-audio-key-align
+      - feat/chapter1-story-architecture
   pull_request:
     branches:
       - main
