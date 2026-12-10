@@ -69,12 +69,13 @@ async function main() {
   const primary = resolveStyle(speakers, PRIMARY_NAME);
   const secondary = resolveStyle(speakers, SECONDARY_NAME);
   console.log('VOICEVOX primary=' + primary.name + ' (' + primary.id + '), secondary=' + secondary.name + ' (' + secondary.id + ')');
+  const forceIds = new Set(String(process.env.FORCE_AUDIO_IDS || '').split(',').map(x => x.trim()).filter(Boolean));
   let generated = 0, skipped = 0;
   for (const [id, entry] of selected) {
     if (!entry.src || !(entry.src.startsWith('audio/lesson08/') || entry.src.startsWith('audio/lesson09/') || entry.src.startsWith('audio/lesson10/')) || entry.src.includes('..')) throw new Error('Unsafe audio path for ' + id);
     const output = path.join(ROOT, entry.src);
     fs.mkdirSync(path.dirname(output), { recursive: true });
-    if (fs.existsSync(output) && fs.statSync(output).size > 1000 && process.env.FORCE_AUDIO !== '1') { skipped++; continue; }
+    if (fs.existsSync(output) && fs.statSync(output).size > 1000 && process.env.FORCE_AUDIO !== '1' && !forceIds.has(id)) { skipped++; continue; }
     const source = String(entry.reading || entry.text || '').trim();
     if (!source) throw new Error('Missing Japanese text for ' + id);
     const dialogue = entry.category === '双人对话';
