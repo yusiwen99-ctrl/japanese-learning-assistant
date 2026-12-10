@@ -87,6 +87,7 @@ function go(page){
  activePage=page;
  document.querySelectorAll('.tabs button').forEach(button=>button.classList.toggle('active',button.dataset.page===page));
  if(page==='vocab'){renderWords();renderFlashcard();}
+ if(page==='kana'&&window.KotonohaKana)window.KotonohaKana.render();
  if(page==='courses')renderLessons();
  if(page==='grammar')renderGrammar();
  if(page==='listening')renderListeningHome();
