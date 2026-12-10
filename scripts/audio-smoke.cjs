@@ -60,7 +60,8 @@ function createServer() {
 async function main() {
   const requireReadingAudio = process.env.REQUIRE_READING_AUDIO === '1';
   const readingEntries = entries.filter(([id]) => /^reading01_[1-5]$/.test(id));
-  const expectedPhysicalCount = requireReadingAudio ? 444 : 439;
+  const includeReadingAudio = requireReadingAudio || fs.existsSync(path.join(root, 'audio/reading/jr_tokyo_01.mp3'));
+  const expectedPhysicalCount = includeReadingAudio ? 444 : 439;
   assert(entries.length === 444, 'Expected all 444 manifest audio entries, found ' + entries.length);
   assert(readingEntries.length === 5, 'Expected five JR Tokyo reading audio manifest entries');
   assert(kanaEntries.length === 104, 'Expected all 104 basic kana manifest entries, found ' + kanaEntries.length);
@@ -76,7 +77,7 @@ async function main() {
     'Food-manufacturing audio IDs and paths must match one-to-one');
 
   assert(new Set(expected).size === 444, 'Expected 444 unique audio src paths across the full manifest');
-  const shippedExpected = requireReadingAudio ? expected : expected.filter(src => !src.startsWith('audio/reading/'));
+  const shippedExpected = includeReadingAudio ? expected : expected.filter(src => !src.startsWith('audio/reading/'));
   for (const src of shippedExpected) {
     const file = path.join(root, src);
     assert(fs.existsSync(file) && fs.statSync(file).isFile() && fs.statSync(file).size > 0, 'Missing or zero-byte manifest MP3: ' + src);
@@ -163,7 +164,7 @@ async function main() {
         'Audio playback failed for ' + id + ': ' + JSON.stringify(result));
     }
     console.log('PLAYBACK CHECK PASSED: 12 representative vocabulary/example/dialogue/listening clips (4 per lesson) decoded and played.');
-    if (requireReadingAudio) for (const [id, entry] of readingEntries) {
+    if (includeReadingAudio) for (const [id, entry] of readingEntries) {
       const result = await page.evaluate(async src => {
         const audio = new Audio(src);
         audio.preload = 'auto';
@@ -181,7 +182,7 @@ async function main() {
       }, '/' + entry.src);
       assert(result.loaded && result.duration > 0 && result.rate === 0.8 && result.playing, 'JR Tokyo reading VOICEVOX playback failed for ' + id + ': ' + JSON.stringify(result));
     }
-    if (requireReadingAudio) console.log('READING AUDIO CHECK PASSED: all five JR Tokyo VOICEVOX clips decoded and played at 0.8x.');
+    if (includeReadingAudio) console.log('READING AUDIO CHECK PASSED: all five JR Tokyo VOICEVOX clips decoded and played at 0.8x.');
 
 
     await page.evaluate(id => window.KotonohaAudio.playEntry(id), samples[2][0]);
