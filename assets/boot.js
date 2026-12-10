@@ -5,6 +5,14 @@
   if(!Array.isArray(words)||!manifest||!manifest.entries)throw new Error('课程数据格式不正确');
   window.KOTONOHA_WORDS=words;
   if(window.KotonohaAudio)window.KotonohaAudio.configure(manifest);
-  const script=document.createElement('script');script.src='./assets/app.js?v=20261211-phase31';script.onerror=()=>fail('课程程序加载失败。请检查网络后重新打开页面；学习记录不会因此被清除。');script.onload=()=>{const reading=document.createElement('script');reading.src='./assets/short-reading.js?v=20261211-phase3';reading.onerror=()=>fail('短文読解コンテンツを読み込めませんでした。');document.body.append(reading);};document.body.append(script);
+  Promise.all([
+fetch('./data/chapter1_prep.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('chapter1_prep.json '+r.status);return r.json();}),
+fetch('./data/chapter2_japan.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('chapter2_japan.json '+r.status);return r.json();}),
+fetch('./data/chapter3_global.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('chapter3_global.json '+r.status);return r.json();}),
+fetch('./data/free_culture.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('free_culture.json '+r.status);return r.json();})
+]).then(([chapter1,chapter2,chapter3,freeCulture])=>{
+ window.KOTONOHA_READING_SOURCES={chapter1_prep:chapter1,chapter2_japan:chapter2,chapter3_global:chapter3,free_culture:freeCulture};
+ const script=document.createElement('script');script.src='./assets/app.js?v=20261211-chapter1';script.onerror=()=>fail('课程程序加载失败。请检查网络后重新打开页面；学习记录不会因此被清除。');script.onload=()=>{const reading=document.createElement('script');reading.src='./assets/short-reading.js?v=20261211-chapter1';reading.onerror=()=>fail('短文読解コンテンツを読み込めませんでした。');document.body.append(reading);};document.body.append(script);
+ }).catch(error=>{console.error('短文読解数据加载失败：',error);fail('短文读解章节数据暂时无法加载，请检查网络后重新打开页面。');});
  }).catch(error=>{console.error('言和课程数据加载失败：',error);fail('课程数据暂时无法加载。请检查网络连接后重新打开页面；为保护学习记录，本次没有启动课程程序。');});
 })();
