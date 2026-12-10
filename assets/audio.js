@@ -1,6 +1,6 @@
 (function(global){'use strict';
  const state={manifest:null,audio:null,rate:1,onFallback:null,lastEntryId:null,lastSrc:null,lastStatus:'idle',lastPlaybackEvent:'idle',fallbackCount:0};
- function stop(){state.playToken=(state.playToken||0)+1;const previous=state.audio;state.audio=null;if(previous){try{previous.pause();previous.currentTime=0;previous.removeAttribute('src');previous.load();}catch(e){}}}
+ function stop(){state.playToken=(state.playToken||0)+1;const previous=state.audio;state.audio=null;const controls=document.getElementById('audioSpeedControls');if(controls)controls.classList.remove('is-visible');if(previous){try{previous.pause();previous.currentTime=0;previous.removeAttribute('src');previous.load();}catch(e){}}}
  function setRate(rate){state.rate=rate===0.75?0.75:1;if(state.audio)state.audio.playbackRate=state.rate;document.querySelectorAll('[data-audio-rate]').forEach(b=>{const active=Number(b.dataset.audioRate)===state.rate;b.setAttribute('aria-pressed',String(active));b.classList.toggle('active',active);});return state.rate;}
  function status(message){state.lastStatus=message;const el=document.getElementById('audioPlaybackStatus');if(el)el.textContent=message;}
  function normalizeText(value){return String(value??'').normalize('NFKC').replace(/[\s\u3000]+/g,' ').trim();}
