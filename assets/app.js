@@ -545,7 +545,7 @@ function detail(w){
  }
  const accent=String(w.accent||'').trim();
  const example=String(w.example||'').trim(),exampleZh=String(w.exampleZh||'').trim();
- rows.push(['東京アクセント',accent||'']);
+ rows.push(['アクセント核',accent||'']);
  const grid=rows.map(([k,v])=>`<div><small>${k}</small>${v||'—'}</div>`).join('');
  const examplePanel=example?`<div class="word-example-card"><small>短い日常例文</small><p class="word-example-jp">${example}</p><p class="sub">${exampleZh}</p><button class="secondary" type="button" onclick="speak(${JSON.stringify(example)})"><svg class="speaker-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4z"/><path d="M16 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"/></svg> 例文を聞く</button></div>`:'';
  const verbAudio=w.category==='动词'?'<button class="secondary" type="button" onclick="playVerbDictionaryAudio('+JSON.stringify(w.dictionary||w.jp)+')"><svg class="speaker-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4z"/><path d="M16 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"/></svg> 听辞书形</button>':'';const wordAudio='<button class="secondary" type="button" onclick="speakEntry('+JSON.stringify(w.id)+','+JSON.stringify(w.kana||w.jp)+')"><svg class="speaker-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4z"/><path d="M16 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"/></svg> 听发音</button>';
