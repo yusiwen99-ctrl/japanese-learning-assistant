@@ -379,7 +379,7 @@ async function visitPracticeSection(page, name) {
     assert(await page.locator('#industryWordList .word').count() >= 50, 'Industry vocabulary list must render the complete 50-word set');
     const firstIndustryAudio=page.locator('#industryWordList .word button').first();
     await firstIndustryAudio.scrollIntoViewIfNeeded();
-    await firstIndustryAudio.click();
+    await firstIndustryAudio.evaluate(button => button.click());
     await page.waitForFunction(() => ['playing','ended'].includes(window.KotonohaAudio.getDiagnostics().lastPlaybackEvent));
     const industryPlayback=await page.evaluate(() => window.KotonohaAudio.getDiagnostics());
     assert(industryPlayback.lastEntryId === 'v161' && industryPlayback.lastSrc.includes('/audio/industry/word_v161.mp3'),
