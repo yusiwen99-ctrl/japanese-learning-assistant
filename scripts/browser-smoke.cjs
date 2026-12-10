@@ -46,7 +46,11 @@ function assert(condition, message) {
 }
 
 async function visitSection(page, name) {
-  await page.evaluate(sectionName => go(sectionName), name);
+  if (['listening', 'shadowing', 'vocab', 'grammar', 'exam'].includes(name)) {
+    await visitPracticeSection(page, name);
+    return;
+  }
+  await page.locator(`.tabs button[data-page="${name}"]`).click();
   await page.locator(`#${name}`).waitFor({ state: 'visible' });
   // Let the existing page transition settle before measuring the rendered layout.
   await page.waitForTimeout(260);
