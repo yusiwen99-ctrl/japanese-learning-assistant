@@ -71,5 +71,5 @@ jobs:
             echo "No regenerated audio changes to commit."
           else
             git commit -m "Regenerate lesson 9 and 10 VOICEVOX audio"
-            git push origin HEAD:\${GITHUB_REF_NAME}
+            git push origin HEAD:$GITHUB_REF_NAME
           fi
