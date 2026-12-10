@@ -42,7 +42,7 @@ async function synthesize(text, speakerId, output) {
 function makeMp3(wavs, output) {
   const args = ['-y'];
   wavs.forEach(file => args.push('-i', file));
-  const outputFilter = 'aresample=44100,aformat=sample_rates=44100:channel_layouts=mono,adelay=25,apad=pad_dur=0.03,loudnorm=I=-20:TP=-2:LRA=7,alimiter=limit=0.89:attack=5:release=50';
+  const outputFilter = 'aresample=44100,aformat=sample_rates=44100:channel_layouts=mono,adelay=50:all=1,apad=pad_dur=0.05,loudnorm=I=-20:TP=-2:LRA=7,alimiter=limit=0.89:level=false:attack=5:release=50';
   if (wavs.length === 1) {
     args.push('-af', outputFilter, '-map_metadata', '-1', '-vn', '-codec:a', 'libmp3lame', '-b:a', '128k', '-ar', '44100', '-ac', '1', output);
   } else {
