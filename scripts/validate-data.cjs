@@ -943,7 +943,7 @@ assert(html.includes("(state.industryWrong||[]).filter(x=>!x.reviewed).length"),
 assert(html.includes("'industryWrong'"), 'Backup schema omits industry wrong-answer records');
 
 const questionBanks = [
-  'ADJ_QUESTIONS', 'KARA_QUESTIONS',
+  'COUNT_QUESTIONS', 'ADJ_QUESTIONS', 'KARA_QUESTIONS',
   'INDUSTRY_KNOWLEDGE_QUESTIONS', 'INDUSTRY_SAFETY_QUESTIONS',
   'INDUSTRY_QUESTIONS', 'INDUSTRY_LANGUAGE_SAFETY',
   'INDUSTRY_ROLEPLAY', 'INDUSTRY_PRACTICAL_QUESTIONS',
