@@ -569,9 +569,9 @@ function closeModal(){
 }
 function markKnown(id){if(!state.known.includes(id))state.known.push(id);save();closeModal()}
 let speakToken=0;function speakFallback(){if(window.KotonohaAudio)window.KotonohaAudio.stop();}
-function speakEntry(id,t){const fallback=()=>speakFallback(t);if(window.KotonohaAudio&&window.KotonohaAudio.playEntry(String(id),fallback))return;fallback();}
-function speak(t){const fallback=()=>speakFallback(t);if(window.KotonohaAudio&&window.KotonohaAudio.playText(String(t),fallback))return;fallback();}
-function playVerbDictionaryAudio(text){const fallback=()=>speakFallback(text);if(window.KotonohaAudio&&window.KotonohaAudio.playDictionary(String(text),fallback))return;fallback();}
+function speakEntry(id,t,button){if(window.KotonohaAudio)return window.KotonohaAudio.playEntry(String(id),null,button);return false;}
+function speak(t,button){if(window.KotonohaAudio)return window.KotonohaAudio.playText(String(t),null,button);return false;}
+function playVerbDictionaryAudio(text,button){if(window.KotonohaAudio)return window.KotonohaAudio.playDictionary(String(text),null,button);return false;}
 
 
 const LISTENING_QUESTIONS=[
