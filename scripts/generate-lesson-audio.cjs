@@ -55,7 +55,8 @@ function makeMp3(wavs, output) {
       chain.push('[a' + i + ']');
       if (i < wavs.length - 1) chain.push('[s' + i + ']');
     }
-    filters.push(chain.join('') + 'concat=n=' + (wavs.length * 2 - 1) + ':v=0:a=1[joined]');\n    filters.push('[joined]loudnorm=I=-18:TP=-2:LRA=7[out]');
+    filters.push(chain.join('') + 'concat=n=' + (wavs.length * 2 - 1) + ':v=0:a=1[joined]');
+    filters.push('[joined]loudnorm=I=-18:TP=-2:LRA=7[out]');
     args.push('-filter_complex', filters.join(';'), '-map', '[out]', '-vn', '-codec:a', 'libmp3lame', '-b:a', '128k', '-ar', '24000', '-ac', '1', output);
   }
   run('ffmpeg', args);
@@ -63,7 +64,8 @@ function makeMp3(wavs, output) {
 async function main() {
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'audio-manifest.json'), 'utf8'));
   const selected = Object.entries(manifest.entries || {}).filter(([, e]) => TARGET.has(e.lesson));
-  const expectedCount = [...TARGET].reduce((sum, lesson) => sum + ({'第8课':24,'第9课':41,'第10课':31}[lesson] || 0), 0);\n  if (!expectedCount || selected.length !== expectedCount) throw new Error('Expected ' + expectedCount + ' selected entries, found ' + selected.length);
+  const expectedCount = [...TARGET].reduce((sum, lesson) => sum + ({'第8课':24,'第9课':41,'第10课':31}[lesson] || 0), 0);
+  if (!expectedCount || selected.length !== expectedCount) throw new Error('Expected ' + expectedCount + ' selected entries, found ' + selected.length);
   fs.mkdirSync(TMP, { recursive: true });
   const speakers = await json(new URL('/speakers', ENGINE));
   const primary = resolveStyle(speakers, PRIMARY_NAME);
