@@ -14,7 +14,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: kotonoha-industry-audio-v4-${{ github.ref }}
+  group: kotonoha-industry-audio-v5-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -33,11 +33,16 @@ jobs:
           ref: ${{ github.ref }}
           fetch-depth: 0
 
-      - name: Install Node.js and FFmpeg
+      - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: sudo apt-get install -y ffmpeg
+
+      - name: Install bundled FFmpeg without system package mirrors
+        run: |
+          npm install --no-save --package-lock=false ffmpeg-static
+          echo "$(node -e "const path=require('path');process.stdout.write(path.dirname(require('ffmpeg-static')));")" >> "$GITHUB_PATH"
+          ffmpeg -version | head -n 1
 
       - name: Freeze all 389 pre-existing MP3 files
         run: |
