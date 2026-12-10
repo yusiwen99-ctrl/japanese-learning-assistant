@@ -157,7 +157,8 @@ async function main() {
   const missingOnly = process.env.GENERATE_MISSING_ONLY === '1';
   const industryOnly = process.env.GENERATE_INDUSTRY_ONLY === '1';
   if (industryOnly && (requestedIds.length !== 50 || requestedIds.some(id => !/^v(?:16[1-9]|1[7-9][0-9]|20[0-9]|210)$/.test(id)))) throw new Error('Industry-only generation requires the exact v161-v210 ID set.');
-  const selected = Object.entries(manifest.entries || {}).filter(([id, entry]) => {
+  // Phase 3: short-reading VOICEVOX assets use the same guarded generator and MP3 normalization pipeline.
+const selected = Object.entries(manifest.entries || {}).filter(([id, entry]) => {
     if (requestedIds.length) return requestedSet.has(id);
     if (missingOnly) return entry.lesson !== '基础假名' && entry.src && !fs.existsSync(path.join(ROOT, entry.src));
     return TARGET.has(entry.lesson);
