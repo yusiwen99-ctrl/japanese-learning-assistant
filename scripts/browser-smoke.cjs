@@ -259,7 +259,7 @@ async function visitPracticeSection(page, name) {
     await visitSection(page, 'vocab');
     await assertSpeakerSvgButtons(page, '#wordList .word button', 'Vocabulary playback buttons');
     await visitPracticeSection(page, 'grammar');
-    await assertSpeakerSvgButtons(page, '#grammarList .lesson .row button', 'Grammar example playback buttons');
+    await assertSpeakerSvgButtons(page, '#grammarList .lesson .row button[aria-label="播放日语例句"]', 'Grammar example playback buttons');
     await page.evaluate(() => {
       const synth = window.speechSynthesis;
       if (!synth) return;
