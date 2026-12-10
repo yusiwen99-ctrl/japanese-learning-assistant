@@ -73,7 +73,7 @@ function assert(ok, message) { if (!ok) throw new Error(message); }
     }
     assert(total === 96, 'Expected 96 total audio buttons, tested ' + total);
     assert(pageErrors.length === 0, 'Browser errors: ' + pageErrors.join(' | '));
-    console.log('EXHAUSTIVE AUDIO KEY ALIGNMENT PASS: ' + total + '/93 buttons clicked, exact IDs and lesson MP3 paths verified, 0 fallback prompts, 0 fallback invocations, 0 browser errors.');
+    console.log('EXHAUSTIVE AUDIO KEY ALIGNMENT PASS: ' + total + '/96 buttons clicked, exact IDs and lesson MP3 paths verified, 0 fallback prompts, 0 fallback invocations, 0 browser errors.');
   } finally {
     await browser.close();
     await new Promise(resolve => server.close(resolve));
