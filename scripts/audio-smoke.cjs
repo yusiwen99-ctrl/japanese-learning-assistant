@@ -95,7 +95,7 @@ async function main() {
     console.log('HTTP CHECK PASSED: all 96 MP3 src paths return 200 with non-empty audio/mpeg bodies.');
 
     await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
-    await page.waitForFunction(() => window.KotonohaAudio && document.getElementById('audioSpeedControls'));
+    await page.waitForFunction(() => window.KotonohaAudio && window.__KOTONOHA_TEST__ && document.getElementById('audioSpeedControls'));
     const lessonChecks = [
       ['n5-l08', '第8课', 'きれい'],
       ['n5-l09', '第9课', 'から'],
