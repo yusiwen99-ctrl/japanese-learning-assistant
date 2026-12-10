@@ -532,3 +532,5 @@ button:active:not(:disabled),[role="button"]:active,.tile:active,.lesson:active{
 #industry .industry-word-list .word{position:relative;}
 #industry .industry-word-list .word>button.audio-play-button{position:relative;z-index:3;flex:0 0 44px;min-width:44px;min-height:44px;pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;}
 #industry .industry-word-list .word>div{flex:1 1 auto;min-width:0;}
+
+#industry .industry-word-list .word:active{transform:none!important;opacity:1!important;}
