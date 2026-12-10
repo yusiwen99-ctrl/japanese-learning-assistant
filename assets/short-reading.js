@@ -24,7 +24,7 @@ function renderSentences(article){const host=document.getElementById('readingSen
 function renderInteraction(interaction,index){
  const card=document.createElement('article');card.className='reading-sentence-card reading-interaction-card';
  const label=document.createElement('span');label.className='reading-interaction-kicker';label.textContent='INTERACTIVE CHOICE';
- const question=renderSentence({jp:interaction.question,kana:interaction.kana,romaji:interaction.romaji,zh:interaction.zh,audioId:interaction.audioId},index-1);question.classList.add('reading-interaction-question-card');
+ const question=renderSentence({jp:interaction.question,kana:interaction.kana,romaji:interaction.romaji,zh:interaction.zh,audioId:interaction.audioId},index-1);question.classList.remove('reading-sentence-card');question.classList.add('reading-interaction-question-card');
  const options=document.createElement('div');options.className='reading-choice-options';
  const feedback=document.createElement('p');feedback.className='reading-choice-feedback';feedback.setAttribute('aria-live','polite');
  interaction.options.forEach(option=>{
