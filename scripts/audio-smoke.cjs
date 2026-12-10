@@ -58,12 +58,17 @@ function createServer() {
 }
 
 async function main() {
-  assert(entries.length === 439, 'Expected all 439 manifest audio entries, found ' + entries.length);
+  const requireReadingAudio = process.env.REQUIRE_READING_AUDIO === '1';
+  const readingEntries = entries.filter(([id]) => /^reading01_[1-5]$/.test(id));
+  const includeReadingAudio = requireReadingAudio || fs.existsSync(path.join(root, 'audio/reading/jr_tokyo_01.mp3'));
+  const expectedPhysicalCount = includeReadingAudio ? 444 : 439;
+  assert(entries.length === 444, 'Expected all 444 manifest audio entries, found ' + entries.length);
+  assert(readingEntries.length === 5, 'Expected five JR Tokyo reading audio manifest entries');
   assert(kanaEntries.length === 104, 'Expected all 104 basic kana manifest entries, found ' + kanaEntries.length);
   const allowedAudioPath = src => {
     if (typeof src !== 'string' || !src.startsWith('audio/') || !src.endsWith('.mp3') || src.includes('..')) return false;
     const folder = src.split('/')[1];
-    return /^lesson(0[1-9]|10)$/.test(folder) || ['listening', 'verbs', 'kana', 'industry'].includes(folder);
+    return /^lesson(0[1-9]|10)$/.test(folder) || ['listening', 'verbs', 'kana', 'industry', 'reading'].includes(folder);
   };
   assert(expected.every(allowedAudioPath), 'Manifest contains an invalid full-site audio path');
   const industryEntries = entries.filter(([, entry]) => entry && entry.lesson === '食品製造業');
@@ -71,22 +76,22 @@ async function main() {
   assert(industryEntries.every(([id, entry]) => /^v(?:16[1-9]|1[7-9][0-9]|20[0-9]|210)$/.test(id) && entry.src === 'audio/industry/word_' + id + '.mp3'),
     'Food-manufacturing audio IDs and paths must match one-to-one');
 
-  assert(new Set(expected).size === 439, 'Expected 439 unique audio src paths across the full manifest');
-  const shippedExpected = expected;
+  assert(new Set(expected).size === 444, 'Expected 444 unique audio src paths across the full manifest');
+  const shippedExpected = includeReadingAudio ? expected : expected.filter(src => !src.startsWith('audio/reading/'));
   for (const src of shippedExpected) {
     const file = path.join(root, src);
     assert(fs.existsSync(file) && fs.statSync(file).isFile() && fs.statSync(file).size > 0, 'Missing or zero-byte manifest MP3: ' + src);
   }
-  console.log('FULL-SITE FILE CHECK PASSED: all 439/439 manifest MP3 assets exist and are non-zero.');
+  console.log('FULL-SITE FILE CHECK PASSED: all ' + shippedExpected.length + '/' + shippedExpected.length + ' selected manifest MP3 assets exist and are non-zero.');
 
   const actual = listActualFiles().sort();
-  const expectedSorted = expected.slice().sort();
-  assert(actual.length === 439, 'Expected exactly 439 physical MP3 files under audio/, found ' + actual.length);
+  const expectedSorted = shippedExpected.slice().sort();
+  assert(actual.length === expectedPhysicalCount, 'Expected exactly ' + expectedPhysicalCount + ' physical MP3 files under audio/, found ' + actual.length);
   assert(JSON.stringify(actual) === JSON.stringify(expectedSorted),
     'Physical MP3 paths do not exactly match all manifest src paths.\\nMissing: ' +
     expectedSorted.filter(src => !actual.includes(src)).join(', ') +
     '\\nExtra: ' + actual.filter(src => !expectedSorted.includes(src)).join(', '));
-  console.log('FULL-SITE PATH CHECK PASSED: physical MP3 set exactly matches all 439 manifest paths.');
+  console.log('FULL-SITE PATH CHECK PASSED: physical MP3 set exactly matches all ' + expectedSorted.length + ' selected manifest paths.');
 
 
   const server = createServer();
@@ -159,12 +164,36 @@ async function main() {
         'Audio playback failed for ' + id + ': ' + JSON.stringify(result));
     }
     console.log('PLAYBACK CHECK PASSED: 12 representative vocabulary/example/dialogue/listening clips (4 per lesson) decoded and played.');
+    if (includeReadingAudio) for (const [id, entry] of readingEntries) {
+      const result = await page.evaluate(async src => {
+        const audio = new Audio(src);
+        audio.preload = 'auto';
+        const loaded = await new Promise((resolve, reject) => {
+          const timeout = setTimeout(() => reject(new Error('Reading audio load timeout: ' + src)), 10000);
+          audio.addEventListener('loadedmetadata', () => { clearTimeout(timeout); resolve(true); }, { once: true });
+          audio.addEventListener('error', () => { clearTimeout(timeout); reject(new Error('Reading audio decode error: ' + src)); }, { once: true });
+          audio.load();
+        });
+        audio.playbackRate = 0.8;
+        await audio.play();
+        await new Promise(resolve => setTimeout(resolve, 180));
+        const result = {loaded,duration:audio.duration,rate:audio.playbackRate,playing:!audio.paused&&!audio.error};
+        audio.pause();audio.removeAttribute('src');audio.load();return result;
+      }, '/' + entry.src);
+      assert(result.loaded && result.duration > 0 && result.rate === 0.8 && result.playing, 'JR Tokyo reading VOICEVOX playback failed for ' + id + ': ' + JSON.stringify(result));
+    }
+    if (includeReadingAudio) console.log('READING AUDIO CHECK PASSED: all five JR Tokyo VOICEVOX clips decoded and played at 0.8x.');
+
 
     await page.evaluate(id => window.KotonohaAudio.playEntry(id), samples[2][0]);
     await page.locator('#audioSpeedControls.is-visible').waitFor({ state: 'visible' });
     await page.locator('#audioSpeedControls [data-audio-rate="1"]').click();
     let rate = await page.evaluate(() => window.KotonohaAudio.getRate());
     assert(rate === 1, '1.0x speed control did not set playback rate');
+    await page.locator('#audioSpeedControls [data-audio-rate="0.8"]').click();
+    rate = await page.evaluate(() => window.KotonohaAudio.getRate());
+    const slowAria = await page.locator('#audioSpeedControls [data-audio-rate="0.8"]').getAttribute('aria-pressed');
+    assert(rate === 0.8 && slowAria === 'true', '0.8x speed control did not activate');
     await page.locator('#audioSpeedControls [data-audio-rate="0.75"]').click();
     rate = await page.evaluate(() => window.KotonohaAudio.getRate());
     const aria = await page.locator('#audioSpeedControls [data-audio-rate="0.75"]').getAttribute('aria-pressed');

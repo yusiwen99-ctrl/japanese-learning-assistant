@@ -157,7 +157,8 @@ async function main() {
   const missingOnly = process.env.GENERATE_MISSING_ONLY === '1';
   const industryOnly = process.env.GENERATE_INDUSTRY_ONLY === '1';
   if (industryOnly && (requestedIds.length !== 50 || requestedIds.some(id => !/^v(?:16[1-9]|1[7-9][0-9]|20[0-9]|210)$/.test(id)))) throw new Error('Industry-only generation requires the exact v161-v210 ID set.');
-  const selected = Object.entries(manifest.entries || {}).filter(([id, entry]) => {
+  // Phase 3: short-reading VOICEVOX assets use the same guarded generator and MP3 normalization pipeline.
+const selected = Object.entries(manifest.entries || {}).filter(([id, entry]) => {
     if (requestedIds.length) return requestedSet.has(id);
     if (missingOnly) return entry.lesson !== '基础假名' && entry.src && !fs.existsSync(path.join(ROOT, entry.src));
     return TARGET.has(entry.lesson);
@@ -176,7 +177,7 @@ async function main() {
   const forceIds = new Set(String(process.env.FORCE_AUDIO_IDS || '').split(',').map(x => x.trim()).filter(Boolean));
   let generated = 0, skipped = 0;
   for (const [id, entry] of selected) {
-    const allowedPath = entry.lesson === '基础假名' ? /^audio\/kana\/kana_[a-z0-9_]+\.mp3$/ : entry.lesson === '食品製造業' ? /^audio\/industry\/word_v(?:16[1-9]|1[7-9][0-9]|20[0-9]|210)\.mp3$/ : /^audio\/(?:lesson(?:0[1-9]|10)|listening|verbs)\/.+\.mp3$/;
+    const allowedPath = entry.lesson === '基础假名' ? /^audio\/kana\/kana_[a-z0-9_]+\.mp3$/ : entry.lesson === '食品製造業' ? /^audio\/industry\/word_v(?:16[1-9]|1[7-9][0-9]|20[0-9]|210)\.mp3$/ : /^audio\/(?:lesson(?:0[1-9]|10)|reading|listening|verbs)\/.+\.mp3$/;
     if (!entry.src || !allowedPath.test(entry.src) || entry.src.includes('..')) throw new Error('Unsafe audio path for ' + id);
     if (entry.lesson === '基础假名' && !id.startsWith('kana_')) throw new Error('Unexpected kana audio ID: ' + id);
     if (missingOnly && entry.lesson === '基础假名') throw new Error('Frozen kana audio cannot be regenerated: ' + id);

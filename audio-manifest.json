@@ -3,6 +3,7 @@
   "basePath": "./",
   "rateOptions": [
     1,
+    0.8,
     0.75
   ],
   "entries": {
@@ -2908,6 +2909,41 @@
       "reading": "ほうこく",
       "lesson": "食品製造業",
       "category": "行业词汇"
+    },
+    "reading01_1": {
+      "src": "audio/reading/jr_tokyo_01.mp3",
+      "text": "まもなく、東京、東京です。",
+      "reading": "まもなく、とうきょう、とうきょうです。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading01_2": {
+      "src": "audio/reading/jr_tokyo_02.mp3",
+      "text": "お出口は右側です。開くドアにご注意ください。",
+      "reading": "おでぐちはみぎがわです。ひらくどあにごちゅういください。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading01_3": {
+      "src": "audio/reading/jr_tokyo_03.mp3",
+      "text": "新幹線、京浜東北線、中央線と、地下鉄丸ノ内線はお乗り換えです。",
+      "reading": "しんかんせん、けいひんとうほくせん、ちゅうおうせんと、ちかてつまるのうちせんはおのりかえです。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading01_4": {
+      "src": "audio/reading/jr_tokyo_04.mp3",
+      "text": "電車とホームの間が広く空いているところがありますので、足元にご注意ください。",
+      "reading": "でんしゃとほーむのあいだがひろくあいているところがありますので、あしもとにごちゅういください。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading01_5": {
+      "src": "audio/reading/jr_tokyo_05.mp3",
+      "text": "本日も、JR東日本をご利用くださいまして、ありがとうございました。",
+      "reading": "ほんじつも、じぇいあーるひがしにほんをごりようくださいまして、ありがとうございました。",
+      "lesson": "短文読解",
+      "category": "読解文"
     }
   },
   "textToEntry": {
