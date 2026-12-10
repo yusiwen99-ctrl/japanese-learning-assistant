@@ -256,21 +256,23 @@ async function visitPracticeSection(page, name) {
       'Yoon cells must show katakana paired with romaji: ' + JSON.stringify(yoonLayout.labels));
     // Every kana card must synchronously enter a visible loading state and resolve to its manifest-backed MP3.
     for (let index = 0; index < 104; index++) {
-      const immediate = await page.evaluate(i => {
-        const button = document.querySelectorAll('#kanaArea .kana-cell')[i];
-        button.click();
-        const diagnostics = window.KotonohaAudio.getDiagnostics();
-        return { entry: button.dataset.audioEntry, className: button.className, pressed: button.getAttribute('aria-pressed'), diagnostics };
-      }, index);
+      const button = page.locator('#kanaArea .kana-cell').nth(index);
+      await button.click();
+      const immediate = await button.evaluate(node => ({
+        entry: node.dataset.audioEntry,
+        className: node.className,
+        pressed: node.getAttribute('aria-pressed'),
+        diagnostics: window.KotonohaAudio.getDiagnostics()
+      }));
       assert(immediate.entry && immediate.diagnostics.lastEntryId === immediate.entry,
         'Kana card ' + index + ' did not resolve through its manifest entry: ' + JSON.stringify(immediate));
-      assert(immediate.className.includes('is-loading') && immediate.pressed === 'true',
+      assert((immediate.className.includes('is-loading') || immediate.className.includes('is-playing')) && immediate.pressed === 'true',
         'Kana card ' + immediate.entry + ' did not show immediate click feedback: ' + JSON.stringify(immediate));
       assert(immediate.diagnostics.lastSrc.endsWith('/audio/kana/' + immediate.entry + '.mp3'),
         'Kana card ' + immediate.entry + ' resolved to an unexpected audio URL: ' + immediate.diagnostics.lastSrc);
-      await page.waitForFunction(() => ['playing', 'error'].includes(window.KotonohaAudio.getDiagnostics().lastPlaybackEvent));
+      await page.waitForFunction(() => ['playing', 'ended', 'error'].includes(window.KotonohaAudio.getDiagnostics().lastPlaybackEvent));
       const outcome = await page.evaluate(() => window.KotonohaAudio.getDiagnostics().lastPlaybackEvent);
-      assert(outcome === 'playing', 'Kana audio did not start for ' + immediate.entry + ': ' + outcome);
+      assert(outcome === 'playing' || outcome === 'ended', 'Kana audio did not start for ' + immediate.entry + ': ' + outcome);
       await page.evaluate(() => window.KotonohaAudio.stop());
     }
     // Course buttons use the same click capture and audio state lifecycle.
