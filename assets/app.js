@@ -555,6 +555,7 @@ function detail(w){
 let modalCloseTimer=null,modalCloseToken=0;
 function showModal(){
  const modal=$('modal');
+ modal.classList.remove('menu-modal');
  if(modalCloseTimer!==null){window.clearTimeout(modalCloseTimer);modalCloseTimer=null;}
  modalCloseToken++;
  modal.classList.remove('is-closing','hide');
