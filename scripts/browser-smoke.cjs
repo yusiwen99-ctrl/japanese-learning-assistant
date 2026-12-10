@@ -287,10 +287,11 @@ async function visitPracticeSection(page, name) {
     assert(await page.locator('#modal .home-category-option .menu-icon svg').count() === 5, 'Each category card must use a custom SVG icon');
     const menuText = await page.locator('#modal .home-category-menu').innerText();
     assert(!['课程学习','単語トレーニング','语法知识','听力训练','跟读训练','基础假名'].some(label => menuText.includes(label)), 'Legacy learning menu entries must be removed');
-    assert(await page.locator('#modal .home-category-option').evaluateAll(nodes => nodes.every(node => node.querySelector('svg') && !/\\p{Extended_Pictographic}/u.test(node.innerText))), 'Menu entries must use clean SVG icons without emoji');
+    assert(await page.locator('#modal .home-category-option').evaluateAll(nodes => nodes.every(node => node.querySelector('svg') && !/\p{Extended_Pictographic}/u.test(node.innerText))), 'Menu entries must use clean SVG icons without emoji');
     assert(await page.locator('#modal .home-category-option[data-category-page="shortReading"] svg[aria-label="東京タワー"]').count() === 1, 'Short-reading category must use its custom Tokyo Tower SVG icon');
     assert(await page.locator('#modal .menu-modal, #modal.menu-modal').count() === 1, 'Category menu must use the clean header style');
     assert(await page.locator('#modal .home-category-option strong').first().evaluate(node => getComputedStyle(node).fontSize) === '20px', 'Category menu titles must use 20px bold typography');
+    await page.waitForFunction(() => typeof window.openReadingArticle === 'function');
     await page.locator('#modal .home-category-option[data-category-page="shortReading"]').click();
     await page.locator('#shortReading').waitFor({state:'visible'});
     assert((await page.locator('#shortReading').innerText()).includes('日本語の短文読解'), 'Short-reading page did not open');
