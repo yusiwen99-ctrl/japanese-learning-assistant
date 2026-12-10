@@ -55,3 +55,10 @@
 .reading-choice-feedback:not(:empty){margin-top:12px;padding:12px;border-radius:12px;background:#E8EDE6}
 .reading-choice-feedback.is-correction{background:#F7E9E3;color:#8D5142}
 @media(max-width:520px){.reading-chapter-tabs{gap:7px}.reading-chapter-tab{padding:9px 10px;min-height:62px;font-size:13px}.reading-story-body strong{font-size:18px}.reading-sentence-card{padding:14px}.reading-japanese p{font-size:21px}.reading-choice-button{font-size:15px}}
+
+.reading-interaction-question-card{margin:0 0 14px;padding:0;border:0;border-radius:0;box-shadow:none;background:transparent}
+.reading-choice-button strong{display:block;font-weight:650}
+.reading-choice-dimension{margin:7px 0 0;font-size:13px;line-height:1.6;color:#62675F}
+.reading-choice-kana{font-family:var(--font-japanese);font-size:13px;color:#58685A}
+.reading-choice-romaji{font-family:Georgia,serif;font-size:13px;color:#706D65}
+.reading-choice-zh{font-size:14px;color:#51483F}
