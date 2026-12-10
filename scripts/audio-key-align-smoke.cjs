@@ -52,11 +52,12 @@ function assert(ok, message) { if (!ok) throw new Error(message); }
         await button.click();
         await page.waitForFunction(id => {
           const d = KotonohaAudio.getDiagnostics();
-          return d.lastEntryId === id && d.lastPlaybackEvent === 'playing';
+          return d.lastEntryId === id && ['playing','ended','error'].includes(d.lastPlaybackEvent);
         }, entryId, { timeout: 7000 });
         await page.waitForTimeout(80);
         const diagnostics = await page.evaluate(() => KotonohaAudio.getDiagnostics());
-        assert(diagnostics.lastEntryId === entryId, lessonId + ': wrong manifest entry for ' + entryId);
+        assert(diagnostics.lastEntryId === entryId, lessonId + ': wrong manifest entry for ' + entryId + ': ' + JSON.stringify(diagnostics));
+        assert(['playing','ended'].includes(diagnostics.lastPlaybackEvent), lessonId + ': MP3 playback failed for ' + entryId + ': ' + JSON.stringify(diagnostics));
         assert(!String(diagnostics.lastStatus).includes('待补'), lessonId + ': fallback status shown for ' + entryId);
         assert(diagnostics.fallbackCount === before, lessonId + ': fallback triggered for ' + entryId);
         assert(diagnostics.lastSrc && diagnostics.lastSrc.startsWith('audio/lesson' + lessonId.slice(-2) + '/'), lessonId + ': wrong MP3 path for ' + entryId + ': ' + diagnostics.lastSrc);
