@@ -14,7 +14,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: kotonoha-industry-audio-v5-${{ github.ref }}
+  group: kotonoha-industry-audio-v6-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -41,8 +41,10 @@ jobs:
       - name: Install bundled FFmpeg without system package mirrors
         run: |
           npm install --no-save --package-lock=false ffmpeg-static
-          echo "$(node -e "const path=require('path');process.stdout.write(path.dirname(require('ffmpeg-static')));")" >> "$GITHUB_PATH"
-          ffmpeg -version | head -n 1
+          FFMPEG_BIN="$(node -p "require('ffmpeg-static')")"
+          test -x "$FFMPEG_BIN"
+          echo "$(dirname "$FFMPEG_BIN")" >> "$GITHUB_PATH"
+          "$FFMPEG_BIN" -version | head -n 1
 
       - name: Freeze all 389 pre-existing MP3 files
         run: |
