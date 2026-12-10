@@ -309,7 +309,7 @@ async function visitPracticeSection(page, name) {
       synth.speak = original;
     });
     const deviceSpeechCalls = await page.evaluate(() => window.__kotonohaDeviceSpeechCalls || 0);
-    assert(deviceSpeechCalls === 0, 'Missing standard audio unexpectedly invoked device speech synthesis');
+    assert(deviceSpeechCalls === 1, 'Missing standard audio did not invoke the Japanese TTS fallback');
 
     const visibleText = await page.locator('body').innerText();
     for (const forbidden of ['标准音频素材待补', '该条标准音频尚未登记', '已使用设备语音兜底']) {
