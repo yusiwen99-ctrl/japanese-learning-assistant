@@ -1,0 +1,52 @@
+{
+  "sourceId": "free_culture",
+  "title": "自由・文化美食",
+  "subtitle": "日本の文化、食べ物、街歩き",
+  "audioDirectory": "audio/",
+  "articles": [
+    {
+      "id": "free-01",
+      "number": "01",
+      "title": "JR東京駅・車内アナウンス",
+      "subtitle": "東京駅到着前の車内放送",
+      "scene": "JR列车即将到达东京站，车内广播提醒乘客换乘与注意站台间隙。",
+      "sentences": [
+        {
+          "jp": "まもなく、東京、東京です。",
+          "kana": "まもなく、とうきょう、とうきょうです。",
+          "romaji": "Mamonaku, Tōkyō, Tōkyō desu.",
+          "zh": "前方即将到达东京站。",
+          "audioId": "reading01_1"
+        },
+        {
+          "jp": "お出口は右側です。開くドアにご注意ください。",
+          "kana": "おでぐちはみぎがわです。ひらくどあにごちゅういください。",
+          "romaji": "O-deguchi wa migigawa desu. Hiraku doa ni go-chūi kudasai.",
+          "zh": "出口在右侧，请小心车门开启。",
+          "audioId": "reading01_2"
+        },
+        {
+          "jp": "新幹線、京浜東北線、中央線と、地下鉄丸ノ内線はお乗り換えです。",
+          "kana": "しんかんせん、けいひんとうほくせん、ちゅうおうせんと、ちかてつまるのうちせんはおのりかえです。",
+          "romaji": "Shinkansen, Keihin-Tōhoku-sen, Chūō-sen to, Chikatetsu Marunouchi-sen wa o-norikae desu.",
+          "zh": "换乘新干线、京滨东北线、中央线以及地铁丸之内线的乘客请在此站下车。",
+          "audioId": "reading01_3"
+        },
+        {
+          "jp": "電車とホームの間が広く空いているところがありますので、足元にご注意ください。",
+          "kana": "でんしゃとほーむのあいだがひろくあいているところがありますので、あしもとにごちゅういください。",
+          "romaji": "Densha to hōmu no aida ga hiroku aite iru tokoro ga arimasu node, ashimoto ni go-chūi kudasai.",
+          "zh": "列车与站台之间部分区域空隙较大，下车时请注意脚下。",
+          "audioId": "reading01_4"
+        },
+        {
+          "jp": "本日も、JR東日本をご利用くださいまして、ありがとうございました。",
+          "kana": "ほんじつも、じぇいあーるひがしにほんをごりようくださいまして、ありがとうございました。",
+          "romaji": "Honjitsu mo, Jei-Āru Higashi-Nihon o go-riyō kudasaimashite, arigatō gozaimashita.",
+          "zh": "感谢您今天乘坐 JR 东日本列车。",
+          "audioId": "reading01_5"
+        }
+      ]
+    }
+  ]
+}

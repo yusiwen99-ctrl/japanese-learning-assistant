@@ -1,0 +1,94 @@
+name: Generate Chapter 1 multi-role VOICEVOX audio
+
+on:
+  push:
+    branches: [feat/chapter1-story-architecture]
+    paths:
+      - 'audio-manifest.json'
+      - 'scripts/generate-lesson-audio.cjs'
+      - '.github/workflows/generate-chapter1-audio.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'audio-manifest.json'
+      - 'scripts/generate-lesson-audio.cjs'
+      - '.github/workflows/generate-chapter1-audio.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kotonoha-chapter1-audio-${{ github.head_ref || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  generate-chapter1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      voicevox:
+        image: voicevox/voicevox_engine:cpu-ubuntu20.04-latest
+        ports: ["50021:50021"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Protect core learning services
+        run: |
+          git fetch origin main
+          git diff --exit-code origin/main -- assets/timer.js assets/storage.js assets/backup.js
+      - name: Validate generator and wait for VOICEVOX
+        run: |
+          node --check scripts/generate-lesson-audio.cjs
+          for attempt in $(seq 1 90); do
+            if curl --silent --fail http://127.0.0.1:50021/version >/dev/null; then exit 0; fi
+            sleep 5
+          done
+          exit 1
+      - name: Generate all 21 multi-role Chapter 1 tracks
+        env:
+          VOICEVOX_URL: http://127.0.0.1:50021
+          VOICEVOX_PRIMARY_ID: "16"
+          VOICEVOX_FALLBACK_ID: "2"
+          TARGET_AUDIO_IDS: "ch1_01_s1,ch1_01_s2,ch1_01_s3,ch1_01_s4,ch1_01_q,ch1_01_a,ch1_01_b,ch1_02_s1,ch1_02_s2,ch1_02_s3,ch1_02_s4,ch1_02_q,ch1_02_a,ch1_02_b,ch1_03_s1,ch1_03_s2,ch1_03_s3,ch1_03_s4,ch1_03_q,ch1_03_a,ch1_03_b"
+          EXPECTED_AUDIO_COUNT: "21"
+        run: node scripts/generate-lesson-audio.cjs
+      - name: Verify complete audio inventory and 0.8x playback
+        env:
+          REQUIRE_READING_AUDIO: '1'
+          REQUIRE_CHAPTER1_AUDIO: '1'
+        run: node scripts/audio-smoke.cjs
+      - name: Validate Chapter 1 files
+        run: |
+          test "$(find audio/ch1 -maxdepth 1 -type f -name '*.mp3' | wc -l | tr -d ' ')" = "21"
+          find audio/ch1 -maxdepth 1 -type f -name '*.mp3' -size +1000c
+      - name: Commit only Chapter 1 audio
+        run: |
+          git add audio/ch1
+          count="$(git diff --cached --name-only | awk 'END {print NR}')"
+          if [ "$count" -eq 0 ]; then
+            test "$(find audio/ch1 -maxdepth 1 -type f -name '*.mp3' | wc -l | tr -d ' ')" = "21"
+            echo "All 21 Chapter 1 tracks are already committed."
+            exit 0
+          fi
+          test "$count" = "21"
+          git diff --cached --quiet -- assets/timer.js assets/storage.js assets/backup.js
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+users.noreply.github.com'
+          git commit -m 'audio(chapter1): add 21 multi-role VOICEVOX tracks'
+          BRANCH='${{ github.head_ref || github.ref_name }}'
+          git fetch origin "$BRANCH"
+          git rebase "origin/$BRANCH"
+          git push origin "HEAD:$BRANCH"
