@@ -253,6 +253,19 @@ async function visitPracticeSection(page, name) {
     }
     await visitSection(page, 'home');
     assert(await page.locator('#home .home-main-card').count() === 4, 'Home must show exactly four full-width main cards');
+    const homeCapsules = await page.evaluate(() => {
+      const buttons = [...document.querySelectorAll('#home .home-main-card .btn'), document.querySelector('#toggleTimer')];
+      return buttons.map(button => { const style=getComputedStyle(button),rect=button.getBoundingClientRect(); return {text:button.textContent.trim(),width:rect.width,height:rect.height,whiteSpace:style.whiteSpace,flexShrink:style.flexShrink,display:style.display,borderRadius:style.borderRadius}; });
+    });
+    assert(homeCapsules.length === 5 && homeCapsules.every(button => button.width === 120 && button.height === 42 && button.whiteSpace === 'nowrap' && button.flexShrink === '0' && button.display === 'inline-flex' && button.borderRadius === '999px'),
+      'All five home/timer capsule buttons must have identical 120x42 single-line geometry: ' + JSON.stringify(homeCapsules));
+    const timerButton = page.locator('#toggleTimer');
+    assert(await timerButton.innerText() === 'タイマー開始', 'Timer initial state must be Japanese タイマー開始');
+    await timerButton.click();
+    assert(await timerButton.innerText() === 'タイマー終了', 'Timer active state must be Japanese タイマー終了');
+    await timerButton.click();
+    assert(await timerButton.innerText() === 'タイマー開始', 'Timer stopped state must reset to Japanese タイマー開始');
+
     const homeBrandMetrics = await page.locator('.home-brand-card').evaluate(node => { const rect=node.getBoundingClientRect(), parent=node.closest('section'); return {display:getComputedStyle(node).display,visibility:getComputedStyle(node).visibility,opacity:getComputedStyle(node).opacity,width:rect.width,height:rect.height,parentClass:parent?.className,parentDisplay:parent?getComputedStyle(parent).display:'',parentHeight:parent?.getBoundingClientRect().height}; });
     assert(homeBrandMetrics.width > 0 && homeBrandMetrics.height > 0 && homeBrandMetrics.visibility !== 'hidden', 'Home brand card is not visibly rendered: ' + JSON.stringify(homeBrandMetrics));
     const currentResumeTitle = await page.locator('#homeResumeTitle').textContent();
@@ -267,7 +280,7 @@ async function visitPracticeSection(page, name) {
     await page.locator('.home-brand-card').click();
     await page.locator('#modal').waitFor({ state: 'visible' });
     assert(await page.locator('#modalTitle').innerText() === '学习分类', 'Brand card did not open the category menu');
-    assert(await page.locator('#modal .home-category-option').count() === 6, 'Category menu should expose six content categories');
+    assert(await page.locator('#modal .home-category-option').count() === 6, 'Category menu should expose six content categories');\n    assert(await page.locator('#modal .home-category-option .menu-icon').count() === 6, 'Each category card must have a clear icon');\n    assert(await page.locator('#modal .home-category-option strong').first().evaluate(node => getComputedStyle(node).fontSize) === '20px', 'Category menu titles must use 20px bold typography');
     await page.locator('#modal button', { hasText: '关闭' }).click();
     await page.locator('#modal').waitFor({ state: 'hidden' });
     await visitSection(page, 'courses');
@@ -285,6 +298,10 @@ async function visitPracticeSection(page, name) {
     await page.locator('#modal').waitFor({ state: 'hidden' });
     await visitSection(page, 'progress');
     assert(await page.locator('#progress .profile-group').count() === 2, 'My page should contain progress/review and data-management groups');
+    assert(await page.locator('#progress .profile-title').innerText() === 'マイページ', 'My page main title must be pure Japanese');
+    assert(await page.locator('#progress .profile-subtitle').innerText() === '学習記録・復習・データ管理', 'My page subtitle must appear as a separate line');
+    assert(await page.locator('#progress .section').count() === 0 && !(await page.locator('#progress').innerText()).includes('｜我的'), 'My page must not retain the old mixed-language heading');
+
     assert(await page.locator('#progress [data-action="review"]').count() === 1, 'My page must contain one review-focus entry');
     assert(await page.locator('#progress [data-action="course-records"]').count() === 1, 'My page must contain one course-practice-record entry');
     await visitSection(page, 'progress');
@@ -357,6 +374,14 @@ async function visitPracticeSection(page, name) {
     await page.locator('#modal').waitFor({ state: 'hidden' });
     await visitSection(page, 'industry');
     await assertSpeakerSvgButtons(page, 'button[onclick*="speak("]', 'Food-industry playback buttons');
+    assert(await page.locator('#industryWordList .word').count() >= 50, 'Industry vocabulary list must render the complete 50-word set');
+    const firstIndustryAudio=page.locator('#industryWordList .word button').first();
+    await firstIndustryAudio.click();
+    await page.waitForFunction(() => ['playing','ended'].includes(window.KotonohaAudio.getDiagnostics().lastPlaybackEvent));
+    const industryPlayback=await page.evaluate(() => window.KotonohaAudio.getDiagnostics());
+    assert(industryPlayback.lastEntryId === 'v161' && industryPlayback.lastSrc.includes('/audio/industry/word_v161.mp3'),
+      'Food-industry vocabulary must play its own manifest MP3: ' + JSON.stringify(industryPlayback));
+
     await visitSection(page, 'vocab');
     await assertSpeakerSvgButtons(page, '#wordList .word button', 'Vocabulary playback buttons');
     await visitPracticeSection(page, 'grammar');
@@ -406,6 +431,13 @@ async function visitPracticeSection(page, name) {
 
     await visitSection(page, 'vocab');
     assert(await page.locator('#wordList .word').count() > 0, 'Vocabulary list did not render');
+    await page.locator('#wordList .word .jp').first().click();
+    await page.locator('#modal .word-example-card').waitFor({state:'visible'});
+    assert(await page.locator('#modal .word-example-jp').innerText() === '私は学生です。', 'The 私 word detail must show its concise canonical example');
+    assert(await page.locator('#modal .detailgrid').innerText().includes('アクセント核'), 'Word details must expose the Tokyo pitch-accent field, leaving unverified values blank');
+    await page.locator('#modal button', {hasText:'关闭'}).click();
+    await page.locator('#modal').waitFor({state:'hidden'});
+
     await page.locator('#search').fill('日本語');
     assert(await page.locator('#wordList .word').count() > 0, 'Vocabulary search returned no matching entries');
     await page.locator('#flashcardFlip').click();
@@ -1491,7 +1523,7 @@ async function visitPracticeSection(page, name) {
       const button = document.querySelector('#toggleTimer');
       return saved.timer?.active === true && saved.timer?.startedAt !== null &&
         Array.isArray(saved.sessions) && saved.sessions.length === 0 &&
-        button?.textContent === '结束学习';
+        button?.textContent === 'タイマー終了';
     });
     const activeTimerAfterReload = await timerRecoveryPage.evaluate(() => JSON.parse(localStorage.getItem('jpStudyApp_v1')));
     assert(activeTimerAfterReload.timer.active === true && activeTimerAfterReload.timer.startedAt <= Date.now() - 60000,
