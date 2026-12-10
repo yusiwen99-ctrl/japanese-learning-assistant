@@ -14,7 +14,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: kotonoha-industry-audio-v6-${{ github.ref }}
+  group: kotonoha-industry-audio-v7-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -40,11 +40,14 @@ jobs:
 
       - name: Install bundled FFmpeg without system package mirrors
         run: |
-          npm install --no-save --package-lock=false ffmpeg-static
+          npm install --no-save --package-lock=false ffmpeg-static playwright
           FFMPEG_BIN="$(node -p "require('ffmpeg-static')")"
           test -x "$FFMPEG_BIN"
           echo "$(dirname "$FFMPEG_BIN")" >> "$GITHUB_PATH"
           "$FFMPEG_BIN" -version | head -n 1
+
+      - name: Install Chromium for audio HTTP and playback smoke
+        run: npx playwright install --with-deps chromium
 
       - name: Freeze all 389 pre-existing MP3 files
         run: |
