@@ -57,8 +57,8 @@ async function visitSection(page, name) {
     await page.locator(`.tabs button[data-page="${name}"]`).click();
   } else {
     await page.locator('.tabs button[data-page="home"]').click();
-    if (name === 'industry') await page.locator('.tile', { hasText: '食品制造业' }).click();
-    else if (name === 'backup') await page.locator('.tile', { hasText: '数据中心' }).click();
+    if (name === 'industry') await page.locator('.tile', { hasText: '食品製造業' }).click();
+    else if (name === 'backup') await page.locator('.tile', { hasText: 'データセンター' }).click();
     else if (name === 'review') await page.locator('#home [data-home-action="review"]').click();
     else throw new Error('Unknown smoke-test section: ' + name);
   }
