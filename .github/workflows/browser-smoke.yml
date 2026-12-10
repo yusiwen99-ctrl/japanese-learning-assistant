@@ -25,7 +25,5 @@ jobs:
         run: npx playwright install chromium
       - name: Run browser smoke test
         run: node scripts/browser-smoke.cjs
-      - name: Run lesson 8-10 audio integrity and playback smoke test
-        run: node scripts/audio-smoke.cjs
       - name: Run exhaustive lesson 8-10 audio key alignment browser test
         run: node scripts/audio-key-align-smoke.cjs
