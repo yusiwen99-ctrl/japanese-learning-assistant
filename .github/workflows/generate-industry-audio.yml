@@ -14,7 +14,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: kotonoha-industry-audio-v2-${{ github.ref }}
+  group: kotonoha-industry-audio-v3-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -33,11 +33,11 @@ jobs:
           ref: ${{ github.ref }}
           fetch-depth: 0
 
-      - name: Install Node.js and verify FFmpeg
+      - name: Install Node.js and FFmpeg
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: command -v ffmpeg && ffmpeg -version | head -n 1
+      - run: sudo apt-get install -y ffmpeg
 
       - name: Freeze all 389 pre-existing MP3 files
         run: |
