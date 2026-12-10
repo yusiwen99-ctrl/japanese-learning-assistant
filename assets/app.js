@@ -572,7 +572,8 @@ let speakToken=0;function speakFallback(t){
  // iOS/移动浏览器在 cancel 后立即 speak 偶有截断，稍作间隔并阻止旧请求启动。
  window.setTimeout(()=>{if(token===speakToken)synth.speak(utter)},140);
 }
-function speakEntry(id,t){const fallback=()=>speakFallback(t);if(window.KotonohaAudio&&window.KotonohaAudio.playEntry(String(id),fallback))return;fallback();}\nfunction speak(t){const fallback=()=>speakFallback(t);if(window.KotonohaAudio&&window.KotonohaAudio.playText(String(t),fallback))return;fallback();}
+function speakEntry(id,t){const fallback=()=>speakFallback(t);if(window.KotonohaAudio&&window.KotonohaAudio.playEntry(String(id),fallback))return;fallback();}
+function speak(t){const fallback=()=>speakFallback(t);if(window.KotonohaAudio&&window.KotonohaAudio.playText(String(t),fallback))return;fallback();}
 function playVerbDictionaryAudio(text){const fallback=()=>speakFallback(text);if(window.KotonohaAudio&&window.KotonohaAudio.playDictionary(String(text),fallback))return;fallback();}
 
 
