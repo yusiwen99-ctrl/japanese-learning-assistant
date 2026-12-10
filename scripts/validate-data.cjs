@@ -50,7 +50,7 @@ assert(['交通・移動','日常生活','職場・ビジネス','JR東京駅・
 assert(['reading01_1','reading01_2','reading01_3','reading01_4','reading01_5'].every(id=>audioManifest.entries[id]), 'Five JR Tokyo VOICEVOX manifest entries are missing');
 assert(readingJs.includes("PREF_KEY='kotonoha.shortReading.display.v1'") && readingJs.includes('jp:true,zh:true,kana:false,romaji:false'), 'Short-reading display preferences or defaults are missing');
 assert(audioJs.includes('rate===0.8?0.8') && audioJs.includes('data-audio-rate="0.8"'), 'Shared audio engine must support 0.8x playback');
-assert(!/[\\p{Extended_Pictographic}]/u.test(markup+appJs), 'Emoji glyphs must not appear in homepage or application interface source');
+assert(!/[\p{Extended_Pictographic}]/u.test(markup+appJs), 'Emoji glyphs must not appear in homepage or application interface source');
 assert(vocabulary.length === 231, 'The core vocabulary set must contain 231 entries');
 assert(vocabulary.every(word => typeof word.accent === 'string' && typeof word.example === 'string' && typeof word.exampleZh === 'string'), 'All 231 vocabulary entries must carry explicit accent/example fields');
 assert(vocabulary.every(word => !word.accent || ['⓪','①','②','③'].includes(word.accent)), 'Only verified Tokyo accent nucleus markers ⓪①②③ may be stored');
