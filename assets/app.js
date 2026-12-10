@@ -87,6 +87,7 @@ function go(page){
   sections.forEach(section=>section.classList.toggle('hide',section.id!==page));
  }
  activePage=page;
+ if(previousPage!==page)window.scrollTo(0,0);
  document.querySelectorAll('.tabs button').forEach(button=>button.classList.toggle('active',button.dataset.page===page||(button.dataset.page==='practice'&&['listening','shadowing','vocab','grammar','exam'].includes(page))));document.querySelectorAll('.practice-switcher button').forEach(button=>button.classList.toggle('active',button.dataset.practicePage===page));
  if(page==='vocab'){renderWords();renderFlashcard();}
  if(page==='kana'&&window.KotonohaKana)window.KotonohaKana.render();
