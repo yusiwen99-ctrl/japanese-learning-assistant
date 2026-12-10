@@ -914,7 +914,8 @@ async function visitPracticeSection(page, name) {
     restorePage.on('pageerror', error => pageErrors.push(error.message));
     await restorePage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
     await restorePage.locator('.tabs button[data-page="home"]').click();
-    await restorePage.locator('.tile', { hasText: 'データセンター' }).click();
+    await restorePage.locator('.tabs button[data-page="progress"]').click();
+    await restorePage.locator('.data-center-card').click();
     const importDialogs = [];
     restorePage.on('dialog', async dialog => {
       importDialogs.push(dialog.message());
@@ -1006,7 +1007,8 @@ async function visitPracticeSection(page, name) {
 
     // Return to the backup page before exercising the rejected-import path.
     await restorePage.locator('.tabs button[data-page="home"]').click();
-    await restorePage.locator('.tile', { hasText: 'データセンター' }).click();
+    await restorePage.locator('.tabs button[data-page="progress"]').click();
+    await restorePage.locator('.data-center-card').click();
 
     // Reject an unsafe backup without mutating the already-restored learning state.
     const beforeRejectedImport = await restorePage.evaluate(() => localStorage.getItem('jpStudyApp_v1'));
@@ -1080,7 +1082,8 @@ async function visitPracticeSection(page, name) {
     });
     await cancelPage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
     await cancelPage.locator('.tabs button[data-page="home"]').click();
-    await cancelPage.locator('.tile', { hasText: 'データセンター' }).click();
+    await cancelPage.locator('.tabs button[data-page="progress"]').click();
+    await cancelPage.locator('.data-center-card').click();
     const beforeCancelledImport = await cancelPage.evaluate(() => localStorage.getItem('jpStudyApp_v1'));
     await cancelPage.locator('#importFile').setInputFiles({
       name: 'kotonoha-cancelled-import.json',
@@ -1120,7 +1123,8 @@ async function visitPracticeSection(page, name) {
     });
     await fileReadPage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
     await fileReadPage.locator('.tabs button[data-page="home"]').click();
-    await fileReadPage.locator('.tile', { hasText: 'データセンター' }).click();
+    await fileReadPage.locator('.tabs button[data-page="progress"]').click();
+    await fileReadPage.locator('.data-center-card').click();
     for (const mode of ['error', 'abort']) {
       const beforeFileReadFailure = await fileReadPage.evaluate(() => localStorage.getItem('jpStudyApp_v1'));
       const priorDialogCount = fileReadDialogs.length;
@@ -1151,7 +1155,8 @@ async function visitPracticeSection(page, name) {
     legacyPage.on('pageerror', error => pageErrors.push(error.message));
     await legacyPage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
     await legacyPage.locator('.tabs button[data-page="home"]').click();
-    await legacyPage.locator('.tile', { hasText: 'データセンター' }).click();
+    await legacyPage.locator('.tabs button[data-page="progress"]').click();
+    await legacyPage.locator('.data-center-card').click();
     const legacyDialogs = [];
     legacyPage.on('dialog', async dialog => {
       legacyDialogs.push(dialog.message());
@@ -1204,7 +1209,8 @@ async function visitPracticeSection(page, name) {
       raw: localStorage.getItem('jpStudyApp_v1')
     }));
     await writeFailurePage.locator('.tabs button[data-page="home"]').click();
-    await writeFailurePage.locator('.tile', { hasText: 'データセンター' }).click();
+    await writeFailurePage.locator('.tabs button[data-page="progress"]').click();
+    await writeFailurePage.locator('.data-center-card').click();
     const writeFailureDialogs = [];
     writeFailurePage.on('dialog', async dialog => {
       writeFailureDialogs.push(dialog.message());
@@ -1592,15 +1598,15 @@ async function visitPracticeSection(page, name) {
         };
       };
       return {
-        card: style('.tile'),
+        card: style('.home-training-card'),
         button: style('#home .btn'),
         field: style('#vocab .field'),
         navigation: style('.tabs'),
         notice: style('.notice'),
-        desktopColumns: getComputedStyle(document.querySelector('#home .grid')).gridTemplateColumns.split(' ').length
+        homeCardCount: document.querySelectorAll('#home .home-main-card').length
       };
     });
-    assert(componentVisual.card.radius === '18px' && componentVisual.card.shadow !== 'none',
+    assert(componentVisual.card.radius === '22px' && componentVisual.card.shadow !== 'none',
       'Shared card surface did not adopt the integrated visual system: ' + JSON.stringify(componentVisual));
     assert(componentVisual.button.background === 'rgb(89, 109, 92)',
       'Primary action did not adopt the semantic brand color: ' + JSON.stringify(componentVisual));
@@ -1637,8 +1643,8 @@ async function visitPracticeSection(page, name) {
     });
     assert(mutedContrast.page >= 4.5 && mutedContrast.surface >= 4.5 && mutedContrast.brandSoft >= 4.5,
       'Secondary text color must meet 4.5:1 contrast on key learning surfaces: ' + JSON.stringify(mutedContrast));
-    assert(componentVisual.desktopColumns === 3,
-      'Desktop home dashboard should use the three-column layout: ' + JSON.stringify(componentVisual));
+    assert(componentVisual.homeCardCount === 4,
+      'Home should render exactly four full-width cards: ' + JSON.stringify(componentVisual));
 
     // Correct/incorrect answer states must use the semantic feedback palette.
     const feedbackVisual = await page.evaluate(() => {
@@ -1659,11 +1665,12 @@ async function visitPracticeSection(page, name) {
     assert(feedbackVisual.incorrect.background === 'rgb(250, 236, 231)' && feedbackVisual.incorrect.border === 'rgb(185, 111, 91)',
       'Incorrect-answer feedback did not use the semantic danger palette: ' + JSON.stringify(feedbackVisual));
 
-    // Tablet widths retain two readable home columns; wide desktop may use three.
+    // The redesigned home keeps all four primary cards full-width at tablet sizes.
     await page.setViewportSize({ width: 768, height: 900 });
     await visitSection(page, 'home');
-    const tabletColumns = await page.locator('#home .grid:not(.home-quick-links)').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
-    assert(tabletColumns === 2, `Tablet home layout should retain two columns: ${tabletColumns}`);
+    const tabletCardWidths = await page.locator('#home .home-main-card').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().width));
+    assert(tabletCardWidths.length === 4 && Math.min(...tabletCardWidths) > 700,
+      `Tablet home cards should remain full-width: ${JSON.stringify(tabletCardWidths)}`);
 
     // Desktop checks cover all main pages and utility screens, not just tab destinations.
     await page.setViewportSize({ width: 1024, height: 900 });
@@ -1677,23 +1684,21 @@ async function visitPracticeSection(page, name) {
       assert(desktopMetrics.heading, `Desktop page heading is missing on ${pageName}`);
     }
     await visitSection(page, 'home');
-    const desktopColumns = await page.locator('#home .grid:not(.home-quick-links)').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
-    assert(desktopColumns === 3, `Wide desktop home dashboard should use three columns when content width permits: ${desktopColumns}`);
+    const desktopCardWidths = await page.locator('#home .home-main-card').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().width));
+    assert(desktopCardWidths.length === 4 && Math.min(...desktopCardWidths) > 900,
+      `Desktop home cards should remain full-width: ${JSON.stringify(desktopCardWidths)}`);
 
-    // Check both sides of the 900px breakpoint and ensure three-column cards remain readable.
+    // Full-width home cards remain consistent on either side of the previous dashboard breakpoint.
     await page.setViewportSize({ width: 900, height: 900 });
     await visitSection(page, 'home');
-    const wideTabletMetrics = await page.locator('#home .tile').first().evaluate(node => ({
-      columns: getComputedStyle(document.querySelector('#home .grid')).gridTemplateColumns.split(' ').length,
-      tileWidth: node.getBoundingClientRect().width
-    }));
-    assert(wideTabletMetrics.columns === 3 && wideTabletMetrics.tileWidth >= 260,
-      `Three-column layout at 900px is too compressed: ${JSON.stringify(wideTabletMetrics)}`);
+    const wideTabletMetrics = await page.locator('#home .home-main-card').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().width));
+    assert(wideTabletMetrics.length === 4 && Math.min(...wideTabletMetrics) > 800,
+      `900px home cards should remain full-width: ${JSON.stringify(wideTabletMetrics)}`);
     await page.setViewportSize({ width: 899, height: 900 });
     await visitSection(page, 'home');
-    const narrowDesktopColumns = await page.locator('#home .grid:not(.home-quick-links)').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
-    assert(narrowDesktopColumns === 2,
-      `Layout below 900px should retain two columns: ${narrowDesktopColumns}`);
+    const narrowDesktopWidths = await page.locator('#home .home-main-card').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().width));
+    assert(narrowDesktopWidths.length === 4 && Math.min(...narrowDesktopWidths) > 800,
+      `899px home cards should remain full-width: ${JSON.stringify(narrowDesktopWidths)}`);
 
     // Verify usable touch target dimensions and the modal's actual viewport constraint.
     await page.setViewportSize({ width: 390, height: 844 });
