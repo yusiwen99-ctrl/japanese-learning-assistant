@@ -7,6 +7,7 @@ on:
     paths:
       - 'audio-manifest.json'
       - 'scripts/generate-lesson-audio.cjs'
+      - 'scripts/audio-smoke.cjs'
       - '.github/workflows/generate-reading-audio.yml'
   pull_request:
     branches:
