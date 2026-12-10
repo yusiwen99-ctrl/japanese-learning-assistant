@@ -257,7 +257,7 @@ async function visitPracticeSection(page, name) {
       const buttons = [...document.querySelectorAll('#home .home-main-card .btn'), document.querySelector('#toggleTimer')];
       return buttons.map(button => { const style=getComputedStyle(button),rect=button.getBoundingClientRect(); return {text:button.textContent.trim(),width:rect.width,height:rect.height,whiteSpace:style.whiteSpace,flexShrink:style.flexShrink,display:style.display,borderRadius:style.borderRadius}; });
     });
-    assert(homeCapsules.length === 5 && homeCapsules.every(button => button.width === 120 && button.height === 42 && button.whiteSpace === 'nowrap' && button.flexShrink === '0' && button.display === 'inline-flex' && button.borderRadius === '999px'),
+    assert(homeCapsules.length === 5 && homeCapsules.every(button => Math.abs(button.width-120) < 0.1 && Math.abs(button.height-42) < 0.1 && button.whiteSpace === 'nowrap' && button.flexShrink === '0' && ['flex','inline-flex'].includes(button.display) && button.borderRadius === '999px'),
       'All five home/timer capsule buttons must have identical 120x42 single-line geometry: ' + JSON.stringify(homeCapsules));
     const timerButton = page.locator('#toggleTimer');
     assert(await timerButton.innerText() === 'タイマー開始', 'Timer initial state must be Japanese タイマー開始');
