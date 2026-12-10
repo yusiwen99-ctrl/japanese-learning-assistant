@@ -69,7 +69,7 @@ function assert(ok,msg){if(!ok)throw new Error(msg)}
      await inline.first().click();
      await page.waitForFunction(wanted=>{const d=KotonohaAudio.getDiagnostics();return d.lastEntryId===wanted&&['playing','ended','error'].includes(d.lastPlaybackEvent)},id,{timeout:10000});
      const d=await page.evaluate(()=>KotonohaAudio.getDiagnostics());
-     assert(d.lastSrc===manifest.entries[id].src&&['playing','ended'].includes(d.lastPlaybackEvent)&&d.fallbackCount===beforeInline,'Grammar example audio mismatch/fallback: '+id);
+     assert(actualSrc===manifest.entries[id].src&&['playing','ended'].includes(d.lastPlaybackEvent)&&d.fallbackCount===beforeInline,'Grammar example audio mismatch/fallback: '+id+' (normalized: '+actualSrc+')');
     }
    }
    const after=await page.evaluate(()=>KotonohaAudio.getDiagnostics().fallbackCount);
