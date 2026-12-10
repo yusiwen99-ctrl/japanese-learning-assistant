@@ -147,7 +147,7 @@ async function main() {
     }
     console.log('PLAYBACK CHECK PASSED: 12 representative vocabulary/example/dialogue/listening clips (4 per lesson) decoded and played.');
 
-    await page.evaluate(id => window.KotonohaAudio.playEntry(id), samples[0][0]);
+    await page.evaluate(id => window.KotonohaAudio.playEntry(id), samples[2][0]);
     await page.locator('#audioSpeedControls.is-visible').waitFor({ state: 'visible' });
     await page.locator('#audioSpeedControls [data-audio-rate="1"]').click();
     let rate = await page.evaluate(() => window.KotonohaAudio.getRate());
