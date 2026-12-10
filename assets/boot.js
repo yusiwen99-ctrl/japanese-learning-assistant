@@ -5,6 +5,6 @@
   if(!Array.isArray(words)||!manifest||!manifest.entries)throw new Error('课程数据格式不正确');
   window.KOTONOHA_WORDS=words;
   if(window.KotonohaAudio)window.KotonohaAudio.configure(manifest);
-  const script=document.createElement('script');script.src='./assets/app.js?v=20261211-homelevels3';script.onerror=()=>fail('课程程序加载失败。请检查网络后重新打开页面；学习记录不会因此被清除。');document.body.append(script);
+  const script=document.createElement('script');script.src='./assets/app.js?v=20261211-homelevels4';script.onerror=()=>fail('课程程序加载失败。请检查网络后重新打开页面；学习记录不会因此被清除。');document.body.append(script);
  }).catch(error=>{console.error('言和课程数据加载失败：',error);fail('课程数据暂时无法加载。请检查网络连接后重新打开页面；为保护学习记录，本次没有启动课程程序。');});
 })();
