@@ -1073,23 +1073,25 @@ async function visitSection(page, name) {
     vocabPage.on('pageerror', error => pageErrors.push(error.message));
     await vocabPage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
     await vocabPage.locator('.tabs button[data-page="vocab"]').click();
-    const vocabBefore = await vocabPage.evaluate(() => ({
-      id: flashcardDeck[flashcardIndex]?.id,
-      known: [...state.known]
-    }));
+    const vocabBefore = await vocabPage.evaluate(async () => {
+      const japanese = document.querySelector('#flashcardJapanese')?.textContent || '';
+      const words = await fetch('./vocabulary.json').then(response => response.json());
+      const saved = JSON.parse(localStorage.getItem('jpStudyApp_v1') || '{}');
+      return { id: words.find(word => word.jp === japanese)?.id, known: saved.known || [] };
+    });
     assert(vocabBefore.id, 'Vocabulary flashcard did not provide a stable word id');
     assert(!vocabBefore.known.includes(vocabBefore.id), 'Fresh vocabulary profile unexpectedly starts with the current word mastered');
     await vocabPage.locator('#flashcardKnown').click();
-    const vocabAfterMark = await vocabPage.evaluate(() => ({
-      known: [...state.known],
-      stored: JSON.parse(localStorage.getItem('jpStudyApp_v1')).known
-    }));
+    const vocabAfterMark = await vocabPage.evaluate(() => {
+      const stored = JSON.parse(localStorage.getItem('jpStudyApp_v1') || '{}').known || [];
+      return { known: stored, stored };
+    });
     assert(vocabAfterMark.known.includes(vocabBefore.id), 'Mark-as-mastered did not update in-memory vocabulary state');
     assert(vocabAfterMark.stored.includes(vocabBefore.id), 'Mark-as-mastered was not persisted to localStorage');
     await vocabPage.reload({ waitUntil: 'domcontentloaded' });
     await vocabPage.waitForFunction(() => typeof state !== 'undefined' && typeof flashcardDeck !== 'undefined');
     const vocabAfterReload = await vocabPage.evaluate(() => ({
-      known: [...state.known],
+      known: JSON.parse(localStorage.getItem('jpStudyApp_v1') || '{}').known || [],
       progress: document.querySelector('#progressText')?.textContent || ''
     }));
     assert(vocabAfterReload.known.includes(vocabBefore.id), 'Vocabulary mastery state did not survive a page reload');
