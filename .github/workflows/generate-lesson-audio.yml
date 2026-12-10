@@ -73,7 +73,7 @@ jobs:
           VOICEVOX_PRIMARY_ID: "16"
           VOICEVOX_FALLBACK_ID: "2"
           TARGET_LESSONS: 基础假名
-                    # Regenerate every foundation kana asset in the manifest.
+          # Regenerate every foundation kana asset in the manifest.
           FORCE_AUDIO: '1'
         run: node scripts/generate-lesson-audio.cjs
 

@@ -23,7 +23,8 @@
    });
    card.append(grid);host.append(card);
   });
-  if(global.KotonohaAudio&&typeof global.KotonohaAudio.preloadKana==='function')global.KotonohaAudio.preloadKana();\n  const note=document.createElement('p');note.className='sub';note.textContent='促音「っ」和长音「ー」不单独发音，需放在单词中练习。';host.append(note);
+  if(global.KotonohaAudio&&typeof global.KotonohaAudio.preloadKana==='function')global.KotonohaAudio.preloadKana();
+  const note=document.createElement('p');note.className='sub';note.textContent='促音「っ」和长音「ー」不单独发音，需放在单词中练习。';host.append(note);
  }
  global.KotonohaKana=Object.freeze({render});
 })(window);
