@@ -5,10 +5,7 @@ on:
     branches:
       - feat/m1-lessons-8-13
     paths:
-      - 'scripts/generate-lesson-audio.cjs'
       - 'audio-manifest.json'
-      - 'docs/M1_B_LESSONS_08_10_AUDIO_MASTER.json'
-      - '.github/workflows/generate-lesson-audio.yml'
   workflow_dispatch:
 
 permissions:
@@ -47,6 +44,8 @@ jobs:
           docker logs voicevox
           exit 1
       - name: Generate and verify 93 MP3 files
+        env:
+          FORCE_AUDIO_IDS: dialogue_n5_l10_01
         run: node scripts/generate-lesson-audio.cjs
       - name: Commit generated audio to development branch
         run: |
