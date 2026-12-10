@@ -44,7 +44,7 @@ assert(runtimeSources.every(source => hiddenAudioPrompts.every(prompt => !source
 assert(!(markup + appJs).includes(String.fromCodePoint(0x1f50a)), 'A legacy speaker emoji remains in a rendered source');
 assert((markup + appJs).includes('class="speaker-icon"'), 'Unified SVG speaker controls are missing');
 assert(markup.includes('data-action="review"') && markup.includes('data-action="course-records"') && markup.includes('class="tile data-center-card"'), 'My-page review, course-record, or data-management entries are missing');
-assert(['home-brand-card','home-resume-card','home-reading-card','home-industry-card'].every(name=>markup.includes(name)), 'The four full-width homepage cards are incomplete');
+assert(['home-brand-card','home-resume-card','home-vocab-card','home-industry-card'].every(name=>markup.includes(name)) && !markup.includes('home-reading-card') && markup.includes('単語トレーニング'), 'The restored four full-width homepage cards are incomplete');
 assert(markup.includes('id="shortReading"') && markup.includes('id="readingDetail"') && markup.includes('short-reading.css'), 'Short-reading list, detail route, or stylesheet is missing');
 assert(['交通・移動','日常生活','職場・ビジネス','JR東京駅・車内アナウンス','職場での会話'].every(value=>readingJs.includes(value)), 'Short-reading categories or article entries are incomplete');
 assert(['reading01_1','reading01_2','reading01_3','reading01_4','reading01_5'].every(id=>audioManifest.entries[id]), 'Five JR Tokyo VOICEVOX manifest entries are missing');
