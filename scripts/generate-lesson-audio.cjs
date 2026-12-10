@@ -64,7 +64,8 @@ function makeMp3(wavs, output) {
 async function main() {
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'audio-manifest.json'), 'utf8'));
   const selected = Object.entries(manifest.entries || {}).filter(([, e]) => TARGET.has(e.lesson));
-  const expectedCount = [...TARGET].reduce((sum, lesson) => sum + ({'第8课':24,'第9课':41,'第10课':31}[lesson] || 0), 0);
+  const expectedCounts = {'第8课':24,'第9课':41,'第10课':31,'基础假名':104};
+  const expectedCount = [...TARGET].reduce((sum, lesson) => sum + (expectedCounts[lesson] || 0), 0);
   if (!expectedCount || selected.length !== expectedCount) throw new Error('Expected ' + expectedCount + ' selected entries, found ' + selected.length);
   fs.mkdirSync(TMP, { recursive: true });
   const speakers = await json(new URL('/speakers', ENGINE));
@@ -74,7 +75,9 @@ async function main() {
   const forceIds = new Set(String(process.env.FORCE_AUDIO_IDS || '').split(',').map(x => x.trim()).filter(Boolean));
   let generated = 0, skipped = 0;
   for (const [id, entry] of selected) {
-    if (!entry.src || !(entry.src.startsWith('audio/lesson08/') || entry.src.startsWith('audio/lesson09/') || entry.src.startsWith('audio/lesson10/')) || entry.src.includes('..')) throw new Error('Unsafe audio path for ' + id);
+    const allowedPath = entry.lesson === '基础假名' ? /^audio\/kana\/kana_[a-z0-9_]+\.mp3$/ : /^audio\/lesson(08|09|10)\/.+\.mp3$/;
+    if (!entry.src || !allowedPath.test(entry.src) || entry.src.includes('..')) throw new Error('Unsafe audio path for ' + id);
+    if (entry.lesson === '基础假名' && !id.startsWith('kana_')) throw new Error('Unexpected kana audio ID: ' + id);
     const output = path.join(ROOT, entry.src);
     fs.mkdirSync(path.dirname(output), { recursive: true });
     if (fs.existsSync(output) && fs.statSync(output).size > 1000 && process.env.FORCE_AUDIO !== '1' && !forceIds.has(id)) { skipped++; continue; }
@@ -94,7 +97,7 @@ async function main() {
     const size = fs.statSync(output).size;
     if (size < 1000) throw new Error('Generated MP3 too small for ' + id);
     generated++;
-    console.log('[' + (generated + skipped) + '/93] ' + id + ' -> ' + entry.src + ' (' + size + ' bytes)');
+    console.log('[' + (generated + skipped) + '/' + selected.length + '] ' + id + ' -> ' + entry.src + ' (' + size + ' bytes)');
   }
   fs.rmSync(TMP, { recursive: true, force: true });
   console.log('BATCH COMPLETE generated=' + generated + ' skipped=' + skipped + ' total=' + selected.length);
