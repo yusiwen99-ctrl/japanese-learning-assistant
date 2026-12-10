@@ -159,6 +159,28 @@ async function main() {
         'Audio playback failed for ' + id + ': ' + JSON.stringify(result));
     }
     console.log('PLAYBACK CHECK PASSED: 12 representative vocabulary/example/dialogue/listening clips (4 per lesson) decoded and played.');
+    const readingEntries = entries.filter(([id]) => /^reading01_[1-5]$/.test(id));
+    assert(readingEntries.length === 5, 'Expected five JR Tokyo reading audio entries');
+    for (const [id, entry] of readingEntries) {
+      const result = await page.evaluate(async src => {
+        const audio = new Audio(src);
+        audio.preload = 'auto';
+        const loaded = await new Promise((resolve, reject) => {
+          const timeout = setTimeout(() => reject(new Error('Reading audio load timeout: ' + src)), 10000);
+          audio.addEventListener('loadedmetadata', () => { clearTimeout(timeout); resolve(true); }, { once: true });
+          audio.addEventListener('error', () => { clearTimeout(timeout); reject(new Error('Reading audio decode error: ' + src)); }, { once: true });
+          audio.load();
+        });
+        audio.playbackRate = 0.8;
+        await audio.play();
+        await new Promise(resolve => setTimeout(resolve, 180));
+        const result = {loaded,duration:audio.duration,rate:audio.playbackRate,playing:!audio.paused&&!audio.error};
+        audio.pause();audio.removeAttribute('src');audio.load();return result;
+      }, '/' + entry.src);
+      assert(result.loaded && result.duration > 0 && result.rate === 0.8 && result.playing, 'JR Tokyo reading VOICEVOX playback failed for ' + id + ': ' + JSON.stringify(result));
+    }
+    console.log('READING AUDIO CHECK PASSED: all five JR Tokyo VOICEVOX clips decoded and played at 0.8x.');
+
 
     await page.evaluate(id => window.KotonohaAudio.playEntry(id), samples[2][0]);
     await page.locator('#audioSpeedControls.is-visible').waitFor({ state: 'visible' });
