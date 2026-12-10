@@ -44,6 +44,11 @@ jobs:
           done
           echo "VOICEVOX engine did not become ready"
           exit 1
+      - name: Verify protected M0 core files are unchanged
+        run: |
+          test "$(sha256sum assets/timer.js | cut -d' ' -f1)" = "730263bcef60e1c45f3bd9d49fdd263e5d9c6fb9"
+          test "$(sha256sum assets/storage.js | cut -d' ' -f1)" = "241d3714c4cbdc9d95fbd2ad74835fad887f2db4"
+          test "$(sha256sum assets/backup.js | cut -d' ' -f1)" = "d422c8f85c360b8ee6285a26c1b98936270f55ac"
       - name: Record original lesson 10 peak levels
         run: node scripts/audio-peak-audit.cjs --lesson=10 --report-only
       - name: Regenerate lesson 9 and 10 with VOICEVOX
