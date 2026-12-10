@@ -46,6 +46,7 @@ function assert(condition, message) {
 }
 
 async function visitSection(page, name) {
+  await page.waitForFunction(() => typeof window.go === 'function');
   if (['listening', 'shadowing', 'vocab', 'grammar', 'exam'].includes(name)) {
     await visitPracticeSection(page, name);
     return;
@@ -56,6 +57,7 @@ async function visitSection(page, name) {
   await page.waitForTimeout(260);
 }
 async function visitPracticeSection(page, name) {
+  await page.waitForFunction(() => typeof window.go === 'function');
   await page.locator('.tabs button[data-page="practice"]').click();
   await page.locator('#listening').waitFor({ state: 'visible' });
   await page.waitForTimeout(180);
