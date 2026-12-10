@@ -62,3 +62,7 @@
 .reading-choice-kana{font-family:var(--font-japanese);font-size:13px;color:#58685A}
 .reading-choice-romaji{font-family:Georgia,serif;font-size:13px;color:#706D65}
 .reading-choice-zh{font-size:14px;color:#51483F}
+
+/* Preserve the approved floating iOS Liquid Glass dock from the previous release. */
+.app{padding-bottom:100px!important}
+.tabs{left:16px!important;right:16px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;border:1px solid rgba(255,255,255,.78)!important;border-radius:999px!important;background:rgba(255,255,255,.58)!important;padding:8px 8px!important;min-height:64px;align-items:center;box-shadow:0 10px 30px rgba(31,41,34,.12),inset 0 1px 0 rgba(255,255,255,.92)!important;backdrop-filter:blur(22px) saturate(180%)!important;-webkit-backdrop-filter:blur(22px) saturate(180%)!important}
