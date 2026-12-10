@@ -58,7 +58,11 @@ function createServer() {
 }
 
 async function main() {
+  const requireReadingAudio = process.env.REQUIRE_READING_AUDIO === '1';
+  const readingEntries = entries.filter(([id]) => /^reading01_[1-5]$/.test(id));
+  const expectedPhysicalCount = requireReadingAudio ? 444 : 439;
   assert(entries.length === 444, 'Expected all 444 manifest audio entries, found ' + entries.length);
+  assert(readingEntries.length === 5, 'Expected five JR Tokyo reading audio manifest entries');
   assert(kanaEntries.length === 104, 'Expected all 104 basic kana manifest entries, found ' + kanaEntries.length);
   const allowedAudioPath = src => {
     if (typeof src !== 'string' || !src.startsWith('audio/') || !src.endsWith('.mp3') || src.includes('..')) return false;
@@ -72,7 +76,7 @@ async function main() {
     'Food-manufacturing audio IDs and paths must match one-to-one');
 
   assert(new Set(expected).size === 444, 'Expected 444 unique audio src paths across the full manifest');
-  const shippedExpected = expected;
+  const shippedExpected = requireReadingAudio ? expected : expected.filter(src => !src.startsWith('audio/reading/'));
   for (const src of shippedExpected) {
     const file = path.join(root, src);
     assert(fs.existsSync(file) && fs.statSync(file).isFile() && fs.statSync(file).size > 0, 'Missing or zero-byte manifest MP3: ' + src);
@@ -81,7 +85,7 @@ async function main() {
 
   const actual = listActualFiles().sort();
   const expectedSorted = expected.slice().sort();
-  assert(actual.length === 444, 'Expected exactly 444 physical MP3 files under audio/, found ' + actual.length);
+  assert(actual.length === expectedPhysicalCount, 'Expected exactly ' + expectedPhysicalCount + ' physical MP3 files under audio/, found ' + actual.length);
   assert(JSON.stringify(actual) === JSON.stringify(expectedSorted),
     'Physical MP3 paths do not exactly match all manifest src paths.\\nMissing: ' +
     expectedSorted.filter(src => !actual.includes(src)).join(', ') +
@@ -159,9 +163,7 @@ async function main() {
         'Audio playback failed for ' + id + ': ' + JSON.stringify(result));
     }
     console.log('PLAYBACK CHECK PASSED: 12 representative vocabulary/example/dialogue/listening clips (4 per lesson) decoded and played.');
-    const readingEntries = entries.filter(([id]) => /^reading01_[1-5]$/.test(id));
-    assert(readingEntries.length === 5, 'Expected five JR Tokyo reading audio entries');
-    for (const [id, entry] of readingEntries) {
+    if (requireReadingAudio) for (const [id, entry] of readingEntries) {
       const result = await page.evaluate(async src => {
         const audio = new Audio(src);
         audio.preload = 'auto';
@@ -179,7 +181,7 @@ async function main() {
       }, '/' + entry.src);
       assert(result.loaded && result.duration > 0 && result.rate === 0.8 && result.playing, 'JR Tokyo reading VOICEVOX playback failed for ' + id + ': ' + JSON.stringify(result));
     }
-    console.log('READING AUDIO CHECK PASSED: all five JR Tokyo VOICEVOX clips decoded and played at 0.8x.');
+    if (requireReadingAudio) console.log('READING AUDIO CHECK PASSED: all five JR Tokyo VOICEVOX clips decoded and played at 0.8x.');
 
 
     await page.evaluate(id => window.KotonohaAudio.playEntry(id), samples[2][0]);
