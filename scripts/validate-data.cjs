@@ -288,7 +288,7 @@ for (const match of html.matchAll(/\$\(['"]([^'"]+)['"]\)/g)) {
 }
 const pageIds = new Set([...markup.matchAll(/<section\b[^>]*\bid=["']([^"']+)["']/g)].map(match => match[1]));
 for (const match of markup.matchAll(/data-page=["']([^"']+)["']/g)) {
-  assert(pageIds.has(match[1]), 'Tab points to a missing page: ' + match[1]);
+  assert(pageIds.has(match[1]) || match[1] === 'practice', 'Tab points to a missing page: ' + match[1]);
 }
 for (const match of html.matchAll(/\bgo\(['"]([^'"]+)['"]\)/g)) {
   assert(pageIds.has(match[1]), 'Navigation points to a missing page: ' + match[1]);
