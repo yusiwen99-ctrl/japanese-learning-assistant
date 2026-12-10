@@ -71,3 +71,5 @@
 #shortReading .short-reading-intro{font-size:15px;line-height:1.65;color:#50594F}
 #readingDetail #readingArticle>.section{font-size:22px;font-weight:800;line-height:1.4}
 #readingDetail #readingArticle>.sub{font-size:14.5px;line-height:1.65;color:#50594F}
+
+.reading-voice-credit{font-size:11px!important;line-height:1.5;color:#7A746B;margin:8px 0 0!important}
