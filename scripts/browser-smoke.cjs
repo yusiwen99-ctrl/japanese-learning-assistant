@@ -163,10 +163,13 @@ async function visitSection(page, name) {
     assert(reducedMotionErrors.length === 0, 'Reduced-motion browser runtime errors: ' + reducedMotionErrors.join(' | '));
     await reducedMotionContext.close();
 
-    for (const pageName of ['courses', 'listening', 'shadowing', 'vocab', 'grammar', 'progress']) {
+    for (const pageName of ['courses', 'kana', 'listening', 'shadowing', 'vocab', 'grammar', 'progress']) {
       await page.locator(`.tabs button[data-page="${pageName}"]`).click();
       await page.locator(`#${pageName}`).waitFor({ state: 'visible' });
     }
+    await page.locator('.tabs button[data-page="kana"]').click();
+    await page.locator('#kanaArea .kana-cell').first().waitFor({ state: 'visible' });
+    assert(await page.locator('#kanaArea .kana-cell').count() === 104, 'Basic kana module did not render all 104 kana entries');
 
     // Rapid navigation must settle on one page and never leave stale outgoing surfaces visible.
     await page.locator('.tabs button[data-page="home"]').click();
