@@ -568,253 +568,337 @@
       "src": "audio/lesson08/word_v094.mp3",
       "text": "おいしい",
       "lesson": "第8课",
-      "category": "い形容词"
+      "category": "い形容词",
+      "reading": "おいしい",
+      "zh": "好吃；美味"
     },
     "v095": {
       "src": "audio/lesson08/word_v095.mp3",
       "text": "たかい",
       "lesson": "第8课",
-      "category": "い形容词"
+      "category": "い形容词",
+      "reading": "たかい",
+      "zh": "高；贵"
     },
     "v096": {
       "src": "audio/lesson08/word_v096.mp3",
       "text": "やすい",
       "lesson": "第8课",
-      "category": "い形容词"
+      "category": "い形容词",
+      "reading": "やすい",
+      "zh": "便宜"
     },
     "v097": {
       "src": "audio/lesson08/word_v097.mp3",
       "text": "おおきい",
       "lesson": "第8课",
-      "category": "い形容词"
+      "category": "い形容词",
+      "reading": "おおきい",
+      "zh": "大"
     },
     "v098": {
       "src": "audio/lesson08/word_v098.mp3",
       "text": "ちいさい",
       "lesson": "第8课",
-      "category": "い形容词"
+      "category": "い形容词",
+      "reading": "ちいさい",
+      "zh": "小"
     },
     "v099": {
       "src": "audio/lesson08/word_v099.mp3",
       "text": "あたらしい",
       "lesson": "第8课",
-      "category": "い形容词"
+      "category": "い形容词",
+      "reading": "あたらしい",
+      "zh": "新"
     },
     "v100": {
       "src": "audio/lesson08/word_v100.mp3",
       "text": "ふるい",
       "lesson": "第8课",
-      "category": "い形容词"
+      "category": "い形容词",
+      "reading": "ふるい",
+      "zh": "旧；古老"
     },
     "v101": {
       "src": "audio/lesson08/word_v101.mp3",
       "text": "さむい",
       "lesson": "第8课",
-      "category": "い形容词"
+      "category": "い形容词",
+      "reading": "さむい",
+      "zh": "寒冷"
     },
     "v102": {
       "src": "audio/lesson08/word_v102.mp3",
       "text": "あつい",
       "lesson": "第8课",
-      "category": "い形容词"
+      "category": "い形容词",
+      "reading": "あつい",
+      "zh": "炎热"
     },
     "v103": {
       "src": "audio/lesson08/word_v103.mp3",
       "text": "しずか",
       "lesson": "第8课",
-      "category": "な形容词"
+      "category": "な形容词",
+      "reading": "しずか",
+      "zh": "安静"
     },
     "v104": {
       "src": "audio/lesson08/word_v104.mp3",
       "text": "きれい",
       "lesson": "第8课",
-      "category": "な形容词"
+      "category": "な形容词",
+      "reading": "きれい",
+      "zh": "漂亮；干净"
     },
     "v105": {
       "src": "audio/lesson08/word_v105.mp3",
       "text": "べんり",
       "lesson": "第8课",
-      "category": "な形容词"
+      "category": "な形容词",
+      "reading": "べんり",
+      "zh": "方便"
     },
     "v106": {
       "src": "audio/lesson08/word_v106.mp3",
       "text": "ゆうめい",
       "lesson": "第8课",
-      "category": "な形容词"
+      "category": "な形容词",
+      "reading": "ゆうめい",
+      "zh": "有名"
     },
     "v107": {
       "src": "audio/lesson08/word_v107.mp3",
       "text": "げんき",
       "lesson": "第8课",
-      "category": "な形容词"
+      "category": "な形容词",
+      "reading": "げんき",
+      "zh": "精神；健康；有活力"
     },
     "v108": {
       "src": "audio/lesson09/word_v108.mp3",
       "text": "すき",
       "lesson": "第9课",
-      "category": "な形容词"
+      "category": "な形容词",
+      "reading": "すき",
+      "zh": "喜欢"
     },
     "v109": {
       "src": "audio/lesson09/word_v109.mp3",
       "text": "きらい",
       "lesson": "第9课",
-      "category": "な形容词"
+      "category": "な形容词",
+      "reading": "きらい",
+      "zh": "讨厌；不喜欢"
     },
     "v110": {
       "src": "audio/lesson09/word_v110.mp3",
       "text": "だいすき",
       "lesson": "第9课",
-      "category": "な形容词"
+      "category": "な形容词",
+      "reading": "だいすき",
+      "zh": "非常喜欢"
     },
     "v111": {
       "src": "audio/lesson09/word_v111.mp3",
       "text": "じょうず",
       "lesson": "第9课",
-      "category": "な形容词"
+      "category": "な形容词",
+      "reading": "じょうず",
+      "zh": "擅长；拿手"
     },
     "v112": {
       "src": "audio/lesson09/word_v112.mp3",
       "text": "へた",
       "lesson": "第9课",
-      "category": "な形容词"
+      "category": "な形容词",
+      "reading": "へた",
+      "zh": "不擅长；笨拙"
     },
     "v113": {
       "src": "audio/lesson09/word_v113.mp3",
       "text": "りょうり",
       "lesson": "第9课",
-      "category": "名词"
+      "category": "名词",
+      "reading": "りょうり",
+      "zh": "料理；烹饪"
     },
     "v114": {
       "src": "audio/lesson09/word_v114.mp3",
       "text": "さかな",
       "lesson": "第9课",
-      "category": "名词"
+      "category": "名词",
+      "reading": "さかな",
+      "zh": "鱼"
     },
     "v115": {
       "src": "audio/lesson09/word_v115.mp3",
       "text": "なっとう",
       "lesson": "第9课",
-      "category": "名词"
+      "category": "名词",
+      "reading": "なっとう",
+      "zh": "纳豆"
     },
     "v116": {
       "src": "audio/lesson09/word_v116.mp3",
       "text": "サーモン",
       "lesson": "第9课",
-      "category": "名词"
+      "category": "名词",
+      "reading": "サーモン",
+      "zh": "三文鱼"
     },
     "v117": {
       "src": "audio/lesson09/word_v117.mp3",
       "text": "すし",
       "lesson": "第9课",
-      "category": "名词"
+      "category": "名词",
+      "reading": "すし",
+      "zh": "寿司"
     },
     "v118": {
       "src": "audio/lesson09/word_v118.mp3",
       "text": "ラーメン",
       "lesson": "第9课",
-      "category": "名词"
+      "category": "名词",
+      "reading": "ラーメン",
+      "zh": "拉面"
     },
     "v119": {
       "src": "audio/lesson09/word_v119.mp3",
       "text": "カレーライス",
       "lesson": "第9课",
-      "category": "名词"
+      "category": "名词",
+      "reading": "カレーライス",
+      "zh": "咖喱饭"
     },
     "v120": {
       "src": "audio/lesson09/word_v120.mp3",
       "text": "コーヒー",
       "lesson": "第9课",
-      "category": "名词"
+      "category": "名词",
+      "reading": "コーヒー",
+      "zh": "咖啡"
     },
     "v121": {
       "src": "audio/lesson09/word_v121.mp3",
       "text": "えいご",
       "lesson": "第9课",
-      "category": "名词"
+      "category": "名词",
+      "reading": "えいご",
+      "zh": "英语"
     },
     "v122": {
       "src": "audio/lesson09/word_v122.mp3",
       "text": "じかん",
       "lesson": "第9课",
-      "category": "名词"
+      "category": "名词",
+      "reading": "じかん",
+      "zh": "时间"
     },
     "v123": {
       "src": "audio/lesson09/word_v123.mp3",
       "text": "おかね",
       "lesson": "第9课",
-      "category": "名词"
+      "category": "名词",
+      "reading": "おかね",
+      "zh": "钱"
     },
     "v124": {
       "src": "audio/lesson09/word_v124.mp3",
       "text": "わかります",
       "lesson": "第9课",
-      "category": "动词"
+      "category": "动词",
+      "reading": "わかります",
+      "zh": "懂；明白"
     },
     "v125": {
       "src": "audio/lesson09/word_v125.mp3",
       "text": "すこし",
       "lesson": "第9课",
-      "category": "副词"
+      "category": "副词",
+      "reading": "すこし",
+      "zh": "一点儿"
     },
     "v126": {
       "src": "audio/lesson09/word_v126.mp3",
       "text": "あまり",
       "lesson": "第9课",
-      "category": "副词"
+      "category": "副词",
+      "reading": "あまり",
+      "zh": "不太（常与否定搭配）"
     },
     "v127": {
       "src": "audio/lesson09/word_v127.mp3",
       "text": "とても",
       "lesson": "第9课",
-      "category": "副词"
+      "category": "副词",
+      "reading": "とても",
+      "zh": "非常"
     },
     "v128": {
       "src": "audio/lesson09/word_v128.mp3",
       "text": "よく",
       "lesson": "第9课",
-      "category": "副词"
+      "category": "副词",
+      "reading": "よく",
+      "zh": "经常；很好（根据句子语境判断）"
     },
     "v129": {
       "src": "audio/lesson09/word_v129.mp3",
       "text": "たくさん",
       "lesson": "第9课",
-      "category": "副词"
+      "category": "副词",
+      "reading": "たくさん",
+      "zh": "很多"
     },
     "v130": {
       "src": "audio/lesson09/word_v130.mp3",
       "text": "どんな",
       "lesson": "第9课",
-      "category": "连体词"
+      "category": "连体词",
+      "reading": "どんな",
+      "zh": "什么样的"
     },
     "v131": {
       "src": "audio/lesson09/word_v131.mp3",
       "text": "でも",
       "lesson": "第9课",
-      "category": "接续词"
+      "category": "接续词",
+      "reading": "でも",
+      "zh": "但是"
     },
     "v132": {
       "src": "audio/lesson09/word_v132.mp3",
       "text": "にほんご",
       "lesson": "第9课",
-      "category": "名词"
+      "category": "名词",
+      "reading": "にほんご",
+      "zh": "日语"
     },
     "v133": {
       "src": "audio/lesson09/word_v133.mp3",
       "text": "みず",
       "lesson": "第9课",
-      "category": "名词"
+      "category": "名词",
+      "reading": "みず",
+      "zh": "水"
     },
     "v134": {
       "src": "audio/lesson09/word_v134.mp3",
       "text": "おんがく",
       "lesson": "第9课",
-      "category": "名词"
+      "category": "名词",
+      "reading": "おんがく",
+      "zh": "音乐"
     },
     "v135": {
       "src": "audio/lesson09/word_v135.mp3",
       "text": "スポーツ",
       "lesson": "第9课",
-      "category": "名词"
+      "category": "名词",
+      "reading": "スポーツ",
+      "zh": "体育运动；体育项目"
     },
     "example_n5_l01_01": {
       "src": "audio/lesson01/example_01.mp3",
@@ -1423,121 +1507,161 @@
       "src": "audio/lesson08/lesson08_conv_01.mp3",
       "text": "この店はどうですか。\n安くて、おいしいです。\n部屋はどうですか。\n静かで、きれいです。\n昨日は寒かったですか。\nはい、寒かったです。",
       "lesson": "第8课",
-      "category": "双人对话"
+      "category": "双人对话",
+      "reading": "このみせはどうですか。\nやすくて、おいしいです。\nへやはどうですか。\nしずかで、きれいです。\nきのうはさむかったですか。\nはい、さむかったです。",
+      "zh": "这家店怎么样？\n又便宜又好吃。\n房间怎么样？\n又安静又漂亮。\n昨天很冷吗？\n是的，很冷。"
     },
     "listen_n5_l08_01": {
       "src": "audio/lesson08/lesson08_listen_01.mp3",
       "text": "このりんごは大きくて、おいしいです。あの店は安いです。",
       "lesson": "第8课",
-      "category": "盲听"
+      "category": "盲听",
+      "reading": "このりんごはおおきくて、おいしいです。あのみせはやすいです。",
+      "zh": "这个苹果又大又好吃。那家店很便宜。"
     },
     "listen_n5_l08_02": {
       "src": "audio/lesson08/lesson08_listen_02.mp3",
       "text": "昨日は寒かったです。部屋は静かで、きれいでした。",
       "lesson": "第8课",
-      "category": "盲听"
+      "category": "盲听",
+      "reading": "きのうはさむかったです。へやはしずかで、きれいでした。",
+      "zh": "昨天很冷。房间既安静又漂亮。"
     },
     "dialogue_n5_l09_01": {
       "src": "audio/lesson09/lesson09_conv_01.mp3",
       "text": "日本語が好きですか。\nはい、大好きです。\nどうして毎日勉強しますか。\n日本語が好きですから、毎日勉強します。\n納豆も好きですか。\nいいえ、納豆はあまり好きではありません。",
       "lesson": "第9课",
-      "category": "双人对话"
+      "category": "双人对话",
+      "reading": "にほんごがすきですか。\nはい、だいすきです。\nどうしてまいにちべんきょうしますか。\nにほんごがすきですから、まいにちべんきょうします。\nなっとうもすきですか。\nいいえ、なっとうはあまりすきではありません。",
+      "zh": "你喜欢日语吗？\n是的，非常喜欢。\n为什么每天学习？\n因为喜欢日语，所以每天学习。\n你也喜欢纳豆吗？\n不，我不太喜欢纳豆。"
     },
     "listen_n5_l09_01": {
       "src": "audio/lesson09/lesson09_listen_01.mp3",
       "text": "日本語が好きですから、毎日勉強します。英語はあまりわかりません。",
       "lesson": "第9课",
-      "category": "盲听"
+      "category": "盲听",
+      "reading": "にほんごがすきですから、まいにちべんきょうします。えいごはあまりわかりません。",
+      "zh": "因为喜欢日语，所以每天学习。我不太懂英语。"
     },
     "listen_n5_l09_02": {
       "src": "audio/lesson09/lesson09_listen_02.mp3",
       "text": "私は寿司が大好きです。納豆はあまり好きではありません。",
       "lesson": "第9课",
-      "category": "盲听"
+      "category": "盲听",
+      "reading": "わたしはすしがだいすきです。なっとうはあまりすきではありません。",
+      "zh": "我非常喜欢寿司。我不太喜欢纳豆。"
     },
     "example_n5_l08_01": {
       "src": "audio/lesson08/example_n5_l08_01.mp3",
       "text": "このりんごはおいしいです。",
       "lesson": "第8课",
-      "category": "核心例句"
+      "category": "核心例句",
+      "reading": "このりんごはおいしいです。",
+      "zh": "这只苹果很好吃。"
     },
     "example_n5_l08_02": {
       "src": "audio/lesson08/example_n5_l08_02.mp3",
       "text": "この店は高くないです。",
       "lesson": "第8课",
-      "category": "核心例句"
+      "category": "核心例句",
+      "reading": "このみせはたかくないです。",
+      "zh": "这家店不贵。"
     },
     "example_n5_l08_03": {
       "src": "audio/lesson08/example_n5_l08_03.mp3",
       "text": "この部屋は静かです。",
       "lesson": "第8课",
-      "category": "核心例句"
+      "category": "核心例句",
+      "reading": "このへやはしずかです。",
+      "zh": "这个房间很安静。"
     },
     "example_n5_l08_04": {
       "src": "audio/lesson08/example_n5_l08_04.mp3",
       "text": "昨日は寒かったです。",
       "lesson": "第8课",
-      "category": "核心例句"
+      "category": "核心例句",
+      "reading": "きのうはさむかったです。",
+      "zh": "昨天很冷。"
     },
     "example_n5_l08_05": {
       "src": "audio/lesson08/example_n5_l08_05.mp3",
       "text": "昨日は寒くなかったです。",
       "lesson": "第8课",
-      "category": "核心例句"
+      "category": "核心例句",
+      "reading": "きのうはさむくなかったです。",
+      "zh": "昨天不冷。"
     },
     "example_n5_l08_06": {
       "src": "audio/lesson08/example_n5_l08_06.mp3",
       "text": "この部屋は静かで、きれいです。",
       "lesson": "第8课",
-      "category": "核心例句"
+      "category": "核心例句",
+      "reading": "このへやはしずかで、きれいです。",
+      "zh": "这个房间既安静又漂亮。"
     },
     "example_n5_l08_07": {
       "src": "audio/lesson08/example_n5_l08_07.mp3",
       "text": "このりんごはおいしくて、大きいです。",
       "lesson": "第8课",
-      "category": "核心例句"
+      "category": "核心例句",
+      "reading": "このりんごはおいしくて、おおきいです。",
+      "zh": "这只苹果又好吃又大。"
     },
     "example_n5_l09_01": {
       "src": "audio/lesson09/example_n5_l09_01.mp3",
       "text": "日本語が好きです。",
       "lesson": "第9课",
-      "category": "核心例句"
+      "category": "核心例句",
+      "reading": "にほんごがすきです。",
+      "zh": "我喜欢日语。"
     },
     "example_n5_l09_02": {
       "src": "audio/lesson09/example_n5_l09_02.mp3",
       "text": "納豆はあまり好きではありません。",
       "lesson": "第9课",
-      "category": "核心例句"
+      "category": "核心例句",
+      "reading": "なっとうはあまりすきではありません。",
+      "zh": "我不太喜欢纳豆。"
     },
     "example_n5_l09_03": {
       "src": "audio/lesson09/example_n5_l09_03.mp3",
       "text": "私は料理が上手です。",
       "lesson": "第9课",
-      "category": "核心例句"
+      "category": "核心例句",
+      "reading": "わたしはりょうりがじょうずです。",
+      "zh": "我擅长做菜。"
     },
     "example_n5_l09_04": {
       "src": "audio/lesson09/example_n5_l09_04.mp3",
       "text": "英語が少しわかります。",
       "lesson": "第9课",
-      "category": "核心例句"
+      "category": "核心例句",
+      "reading": "えいごがすこしわかります。",
+      "zh": "我懂一点英语。"
     },
     "example_n5_l09_05": {
       "src": "audio/lesson09/example_n5_l09_05.mp3",
       "text": "日本語が好きですから、毎日勉強します。",
       "lesson": "第9课",
-      "category": "核心例句"
+      "category": "核心例句",
+      "reading": "にほんごがすきですから、まいにちべんきょうします。",
+      "zh": "因为喜欢日语，所以每天学习。"
     },
     "example_n5_l09_06": {
       "src": "audio/lesson09/example_n5_l09_06.mp3",
       "text": "毎日、日本語を四時間勉強します。",
       "lesson": "第9课",
-      "category": "核心例句"
+      "category": "核心例句",
+      "reading": "まいにち、にほんごをよじかんべんきょうします。",
+      "zh": "我每天学习日语四小时。"
     },
     "example_n5_l09_07": {
       "src": "audio/lesson09/example_n5_l09_07.mp3",
       "text": "水をよく飲みます。",
       "lesson": "第9课",
-      "category": "核心例句"
+      "category": "核心例句",
+      "reading": "みずをよくのみます。",
+      "zh": "我经常喝水。"
     },
     "kana_a": {
       "src": "audio/kana/kana_a.mp3",
@@ -2167,197 +2291,273 @@
       "src": "audio/lesson10/word_v211.mp3",
       "text": "ひとつ",
       "lesson": "第10课",
-      "category": "和语数量词"
+      "category": "和语数量词",
+      "reading": "ひとつ",
+      "zh": "一个；一件"
     },
     "v212": {
       "src": "audio/lesson10/word_v212.mp3",
       "text": "ふたつ",
       "lesson": "第10课",
-      "category": "和语数量词"
+      "category": "和语数量词",
+      "reading": "ふたつ",
+      "zh": "两个；两件"
     },
     "v213": {
       "src": "audio/lesson10/word_v213.mp3",
       "text": "みっつ",
       "lesson": "第10课",
-      "category": "和语数量词"
+      "category": "和语数量词",
+      "reading": "みっつ",
+      "zh": "三个；三件"
     },
     "v214": {
       "src": "audio/lesson10/word_v214.mp3",
       "text": "よっつ",
       "lesson": "第10课",
-      "category": "和语数量词"
+      "category": "和语数量词",
+      "reading": "よっつ",
+      "zh": "四个；四件"
     },
     "v215": {
       "src": "audio/lesson10/word_v215.mp3",
       "text": "いつつ",
       "lesson": "第10课",
-      "category": "和语数量词"
+      "category": "和语数量词",
+      "reading": "いつつ",
+      "zh": "五个；五件"
     },
     "v216": {
       "src": "audio/lesson10/word_v216.mp3",
       "text": "むっつ",
       "lesson": "第10课",
-      "category": "和语数量词"
+      "category": "和语数量词",
+      "reading": "むっつ",
+      "zh": "六个；六件"
     },
     "v217": {
       "src": "audio/lesson10/word_v217.mp3",
       "text": "ななつ",
       "lesson": "第10课",
-      "category": "和语数量词"
+      "category": "和语数量词",
+      "reading": "ななつ",
+      "zh": "七个；七件"
     },
     "v218": {
       "src": "audio/lesson10/word_v218.mp3",
       "text": "やっつ",
       "lesson": "第10课",
-      "category": "和语数量词"
+      "category": "和语数量词",
+      "reading": "やっつ",
+      "zh": "八个；八件"
     },
     "v219": {
       "src": "audio/lesson10/word_v219.mp3",
       "text": "ここのつ",
       "lesson": "第10课",
-      "category": "和语数量词"
+      "category": "和语数量词",
+      "reading": "ここのつ",
+      "zh": "九个；九件"
     },
     "v220": {
       "src": "audio/lesson10/word_v220.mp3",
       "text": "とお",
       "lesson": "第10课",
-      "category": "和语数量词"
+      "category": "和语数量词",
+      "reading": "とお",
+      "zh": "十个；十件（和语数法）"
     },
     "v221": {
       "src": "audio/lesson10/word_v221.mp3",
       "text": "いくつ",
       "lesson": "第10课",
-      "category": "疑问词"
+      "category": "疑问词",
+      "reading": "いくつ",
+      "zh": "几个；多少个"
     },
     "v222": {
       "src": "audio/lesson10/word_v222.mp3",
       "text": "ひとり",
       "lesson": "第10课",
-      "category": "人数表达"
+      "category": "人数表达",
+      "reading": "ひとり",
+      "zh": "一个人"
     },
     "v223": {
       "src": "audio/lesson10/word_v223.mp3",
       "text": "ふたり",
       "lesson": "第10课",
-      "category": "人数表达"
+      "category": "人数表达",
+      "reading": "ふたり",
+      "zh": "两个人"
     },
     "v224": {
       "src": "audio/lesson10/word_v224.mp3",
       "text": "さんにん",
       "lesson": "第10课",
-      "category": "人数表达"
+      "category": "人数表达",
+      "reading": "さんにん",
+      "zh": "三个人"
     },
     "v225": {
       "src": "audio/lesson10/word_v225.mp3",
       "text": "なんにん",
       "lesson": "第10课",
-      "category": "疑问词"
+      "category": "疑问词",
+      "reading": "なんにん",
+      "zh": "几个人；多少人"
     },
     "v226": {
       "src": "audio/lesson10/word_v226.mp3",
       "text": "まい",
       "lesson": "第10课",
-      "category": "助数词"
+      "category": "助数词",
+      "reading": "まい",
+      "zh": "张；片（薄而扁平的物品）"
     },
     "v227": {
       "src": "audio/lesson10/word_v227.mp3",
       "text": "ほん",
       "lesson": "第10课",
-      "category": "助数词"
+      "category": "助数词",
+      "reading": "ほん",
+      "zh": "根；支；瓶等细长物的量词"
     },
     "v228": {
       "src": "audio/lesson10/word_v228.mp3",
       "text": "さつ",
       "lesson": "第10课",
-      "category": "助数词"
+      "category": "助数词",
+      "reading": "さつ",
+      "zh": "册（书籍的量词）"
     },
     "v229": {
       "src": "audio/lesson10/word_v229.mp3",
       "text": "いちまい",
       "lesson": "第10课",
-      "category": "助数词组合"
+      "category": "助数词组合",
+      "reading": "いちまい",
+      "zh": "一张；一片"
     },
     "v230": {
       "src": "audio/lesson10/word_v230.mp3",
       "text": "いっぽん",
       "lesson": "第10课",
-      "category": "助数词组合"
+      "category": "助数词组合",
+      "reading": "いっぽん",
+      "zh": "一根；一支；一瓶"
     },
     "v231": {
       "src": "audio/lesson10/word_v231.mp3",
       "text": "いっさつ",
       "lesson": "第10课",
-      "category": "助数词组合"
+      "category": "助数词组合",
+      "reading": "いっさつ",
+      "zh": "一册"
     },
     "example_n5_l10_01": {
       "src": "audio/lesson10/example_n5_l10_01.mp3",
       "text": "りんごを三つください。",
       "reading": "りんごをみっつください。",
       "lesson": "第10课",
-      "category": "核心例句"
+      "category": "核心例句",
+      "zh": "请给我三个苹果。"
     },
     "example_n5_l10_02": {
       "src": "audio/lesson10/example_n5_l10_02.mp3",
       "text": "りんごをいくつ買いましたか。",
       "reading": "りんごをいくつかいましたか。",
       "lesson": "第10课",
-      "category": "核心例句"
+      "category": "核心例句",
+      "zh": "买了几个苹果？"
     },
     "example_n5_l10_03": {
       "src": "audio/lesson10/example_n5_l10_03.mp3",
       "text": "学生が一人います。",
       "reading": "がくせいがひとりいます。",
       "lesson": "第10课",
-      "category": "核心例句"
+      "category": "核心例句",
+      "zh": "有一名学生。"
     },
     "example_n5_l10_04": {
       "src": "audio/lesson10/example_n5_l10_04.mp3",
       "text": "学生が二人います。",
       "reading": "がくせいがふたりいます。",
       "lesson": "第10课",
-      "category": "核心例句"
+      "category": "核心例句",
+      "zh": "有两名学生。"
     },
     "example_n5_l10_05": {
       "src": "audio/lesson10/example_n5_l10_05.mp3",
       "text": "学生は何人いますか。",
       "reading": "がくせいはなんにんいますか。",
       "lesson": "第10课",
-      "category": "核心例句"
+      "category": "核心例句",
+      "zh": "有几名学生？"
     },
     "example_n5_l10_06": {
       "src": "audio/lesson10/example_n5_l10_06.mp3",
       "text": "紙を一枚ください。",
       "reading": "かみをいちまいください。",
       "lesson": "第10课",
-      "category": "核心例句"
+      "category": "核心例句",
+      "zh": "请给我一张纸。"
     },
     "example_n5_l10_07": {
       "src": "audio/lesson10/example_n5_l10_07.mp3",
       "text": "本を二冊買いました。",
       "reading": "ほんをにさつかいました。",
       "lesson": "第10课",
-      "category": "核心例句"
+      "category": "核心例句",
+      "zh": "我买了两本书。"
     },
     "dialogue_n5_l10_01": {
       "src": "audio/lesson10/lesson10_conv_01.mp3",
       "text": "りんごをいくつ買いますか。\n三つ買います。\n学生は何人いますか。\n学生は二人います。\n本も買いますか。\nはい、本を一冊買います。",
       "lesson": "第10课",
       "category": "双人对话",
-      "reading": "りんごをいくつかいますか。\nみっつかいます。\nがくせいはなんにんいますか。\nがくせいはふたりいます。\nほんもかいますか。\nはい、ほんをいっさつかいます。"
+      "reading": "りんごをいくつかいますか。\nみっつかいます。\nがくせいはなんにんいますか。\nがくせいはふたりいます。\nほんもかいますか。\nはい、ほんをいっさつかいます。",
+      "zh": "请问要几个苹果？\n要三个。\n有几名学生？\n有两名学生。\n也买书吗？\n是的，买一本书。"
     },
     "listen_n5_l10_01": {
       "src": "audio/lesson10/listen_n5_l10_01.mp3",
       "text": "テーブルの上にりんごが三つあります。ノートが二冊あります。",
       "reading": "テーブルのうえにりんごがみっつあります。ノートがにさつあります。",
       "lesson": "第10课",
-      "category": "盲听"
+      "category": "盲听",
+      "zh": "桌子上有三个苹果。还有两本笔记本。"
     },
     "listen_n5_l10_02": {
       "src": "audio/lesson10/listen_n5_l10_02.mp3",
       "text": "学生が三人います。紙を一枚とペンを一本買いました。",
       "reading": "がくせいがさんにんいます。かみをいちまいとペンをいっぽんかいました。",
       "lesson": "第10课",
-      "category": "盲听"
+      "category": "盲听",
+      "zh": "有三名学生。我买了一张纸和一支笔。"
+    },
+    "example_n5_l09_kara_01": {
+      "text": "今日は雨ですから、出かけません。",
+      "reading": "きょうはあめですから、でかけません。",
+      "src": "audio/lesson09/example_n5_l09_kara_01.mp3",
+      "lesson": "第9课",
+      "category": "语法例句",
+      "zh": "因为今天下雨，所以不出门。"
+    },
+    "example_n5_l09_kara_02": {
+      "text": "日本語が好きですから、毎日勉強します。",
+      "reading": "にほんごがすきですから、まいにちべんきょうします。",
+      "src": "audio/lesson09/example_n5_l09_kara_02.mp3",
+      "lesson": "第9课",
+      "category": "语法例句",
+      "zh": "因为喜欢日语，所以每天学习。"
+    },
+    "example_n5_l09_kara_03": {
+      "text": "昨日は寒かったですから、窓を開けませんでした。",
+      "reading": "きのうはさむかったですから、まどをあけませんでした。",
+      "src": "audio/lesson09/example_n5_l09_kara_03.mp3",
+      "lesson": "第9课",
+      "category": "语法例句",
+      "zh": "因为昨天很冷，所以没有开窗。"
     }
   },
   "textToEntry": {
@@ -2655,7 +2855,7 @@
     "書く → 書いて": "example_n5_l07_05",
     "飲む → 飲んで；話す → 話して": "example_n5_l07_06",
     "私は毎日、日本語を勉強します。": "basic_listen_01",
-    "今日は雨ですから、出かけません。": "basic_listen_02",
+    "今日は雨ですから、出かけません。": "example_n5_l09_kara_01",
     "朝七時に起きて、朝ご飯を食べます。": "basic_listen_03",
     "このりんごは大きくて、おいしいです。": "basic_listen_04",
     "日曜日は働きません。家で本を読みます。": "basic_listen_05",
@@ -2689,7 +2889,7 @@
     "納豆はあまり好きではありません。": "example_n5_l09_02",
     "私は料理が上手です。": "example_n5_l09_03",
     "英語が少しわかります。": "example_n5_l09_04",
-    "日本語が好きですから、毎日勉強します。": "example_n5_l09_05",
+    "日本語が好きですから、毎日勉強します。": "example_n5_l09_kara_02",
     "毎日、日本語を四時間勉強します。": "example_n5_l09_06",
     "水をよく飲みます。": "example_n5_l09_07",
     "あ": "kana_a",
@@ -2875,7 +3075,8 @@
     "学生が三人います。紙を一枚とペンを一本買いました。": "listen_n5_l10_02",
     "音楽": "v134",
     "おんがく": "v134",
-    "スポーツ": "v135"
+    "スポーツ": "v135",
+    "昨日は寒かったですから、窓を開けませんでした。": "example_n5_l09_kara_03"
   },
   "dictionaryToEntry": {
     "ある": "verb_v060",
