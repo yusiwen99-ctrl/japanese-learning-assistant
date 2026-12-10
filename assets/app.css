@@ -376,3 +376,9 @@ button.is-loading .speaker-icon{animation:kotonoha-audio-loading .48s ease-in-ou
 button.is-audio-error .speaker-icon{color:var(--color-danger, #b96f5b);transform:scale(.92)}
 @keyframes kotonoha-audio-loading{from{transform:scale(.92);opacity:.58}to{transform:scale(1.12);opacity:1}}
 @media(prefers-reduced-motion:reduce){button.is-loading .speaker-icon{animation:none;opacity:1}}
+
+/* Audio feedback begins immediately on tap and remains consistent for MP3 and speech fallback. */
+button.is-loading,button.is-playing{color:var(--color-brand-strong,#596D5C);background-color:var(--color-brand-soft,#E8EDE6)}
+button.is-loading .speaker-icon,button.is-playing .speaker-icon{opacity:1;color:var(--color-brand-strong,#596D5C)}
+.kana-cell.is-loading,.kana-cell.is-playing{border-color:var(--color-brand,#82917D);box-shadow:0 0 0 2px #82917D26;background:var(--color-brand-soft,#E8EDE6)}
+.audio-speed-controls.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
