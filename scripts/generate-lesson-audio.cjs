@@ -155,6 +155,8 @@ async function main() {
   const requestedSet = new Set(requestedIds);
   if (requestedSet.size !== requestedIds.length) throw new Error('TARGET_AUDIO_IDS contains duplicate IDs');
   const missingOnly = process.env.GENERATE_MISSING_ONLY === '1';
+  const industryOnly = process.env.GENERATE_INDUSTRY_ONLY === '1';
+  if (industryOnly && (requestedIds.length !== 50 || requestedIds.some(id => !/^v(?:16[1-9]|1[7-9][0-9]|20[0-9]|210)$/.test(id)))) throw new Error('Industry-only generation requires the exact v161-v210 ID set.');
   const selected = Object.entries(manifest.entries || {}).filter(([id, entry]) => {
     if (requestedIds.length) return requestedSet.has(id);
     if (missingOnly) return entry.lesson !== '基础假名' && entry.src && !fs.existsSync(path.join(ROOT, entry.src));
@@ -180,6 +182,7 @@ async function main() {
     if (missingOnly && entry.lesson === '基础假名') throw new Error('Frozen kana audio cannot be regenerated: ' + id);
     const output = path.join(ROOT, entry.src);
     fs.mkdirSync(path.dirname(output), { recursive: true });
+    if (industryOnly && (entry.lesson !== '食品製造業' || fs.existsSync(output))) throw new Error('Industry generation refuses non-industry IDs or any existing MP3: ' + id);
     // In full-site missing-only mode, existence alone is authoritative: never touch an existing MP3, regardless of size.
     if (missingOnly && fs.existsSync(output)) { skipped++; console.log('SKIP EXISTING (frozen): ' + id + ' -> ' + entry.src); continue; }
     if (fs.existsSync(output) && fs.statSync(output).size > 1000 && process.env.FORCE_AUDIO !== '1' && !forceIds.has(id)) { skipped++; continue; }
