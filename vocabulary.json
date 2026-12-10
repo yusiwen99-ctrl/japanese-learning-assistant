@@ -3116,7 +3116,7 @@
     "audioTest": true,
     "industryGroup": "生产流程",
     "accent": "",
-    "example": "これは食品の包装作業です。",
+    "example": "食品の包装作業です。",
     "exampleZh": "这是食品包装作业。"
   },
   {
@@ -3590,7 +3590,7 @@
     "status": "classified",
     "industryGroup": "设备与防护",
     "accent": "",
-    "example": "これはベルトコンベアです。",
+    "example": "ベルトコンベアです。",
     "exampleZh": "这是传送带。"
   },
   {
