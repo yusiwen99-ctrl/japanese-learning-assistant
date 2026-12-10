@@ -1561,7 +1561,7 @@ async function visitPracticeSection(page, name) {
       assert(desktopMetrics.heading, `Desktop page heading is missing on ${pageName}`);
     }
     await visitSection(page, 'home');
-    const desktopColumns = await page.locator('#home .grid').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
+    const desktopColumns = await page.locator('#home .grid:not(.home-quick-links)').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
     assert(desktopColumns === 3, `Wide desktop home dashboard should use three columns when content width permits: ${desktopColumns}`);
 
     // Check both sides of the 900px breakpoint and ensure three-column cards remain readable.
@@ -1575,7 +1575,7 @@ async function visitPracticeSection(page, name) {
       `Three-column layout at 900px is too compressed: ${JSON.stringify(wideTabletMetrics)}`);
     await page.setViewportSize({ width: 899, height: 900 });
     await visitSection(page, 'home');
-    const narrowDesktopColumns = await page.locator('#home .grid').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
+    const narrowDesktopColumns = await page.locator('#home .grid:not(.home-quick-links)').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
     assert(narrowDesktopColumns === 2,
       `Layout below 900px should retain two columns: ${narrowDesktopColumns}`);
 
