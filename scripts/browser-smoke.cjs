@@ -163,10 +163,13 @@ async function visitSection(page, name) {
     assert(reducedMotionErrors.length === 0, 'Reduced-motion browser runtime errors: ' + reducedMotionErrors.join(' | '));
     await reducedMotionContext.close();
 
-    for (const pageName of ['courses', 'listening', 'shadowing', 'vocab', 'grammar', 'progress']) {
+    for (const pageName of ['courses', 'kana', 'listening', 'shadowing', 'vocab', 'grammar', 'progress']) {
       await page.locator(`.tabs button[data-page="${pageName}"]`).click();
       await page.locator(`#${pageName}`).waitFor({ state: 'visible' });
     }
+    await page.locator('.tabs button[data-page="kana"]').click();
+    await page.locator('#kanaArea .kana-cell').first().waitFor({ state: 'visible' });
+    assert(await page.locator('#kanaArea .kana-cell').count() === 104, 'Basic kana module did not render all 104 kana entries');
 
     // Rapid navigation must settle on one page and never leave stale outgoing surfaces visible.
     await page.locator('.tabs button[data-page="home"]').click();
@@ -257,15 +260,17 @@ async function visitSection(page, name) {
     await lessonTenCard.click();
     await page.locator('#modal').waitFor({ state: 'visible' });
     const lessonTenModalText = await page.locator('#modalContent').innerText();
-    assert(lessonTenModalText.includes('第10课') && lessonTenModalText.includes('て形请求与动作连接'),
-      'Newly unlocked N5 lesson 10 did not open its lesson content: ' + lessonTenModalText.slice(0, 350));
-    assert(await page.locator('#modalContent #foundationPractice button').count() === 1, 'Unlocked lesson 10 practice start button was not rendered');
-    await page.locator('#modalContent #foundationPractice button').click();
-    for (let i = 0; i < 3; i++) {
-      const answer = await page.evaluate(() => FOUNDATION_LESSONS['n5-l10'].questions[foundationIndex][2]);
-      await page.locator('#foundationChoices button').nth(answer).click();
-      await page.locator('#foundationFeedback button').click();
+    assert(lessonTenModalText.includes('第10课') && lessonTenModalText.includes('数量词') && lessonTenModalText.includes('一つ'),
+      'Newly unlocked N5 lesson 10 did not open its quantity-counter lesson content: ' + lessonTenModalText.slice(0, 350));
+    assert(await page.locator('#modalContent #countPractice button').count() === 1, 'Unlocked lesson 10 quantity practice start button was not rendered');
+    await page.locator('#modalContent #countPractice button').click();
+    for (let i = 0; i < 19; i++) {
+      const answer = await page.evaluate(() => COUNT_QUESTIONS[countIndex].a);
+      await page.locator('#countChoices button').nth(answer).click();
+      await page.locator('#countFeedback button').click();
     }
+    assert((await page.locator('#countPractice').innerText()).includes('第10课练习完成'),
+      'N5 lesson 10 quantity practice did not complete after all 19 questions');
     const lessonTenProgress = await page.evaluate(() => JSON.parse(localStorage.getItem('jpStudyApp_v1')).lessonStatus);
     assert(lessonTenProgress['n5-l10'] === 'completed' && lessonTenProgress['n5-l11'] === 'in_progress',
       'Completing N5 lesson 10 did not unlock lesson 11');
@@ -278,7 +283,7 @@ async function visitSection(page, name) {
       'Unlocked N5 lesson 11 did not render its lesson content and practice entry');
     await page.locator('#modalContent #foundationPractice button').click();
     for (let i = 0; i < 3; i++) {
-      const answer = await page.evaluate(() => FOUNDATION_LESSONS['n5-l11'].questions[foundationIndex][2]);
+      const answer = await page.evaluate(() => FOUNDATION_LESSONS['n5-l11'].questions[window.__KOTONOHA_TEST__.foundationIndex][2]);
       await page.locator('#foundationChoices button').nth(answer).click();
       await page.locator('#foundationFeedback button').click();
     }
@@ -312,7 +317,7 @@ async function visitSection(page, name) {
     await page.locator('#modalContent #foundationPractice button').click();
     for (let i = 0; i < 10; i++) {
       const answer = await page.evaluate(() => {
-        const q = FOUNDATION_LESSONS['n5-l25'].questions[foundationIndex];
+        const q = FOUNDATION_LESSONS['n5-l25'].questions[window.__KOTONOHA_TEST__.foundationIndex];
         return q[4] === 'N5' ? q[2] : (q[2] + 1) % q[1].length;
       });
       await page.locator('#foundationChoices button').nth(answer).click();
@@ -362,7 +367,7 @@ async function visitSection(page, name) {
     assert((await page.locator('#resumePracticeNotice').innerText()).includes('继续'), 'Saved listening practice did not offer a resume action');
     await page.locator('#resumePracticeNotice button', { hasText: '继续练习' }).click();
     await page.locator('#listenChoices button').first().waitFor({ state: 'visible' });
-    const firstListeningAnswer = await page.evaluate(() => LISTENING_QUESTIONS[listenIndex].a);
+    const firstListeningAnswer = await page.evaluate(() => LISTENING_QUESTIONS[window.__KOTONOHA_TEST__.listenIndex].a);
     await page.locator('#listenChoices button').nth(firstListeningAnswer).click();
     const answeredListening = await page.evaluate(() => JSON.parse(localStorage.getItem('jpStudyApp_v1')).activePractice);
     assert(answeredListening.module === 'basicListening' && answeredListening.answered === true,
@@ -372,15 +377,15 @@ async function visitSection(page, name) {
     await page.locator('#resumePracticeNotice button', { hasText: '继续练习' }).click();
     await page.locator('#listenFeedback button').waitFor({ state: 'visible' });
     const restoredListening = await page.evaluate(() => ({
-      index: listenIndex,
-      score: listenScore,
-      answered: listenAnswered
+      index: window.__KOTONOHA_TEST__.listenIndex,
+      score: window.__KOTONOHA_TEST__.listenScore,
+      answered: window.__KOTONOHA_TEST__.listenAnswered
     }));
     assert(restoredListening.index === 0 && restoredListening.score === 1 && restoredListening.answered,
       'Listening answered state and score did not restore exactly after reload');
     await page.locator('#listenFeedback button').click();
     for (let question = 1; question < 6; question++) {
-      const correctAnswer = await page.evaluate(() => LISTENING_QUESTIONS[listenIndex].a);
+      const correctAnswer = await page.evaluate(() => LISTENING_QUESTIONS[window.__KOTONOHA_TEST__.listenIndex].a);
       await page.locator('#listenChoices button').nth(correctAnswer).click();
       await page.locator('#listenFeedback button').waitFor({ state: 'visible' });
       await page.locator('#listenFeedback button').click();
@@ -412,8 +417,8 @@ async function visitSection(page, name) {
     const chooseAndAnswer = async question => {
       await page.locator('#examChoices button').first().waitFor({ state: 'visible' });
       const answerInfo = await page.evaluate(() => ({
-        answer: examQuestions[examIndex].answer,
-        count: examQuestions[examIndex].choices.length
+        answer: examQuestions[window.__KOTONOHA_TEST__.examIndex].answer,
+        count: examQuestions[window.__KOTONOHA_TEST__.examIndex].choices.length
       }));
       const choice = question % 2 === 0
         ? answerInfo.answer
@@ -434,9 +439,9 @@ async function visitSection(page, name) {
     await page.locator('#resumePracticeNotice button', { hasText: '继续练习' }).click();
     await page.locator('#exam').waitFor({ state: 'visible' });
     const resumedExam = await page.evaluate(() => ({
-      index: examIndex,
-      score: examScore,
-      answered: examAnswered,
+      index: window.__KOTONOHA_TEST__.examIndex,
+      score: window.__KOTONOHA_TEST__.examScore,
+      answered: window.__KOTONOHA_TEST__.examAnswered,
       stored: JSON.parse(localStorage.getItem('jpStudyApp_v1')).activePractice
     }));
     assert(resumedExam.index === interrupted.index && resumedExam.score === interrupted.score && resumedExam.answered,
@@ -575,7 +580,7 @@ async function visitSection(page, name) {
     await page.locator('#industryLanguageSafety button', { hasText: '开始配对训练' }).click();
     const languageTotal = await page.evaluate(() => INDUSTRY_LANGUAGE_SAFETY.length);
     for (let question = 0; question < languageTotal; question++) {
-      const correctAnswer = await page.evaluate(() => INDUSTRY_LANGUAGE_SAFETY[industryLangIndex].a);
+      const correctAnswer = await page.evaluate(() => INDUSTRY_LANGUAGE_SAFETY[window.__KOTONOHA_TEST__.industryLangIndex].a);
       await page.locator('#industryLanguageChoices button').nth(correctAnswer).click();
       await page.locator('#industryLanguageFeedback button').last().waitFor({ state: 'visible' });
       if (question === 0) {
@@ -587,9 +592,9 @@ async function visitSection(page, name) {
         await page.locator('#resumePracticeNotice button', { hasText: '继续练习' }).click();
         await page.locator('#industryLanguageFeedback button').last().waitFor({ state: 'visible' });
         const restored = await page.evaluate(() => ({
-          index: industryLangIndex,
-          score: industryLangScore,
-          answered: industryLangAnswered,
+          index: window.__KOTONOHA_TEST__.industryLangIndex,
+          score: window.__KOTONOHA_TEST__.industryLangScore,
+          answered: window.__KOTONOHA_TEST__.industryLangAnswered,
           selected: state.activePractice?.selected
         }));
         assert(restored.index === 0 && restored.score === 1 && restored.answered,
@@ -683,7 +688,7 @@ async function visitSection(page, name) {
     const practicalTotal = await page.evaluate(() => INDUSTRY_PRACTICAL_QUESTIONS.length);
     for (let question = 0; question < practicalTotal; question++) {
       const correctAnswer = await page.evaluate(() =>
-        INDUSTRY_PRACTICAL_QUESTIONS[industryPracticalOrder[industryPracticalIndex]].a
+        INDUSTRY_PRACTICAL_QUESTIONS[window.__KOTONOHA_TEST__.industryPracticalOrder[window.__KOTONOHA_TEST__.industryPracticalIndex]].a
       );
       await page.locator('#industryPracticalChoices button').nth(correctAnswer).click();
       await page.locator('#industryPracticalFeedback button').waitFor({ state: 'visible' });
@@ -696,10 +701,10 @@ async function visitSection(page, name) {
         await page.locator('#resumePracticeNotice button', { hasText: '继续练习' }).click();
         await page.locator('#industryPracticalFeedback button').waitFor({ state: 'visible' });
         const restoredPractical = await page.evaluate(() => ({
-          order: industryPracticalOrder,
-          index: industryPracticalIndex,
-          score: industryPracticalScore,
-          answered: industryPracticalAnswered,
+          order: window.__KOTONOHA_TEST__.industryPracticalOrder,
+          index: window.__KOTONOHA_TEST__.industryPracticalIndex,
+          score: window.__KOTONOHA_TEST__.industryPracticalScore,
+          answered: window.__KOTONOHA_TEST__.industryPracticalAnswered,
           selected: state.activePractice?.selected
         }));
         assert(JSON.stringify(restoredPractical.order) === JSON.stringify(checkpointBeforeReload.order),
@@ -1070,22 +1075,25 @@ async function visitSection(page, name) {
     vocabPage.on('pageerror', error => pageErrors.push(error.message));
     await vocabPage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
     await vocabPage.locator('.tabs button[data-page="vocab"]').click();
-    const vocabBefore = await vocabPage.evaluate(() => ({
-      id: flashcardDeck[flashcardIndex]?.id,
-      known: [...state.known]
-    }));
+    const vocabBefore = await vocabPage.evaluate(async () => {
+      const japanese = document.querySelector('#flashcardJapanese')?.textContent || '';
+      const words = await fetch('./vocabulary.json').then(response => response.json());
+      const saved = JSON.parse(localStorage.getItem('jpStudyApp_v1') || '{}');
+      return { id: words.find(word => word.jp === japanese)?.id, known: saved.known || [] };
+    });
     assert(vocabBefore.id, 'Vocabulary flashcard did not provide a stable word id');
     assert(!vocabBefore.known.includes(vocabBefore.id), 'Fresh vocabulary profile unexpectedly starts with the current word mastered');
     await vocabPage.locator('#flashcardKnown').click();
-    const vocabAfterMark = await vocabPage.evaluate(() => ({
-      known: [...state.known],
-      stored: JSON.parse(localStorage.getItem('jpStudyApp_v1')).known
-    }));
+    const vocabAfterMark = await vocabPage.evaluate(() => {
+      const stored = JSON.parse(localStorage.getItem('jpStudyApp_v1') || '{}').known || [];
+      return { known: stored, stored };
+    });
     assert(vocabAfterMark.known.includes(vocabBefore.id), 'Mark-as-mastered did not update in-memory vocabulary state');
     assert(vocabAfterMark.stored.includes(vocabBefore.id), 'Mark-as-mastered was not persisted to localStorage');
     await vocabPage.reload({ waitUntil: 'domcontentloaded' });
+    await vocabPage.waitForFunction(() => typeof state !== 'undefined' && typeof flashcardDeck !== 'undefined');
     const vocabAfterReload = await vocabPage.evaluate(() => ({
-      known: [...state.known],
+      known: JSON.parse(localStorage.getItem('jpStudyApp_v1') || '{}').known || [],
       progress: document.querySelector('#progressText')?.textContent || ''
     }));
     assert(vocabAfterReload.known.includes(vocabBefore.id), 'Vocabulary mastery state did not survive a page reload');

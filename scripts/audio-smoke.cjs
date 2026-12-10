@@ -1,0 +1,171 @@
+'use strict';
+
+const fs = require('node:fs');
+const http = require('node:http');
+const path = require('node:path');
+const { chromium } = require('playwright');
+
+const root = path.resolve(__dirname, '..');
+const manifest = JSON.parse(fs.readFileSync(path.join(root, 'audio-manifest.json'), 'utf8'));
+const targetLessons = new Set(['第8课', '第9课', '第10课']);
+const lessonDirs = ['audio/lesson08', 'audio/lesson09', 'audio/lesson10'];
+const entries = Object.entries(manifest.entries || {}).filter(([, entry]) => targetLessons.has(entry.lesson));
+const expected = entries.map(([, entry]) => entry.src);
+
+function assert(condition, message) {
+  if (!condition) throw new Error(message);
+}
+
+function listActualFiles() {
+  return lessonDirs.flatMap(dir => fs.readdirSync(path.join(root, dir), { withFileTypes: true })
+    .filter(item => item.isFile() && item.name.toLowerCase().endsWith('.mp3'))
+    .map(item => path.posix.join(dir, item.name)));
+}
+
+function createServer() {
+  const mime = {
+    '.html': 'text/html; charset=utf-8',
+    '.js': 'text/javascript; charset=utf-8',
+    '.css': 'text/css; charset=utf-8',
+    '.json': 'application/json; charset=utf-8',
+    '.mp3': 'audio/mpeg'
+  };
+  return http.createServer((req, res) => {
+    let pathname;
+    try {
+      pathname = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
+    } catch {
+      res.writeHead(400).end('Bad request');
+      return;
+    }
+    const relative = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
+    const file = path.resolve(root, relative);
+    if (file !== root && !file.startsWith(root + path.sep)) {
+      res.writeHead(403).end('Forbidden');
+      return;
+    }
+    fs.readFile(file, (error, data) => {
+      if (error) {
+        res.writeHead(error.code === 'ENOENT' ? 404 : 500).end('Not found');
+        return;
+      }
+      res.writeHead(200, { 'content-type': mime[path.extname(file)] || 'application/octet-stream', 'cache-control': 'no-store' });
+      res.end(data);
+    });
+  });
+}
+
+async function main() {
+  assert(entries.length === 93, 'Expected 93 lesson 8-10 manifest entries, found ' + entries.length);
+  assert(new Set(expected).size === 93, 'Duplicate audio src paths found in manifest');
+  assert(expected.every(src => typeof src === 'string' && /^audio\/lesson(08|09|10)\/.+\.mp3$/.test(src) && !src.includes('..')),
+    'Manifest contains an invalid lesson 8-10 audio path');
+
+  const actual = listActualFiles().sort();
+  const expectedSorted = expected.slice().sort();
+  assert(actual.length === 93, 'Expected 93 physical MP3 files, found ' + actual.length);
+  assert(JSON.stringify(actual) === JSON.stringify(expectedSorted),
+    'Physical MP3 paths do not exactly match manifest src paths.\nMissing: ' +
+    expectedSorted.filter(src => !actual.includes(src)).join(', ') +
+    '\nExtra: ' + actual.filter(src => !expectedSorted.includes(src)).join(', '));
+
+  for (const src of expected) {
+    const file = path.join(root, src);
+    const stat = fs.statSync(file);
+    assert(stat.isFile() && stat.size > 0, 'Missing or zero-byte MP3: ' + src);
+  }
+  console.log('FILE CHECK PASSED: 93/93 MP3 files exist, non-zero, unique, and exactly match manifest src paths.');
+
+  const server = createServer();
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  const base = 'http://127.0.0.1:' + server.address().port;
+  const browser = await chromium.launch({ headless: true, args: ['--autoplay-policy=no-user-gesture-required'] });
+  const page = await browser.newPage();
+  const pageErrors = [];
+  page.on('pageerror', error => pageErrors.push(error.message));
+
+  try {
+    for (const src of expected) {
+      const response = await fetch(base + '/' + src);
+      assert(response.status === 200, 'Audio HTTP ' + response.status + ': ' + src);
+      const bytes = await response.arrayBuffer();
+      assert(bytes.byteLength > 0, 'HTTP returned empty audio body: ' + src);
+      assert((response.headers.get('content-type') || '').startsWith('audio/mpeg'), 'Wrong MIME type for ' + src);
+    }
+    console.log('HTTP CHECK PASSED: all 93 MP3 src paths return 200 with non-empty audio/mpeg bodies.');
+
+    await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => window.KotonohaAudio && document.getElementById('audioSpeedControls'));
+    const lessonChecks = [
+      ['n5-l08', '第8课', 'きれい'],
+      ['n5-l09', '第9课', 'から'],
+      ['n5-l10', '第10课', '数量词']
+    ];
+    for (const [lessonId, label, expectedText] of lessonChecks) {
+      await page.evaluate(id => openLesson(id), lessonId);
+      const text = await page.locator('#modalContent').innerText();
+      assert(text.includes(expectedText), label + ' page content did not render expected text: ' + expectedText);
+    }
+    console.log('PAGE CHECK PASSED: lesson 8, 9, and 10 course content rendered.');
+
+    const samples = [];
+    for (const n of [8, 9, 10]) {
+      const lesson = '第' + n + '课';
+      const group = entries.filter(([, entry]) => entry.lesson === lesson);
+      const picks = [
+        group.find(([id]) => /^v\d+$/.test(id)),
+        group.find(([, entry]) => entry.category === '核心例句'),
+        group.find(([, entry]) => entry.category === '双人对话'),
+        group.find(([, entry]) => entry.category === '盲听')
+      ];
+      assert(picks.every(Boolean), lesson + ' missing vocabulary/example/dialogue/listening audio sample');
+      samples.push(...picks);
+    }
+
+    for (const [id, entry] of samples) {
+      const result = await page.evaluate(async ({ src, rate }) => {
+        const audio = new Audio(src);
+        audio.preload = 'auto';
+        const loaded = await new Promise((resolve, reject) => {
+          const timeout = setTimeout(() => reject(new Error('Audio load timeout: ' + src)), 10000);
+          audio.addEventListener('loadedmetadata', () => { clearTimeout(timeout); resolve(true); }, { once: true });
+          audio.addEventListener('error', () => { clearTimeout(timeout); reject(new Error('Audio decode/load error: ' + src)); }, { once: true });
+          audio.load();
+        });
+        audio.playbackRate = rate;
+        await audio.play();
+        await new Promise(resolve => setTimeout(resolve, 180));
+        const playing = !audio.paused && !audio.error;
+        const details = { loaded, duration: audio.duration, readyState: audio.readyState, playbackRate: audio.playbackRate, playing };
+        audio.pause();
+        audio.removeAttribute('src');
+        audio.load();
+        return details;
+      }, { src: '/' + entry.src, rate: 1 });
+      assert(result.loaded && result.duration > 0 && result.readyState >= 2 && result.playing,
+        'Audio playback failed for ' + id + ': ' + JSON.stringify(result));
+    }
+    console.log('PLAYBACK CHECK PASSED: 12 representative vocabulary/example/dialogue/listening clips (4 per lesson) decoded and played.');
+
+    await page.locator('[data-audio-rate="1"]').click();
+    let rate = await page.evaluate(() => window.KotonohaAudio.getRate());
+    assert(rate === 1, '1.0x speed control did not set playback rate');
+    await page.locator('[data-audio-rate="0.75"]').click();
+    rate = await page.evaluate(() => window.KotonohaAudio.getRate());
+    const aria = await page.locator('[data-audio-rate="0.75"]').getAttribute('aria-pressed');
+    assert(rate === 0.75 && aria === 'true', '0.75x speed control did not activate');
+    await page.locator('[data-audio-rate="1"]').click();
+    rate = await page.evaluate(() => window.KotonohaAudio.getRate());
+    assert(rate === 1, 'Returning to 1.0x speed did not work');
+    assert(pageErrors.length === 0, 'Browser runtime errors: ' + pageErrors.join(' | '));
+    console.log('SPEED CHECK PASSED: 1.0x -> 0.75x -> 1.0x controls work; no page runtime errors.');
+  } finally {
+    await browser.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+}
+
+main().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});

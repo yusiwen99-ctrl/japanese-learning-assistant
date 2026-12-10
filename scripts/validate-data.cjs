@@ -14,19 +14,32 @@ const vocabulary = JSON.parse(fs.readFileSync('vocabulary.json', 'utf8'));
 const curriculum = JSON.parse(fs.readFileSync('curriculum_n5.json', 'utf8'));
 const markup = fs.readFileSync('index.html', 'utf8');
 const appJs = fs.readFileSync('assets/app.js', 'utf8');
+const audioJs = fs.readFileSync('assets/audio.js', 'utf8');
+const bootJs = fs.readFileSync('assets/boot.js', 'utf8');
+const audioManifest = JSON.parse(fs.readFileSync('audio-manifest.json', 'utf8'));
 const storageJs = fs.readFileSync('assets/storage.js', 'utf8');
 const backupJs = fs.readFileSync('assets/backup.js', 'utf8');
 const progressJs = fs.readFileSync('assets/progress.js', 'utf8');
 const timerJs = fs.readFileSync('assets/timer.js', 'utf8');
 const appCss = fs.readFileSync('assets/app.css', 'utf8');
-const html = markup + '\n' + storageJs + '\n' + backupJs + '\n' + progressJs + '\n' + timerJs + '\n' + appJs + '\n' + appCss;
+const html = markup + '\n' + storageJs + '\n' + backupJs + '\n' + progressJs + '\n' + timerJs + '\n' + audioJs + '\n' + bootJs + '\n' + appJs + '\n' + appCss;
 
 assert(!/\sstyle\s*=/.test(markup), 'Static page markup must use shared CSS classes instead of inline presentation styles');
 
 assert(Array.isArray(vocabulary), 'vocabulary.json must contain an array');
 assert(Array.isArray(curriculum), 'curriculum_n5.json must contain an array');
 
-assert(markup.includes('<script src="./assets/storage.js"></script><script src="./assets/backup.js"></script><script src="./assets/progress.js"></script><script src="./assets/timer.js"></script><script src="./assets/app.js"></script>'), 'Storage, backup, progress, and timer services must load before the classic application script');
+assert(markup.includes('<script src="./assets/storage.js"></script><script src="./assets/backup.js"></script><script src="./assets/progress.js"></script><script src="./assets/timer.js"></script><script src="./assets/audio.js"></script><script src="./assets/kana.js"></script><script src="./assets/boot.js"></script>'), 'Storage, backup, progress, timer, audio, and kana services must load before the data-gated application bootstrap');
+assert(bootJs.includes("fetch('./vocabulary.json'") && bootJs.includes("window.KOTONOHA_WORDS=words"), 'The application must load the canonical vocabulary JSON before starting');
+assert(audioJs.includes('function playFile') && audioJs.includes('playbackRate=state.rate') && audioJs.includes('data-audio-rate'), 'Shared audio player must support standard assets and selectable playback rates');
+assert(audioManifest.rateOptions.includes(1) && audioManifest.rateOptions.includes(0.75), 'Audio manifest must expose 1.0x and 0.75x playback rates');
+assert(audioManifest.dictionaryToEntry && Object.keys(audioManifest.dictionaryToEntry).length === 27, 'Every unique verb dictionary form must have one standard audio entry');
+for (const verb of vocabulary.filter(item => item.category === '动词')) {
+  assert(audioManifest.textToEntry[verb.jp] && audioManifest.textToEntry[verb.kana], 'Verb vocabulary audio text mapping is missing for ' + verb.id);
+}
+assert(audioJs.includes('function playDictionary') && audioJs.includes('preservesPitch'), 'Verb dictionary audio must be independently playable with pitch preservation when supported');
+assert(audioJs.includes('标准音频素材待补') && appJs.includes('getRate():1'), 'Missing standard audio must be clearly disclosed and device fallback must follow selected playback speed');
+assert(markup.includes('id="kanaArea"') && markup.includes('data-page="kana"'), 'Basic kana learning page must be reachable from the main navigation');
 assert(/function appendStudyInterval\(startAt,endAt(?:,|\))/.test(timerJs) && timerJs.includes('function endTimer()'), 'Study-time accounting and manual timer controls must live in the timer service');
 assert(!appJs.includes('function appendStudyInterval(startAt,endAt)') && !appJs.includes('function endTimer()'), 'Application code must not duplicate extracted timer behavior');
 assert(backupJs.includes('function migrateBackupPayload(data)') && backupJs.includes('function mergeBackupState(current,incoming)'), 'Backup migration and merge policies must live in the extracted backup service');
@@ -64,9 +77,8 @@ assert(html.includes("recordingChunks.find(chunk=>chunk.type)?.type"), 'Recordin
 assert(html.includes("if(document.hidden)") && html.includes("window.addEventListener('pagehide'"), 'Background and page-exit recording cleanup hooks are missing');
 
 
-const wordsMatch = html.match(/const WORDS\s*=\s*(\[[\s\S]*?\]);/);
-assert(wordsMatch, 'Could not locate the embedded WORDS array in index.html');
-const embeddedWords = JSON.parse(wordsMatch[1]);
+const embeddedWords = vocabulary;
+assert(appJs.includes('const WORDS=window.KOTONOHA_WORDS;'), 'Application must use the canonical vocabulary loaded from vocabulary.json');
 
 const lessonsMatch = html.match(/const LESSONS\s*=\s*(\[[\s\S]*?\]);\s*const \$/);
 assert(lessonsMatch, 'Could not locate the embedded LESSONS array in index.html');
@@ -392,9 +404,9 @@ for(const marker of [".page .row>*{min-width:0;max-width:100%}",".page .field,.p
 }
 const mobileTabsStart=markup.indexOf('<nav class="tabs">');
 const mobileTabsEnd=markup.indexOf('</nav>',mobileTabsStart);
-assert(mobileTabsStart>=0&&mobileTabsEnd>mobileTabsStart,'The seven-item bottom navigation must remain present');
+assert(mobileTabsStart>=0&&mobileTabsEnd>mobileTabsStart,'The eight-item bottom navigation must remain present');
 const mobileTabsHtml=markup.slice(mobileTabsStart,mobileTabsEnd);
-assert(mobileTabsHtml.split('<button').length-1===7,'Bottom navigation must retain all seven destinations');
+assert(mobileTabsHtml.split('<button').length-1===8,'Bottom navigation must retain all eight destinations');
 assert(html.includes(".tabs button{min-width:0;flex:1;padding:5px 2px;font-size:10px}"),'Bottom navigation must compact evenly on narrow screens');
 assert(html.includes(".tabs{padding-left:2px;padding-right:2px}"),'Narrow bottom navigation must use compact horizontal padding');
 assert(markup.includes('id="modal" class="hide modal-overlay"') && appCss.includes('.modal-overlay{position:fixed;inset:0;'),'The shared modal overlay class must cover the mobile viewport');
@@ -931,7 +943,7 @@ assert(html.includes("(state.industryWrong||[]).filter(x=>!x.reviewed).length"),
 assert(html.includes("'industryWrong'"), 'Backup schema omits industry wrong-answer records');
 
 const questionBanks = [
-  'ADJ_QUESTIONS', 'KARA_QUESTIONS',
+  'COUNT_QUESTIONS', 'ADJ_QUESTIONS', 'KARA_QUESTIONS',
   'INDUSTRY_KNOWLEDGE_QUESTIONS', 'INDUSTRY_SAFETY_QUESTIONS',
   'INDUSTRY_QUESTIONS', 'INDUSTRY_LANGUAGE_SAFETY',
   'INDUSTRY_ROLEPLAY', 'INDUSTRY_PRACTICAL_QUESTIONS',

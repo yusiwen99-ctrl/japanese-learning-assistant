@@ -1,0 +1,100 @@
+#!/usr/bin/env node
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const { spawnSync } = require('node:child_process');
+const ROOT = process.cwd();
+const ENGINE = process.env.VOICEVOX_URL || 'http://127.0.0.1:50021';
+const PRIMARY_NAME = process.env.VOICEVOX_PRIMARY || '四国めたん';
+const SECONDARY_NAME = process.env.VOICEVOX_SECONDARY || '青山龍星';
+const STYLE_NAME = process.env.VOICEVOX_STYLE || 'ノーマル';
+const TARGET = new Set(['第8课', '第9课', '第10课']);
+const TMP = path.join(ROOT, '.tmp-voicevox-audio');
+
+function run(command, args) {
+  const result = spawnSync(command, args, { cwd: ROOT, encoding: 'utf8' });
+  if (result.status !== 0) throw new Error(command + ' failed: ' + (result.stderr || result.stdout));
+}
+async function json(url, options) {
+  const response = await fetch(url, options);
+  if (!response.ok) throw new Error(response.status + ' ' + url + ': ' + (await response.text()).slice(0, 500));
+  return response.json();
+}
+function resolveStyle(speakers, preferred) {
+  const exact = speakers.find(x => x.name === preferred);
+  const candidate = exact || speakers.find(x => x.styles && x.styles.some(s => s.name === STYLE_NAME));
+  if (!candidate) throw new Error('VOICEVOX speaker unavailable: ' + preferred);
+  const style = candidate.styles.find(x => x.name === STYLE_NAME) || candidate.styles[0];
+  if (!style) throw new Error('No style for ' + candidate.name);
+  return { name: candidate.name, id: style.id };
+}
+async function synthesize(text, speakerId, output) {
+  const qurl = new URL('/audio_query', ENGINE);
+  qurl.searchParams.set('text', text);
+  qurl.searchParams.set('speaker', String(speakerId));
+  const query = await json(qurl, { method: 'POST' });
+  const surl = new URL('/synthesis', ENGINE);
+  surl.searchParams.set('speaker', String(speakerId));
+  const response = await fetch(surl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(query) });
+  if (!response.ok) throw new Error('Synthesis failed: ' + (await response.text()).slice(0, 500));
+  fs.writeFileSync(output, Buffer.from(await response.arrayBuffer()));
+}
+function makeMp3(wavs, output) {
+  const args = ['-y'];
+  wavs.forEach(file => args.push('-i', file));
+  if (wavs.length === 1) {
+    args.push('-vn', '-codec:a', 'libmp3lame', '-b:a', '128k', '-ar', '24000', '-ac', '1', output);
+  } else {
+    const filters = [];
+    for (let i = 0; i < wavs.length; i++) {
+      filters.push('[' + i + ':a]aresample=24000,asetpts=PTS-STARTPTS[a' + i + ']');
+      if (i < wavs.length - 1) filters.push('anullsrc=r=24000:cl=mono:d=0.28[s' + i + ']');
+    }
+    const chain = [];
+    for (let i = 0; i < wavs.length; i++) {
+      chain.push('[a' + i + ']');
+      if (i < wavs.length - 1) chain.push('[s' + i + ']');
+    }
+    filters.push(chain.join('') + 'concat=n=' + (wavs.length * 2 - 1) + ':v=0:a=1[out]');
+    args.push('-filter_complex', filters.join(';'), '-map', '[out]', '-vn', '-codec:a', 'libmp3lame', '-b:a', '128k', '-ar', '24000', '-ac', '1', output);
+  }
+  run('ffmpeg', args);
+}
+async function main() {
+  const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'audio-manifest.json'), 'utf8'));
+  const selected = Object.entries(manifest.entries || {}).filter(([, e]) => TARGET.has(e.lesson));
+  if (selected.length !== 93) throw new Error('Expected exactly 93 entries, found ' + selected.length);
+  fs.mkdirSync(TMP, { recursive: true });
+  const speakers = await json(new URL('/speakers', ENGINE));
+  const primary = resolveStyle(speakers, PRIMARY_NAME);
+  const secondary = resolveStyle(speakers, SECONDARY_NAME);
+  console.log('VOICEVOX primary=' + primary.name + ' (' + primary.id + '), secondary=' + secondary.name + ' (' + secondary.id + ')');
+  const forceIds = new Set(String(process.env.FORCE_AUDIO_IDS || '').split(',').map(x => x.trim()).filter(Boolean));
+  let generated = 0, skipped = 0;
+  for (const [id, entry] of selected) {
+    if (!entry.src || !(entry.src.startsWith('audio/lesson08/') || entry.src.startsWith('audio/lesson09/') || entry.src.startsWith('audio/lesson10/')) || entry.src.includes('..')) throw new Error('Unsafe audio path for ' + id);
+    const output = path.join(ROOT, entry.src);
+    fs.mkdirSync(path.dirname(output), { recursive: true });
+    if (fs.existsSync(output) && fs.statSync(output).size > 1000 && process.env.FORCE_AUDIO !== '1' && !forceIds.has(id)) { skipped++; continue; }
+    const source = String(entry.reading || entry.text || '').trim();
+    if (!source) throw new Error('Missing Japanese text for ' + id);
+    const dialogue = entry.category === '双人对话';
+    const segments = dialogue
+      ? source.split(String.fromCharCode(10)).map(x => x.trim()).filter(Boolean).map(x => /[。！？.!?]$/.test(x) ? x : x + '。')
+      : [source.split(String.fromCharCode(10)).join('。')];
+    const wavs = [];
+    for (let i = 0; i < segments.length; i++) {
+      const wav = path.join(TMP, id + '-' + i + '.wav');
+      await synthesize(segments[i], dialogue && i % 2 === 1 ? secondary.id : primary.id, wav);
+      wavs.push(wav);
+    }
+    makeMp3(wavs, output);
+    const size = fs.statSync(output).size;
+    if (size < 1000) throw new Error('Generated MP3 too small for ' + id);
+    generated++;
+    console.log('[' + (generated + skipped) + '/93] ' + id + ' -> ' + entry.src + ' (' + size + ' bytes)');
+  }
+  fs.rmSync(TMP, { recursive: true, force: true });
+  console.log('BATCH COMPLETE generated=' + generated + ' skipped=' + skipped + ' total=93');
+}
+main().catch(error => { console.error(error); process.exitCode = 1; });

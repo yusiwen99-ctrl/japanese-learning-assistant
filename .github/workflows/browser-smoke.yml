@@ -3,7 +3,7 @@ name: Browser smoke test
 on:
   push:
     branches:
-      - codex/upgrade-japanese-learning-assistant-2026-12-08
+      - feat/m1-lessons-8-13
   pull_request:
     branches:
       - main
@@ -24,3 +24,5 @@ jobs:
         run: npx playwright install chromium
       - name: Run browser smoke test
         run: node scripts/browser-smoke.cjs
+      - name: Run lesson 8-10 audio integrity and playback smoke test
+        run: node scripts/audio-smoke.cjs
