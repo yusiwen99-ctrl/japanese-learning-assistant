@@ -97,6 +97,6 @@ async function main() {
     console.log('[' + (generated + skipped) + '/93] ' + id + ' -> ' + entry.src + ' (' + size + ' bytes)');
   }
   fs.rmSync(TMP, { recursive: true, force: true });
-  console.log('BATCH COMPLETE generated=' + generated + ' skipped=' + skipped + ' total=93');
+  console.log('BATCH COMPLETE generated=' + generated + ' skipped=' + skipped + ' total=' + selected.length);
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });
