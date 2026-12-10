@@ -1,47 +1,73 @@
-name: Audio quality repair and verification
+name: Normalize 104 kana audio and verify lesson playback routing
 
 on:
+  push:
+    branches:
+      - feat/phase2-uiux-audio-fullsite
+    paths:
+      - '.github/workflows/generate-lesson-audio.yml'
+      - 'scripts/generate-lesson-audio.cjs'
+      - 'scripts/kana-audio-verify.cjs'
+      - 'scripts/normalize-kana-audio.cjs'
+      - 'scripts/audio-mapping-verify.cjs'
+      - 'assets/audio.js'
+      - 'assets/app.js'
+      - 'audio-manifest.json'
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: kotonoha-audio-quality-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   audio-quality:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - name: Check out development branch
         uses: actions/checkout@v4
         with:
-          ref: feat/phase2-uiux-audio-fullsite
+          ref: ${{ github.ref }}
           fetch-depth: 0
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
+
       - name: Install FFmpeg
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
-      - name: Verify protected M0 core files
+
+      - name: Verify protected M0 core files are unchanged
         run: |
           test "$(git rev-parse HEAD:assets/timer.js)" = "730263bcef60e1c45f3bd9d49fdd263e5d9c6fb9"
           test "$(git rev-parse HEAD:assets/storage.js)" = "241d3714c4cbdc9d95fbd2ad74835fad887f2db4"
           test "$(git rev-parse HEAD:assets/backup.js)" = "d422c8f85c360b8ee6285a26c1b98936270f55ac"
+
       - name: Check JavaScript syntax
         run: |
+          node --check assets/audio.js
+          node --check assets/app.js
           node --check scripts/generate-lesson-audio.cjs
-          node --check scripts/kana-audio-verify.cjs
           node --check scripts/normalize-kana-audio.cjs
+          node --check scripts/kana-audio-verify.cjs
           node --check scripts/audio-mapping-verify.cjs
-      - name: Normalize existing kana MP3 files
+
+      - name: Inspect and normalize all existing 104 kana MP3 files
         run: node scripts/normalize-kana-audio.cjs
-      - name: Verify normalized kana MP3 technical quality
+
+      - name: Verify normalized MP3 encoding and peak ceiling
         run: node scripts/kana-audio-verify.cjs
-      - name: Verify lessons 1-10 audio mapping
+
+      - name: Verify lessons 1-10 audio IDs, paths and Japanese text
         run: node scripts/audio-mapping-verify.cjs
-      - name: Commit normalized kana MP3 files
+
+      - name: Commit normalized kana MP3 files to this feature branch
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -51,4 +77,4 @@ jobs:
             exit 1
           fi
           git commit -m 'audio: normalize kana MP3 levels and encoding'
-          git push origin HEAD:feat/phase2-uiux-audio-fullsite
+          git push origin HEAD:$GITHUB_REF_NAME
