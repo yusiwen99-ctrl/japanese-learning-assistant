@@ -84,7 +84,7 @@ async function synthesize(text, speakerId, output, isKana = false, expected = nu
 }
 function kanaOutputFilter(wavs) {
   const peakValues = wavs.map(file => {
-    const measured = run('ffmpeg', ['-hide_banner','-nostats','-i',file,'-af','volumedetect','-f','null','-']);
+    const measured = run('ffmpeg', ['-hide_banner','-nostats','-i',file,'-af','lowpass=f=7500,volumedetect','-f','null','-']);
     const match = (measured.stderr || '').match(/max_volume:\s*(-?\d+(?:\.\d+)?)\s*dB/);
     if (!match) throw new Error('Could not measure kana source peak: ' + file);
     return Number(match[1]);
