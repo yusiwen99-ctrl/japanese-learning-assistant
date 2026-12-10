@@ -1,6 +1,14 @@
 name: Generate missing full-site VOICEVOX MP3 assets
 
 on:
+  push:
+    branches:
+      - feat/phase2-uiux-audio-fullsite
+    paths:
+      - 'scripts/generate-lesson-audio.cjs'
+      - 'scripts/audio-smoke.cjs'
+      - 'assets/audio.js'
+      - '.github/workflows/generate-lesson-audio.yml'
   workflow_dispatch:
 
 permissions:
@@ -92,16 +100,20 @@ jobs:
         run: |
           git add audio/lesson01 audio/lesson02 audio/lesson03 audio/lesson04 audio/lesson05 audio/lesson06 audio/lesson07 audio/listening audio/verbs
           actual="$(git diff --cached --name-only | sort)"
-          count="$(printf '%s\\n' "$actual" | sed '/^$/d' | wc -l)"
+          count="$(git diff --cached --name-only | awk 'END {print NR}')"
           if [ "$count" -ne 189 ]; then
             echo "Refusing to commit unexpected generated asset count: $count (expected 189)"
             echo "$actual"
             exit 1
           fi
-          if printf '%s\\n' "$actual" | grep -Ev '^audio/(lesson0[1-7]|listening|verbs)/.+\\.mp3$'; then
-            echo "Refusing to commit a path outside the 189-file allowlist."
-            exit 1
-          fi
+          bad=0
+          while IFS= read -r file; do
+            case "$file" in
+              audio/lesson0[1-7]/*.mp3|audio/listening/*.mp3|audio/verbs/*.mp3) ;;
+              *) echo "Refusing unexpected staged path: $file"; bad=1 ;;
+            esac
+          done <<< "$actual"
+          test "$bad" -eq 0
           git diff --cached --quiet -- assets/timer.js assets/storage.js assets/backup.js audio/kana audio/lesson08 audio/lesson09 audio/lesson10 || {
             echo "Protected source or frozen audio unexpectedly staged."
             exit 1
