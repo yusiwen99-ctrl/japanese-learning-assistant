@@ -436,7 +436,7 @@ async function visitPracticeSection(page, name) {
     await page.locator('.tile', { hasText: '食品制造业' }).click();
     await page.locator('#industry').waitFor({ state: 'visible' });
     await page.locator('.tabs button[data-page="home"]').click();
-    await page.locator('.tile', { hasText: '数据备份' }).click();
+    await page.locator('.tile', { hasText: '数据中心' }).click();
     await page.locator('#backup').waitFor({ state: 'visible' });
     await page.locator('.tabs button[data-page="progress"]').click();
     await page.locator('#courseProgress').waitFor({ state: 'visible' });
@@ -760,7 +760,7 @@ async function visitPracticeSection(page, name) {
 
     // Export the resulting learning state and import it into an isolated browser profile.
     await page.locator('.tabs button[data-page="home"]').click();
-    await page.locator('.tile', { hasText: '数据备份' }).click();
+    await page.locator('.tile', { hasText: '数据中心' }).click();
     const [download] = await Promise.all([
       page.waitForEvent('download'),
       page.locator('#export').click()
@@ -784,7 +784,7 @@ async function visitPracticeSection(page, name) {
     restorePage.on('pageerror', error => pageErrors.push(error.message));
     await restorePage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
     await restorePage.locator('.tabs button[data-page="home"]').click();
-    await restorePage.locator('.tile', { hasText: '数据备份' }).click();
+    await restorePage.locator('.tile', { hasText: '数据中心' }).click();
     const importDialogs = [];
     restorePage.on('dialog', async dialog => {
       importDialogs.push(dialog.message());
@@ -876,7 +876,7 @@ async function visitPracticeSection(page, name) {
 
     // Return to the backup page before exercising the rejected-import path.
     await restorePage.locator('.tabs button[data-page="home"]').click();
-    await restorePage.locator('.tile', { hasText: '数据备份' }).click();
+    await restorePage.locator('.tile', { hasText: '数据中心' }).click();
 
     // Reject an unsafe backup without mutating the already-restored learning state.
     const beforeRejectedImport = await restorePage.evaluate(() => localStorage.getItem('jpStudyApp_v1'));
@@ -950,7 +950,7 @@ async function visitPracticeSection(page, name) {
     });
     await cancelPage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
     await cancelPage.locator('.tabs button[data-page="home"]').click();
-    await cancelPage.locator('.tile', { hasText: '数据备份' }).click();
+    await cancelPage.locator('.tile', { hasText: '数据中心' }).click();
     const beforeCancelledImport = await cancelPage.evaluate(() => localStorage.getItem('jpStudyApp_v1'));
     await cancelPage.locator('#importFile').setInputFiles({
       name: 'kotonoha-cancelled-import.json',
@@ -990,7 +990,7 @@ async function visitPracticeSection(page, name) {
     });
     await fileReadPage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
     await fileReadPage.locator('.tabs button[data-page="home"]').click();
-    await fileReadPage.locator('.tile', { hasText: '数据备份' }).click();
+    await fileReadPage.locator('.tile', { hasText: '数据中心' }).click();
     for (const mode of ['error', 'abort']) {
       const beforeFileReadFailure = await fileReadPage.evaluate(() => localStorage.getItem('jpStudyApp_v1'));
       const priorDialogCount = fileReadDialogs.length;
@@ -1021,7 +1021,7 @@ async function visitPracticeSection(page, name) {
     legacyPage.on('pageerror', error => pageErrors.push(error.message));
     await legacyPage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
     await legacyPage.locator('.tabs button[data-page="home"]').click();
-    await legacyPage.locator('.tile', { hasText: '数据备份' }).click();
+    await legacyPage.locator('.tile', { hasText: '数据中心' }).click();
     const legacyDialogs = [];
     legacyPage.on('dialog', async dialog => {
       legacyDialogs.push(dialog.message());
@@ -1074,7 +1074,7 @@ async function visitPracticeSection(page, name) {
       raw: localStorage.getItem('jpStudyApp_v1')
     }));
     await writeFailurePage.locator('.tabs button[data-page="home"]').click();
-    await writeFailurePage.locator('.tile', { hasText: '数据备份' }).click();
+    await writeFailurePage.locator('.tile', { hasText: '数据中心' }).click();
     const writeFailureDialogs = [];
     writeFailurePage.on('dialog', async dialog => {
       writeFailureDialogs.push(dialog.message());
