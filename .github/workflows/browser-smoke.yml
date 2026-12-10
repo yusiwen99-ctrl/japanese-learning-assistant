@@ -23,6 +23,16 @@ jobs:
       - name: Install Chromium
         timeout-minutes: 4
         run: npx playwright install chromium
+      - name: Validate JavaScript syntax and learning data
+        run: |
+          node --check assets/short-reading.js
+          node --check assets/app.js
+          node --check assets/boot.js
+          node --check assets/audio.js
+          node --check scripts/browser-smoke.cjs
+          node --check scripts/validate-data.cjs
+          node --check scripts/audio-smoke.cjs
+          node scripts/validate-data.cjs
       - name: Run browser smoke test
         run: node scripts/browser-smoke.cjs
       - name: Run exhaustive lesson 8-10 audio key alignment browser test
