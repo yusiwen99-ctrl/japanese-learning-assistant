@@ -45,6 +45,7 @@ assert(markup.includes('data-action="review"') && markup.includes('data-action="
 assert(['home-brand-card','home-resume-card','home-training-card','home-industry-card'].every(name=>markup.includes(name)), 'The four full-width homepage cards are incomplete');
 assert(vocabulary.length === 231, 'The core vocabulary set must contain 231 entries');
 assert(vocabulary.every(word => typeof word.accent === 'string' && typeof word.example === 'string' && typeof word.exampleZh === 'string'), 'All 231 vocabulary entries must carry explicit accent/example fields');
+assert(vocabulary.every(word => !word.accent || ['⓪','①','②','③'].includes(word.accent)), 'Only verified Tokyo accent nucleus markers ⓪①②③ may be stored');
 assert(vocabulary.every(word => word.example.length >= 5 && word.example.length <= 12), 'Every vocabulary example must stay within 5–12 Japanese characters');
 const industryWords = vocabulary.filter(word => word.category === '行业词汇');
 assert(industryWords.length === 50, 'The food-manufacturing vocabulary set must contain exactly 50 entries');
