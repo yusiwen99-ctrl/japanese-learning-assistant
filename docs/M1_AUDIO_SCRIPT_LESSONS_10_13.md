@@ -4,7 +4,7 @@
 状态：文本定稿候选；供标准日语音频制作与开发接入  
 发音要求：标准日语、自然连贯、清晰区分词与助词；对话采用两位说话人（A/B）。  
 文件格式：优先 MP3；可同时提供同名 OGG 作为兼容备用。  
-目录：`assets/audio/lessons/`
+目录：`audio/lesson10/`、`audio/lesson11/`、`audio/lesson12/`、`audio/lesson13/`。完整路径示例：`audio/lesson10/lesson10_word_01.mp3`。
 
 ## 文件命名规则
 
