@@ -61,14 +61,17 @@ async function main() {
   const requireReadingAudio = process.env.REQUIRE_READING_AUDIO === '1';
   const readingEntries = entries.filter(([id]) => /^reading01_[1-5]$/.test(id));
   const includeReadingAudio = requireReadingAudio || fs.existsSync(path.join(root, 'audio/reading/jr_tokyo_01.mp3'));
-  const expectedPhysicalCount = includeReadingAudio ? 444 : 439;
-  assert(entries.length === 444, 'Expected all 444 manifest audio entries, found ' + entries.length);
+  const includeChapter1Audio = process.env.REQUIRE_CHAPTER1_AUDIO === '1' || fs.existsSync(path.join(root, 'audio/ch1/01_01.mp3'));
+  const chapter1Entries = entries.filter(([id]) => /^ch1_0[1-3]_(?:s[1-4]|q|a|b)$/.test(id));
+  const expectedPhysicalCount = 439 + (includeReadingAudio ? 5 : 0) + (includeChapter1Audio ? 21 : 0);
+  assert(entries.length === 465, 'Expected all 465 manifest audio entries, found ' + entries.length);
+  assert(chapter1Entries.length === 21, 'Expected 21 Chapter 1 multi-role audio entries');
   assert(readingEntries.length === 5, 'Expected five JR Tokyo reading audio manifest entries');
   assert(kanaEntries.length === 104, 'Expected all 104 basic kana manifest entries, found ' + kanaEntries.length);
   const allowedAudioPath = src => {
     if (typeof src !== 'string' || !src.startsWith('audio/') || !src.endsWith('.mp3') || src.includes('..')) return false;
     const folder = src.split('/')[1];
-    return /^lesson(0[1-9]|10)$/.test(folder) || ['listening', 'verbs', 'kana', 'industry', 'reading'].includes(folder);
+    return /^lesson(0[1-9]|10)$/.test(folder) || ['listening', 'verbs', 'kana', 'industry', 'reading', 'ch1', 'ch2', 'ch3'].includes(folder);
   };
   assert(expected.every(allowedAudioPath), 'Manifest contains an invalid full-site audio path');
   const industryEntries = entries.filter(([, entry]) => entry && entry.lesson === '食品製造業');
@@ -76,8 +79,8 @@ async function main() {
   assert(industryEntries.every(([id, entry]) => /^v(?:16[1-9]|1[7-9][0-9]|20[0-9]|210)$/.test(id) && entry.src === 'audio/industry/word_' + id + '.mp3'),
     'Food-manufacturing audio IDs and paths must match one-to-one');
 
-  assert(new Set(expected).size === 444, 'Expected 444 unique audio src paths across the full manifest');
-  const shippedExpected = includeReadingAudio ? expected : expected.filter(src => !src.startsWith('audio/reading/'));
+  assert(new Set(expected).size === 465, 'Expected 465 unique audio src paths across the full manifest');
+  const shippedExpected = expected.filter(src => (includeReadingAudio || !src.startsWith('audio/reading/')) && (includeChapter1Audio || !src.startsWith('audio/ch1/')));
   for (const src of shippedExpected) {
     const file = path.join(root, src);
     assert(fs.existsSync(file) && fs.statSync(file).isFile() && fs.statSync(file).size > 0, 'Missing or zero-byte manifest MP3: ' + src);
@@ -183,6 +186,23 @@ async function main() {
       assert(result.loaded && result.duration > 0 && result.rate === 0.8 && result.playing, 'JR Tokyo reading VOICEVOX playback failed for ' + id + ': ' + JSON.stringify(result));
     }
     if (includeReadingAudio) console.log('READING AUDIO CHECK PASSED: all five JR Tokyo VOICEVOX clips decoded and played at 0.8x.');
+    if (includeChapter1Audio) for (const [id, entry] of chapter1Entries) {
+      const result = await page.evaluate(async src => {
+        const audio = new Audio(src); audio.preload = 'auto';
+        const loaded = await new Promise((resolve, reject) => {
+          const timeout = setTimeout(() => reject(new Error('Chapter 1 audio load timeout: ' + src)), 10000);
+          audio.addEventListener('loadedmetadata', () => { clearTimeout(timeout); resolve(true); }, { once: true });
+          audio.addEventListener('error', () => { clearTimeout(timeout); reject(new Error('Chapter 1 audio decode error: ' + src)); }, { once: true });
+          audio.load();
+        });
+        audio.playbackRate = 0.8; await audio.play(); await new Promise(resolve => setTimeout(resolve, 120));
+        const result = {loaded,duration:audio.duration,rate:audio.playbackRate,playing:!audio.paused&&!audio.error};
+        audio.pause(); audio.removeAttribute('src'); audio.load(); return result;
+      }, '/' + entry.src);
+      assert(result.loaded && result.duration > 0 && result.rate === 0.8 && result.playing, 'Chapter 1 VOICEVOX playback failed for ' + id + ': ' + JSON.stringify(result));
+    }
+    if (includeChapter1Audio) console.log('CHAPTER 1 AUDIO CHECK PASSED: all 21 role-specific clips decoded and played at 0.8x.');
+
 
 
     await page.evaluate(id => window.KotonohaAudio.playEntry(id), samples[2][0]);
