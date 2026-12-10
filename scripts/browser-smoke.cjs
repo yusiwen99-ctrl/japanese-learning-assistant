@@ -199,7 +199,7 @@ async function visitPracticeSection(page, name) {
         accent: root.getPropertyValue('--color-accent').trim(),
         bodyFont: getComputedStyle(document.body).fontFamily,
         japaneseFont: getComputedStyle(document.querySelector('#flashcardJapanese')).fontFamily,
-        cardRadius: getComputedStyle(document.querySelector('.card')).borderRadius
+        cardRadius: getComputedStyle(document.querySelector('#flashcardCard')).borderRadius
       };
     });
     assert(visualTokens.page.toLowerCase() === '#f1eee7' && visualTokens.surface.toLowerCase() === '#fffefb'
