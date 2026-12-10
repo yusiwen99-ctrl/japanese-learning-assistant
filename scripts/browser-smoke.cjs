@@ -1744,7 +1744,7 @@ async function visitPracticeSection(page, name) {
         };
       };
       return {
-        card: style('.home-reading-card'),
+        card: style('.home-vocab-card'),
         button: style('#home .btn'),
         field: style('#vocab .field'),
         navigation: style('.tabs'),
