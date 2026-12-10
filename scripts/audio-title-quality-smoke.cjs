@@ -5,6 +5,8 @@ const path=require('node:path');
 const {chromium}=require('playwright');
 const root=path.resolve(__dirname,'..');
 const manifest=JSON.parse(fs.readFileSync(path.join(root,'audio-manifest.json'),'utf8'));
+const master=JSON.parse(fs.readFileSync(path.join(root,'docs/M1_B_LESSONS_08_10_AUDIO_MASTER.json'),'utf8'));
+const masterById=new Map(master.records.map(record=>[record.id,record]));
 const normalizeText=value=>String(value||'').replace(/\s+/g,' ').trim();
 const expected={'n5-l09':{label:'第9课',count:41},'n5-l10':{label:'第10课',count:31}};
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.mp3':'audio/mpeg'};
@@ -36,6 +38,8 @@ function assert(ok,msg){if(!ok)throw new Error(msg)}
     assert(/[ぁ-んァ-ン一-龯]/.test(visible),meta.label+' card lacks Japanese title: '+id);
     const entry=manifest.entries[id];
     assert(entry&&entry.src&&entry.lesson===meta.label,meta.label+' manifest entry missing: '+id);
+    const source=masterById.get(id);
+    assert(source&&source.kana===entry.reading,meta.label+' Japanese reading/VOICEVOX source mismatch: '+id);
     assert(entry.zh&&normalizeText(visible).includes(normalizeText(entry.zh)),meta.label+' Chinese translation missing: '+id);
     assert(normalizeText(visible).includes(normalizeText(entry.text)),meta.label+' visible Japanese title does not match manifest text: '+id);
     const onclick=await button.getAttribute('onclick');
@@ -54,6 +58,17 @@ function assert(ok,msg){if(!ok)throw new Error(msg)}
     assert(d.fallbackCount===before,meta.label+' device voice fallback occurred for '+id);
     assert(!/待补|设备语音/.test(d.lastStatus),meta.label+' fallback status visible for '+id);
     total++;
+   }
+   if(lessonId==='n5-l09'){
+    for(const id of ['example_n5_l09_kara_01','example_n5_l09_kara_02','example_n5_l09_kara_03']){
+     const inline=page.locator('#modalContent button[data-audio-entry="'+id+'"]');
+     assert(await inline.count()===2,'Expected inline grammar example and library button for '+id);
+     const beforeInline=await page.evaluate(()=>KotonohaAudio.getDiagnostics().fallbackCount);
+     await inline.first().click();
+     await page.waitForFunction(wanted=>{const d=KotonohaAudio.getDiagnostics();return d.lastEntryId===wanted&&['playing','ended','error'].includes(d.lastPlaybackEvent)},id,{timeout:10000});
+     const d=await page.evaluate(()=>KotonohaAudio.getDiagnostics());
+     assert(d.lastSrc===manifest.entries[id].src&&['playing','ended'].includes(d.lastPlaybackEvent)&&d.fallbackCount===beforeInline,'Grammar example audio mismatch/fallback: '+id);
+    }
    }
    const after=await page.evaluate(()=>KotonohaAudio.getDiagnostics().fallbackCount);
    assert(after===before,meta.label+' fallback count changed');
