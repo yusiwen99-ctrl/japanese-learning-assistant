@@ -1546,7 +1546,7 @@ async function visitPracticeSection(page, name) {
     // Tablet widths retain two readable home columns; wide desktop may use three.
     await page.setViewportSize({ width: 768, height: 900 });
     await visitSection(page, 'home');
-    const tabletColumns = await page.locator('#home .grid').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
+    const tabletColumns = await page.locator('#home .grid:not(.home-quick-links)').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
     assert(tabletColumns === 2, `Tablet home layout should retain two columns: ${tabletColumns}`);
 
     // Desktop checks cover all main pages and utility screens, not just tab destinations.
