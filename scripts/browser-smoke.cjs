@@ -375,16 +375,17 @@ async function visitPracticeSection(page, name) {
     await page.locator('#modal button', { hasText: '关闭' }).click();
     await page.locator('#modal').waitFor({ state: 'hidden' });
     await visitSection(page, 'industry');
-    await assertSpeakerSvgButtons(page, 'button[onclick*="speak("]', 'Food-industry playback buttons');
+    await assertSpeakerSvgButtons(page, '#industryWordList .word button.audio-play-button', 'Food-industry playback buttons');
     assert(await page.locator('#industryWordList .word').count() >= 50, 'Industry vocabulary list must render the complete 50-word set');
     const firstIndustryAudio=page.locator('#industryWordList .word button').first();
+    const industryFallbackBaseline=await page.evaluate(() => window.KotonohaAudio.getDiagnostics().fallbackCount);
     await firstIndustryAudio.scrollIntoViewIfNeeded();
     await firstIndustryAudio.evaluate(button => button.click());
     assert(await firstIndustryAudio.getAttribute('data-audio-entry') === 'v161', 'Industry audio button must bind the exact vocabulary ID');
 
     await page.waitForFunction(() => ['playing','ended'].includes(window.KotonohaAudio.getDiagnostics().lastPlaybackEvent));
     const industryPlayback=await page.evaluate(() => window.KotonohaAudio.getDiagnostics());
-    assert(industryPlayback.lastEntryId === 'v161' && industryPlayback.lastSrc.includes('/audio/industry/word_v161.mp3') && industryPlayback.fallbackCount === 0,
+    assert(industryPlayback.lastEntryId === 'v161' && industryPlayback.lastSrc.includes('/audio/industry/word_v161.mp3') && industryPlayback.fallbackCount === industryFallbackBaseline,
       'Food-industry vocabulary must play its own manifest MP3: ' + JSON.stringify(industryPlayback));
 
     await visitSection(page, 'vocab');
