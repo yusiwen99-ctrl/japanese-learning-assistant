@@ -679,6 +679,7 @@ function playShadowRecording(){if(!shadowUrl){$('recordStatus').textContent='请
 
 
 let examQuestions=[],examIndex=0,examScore=0,examAnswered=false,examActive=false;
+function startMockExamFromHome(event){if(event){event.preventDefault();event.stopPropagation();}startMockExam();if(examActive)go('exam');}
 function startMockExam(){if(!preparePracticeStart('mockExam'))return;
  const pool=[];Object.entries(FOUNDATION_LESSONS).filter(([lessonId])=>/^n5-l0[1-7]$/.test(lessonId)).forEach(([lessonId,lesson])=>(lesson.questions||[]).forEach((q,index)=>pool.push({lessonId,index,question:q[0],choices:q[1],answer:q[2],why:q[3]})));ADJ_QUESTIONS.forEach((q,index)=>pool.push({lessonId:'n5-l08',index,question:q.q,choices:q.choices,answer:q.a,why:q.why}));KARA_QUESTIONS.forEach((q,index)=>pool.push({lessonId:'n5-l09',index,question:q.q,choices:q.choices,answer:q.a,why:q.why}));
  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
