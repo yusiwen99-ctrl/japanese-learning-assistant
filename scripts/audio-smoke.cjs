@@ -7,19 +7,21 @@ const { chromium } = require('playwright');
 
 const root = path.resolve(__dirname, '..');
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'audio-manifest.json'), 'utf8'));
-const targetLessons = new Set(['第8课', '第9课', '第10课']);
-const lessonDirs = ['audio/lesson08', 'audio/lesson09', 'audio/lesson10'];
-const entries = Object.entries(manifest.entries || {}).filter(([, entry]) => targetLessons.has(entry.lesson));
+const entries = Object.entries(manifest.entries || {});
 const expected = entries.map(([, entry]) => entry.src);
+const kanaEntries = entries.filter(([, entry]) => entry.lesson === '基础假名');
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
 }
 
-function listActualFiles() {
-  return lessonDirs.flatMap(dir => fs.readdirSync(path.join(root, dir), { withFileTypes: true })
-    .filter(item => item.isFile() && item.name.toLowerCase().endsWith('.mp3'))
-    .map(item => path.posix.join(dir, item.name)));
+function listActualFiles(dir = 'audio') {
+  const absolute = path.join(root, dir);
+  return fs.readdirSync(absolute, { withFileTypes: true }).flatMap(item => {
+    const relative = path.posix.join(dir, item.name);
+    if (item.isDirectory()) return listActualFiles(relative);
+    return item.isFile() && item.name.toLowerCase().endsWith('.mp3') ? [relative] : [];
+  });
 }
 
 function createServer() {
@@ -56,25 +58,36 @@ function createServer() {
 }
 
 async function main() {
-  assert(entries.length === 96, 'Expected 96 lesson 8-10 manifest entries, found ' + entries.length);
-  assert(new Set(expected).size === 96, 'Duplicate audio src paths found in manifest');
-  assert(expected.every(src => typeof src === 'string' && /^audio\/lesson(08|09|10)\/.+\.mp3$/.test(src) && !src.includes('..')),
-    'Manifest contains an invalid lesson 8-10 audio path');
+  assert(entries.length === 439, 'Expected all 439 manifest audio entries, found ' + entries.length);
+  assert(kanaEntries.length === 104, 'Expected all 104 basic kana manifest entries, found ' + kanaEntries.length);
+  const allowedAudioPath = src => {
+    if (typeof src !== 'string' || !src.startsWith('audio/') || !src.endsWith('.mp3') || src.includes('..')) return false;
+    const folder = src.split('/')[1];
+    return /^lesson(0[1-9]|10)$/.test(folder) || ['listening', 'verbs', 'kana', 'industry'].includes(folder);
+  };
+  assert(expected.every(allowedAudioPath), 'Manifest contains an invalid full-site audio path');
+  const industryEntries = entries.filter(([, entry]) => entry && entry.lesson === '食品製造業');
+  assert(industryEntries.length === 50, 'Expected exactly 50 food-manufacturing audio manifest entries');
+  assert(industryEntries.every(([id, entry]) => /^v(?:16[1-9]|1[7-9][0-9]|20[0-9]|210)$/.test(id) && entry.src === 'audio/industry/word_' + id + '.mp3'),
+    'Food-manufacturing audio IDs and paths must match one-to-one');
+
+  assert(new Set(expected).size === 439, 'Expected 439 unique audio src paths across the full manifest');
+  const shippedExpected = expected;
+  for (const src of shippedExpected) {
+    const file = path.join(root, src);
+    assert(fs.existsSync(file) && fs.statSync(file).isFile() && fs.statSync(file).size > 0, 'Missing or zero-byte manifest MP3: ' + src);
+  }
+  console.log('FULL-SITE FILE CHECK PASSED: all 439/439 manifest MP3 assets exist and are non-zero.');
 
   const actual = listActualFiles().sort();
   const expectedSorted = expected.slice().sort();
-  assert(actual.length === 96, 'Expected 96 physical MP3 files, found ' + actual.length);
+  assert(actual.length === 439, 'Expected exactly 439 physical MP3 files under audio/, found ' + actual.length);
   assert(JSON.stringify(actual) === JSON.stringify(expectedSorted),
-    'Physical MP3 paths do not exactly match manifest src paths.\nMissing: ' +
+    'Physical MP3 paths do not exactly match all manifest src paths.\\nMissing: ' +
     expectedSorted.filter(src => !actual.includes(src)).join(', ') +
-    '\nExtra: ' + actual.filter(src => !expectedSorted.includes(src)).join(', '));
+    '\\nExtra: ' + actual.filter(src => !expectedSorted.includes(src)).join(', '));
+  console.log('FULL-SITE PATH CHECK PASSED: physical MP3 set exactly matches all 439 manifest paths.');
 
-  for (const src of expected) {
-    const file = path.join(root, src);
-    const stat = fs.statSync(file);
-    assert(stat.isFile() && stat.size > 0, 'Missing or zero-byte MP3: ' + src);
-  }
-  console.log('FILE CHECK PASSED: 96/96 MP3 files exist, non-zero, unique, and exactly match manifest src paths.');
 
   const server = createServer();
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -85,14 +98,14 @@ async function main() {
   page.on('pageerror', error => pageErrors.push(error.message));
 
   try {
-    for (const src of expected) {
+    for (const src of shippedExpected) {
       const response = await fetch(base + '/' + src);
       assert(response.status === 200, 'Audio HTTP ' + response.status + ': ' + src);
       const bytes = await response.arrayBuffer();
       assert(bytes.byteLength > 0, 'HTTP returned empty audio body: ' + src);
       assert((response.headers.get('content-type') || '').startsWith('audio/mpeg'), 'Wrong MIME type for ' + src);
     }
-    console.log('HTTP CHECK PASSED: all 96 MP3 src paths return 200 with non-empty audio/mpeg bodies.');
+    console.log('FULL-SITE HTTP CHECK PASSED: all ' + shippedExpected.length + ' manifest MP3 paths return 200 with non-empty audio/mpeg bodies.');
 
     await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => window.KotonohaAudio && window.__KOTONOHA_TEST__ && document.getElementById('audioSpeedControls'));
@@ -147,16 +160,20 @@ async function main() {
     }
     console.log('PLAYBACK CHECK PASSED: 12 representative vocabulary/example/dialogue/listening clips (4 per lesson) decoded and played.');
 
-    await page.locator('[data-audio-rate="1"]').click();
+    await page.evaluate(id => window.KotonohaAudio.playEntry(id), samples[2][0]);
+    await page.locator('#audioSpeedControls.is-visible').waitFor({ state: 'visible' });
+    await page.locator('#audioSpeedControls [data-audio-rate="1"]').click();
     let rate = await page.evaluate(() => window.KotonohaAudio.getRate());
     assert(rate === 1, '1.0x speed control did not set playback rate');
-    await page.locator('[data-audio-rate="0.75"]').click();
+    await page.locator('#audioSpeedControls [data-audio-rate="0.75"]').click();
     rate = await page.evaluate(() => window.KotonohaAudio.getRate());
-    const aria = await page.locator('[data-audio-rate="0.75"]').getAttribute('aria-pressed');
+    const aria = await page.locator('#audioSpeedControls [data-audio-rate="0.75"]').getAttribute('aria-pressed');
     assert(rate === 0.75 && aria === 'true', '0.75x speed control did not activate');
-    await page.locator('[data-audio-rate="1"]').click();
+    await page.locator('#audioSpeedControls [data-audio-rate="1"]').click();
     rate = await page.evaluate(() => window.KotonohaAudio.getRate());
     assert(rate === 1, 'Returning to 1.0x speed did not work');
+    await page.evaluate(() => window.KotonohaAudio.stop());
+    await page.locator('#audioSpeedControls').waitFor({ state: 'hidden' });
     assert(pageErrors.length === 0, 'Browser runtime errors: ' + pageErrors.join(' | '));
     console.log('SPEED CHECK PASSED: 1.0x -> 0.75x -> 1.0x controls work; no page runtime errors.');
   } finally {

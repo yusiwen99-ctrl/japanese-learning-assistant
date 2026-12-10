@@ -66,7 +66,8 @@ function assert(ok, message) { if (!ok) throw new Error(message); }
         assert(['playing','ended'].includes(diagnostics.lastPlaybackEvent), lessonId + ': MP3 playback failed for ' + entryId + ': ' + JSON.stringify(diagnostics));
         assert(!String(diagnostics.lastStatus).includes('待补'), lessonId + ': fallback status shown for ' + entryId);
         assert(diagnostics.fallbackCount === before, lessonId + ': fallback triggered for ' + entryId);
-        assert(diagnostics.lastSrc && diagnostics.lastSrc.startsWith('audio/lesson' + lessonId.slice(-2) + '/'), lessonId + ': wrong MP3 path for ' + entryId + ': ' + diagnostics.lastSrc);
+        const playbackPath=diagnostics.lastSrc?new URL(diagnostics.lastSrc,'http://127.0.0.1').pathname:'';
+        assert(playbackPath.startsWith('/audio/lesson' + lessonId.slice(-2) + '/'), lessonId + ': wrong MP3 path for ' + entryId + ': ' + diagnostics.lastSrc);
         total++;
       }
       console.log('LESSON AUDIO PASS: ' + lessonId + ' — ' + actual + '/' + count + ' buttons played their exact manifest MP3 without fallback.');

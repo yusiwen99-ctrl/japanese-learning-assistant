@@ -209,3 +209,12 @@ button.answer-incorrect {
     transform: none !important;
   }
 }
+
+/* Five-key navigation and practice segment motion */
+.practice-switcher button{transition:background-color var(--motion-medium) var(--motion-ease),color var(--motion-medium) var(--motion-ease),transform var(--motion-fast) var(--motion-spring)}
+.practice-switcher button:active{transform:scale(var(--motion-press-scale))}
+.tabs button.active svg{animation:kotonoha-nav-icon-in 220ms var(--motion-spring) both}
+@keyframes kotonoha-nav-icon-in{from{transform:translateY(2px) scale(.92)}to{transform:translateY(0) scale(1)}}
+
+.practice-vocab-tag{transition:background-color var(--motion-medium) var(--motion-ease),border-color var(--motion-medium) var(--motion-ease),transform var(--motion-fast) var(--motion-spring)}
+.practice-vocab-tag:active{transform:scale(var(--motion-press-scale))}

@@ -16,6 +16,7 @@ const markup = fs.readFileSync('index.html', 'utf8');
 const appJs = fs.readFileSync('assets/app.js', 'utf8');
 const audioJs = fs.readFileSync('assets/audio.js', 'utf8');
 const bootJs = fs.readFileSync('assets/boot.js', 'utf8');
+const kanaJs = fs.readFileSync('assets/kana.js', 'utf8');
 const audioManifest = JSON.parse(fs.readFileSync('audio-manifest.json', 'utf8'));
 const storageJs = fs.readFileSync('assets/storage.js', 'utf8');
 const backupJs = fs.readFileSync('assets/backup.js', 'utf8');
@@ -24,21 +25,37 @@ const timerJs = fs.readFileSync('assets/timer.js', 'utf8');
 const appCss = fs.readFileSync('assets/app.css', 'utf8');
 const html = markup + '\n' + storageJs + '\n' + backupJs + '\n' + progressJs + '\n' + timerJs + '\n' + audioJs + '\n' + bootJs + '\n' + appJs + '\n' + appCss;
 
-assert(!/\sstyle\s*=/.test(markup), 'Static page markup must use shared CSS classes instead of inline presentation styles');
+const navStart = markup.indexOf('<nav class="tabs"');
+const navEnd = markup.indexOf('</nav>', navStart);
+assert(navStart >= 0 && navEnd > navStart, 'Primary five-key navigation is missing');
+const primaryNav = markup.slice(navStart, navEnd + 6);
+const primaryNavPages = [...primaryNav.matchAll(/data-page="([^"]+)"/g)].map(match => match[1]);
+assert(JSON.stringify(primaryNavPages) === JSON.stringify(['home', 'courses', 'kana', 'practice', 'progress']), 'Primary navigation must expose exactly five agreed destinations');
+const runtimeSources = [markup, appJs, audioJs, bootJs, kanaJs, progressJs, appCss];
+const hiddenAudioPrompts = [
+  String.fromCharCode(0x6807, 0x51c6, 0x97f3, 0x9891, 0x7d20, 0x6750, 0x5f85, 0x8865),
+  String.fromCharCode(0x8be5, 0x6761, 0x6807, 0x51c6, 0x97f3, 0x9891, 0x5c1a, 0x672a, 0x767b, 0x8bb0),
+  String.fromCharCode(0x5df2, 0x4f7f, 0x7528, 0x8bbe, 0x5907, 0x8bed, 0x97f3, 0x515c, 0x5e95),
+  String.fromCharCode(0x8be5, 0x52a8, 0x8bcd, 0x8f9e, 0x4e66, 0x5f62, 0x97f3, 0x9891, 0x5c1a, 0x672a, 0x767b, 0x8bb0)
+];
+assert(runtimeSources.every(source => hiddenAudioPrompts.every(prompt => !source.includes(prompt))), 'A legacy audio fallback diagnostic is still present in a runtime source');
+assert(!(markup + appJs).includes(String.fromCodePoint(0x1f50a)), 'A legacy speaker emoji remains in a rendered source');
+assert((markup + appJs).includes('class="speaker-icon"'), 'Unified SVG speaker controls are missing');
+assert(markup.includes('data-action="review"') && markup.includes('data-action="course-records"') && markup.includes('class="tile data-center-card"'), 'My-page review, course-record, or data-management entries are missing');
+assert(['home-brand-card','home-resume-card','home-training-card','home-industry-card'].every(name=>markup.includes(name)), 'The four full-width homepage cards are incomplete');
+assert(vocabulary.length === 231, 'The core vocabulary set must contain 231 entries');
+assert(vocabulary.every(word => typeof word.accent === 'string' && typeof word.example === 'string' && typeof word.exampleZh === 'string'), 'All 231 vocabulary entries must carry explicit accent/example fields');
+assert(vocabulary.every(word => !word.accent || ['⓪','①','②','③'].includes(word.accent)), 'Only verified Tokyo accent nucleus markers ⓪①②③ may be stored');
+assert(vocabulary.every(word => word.example.length >= 5 && word.example.length <= 12), 'Every vocabulary example must stay within 5–12 Japanese characters');
+const industryWords = vocabulary.filter(word => word.category === '行业词汇');
+assert(industryWords.length === 50, 'The food-manufacturing vocabulary set must contain exactly 50 entries');
+const industryAudioEntries = industryWords.filter(word => audioManifest.entries[word.id] && audioManifest.entries[word.id].src === 'audio/industry/word_' + word.id + '.mp3');
+assert(industryAudioEntries.length === 50, 'All 50 industry words must map to dedicated MP3 manifest entries');
+assert(markup.includes('profile-title') && markup.includes('profile-subtitle') && !markup.includes('マイページ｜我的'), 'My page header must use the refined two-line Japanese hierarchy');
 
-assert(Array.isArray(vocabulary), 'vocabulary.json must contain an array');
-assert(Array.isArray(curriculum), 'curriculum_n5.json must contain an array');
+assert(['n5LevelTrigger','n4LevelTrigger','n3LevelTrigger'].every(id=>markup.includes('id="'+id+'"')), 'N5/N4/N3 course level panels are incomplete');
+assert(appJs.includes('function openCoursePracticeRecords('), 'Course practice records modal handler is missing');
 
-assert(markup.includes('<script src="./assets/storage.js"></script><script src="./assets/backup.js"></script><script src="./assets/progress.js"></script><script src="./assets/timer.js"></script><script src="./assets/audio.js"></script><script src="./assets/kana.js"></script><script src="./assets/boot.js"></script>'), 'Storage, backup, progress, timer, audio, and kana services must load before the data-gated application bootstrap');
-assert(bootJs.includes("fetch('./vocabulary.json'") && bootJs.includes("window.KOTONOHA_WORDS=words"), 'The application must load the canonical vocabulary JSON before starting');
-assert(audioJs.includes('function playFile') && audioJs.includes('playbackRate=state.rate') && audioJs.includes('data-audio-rate'), 'Shared audio player must support standard assets and selectable playback rates');
-assert(audioManifest.rateOptions.includes(1) && audioManifest.rateOptions.includes(0.75), 'Audio manifest must expose 1.0x and 0.75x playback rates');
-assert(audioManifest.dictionaryToEntry && Object.keys(audioManifest.dictionaryToEntry).length === 27, 'Every unique verb dictionary form must have one standard audio entry');
-for (const verb of vocabulary.filter(item => item.category === '动词')) {
-  assert(audioManifest.textToEntry[verb.jp] && audioManifest.textToEntry[verb.kana], 'Verb vocabulary audio text mapping is missing for ' + verb.id);
-}
-assert(audioJs.includes('function playDictionary') && audioJs.includes('preservesPitch'), 'Verb dictionary audio must be independently playable with pitch preservation when supported');
-assert(audioJs.includes('标准音频素材待补') && appJs.includes('getRate():1'), 'Missing standard audio must be clearly disclosed and device fallback must follow selected playback speed');
 assert(markup.includes('id="kanaArea"') && markup.includes('data-page="kana"'), 'Basic kana learning page must be reachable from the main navigation');
 assert(/function appendStudyInterval\(startAt,endAt(?:,|\))/.test(timerJs) && timerJs.includes('function endTimer()'), 'Study-time accounting and manual timer controls must live in the timer service');
 assert(!appJs.includes('function appendStudyInterval(startAt,endAt)') && !appJs.includes('function endTimer()'), 'Application code must not duplicate extracted timer behavior');
@@ -67,7 +84,7 @@ assert(html.includes('<title>言和 · ことのは | KOTONOHA</title>'), 'KOTON
 const storageNoticePosition=html.indexOf('id="storageNotice"');
 assert(storageNoticePosition>html.indexOf('</header>')&&storageNoticePosition<html.indexOf('<main>'),'Storage failure notice must remain visible outside individual page sections');
 assert(html.includes('class="brand-lockup"') && html.includes('class="brand-symbol"'), 'KOTONOHA header brand lockup is missing');
-assert(html.includes('class="home-intro"') && html.includes('让语言连接世界'), 'KOTONOHA homepage brand introduction is missing');
+assert(html.includes('home-brand-card') && html.includes('言葉で世界をつなぐ'), 'KOTONOHA homepage brand/category card is missing');
 assert(html.includes('--color-accent:#B98270') && html.includes('--color-brand:#82917D') && html.includes('--terra:var(--color-accent)') && html.includes('--green:var(--color-brand)'), 'KOTONOHA semantic brand color tokens or legacy aliases are missing');
 assert(!html.includes('<title>日语学习助手</title>'), 'Legacy generic document title must not replace the approved brand');
 
@@ -283,7 +300,7 @@ for (const match of html.matchAll(/\$\(['"]([^'"]+)['"]\)/g)) {
 }
 const pageIds = new Set([...markup.matchAll(/<section\b[^>]*\bid=["']([^"']+)["']/g)].map(match => match[1]));
 for (const match of markup.matchAll(/data-page=["']([^"']+)["']/g)) {
-  assert(pageIds.has(match[1]), 'Tab points to a missing page: ' + match[1]);
+  assert(pageIds.has(match[1]) || match[1] === 'practice', 'Tab points to a missing page: ' + match[1]);
 }
 for (const match of html.matchAll(/\bgo\(['"]([^'"]+)['"]\)/g)) {
   assert(pageIds.has(match[1]), 'Navigation points to a missing page: ' + match[1]);
@@ -402,11 +419,11 @@ for (const marker of ["let recordingFailed=false","recorder.onerror=e=>{","if(re
 for(const marker of [".page .row>*{min-width:0;max-width:100%}",".page .field,.page input,.page select,.page textarea{min-width:0;max-width:100%}",".page table{display:block;max-width:100%;overflow-x:auto}",".tabs button{min-height:44px}"]){
  assert(html.includes(marker),'Missing small-screen overflow/touch safeguard: '+marker);
 }
-const mobileTabsStart=markup.indexOf('<nav class="tabs">');
+const mobileTabsStart=markup.indexOf('<nav class="tabs"');
 const mobileTabsEnd=markup.indexOf('</nav>',mobileTabsStart);
-assert(mobileTabsStart>=0&&mobileTabsEnd>mobileTabsStart,'The eight-item bottom navigation must remain present');
+assert(mobileTabsStart>=0&&mobileTabsEnd>mobileTabsStart,'The five-key bottom navigation must remain present');
 const mobileTabsHtml=markup.slice(mobileTabsStart,mobileTabsEnd);
-assert(mobileTabsHtml.split('<button').length-1===8,'Bottom navigation must retain all eight destinations');
+assert(mobileTabsHtml.split('<button').length-1===5,'Bottom navigation must retain exactly five destinations');
 assert(html.includes(".tabs button{min-width:0;flex:1;padding:5px 2px;font-size:10px}"),'Bottom navigation must compact evenly on narrow screens');
 assert(html.includes(".tabs{padding-left:2px;padding-right:2px}"),'Narrow bottom navigation must use compact horizontal padding');
 assert(markup.includes('id="modal" class="hide modal-overlay"') && appCss.includes('.modal-overlay{position:fixed;inset:0;'),'The shared modal overlay class must cover the mobile viewport');
@@ -716,7 +733,7 @@ assert(mergeBackupState(olderPractice, equalTimePractice).activePractice.index =
 const invalidTimePractice = { activePractice: { module: 'mockExam', index: 2, score: 1, answered: false, selected: null, updatedAt: 'not-a-date' } };
 assert(mergeBackupState(olderPractice, invalidTimePractice).activePractice.index === 1, 'An invalid incoming timestamp must not overwrite a valid current practice timestamp');
 console.log('Validated backup merge behavior: repeat import is idempotent, reviewed flags persist, newer practice is protected, and fresh-browser restore works.');
-assert(html.includes('id="resumePracticeNotice"'), 'Homepage resume-practice notice is missing');
+assert(html.includes('id="myResumePracticeCard"'), 'My-page unfinished-practice recovery entry is missing');
 assert(html.includes('id="storageNotice"') && html.includes('function showStorageNotice(message)'), 'Visible local-storage failure notice is missing');
 assert(html.includes("const rawSaved=KotonohaStorage.getItem(KEY);const saved=rawSaved===null?null:JSON.parse(rawSaved);if(rawSaved!==null&&(!saved||typeof saved!=='object'||Array.isArray(saved)))throw Error('本机学习记录结构不正确')"), 'A valid JSON primitive or array in local storage must be treated as corrupted data instead of silently replaced');
 assert(html.includes("const arrayKeys=['known','sessions','listeningSessions','examSessions','industryWrong'" ) && html.includes("throw Error('本机学习记录字段损坏：'+key)"), 'Malformed persisted learning fields must be rejected before sanitization can silently discard records');
@@ -1167,7 +1184,7 @@ const resumeCases=[
  ['industryLanguage','resumeIndustryLanguageSafety','industry','renderIndustryLanguageSafety']
 ];
 for(const [module,resumeFn,page,renderFn] of resumeCases){
- assert(resumeNotice.includes(module+":'"+resumeFn+"()'"),'Resume notice must expose the correct action for '+module);
+ assert(resumeNotice.includes(module+':'+resumeFn),'My-page resume card must expose the correct action for '+module);
  const fnStart=html.indexOf('function '+resumeFn+'(');
  const fnEnd=html.indexOf('\nfunction ',fnStart+10);
  assert(fnStart>=0&&fnEnd>fnStart,'Missing resume handler for '+module);

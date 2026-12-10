@@ -1,0 +1,118 @@
+name: Generate 50 food-manufacturing VOICEVOX MP3 assets
+
+on:
+  push:
+    branches:
+      - feat/phase2-uiux-audio-fullsite
+    paths:
+      - 'audio-manifest.json'
+      - 'scripts/generate-lesson-audio.cjs'
+      - 'scripts/audio-smoke.cjs'
+      - '.github/workflows/generate-industry-audio.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kotonoha-industry-audio-v8-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  generate-industry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      voicevox:
+        image: voicevox/voicevox_engine:cpu-ubuntu20.04-latest
+        ports:
+          - 50021:50021
+    steps:
+      - name: Checkout development branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install bundled FFmpeg without system package mirrors
+        run: |
+          npm install --no-save --package-lock=false ffmpeg-static playwright
+          FFMPEG_BIN="$(node -p "require('ffmpeg-static')")"
+          test -x "$FFMPEG_BIN"
+          echo "$(dirname "$FFMPEG_BIN")" >> "$GITHUB_PATH"
+          "$FFMPEG_BIN" -version | head -n 1
+
+      - name: Install Chromium for audio HTTP and playback smoke
+        run: npx playwright install --with-deps chromium
+
+      - name: Freeze all 389 pre-existing MP3 files
+        run: |
+          find audio -type f -name '*.mp3' -print0 | sort -z | xargs -0 sha256sum > /tmp/kotonoha-389-audio.sha256
+          test "$(wc -l < /tmp/kotonoha-389-audio.sha256 | tr -d ' ')" = "389"
+          for id in $(seq 161 210); do
+            file="audio/industry/word_v${id}.mp3"
+            test ! -e "$file" || { echo "Refusing to overwrite existing industry asset: $file"; exit 1; }
+          done
+
+      - name: Verify protected M0 files and scripts
+        run: |
+          test "$(git rev-parse HEAD:assets/timer.js)" = "730263bcef60e1c45f3bd9d49fdd263e5d9c6fb9"
+          test "$(git rev-parse HEAD:assets/storage.js)" = "241d3714c4cbdc9d95fbd2ad74835fad887f2db4"
+          test "$(git rev-parse HEAD:assets/backup.js)" = "d422c8f85c360b8ee6285a26c1b98936270f55ac"
+          node --check scripts/generate-lesson-audio.cjs
+
+      - name: Wait for VOICEVOX
+        env:
+          VOICEVOX_URL: http://127.0.0.1:50021
+        run: |
+          for attempt in $(seq 1 90); do
+            if curl --silent --fail "$VOICEVOX_URL/version" >/dev/null; then
+              echo "VOICEVOX ready"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "VOICEVOX did not become ready"
+          exit 1
+
+      - name: Generate exactly 50 new industry MP3 files
+        env:
+          VOICEVOX_URL: http://127.0.0.1:50021
+          VOICEVOX_PRIMARY_ID: "16"
+          VOICEVOX_FALLBACK_ID: "2"
+          GENERATE_INDUSTRY_ONLY: "1"
+          EXPECTED_AUDIO_COUNT: "50"
+          TARGET_AUDIO_IDS: "v161,v162,v163,v164,v165,v166,v167,v168,v169,v170,v171,v172,v173,v174,v175,v176,v177,v178,v179,v180,v181,v182,v183,v184,v185,v186,v187,v188,v189,v190,v191,v192,v193,v194,v195,v196,v197,v198,v199,v200,v201,v202,v203,v204,v205,v206,v207,v208,v209,v210"
+        run: node scripts/generate-lesson-audio.cjs
+
+      - name: Verify all original 389 MP3 files remain byte-for-byte unchanged
+        run: sha256sum --check /tmp/kotonoha-389-audio.sha256
+
+      - name: Verify the 50 new MP3 files and full manifest
+        run: |
+          test "$(find audio/industry -type f -name '*.mp3' | wc -l | tr -d ' ')" = "50"
+          node scripts/audio-smoke.cjs
+
+      - name: Stage only the 50 newly generated industry MP3 files
+        run: |
+          git add audio/industry
+          count="$(git diff --cached --name-only | awk 'END {print NR}')"
+          test "$count" = "50" || { echo "Expected 50 staged assets, found $count"; git diff --cached --name-only; exit 1; }
+          git diff --cached --name-only | while IFS= read -r file; do
+            case "$file" in audio/industry/word_v*.mp3) ;; *) echo "Unexpected staged path: $file"; exit 1;; esac
+          done
+          git diff --cached --quiet -- assets/timer.js assets/storage.js assets/backup.js audio/kana audio/lesson01 audio/lesson02 audio/lesson03 audio/lesson04 audio/lesson05 audio/lesson06 audio/lesson07 audio/lesson08 audio/lesson09 audio/lesson10 audio/listening audio/verbs || {
+            echo "Protected code or original MP3 assets changed"; exit 1;
+          }
+
+      - name: Commit and push the 50 industry MP3 files
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+users.noreply.github.com'
+          git commit -m 'audio: add 50 food-manufacturing VOICEVOX assets'
+          git push origin HEAD:$GITHUB_REF_NAME

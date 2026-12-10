@@ -9,7 +9,9 @@ const root = path.resolve(__dirname, '..');
 const mimeTypes = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
-  '.css': 'text/css; charset=utf-8'
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.mp3': 'audio/mpeg'
 };
 const server = http.createServer((req, res) => {
   let pathname;
@@ -46,9 +48,40 @@ function assert(condition, message) {
 }
 
 async function visitSection(page, name) {
-  await page.evaluate(sectionName => go(sectionName), name);
+  await page.waitForFunction(() => typeof window.go === 'function');
+  if (['listening', 'shadowing', 'vocab', 'grammar', 'exam'].includes(name)) {
+    await visitPracticeSection(page, name);
+    return;
+  }
+  if (['home', 'courses', 'kana', 'progress'].includes(name)) {
+    await page.locator(`.tabs button[data-page="${name}"]`).click();
+  } else {
+    await page.locator('.tabs button[data-page="home"]').click();
+    if (name === 'industry') await page.locator('#home .home-industry-card').click();
+    else if (name === 'backup') { await page.locator('.tabs button[data-page="progress"]').click(); await page.locator('.data-center-card').click(); }
+    else if (name === 'review') { await page.locator('.tabs button[data-page="progress"]').click(); await page.locator('#progress [data-action="review"]').click(); }
+    else throw new Error('Unknown smoke-test section: ' + name);
+  }
   await page.locator(`#${name}`).waitFor({ state: 'visible' });
   // Let the existing page transition settle before measuring the rendered layout.
+  await page.waitForTimeout(260);
+}
+async function assertSpeakerSvgButtons(page, selector, description) {
+  const result = await page.locator(selector).evaluateAll(nodes => ({
+    total: nodes.length,
+    missing: nodes.filter(node => !node.querySelector('svg.speaker-icon')).map(node => node.outerHTML.slice(0, 180))
+  }));
+  assert(result.total > 0, description + ': no playback controls were found');
+  assert(result.missing.length === 0, description + ': playback controls missing shared SVG speaker icon: ' + JSON.stringify(result.missing));
+}
+
+async function visitPracticeSection(page, name) {
+  await page.waitForFunction(() => typeof window.go === 'function');
+  await page.locator('.tabs button[data-page="practice"]').click();
+  await page.locator('#listening').waitFor({ state: 'visible' });
+  await page.waitForTimeout(180);
+  await page.locator(`#listening .practice-switcher button[data-practice-page="${name}"]`).click();
+  await page.locator(`#${name}`).waitFor({ state: 'visible' });
   await page.waitForTimeout(260);
 }
 
@@ -58,6 +91,16 @@ async function visitSection(page, name) {
   const browser = await chromium.launch({ headless: true });
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
   const pageErrors = [];
+  const stylesheetResponses = [];
+  page.on('response', response => {
+    if (response.url().includes('/assets/app.css')) {
+      stylesheetResponses.push({
+        url: response.url(),
+        status: response.status(),
+        contentType: response.headers()['content-type'] || ''
+      });
+    }
+  });
   page.on('pageerror', error => pageErrors.push(error.message));
   await page.addInitScript(() => {
     window.__failIndustryLanguageCompletionSave = false;
@@ -95,7 +138,42 @@ async function visitSection(page, name) {
   try {
     await page.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
     await page.locator('#home').waitFor({ state: 'visible' });
-    assert((await page.locator('#homeWords').textContent()).trim() !== '0', 'Home vocabulary count did not initialize');
+    await page.waitForFunction(() => Array.from(document.styleSheets).some(sheet => sheet.href && sheet.href.includes('/assets/app.css')));
+    const stylesheetHealth = await page.evaluate(() => ({
+      count: document.styleSheets.length,
+      appCssLoaded: Array.from(document.styleSheets).some(sheet => sheet.href && sheet.href.includes('/assets/app.css'))
+    }));
+    assert(stylesheetHealth.count >= 2 && stylesheetHealth.appCssLoaded,
+      'Stylesheets did not load: ' + JSON.stringify(stylesheetHealth));
+    const appCssResponse = stylesheetResponses.find(item => item.url.includes('/assets/app.css'));
+    assert(appCssResponse && appCssResponse.status === 200 && appCssResponse.contentType.toLowerCase().includes('text/css'),
+      'assets/app.css must return HTTP 200 with text/css: ' + JSON.stringify({ appCssResponse, stylesheetResponses }));
+    const homeStyleHealth = await page.evaluate(() => {
+      const card = document.querySelector('#home .home-brand-card');
+      const logo = document.querySelector('.brand-symbol');
+      const cardStyle = getComputedStyle(card);
+      const logoStyle = getComputedStyle(logo);
+      return {
+        cardDisplay: cardStyle.display,
+        cardRadius: cardStyle.borderRadius,
+        cardPadding: cardStyle.padding,
+        logoWidth: logo.getBoundingClientRect().width,
+        logoCssWidth: logoStyle.width,
+        viewportWidth: document.documentElement.clientWidth
+      };
+    });
+    assert(homeStyleHealth.cardDisplay === 'flex' && homeStyleHealth.cardRadius !== '0px'
+      && homeStyleHealth.cardPadding !== '0px',
+      'Home card CSS did not apply (possible unstyled HTML): ' + JSON.stringify(homeStyleHealth));
+    assert(homeStyleHealth.logoWidth > 0 && homeStyleHealth.logoWidth <= 64
+      && homeStyleHealth.logoWidth < homeStyleHealth.viewportWidth / 2,
+      'Brand SVG is not constrained to its intended compact size: ' + JSON.stringify(homeStyleHealth));
+    assert((await page.locator('#home .home-brand-card button').textContent()).trim() === 'メニュー'
+      && (await page.locator('#home .home-resume-card button').textContent()).trim() === 'ツヅキ'
+      && (await page.locator('#home .home-training-card button').textContent()).trim() === 'トレ開始'
+      && (await page.locator('#home .home-industry-card button').textContent()).trim() === 'テーマ開始',
+      'Home primary-card action labels are inconsistent');
+    assert((await page.locator('#myWords').textContent()).trim() !== '0', 'Home vocabulary count did not initialize');
 
     // Shared motion tokens must be present, and reduced-motion must remove nonessential animation.
     const motionTokens = await page.evaluate(() => {
@@ -121,11 +199,11 @@ async function visitSection(page, name) {
         accent: root.getPropertyValue('--color-accent').trim(),
         bodyFont: getComputedStyle(document.body).fontFamily,
         japaneseFont: getComputedStyle(document.querySelector('#flashcardJapanese')).fontFamily,
-        cardRadius: getComputedStyle(document.querySelector('.card')).borderRadius
+        cardRadius: getComputedStyle(document.querySelector('#flashcardCard')).borderRadius
       };
     });
     assert(visualTokens.page.toLowerCase() === '#f1eee7' && visualTokens.surface.toLowerCase() === '#fffefb'
-      && visualTokens.ink.toLowerCase() === '#343b36' && visualTokens.brand.toLowerCase() === '#82917d'
+      && visualTokens.ink.toLowerCase() === '#111827' && visualTokens.brand.toLowerCase() === '#82917d'
       && visualTokens.accent.toLowerCase() === '#b98270',
       'KOTONOHA semantic color tokens were missing or changed: ' + JSON.stringify(visualTokens));
     assert(visualTokens.bodyFont.includes('PingFang SC') && visualTokens.japaneseFont.includes('Hiragino Sans'),
@@ -163,19 +241,192 @@ async function visitSection(page, name) {
     assert(reducedMotionErrors.length === 0, 'Reduced-motion browser runtime errors: ' + reducedMotionErrors.join(' | '));
     await reducedMotionContext.close();
 
-    for (const pageName of ['courses', 'kana', 'listening', 'shadowing', 'vocab', 'grammar', 'progress']) {
+    const bottomNavigation = await page.locator('.tabs button').evaluateAll(nodes => nodes.map(node => node.dataset.page));
+    assert(JSON.stringify(bottomNavigation) === JSON.stringify(['home', 'courses', 'kana', 'practice', 'progress']),
+      'Bottom navigation must contain exactly the five agreed destinations: ' + JSON.stringify(bottomNavigation));
+    for (const pageName of ['courses', 'kana', 'progress']) {
       await page.locator(`.tabs button[data-page="${pageName}"]`).click();
       await page.locator(`#${pageName}`).waitFor({ state: 'visible' });
     }
+    for (const practicePage of ['listening', 'shadowing', 'vocab', 'grammar', 'exam']) {
+      await visitPracticeSection(page, practicePage);
+    }
+    await visitSection(page, 'home');
+    assert(await page.locator('#home .home-main-card').count() === 4, 'Home must show exactly four full-width main cards');
+    const homeCapsules = await page.evaluate(() => {
+      const buttons = [...document.querySelectorAll('#home .home-main-card .btn'), document.querySelector('#toggleTimer')];
+      return buttons.map(button => { const style=getComputedStyle(button),rect=button.getBoundingClientRect(); return {text:button.textContent.trim(),width:rect.width,height:rect.height,whiteSpace:style.whiteSpace,flexShrink:style.flexShrink,display:style.display,borderRadius:style.borderRadius}; });
+    });
+    assert(homeCapsules.length === 5 && homeCapsules.every(button => Math.abs(button.width-120) < 0.1 && Math.abs(button.height-42) < 0.1 && button.whiteSpace === 'nowrap' && button.flexShrink === '0' && ['flex','inline-flex'].includes(button.display) && button.borderRadius === '999px'),
+      'All five home/timer capsule buttons must have identical 120x42 single-line geometry: ' + JSON.stringify(homeCapsules));
+    const timerButton = page.locator('#toggleTimer');
+    assert(await timerButton.innerText() === 'タイマー開始', 'Timer initial state must be Japanese タイマー開始');
+    await timerButton.click();
+    assert(await timerButton.innerText() === 'タイマー終了', 'Timer active state must be Japanese タイマー終了');
+    await timerButton.click();
+    assert(await timerButton.innerText() === 'タイマー開始', 'Timer stopped state must reset to Japanese タイマー開始');
+
+    const homeBrandMetrics = await page.locator('.home-brand-card').evaluate(node => { const rect=node.getBoundingClientRect(), parent=node.closest('section'); return {display:getComputedStyle(node).display,visibility:getComputedStyle(node).visibility,opacity:getComputedStyle(node).opacity,width:rect.width,height:rect.height,parentClass:parent?.className,parentDisplay:parent?getComputedStyle(parent).display:'',parentHeight:parent?.getBoundingClientRect().height}; });
+    assert(homeBrandMetrics.width > 0 && homeBrandMetrics.height > 0 && homeBrandMetrics.visibility !== 'hidden', 'Home brand card is not visibly rendered: ' + JSON.stringify(homeBrandMetrics));
+    const currentResumeTitle = await page.locator('#homeResumeTitle').textContent();
+    assert(currentResumeTitle.includes('N5') && currentResumeTitle.includes('第9课') && currentResumeTitle.includes('から'), 'Home resume card did not reflect the latest N5 lesson progress: ' + currentResumeTitle);
+    await page.locator('.home-resume-card button').click();
+    await page.locator('#modal').waitFor({ state: 'visible' });
+    assert(await page.locator('#modalTitle').innerText() === '课程详情', 'Home resume action did not open the active lesson');
+    await page.locator('#modal button', { hasText: '关闭' }).click();
+    await page.locator('#modal').waitFor({ state: 'hidden' });
+    await visitSection(page, 'home');
+    assert(await page.locator('#home .stats, #home .home-quick-links, #home .section').count() === 0, 'Removed home summary tiles or transition heading are still present');
+    assert(!(await page.locator('#home').innerText()).includes('世界名片'), 'Redundant World Business Card category module must not appear on the home page');
+    assert(await page.locator('#home .home-main-card').count() === 4, 'Home should retain only its four primary learning cards after removing redundant category modules');
+    await page.locator('.home-brand-card').click();
+    await page.locator('#modal').waitFor({ state: 'visible' });
+    assert(await page.locator('#modalTitle').isHidden(), 'Category menu must not show the redundant 学習メニュー title');
+    assert(await page.locator('#modal .modal-sheet>.row button').count() === 1 && await page.locator('#modal .modal-sheet>.row button').innerText() === '关闭', 'Category modal header must contain only the close control');
+    assert(await page.locator('#modal .home-category-option').count() === 7, 'Category menu should expose six existing categories plus short reading');
+    assert(await page.locator('#modal .home-category-option .menu-icon').count() === 7, 'Each category card must have a clear icon');
+    assert(await page.locator('#modal .home-category-option[data-category-page="shortReading"] svg[aria-label="東京タワー"]').count() === 1, 'Short-reading category must use its custom Tokyo Tower SVG icon');
+    assert(await page.locator('#modal .menu-modal, #modal.menu-modal').count() === 1, 'Category menu must use the clean header style');
+    assert(await page.locator('#modal .home-category-option strong').first().evaluate(node => getComputedStyle(node).fontSize) === '20px', 'Category menu titles must use 20px bold typography');
+    await page.locator('#modal .home-category-option[data-category-page="shortReading"]').click();
+    await page.locator('#shortReading').waitFor({state:'visible'});
+    assert((await page.locator('#shortReading').innerText()).includes('日本語の短文読解'), 'Short-reading page did not open');
+    assert((await page.locator('#shortReading').innerText()).includes('JR東京駅・車内アナウンス'), 'Short-reading page must reserve the JR Tokyo Station announcement module');
+    assert((await page.locator('#shortReading').innerText()).includes('職場での会話'), 'Short-reading page must reserve workplace dialogue modules');
+    await page.locator('#modal').waitFor({ state: 'hidden' });
+    await visitSection(page, 'home');
+    await visitSection(page, 'courses');
+    assert(await page.locator('#n5LessonList .lesson').count() === 25, 'N5 section must retain all 25 configured N5 lessons');
+    assert(await page.locator('#n5LessonList').isVisible(), 'N5 section should be expanded by default');
+    await page.locator('#n4LevelTrigger').click();
+    await page.locator('#modal').waitFor({ state: 'visible' });
+    assert((await page.locator('#modalTitle').innerText()).includes('N4'), 'N4 placeholder did not show a friendly preparing notice');
+    await page.locator('#modal button', { hasText: '关闭' }).click();
+    await page.locator('#modal').waitFor({ state: 'hidden' });
+    await page.locator('#n3LevelTrigger').click();
+    await page.locator('#modal').waitFor({ state: 'visible' });
+    assert((await page.locator('#modalTitle').innerText()).includes('N3'), 'N3 placeholder did not show a friendly preparing notice');
+    await page.locator('#modal button', { hasText: '关闭' }).click();
+    await page.locator('#modal').waitFor({ state: 'hidden' });
+    await visitSection(page, 'progress');
+    assert(await page.locator('#progress .profile-group').count() === 2, 'My page should contain progress/review and data-management groups');
+    assert(await page.locator('#progress .profile-title').innerText() === 'マイページ', 'My page main title must be pure Japanese');
+    assert(await page.locator('#progress .profile-subtitle').innerText() === '学習記録・復習・データ管理', 'My page subtitle must appear as a separate line');
+    assert(await page.locator('#progress .section').count() === 0 && !(await page.locator('#progress').innerText()).includes('｜我的'), 'My page must not retain the old mixed-language heading');
+
+    assert(await page.locator('#progress [data-action="review"]').count() === 1, 'My page must contain one review-focus entry');
+    assert(await page.locator('#progress [data-action="course-records"]').count() === 1, 'My page must contain one course-practice-record entry');
+    await visitSection(page, 'progress');
+    await page.locator('#progress [data-action="review"]').click();
+    await page.locator('#review').waitFor({ state: 'visible' });
+    await visitSection(page, 'progress');
+    await page.locator('#progress [data-action="course-records"]').click();
+    await page.locator('#modal').waitFor({ state: 'visible' });
+    assert(await page.locator('#modalTitle').innerText() === '课程练习记录', 'My-page course-record card did not open its records modal');
+    await page.locator('#modal button', { hasText: '关闭' }).click();
+    await page.locator('#modal').waitFor({ state: 'hidden' });
+    await page.locator('#progress [data-action="course-records"]').focus();
+    await page.keyboard.press('Enter');
+    await page.locator('#modal').waitFor({ state: 'visible' });
+    assert(await page.locator('#modalTitle').innerText() === '课程练习记录', 'My-page course-record shortcut failed on keyboard activation');
+    await page.locator('#modal button', { hasText: '关闭' }).click();
+    await page.locator('#modal').waitFor({ state: 'hidden' });
     await page.locator('.tabs button[data-page="kana"]').click();
     await page.locator('#kanaArea .kana-cell').first().waitFor({ state: 'visible' });
     assert(await page.locator('#kanaArea .kana-cell').count() === 104, 'Basic kana module did not render all 104 kana entries');
+    assert(await page.locator('#kanaArea .kana-cell .speaker-icon').count() === 104,
+      'Kana playback controls must use the shared SVG speaker icon');
+    const yoonGrid = page.locator('#kanaArea .kana-card').filter({ has: page.locator('h3', { hasText: '拗音' }) }).locator('.kana-grid');
+    assert(await yoonGrid.locator('.kana-cell').count() === 33, 'Yoon grid must contain all 33 combinations');
+    const yoonLayout = await yoonGrid.evaluate(node => ({
+      columns: getComputedStyle(node).gridTemplateColumns.split(' ').length,
+      nowrap: [...node.querySelectorAll('.kana-meta')].every(item => getComputedStyle(item).whiteSpace === 'nowrap'),
+      labels: [...node.querySelectorAll('.kana-meta')].slice(0, 3).map(item => item.textContent)
+    }));
+    assert(yoonLayout.columns === 3, 'Yoon grid must render in exactly three columns: ' + JSON.stringify(yoonLayout));
+    assert(yoonLayout.nowrap, 'Yoon katakana/romaji labels must not wrap');
+    assert(yoonLayout.labels[0] === 'キャ · kya' && yoonLayout.labels[1] === 'キュ · kyu',
+      'Yoon cells must show katakana paired with romaji: ' + JSON.stringify(yoonLayout.labels));
+    // Every kana card must synchronously enter a visible loading state and resolve to its manifest-backed MP3.
+    for (let index = 0; index < 104; index++) {
+      const button = page.locator('#kanaArea .kana-cell').nth(index);
+      await button.click();
+      const immediate = await button.evaluate(node => ({
+        entry: node.dataset.audioEntry,
+        className: node.className,
+        pressed: node.getAttribute('aria-pressed'),
+        diagnostics: window.KotonohaAudio.getDiagnostics()
+      }));
+      assert(immediate.entry && immediate.diagnostics.lastEntryId === immediate.entry,
+        'Kana card ' + index + ' did not resolve through its manifest entry: ' + JSON.stringify(immediate));
+      assert((immediate.className.includes('is-loading') || immediate.className.includes('is-playing')) && immediate.pressed === 'true',
+        'Kana card ' + immediate.entry + ' did not show immediate click feedback: ' + JSON.stringify(immediate));
+      assert(immediate.diagnostics.lastSrc.endsWith('/audio/kana/' + immediate.entry + '.mp3'),
+        'Kana card ' + immediate.entry + ' resolved to an unexpected audio URL: ' + immediate.diagnostics.lastSrc);
+      await page.waitForFunction(() => ['playing', 'ended', 'error'].includes(window.KotonohaAudio.getDiagnostics().lastPlaybackEvent));
+      const outcome = await page.evaluate(() => window.KotonohaAudio.getDiagnostics().lastPlaybackEvent);
+      assert(outcome === 'playing' || outcome === 'ended', 'Kana audio did not start for ' + immediate.entry + ': ' + outcome);
+      await page.evaluate(() => window.KotonohaAudio.stop());
+    }
+    // Course buttons use the same click capture and audio state lifecycle.
+    await page.evaluate(() => window.__KOTONOHA_TEST__.openLesson('n5-l08'));
+    await page.locator('#modal').waitFor({ state: 'visible' });
+    const courseAudioButton = page.locator('#modalContent button[data-audio-entry]').first();
+    await courseAudioButton.waitFor({ state: 'visible' });
+    const courseEntry = await courseAudioButton.getAttribute('data-audio-entry');
+    await courseAudioButton.click();
+    await page.waitForFunction(() => ['playing', 'error'].includes(window.KotonohaAudio.getDiagnostics().lastPlaybackEvent));
+    const coursePlayback = await page.evaluate(() => window.KotonohaAudio.getDiagnostics());
+    assert(coursePlayback.lastPlaybackEvent === 'playing' && coursePlayback.lastEntryId === courseEntry,
+      'Course audio button did not start the expected manifest entry: ' + JSON.stringify(coursePlayback));
+    assert(coursePlayback.lastSrc.includes('/audio/lesson08/'),
+      'Course audio button resolved outside the lesson 8 audio directory: ' + coursePlayback.lastSrc);
+    await page.evaluate(() => window.KotonohaAudio.stop());
+    await page.locator('#modal button', { hasText: '关闭' }).click();
+    await page.locator('#modal').waitFor({ state: 'hidden' });
+    await visitSection(page, 'industry');
+    await assertSpeakerSvgButtons(page, '#industryWordList .word button.audio-play-button', 'Food-industry playback buttons');
+    assert(await page.locator('#industryWordList .word').count() >= 50, 'Industry vocabulary list must render the complete 50-word set');
+    const firstIndustryAudio=page.locator('#industryWordList .word button').first();
+    const industryFallbackBaseline=await page.evaluate(() => window.KotonohaAudio.getDiagnostics().fallbackCount);
+    await firstIndustryAudio.scrollIntoViewIfNeeded();
+    assert(await firstIndustryAudio.getAttribute('data-audio-entry') === 'v161', 'Industry audio button must bind the exact vocabulary ID');
+    // A trusted pointer tap on the word row exercises the same one-instance MP3 player.
+    await page.locator('#industryWordList .word').first().click();
+
+    await page.waitForFunction(() => ['playing','ended'].includes(window.KotonohaAudio.getDiagnostics().lastPlaybackEvent));
+    const industryPlayback=await page.evaluate(() => window.KotonohaAudio.getDiagnostics());
+    assert(industryPlayback.lastEntryId === 'v161' && industryPlayback.lastSrc.includes('/audio/industry/word_v161.mp3') && industryPlayback.fallbackCount === industryFallbackBaseline,
+      'Food-industry vocabulary must play its own manifest MP3: ' + JSON.stringify(industryPlayback));
+
+    await visitSection(page, 'vocab');
+    await assertSpeakerSvgButtons(page, '#wordList .word button', 'Vocabulary playback buttons');
+    await visitPracticeSection(page, 'grammar');
+    await assertSpeakerSvgButtons(page, '#grammarList .lesson .row button[aria-label="播放日语例句"]', 'Grammar example playback buttons');
+    await page.evaluate(() => {
+      const synth = window.speechSynthesis;
+      if (!synth) return;
+      window.__kotonohaDeviceSpeechCalls = 0;
+      const original = synth.speak;
+      synth.speak = function () { window.__kotonohaDeviceSpeechCalls += 1; };
+      window.speak('unmapped smoke-test phrase');
+      synth.speak = original;
+    });
+    const deviceSpeechCalls = await page.evaluate(() => window.__kotonohaDeviceSpeechCalls || 0);
+    assert(deviceSpeechCalls === 1, 'Missing standard audio did not invoke the Japanese TTS fallback');
+
+    const visibleText = await page.locator('body').innerText();
+    for (const forbidden of ['标准音频素材待补', '该条标准音频尚未登记', '已使用设备语音兜底']) {
+      assert(!visibleText.includes(forbidden), 'A legacy audio fallback/debug prompt is visible: ' + forbidden);
+    }
+
 
     // Rapid navigation must settle on one page and never leave stale outgoing surfaces visible.
     await page.locator('.tabs button[data-page="home"]').click();
     await page.locator('.tabs button[data-page="courses"]').click();
-    await page.locator('.tabs button[data-page="vocab"]').click();
-    await page.locator('.tabs button[data-page="grammar"]').click();
+    await page.locator('.tabs button[data-page="practice"]').click();
+    await page.locator('#listening .practice-switcher button[data-practice-page="vocab"]').click();
+    await page.locator('#vocab .practice-switcher button[data-practice-page="grammar"]').click();
     await page.waitForTimeout(220);
     const settledPages = await page.locator('main section:not(.hide)').evaluateAll(nodes => nodes.map(node => node.id));
     assert(settledPages.length === 1 && settledPages[0] === 'grammar',
@@ -195,8 +446,18 @@ async function visitSection(page, name) {
     await page.locator('#modal button', { hasText: '关闭' }).click();
     await page.locator('#modal').waitFor({ state: 'hidden' });
 
-    await page.locator('.tabs button[data-page="vocab"]').click();
+    await visitSection(page, 'vocab');
     assert(await page.locator('#wordList .word').count() > 0, 'Vocabulary list did not render');
+    await page.locator('#wordList .word').filter({hasText:'私'}).first().locator('.jp').click();
+    await page.locator('#modal .word-example-card').waitFor({state:'visible'});
+    await page.locator('#modal .detailgrid').waitFor({state:'visible'});
+    const exampleText=await page.locator('#modal .word-example-jp').evaluate(node=>node.textContent);
+    const detailGridText=await page.locator('#modal .detailgrid').evaluate(node=>node.textContent);
+    assert(exampleText === '私は学生です。', 'The 私 word detail must show its concise canonical example');
+    assert(detailGridText.includes('アクセント核'), 'Word details must expose the Tokyo pitch-accent field, leaving unverified values blank');
+    await page.locator('#modal button', {hasText:'关闭'}).click();
+    await page.locator('#modal').waitFor({state:'hidden'});
+
     await page.locator('#search').fill('日本語');
     assert(await page.locator('#wordList .word').count() > 0, 'Vocabulary search returned no matching entries');
     await page.locator('#flashcardFlip').click();
@@ -216,7 +477,7 @@ async function visitSection(page, name) {
     assert(!unflippedCard.flipped && unflippedCard.frontHidden === 'false' && unflippedCard.backHidden === 'true',
       'Flashcard reverse flip did not restore the front face: ' + JSON.stringify(unflippedCard));
 
-    await page.locator('.tabs button[data-page="grammar"]').click();
+    await visitSection(page, 'grammar');
     assert(await page.locator('#grammarList .lesson').count() > 0, 'Grammar knowledge list did not render');
     await page.locator('#grammarSearch').fill('から');
     assert(await page.locator('#grammarList .lesson').count() > 0, 'Grammar search did not return the から entry');
@@ -347,7 +608,7 @@ async function visitSection(page, name) {
     assert(courseProgressText.includes('N5 7/7题（100%）') && courseProgressText.includes('N4 0/3题（0%）'),
       'New N5/N4 breakdown was not retained in course progress');
     await page.locator('.tabs button[data-page="courses"]').click();
-    await page.locator('.tabs button[data-page="listening"]').click();
+    await visitSection(page, 'listening');
     await page.locator('#listenArea button', { hasText: '开始听力练习' }).click();
     assert(await page.locator('#listenArea button').count() >= 2, 'Listening exercise did not render its answer choices');
     const listeningCheckpointBeforeReload = await page.evaluate(() => JSON.parse(localStorage.getItem('jpStudyApp_v1'))?.activePractice || null);
@@ -356,16 +617,17 @@ async function visitSection(page, name) {
     await page.reload({ waitUntil: 'domcontentloaded' });
     const listeningCheckpointAfterReload = await page.evaluate(() => ({
       activePractice: JSON.parse(localStorage.getItem('jpStudyApp_v1'))?.activePractice || null,
-      notice: document.querySelector('#resumePracticeNotice')?.innerText || '',
+      notice: document.querySelector('#myResumePracticeCard')?.innerText || '',
       homeClass: document.querySelector('#home')?.className || '',
       storageNotice: document.querySelector('#storageNotice')?.innerText || '',
       pageErrors: window.__smokePageErrors || []
     }));
     assert(listeningCheckpointAfterReload.activePractice?.module === 'basicListening',
       'Listening checkpoint did not survive reload: ' + JSON.stringify(listeningCheckpointAfterReload));
-    await page.locator('#resumePracticeNotice').waitFor({ state: 'visible' });
-    assert((await page.locator('#resumePracticeNotice').innerText()).includes('继续'), 'Saved listening practice did not offer a resume action');
-    await page.locator('#resumePracticeNotice button', { hasText: '继续练习' }).click();
+    await page.locator('.tabs button[data-page="progress"]').click();
+    await page.locator('#myResumePracticeCard').waitFor({ state: 'visible' });
+    assert((await page.locator('#myResumePracticeCard').innerText()).includes('继续'), 'Saved listening practice did not offer a resume action');
+    await page.locator('#myResumePracticeCard button', { hasText: '继续练习' }).click();
     await page.locator('#listenChoices button').first().waitFor({ state: 'visible' });
     const firstListeningAnswer = await page.evaluate(() => LISTENING_QUESTIONS[window.__KOTONOHA_TEST__.listenIndex].a);
     await page.locator('#listenChoices button').nth(firstListeningAnswer).click();
@@ -373,8 +635,9 @@ async function visitSection(page, name) {
     assert(answeredListening.module === 'basicListening' && answeredListening.answered === true,
       'Listening answer was not persisted before reload');
     await page.reload({ waitUntil: 'domcontentloaded' });
-    await page.locator('#resumePracticeNotice').waitFor({ state: 'visible' });
-    await page.locator('#resumePracticeNotice button', { hasText: '继续练习' }).click();
+    await page.locator('.tabs button[data-page="progress"]').click();
+    await page.locator('#myResumePracticeCard').waitFor({ state: 'visible' });
+    await page.locator('#myResumePracticeCard button', { hasText: '继续练习' }).click();
     await page.locator('#listenFeedback button').waitFor({ state: 'visible' });
     const restoredListening = await page.evaluate(() => ({
       index: window.__KOTONOHA_TEST__.listenIndex,
@@ -400,10 +663,11 @@ async function visitSection(page, name) {
     assert(listeningState.activePractice === null, 'Completed listening exercise left a stale checkpoint');
 
     await page.locator('.tabs button[data-page="home"]').click();
-    await page.locator('.tile', { hasText: '食品制造业' }).click();
+    await page.locator('#home .home-industry-card').click();
     await page.locator('#industry').waitFor({ state: 'visible' });
     await page.locator('.tabs button[data-page="home"]').click();
-    await page.locator('.tile', { hasText: '数据备份' }).click();
+    await page.locator('.tabs button[data-page="progress"]').click();
+    await page.locator('.data-center-card').click();
     await page.locator('#backup').waitFor({ state: 'visible' });
     await page.locator('.tabs button[data-page="progress"]').click();
     await page.locator('#courseProgress').waitFor({ state: 'visible' });
@@ -435,8 +699,9 @@ async function visitSection(page, name) {
     assert(interrupted.module === 'mockExam' && interrupted.index === 1 && interrupted.answered === true,
       'Mock exam did not persist the answered-question checkpoint');
     await page.reload({ waitUntil: 'domcontentloaded' });
-    await page.locator('#resumePracticeNotice').waitFor({ state: 'visible' });
-    await page.locator('#resumePracticeNotice button', { hasText: '继续练习' }).click();
+    await page.locator('.tabs button[data-page="progress"]').click();
+    await page.locator('#myResumePracticeCard').waitFor({ state: 'visible' });
+    await page.locator('#myResumePracticeCard button', { hasText: '继续练习' }).click();
     await page.locator('#exam').waitFor({ state: 'visible' });
     const resumedExam = await page.evaluate(() => ({
       index: window.__KOTONOHA_TEST__.examIndex,
@@ -479,7 +744,7 @@ async function visitSection(page, name) {
 
     // Complete the food-manufacturing knowledge quiz and verify its result is saved.
     await page.locator('.tabs button[data-page="home"]').click();
-    await page.locator('.tile', { hasText: '食品制造业' }).click();
+    await page.locator('#home .home-industry-card').click();
     await page.locator('#industry').waitFor({ state: 'visible' });
     await page.locator('#industryQuiz button', { hasText: '开始小测' }).click();
     for (let question = 0; question < 5; question++) {
@@ -588,8 +853,9 @@ async function visitSection(page, name) {
         assert(checkpoint.module === 'industryLanguage' && checkpoint.index === 0 && checkpoint.answered === true,
           'Food-factory language matching did not persist its answered checkpoint');
         await page.reload({ waitUntil: 'domcontentloaded' });
-        await page.locator('#resumePracticeNotice button', { hasText: '继续练习' }).waitFor({ state: 'visible' });
-        await page.locator('#resumePracticeNotice button', { hasText: '继续练习' }).click();
+        await page.locator('.tabs button[data-page="progress"]').click();
+        await page.locator('#myResumePracticeCard button', { hasText: '继续练习' }).waitFor({ state: 'visible' });
+        await page.locator('#myResumePracticeCard button', { hasText: '继续练习' }).click();
         await page.locator('#industryLanguageFeedback button').last().waitFor({ state: 'visible' });
         const restored = await page.evaluate(() => ({
           index: window.__KOTONOHA_TEST__.industryLangIndex,
@@ -697,8 +963,9 @@ async function visitSection(page, name) {
         assert(Array.isArray(checkpointBeforeReload.order) && checkpointBeforeReload.order.length === practicalTotal,
           'Practical examination did not persist its randomized question order');
         await page.reload({ waitUntil: 'domcontentloaded' });
-        await page.locator('#resumePracticeNotice button', { hasText: '继续练习' }).waitFor({ state: 'visible' });
-        await page.locator('#resumePracticeNotice button', { hasText: '继续练习' }).click();
+        await page.locator('.tabs button[data-page="progress"]').click();
+        await page.locator('#myResumePracticeCard button', { hasText: '继续练习' }).waitFor({ state: 'visible' });
+        await page.locator('#myResumePracticeCard button', { hasText: '继续练习' }).click();
         await page.locator('#industryPracticalFeedback button').waitFor({ state: 'visible' });
         const restoredPractical = await page.evaluate(() => ({
           order: window.__KOTONOHA_TEST__.industryPracticalOrder,
@@ -727,7 +994,8 @@ async function visitSection(page, name) {
 
     // Export the resulting learning state and import it into an isolated browser profile.
     await page.locator('.tabs button[data-page="home"]').click();
-    await page.locator('.tile', { hasText: '数据备份' }).click();
+    await page.locator('.tabs button[data-page="progress"]').click();
+    await page.locator('.data-center-card').click();
     const [download] = await Promise.all([
       page.waitForEvent('download'),
       page.locator('#export').click()
@@ -751,7 +1019,8 @@ async function visitSection(page, name) {
     restorePage.on('pageerror', error => pageErrors.push(error.message));
     await restorePage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
     await restorePage.locator('.tabs button[data-page="home"]').click();
-    await restorePage.locator('.tile', { hasText: '数据备份' }).click();
+    await restorePage.locator('.tabs button[data-page="progress"]').click();
+    await restorePage.locator('.data-center-card').click();
     const importDialogs = [];
     restorePage.on('dialog', async dialog => {
       importDialogs.push(dialog.message());
@@ -843,7 +1112,8 @@ async function visitSection(page, name) {
 
     // Return to the backup page before exercising the rejected-import path.
     await restorePage.locator('.tabs button[data-page="home"]').click();
-    await restorePage.locator('.tile', { hasText: '数据备份' }).click();
+    await restorePage.locator('.tabs button[data-page="progress"]').click();
+    await restorePage.locator('.data-center-card').click();
 
     // Reject an unsafe backup without mutating the already-restored learning state.
     const beforeRejectedImport = await restorePage.evaluate(() => localStorage.getItem('jpStudyApp_v1'));
@@ -917,7 +1187,8 @@ async function visitSection(page, name) {
     });
     await cancelPage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
     await cancelPage.locator('.tabs button[data-page="home"]').click();
-    await cancelPage.locator('.tile', { hasText: '数据备份' }).click();
+    await cancelPage.locator('.tabs button[data-page="progress"]').click();
+    await cancelPage.locator('.data-center-card').click();
     const beforeCancelledImport = await cancelPage.evaluate(() => localStorage.getItem('jpStudyApp_v1'));
     await cancelPage.locator('#importFile').setInputFiles({
       name: 'kotonoha-cancelled-import.json',
@@ -957,7 +1228,8 @@ async function visitSection(page, name) {
     });
     await fileReadPage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
     await fileReadPage.locator('.tabs button[data-page="home"]').click();
-    await fileReadPage.locator('.tile', { hasText: '数据备份' }).click();
+    await fileReadPage.locator('.tabs button[data-page="progress"]').click();
+    await fileReadPage.locator('.data-center-card').click();
     for (const mode of ['error', 'abort']) {
       const beforeFileReadFailure = await fileReadPage.evaluate(() => localStorage.getItem('jpStudyApp_v1'));
       const priorDialogCount = fileReadDialogs.length;
@@ -988,7 +1260,8 @@ async function visitSection(page, name) {
     legacyPage.on('pageerror', error => pageErrors.push(error.message));
     await legacyPage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
     await legacyPage.locator('.tabs button[data-page="home"]').click();
-    await legacyPage.locator('.tile', { hasText: '数据备份' }).click();
+    await legacyPage.locator('.tabs button[data-page="progress"]').click();
+    await legacyPage.locator('.data-center-card').click();
     const legacyDialogs = [];
     legacyPage.on('dialog', async dialog => {
       legacyDialogs.push(dialog.message());
@@ -1034,14 +1307,15 @@ async function visitSection(page, name) {
     const writeFailurePage = await writeFailureContext.newPage();
     writeFailurePage.on('pageerror', error => pageErrors.push(error.message));
     await writeFailurePage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
-    await writeFailurePage.locator('.tabs button[data-page="vocab"]').click();
+    await visitSection(writeFailurePage, 'vocab');
     await writeFailurePage.locator('#flashcardKnown').click();
     const beforeWriteFailure = await writeFailurePage.evaluate(() => ({
       state: JSON.stringify(state),
       raw: localStorage.getItem('jpStudyApp_v1')
     }));
     await writeFailurePage.locator('.tabs button[data-page="home"]').click();
-    await writeFailurePage.locator('.tile', { hasText: '数据备份' }).click();
+    await writeFailurePage.locator('.tabs button[data-page="progress"]').click();
+    await writeFailurePage.locator('.data-center-card').click();
     const writeFailureDialogs = [];
     writeFailurePage.on('dialog', async dialog => {
       writeFailureDialogs.push(dialog.message());
@@ -1074,7 +1348,7 @@ async function visitSection(page, name) {
     const vocabPage = await vocabContext.newPage();
     vocabPage.on('pageerror', error => pageErrors.push(error.message));
     await vocabPage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
-    await vocabPage.locator('.tabs button[data-page="vocab"]').click();
+    await visitSection(vocabPage, 'vocab');
     const vocabBefore = await vocabPage.evaluate(async () => {
       const japanese = document.querySelector('#flashcardJapanese')?.textContent || '';
       const words = await fetch('./vocabulary.json').then(response => response.json());
@@ -1141,7 +1415,7 @@ async function visitSection(page, name) {
     const mediaPage = await mediaContext.newPage();
     mediaPage.on('pageerror', error => pageErrors.push(error.message));
     await mediaPage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
-    await mediaPage.locator('.tabs button[data-page="shadowing"]').click();
+    await visitSection(mediaPage, 'shadowing');
     await mediaPage.locator('#recordStart').click();
     await mediaPage.waitForFunction(() => document.querySelector('#recordStatus').textContent.startsWith('正在录音'));
     await mediaPage.locator('button', { hasText: '下一句' }).click();
@@ -1239,7 +1513,7 @@ async function visitSection(page, name) {
         'Corrupt local storage did not explain that original data is protected');
       assert(await corruptPage.evaluate(() => localStorage.getItem('jpStudyApp_v1')) === malformedRaw,
         'Startup replaced malformed local storage instead of preserving the original bytes');
-      await corruptPage.locator('.tabs button[data-page="vocab"]').click();
+      await visitSection(corruptPage, 'vocab');
       await corruptPage.locator('#flashcardKnown').click();
       assert(await corruptPage.evaluate(() => localStorage.getItem('jpStudyApp_v1')) === malformedRaw,
         'A normal learner interaction overwrote malformed local storage after startup');
@@ -1269,7 +1543,7 @@ async function visitSection(page, name) {
       const button = document.querySelector('#toggleTimer');
       return saved.timer?.active === true && saved.timer?.startedAt !== null &&
         Array.isArray(saved.sessions) && saved.sessions.length === 0 &&
-        button?.textContent === '结束学习';
+        button?.textContent === 'タイマー終了';
     });
     const activeTimerAfterReload = await timerRecoveryPage.evaluate(() => JSON.parse(localStorage.getItem('jpStudyApp_v1')));
     assert(activeTimerAfterReload.timer.active === true && activeTimerAfterReload.timer.startedAt <= Date.now() - 60000,
@@ -1319,7 +1593,7 @@ async function visitSection(page, name) {
     await readFailurePage.locator('#storageNotice').waitFor({ state: 'visible' });
     assert((await readFailurePage.locator('#storageNotice').innerText()).includes('无法正常读取'),
       'A denied storage read did not show the protected-data recovery notice');
-    await readFailurePage.locator('.tabs button[data-page="vocab"]').click();
+    await visitSection(readFailurePage, 'vocab');
     await readFailurePage.locator('#flashcardKnown').click();
     assert(await readFailurePage.evaluate(() => window.__storageWriteAttempts) === 0,
       'A denied initial storage read was followed by an automatic write');
@@ -1349,7 +1623,7 @@ async function visitSection(page, name) {
     const writeFailureErrors = [];
     storageSetDeniedPage.on('pageerror', error => writeFailureErrors.push(error.message));
     await storageSetDeniedPage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
-    await storageSetDeniedPage.locator('.tabs button[data-page="vocab"]').click();
+    await visitSection(storageSetDeniedPage, 'vocab');
     await storageSetDeniedPage.locator('#flashcardKnown').click();
     await storageSetDeniedPage.locator('#storageNotice').waitFor({ state: 'visible' });
     assert((await storageSetDeniedPage.locator('#storageNotice').innerText()).includes('学习记录保存失败'),
@@ -1373,7 +1647,7 @@ async function visitSection(page, name) {
           const subtitleStyle = subtitle ? getComputedStyle(subtitle) : null;
           return {
             overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-            heading: Boolean(section.querySelector('.section')),
+            heading: name === 'home' ? Boolean(section.querySelector('.home-brand-card')) : name === 'progress' ? Boolean(section.querySelector('.profile-title')) : Boolean(section.querySelector('.section')),
             subtitleFontSize: subtitleStyle ? parseFloat(subtitleStyle.fontSize) : 0,
             subtitleLineHeight: subtitleStyle ? parseFloat(subtitleStyle.lineHeight) : 0,
             cardRadius: section.querySelector('.card, .lesson, .tile')
@@ -1387,7 +1661,7 @@ async function visitSection(page, name) {
             `Subtitle line spacing is too tight at ${width}px on ${pageName}: ${JSON.stringify(metrics)}`);
         }
         if (metrics.cardRadius !== null) {
-          assert(metrics.cardRadius === '18px' || metrics.cardRadius === '12px' || metrics.cardRadius === '16px',
+          assert(metrics.cardRadius === '18px' || metrics.cardRadius === '12px' || metrics.cardRadius === '16px' || metrics.cardRadius === '22px',
             `Page surface radius is inconsistent on ${pageName}: ${metrics.cardRadius}`);
         }
       }
@@ -1429,15 +1703,15 @@ async function visitSection(page, name) {
         };
       };
       return {
-        card: style('.tile'),
+        card: style('.home-training-card'),
         button: style('#home .btn'),
         field: style('#vocab .field'),
         navigation: style('.tabs'),
         notice: style('.notice'),
-        desktopColumns: getComputedStyle(document.querySelector('#home .grid')).gridTemplateColumns.split(' ').length
+        homeCardCount: document.querySelectorAll('#home .home-main-card').length
       };
     });
-    assert(componentVisual.card.radius === '18px' && componentVisual.card.shadow !== 'none',
+    assert(componentVisual.card.radius === '22px' && componentVisual.card.shadow !== 'none',
       'Shared card surface did not adopt the integrated visual system: ' + JSON.stringify(componentVisual));
     assert(componentVisual.button.background === 'rgb(89, 109, 92)',
       'Primary action did not adopt the semantic brand color: ' + JSON.stringify(componentVisual));
@@ -1474,8 +1748,8 @@ async function visitSection(page, name) {
     });
     assert(mutedContrast.page >= 4.5 && mutedContrast.surface >= 4.5 && mutedContrast.brandSoft >= 4.5,
       'Secondary text color must meet 4.5:1 contrast on key learning surfaces: ' + JSON.stringify(mutedContrast));
-    assert(componentVisual.desktopColumns === 3,
-      'Desktop home dashboard should use the three-column layout: ' + JSON.stringify(componentVisual));
+    assert(componentVisual.homeCardCount === 4,
+      'Home should render exactly four full-width cards: ' + JSON.stringify(componentVisual));
 
     // Correct/incorrect answer states must use the semantic feedback palette.
     const feedbackVisual = await page.evaluate(() => {
@@ -1496,11 +1770,12 @@ async function visitSection(page, name) {
     assert(feedbackVisual.incorrect.background === 'rgb(250, 236, 231)' && feedbackVisual.incorrect.border === 'rgb(185, 111, 91)',
       'Incorrect-answer feedback did not use the semantic danger palette: ' + JSON.stringify(feedbackVisual));
 
-    // Tablet widths retain two readable home columns; wide desktop may use three.
+    // The redesigned home keeps all four primary cards full-width at tablet sizes.
     await page.setViewportSize({ width: 768, height: 900 });
     await visitSection(page, 'home');
-    const tabletColumns = await page.locator('#home .grid').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
-    assert(tabletColumns === 2, `Tablet home layout should retain two columns: ${tabletColumns}`);
+    const tabletCardWidths = await page.locator('#home .home-main-card').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().width));
+    assert(tabletCardWidths.length === 4 && Math.min(...tabletCardWidths) > 700,
+      `Tablet home cards should remain full-width: ${JSON.stringify(tabletCardWidths)}`);
 
     // Desktop checks cover all main pages and utility screens, not just tab destinations.
     await page.setViewportSize({ width: 1024, height: 900 });
@@ -1508,29 +1783,27 @@ async function visitSection(page, name) {
       await visitSection(page, pageName);
       const desktopMetrics = await page.evaluate(name => ({
         overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-        heading: Boolean(document.querySelector(`#${name} .section`))
+        heading: name === 'home' ? Boolean(document.querySelector('#home .home-brand-card')) : name === 'progress' ? Boolean(document.querySelector('#progress')) : Boolean(document.querySelector(`#${name} .section`))
       }), pageName);
       assert(desktopMetrics.overflow <= 1, `Horizontal page overflow at 1024px on ${pageName}: ${desktopMetrics.overflow}px`);
       assert(desktopMetrics.heading, `Desktop page heading is missing on ${pageName}`);
     }
     await visitSection(page, 'home');
-    const desktopColumns = await page.locator('#home .grid').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
-    assert(desktopColumns === 3, `Wide desktop home dashboard should use three columns when content width permits: ${desktopColumns}`);
+    const desktopCardWidths = await page.locator('#home .home-main-card').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().width));
+    assert(desktopCardWidths.length === 4 && Math.min(...desktopCardWidths) > 900,
+      `Desktop home cards should remain full-width: ${JSON.stringify(desktopCardWidths)}`);
 
-    // Check both sides of the 900px breakpoint and ensure three-column cards remain readable.
+    // Full-width home cards remain consistent on either side of the previous dashboard breakpoint.
     await page.setViewportSize({ width: 900, height: 900 });
     await visitSection(page, 'home');
-    const wideTabletMetrics = await page.locator('#home .tile').first().evaluate(node => ({
-      columns: getComputedStyle(document.querySelector('#home .grid')).gridTemplateColumns.split(' ').length,
-      tileWidth: node.getBoundingClientRect().width
-    }));
-    assert(wideTabletMetrics.columns === 3 && wideTabletMetrics.tileWidth >= 260,
-      `Three-column layout at 900px is too compressed: ${JSON.stringify(wideTabletMetrics)}`);
+    const wideTabletMetrics = await page.locator('#home .home-main-card').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().width));
+    assert(wideTabletMetrics.length === 4 && Math.min(...wideTabletMetrics) > 800,
+      `900px home cards should remain full-width: ${JSON.stringify(wideTabletMetrics)}`);
     await page.setViewportSize({ width: 899, height: 900 });
     await visitSection(page, 'home');
-    const narrowDesktopColumns = await page.locator('#home .grid').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
-    assert(narrowDesktopColumns === 2,
-      `Layout below 900px should retain two columns: ${narrowDesktopColumns}`);
+    const narrowDesktopWidths = await page.locator('#home .home-main-card').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().width));
+    assert(narrowDesktopWidths.length === 4 && Math.min(...narrowDesktopWidths) > 800,
+      `899px home cards should remain full-width: ${JSON.stringify(narrowDesktopWidths)}`);
 
     // Verify usable touch target dimensions and the modal's actual viewport constraint.
     await page.setViewportSize({ width: 390, height: 844 });
@@ -1569,7 +1842,7 @@ async function visitSection(page, name) {
     await touchPage.locator('#modal').waitFor({ state: 'visible' });
     await touchPage.locator('#modal button', { hasText: '关闭' }).tap();
     await touchPage.locator('#modal').waitFor({ state: 'hidden' });
-    await touchPage.locator('.tabs button[data-page="vocab"]').tap();
+    await visitSection(touchPage, 'vocab');
     await touchPage.locator('#flashcardFlip').tap();
     await touchPage.waitForFunction(() => document.querySelector('#flashcardInner').classList.contains('is-flipped'));
     await touchPage.locator('#flashcardNext').tap();
