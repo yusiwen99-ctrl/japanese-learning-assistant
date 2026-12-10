@@ -208,6 +208,8 @@ async function visitPracticeSection(page, name) {
     }
     await visitSection(page, 'home');
     assert(await page.locator('#home .home-main-card').count() === 4, 'Home must show exactly four full-width main cards');
+    const homeBrandMetrics = await page.locator('.home-brand-card').evaluate(node => { const rect=node.getBoundingClientRect(), parent=node.closest('section'); return {display:getComputedStyle(node).display,visibility:getComputedStyle(node).visibility,opacity:getComputedStyle(node).opacity,width:rect.width,height:rect.height,parentClass:parent?.className,parentDisplay:parent?getComputedStyle(parent).display:'',parentHeight:parent?.getBoundingClientRect().height}; });
+    assert(homeBrandMetrics.width > 0 && homeBrandMetrics.height > 0 && homeBrandMetrics.visibility !== 'hidden', 'Home brand card is not visibly rendered: ' + JSON.stringify(homeBrandMetrics));
     const currentResumeTitle = await page.locator('#homeResumeTitle').textContent();
     assert(currentResumeTitle.includes('N5') && currentResumeTitle.includes('第9课') && currentResumeTitle.includes('から'), 'Home resume card did not reflect the latest N5 lesson progress: ' + currentResumeTitle);
     await page.locator('.home-resume-card button').click();
