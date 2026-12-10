@@ -1636,7 +1636,7 @@ async function visitPracticeSection(page, name) {
           const subtitleStyle = subtitle ? getComputedStyle(subtitle) : null;
           return {
             overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-            heading: name === 'home' ? Boolean(section.querySelector('.home-brand-card')) : Boolean(section.querySelector('.section')),
+            heading: name === 'home' ? Boolean(section.querySelector('.home-brand-card')) : name === 'progress' ? Boolean(section.querySelector('.profile-title')) : Boolean(section.querySelector('.section')),
             subtitleFontSize: subtitleStyle ? parseFloat(subtitleStyle.fontSize) : 0,
             subtitleLineHeight: subtitleStyle ? parseFloat(subtitleStyle.lineHeight) : 0,
             cardRadius: section.querySelector('.card, .lesson, .tile')
