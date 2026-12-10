@@ -33,6 +33,10 @@ assert(markup.includes('<script src="./assets/storage.js"></script><script src="
 assert(bootJs.includes("fetch('./vocabulary.json'") && bootJs.includes("window.KOTONOHA_WORDS=words"), 'The application must load the canonical vocabulary JSON before starting');
 assert(audioJs.includes('function playFile') && audioJs.includes('playbackRate=state.rate') && audioJs.includes('data-audio-rate'), 'Shared audio player must support standard assets and selectable playback rates');
 assert(audioManifest.rateOptions.includes(1) && audioManifest.rateOptions.includes(0.75), 'Audio manifest must expose 1.0x and 0.75x playback rates');
+assert(audioManifest.dictionaryToEntry && Object.keys(audioManifest.dictionaryToEntry).length === 27, 'Every unique verb dictionary form must have one standard audio entry');
+for (const verb of vocabulary.filter(item => item.category === '动词')) {
+  assert(audioManifest.textToEntry[verb.jp] && audioManifest.textToEntry[verb.kana], 'Verb vocabulary audio text mapping is missing for ' + verb.id);
+}
 assert(audioJs.includes('function playDictionary') && audioJs.includes('preservesPitch'), 'Verb dictionary audio must be independently playable with pitch preservation when supported');
 assert(markup.includes('id="kanaArea"') && markup.includes('data-page="kana"'), 'Basic kana learning page must be reachable from the main navigation');
 assert(/function appendStudyInterval\(startAt,endAt(?:,|\))/.test(timerJs) && timerJs.includes('function endTimer()'), 'Study-time accounting and manual timer controls must live in the timer service');
