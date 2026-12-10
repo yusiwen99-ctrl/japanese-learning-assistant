@@ -14,7 +14,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: kotonoha-industry-audio-${{ github.ref }}
+  group: kotonoha-industry-audio-v2-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
