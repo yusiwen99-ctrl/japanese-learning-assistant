@@ -380,9 +380,11 @@ async function visitPracticeSection(page, name) {
     const firstIndustryAudio=page.locator('#industryWordList .word button').first();
     await firstIndustryAudio.scrollIntoViewIfNeeded();
     await firstIndustryAudio.evaluate(button => button.click());
+    assert(await firstIndustryAudio.getAttribute('data-audio-entry') === 'v161', 'Industry audio button must bind the exact vocabulary ID');
+
     await page.waitForFunction(() => ['playing','ended'].includes(window.KotonohaAudio.getDiagnostics().lastPlaybackEvent));
     const industryPlayback=await page.evaluate(() => window.KotonohaAudio.getDiagnostics());
-    assert(industryPlayback.lastEntryId === 'v161' && industryPlayback.lastSrc.includes('/audio/industry/word_v161.mp3'),
+    assert(industryPlayback.lastEntryId === 'v161' && industryPlayback.lastSrc.includes('/audio/industry/word_v161.mp3') && industryPlayback.fallbackCount === 0,
       'Food-industry vocabulary must play its own manifest MP3: ' + JSON.stringify(industryPlayback));
 
     await visitSection(page, 'vocab');
