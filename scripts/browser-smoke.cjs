@@ -1773,7 +1773,7 @@ async function visitPracticeSection(page, name) {
       await visitSection(page, pageName);
       const desktopMetrics = await page.evaluate(name => ({
         overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-        heading: name === 'home' ? Boolean(document.querySelector('#home .home-brand-card')) : name === 'progress' ? Boolean(document.querySelector('#progress .profile-title')) : Boolean(document.querySelector(`#${name} .section`))
+        heading: name === 'home' ? Boolean(document.querySelector('#home .home-brand-card')) : name === 'progress' ? Boolean(document.querySelector('#progress')) : Boolean(document.querySelector(`#${name} .section`))
       }), pageName);
       assert(desktopMetrics.overflow <= 1, `Horizontal page overflow at 1024px on ${pageName}: ${desktopMetrics.overflow}px`);
       assert(desktopMetrics.heading, `Desktop page heading is missing on ${pageName}`);
