@@ -38,7 +38,7 @@ function assert(ok, message) { if (!ok) throw new Error(message); }
     });
     await page.goto(`http://127.0.0.1:${server.address().port}/`, { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => window.KOTONOHA_WORDS && window.KotonohaAudio && window.__KOTONOHA_TEST__);
-    const expected = { 'n5-l08': 24, 'n5-l09': 38, 'n5-l10': 31 };
+    const expected = { 'n5-l08': 24, 'n5-l09': 41, 'n5-l10': 31 };
     let total = 0;
     for (const [lessonId, count] of Object.entries(expected)) {
       await page.evaluate(id => window.__KOTONOHA_TEST__.openLesson(id), lessonId);
@@ -71,7 +71,7 @@ function assert(ok, message) { if (!ok) throw new Error(message); }
       }
       console.log('LESSON AUDIO PASS: ' + lessonId + ' — ' + actual + '/' + count + ' buttons played their exact manifest MP3 without fallback.');
     }
-    assert(total === 93, 'Expected 93 total audio buttons, tested ' + total);
+    assert(total === 96, 'Expected 96 total audio buttons, tested ' + total);
     assert(pageErrors.length === 0, 'Browser errors: ' + pageErrors.join(' | '));
     console.log('EXHAUSTIVE AUDIO KEY ALIGNMENT PASS: ' + total + '/93 buttons clicked, exact IDs and lesson MP3 paths verified, 0 fallback prompts, 0 fallback invocations, 0 browser errors.');
   } finally {
