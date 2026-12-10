@@ -333,3 +333,27 @@ button:active .speaker-icon{transform:scale(1.08)}
 .home-quick-link{min-height:76px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:5px}
 .home-quick-link:focus-visible{outline:2px solid var(--color-brand);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){button.is-playing .speaker-icon{animation:none}}
+
+/* Phase A closeout: Japanese typography, breathing room, and yoon layout. */
+:root{--font-japanese:"Hiragino Sans","Hiragino Kaku Gothic ProN",-apple-system,BlinkMacSystemFont,sans-serif}
+body{line-height:1.6}
+.jp,.word .jp,.flashcard-face .jp{font-family:var(--font-japanese);font-size:20px;line-height:1.6}
+.kana-cell{position:relative;gap:4px;padding:10px 5px;transition:transform .16s ease,background-color .16s ease,box-shadow .16s ease}
+.kana-cell .kana-main{font-family:var(--font-japanese);font-size:25px;line-height:1.35;font-weight:700;white-space:nowrap}
+.kana-cell .kana-meta{font-family:var(--font-japanese);font-size:13px;line-height:1.35;color:#5A5E66;white-space:nowrap;margin-top:1px}
+.kana-cell .kana-audio-icon{position:absolute;right:7px;top:7px;width:14px;height:14px;opacity:.5}
+.kana-grid--yoon{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.kana-grid--yoon .kana-cell{min-width:0;min-height:88px;padding:16px 5px 11px;gap:5px}
+.kana-grid--yoon .kana-cell .kana-main{font-size:26px;letter-spacing:.2px}
+.kana-grid--yoon .kana-cell .kana-meta{font-size:13px;letter-spacing:-.15px}
+.kana-cell:active{transform:scale(.975);box-shadow:0 3px 10px #343B3612}
+.jp,.lesson .row b,.lesson>p:first-of-type,.word .jp{font-family:var(--font-japanese);font-size:19px;line-height:1.6}
+.kana,.meaning,.sub,.lesson p,.kana-cell small{font-size:13px;color:#5A5E66;line-height:1.6}
+.lesson{padding:16px;margin:12px 0;line-height:1.6}
+.card,.tile{padding:16px;line-height:1.6}
+button{touch-action:manipulation}
+button:active{transition:transform .12s ease;transform:scale(.985)}
+.speaker-icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex:0 0 auto}
+button.is-playing .speaker-icon{transform-origin:50% 50%;animation:kotonoha-speaker-wave .72s ease-in-out infinite}
+@media(max-width:380px){.kana-grid--yoon{gap:10px}.kana-grid--yoon .kana-cell{min-height:84px;padding:14px 3px 9px}.kana-grid--yoon .kana-cell .kana-main{font-size:25px}.kana-grid--yoon .kana-cell .kana-meta{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.kana-cell,button{transition:none}button.is-playing .speaker-icon{animation:none}}
