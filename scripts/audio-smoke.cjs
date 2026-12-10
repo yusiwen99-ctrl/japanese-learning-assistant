@@ -81,16 +81,16 @@ async function main() {
     const file = path.join(root, src);
     assert(fs.existsSync(file) && fs.statSync(file).isFile() && fs.statSync(file).size > 0, 'Missing or zero-byte manifest MP3: ' + src);
   }
-  console.log('FULL-SITE FILE CHECK PASSED: all 444/444 manifest MP3 assets exist and are non-zero.');
+  console.log('FULL-SITE FILE CHECK PASSED: all ' + shippedExpected.length + '/' + shippedExpected.length + ' selected manifest MP3 assets exist and are non-zero.');
 
   const actual = listActualFiles().sort();
-  const expectedSorted = expected.slice().sort();
+  const expectedSorted = shippedExpected.slice().sort();
   assert(actual.length === expectedPhysicalCount, 'Expected exactly ' + expectedPhysicalCount + ' physical MP3 files under audio/, found ' + actual.length);
   assert(JSON.stringify(actual) === JSON.stringify(expectedSorted),
     'Physical MP3 paths do not exactly match all manifest src paths.\\nMissing: ' +
     expectedSorted.filter(src => !actual.includes(src)).join(', ') +
     '\\nExtra: ' + actual.filter(src => !expectedSorted.includes(src)).join(', '));
-  console.log('FULL-SITE PATH CHECK PASSED: physical MP3 set exactly matches all 444 manifest paths.');
+  console.log('FULL-SITE PATH CHECK PASSED: physical MP3 set exactly matches all ' + expectedSorted.length + ' selected manifest paths.');
 
 
   const server = createServer();
