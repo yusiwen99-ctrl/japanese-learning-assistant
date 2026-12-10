@@ -87,7 +87,7 @@ function go(page){
   sections.forEach(section=>section.classList.toggle('hide',section.id!==page));
  }
  activePage=page;
- document.querySelectorAll('.tabs button').forEach(button=>button.classList.toggle('active',button.dataset.page===page||(button.dataset.page==='practice'&&['listening','shadowing','vocab','grammar','exam'].includes(page))));
+ document.querySelectorAll('.tabs button').forEach(button=>button.classList.toggle('active',button.dataset.page===page||(button.dataset.page==='practice'&&['listening','shadowing','vocab','grammar','exam'].includes(page))));document.querySelectorAll('.practice-switcher button').forEach(button=>button.classList.toggle('active',button.dataset.practicePage===page));
  if(page==='vocab'){renderWords();renderFlashcard();}
  if(page==='kana'&&window.KotonohaKana)window.KotonohaKana.render();
  if(page==='courses')renderLessons();
@@ -99,7 +99,7 @@ function go(page){
  if(page==='progress')renderIndustryProgress();
 }
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.page));
-const PRACTICE_PAGES=[['listening','听力'],['shadowing','跟读'],['vocab','词汇'],['grammar','语法'],['exam','模拟考试']];function mountPracticeSwitchers(){PRACTICE_PAGES.forEach(([id])=>{const page=$(id);if(!page||page.querySelector('.practice-switcher'))return;const nav=document.createElement('div');nav.className='practice-switcher';nav.setAttribute('aria-label','练习模块');PRACTICE_PAGES.forEach(([target,label])=>{const button=document.createElement('button');button.type='button';button.textContent=label;button.classList.toggle('active',target===id);button.onclick=()=>go(target);nav.append(button);});page.insertBefore(nav,page.firstChild);});}mountPracticeSwitchers();
+const PRACTICE_PAGES=[['listening','听力'],['shadowing','跟读'],['vocab','词汇'],['grammar','语法'],['exam','模拟考试']];function mountPracticeSwitchers(){PRACTICE_PAGES.forEach(([id])=>{const page=$(id);if(!page||page.querySelector('.practice-switcher'))return;const nav=document.createElement('div');nav.className='practice-switcher';nav.setAttribute('aria-label','练习模块');PRACTICE_PAGES.forEach(([target,label])=>{const button=document.createElement('button');button.type='button';button.dataset.practicePage=target;button.textContent=label;button.classList.toggle('active',target===id);button.onclick=()=>go(target);nav.append(button);});page.insertBefore(nav,page.firstChild);});}mountPracticeSwitchers();
 function renderLessons(){let el=$('lessonList');el.innerHTML='';LESSONS.forEach(l=>{let status=state.lessonStatus[l.id]||l.status;let locked=status==='locked'||l.placeholder;let levelLabel=({N5:'N5核心候选',N5_N4:'N5/N4边界',N4:'N4衔接',review:'综合复习'})[l.levelTag]||'等级待复核';let d=document.createElement('div');d.className='lesson';d.style.cursor='pointer';d.setAttribute('role','button');d.setAttribute('tabindex','0');d.innerHTML=`<h3>${l.title}</h3><p>${l.topics.join(' · ')||'课程内容待编排'}</p><span class="pill">${levelLabel}</span> <span class="pill">${status==='completed'?'已完成':status==='review'?'持续复习':status==='in_progress'?'正在学习':locked?(l.placeholder?'待编排':'按顺序解锁'):'待学习'}</span><p class="sub" style="margin-top:8px">${locked?(l.placeholder?'课程内容待编排':'完成前序课程后开放'):'点击查看课程详情 →'}</p>`;d.addEventListener('click',()=>openLesson(l.id));d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLesson(l.id)}});el.append(d)})}
 const FOUNDATION_LESSONS={
 'n5-l01':{title:'N5 第1课｜名词判断句',intro:'用「は」提出主题，用「です」礼貌地说明身份、职业或属性。',sections:[
