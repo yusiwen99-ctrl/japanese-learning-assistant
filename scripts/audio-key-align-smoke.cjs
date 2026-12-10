@@ -49,11 +49,17 @@ function assert(ok, message) { if (!ok) throw new Error(message); }
         const button = buttons.nth(index);
         const entryId = await button.getAttribute('data-audio-entry');
         const before = await page.evaluate(() => KotonohaAudio.getDiagnostics().fallbackCount);
+        console.log('TRY AUDIO BUTTON: ' + lessonId + ' ' + entryId);
         await button.click();
-        await page.waitForFunction(id => {
-          const d = KotonohaAudio.getDiagnostics();
-          return d.lastEntryId === id && ['playing','ended','error'].includes(d.lastPlaybackEvent);
-        }, entryId, { timeout: 7000 });
+        try {
+          await page.waitForFunction(id => {
+            const d = KotonohaAudio.getDiagnostics();
+            return d.lastEntryId === id && ['playing','ended','error'].includes(d.lastPlaybackEvent);
+          }, entryId, { timeout: 7000 });
+        } catch (error) {
+          const failedDiagnostics = await page.evaluate(() => KotonohaAudio.getDiagnostics());
+          throw new Error('Playback event did not settle for ' + lessonId + ' ' + entryId + ': ' + JSON.stringify(failedDiagnostics));
+        }
         await page.waitForTimeout(80);
         const diagnostics = await page.evaluate(() => KotonohaAudio.getDiagnostics());
         assert(diagnostics.lastEntryId === entryId, lessonId + ': wrong manifest entry for ' + entryId + ': ' + JSON.stringify(diagnostics));
