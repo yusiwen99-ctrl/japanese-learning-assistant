@@ -225,7 +225,7 @@ async function visitSection(page, name) {
     await page.locator('#lessonList .lesson').nth(8).click();
     await page.locator('#modal').waitFor({ state: 'visible' });
     await page.locator('#modal button', { hasText: '开始15题练习' }).click();
-    for (let i = 0; i < 19; i++) {
+    for (let i = 0; i < 15; i++) {
       const correctAnswer = await page.evaluate(() => KARA_QUESTIONS[karaIndex].a);
       const answer = i === 0 ? (correctAnswer + 1) % 4 : correctAnswer;
       await page.locator('#karaChoices button').nth(answer).click();
@@ -264,13 +264,13 @@ async function visitSection(page, name) {
       'Newly unlocked N5 lesson 10 did not open its quantity-counter lesson content: ' + lessonTenModalText.slice(0, 350));
     assert(await page.locator('#modalContent #countPractice button').count() === 1, 'Unlocked lesson 10 quantity practice start button was not rendered');
     await page.locator('#modalContent #countPractice button').click();
-    for (let i = 0; i < 15; i++) {
+    for (let i = 0; i < 19; i++) {
       const answer = await page.evaluate(() => COUNT_QUESTIONS[countIndex].a);
       await page.locator('#countChoices button').nth(answer).click();
       await page.locator('#countFeedback button').click();
     }
     assert((await page.locator('#countPractice').innerText()).includes('第10课练习完成'),
-      'N5 lesson 10 quantity practice did not complete after all 15 questions');
+      'N5 lesson 10 quantity practice did not complete after all 19 questions');
     const lessonTenProgress = await page.evaluate(() => JSON.parse(localStorage.getItem('jpStudyApp_v1')).lessonStatus);
     assert(lessonTenProgress['n5-l10'] === 'completed' && lessonTenProgress['n5-l11'] === 'in_progress',
       'Completing N5 lesson 10 did not unlock lesson 11');
