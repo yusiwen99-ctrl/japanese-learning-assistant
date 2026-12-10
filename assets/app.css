@@ -534,3 +534,24 @@ button:active:not(:disabled),[role="button"]:active,.tile:active,.lesson:active{
 #industry .industry-word-list .word>div{flex:1 1 auto;min-width:0;}
 
 #industry .industry-word-list .word:active{transform:none!important;opacity:1!important;}
+
+
+/* Short-reading category extension and clean menu header. */
+#modal.menu-modal .modal-sheet>.row{justify-content:flex-end;min-height:34px;margin-bottom:10px;}
+#modal.menu-modal #modalTitle{display:none;}
+#modal.menu-modal .modal-sheet{padding-top:14px;}
+.home-category-option .menu-icon--tokyo-tower{background:#F4EDE1;border:1px solid #E8D9CC;}
+.home-category-option .menu-icon--tokyo-tower svg{display:block;width:30px;height:30px;}
+.short-reading-intro{margin-bottom:18px;}
+.short-reading-empty{padding:26px 20px;text-align:center;border-radius:22px;background:linear-gradient(155deg,#fff 0%,#F7F5EF 100%);}
+.short-reading-mark{width:58px;height:58px;margin:0 auto 12px;border-radius:18px;background:#F4EDE1;display:flex;align-items:center;justify-content:center;border:1px solid #E8D9CC;}
+.short-reading-mark svg{width:38px;height:38px;}
+.short-reading-kicker{display:block;color:#B98270;font-size:10px;font-weight:800;letter-spacing:1.7px;}
+.short-reading-empty h3{margin:7px 0 8px;font-size:18px;color:#27332B;}
+.short-reading-empty p{max-width:34em;margin:0 auto;color:#70796F;font-size:13px;line-height:1.7;}
+.short-reading-planned{display:grid;gap:10px;margin-top:14px;}
+.short-reading-topic{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:11px;padding:14px 15px;border:1px solid #E4E6DF;border-radius:17px;background:#fff;}
+.short-reading-topic>span{width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:#EDF1EA;color:#657862;font-size:12px;font-weight:800;}
+.short-reading-topic b{display:block;font-size:14px;color:#263129;}
+.short-reading-topic small{display:block;margin-top:3px;color:#778077;font-size:11px;}
+.short-reading-topic em{font-style:normal;color:#B98270;font-size:10px;font-weight:700;white-space:nowrap;}
