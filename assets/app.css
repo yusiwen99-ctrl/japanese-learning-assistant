@@ -388,3 +388,13 @@ button.is-loading .speaker-icon,button.is-playing .speaker-icon{opacity:1;color:
 .hero .timer button,#home .banner button{font-size:16px;line-height:1.25;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;padding-inline:16px;flex:0 0 auto;}
 #home .banner button{min-width:max-content;}
 @media(max-width:380px){.hero .timer button,#home .banner button{font-size:15px;padding-inline:12px;}}
+
+
+/* Global mobile tap response and non-kana audio states. */
+button,.tile,.word,.lesson,.card{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{transition:transform .12s ease,opacity .12s ease,background-color .12s ease,color .12s ease,border-color .12s ease,box-shadow .12s ease}
+button:active:not(:disabled),.tile:active,.word:active,.lesson:active,.card:active{transform:scale(.985);opacity:.94}
+.audio-play-button{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.audio-play-button.is-loading,.audio-play-button.is-playing{border-color:var(--color-brand,#82917D);box-shadow:0 0 0 2px #82917D26}
+.audio-play-button.is-loading .speaker-icon{animation:kotonoha-audio-loading .48s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){button,.tile,.word,.lesson,.card{transition:none}.audio-play-button.is-loading .speaker-icon{animation:none}}
