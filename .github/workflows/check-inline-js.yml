@@ -17,6 +17,10 @@ jobs:
         with:
           node-version: 22
       - name: Check application JavaScript syntax
-        run: node --check assets/app.js
+        run: |
+          node --check assets/app.js
+          node --check assets/audio.js
+          node --check assets/boot.js
+          node --check assets/kana.js
       - name: Validate vocabulary, curriculum, and question banks
         run: node scripts/validate-data.cjs
