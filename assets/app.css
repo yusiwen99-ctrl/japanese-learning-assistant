@@ -475,3 +475,6 @@ button:active:not(:disabled),[role="button"]:active,.tile:active,.lesson:active{
 
 /* Bring small brand metadata up to the same accessible minimum size. */
 .brand-en,.brand-jp,.brand-tagline,.home-kicker{font-size:14px;font-weight:600;line-height:1.5;color:#374151}
+
+/* Japanese example sentences and question prompts use the larger learning type scale. */
+.lesson b,.detail b{font-size:20px;font-weight:700;line-height:1.6;color:#111827}
