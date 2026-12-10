@@ -1,10 +1,13 @@
-name: Generate M1-B lesson 8-10 audio
+name: Generate 104 kana VOICEVOX MP3 assets
 
 on:
   push:
     branches:
-      - feat/m1-lessons-8-13
+      - feat/phase2-uiux-audio-fullsite
     paths:
+      - '.github/workflows/generate-lesson-audio.yml'
+      - 'scripts/generate-lesson-audio.cjs'
+      - 'scripts/kana-audio-verify.cjs'
       - 'audio-manifest.json'
   workflow_dispatch:
 
@@ -12,46 +15,76 @@ permissions:
   contents: write
 
 concurrency:
-  group: m1b-audio-${{ github.ref }}
+  group: kotonoha-kana-audio-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  generate:
+  generate-kana:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    services:
+      voicevox:
+        image: voicevox/voicevox_engine:cpu-ubuntu20.04-latest
+        ports:
+          - 50021:50021
     steps:
-      - name: Check out development branch
+      - name: Check out requested development branch
         uses: actions/checkout@v4
         with:
-          ref: feat/m1-lessons-8-13
+          ref: ${{ github.ref }}
           fetch-depth: 0
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
+
       - name: Install FFmpeg
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
-      - name: Start VOICEVOX CPU engine
+
+      - name: Verify protected M0 core files are unchanged
         run: |
-          docker pull voicevox/voicevox_engine:cpu-ubuntu20.04-latest
-          docker run -d --name voicevox -p 50021:50021 voicevox/voicevox_engine:cpu-ubuntu20.04-latest
-          for attempt in $(seq 1 60); do
-            if curl --fail --silent http://127.0.0.1:50021/version; then echo; exit 0; fi
+          test "$(git rev-parse HEAD:assets/timer.js)" = "730263bcef60e1c45f3bd9d49fdd263e5d9c6fb9"
+          test "$(git rev-parse HEAD:assets/storage.js)" = "241d3714c4cbdc9d95fbd2ad74835fad887f2db4"
+          test "$(git rev-parse HEAD:assets/backup.js)" = "d422c8f85c360b8ee6285a26c1b98936270f55ac"
+
+      - name: Check generation and verification scripts
+        run: |
+          node --check scripts/generate-lesson-audio.cjs
+          node --check scripts/kana-audio-verify.cjs
+
+      - name: Wait for VOICEVOX CPU engine
+        run: |
+          for attempt in $(seq 1 90); do
+            if curl --fail --silent http://127.0.0.1:50021/version; then
+              echo
+              exit 0
+            fi
             sleep 5
           done
-          docker logs voicevox
+          echo "VOICEVOX engine did not become ready"
           exit 1
-      - name: Generate and verify 93 MP3 files
+
+      - name: Generate all 104 basic kana MP3 files
         env:
-          FORCE_AUDIO_IDS: dialogue_n5_l10_01
+          VOICEVOX_URL: http://127.0.0.1:50021
+          TARGET_LESSONS: 基础假名
+          FORCE_AUDIO: '1'
         run: node scripts/generate-lesson-audio.cjs
-      - name: Commit generated audio to development branch
+
+      - name: Verify exact kana manifest coverage and MP3 files
+        run: node scripts/kana-audio-verify.cjs
+
+      - name: Commit generated kana assets to this feature branch
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add audio/lesson08 audio/lesson09 audio/lesson10
-          if git diff --cached --quiet; then echo 'No new audio files to commit.'; exit 0; fi
-          git commit -m 'M1-B: generate lesson 8-10 Japanese TTS audio'
-          git push origin HEAD:feat/m1-lessons-8-13
+          git add audio/kana
+          if git diff --cached --quiet; then
+            echo 'No kana audio changes to commit.'
+            exit 1
+          fi
+          git commit -m 'audio: generate 104 basic kana VOICEVOX MP3 files'
+          git push origin HEAD:$GITHUB_REF_NAME
