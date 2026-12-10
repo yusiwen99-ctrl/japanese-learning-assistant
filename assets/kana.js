@@ -16,7 +16,7 @@
     button.append(main,sub,speaker);
     button.dataset.audioEntry='kana_'+romaji;
     button.addEventListener('click',()=>{
-     if(global.KotonohaAudio)global.KotonohaAudio.playEntry('kana_'+romaji,null,button);
+     if(global.KotonohaAudio)global.KotonohaAudio.playEntry('kana_'+romaji,null,button,kana);
      else{button.classList.add('is-audio-error');global.setTimeout(()=>button.classList.remove('is-audio-error'),650);}
     });
     grid.append(button);
