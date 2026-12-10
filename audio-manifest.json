@@ -2162,6 +2162,201 @@
       "text": "ぴょ",
       "lesson": "基础假名",
       "category": "拗音"
+    },
+    "v211": {
+      "src": "audio/lesson10/word_v211.mp3",
+      "text": "ひとつ",
+      "lesson": "第10课",
+      "category": "和语数量词"
+    },
+    "v212": {
+      "src": "audio/lesson10/word_v212.mp3",
+      "text": "ふたつ",
+      "lesson": "第10课",
+      "category": "和语数量词"
+    },
+    "v213": {
+      "src": "audio/lesson10/word_v213.mp3",
+      "text": "みっつ",
+      "lesson": "第10课",
+      "category": "和语数量词"
+    },
+    "v214": {
+      "src": "audio/lesson10/word_v214.mp3",
+      "text": "よっつ",
+      "lesson": "第10课",
+      "category": "和语数量词"
+    },
+    "v215": {
+      "src": "audio/lesson10/word_v215.mp3",
+      "text": "いつつ",
+      "lesson": "第10课",
+      "category": "和语数量词"
+    },
+    "v216": {
+      "src": "audio/lesson10/word_v216.mp3",
+      "text": "むっつ",
+      "lesson": "第10课",
+      "category": "和语数量词"
+    },
+    "v217": {
+      "src": "audio/lesson10/word_v217.mp3",
+      "text": "ななつ",
+      "lesson": "第10课",
+      "category": "和语数量词"
+    },
+    "v218": {
+      "src": "audio/lesson10/word_v218.mp3",
+      "text": "やっつ",
+      "lesson": "第10课",
+      "category": "和语数量词"
+    },
+    "v219": {
+      "src": "audio/lesson10/word_v219.mp3",
+      "text": "ここのつ",
+      "lesson": "第10课",
+      "category": "和语数量词"
+    },
+    "v220": {
+      "src": "audio/lesson10/word_v220.mp3",
+      "text": "とお",
+      "lesson": "第10课",
+      "category": "和语数量词"
+    },
+    "v221": {
+      "src": "audio/lesson10/word_v221.mp3",
+      "text": "いくつ",
+      "lesson": "第10课",
+      "category": "疑问词"
+    },
+    "v222": {
+      "src": "audio/lesson10/word_v222.mp3",
+      "text": "ひとり",
+      "lesson": "第10课",
+      "category": "人数表达"
+    },
+    "v223": {
+      "src": "audio/lesson10/word_v223.mp3",
+      "text": "ふたり",
+      "lesson": "第10课",
+      "category": "人数表达"
+    },
+    "v224": {
+      "src": "audio/lesson10/word_v224.mp3",
+      "text": "さんにん",
+      "lesson": "第10课",
+      "category": "人数表达"
+    },
+    "v225": {
+      "src": "audio/lesson10/word_v225.mp3",
+      "text": "なんにん",
+      "lesson": "第10课",
+      "category": "疑问词"
+    },
+    "v226": {
+      "src": "audio/lesson10/word_v226.mp3",
+      "text": "まい",
+      "lesson": "第10课",
+      "category": "助数词"
+    },
+    "v227": {
+      "src": "audio/lesson10/word_v227.mp3",
+      "text": "ほん",
+      "lesson": "第10课",
+      "category": "助数词"
+    },
+    "v228": {
+      "src": "audio/lesson10/word_v228.mp3",
+      "text": "さつ",
+      "lesson": "第10课",
+      "category": "助数词"
+    },
+    "v229": {
+      "src": "audio/lesson10/word_v229.mp3",
+      "text": "いちまい",
+      "lesson": "第10课",
+      "category": "助数词组合"
+    },
+    "v230": {
+      "src": "audio/lesson10/word_v230.mp3",
+      "text": "いっぽん",
+      "lesson": "第10课",
+      "category": "助数词组合"
+    },
+    "v231": {
+      "src": "audio/lesson10/word_v231.mp3",
+      "text": "いっさつ",
+      "lesson": "第10课",
+      "category": "助数词组合"
+    },
+    "example_n5_l10_01": {
+      "src": "audio/lesson10/example_n5_l10_01.mp3",
+      "text": "りんごを三つください。",
+      "reading": "りんごをみっつください。",
+      "lesson": "第10课",
+      "category": "核心例句"
+    },
+    "example_n5_l10_02": {
+      "src": "audio/lesson10/example_n5_l10_02.mp3",
+      "text": "りんごをいくつ買いましたか。",
+      "reading": "りんごをいくつかいましたか。",
+      "lesson": "第10课",
+      "category": "核心例句"
+    },
+    "example_n5_l10_03": {
+      "src": "audio/lesson10/example_n5_l10_03.mp3",
+      "text": "学生が一人います。",
+      "reading": "がくせいがひとりいます。",
+      "lesson": "第10课",
+      "category": "核心例句"
+    },
+    "example_n5_l10_04": {
+      "src": "audio/lesson10/example_n5_l10_04.mp3",
+      "text": "学生が二人います。",
+      "reading": "がくせいがふたりいます。",
+      "lesson": "第10课",
+      "category": "核心例句"
+    },
+    "example_n5_l10_05": {
+      "src": "audio/lesson10/example_n5_l10_05.mp3",
+      "text": "学生は何人いますか。",
+      "reading": "がくせいはなんにんいますか。",
+      "lesson": "第10课",
+      "category": "核心例句"
+    },
+    "example_n5_l10_06": {
+      "src": "audio/lesson10/example_n5_l10_06.mp3",
+      "text": "紙を一枚ください。",
+      "reading": "かみをいちまいください。",
+      "lesson": "第10课",
+      "category": "核心例句"
+    },
+    "example_n5_l10_07": {
+      "src": "audio/lesson10/example_n5_l10_07.mp3",
+      "text": "本を二冊買いました。",
+      "reading": "ほんをにさつかいました。",
+      "lesson": "第10课",
+      "category": "核心例句"
+    },
+    "dialogue_n5_l10_01": {
+      "src": "audio/lesson10/lesson10_conv_01.mp3",
+      "text": "りんごをいくつ買いますか。\n三つ買います。\n学生は何人いますか。\n学生は二人います。\n本も買いますか。\nはい、本を一冊買います。",
+      "lesson": "第10课",
+      "category": "双人对话"
+    },
+    "listen_n5_l10_01": {
+      "src": "audio/lesson10/listen_n5_l10_01.mp3",
+      "text": "テーブルの上にりんごが三つあります。ノートが二冊あります。",
+      "reading": "テーブルのうえにりんごがみっつあります。ノートがにさつあります。",
+      "lesson": "第10课",
+      "category": "盲听"
+    },
+    "listen_n5_l10_02": {
+      "src": "audio/lesson10/listen_n5_l10_02.mp3",
+      "text": "学生が三人います。紙を一枚とペンを一本買いました。",
+      "reading": "がくせいがさんにんいます。かみをいちまいとペンをいっぽんかいました。",
+      "lesson": "第10课",
+      "category": "盲听"
     }
   },
   "textToEntry": {
