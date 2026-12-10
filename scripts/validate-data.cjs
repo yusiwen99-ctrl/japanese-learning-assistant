@@ -41,7 +41,9 @@ const hiddenAudioPrompts = [
 assert(runtimeSources.every(source => hiddenAudioPrompts.every(prompt => !source.includes(prompt))), 'A legacy audio fallback diagnostic is still present in a runtime source');
 assert(!(markup + appJs).includes(String.fromCodePoint(0x1f50a)), 'A legacy speaker emoji remains in a rendered source');
 assert((markup + appJs).includes('class="speaker-icon"'), 'Unified SVG speaker controls are missing');
-assert(markup.includes('data-home-action="review"') && markup.includes('data-home-action="course-records"'), 'Home review/course-record shortcuts are missing');
+assert(markup.includes('data-action="review"') && markup.includes('data-action="course-records"') && markup.includes('class="tile data-center-card"'), 'My-page review, course-record, or data-management entries are missing');
+assert(['home-brand-card','home-resume-card','home-training-card','home-industry-card'].every(name=>markup.includes(name)), 'The four full-width homepage cards are incomplete');
+assert(['n5LevelTrigger','n4LevelTrigger','n3LevelTrigger'].every(id=>markup.includes('id="'+id+'"')), 'N5/N4/N3 course level panels are incomplete');
 assert(appJs.includes('function openCoursePracticeRecords('), 'Course practice records modal handler is missing');
 
 assert(markup.includes('id="kanaArea"') && markup.includes('data-page="kana"'), 'Basic kana learning page must be reachable from the main navigation');
@@ -72,7 +74,7 @@ assert(html.includes('<title>言和 · ことのは | KOTONOHA</title>'), 'KOTON
 const storageNoticePosition=html.indexOf('id="storageNotice"');
 assert(storageNoticePosition>html.indexOf('</header>')&&storageNoticePosition<html.indexOf('<main>'),'Storage failure notice must remain visible outside individual page sections');
 assert(html.includes('class="brand-lockup"') && html.includes('class="brand-symbol"'), 'KOTONOHA header brand lockup is missing');
-assert(html.includes('class="home-intro"') && html.includes('让语言连接世界'), 'KOTONOHA homepage brand introduction is missing');
+assert(html.includes('class="home-brand-card"') && html.includes('言葉で世界をつなぐ'), 'KOTONOHA homepage brand/category card is missing');
 assert(html.includes('--color-accent:#B98270') && html.includes('--color-brand:#82917D') && html.includes('--terra:var(--color-accent)') && html.includes('--green:var(--color-brand)'), 'KOTONOHA semantic brand color tokens or legacy aliases are missing');
 assert(!html.includes('<title>日语学习助手</title>'), 'Legacy generic document title must not replace the approved brand');
 
@@ -721,7 +723,7 @@ assert(mergeBackupState(olderPractice, equalTimePractice).activePractice.index =
 const invalidTimePractice = { activePractice: { module: 'mockExam', index: 2, score: 1, answered: false, selected: null, updatedAt: 'not-a-date' } };
 assert(mergeBackupState(olderPractice, invalidTimePractice).activePractice.index === 1, 'An invalid incoming timestamp must not overwrite a valid current practice timestamp');
 console.log('Validated backup merge behavior: repeat import is idempotent, reviewed flags persist, newer practice is protected, and fresh-browser restore works.');
-assert(html.includes('id="resumePracticeNotice"'), 'Homepage resume-practice notice is missing');
+assert(html.includes('id="myResumePracticeCard"'), 'My-page unfinished-practice recovery entry is missing');
 assert(html.includes('id="storageNotice"') && html.includes('function showStorageNotice(message)'), 'Visible local-storage failure notice is missing');
 assert(html.includes("const rawSaved=KotonohaStorage.getItem(KEY);const saved=rawSaved===null?null:JSON.parse(rawSaved);if(rawSaved!==null&&(!saved||typeof saved!=='object'||Array.isArray(saved)))throw Error('本机学习记录结构不正确')"), 'A valid JSON primitive or array in local storage must be treated as corrupted data instead of silently replaced');
 assert(html.includes("const arrayKeys=['known','sessions','listeningSessions','examSessions','industryWrong'" ) && html.includes("throw Error('本机学习记录字段损坏：'+key)"), 'Malformed persisted learning fields must be rejected before sanitization can silently discard records');
