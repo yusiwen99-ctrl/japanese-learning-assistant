@@ -11,6 +11,10 @@ on:
   pull_request:
     branches:
       - main
+    paths:
+      - 'audio-manifest.json'
+      - 'scripts/generate-lesson-audio.cjs'
+      - '.github/workflows/generate-reading-audio.yml'
 
 permissions:
   contents: write
@@ -99,4 +103,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+users.noreply.github.com'
           git commit -m 'audio(reading): add five JR Tokyo VOICEVOX tracks'
-          git push origin HEAD:${{ github.head_ref || github.ref_name }}
+          BRANCH='${{ github.head_ref || github.ref_name }}'
+          git fetch origin "$BRANCH"
+          git rebase "origin/$BRANCH"
+          git push origin "HEAD:$BRANCH"
