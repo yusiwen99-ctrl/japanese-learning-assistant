@@ -2558,6 +2558,356 @@
       "lesson": "第9课",
       "category": "语法例句",
       "zh": "因为昨天很冷，所以没有开窗。"
+    },
+    "v161": {
+      "src": "audio/industry/word_v161.mp3",
+      "text": "食品製造",
+      "reading": "しょくひんせいぞう",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v162": {
+      "src": "audio/industry/word_v162.mp3",
+      "text": "食品の包装作業",
+      "reading": "しょくひんのほうそうさぎょう",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v163": {
+      "src": "audio/industry/word_v163.mp3",
+      "text": "衛生管理",
+      "reading": "えいせいかんり",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v164": {
+      "src": "audio/industry/word_v164.mp3",
+      "text": "清掃",
+      "reading": "せいそう",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v165": {
+      "src": "audio/industry/word_v165.mp3",
+      "text": "包装",
+      "reading": "ほうそう",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v166": {
+      "src": "audio/industry/word_v166.mp3",
+      "text": "原材料",
+      "reading": "げんざいりょう",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v167": {
+      "src": "audio/industry/word_v167.mp3",
+      "text": "安全",
+      "reading": "あんぜん",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v168": {
+      "src": "audio/industry/word_v168.mp3",
+      "text": "作業",
+      "reading": "さぎょう",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v169": {
+      "src": "audio/industry/word_v169.mp3",
+      "text": "受入れ",
+      "reading": "うけいれ",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v170": {
+      "src": "audio/industry/word_v170.mp3",
+      "text": "検品",
+      "reading": "けんぴん",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v171": {
+      "src": "audio/industry/word_v171.mp3",
+      "text": "洗浄",
+      "reading": "せんじょう",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v172": {
+      "src": "audio/industry/word_v172.mp3",
+      "text": "殺菌",
+      "reading": "さっきん",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v173": {
+      "src": "audio/industry/word_v173.mp3",
+      "text": "加熱",
+      "reading": "かねつ",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v174": {
+      "src": "audio/industry/word_v174.mp3",
+      "text": "冷却",
+      "reading": "れいきゃく",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v175": {
+      "src": "audio/industry/word_v175.mp3",
+      "text": "混合",
+      "reading": "こんごう",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v176": {
+      "src": "audio/industry/word_v176.mp3",
+      "text": "計量",
+      "reading": "けいりょう",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v177": {
+      "src": "audio/industry/word_v177.mp3",
+      "text": "充填",
+      "reading": "じゅうてん",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v178": {
+      "src": "audio/industry/word_v178.mp3",
+      "text": "密封",
+      "reading": "みっぷう",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v179": {
+      "src": "audio/industry/word_v179.mp3",
+      "text": "異物混入",
+      "reading": "いぶつこんにゅう",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v180": {
+      "src": "audio/industry/word_v180.mp3",
+      "text": "賞味期限",
+      "reading": "しょうみきげん",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v181": {
+      "src": "audio/industry/word_v181.mp3",
+      "text": "消費期限",
+      "reading": "しょうひきげん",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v182": {
+      "src": "audio/industry/word_v182.mp3",
+      "text": "温度管理",
+      "reading": "おんどかんり",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v183": {
+      "src": "audio/industry/word_v183.mp3",
+      "text": "手洗い",
+      "reading": "てあらい",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v184": {
+      "src": "audio/industry/word_v184.mp3",
+      "text": "消毒",
+      "reading": "しょうどく",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v185": {
+      "src": "audio/industry/word_v185.mp3",
+      "text": "作業着",
+      "reading": "さぎょうぎ",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v186": {
+      "src": "audio/industry/word_v186.mp3",
+      "text": "手袋",
+      "reading": "てぶくろ",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v187": {
+      "src": "audio/industry/word_v187.mp3",
+      "text": "マスク",
+      "reading": "ますく",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v188": {
+      "src": "audio/industry/word_v188.mp3",
+      "text": "ベルトコンベア",
+      "reading": "べるとこんべあ",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v189": {
+      "src": "audio/industry/word_v189.mp3",
+      "text": "機械",
+      "reading": "きかい",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v190": {
+      "src": "audio/industry/word_v190.mp3",
+      "text": "点検",
+      "reading": "てんけん",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v191": {
+      "src": "audio/industry/word_v191.mp3",
+      "text": "不良品",
+      "reading": "ふりょうひん",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v192": {
+      "src": "audio/industry/word_v192.mp3",
+      "text": "廃棄",
+      "reading": "はいき",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v193": {
+      "src": "audio/industry/word_v193.mp3",
+      "text": "記録",
+      "reading": "きろく",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v194": {
+      "src": "audio/industry/word_v194.mp3",
+      "text": "手順",
+      "reading": "てじゅん",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v195": {
+      "src": "audio/industry/word_v195.mp3",
+      "text": "洗剤",
+      "reading": "せんざい",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v196": {
+      "src": "audio/industry/word_v196.mp3",
+      "text": "消毒液",
+      "reading": "しょうどくえき",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v197": {
+      "src": "audio/industry/word_v197.mp3",
+      "text": "交差汚染",
+      "reading": "こうさおせん",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v198": {
+      "src": "audio/industry/word_v198.mp3",
+      "text": "アレルゲン",
+      "reading": "あれるげん",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v199": {
+      "src": "audio/industry/word_v199.mp3",
+      "text": "保管",
+      "reading": "ほかん",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v200": {
+      "src": "audio/industry/word_v200.mp3",
+      "text": "冷蔵",
+      "reading": "れいぞう",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v201": {
+      "src": "audio/industry/word_v201.mp3",
+      "text": "冷凍",
+      "reading": "れいとう",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v202": {
+      "src": "audio/industry/word_v202.mp3",
+      "text": "解凍",
+      "reading": "かいとう",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v203": {
+      "src": "audio/industry/word_v203.mp3",
+      "text": "加熱温度",
+      "reading": "かねつおんど",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v204": {
+      "src": "audio/industry/word_v204.mp3",
+      "text": "中心温度",
+      "reading": "ちゅうしんおんど",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v205": {
+      "src": "audio/industry/word_v205.mp3",
+      "text": "ロット番号",
+      "reading": "ろっとばんごう",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v206": {
+      "src": "audio/industry/word_v206.mp3",
+      "text": "追跡",
+      "reading": "ついせき",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v207": {
+      "src": "audio/industry/word_v207.mp3",
+      "text": "検査",
+      "reading": "けんさ",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v208": {
+      "src": "audio/industry/word_v208.mp3",
+      "text": "交替",
+      "reading": "こうたい",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v209": {
+      "src": "audio/industry/word_v209.mp3",
+      "text": "異常",
+      "reading": "いじょう",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
+    },
+    "v210": {
+      "src": "audio/industry/word_v210.mp3",
+      "text": "報告",
+      "reading": "ほうこく",
+      "lesson": "食品製造業",
+      "category": "行业词汇"
     }
   },
   "textToEntry": {
