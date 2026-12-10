@@ -435,7 +435,7 @@ input.field,select.field,textarea.field{font-size:16px;line-height:1.5}
 #home .home-brand-card{background:linear-gradient(115deg,#F8F6F0 0%,#F0EEE6 58%,#E8EDE5 100%);min-height:128px}
 #home .home-resume-card{background:#E8EDE6;border-color:#DCE4D8;cursor:default}
 #home .home-resume-card .btn{flex:0 0 auto;min-width:max-content}
-#home .home-training-card{background:#FFFEFB}
+#home .home-reading-card{background:linear-gradient(120deg,#FFFEFB,#F4E8DF);border-color:#E7D5C9;border-radius:22px;box-shadow:0 8px 24px #343B360D}
 #home .home-industry-card{background:#F0F3ED;border-color:#DCE4D8}
 #home .home-resume-card:active{transform:none;opacity:1}
 #home .home-main-card button{touch-action:manipulation}
