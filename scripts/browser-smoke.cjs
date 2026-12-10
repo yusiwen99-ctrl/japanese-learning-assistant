@@ -216,6 +216,24 @@ async function visitPracticeSection(page, name) {
     await page.locator('.tabs button[data-page="kana"]').click();
     await page.locator('#kanaArea .kana-cell').first().waitFor({ state: 'visible' });
     assert(await page.locator('#kanaArea .kana-cell').count() === 104, 'Basic kana module did not render all 104 kana entries');
+    assert(await page.locator('#kanaArea .kana-cell .speaker-icon').count() === 104,
+      'Kana playback controls must use the shared SVG speaker icon');
+    const yoonGrid = page.locator('#kanaArea .kana-card').filter({ has: page.locator('h3', { hasText: '拗音' }) }).locator('.kana-grid');
+    assert(await yoonGrid.locator('.kana-cell').count() === 33, 'Yoon grid must contain all 33 combinations');
+    const yoonLayout = await yoonGrid.evaluate(node => ({
+      columns: getComputedStyle(node).gridTemplateColumns.split(' ').length,
+      nowrap: [...node.querySelectorAll('.kana-meta')].every(item => getComputedStyle(item).whiteSpace === 'nowrap'),
+      labels: [...node.querySelectorAll('.kana-meta')].slice(0, 3).map(item => item.textContent)
+    }));
+    assert(yoonLayout.columns === 3, 'Yoon grid must render in exactly three columns: ' + JSON.stringify(yoonLayout));
+    assert(yoonLayout.nowrap, 'Yoon katakana/romaji labels must not wrap');
+    assert(yoonLayout.labels[0] === 'キャ · kya' && yoonLayout.labels[1] === 'キュ · kyu',
+      'Yoon cells must show katakana paired with romaji: ' + JSON.stringify(yoonLayout.labels));
+    const visibleText = await page.locator('body').innerText();
+    for (const forbidden of ['标准音频素材待补', '该条标准音频尚未登记', '已使用设备语音兜底']) {
+      assert(!visibleText.includes(forbidden), 'A legacy audio fallback/debug prompt is visible: ' + forbidden);
+    }
+
 
     // Rapid navigation must settle on one page and never leave stale outgoing surfaces visible.
     await page.locator('.tabs button[data-page="home"]').click();
