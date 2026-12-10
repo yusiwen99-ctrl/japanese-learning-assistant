@@ -208,6 +208,13 @@ async function visitPracticeSection(page, name) {
     }
     await visitSection(page, 'home');
     assert(await page.locator('#home .home-main-card').count() === 4, 'Home must show exactly four full-width main cards');
+    const currentResumeTitle = await page.locator('#homeResumeTitle').textContent();
+    assert(currentResumeTitle.includes('N5') && currentResumeTitle.includes('第9课') && currentResumeTitle.includes('から'), 'Home resume card did not reflect the latest N5 lesson progress: ' + currentResumeTitle);
+    await page.locator('.home-resume-card button').click();
+    await page.locator('#modal').waitFor({ state: 'visible' });
+    assert(await page.locator('#modalTitle').innerText() === '课程详情', 'Home resume action did not open the active lesson');
+    await page.locator('#modal button', { hasText: '关闭' }).click();
+    await page.locator('#modal').waitFor({ state: 'hidden' });
     assert(await page.locator('#home .stats, #home .home-quick-links, #home .section').count() === 0, 'Removed home summary tiles or transition heading are still present');
     await page.locator('.home-brand-card').click();
     await page.locator('#modal').waitFor({ state: 'visible' });
