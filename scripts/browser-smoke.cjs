@@ -1087,6 +1087,7 @@ async function visitSection(page, name) {
     assert(vocabAfterMark.known.includes(vocabBefore.id), 'Mark-as-mastered did not update in-memory vocabulary state');
     assert(vocabAfterMark.stored.includes(vocabBefore.id), 'Mark-as-mastered was not persisted to localStorage');
     await vocabPage.reload({ waitUntil: 'domcontentloaded' });
+    await vocabPage.waitForFunction(() => typeof state !== 'undefined' && typeof flashcardDeck !== 'undefined');
     const vocabAfterReload = await vocabPage.evaluate(() => ({
       known: [...state.known],
       progress: document.querySelector('#progressText')?.textContent || ''
