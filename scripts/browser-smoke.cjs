@@ -254,6 +254,41 @@ async function visitPracticeSection(page, name) {
     assert(yoonLayout.nowrap, 'Yoon katakana/romaji labels must not wrap');
     assert(yoonLayout.labels[0] === 'キャ · kya' && yoonLayout.labels[1] === 'キュ · kyu',
       'Yoon cells must show katakana paired with romaji: ' + JSON.stringify(yoonLayout.labels));
+    // Every kana card must synchronously enter a visible loading state and resolve to its manifest-backed MP3.
+    for (let index = 0; index < 104; index++) {
+      const immediate = await page.evaluate(i => {
+        const button = document.querySelectorAll('#kanaArea .kana-cell')[i];
+        button.click();
+        const diagnostics = window.KotonohaAudio.getDiagnostics();
+        return { entry: button.dataset.audioEntry, className: button.className, pressed: button.getAttribute('aria-pressed'), diagnostics };
+      }, index);
+      assert(immediate.entry && immediate.diagnostics.lastEntryId === immediate.entry,
+        'Kana card ' + index + ' did not resolve through its manifest entry: ' + JSON.stringify(immediate));
+      assert(immediate.className.includes('is-loading') && immediate.pressed === 'true',
+        'Kana card ' + immediate.entry + ' did not show immediate click feedback: ' + JSON.stringify(immediate));
+      assert(immediate.diagnostics.lastSrc.endsWith('/audio/kana/' + immediate.entry + '.mp3'),
+        'Kana card ' + immediate.entry + ' resolved to an unexpected audio URL: ' + immediate.diagnostics.lastSrc);
+      await page.waitForFunction(() => ['playing', 'error'].includes(window.KotonohaAudio.getDiagnostics().lastPlaybackEvent));
+      const outcome = await page.evaluate(() => window.KotonohaAudio.getDiagnostics().lastPlaybackEvent);
+      assert(outcome === 'playing', 'Kana audio did not start for ' + immediate.entry + ': ' + outcome);
+      await page.evaluate(() => window.KotonohaAudio.stop());
+    }
+    // Course buttons use the same click capture and audio state lifecycle.
+    await page.evaluate(() => window.__KOTONOHA_TEST__.openLesson('n5-l08'));
+    await page.locator('#modal').waitFor({ state: 'visible' });
+    const courseAudioButton = page.locator('#modalContent button[data-audio-entry]').first();
+    await courseAudioButton.waitFor({ state: 'visible' });
+    const courseEntry = await courseAudioButton.getAttribute('data-audio-entry');
+    await courseAudioButton.click();
+    await page.waitForFunction(() => ['playing', 'error'].includes(window.KotonohaAudio.getDiagnostics().lastPlaybackEvent));
+    const coursePlayback = await page.evaluate(() => window.KotonohaAudio.getDiagnostics());
+    assert(coursePlayback.lastPlaybackEvent === 'playing' && coursePlayback.lastEntryId === courseEntry,
+      'Course audio button did not start the expected manifest entry: ' + JSON.stringify(coursePlayback));
+    assert(coursePlayback.lastSrc.includes('/audio/lesson08/'),
+      'Course audio button resolved outside the lesson 8 audio directory: ' + coursePlayback.lastSrc);
+    await page.evaluate(() => window.KotonohaAudio.stop());
+    await page.locator('#modal button', { hasText: '关闭' }).click();
+    await page.locator('#modal').waitFor({ state: 'hidden' });
     await visitSection(page, 'industry');
     await assertSpeakerSvgButtons(page, 'button[onclick*="speak("]', 'Food-industry playback buttons');
     await visitSection(page, 'vocab');
