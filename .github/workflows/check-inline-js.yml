@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - codex/upgrade-japanese-learning-assistant-2026-12-08
+      - fix/m1-audio-key-align
   pull_request:
     branches:
       - main
@@ -22,5 +23,6 @@ jobs:
           node --check assets/audio.js
           node --check assets/boot.js
           node --check assets/kana.js
+          node --check scripts/audio-key-align-smoke.cjs
       - name: Validate vocabulary, curriculum, and question banks
         run: node scripts/validate-data.cjs

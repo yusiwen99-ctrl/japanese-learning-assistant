@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feat/m1-lessons-8-13
+      - fix/m1-audio-key-align
   pull_request:
     branches:
       - main
@@ -26,3 +27,5 @@ jobs:
         run: node scripts/browser-smoke.cjs
       - name: Run lesson 8-10 audio integrity and playback smoke test
         run: node scripts/audio-smoke.cjs
+      - name: Run exhaustive lesson 8-10 audio key alignment browser test
+        run: node scripts/audio-key-align-smoke.cjs

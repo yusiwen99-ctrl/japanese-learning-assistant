@@ -102,7 +102,7 @@ async function main() {
       ['n5-l10', '第10课', '数量词']
     ];
     for (const [lessonId, label, expectedText] of lessonChecks) {
-      await page.evaluate(id => openLesson(id), lessonId);
+      await page.evaluate(id => window.__KOTONOHA_TEST__.openLesson(id), lessonId);
       const text = await page.locator('#modalContent').innerText();
       assert(text.includes(expectedText), label + ' page content did not render expected text: ' + expectedText);
     }
