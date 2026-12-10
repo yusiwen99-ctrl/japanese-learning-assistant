@@ -1898,8 +1898,9 @@ async function visitPracticeSection(page, name) {
       const rect = node.getBoundingClientRect();
       return { bottom: rect.bottom, viewport: innerHeight, height: rect.height };
     });
-    assert(Math.abs(fixedNavigation.bottom - fixedNavigation.viewport) <= 1 && fixedNavigation.height >= 44,
-      `Mobile bottom navigation did not remain anchored and usable while scrolling: ${JSON.stringify(fixedNavigation)}`);
+    const floatingGap = fixedNavigation.viewport - fixedNavigation.bottom;
+    assert(floatingGap >= 8 && floatingGap <= 14 && fixedNavigation.height >= 44,
+      `Mobile Liquid Glass navigation must float above the screen edge with a usable touch target: ${JSON.stringify({...fixedNavigation, floatingGap})}`);
     assert(touchErrors.length === 0, 'Touch-emulated browser runtime errors: ' + touchErrors.join(' | '));
     await touchContext.close();
 
