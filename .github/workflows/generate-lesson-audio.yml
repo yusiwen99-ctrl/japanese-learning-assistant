@@ -67,24 +67,33 @@ jobs:
           echo "VOICEVOX did not become ready within 450 seconds."
           exit 1
 
-      - name: Generate all 104 kana MP3 assets
+      - name: Generate only the five approved kana samples
         env:
           VOICEVOX_URL: http://127.0.0.1:50021
+          VOICEVOX_PRIMARY_ID: "16"
+          VOICEVOX_FALLBACK_ID: "2"
           TARGET_LESSONS: 基础假名
-          FORCE_AUDIO: "1"
+          TARGET_AUDIO_IDS: kana_a,kana_i,kana_u,kana_e,kana_o
+          FORCE_AUDIO_IDS: kana_a,kana_i,kana_u,kana_e,kana_o
         run: node scripts/generate-lesson-audio.cjs
 
-      - name: Verify all 104 generated kana MP3 assets
+      - name: Verify all 104 kana assets remain valid after the five-file sample update
         run: node scripts/kana-audio-verify.cjs
 
       - name: Commit generated kana MP3 files to this feature branch
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+users.noreply.github.com'
-          git add audio/kana
-          if git diff --cached --quiet; then
-            echo 'No generated kana MP3 files were staged.'
+          git add audio/kana/kana_a.mp3 audio/kana/kana_i.mp3 audio/kana/kana_u.mp3 audio/kana/kana_e.mp3 audio/kana/kana_o.mp3
+          expected="$(printf '%s\\n' audio/kana/kana_a.mp3 audio/kana/kana_e.mp3 audio/kana/kana_i.mp3 audio/kana/kana_o.mp3 audio/kana/kana_u.mp3 | sort)"
+          actual="$(git diff --cached --name-only | sort)"
+          if [ "$actual" != "$expected" ]; then
+            echo "Refusing to commit unexpected audio files."
+            echo "Expected:"
+            echo "$expected"
+            echo "Actual:"
+            echo "$actual"
             exit 1
           fi
-          git commit -m 'audio: generate 104 kana VOICEVOX MP3 assets'
+          git commit -m 'audio: generate five kana comparison samples'
           git push origin HEAD:$GITHUB_REF_NAME
