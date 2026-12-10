@@ -24,7 +24,7 @@ function assert(ok,msg){if(!ok)throw new Error(msg)}
   let total=0;
   for(const [lessonId,meta] of Object.entries(expected)){
    await page.evaluate(id=>window.__KOTONOHA_TEST__.openLesson(id),lessonId);
-   const rows=page.locator('#modalContent [data-audio-entry-row]'),buttons=page.locator('#modalContent button[data-audio-entry]');
+   const rows=page.locator('#modalContent [data-audio-entry-row]'),buttons=page.locator('#modalContent .lesson-audio-library button[data-audio-entry]');
    assert(await rows.count()===meta.count,meta.label+' row count mismatch: '+await rows.count());
    assert(await buttons.count()===meta.count,meta.label+' button count mismatch: '+await buttons.count());
    const modalText=await page.locator('#modalContent').innerText();
