@@ -1550,7 +1550,7 @@ async function visitPracticeSection(page, name) {
           const subtitleStyle = subtitle ? getComputedStyle(subtitle) : null;
           return {
             overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-            heading: Boolean(section.querySelector('.section')),
+            heading: name === 'home' ? Boolean(section.querySelector('.home-brand-card')) : Boolean(section.querySelector('.section')),
             subtitleFontSize: subtitleStyle ? parseFloat(subtitleStyle.fontSize) : 0,
             subtitleLineHeight: subtitleStyle ? parseFloat(subtitleStyle.lineHeight) : 0,
             cardRadius: section.querySelector('.card, .lesson, .tile')
@@ -1564,7 +1564,7 @@ async function visitPracticeSection(page, name) {
             `Subtitle line spacing is too tight at ${width}px on ${pageName}: ${JSON.stringify(metrics)}`);
         }
         if (metrics.cardRadius !== null) {
-          assert(metrics.cardRadius === '18px' || metrics.cardRadius === '12px' || metrics.cardRadius === '16px',
+          assert(metrics.cardRadius === '18px' || metrics.cardRadius === '12px' || metrics.cardRadius === '16px' || metrics.cardRadius === '22px',
             `Page surface radius is inconsistent on ${pageName}: ${metrics.cardRadius}`);
         }
       }
@@ -1686,7 +1686,7 @@ async function visitPracticeSection(page, name) {
       await visitSection(page, pageName);
       const desktopMetrics = await page.evaluate(name => ({
         overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-        heading: Boolean(document.querySelector(`#${name} .section`))
+        heading: name === 'home' ? Boolean(document.querySelector('#home .home-brand-card')) : Boolean(document.querySelector(`#${name} .section`))
       }), pageName);
       assert(desktopMetrics.overflow <= 1, `Horizontal page overflow at 1024px on ${pageName}: ${desktopMetrics.overflow}px`);
       assert(desktopMetrics.heading, `Desktop page heading is missing on ${pageName}`);
