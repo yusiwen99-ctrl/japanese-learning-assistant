@@ -147,16 +147,20 @@ async function main() {
     }
     console.log('PLAYBACK CHECK PASSED: 12 representative vocabulary/example/dialogue/listening clips (4 per lesson) decoded and played.');
 
-    await page.locator('[data-audio-rate="1"]').click();
+    await page.evaluate(id => window.KotonohaAudio.playEntry(id), samples[0][0]);
+    await page.locator('#audioSpeedControls.is-visible').waitFor({ state: 'visible' });
+    await page.locator('#audioSpeedControls [data-audio-rate="1"]').click();
     let rate = await page.evaluate(() => window.KotonohaAudio.getRate());
     assert(rate === 1, '1.0x speed control did not set playback rate');
-    await page.locator('[data-audio-rate="0.75"]').click();
+    await page.locator('#audioSpeedControls [data-audio-rate="0.75"]').click();
     rate = await page.evaluate(() => window.KotonohaAudio.getRate());
-    const aria = await page.locator('[data-audio-rate="0.75"]').getAttribute('aria-pressed');
+    const aria = await page.locator('#audioSpeedControls [data-audio-rate="0.75"]').getAttribute('aria-pressed');
     assert(rate === 0.75 && aria === 'true', '0.75x speed control did not activate');
-    await page.locator('[data-audio-rate="1"]').click();
+    await page.locator('#audioSpeedControls [data-audio-rate="1"]').click();
     rate = await page.evaluate(() => window.KotonohaAudio.getRate());
     assert(rate === 1, 'Returning to 1.0x speed did not work');
+    await page.evaluate(() => window.KotonohaAudio.stop());
+    await page.locator('#audioSpeedControls').waitFor({ state: 'hidden' });
     assert(pageErrors.length === 0, 'Browser runtime errors: ' + pageErrors.join(' | '));
     console.log('SPEED CHECK PASSED: 1.0x -> 0.75x -> 1.0x controls work; no page runtime errors.');
   } finally {
