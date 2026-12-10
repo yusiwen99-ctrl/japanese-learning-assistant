@@ -7,23 +7,21 @@ const { chromium } = require('playwright');
 
 const root = path.resolve(__dirname, '..');
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'audio-manifest.json'), 'utf8'));
-const targetLessons = new Set(['第8课', '第9课', '第10课']);
-const lessonDirs = ['audio/lesson08', 'audio/lesson09', 'audio/lesson10'];
-const entries = Object.entries(manifest.entries || {}).filter(([, entry]) => targetLessons.has(entry.lesson));
+const entries = Object.entries(manifest.entries || {});
 const expected = entries.map(([, entry]) => entry.src);
-const allManifestEntries = Object.entries(manifest.entries || {});
-const allExpected = allManifestEntries.map(([, entry]) => entry.src);
-const kanaEntries = allManifestEntries.filter(([, entry]) => entry.lesson === '基础假名');
-const kanaExpected = kanaEntries.map(([, entry]) => entry.src);
+const kanaEntries = entries.filter(([, entry]) => entry.lesson === '基础假名');
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
 }
 
-function listActualFiles() {
-  return lessonDirs.flatMap(dir => fs.readdirSync(path.join(root, dir), { withFileTypes: true })
-    .filter(item => item.isFile() && item.name.toLowerCase().endsWith('.mp3'))
-    .map(item => path.posix.join(dir, item.name)));
+function listActualFiles(dir = 'audio') {
+  const absolute = path.join(root, dir);
+  return fs.readdirSync(absolute, { withFileTypes: true }).flatMap(item => {
+    const relative = path.posix.join(dir, item.name);
+    if (item.isDirectory()) return listActualFiles(relative);
+    return item.isFile() && item.name.toLowerCase().endsWith('.mp3') ? [relative] : [];
+  });
 }
 
 function createServer() {
@@ -60,36 +58,26 @@ function createServer() {
 }
 
 async function main() {
-  assert(entries.length === 96, 'Expected 96 lesson 8-10 manifest entries, found ' + entries.length);
+  assert(entries.length === 389, 'Expected all 389 manifest audio entries, found ' + entries.length);
   assert(kanaEntries.length === 104, 'Expected all 104 basic kana manifest entries, found ' + kanaEntries.length);
-  assert(allExpected.every(src => typeof src === 'string' && /^audio\/.+\.mp3$/.test(src) && !src.includes('..')), 'Manifest contains an invalid audio path');
-  assert(new Set(allExpected).size === allExpected.length, 'Duplicate audio src paths found across the full manifest');
-  // This branch intentionally carries lesson 8-10 audio plus the complete 104-kana set.
-  // Earlier lesson audio remains referenced by the shared manifest but is not part of this branch's asset payload.
-  const shippedExpected = [...expected, ...kanaExpected];
+  assert(expected.every(src => typeof src === 'string' && /^audio\\/(?:lesson(?:0[1-9]|10)|listening|verbs|kana)\\/.+\\.mp3$/.test(src) && !src.includes('..')), 'Manifest contains an invalid full-site audio path');
+  assert(new Set(expected).size === 389, 'Expected 389 unique audio src paths across the full manifest');
+  const shippedExpected = expected;
   for (const src of shippedExpected) {
     const file = path.join(root, src);
-    assert(fs.existsSync(file) && fs.statSync(file).isFile() && fs.statSync(file).size > 0, 'Missing or zero-byte shipped manifest MP3: ' + src);
+    assert(fs.existsSync(file) && fs.statSync(file).isFile() && fs.statSync(file).size > 0, 'Missing or zero-byte manifest MP3: ' + src);
   }
-  console.log('SHIPPED ASSET FILE CHECK PASSED: ' + shippedExpected.length + ' lesson 8-10/kana MP3 assets exist and are non-zero; kana 104/104.');
-  assert(new Set(expected).size === 96, 'Duplicate audio src paths found in manifest');
-  assert(expected.every(src => typeof src === 'string' && /^audio\/lesson(08|09|10)\/.+\.mp3$/.test(src) && !src.includes('..')),
-    'Manifest contains an invalid lesson 8-10 audio path');
+  console.log('FULL-SITE FILE CHECK PASSED: all 389/389 manifest MP3 assets exist and are non-zero.');
 
   const actual = listActualFiles().sort();
   const expectedSorted = expected.slice().sort();
-  assert(actual.length === 96, 'Expected 96 physical MP3 files, found ' + actual.length);
+  assert(actual.length === 389, 'Expected exactly 389 physical MP3 files under audio/, found ' + actual.length);
   assert(JSON.stringify(actual) === JSON.stringify(expectedSorted),
-    'Physical MP3 paths do not exactly match manifest src paths.\nMissing: ' +
+    'Physical MP3 paths do not exactly match all manifest src paths.\\nMissing: ' +
     expectedSorted.filter(src => !actual.includes(src)).join(', ') +
-    '\nExtra: ' + actual.filter(src => !expectedSorted.includes(src)).join(', '));
+    '\\nExtra: ' + actual.filter(src => !expectedSorted.includes(src)).join(', '));
+  console.log('FULL-SITE PATH CHECK PASSED: physical MP3 set exactly matches all 389 manifest paths.');
 
-  for (const src of expected) {
-    const file = path.join(root, src);
-    const stat = fs.statSync(file);
-    assert(stat.isFile() && stat.size > 0, 'Missing or zero-byte MP3: ' + src);
-  }
-  console.log('FILE CHECK PASSED: 96/96 MP3 files exist, non-zero, unique, and exactly match manifest src paths.');
 
   const server = createServer();
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -107,7 +95,7 @@ async function main() {
       assert(bytes.byteLength > 0, 'HTTP returned empty audio body: ' + src);
       assert((response.headers.get('content-type') || '').startsWith('audio/mpeg'), 'Wrong MIME type for ' + src);
     }
-    console.log('HTTP CHECK PASSED: all ' + shippedExpected.length + ' shipped lesson 8-10/kana MP3 src paths return 200 with non-empty audio/mpeg bodies, including all 104 kana assets.');
+    console.log('FULL-SITE HTTP CHECK PASSED: all ' + shippedExpected.length + ' manifest MP3 paths return 200 with non-empty audio/mpeg bodies.');
 
     await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => window.KotonohaAudio && window.__KOTONOHA_TEST__ && document.getElementById('audioSpeedControls'));
