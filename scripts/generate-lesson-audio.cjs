@@ -14,6 +14,7 @@ const TMP = path.join(ROOT, '.tmp-voicevox-audio');
 function run(command, args) {
   const result = spawnSync(command, args, { cwd: ROOT, encoding: 'utf8' });
   if (result.status !== 0) throw new Error(command + ' failed: ' + (result.stderr || result.stdout));
+  return result;
 }
 async function json(url, options) {
   const response = await fetch(url, options);
@@ -60,7 +61,7 @@ async function synthesize(text, speakerId, output, isKana = false) {
 function kanaOutputFilter(wavs) {
   const peakValues = wavs.map(file => {
     const measured = run('ffmpeg', ['-hide_banner','-nostats','-i',file,'-af','volumedetect','-f','null','-']);
-    const match = (measured.stderr || '').match(/max_volume:\\s*(-?\\d+(?:\\.\\d+)?)\\s*dB/);
+    const match = (measured.stderr || '').match(/max_volume:\s*(-?\d+(?:\.\d+)?)\s*dB/);
     if (!match) throw new Error('Could not measure kana source peak: ' + file);
     return Number(match[1]);
   });
