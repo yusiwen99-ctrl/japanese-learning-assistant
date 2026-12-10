@@ -42,13 +42,14 @@ async function synthesize(text, speakerId, output) {
 function makeMp3(wavs, output) {
   const args = ['-y'];
   wavs.forEach(file => args.push('-i', file));
+  const outputFilter = 'aresample=44100,aformat=sample_rates=44100:channel_layouts=mono,adelay=25,apad=pad_dur=0.03,loudnorm=I=-20:TP=-2:LRA=7,alimiter=limit=0.89:attack=5:release=50';
   if (wavs.length === 1) {
-    args.push('-af', 'loudnorm=I=-18:TP=-2:LRA=7', '-vn', '-codec:a', 'libmp3lame', '-b:a', '128k', '-ar', '24000', '-ac', '1', output);
+    args.push('-af', outputFilter, '-map_metadata', '-1', '-vn', '-codec:a', 'libmp3lame', '-b:a', '128k', '-ar', '44100', '-ac', '1', output);
   } else {
     const filters = [];
     for (let i = 0; i < wavs.length; i++) {
-      filters.push('[' + i + ':a]aresample=24000,asetpts=PTS-STARTPTS[a' + i + ']');
-      if (i < wavs.length - 1) filters.push('anullsrc=r=24000:cl=mono:d=0.28[s' + i + ']');
+      filters.push('[' + i + ':a]aresample=44100,aformat=sample_rates=44100:channel_layouts=mono,asetpts=PTS-STARTPTS[a' + i + ']');
+      if (i < wavs.length - 1) filters.push('anullsrc=r=44100:cl=mono:d=0.28[s' + i + ']');
     }
     const chain = [];
     for (let i = 0; i < wavs.length; i++) {
@@ -56,8 +57,8 @@ function makeMp3(wavs, output) {
       if (i < wavs.length - 1) chain.push('[s' + i + ']');
     }
     filters.push(chain.join('') + 'concat=n=' + (wavs.length * 2 - 1) + ':v=0:a=1[joined]');
-    filters.push('[joined]loudnorm=I=-18:TP=-2:LRA=7[out]');
-    args.push('-filter_complex', filters.join(';'), '-map', '[out]', '-vn', '-codec:a', 'libmp3lame', '-b:a', '128k', '-ar', '24000', '-ac', '1', output);
+    filters.push('[joined]' + outputFilter + '[out]');
+    args.push('-filter_complex', filters.join(';'), '-map', '[out]', '-map_metadata', '-1', '-vn', '-codec:a', 'libmp3lame', '-b:a', '128k', '-ar', '44100', '-ac', '1', output);
   }
   run('ffmpeg', args);
 }
