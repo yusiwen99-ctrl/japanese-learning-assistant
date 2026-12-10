@@ -38,6 +38,7 @@ for (const verb of vocabulary.filter(item => item.category === '动词')) {
   assert(audioManifest.textToEntry[verb.jp] && audioManifest.textToEntry[verb.kana], 'Verb vocabulary audio text mapping is missing for ' + verb.id);
 }
 assert(audioJs.includes('function playDictionary') && audioJs.includes('preservesPitch'), 'Verb dictionary audio must be independently playable with pitch preservation when supported');
+assert(audioJs.includes('标准音频素材待补') && appJs.includes('getRate():1'), 'Missing standard audio must be clearly disclosed and device fallback must follow selected playback speed');
 assert(markup.includes('id="kanaArea"') && markup.includes('data-page="kana"'), 'Basic kana learning page must be reachable from the main navigation');
 assert(/function appendStudyInterval\(startAt,endAt(?:,|\))/.test(timerJs) && timerJs.includes('function endTimer()'), 'Study-time accounting and manual timer controls must live in the timer service');
 assert(!appJs.includes('function appendStudyInterval(startAt,endAt)') && !appJs.includes('function endTimer()'), 'Application code must not duplicate extracted timer behavior');
