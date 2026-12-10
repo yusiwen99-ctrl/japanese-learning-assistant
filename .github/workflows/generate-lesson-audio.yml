@@ -73,7 +73,9 @@ jobs:
           VOICEVOX_PRIMARY_ID: "16"
           VOICEVOX_FALLBACK_ID: "2"
           TARGET_LESSONS: 基础假名
-          # Regenerate every foundation kana asset in the manifest.\n          FORCE_AUDIO: '1'\n        run: node scripts/generate-lesson-audio.cjs
+                    # Regenerate every foundation kana asset in the manifest.
+          FORCE_AUDIO: '1'
+        run: node scripts/generate-lesson-audio.cjs
 
       - name: Verify all 104 regenerated kana assets
         run: node scripts/kana-audio-verify.cjs
@@ -84,13 +86,13 @@ jobs:
           git config user.email '41898282+users.noreply.github.com'
           git add audio/kana/*.mp3
           actual="$(git diff --cached --name-only | sort)"
-          count="$(printf '%s\\n' "$actual" | sed '/^$/d' | wc -l)"
+          count="$(printf '%s\n' "$actual" | sed '/^$/d' | wc -l)"
           if [ "$count" -lt 1 ] || [ "$count" -gt 104 ]; then
             echo "Refusing to commit unexpected kana asset count: $count"
             echo "$actual"
             exit 1
           fi
-          if printf '%s\\n' "$actual" | grep -Ev '^audio/kana/kana_[a-z0-9_]+\\.mp3$'; then
+          if printf '%s\n' "$actual" | grep -Ev '^audio/kana/kana_[a-z0-9_]+\.mp3$'; then
             echo "Refusing to commit a path outside audio/kana/*.mp3."
             exit 1
           fi
