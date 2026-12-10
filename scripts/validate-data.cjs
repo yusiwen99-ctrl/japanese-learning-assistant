@@ -404,9 +404,9 @@ for(const marker of [".page .row>*{min-width:0;max-width:100%}",".page .field,.p
 }
 const mobileTabsStart=markup.indexOf('<nav class="tabs">');
 const mobileTabsEnd=markup.indexOf('</nav>',mobileTabsStart);
-assert(mobileTabsStart>=0&&mobileTabsEnd>mobileTabsStart,'The seven-item bottom navigation must remain present');
+assert(mobileTabsStart>=0&&mobileTabsEnd>mobileTabsStart,'The eight-item bottom navigation must remain present');
 const mobileTabsHtml=markup.slice(mobileTabsStart,mobileTabsEnd);
-assert(mobileTabsHtml.split('<button').length-1===7,'Bottom navigation must retain all seven destinations');
+assert(mobileTabsHtml.split('<button').length-1===8,'Bottom navigation must retain all eight destinations');
 assert(html.includes(".tabs button{min-width:0;flex:1;padding:5px 2px;font-size:10px}"),'Bottom navigation must compact evenly on narrow screens');
 assert(html.includes(".tabs{padding-left:2px;padding-right:2px}"),'Narrow bottom navigation must use compact horizontal padding');
 assert(markup.includes('id="modal" class="hide modal-overlay"') && appCss.includes('.modal-overlay{position:fixed;inset:0;'),'The shared modal overlay class must cover the mobile viewport');
