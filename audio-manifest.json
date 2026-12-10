@@ -1538,6 +1538,630 @@
       "text": "水をよく飲みます。",
       "lesson": "第9课",
       "category": "核心例句"
+    },
+    "kana_a": {
+      "src": "audio/kana/kana_a.mp3",
+      "text": "あ",
+      "lesson": "基础假名",
+      "category": "清音"
+    },
+    "kana_i": {
+      "src": "audio/kana/kana_i.mp3",
+      "text": "い",
+      "lesson": "基础假名",
+      "category": "清音"
+    },
+    "kana_u": {
+      "src": "audio/kana/kana_u.mp3",
+      "text": "う",
+      "lesson": "基础假名",
+      "category": "清音"
+    },
+    "kana_e": {
+      "src": "audio/kana/kana_e.mp3",
+      "text": "え",
+      "lesson": "基础假名",
+      "category": "清音"
+    },
+    "kana_o": {
+      "src": "audio/kana/kana_o.mp3",
+      "text": "お",
+      "lesson": "基础假名",
+      "category": "清音"
+    },
+    "kana_ka": {
+      "src": "audio/kana/kana_ka.mp3",
+      "text": "か",
+      "lesson": "基础假名",
+      "category": "清音"
+    },
+    "kana_ki": {
+      "src": "audio/kana/kana_ki.mp3",
+      "text": "き",
+      "lesson": "基础假名",
+      "category": "清音"
+    },
+    "kana_ku": {
+      "src": "audio/kana/kana_ku.mp3",
+      "text": "く",
+      "lesson": "基础假名",
+      "category": "清音"
+    },
+    "kana_ke": {
+      "src": "audio/kana/kana_ke.mp3",
+      "text": "け",
+      "lesson": "基础假名",
+      "category": "清音"
+    },
+    "kana_ko": {
+      "src": "audio/kana/kana_ko.mp3",
+      "text": "こ",
+      "lesson": "基础假名",
+      "category": "清音"
+    },
+    "kana_sa": {
+      "src": "audio/kana/kana_sa.mp3",
+      "text": "さ",
+      "lesson": "基础假名",
+      "category": "清音"
+    },
+    "kana_shi": {
+      "src": "audio/kana/kana_shi.mp3",
+      "text": "し",
+      "lesson": "基础假名",
+      "category": "清音"
+    },
+    "kana_su": {
+      "src": "audio/kana/kana_su.mp3",
+      "text": "す",
+      "lesson": "基础假名",
+      "category": "清音"
+    },
+    "kana_se": {
+      "src": "audio/kana/kana_se.mp3",
+      "text": "せ",
+      "lesson": "基础假名",
+      "category": "清音"
+    },
+    "kana_so": {
+      "src": "audio/kana/kana_so.mp3",
+      "text": "そ",
+      "lesson": "基础假名",
+      "category": "清音"
+    },
+    "kana_ta": {
+      "src": "audio/kana/kana_ta.mp3",
+      "text": "た",
+      "lesson": "基础假名",
+      "category": "清音"
+    },
+    "kana_chi": {
+      "src": "audio/kana/kana_chi.mp3",
+      "text": "ち",
+      "lesson": "基础假名",
+      "category": "清音"
+    },
+    "kana_tsu": {
+      "src": "audio/kana/kana_tsu.mp3",
+      "text": "つ",
+      "lesson": "基础假名",
+      "category": "清音"
+    },
+    "kana_te": {
+      "src": "audio/kana/kana_te.mp3",
+      "text": "て",
+      "lesson": "基础假名",
+      "category": "清音"
+    },
+    "kana_to": {
+      "src": "audio/kana/kana_to.mp3",
+      "text": "と",
+      "lesson": "基础假名",
+      "category": "清音"
+    },
+    "kana_na": {
+      "src": "audio/kana/kana_na.mp3",
+      "text": "な",
+      "lesson": "基础假名",
+      "category": "清音"
+    },
+    "kana_ni": {
+      "src": "audio/kana/kana_ni.mp3",
+      "text": "に",
+      "lesson": "基础假名",
+      "category": "清音"
+    },
+    "kana_nu": {
+      "src": "audio/kana/kana_nu.mp3",
+      "text": "ぬ",
+      "lesson": "基础假名",
+      "category": "清音"
+    },
+    "kana_ne": {
+      "src": "audio/kana/kana_ne.mp3",
+      "text": "ね",
+      "lesson": "基础假名",
+      "category": "清音"
+    },
+    "kana_no": {
+      "src": "audio/kana/kana_no.mp3",
+      "text": "の",
+      "lesson": "基础假名",
+      "category": "清音"
+    },
+    "kana_ha": {
+      "src": "audio/kana/kana_ha.mp3",
+      "text": "は",
+      "lesson": "基础假名",
+      "category": "清音"
+    },
+    "kana_hi": {
+      "src": "audio/kana/kana_hi.mp3",
+      "text": "ひ",
+      "lesson": "基础假名",
+      "category": "清音"
+    },
+    "kana_fu": {
+      "src": "audio/kana/kana_fu.mp3",
+      "text": "ふ",
+      "lesson": "基础假名",
+      "category": "清音"
+    },
+    "kana_he": {
+      "src": "audio/kana/kana_he.mp3",
+      "text": "へ",
+      "lesson": "基础假名",
+      "category": "清音"
+    },
+    "kana_ho": {
+      "src": "audio/kana/kana_ho.mp3",
+      "text": "ほ",
+      "lesson": "基础假名",
+      "category": "清音"
+    },
+    "kana_ma": {
+      "src": "audio/kana/kana_ma.mp3",
+      "text": "ま",
+      "lesson": "基础假名",
+      "category": "清音"
+    },
+    "kana_mi": {
+      "src": "audio/kana/kana_mi.mp3",
+      "text": "み",
+      "lesson": "基础假名",
+      "category": "清音"
+    },
+    "kana_mu": {
+      "src": "audio/kana/kana_mu.mp3",
+      "text": "む",
+      "lesson": "基础假名",
+      "category": "清音"
+    },
+    "kana_me": {
+      "src": "audio/kana/kana_me.mp3",
+      "text": "め",
+      "lesson": "基础假名",
+      "category": "清音"
+    },
+    "kana_mo": {
+      "src": "audio/kana/kana_mo.mp3",
+      "text": "も",
+      "lesson": "基础假名",
+      "category": "清音"
+    },
+    "kana_ya": {
+      "src": "audio/kana/kana_ya.mp3",
+      "text": "や",
+      "lesson": "基础假名",
+      "category": "清音"
+    },
+    "kana_yu": {
+      "src": "audio/kana/kana_yu.mp3",
+      "text": "ゆ",
+      "lesson": "基础假名",
+      "category": "清音"
+    },
+    "kana_yo": {
+      "src": "audio/kana/kana_yo.mp3",
+      "text": "よ",
+      "lesson": "基础假名",
+      "category": "清音"
+    },
+    "kana_ra": {
+      "src": "audio/kana/kana_ra.mp3",
+      "text": "ら",
+      "lesson": "基础假名",
+      "category": "清音"
+    },
+    "kana_ri": {
+      "src": "audio/kana/kana_ri.mp3",
+      "text": "り",
+      "lesson": "基础假名",
+      "category": "清音"
+    },
+    "kana_ru": {
+      "src": "audio/kana/kana_ru.mp3",
+      "text": "る",
+      "lesson": "基础假名",
+      "category": "清音"
+    },
+    "kana_re": {
+      "src": "audio/kana/kana_re.mp3",
+      "text": "れ",
+      "lesson": "基础假名",
+      "category": "清音"
+    },
+    "kana_ro": {
+      "src": "audio/kana/kana_ro.mp3",
+      "text": "ろ",
+      "lesson": "基础假名",
+      "category": "清音"
+    },
+    "kana_wa": {
+      "src": "audio/kana/kana_wa.mp3",
+      "text": "わ",
+      "lesson": "基础假名",
+      "category": "清音"
+    },
+    "kana_wo": {
+      "src": "audio/kana/kana_wo.mp3",
+      "text": "を",
+      "lesson": "基础假名",
+      "category": "清音"
+    },
+    "kana_n": {
+      "src": "audio/kana/kana_n.mp3",
+      "text": "ん",
+      "lesson": "基础假名",
+      "category": "清音"
+    },
+    "kana_ga": {
+      "src": "audio/kana/kana_ga.mp3",
+      "text": "が",
+      "lesson": "基础假名",
+      "category": "浊音"
+    },
+    "kana_gi": {
+      "src": "audio/kana/kana_gi.mp3",
+      "text": "ぎ",
+      "lesson": "基础假名",
+      "category": "浊音"
+    },
+    "kana_gu": {
+      "src": "audio/kana/kana_gu.mp3",
+      "text": "ぐ",
+      "lesson": "基础假名",
+      "category": "浊音"
+    },
+    "kana_ge": {
+      "src": "audio/kana/kana_ge.mp3",
+      "text": "げ",
+      "lesson": "基础假名",
+      "category": "浊音"
+    },
+    "kana_go": {
+      "src": "audio/kana/kana_go.mp3",
+      "text": "ご",
+      "lesson": "基础假名",
+      "category": "浊音"
+    },
+    "kana_za": {
+      "src": "audio/kana/kana_za.mp3",
+      "text": "ざ",
+      "lesson": "基础假名",
+      "category": "浊音"
+    },
+    "kana_ji": {
+      "src": "audio/kana/kana_ji.mp3",
+      "text": "じ",
+      "lesson": "基础假名",
+      "category": "浊音"
+    },
+    "kana_zu": {
+      "src": "audio/kana/kana_zu.mp3",
+      "text": "ず",
+      "lesson": "基础假名",
+      "category": "浊音"
+    },
+    "kana_ze": {
+      "src": "audio/kana/kana_ze.mp3",
+      "text": "ぜ",
+      "lesson": "基础假名",
+      "category": "浊音"
+    },
+    "kana_zo": {
+      "src": "audio/kana/kana_zo.mp3",
+      "text": "ぞ",
+      "lesson": "基础假名",
+      "category": "浊音"
+    },
+    "kana_da": {
+      "src": "audio/kana/kana_da.mp3",
+      "text": "だ",
+      "lesson": "基础假名",
+      "category": "浊音"
+    },
+    "kana_di": {
+      "src": "audio/kana/kana_di.mp3",
+      "text": "ぢ",
+      "lesson": "基础假名",
+      "category": "浊音"
+    },
+    "kana_du": {
+      "src": "audio/kana/kana_du.mp3",
+      "text": "づ",
+      "lesson": "基础假名",
+      "category": "浊音"
+    },
+    "kana_de": {
+      "src": "audio/kana/kana_de.mp3",
+      "text": "で",
+      "lesson": "基础假名",
+      "category": "浊音"
+    },
+    "kana_do": {
+      "src": "audio/kana/kana_do.mp3",
+      "text": "ど",
+      "lesson": "基础假名",
+      "category": "浊音"
+    },
+    "kana_ba": {
+      "src": "audio/kana/kana_ba.mp3",
+      "text": "ば",
+      "lesson": "基础假名",
+      "category": "浊音"
+    },
+    "kana_bi": {
+      "src": "audio/kana/kana_bi.mp3",
+      "text": "び",
+      "lesson": "基础假名",
+      "category": "浊音"
+    },
+    "kana_bu": {
+      "src": "audio/kana/kana_bu.mp3",
+      "text": "ぶ",
+      "lesson": "基础假名",
+      "category": "浊音"
+    },
+    "kana_be": {
+      "src": "audio/kana/kana_be.mp3",
+      "text": "べ",
+      "lesson": "基础假名",
+      "category": "浊音"
+    },
+    "kana_bo": {
+      "src": "audio/kana/kana_bo.mp3",
+      "text": "ぼ",
+      "lesson": "基础假名",
+      "category": "浊音"
+    },
+    "kana_pa": {
+      "src": "audio/kana/kana_pa.mp3",
+      "text": "ぱ",
+      "lesson": "基础假名",
+      "category": "半浊音"
+    },
+    "kana_pi": {
+      "src": "audio/kana/kana_pi.mp3",
+      "text": "ぴ",
+      "lesson": "基础假名",
+      "category": "半浊音"
+    },
+    "kana_pu": {
+      "src": "audio/kana/kana_pu.mp3",
+      "text": "ぷ",
+      "lesson": "基础假名",
+      "category": "半浊音"
+    },
+    "kana_pe": {
+      "src": "audio/kana/kana_pe.mp3",
+      "text": "ぺ",
+      "lesson": "基础假名",
+      "category": "半浊音"
+    },
+    "kana_po": {
+      "src": "audio/kana/kana_po.mp3",
+      "text": "ぽ",
+      "lesson": "基础假名",
+      "category": "半浊音"
+    },
+    "kana_kya": {
+      "src": "audio/kana/kana_kya.mp3",
+      "text": "きゃ",
+      "lesson": "基础假名",
+      "category": "拗音"
+    },
+    "kana_kyu": {
+      "src": "audio/kana/kana_kyu.mp3",
+      "text": "きゅ",
+      "lesson": "基础假名",
+      "category": "拗音"
+    },
+    "kana_kyo": {
+      "src": "audio/kana/kana_kyo.mp3",
+      "text": "きょ",
+      "lesson": "基础假名",
+      "category": "拗音"
+    },
+    "kana_sha": {
+      "src": "audio/kana/kana_sha.mp3",
+      "text": "しゃ",
+      "lesson": "基础假名",
+      "category": "拗音"
+    },
+    "kana_shu": {
+      "src": "audio/kana/kana_shu.mp3",
+      "text": "しゅ",
+      "lesson": "基础假名",
+      "category": "拗音"
+    },
+    "kana_sho": {
+      "src": "audio/kana/kana_sho.mp3",
+      "text": "しょ",
+      "lesson": "基础假名",
+      "category": "拗音"
+    },
+    "kana_cha": {
+      "src": "audio/kana/kana_cha.mp3",
+      "text": "ちゃ",
+      "lesson": "基础假名",
+      "category": "拗音"
+    },
+    "kana_chu": {
+      "src": "audio/kana/kana_chu.mp3",
+      "text": "ちゅ",
+      "lesson": "基础假名",
+      "category": "拗音"
+    },
+    "kana_cho": {
+      "src": "audio/kana/kana_cho.mp3",
+      "text": "ちょ",
+      "lesson": "基础假名",
+      "category": "拗音"
+    },
+    "kana_nya": {
+      "src": "audio/kana/kana_nya.mp3",
+      "text": "にゃ",
+      "lesson": "基础假名",
+      "category": "拗音"
+    },
+    "kana_nyu": {
+      "src": "audio/kana/kana_nyu.mp3",
+      "text": "にゅ",
+      "lesson": "基础假名",
+      "category": "拗音"
+    },
+    "kana_nyo": {
+      "src": "audio/kana/kana_nyo.mp3",
+      "text": "にょ",
+      "lesson": "基础假名",
+      "category": "拗音"
+    },
+    "kana_hya": {
+      "src": "audio/kana/kana_hya.mp3",
+      "text": "ひゃ",
+      "lesson": "基础假名",
+      "category": "拗音"
+    },
+    "kana_hyu": {
+      "src": "audio/kana/kana_hyu.mp3",
+      "text": "ひゅ",
+      "lesson": "基础假名",
+      "category": "拗音"
+    },
+    "kana_hyo": {
+      "src": "audio/kana/kana_hyo.mp3",
+      "text": "ひょ",
+      "lesson": "基础假名",
+      "category": "拗音"
+    },
+    "kana_mya": {
+      "src": "audio/kana/kana_mya.mp3",
+      "text": "みゃ",
+      "lesson": "基础假名",
+      "category": "拗音"
+    },
+    "kana_myu": {
+      "src": "audio/kana/kana_myu.mp3",
+      "text": "みゅ",
+      "lesson": "基础假名",
+      "category": "拗音"
+    },
+    "kana_myo": {
+      "src": "audio/kana/kana_myo.mp3",
+      "text": "みょ",
+      "lesson": "基础假名",
+      "category": "拗音"
+    },
+    "kana_rya": {
+      "src": "audio/kana/kana_rya.mp3",
+      "text": "りゃ",
+      "lesson": "基础假名",
+      "category": "拗音"
+    },
+    "kana_ryu": {
+      "src": "audio/kana/kana_ryu.mp3",
+      "text": "りゅ",
+      "lesson": "基础假名",
+      "category": "拗音"
+    },
+    "kana_ryo": {
+      "src": "audio/kana/kana_ryo.mp3",
+      "text": "りょ",
+      "lesson": "基础假名",
+      "category": "拗音"
+    },
+    "kana_gya": {
+      "src": "audio/kana/kana_gya.mp3",
+      "text": "ぎゃ",
+      "lesson": "基础假名",
+      "category": "拗音"
+    },
+    "kana_gyu": {
+      "src": "audio/kana/kana_gyu.mp3",
+      "text": "ぎゅ",
+      "lesson": "基础假名",
+      "category": "拗音"
+    },
+    "kana_gyo": {
+      "src": "audio/kana/kana_gyo.mp3",
+      "text": "ぎょ",
+      "lesson": "基础假名",
+      "category": "拗音"
+    },
+    "kana_ja": {
+      "src": "audio/kana/kana_ja.mp3",
+      "text": "じゃ",
+      "lesson": "基础假名",
+      "category": "拗音"
+    },
+    "kana_ju": {
+      "src": "audio/kana/kana_ju.mp3",
+      "text": "じゅ",
+      "lesson": "基础假名",
+      "category": "拗音"
+    },
+    "kana_jo": {
+      "src": "audio/kana/kana_jo.mp3",
+      "text": "じょ",
+      "lesson": "基础假名",
+      "category": "拗音"
+    },
+    "kana_bya": {
+      "src": "audio/kana/kana_bya.mp3",
+      "text": "びゃ",
+      "lesson": "基础假名",
+      "category": "拗音"
+    },
+    "kana_byu": {
+      "src": "audio/kana/kana_byu.mp3",
+      "text": "びゅ",
+      "lesson": "基础假名",
+      "category": "拗音"
+    },
+    "kana_byo": {
+      "src": "audio/kana/kana_byo.mp3",
+      "text": "びょ",
+      "lesson": "基础假名",
+      "category": "拗音"
+    },
+    "kana_pya": {
+      "src": "audio/kana/kana_pya.mp3",
+      "text": "ぴゃ",
+      "lesson": "基础假名",
+      "category": "拗音"
+    },
+    "kana_pyu": {
+      "src": "audio/kana/kana_pyu.mp3",
+      "text": "ぴゅ",
+      "lesson": "基础假名",
+      "category": "拗音"
+    },
+    "kana_pyo": {
+      "src": "audio/kana/kana_pyo.mp3",
+      "text": "ぴょ",
+      "lesson": "基础假名",
+      "category": "拗音"
     }
   },
   "textToEntry": {
@@ -1879,7 +2503,111 @@
     "英語が少しわかります。": "example_n5_l09_04",
     "日本語が好きですから、毎日勉強します。": "example_n5_l09_05",
     "毎日、日本語を四時間勉強します。": "example_n5_l09_06",
-    "水をよく飲みます。": "example_n5_l09_07"
+    "水をよく飲みます。": "example_n5_l09_07",
+    "あ": "kana_a",
+    "い": "kana_i",
+    "う": "kana_u",
+    "え": "kana_e",
+    "お": "kana_o",
+    "か": "kana_ka",
+    "き": "kana_ki",
+    "く": "kana_ku",
+    "け": "kana_ke",
+    "こ": "kana_ko",
+    "さ": "kana_sa",
+    "し": "kana_shi",
+    "す": "kana_su",
+    "せ": "kana_se",
+    "そ": "kana_so",
+    "た": "kana_ta",
+    "ち": "kana_chi",
+    "つ": "kana_tsu",
+    "て": "kana_te",
+    "と": "kana_to",
+    "な": "kana_na",
+    "に": "kana_ni",
+    "ぬ": "kana_nu",
+    "ね": "kana_ne",
+    "の": "kana_no",
+    "は": "kana_ha",
+    "ひ": "kana_hi",
+    "ふ": "kana_fu",
+    "へ": "kana_he",
+    "ほ": "kana_ho",
+    "ま": "kana_ma",
+    "み": "kana_mi",
+    "む": "kana_mu",
+    "め": "kana_me",
+    "も": "kana_mo",
+    "や": "kana_ya",
+    "ゆ": "kana_yu",
+    "よ": "kana_yo",
+    "ら": "kana_ra",
+    "り": "kana_ri",
+    "る": "kana_ru",
+    "れ": "kana_re",
+    "ろ": "kana_ro",
+    "わ": "kana_wa",
+    "を": "kana_wo",
+    "ん": "kana_n",
+    "が": "kana_ga",
+    "ぎ": "kana_gi",
+    "ぐ": "kana_gu",
+    "げ": "kana_ge",
+    "ご": "kana_go",
+    "ざ": "kana_za",
+    "じ": "kana_ji",
+    "ず": "kana_zu",
+    "ぜ": "kana_ze",
+    "ぞ": "kana_zo",
+    "だ": "kana_da",
+    "ぢ": "kana_di",
+    "づ": "kana_du",
+    "で": "kana_de",
+    "ど": "kana_do",
+    "ば": "kana_ba",
+    "び": "kana_bi",
+    "ぶ": "kana_bu",
+    "べ": "kana_be",
+    "ぼ": "kana_bo",
+    "ぱ": "kana_pa",
+    "ぴ": "kana_pi",
+    "ぷ": "kana_pu",
+    "ぺ": "kana_pe",
+    "ぽ": "kana_po",
+    "きゃ": "kana_kya",
+    "きゅ": "kana_kyu",
+    "きょ": "kana_kyo",
+    "しゃ": "kana_sha",
+    "しゅ": "kana_shu",
+    "しょ": "kana_sho",
+    "ちゃ": "kana_cha",
+    "ちゅ": "kana_chu",
+    "ちょ": "kana_cho",
+    "にゃ": "kana_nya",
+    "にゅ": "kana_nyu",
+    "にょ": "kana_nyo",
+    "ひゃ": "kana_hya",
+    "ひゅ": "kana_hyu",
+    "ひょ": "kana_hyo",
+    "みゃ": "kana_mya",
+    "みゅ": "kana_myu",
+    "みょ": "kana_myo",
+    "りゃ": "kana_rya",
+    "りゅ": "kana_ryu",
+    "りょ": "kana_ryo",
+    "ぎゃ": "kana_gya",
+    "ぎゅ": "kana_gyu",
+    "ぎょ": "kana_gyo",
+    "じゃ": "kana_ja",
+    "じゅ": "kana_ju",
+    "じょ": "kana_jo",
+    "びゃ": "kana_bya",
+    "びゅ": "kana_byu",
+    "びょ": "kana_byo",
+    "ぴゃ": "kana_pya",
+    "ぴゅ": "kana_pyu",
+    "ぴょ": "kana_pyo"
   },
   "dictionaryToEntry": {
     "ある": "verb_v060",
