@@ -436,10 +436,13 @@ async function visitPracticeSection(page, name) {
 
     await visitSection(page, 'vocab');
     assert(await page.locator('#wordList .word').count() > 0, 'Vocabulary list did not render');
-    await page.locator('#wordList .word .jp').first().click();
+    await page.locator('#wordList .word').filter({hasText:'私'}).first().locator('.jp').click();
     await page.locator('#modal .word-example-card').waitFor({state:'visible'});
-    assert(await page.locator('#modal .word-example-jp').innerText() === '私は学生です。', 'The 私 word detail must show its concise canonical example');
-    assert(await page.locator('#modal .detailgrid').innerText().includes('アクセント核'), 'Word details must expose the Tokyo pitch-accent field, leaving unverified values blank');
+    await page.locator('#modal .detailgrid').waitFor({state:'visible'});
+    const exampleText=await page.locator('#modal .word-example-jp').evaluate(node=>node.textContent);
+    const detailGridText=await page.locator('#modal .detailgrid').evaluate(node=>node.textContent);
+    assert(exampleText === '私は学生です。', 'The 私 word detail must show its concise canonical example');
+    assert(detailGridText.includes('アクセント核'), 'Word details must expose the Tokyo pitch-accent field, leaving unverified values blank');
     await page.locator('#modal button', {hasText:'关闭'}).click();
     await page.locator('#modal').waitFor({state:'hidden'});
 
