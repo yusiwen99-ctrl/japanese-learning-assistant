@@ -1,0 +1,239 @@
+{
+  "sourceId": "chapter1_prep",
+  "title": "第一章｜合格への道",
+  "subtitle": "赴日前期通关｜语言考试、特定技能与日本食品工厂求职",
+  "audioDirectory": "audio/ch1/",
+  "protagonist": {
+    "birthYear": 1997,
+    "age": 29,
+    "gender": "男性",
+    "personality": "稳重踏实",
+    "route": [
+      "国内备考 JFT-Basic／JLPT N4 与特定技能1号（飲食料品製造業）机考",
+      "通过线上面试进入日本食品饮料制造厂，积累经验与储蓄",
+      "在日本工作之余持续学习英语",
+      "最终前往新西兰或欧洲，争取长期定居与永久居留（PR）"
+    ]
+  },
+  "articles": [
+    {
+      "id": "ch1-01",
+      "number": "01",
+      "title": "JFT試験会場・受付での確認",
+      "subtitle": "语言考场报到｜出示证件并确认考场规则",
+      "scene": "JFT-Basic／N4 考场入口，29岁的主人公向考务人员出示护照与准考证，确认入场规则。",
+      "sentences": [
+        {
+          "jp": "受付スタッフ：「おはようございます。パスポートと受験票を見せていただけますか。」",
+          "kana": "うけつけすたっふ：「おはようございます。ぱすぽーととじゅけんひょうをみせていただけますか。」",
+          "romaji": "Uketsuke sutaffu: Ohayō gozaimasu. Pasupōto to jukenhyō o misete itadakemasu ka.",
+          "zh": "考务人员：「早上好。可以出示护照和准考证吗？」",
+          "speaker": "四国めたん",
+          "audioId": "ch1_01_s1"
+        },
+        {
+          "jp": "主人公：「はい、こちらです。1997年生まれの29歳です。よろしくお願いします。」",
+          "kana": "しゅじんこう：「はい、こちらです。せんきゅうひゃくきゅうじゅうななねんうまれのにじゅうきゅうさいです。よろしくおねがいします。」",
+          "romaji": "Shujinkō: Hai, kochira desu. Senkyūhyaku-kyūjūnana-nen umare no nijūkyū-sai desu. Yoroshiku onegaishimasu.",
+          "zh": "主人公：「好的，在这里。我是1997年出生，今年29岁。请多关照。」",
+          "speaker": "青山龍星",
+          "audioId": "ch1_01_s2"
+        },
+        {
+          "jp": "受付スタッフ：「確認できました。スマートフォンは電源を切って、ロッカーに入れてください。」",
+          "kana": "うけつけすたっふ：「かくにんできました。すまーとふぉんはでんげんをきって、ろっかーにいれてください。」",
+          "romaji": "Uketsuke sutaffu: Kakunin dekimashita. Sumātofon wa dengen o kitte, rokkā ni irete kudasai.",
+          "zh": "考务人员：「确认无误。请关闭智能手机电源，并放入储物柜。」",
+          "speaker": "四国めたん",
+          "audioId": "ch1_01_s3"
+        },
+        {
+          "jp": "主人公：「分かりました。今すぐ電源を切って、荷物を預けます。」",
+          "kana": "しゅじんこう：「わかりました。いますぐでんげんをきって、にもつをあずけます。」",
+          "romaji": "Shujinkō: Wakarimashita. Ima sugu dengen o kitte, nimotsu o azukemasu.",
+          "zh": "主人公：「明白了。我现在就关机，并寄存行李。」",
+          "speaker": "青山龍星",
+          "audioId": "ch1_01_s4"
+        }
+      ],
+      "interaction": {
+        "question": "試験の開始まであと10分です。お手洗いは大丈夫ですか。",
+        "kana": "しけんのかいしまであとじゅっぷんです。おてあらいはだいじょうぶですか。",
+        "romaji": "Shiken no kaishi made ato juppun desu. Otearai wa daijōbu desu ka.",
+        "zh": "考务人员：「距离考试开始还有10分钟。需要去洗手间吗？」",
+        "speaker": "四国めたん",
+        "options": [
+          {
+            "id": "A",
+            "jp": "はい、大丈夫です。準備はできています。",
+            "kana": "はい、だいじょうぶです。じゅんびはできています。",
+            "romaji": "Hai, daijōbu desu. Junbi wa dekite imasu.",
+            "zh": "好的，没问题。我已经准备好了。",
+            "feedback": "礼貌、简洁，清楚传达自己已准备就绪。",
+            "correct": true,
+            "speaker": "青山龍星",
+            "audioId": "ch1_01_a"
+          },
+          {
+            "id": "B",
+            "jp": "少し緊張していますが、大丈夫です。頑張ります。",
+            "kana": "すこしきんちょうしていますが、だいじょうぶです。がんばります。",
+            "romaji": "Sukoshi kinchō shite imasu ga, daijōbu desu. Ganbarimasu.",
+            "zh": "虽然有一点紧张，但没问题。我会努力的。",
+            "feedback": "自然诚恳，也能表达紧张情绪，同样得体。",
+            "correct": true,
+            "speaker": "青山龍星",
+            "audioId": "ch1_01_b"
+          }
+        ],
+        "audioId": "ch1_01_q"
+      }
+    },
+    {
+      "id": "ch1-02",
+      "number": "02",
+      "title": "特定技能1号・飲食料品製造業の試験",
+      "subtitle": "特定技能专业机考｜HACCP 与食品卫生安全",
+      "scene": "特定技能1号饮食料品制造业机考即将开始。主人公回想食品工厂卫生管理的关键原则，并面对最后一道现场判断题。",
+      "sentences": [
+        {
+          "jp": "主人公（心の声）：「いよいよ特定技能1号、飲食料品製造業の試験が始まる。」",
+          "kana": "しゅじんこう（こころのこえ）：「いよいよとくていぎのういちごう、いんしょくりょうひんせいぞうぎょうのしけんがはじまる。」",
+          "romaji": "Shujinkō: Iyoiyo tokutei ginō ichigō, inshoku ryōhin seizōgyō no shiken ga hajimaru.",
+          "zh": "主人公（心声）：「终于，特定技能1号饮食料品制造业考试就要开始了。」",
+          "speaker": "青山龍星",
+          "audioId": "ch1_02_s1"
+        },
+        {
+          "jp": "主人公（心の声）：「食品工場で一番大切なのは、HACCPに基づく衛生管理と異物混入の防止だ。」",
+          "kana": "しゅじんこう（こころのこえ）：「しょくひんこうじょうでいちばんたいせつなのは、はさっぷにもとづくえいせいかんりといぶつこんにゅうのぼうしだ。」",
+          "romaji": "Shokuhin kōjō de ichiban taisetsu na no wa HACCP ni motozuku eisei kanri to ibutsu konnyū no bōshi da.",
+          "zh": "主人公（心声）：「食品工厂最重要的是基于HACCP的卫生管理，以及防止异物混入。」",
+          "speaker": "青山龍星",
+          "audioId": "ch1_02_s2"
+        },
+        {
+          "jp": "主人公（心の声）：「作業前の手洗いと消毒、そして加熱温度の記録を絶対に忘れてはいけない。」",
+          "kana": "しゅじんこう（こころのこえ）：「さぎょうまえのてあらいとしょうどく、そしてかねつおんどのきろくをぜったいにわすれてはいけない。」",
+          "romaji": "Sagyou mae no tearai to shōdoku, soshite kanetsu ondo no kiroku o zettai ni wasurete wa ikenai.",
+          "zh": "主人公（心声）：「作业前洗手和消毒，以及记录加热温度，这些绝对不能忘记。」",
+          "speaker": "青山龍星",
+          "audioId": "ch1_02_s3"
+        },
+        {
+          "jp": "試験監督：「それでは、画面のスタートボタンを押して試験を始めてください。」",
+          "kana": "しけんかんとく：「それでは、がめんのすたーとぼたんをおしてしけんをはじめてください。」",
+          "romaji": "Shiken kantoku: Soredewa, gamen no sutāto botan o oshite shiken o hajimete kudasai.",
+          "zh": "考试监考员：「那么，请按下屏幕上的开始按钮，开始考试。」",
+          "speaker": "四国めたん",
+          "audioId": "ch1_02_s4"
+        }
+      ],
+      "interaction": {
+        "question": "作業中に指に小さな切り傷を見つけました。どうしますか。",
+        "kana": "さぎょうちゅうにゆびにちいさなきりきずをみつけました。どうしますか。",
+        "romaji": "Sagyō-chū ni yubi ni chiisana kirikizu o mitsukemashita. Dō shimasu ka.",
+        "zh": "屏幕上的最后一道关键题：「作业中发现手指有一道小伤口。应该怎么办？」",
+        "speaker": "四国めたん",
+        "options": [
+          {
+            "id": "A",
+            "jp": "すぐに責任者に報告し、傷口を保護して手袋を着用します。",
+            "kana": "すぐにせきにんしゃにほうこくし、きずぐちをほごしててぶくろをちゃくようします。",
+            "romaji": "Sugu ni sekininsha ni hōkoku shi, kizuguchi o hogo shite tebukuro o chakuyō shimasu.",
+            "zh": "立即向负责人报告，保护伤口并戴上手套。",
+            "feedback": "正确。立即报告并按现场卫生程序处理伤口，确认防护措施后再按指示作业。",
+            "correct": true,
+            "speaker": "青山龍星",
+            "audioId": "ch1_02_a"
+          },
+          {
+            "id": "B",
+            "jp": "そのまま作業を続けて、休憩時間に絆創膏を貼ります。",
+            "kana": "そのままさぎょうをつづけて、きゅうけいじかんにばんそうこうをはります。",
+            "romaji": "Sono mama sagyō o tsuzukete, kyūkei jikan ni bansōkō o harimasu.",
+            "zh": "就这样继续作业，等休息时间再贴创可贴。",
+            "feedback": "需要纠正：不能带着未处理的伤口继续作业。应立即停止相关操作并向负责人报告，遵守工厂规定处理。",
+            "correct": false,
+            "speaker": "青山龍星",
+            "audioId": "ch1_02_b"
+          }
+        ],
+        "audioId": "ch1_02_q"
+      }
+    },
+    {
+      "id": "ch1-03",
+      "number": "03",
+      "title": "食品飲料工場・オンライン面接と内定",
+      "subtitle": "日本食品厂线上面试｜表达责任感与入职意愿",
+      "scene": "通过语言与特定技能考试后，主人公与日本食品饮料制造厂的人事部长高橋进行线上面试。",
+      "sentences": [
+        {
+          "jp": "高橋部長：「初めまして、採用担当の高橋です。まず、簡単な自己紹介をお願いします。」",
+          "kana": "たかはしぶちょう：「はじめまして、さいようたんとうのたかはしです。まず、かんたんなじこしょうかいをおねがいします。」",
+          "romaji": "Takahashi-buchō: Hajimemashite, saiyō tantō no Takahashi desu. Mazu, kantan na jikoshōkai o onegaishimasu.",
+          "zh": "高桥部长：「初次见面，我是负责招聘的高桥。首先请简单自我介绍。」",
+          "speaker": "玄野武宏",
+          "audioId": "ch1_03_s1"
+        },
+        {
+          "jp": "主人公：「初めまして。1997年生まれの29歳です。体力と責任感には自信があります。」",
+          "kana": "しゅじんこう：「はじめまして。せんきゅうひゃくきゅうじゅうななねんうまれのにじゅうきゅうさいです。たいりょくとせきにんかんにはじしんがあります。」",
+          "romaji": "Shujinkō: Hajimemashite. Senkyūhyaku-kyūjūnana-nen umare no nijūkyū-sai desu. Tairyoku to sekininkan ni wa jishin ga arimasu.",
+          "zh": "主人公：「初次见面。我是1997年出生，今年29岁。我对自己的体力和责任感有信心。」",
+          "speaker": "青山龍星",
+          "audioId": "ch1_03_s2"
+        },
+        {
+          "jp": "高橋部長：「日本の食品工場で働く上で、どんなことを大切にしたいですか。」",
+          "kana": "たかはしぶちょう：「にほんのしょくひんこうじょうではたらくうえで、どんなことをたいせつにしたいですか。」",
+          "romaji": "Takahashi-buchō: Nihon no shokuhin kōjō de hataraku ue de, donna koto o taisetsu ni shitai desu ka.",
+          "zh": "高桥部长：「在日本食品工厂工作时，你最重视什么？」",
+          "speaker": "玄野武宏",
+          "audioId": "ch1_03_s3"
+        },
+        {
+          "jp": "主人公：「安全と衛生のルールを徹底し、一日も早くチームの戦力になりたいです。」",
+          "kana": "しゅじんこう：「あんぜんとえいせいのるーるをてっていし、いちにちもはやくちーむのせんりょくになりたいです。」",
+          "romaji": "Shujinkō: Anzen to eisei no rūru o tettei shi, ichinichi mo hayaku chīmu no senryoku ni naritai desu.",
+          "zh": "主人公：「我会严格遵守安全与卫生规则，希望尽早成为团队的有力成员。」",
+          "speaker": "青山龍星",
+          "audioId": "ch1_03_s4"
+        }
+      ],
+      "interaction": {
+        "question": "高橋部長はうなずいて、ほほ笑みました。「熱意がよく伝わりました。来月から日本で一緒に働けますか。」",
+        "kana": "たかはしぶちょうはうなずいて、ほほえみました。「ねついがよくつたわりました。らいげつからにほんでいっしょにはたらけますか。」",
+        "romaji": "Takahashi-buchō wa unazuite, hohoemimashita. Netsui ga yoku tsutawarimashita. Raigetsu kara Nihon de issho ni hatarakemasu ka.",
+        "zh": "高桥部长点头微笑：「我充分感受到了你的热情。下个月可以来日本一起工作吗？」",
+        "speaker": "玄野武宏",
+        "options": [
+          {
+            "id": "A",
+            "jp": "はい、ぜひよろしくお願いいたします。日本へ行く準備は整っています。",
+            "kana": "はい、ぜひよろしくおねがいいたします。にほんへいくじゅんびはととのっています。",
+            "romaji": "Hai, zehi yoroshiku onegai itashimasu. Nihon e iku junbi wa totonotte imasu.",
+            "zh": "好的，非常期待与您共事。我已经做好了赴日准备。",
+            "feedback": "积极、礼貌，清楚表达了入职意愿与准备情况。",
+            "correct": true,
+            "speaker": "青山龍星",
+            "audioId": "ch1_03_a"
+          },
+          {
+            "id": "B",
+            "jp": "ありがとうございます。一生懸命学びながら頑張ります。",
+            "kana": "ありがとうございます。いっしょうけんめいまなびながらがんばります。",
+            "romaji": "Arigatō gozaimasu. Isshōkenmei manabinagara ganbarimasu.",
+            "zh": "非常感谢。我会一边努力学习，一边认真工作。",
+            "feedback": "谦虚诚恳、自然得体；也可以进一步确认入职日期。",
+            "correct": true,
+            "speaker": "青山龍星",
+            "audioId": "ch1_03_b"
+          }
+        ],
+        "audioId": "ch1_03_q"
+      }
+    }
+  ]
+}
