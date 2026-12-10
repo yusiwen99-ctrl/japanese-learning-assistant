@@ -170,9 +170,11 @@ async function visitPracticeSection(page, name) {
       'Brand SVG is not constrained to its intended compact size: ' + JSON.stringify(homeStyleHealth));
     assert((await page.locator('#home .home-brand-card button').textContent()).trim() === 'メニュー'
       && (await page.locator('#home .home-resume-card button').textContent()).trim() === 'ツヅキ'
-      && (await page.locator('#home .home-reading-card button').textContent()).trim() === '読む'
-      && (await page.locator('#home .home-industry-card button').textContent()).trim() === 'テーマ開始',
-      'Home primary-card action labels are inconsistent');
+      && (await page.locator('#home .home-vocab-card button').textContent()).trim() === 'トレ開始'
+      && (await page.locator('#home .home-industry-card button').textContent()).trim() === 'テーマ開始'
+      && await page.locator('#home .home-reading-card').count() === 0
+      && (await page.locator('#home .home-main-card').count()) === 4,
+      'Home must show resume, vocabulary and industry cards with reading only in the menu');
     assert((await page.locator('#myWords').textContent()).trim() !== '0', 'Home vocabulary count did not initialize');
 
     // Shared motion tokens must be present, and reduced-motion must remove nonessential animation.
@@ -303,6 +305,8 @@ async function visitPracticeSection(page, name) {
     await page.locator('#readingCategoryFilters .reading-category-chip', { hasText: '交通・移動' }).click();
     await page.locator('#readingList .reading-story-card').first().click();
     await page.locator('#readingDetail').waitFor({state:'visible'});
+    const readingTypeScale = await page.evaluate(() => ({title:getComputedStyle(document.querySelector('#readingArticle>.section')).fontSize,japanese:getComputedStyle(document.querySelector('.reading-japanese p')).fontSize,glassRadius:getComputedStyle(document.querySelector('.tabs')).borderRadius,glassLeft:document.querySelector('.tabs').getBoundingClientRect().left,glassRight:document.querySelector('.tabs').getBoundingClientRect().right,buttonWhiteSpace:getComputedStyle(document.querySelector('#home .home-brand-card button')).whiteSpace}));
+    assert(readingTypeScale.title === '22px' && parseFloat(readingTypeScale.japanese) >= 20 && readingTypeScale.glassRadius === '999px' && readingTypeScale.glassLeft >= 15 && readingTypeScale.glassRight <= 375 && readingTypeScale.buttonWhiteSpace === 'nowrap', 'Mobile reading typography, floating glass geometry, or single-line action button failed: ' + JSON.stringify(readingTypeScale));
     assert(await page.locator('#readingSentenceList .reading-sentence-card').count() === 5, 'JR Tokyo article must contain five sentence cards');
     assert(await page.locator('#readingSentenceList .reading-japanese').count() === 5 && await page.locator('#readingSentenceList .reading-chinese').count() === 5, 'Japanese and Chinese dimensions must be visible by default');
     assert(await page.locator('#readingSentenceList .reading-kana').count() === 0 && await page.locator('#readingSentenceList .reading-romaji').count() === 0, 'Hiragana and romaji dimensions must be folded by default');
@@ -314,7 +318,7 @@ async function visitPracticeSection(page, name) {
     await page.locator('.reading-speed-button[data-rate="1"]').click();
     const readerOverflow = await page.evaluate(() => ({width:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,glass:getComputedStyle(document.querySelector('.tabs')).backdropFilter,paddingBottom:getComputedStyle(document.querySelector('.app')).paddingBottom}));
     assert(readerOverflow.scrollWidth <= readerOverflow.width, 'Reading page must not overflow the mobile Chrome viewport: ' + JSON.stringify(readerOverflow));
-    assert(readerOverflow.glass.includes('blur(18px)') && /saturate\((1\.6|160%)\)/.test(readerOverflow.glass), 'Bottom navigation must use the requested Liquid Glass blur and saturation: ' + JSON.stringify(readerOverflow));
+    assert(readerOverflow.glass.includes('blur(22px)') && /saturate\((1\.8|180%)\)/.test(readerOverflow.glass), 'Bottom navigation must use the floating 22px Liquid Glass blur and saturation: ' + JSON.stringify(readerOverflow));
     await page.reload({waitUntil:'domcontentloaded'});
     await page.waitForFunction(() => typeof window.go === 'function' && typeof window.openReadingArticle === 'function');
     await page.evaluate(() => window.go('shortReading'));
