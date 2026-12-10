@@ -382,3 +382,9 @@ button.is-loading,button.is-playing{color:var(--color-brand-strong,#596D5C);back
 button.is-loading .speaker-icon,button.is-playing .speaker-icon{opacity:1;color:var(--color-brand-strong,#596D5C)}
 .kana-cell.is-loading,.kana-cell.is-playing{border-color:var(--color-brand,#82917D);box-shadow:0 0 0 2px #82917D26;background:var(--color-brand-soft,#E8EDE6)}
 .audio-speed-controls.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
+
+
+/* Home-only Japanese action labels: larger type with fixed single-line controls. */
+.hero .timer button,#home .banner button{font-size:16px;line-height:1.25;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;padding-inline:16px;flex:0 0 auto;}
+#home .banner button{min-width:max-content;}
+@media(max-width:380px){.hero .timer button,#home .banner button{font-size:15px;padding-inline:12px;}}
