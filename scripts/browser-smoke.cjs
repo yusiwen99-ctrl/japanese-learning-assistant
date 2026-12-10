@@ -280,7 +280,8 @@ async function visitPracticeSection(page, name) {
     await page.locator('.home-brand-card').click();
     await page.locator('#modal').waitFor({ state: 'visible' });
     assert(await page.locator('#modalTitle').innerText() === '学習メニュー', 'Brand card did not open the category menu');
-    assert(await page.locator('#modal .home-category-option').count() === 6, 'Category menu should expose six content categories');\n    assert(await page.locator('#modal .home-category-option .menu-icon').count() === 6, 'Each category card must have a clear icon');\n    assert(await page.locator('#modal .home-category-option strong').first().evaluate(node => getComputedStyle(node).fontSize) === '20px', 'Category menu titles must use 20px bold typography');
+    assert(await page.locator('#modal .home-category-option').count() === 6, 'Category menu should expose six content categories');
+    assert(await page.locator('#modal .home-category-option .menu-icon').count() === 6, 'Each category card must have a clear icon');\n    assert(await page.locator('#modal .home-category-option strong').first().evaluate(node => getComputedStyle(node).fontSize) === '20px', 'Category menu titles must use 20px bold typography');
     await page.locator('#modal button', { hasText: '关闭' }).click();
     await page.locator('#modal').waitFor({ state: 'hidden' });
     await visitSection(page, 'courses');
