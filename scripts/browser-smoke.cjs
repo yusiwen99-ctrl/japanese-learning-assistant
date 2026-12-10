@@ -314,7 +314,7 @@ async function visitPracticeSection(page, name) {
     await page.locator('.reading-speed-button[data-rate="1"]').click();
     const readerOverflow = await page.evaluate(() => ({width:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,glass:getComputedStyle(document.querySelector('.tabs')).backdropFilter,paddingBottom:getComputedStyle(document.querySelector('.app')).paddingBottom}));
     assert(readerOverflow.scrollWidth <= readerOverflow.width, 'Reading page must not overflow the mobile Chrome viewport: ' + JSON.stringify(readerOverflow));
-    assert(readerOverflow.glass.includes('blur(18px)') && readerOverflow.glass.includes('saturate(1.6)'), 'Bottom navigation must use the requested Liquid Glass blur and saturation: ' + JSON.stringify(readerOverflow));
+    assert(readerOverflow.glass.includes('blur(18px)') && /saturate\\((1\\.6|160%)\\)/.test(readerOverflow.glass), 'Bottom navigation must use the requested Liquid Glass blur and saturation: ' + JSON.stringify(readerOverflow));
     await page.reload({waitUntil:'domcontentloaded'});
     await page.waitForFunction(() => typeof window.go === 'function' && typeof window.openReadingArticle === 'function');
     await page.evaluate(() => window.go('shortReading'));
