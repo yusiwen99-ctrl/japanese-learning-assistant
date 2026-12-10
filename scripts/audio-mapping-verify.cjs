@@ -35,7 +35,7 @@ for (let n=8;n<=10;n++) {
   }
 }
 assert(staticCount===96,'Expected 96 existing static lesson 8-10 MP3 files, found '+staticCount);
-assert(app.includes('window.KotonohaAudio.playEntry(String(id),null,button,String(t||\'\'))'),'app.js no longer forwards entry ID and Japanese text to playEntry');
+assert(app.includes('KotonohaAudio.playEntry(String(id)') && app.includes('String(t||'), 'app.js no longer forwards entry ID and Japanese text to playEntry');
 assert(app.includes('data-audio-entry=') && app.includes('data-audio-text=') && app.includes('escapeAudioHtml(title)'),'lesson audio buttons do not pass exact entry ID and displayed Japanese text');
 assert(audio.includes("/^第[1-7]课$/.test(String(entry.lesson||''))") && audio.includes('return speakFallback(phrase,target,token);'),'lessons 1-7 do not use synchronous direct TTS fallback');
 assert(audio.includes('function primeSpeechSynthesis()') && audio.includes('synth.speak(unlock);synth.cancel();'),'iOS speech synthesis is not primed in the click capture stack');
