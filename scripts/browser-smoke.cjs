@@ -51,7 +51,15 @@ async function visitSection(page, name) {
     await visitPracticeSection(page, name);
     return;
   }
-  await page.locator(`.tabs button[data-page="${name}"]`).click();
+  if (['home', 'courses', 'kana', 'progress'].includes(name)) {
+    await page.locator(`.tabs button[data-page="${name}"]`).click();
+  } else {
+    await page.locator('.tabs button[data-page="home"]').click();
+    if (name === 'industry') await page.locator('.tile', { hasText: '食品制造业' }).click();
+    else if (name === 'backup') await page.locator('.tile', { hasText: '数据中心' }).click();
+    else if (name === 'review') await page.locator('#home [data-home-action="review"]').click();
+    else throw new Error('Unknown smoke-test section: ' + name);
+  }
   await page.locator(`#${name}`).waitFor({ state: 'visible' });
   // Let the existing page transition settle before measuring the rendered layout.
   await page.waitForTimeout(260);
