@@ -86,7 +86,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+users.noreply.github.com'
           git add audio/kana/kana_a.mp3 audio/kana/kana_i.mp3 audio/kana/kana_u.mp3 audio/kana/kana_e.mp3 audio/kana/kana_o.mp3
-          expected="$(printf '%s\\n' audio/kana/kana_a.mp3 audio/kana/kana_e.mp3 audio/kana/kana_i.mp3 audio/kana/kana_o.mp3 audio/kana/kana_u.mp3 | sort)"
+          expected="$(printf '%s\n' audio/kana/kana_a.mp3 audio/kana/kana_e.mp3 audio/kana/kana_i.mp3 audio/kana/kana_o.mp3 audio/kana/kana_u.mp3 | sort)"
           actual="$(git diff --cached --name-only | sort)"
           if [ "$actual" != "$expected" ]; then
             echo "Refusing to commit unexpected audio files."
