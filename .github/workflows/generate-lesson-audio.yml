@@ -1,25 +1,19 @@
-name: Generate 104 kana VOICEVOX MP3 assets
+name: Generate missing full-site VOICEVOX MP3 assets
 
 on:
-  push:
-    branches:
-      - feat/phase2-uiux-audio-fullsite
-    paths:
-      - 'scripts/generate-lesson-audio.cjs'
-      - '.github/workflows/generate-lesson-audio.yml'
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: kotonoha-kana-generation-${{ github.ref }}
+  group: kotonoha-fullsite-audio-generation-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  generate-kana:
+  generate-fullsite:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     services:
       voicevox:
         image: voicevox/voicevox_engine:cpu-ubuntu20.04-latest
@@ -37,6 +31,11 @@ jobs:
         with:
           node-version: 22
 
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+
       - name: Install FFmpeg
         run: |
           sudo apt-get update
@@ -48,10 +47,17 @@ jobs:
           test "$(git rev-parse HEAD:assets/storage.js)" = "241d3714c4cbdc9d95fbd2ad74835fad887f2db4"
           test "$(git rev-parse HEAD:assets/backup.js)" = "d422c8f85c360b8ee6285a26c1b98936270f55ac"
 
-      - name: Check generation and verification script syntax
+      - name: Freeze and fingerprint the 200 existing MP3 files
+        run: |
+          find audio/kana audio/lesson08 audio/lesson09 audio/lesson10 -type f -name '*.mp3' -print0 | sort -z | xargs -0 sha256sum > /tmp/kotonoha-protected-audio.sha256
+          count="$(wc -l < /tmp/kotonoha-protected-audio.sha256 | tr -d ' ')"
+          test "$count" = "200"
+          echo "Frozen existing MP3 count: $count"
+
+      - name: Check generation and smoke-test script syntax
         run: |
           node --check scripts/generate-lesson-audio.cjs
-          node --check scripts/kana-audio-verify.cjs
+          node --check scripts/audio-smoke.cjs
 
       - name: Wait for VOICEVOX engine
         env:
@@ -67,35 +73,43 @@ jobs:
           echo "VOICEVOX did not become ready within 450 seconds."
           exit 1
 
-      - name: Generate all 104 kana assets with phoneme validation
+      - name: Generate only the 189 missing manifest assets
         env:
           VOICEVOX_URL: http://127.0.0.1:50021
           VOICEVOX_PRIMARY_ID: "16"
           VOICEVOX_FALLBACK_ID: "2"
-          TARGET_LESSONS: 基础假名
-          # Regenerate every foundation kana asset in the manifest.
-          FORCE_AUDIO: '1'
+          GENERATE_MISSING_ONLY: '1'
+          EXPECTED_AUDIO_COUNT: '189'
         run: node scripts/generate-lesson-audio.cjs
 
-      - name: Verify all 104 regenerated kana assets
-        run: node scripts/kana-audio-verify.cjs
+      - name: Verify all 200 frozen assets remain byte-for-byte unchanged
+        run: sha256sum --check /tmp/kotonoha-protected-audio.sha256
 
-      - name: Commit generated kana MP3 files to this feature branch
+      - name: Verify all 389 manifest assets and browser playback
+        run: node scripts/audio-smoke.cjs
+
+      - name: Stage and strictly validate only the 189 missing MP3 files
         run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+users.noreply.github.com'
-          git add audio/kana/*.mp3
+          git add audio/lesson01 audio/lesson02 audio/lesson03 audio/lesson04 audio/lesson05 audio/lesson06 audio/lesson07 audio/listening audio/verbs
           actual="$(git diff --cached --name-only | sort)"
-          count="$(printf '%s\n' "$actual" | sed '/^$/d' | wc -l)"
-          if [ "$count" -lt 1 ] || [ "$count" -gt 104 ]; then
-            echo "Refusing to commit unexpected kana asset count: $count"
+          count="$(printf '%s\\n' "$actual" | sed '/^$/d' | wc -l)"
+          if [ "$count" -ne 189 ]; then
+            echo "Refusing to commit unexpected generated asset count: $count (expected 189)"
             echo "$actual"
             exit 1
           fi
-          if printf '%s\n' "$actual" | grep -Ev '^audio/kana/kana_[a-z0-9_]+\.mp3$'; then
-            echo "Refusing to commit a path outside audio/kana/*.mp3."
+          if printf '%s\\n' "$actual" | grep -Ev '^audio/(lesson0[1-7]|listening|verbs)/.+\\.mp3$'; then
+            echo "Refusing to commit a path outside the 189-file allowlist."
             exit 1
           fi
-          echo "Committing $count changed kana MP3 files (104 generated and verified)."
-          git commit -m 'audio: regenerate all 104 kana with phoneme validation'
+          git diff --cached --quiet -- assets/timer.js assets/storage.js assets/backup.js audio/kana audio/lesson08 audio/lesson09 audio/lesson10 || {
+            echo "Protected source or frozen audio unexpectedly staged."
+            exit 1
+          }
+
+      - name: Commit and push only the 189 missing audio files
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+users.noreply.github.com'
+          git commit -m 'audio: add 189 missing full-site VOICEVOX assets'
           git push origin HEAD:$GITHUB_REF_NAME
