@@ -39,12 +39,36 @@ function resolveStyleId(speakers, preferredId, fallbackId) {
 function toKatakana(value) {
   return String(value).replace(/[\u3041-\u3096]/g, char => String.fromCharCode(char.charCodeAt(0) + 0x60));
 }
-async function synthesize(text, speakerId, output, isKana = false) {
+function expectedKanaPhoneme(id) {
+  const romaji = String(id).replace(/^kana_/, '');
+  if (romaji === 'n') return { consonant: null, vowel: 'N' };
+  if (romaji === 'wo') return { consonant: null, vowel: 'o' };
+  const overrides = { shi: 'sh', chi: 'ch', tsu: 'ts', fu: 'f', ji: 'j', di: 'j', du: 'z' };
+  const vowel = romaji.slice(-1);
+  const consonant = overrides[romaji] || romaji.slice(0, -1);
+  if (!'aeiou'.includes(vowel) || !consonant) {
+    if ('aeiou'.includes(romaji)) return { consonant: null, vowel: romaji };
+    throw new Error('No kana phoneme mapping for ' + id);
+  }
+  return { consonant, vowel };
+}
+function validateKanaQuery(query, katakana, expected, id) {
+  const moras = (query.accent_phrases || []).flatMap(phrase => phrase.moras || []);
+  if (moras.length !== 1) throw new Error('VOICEVOX mora count mismatch for ' + id + ': expected 1, got ' + moras.length);
+  const mora = moras[0];
+  const actualConsonant = mora.consonant || null;
+  const actualVowel = String(mora.vowel || '');
+  if (mora.text !== katakana || actualConsonant !== expected.consonant || actualVowel !== expected.vowel) {
+    throw new Error('VOICEVOX phoneme mismatch for ' + id + ' (' + katakana + '): expected consonant=' + expected.consonant + ', vowel=' + expected.vowel + '; got text=' + mora.text + ', consonant=' + actualConsonant + ', vowel=' + actualVowel);
+  }
+}
+async function synthesize(text, speakerId, output, isKana = false, expected = null, id = '') {
   const qurl = new URL('/audio_query', ENGINE);
   qurl.searchParams.set('text', text);
   qurl.searchParams.set('speaker', String(speakerId));
   const query = await json(qurl, { method: 'POST' });
   if (isKana) {
+    validateKanaQuery(query, text, expected, id);
     query.speedScale = 0.90;
     query.pitchScale = -0.02;
     query.intonationScale = 1.05;
@@ -75,7 +99,7 @@ function kanaOutputFilter(wavs) {
   const totalDuration = durations.reduce((sum, value) => sum + value, 0) + Math.max(0, wavs.length - 1) * 0.28 + 0.10;
   const fadeStart = Math.max(0, totalDuration - 0.03);
   console.log('Kana peak target=-12dBFS source_peak=' + peakDb.toFixed(2) + 'dBFS gain=' + gainDb.toFixed(2) + 'dB');
-  return 'aresample=44100,aformat=sample_rates=44100:channel_layouts=mono,lowpass=f=7500,volume=' + gainDb.toFixed(2) + 'dB,adelay=50:all=1,apad=pad_dur=0.05,afade=t=out:st=' + fadeStart.toFixed(3) + ':d=0.03';
+  return 'lowpass=f=7500,volume=' + gainDb.toFixed(2) + 'dB,afade=t=out:st=' + fadeStart.toFixed(3) + ':d=0.03';
 }
 function makeMp3(wavs, output, isKana = false) {
   const args = ['-y'];
@@ -119,7 +143,7 @@ async function main() {
   const secondary = resolveStyle(speakers, SECONDARY_NAME);
   const kanaPrimary = resolveStyleId(speakers, Number(process.env.VOICEVOX_PRIMARY_ID || 16), Number(process.env.VOICEVOX_FALLBACK_ID || 2));
   console.log('VOICEVOX lesson primary=' + primary.name + ' (' + primary.id + '), secondary=' + secondary.name + ' (' + secondary.id + ')');
-  console.log('VOICEVOX kana voice=' + kanaPrimary.name + ' ' + kanaPrimary.style + ' (' + kanaPrimary.id + ')');
+  console.log('VOICEVOX kana voice=' + kanaPrimary.name + ' ' + kanaPrimary.style + ' (' + kanaPrimary.id + '); phoneme validation=enabled; target peak=-12 dBFS');
   const forceIds = new Set(String(process.env.FORCE_AUDIO_IDS || '').split(',').map(x => x.trim()).filter(Boolean));
   let generated = 0, skipped = 0;
   for (const [id, entry] of selected) {
@@ -131,7 +155,7 @@ async function main() {
     if (fs.existsSync(output) && fs.statSync(output).size > 1000 && process.env.FORCE_AUDIO !== '1' && !forceIds.has(id)) { skipped++; continue; }
     const isKana = entry.lesson === '基础假名';
     const rawSource = String(entry.reading || entry.text || '').trim();
-    const source = isKana ? toKatakana(rawSource) : rawSource;
+    const source = isKana ? toKatakana(String(entry.text || rawSource)) : rawSource;
     if (!source) throw new Error('Missing Japanese text for ' + id);
     const dialogue = entry.category === '双人对话';
     const segments = dialogue
@@ -140,7 +164,7 @@ async function main() {
     const wavs = [];
     for (let i = 0; i < segments.length; i++) {
       const wav = path.join(TMP, id + '-' + i + '.wav');
-      await synthesize(segments[i], isKana ? kanaPrimary.id : (dialogue && i % 2 === 1 ? secondary.id : primary.id), wav, isKana);
+      await synthesize(segments[i], isKana ? kanaPrimary.id : (dialogue && i % 2 === 1 ? secondary.id : primary.id), wav, isKana, isKana ? expectedKanaPhoneme(id) : null, id);
       wavs.push(wav);
     }
     makeMp3(wavs, output, isKana);

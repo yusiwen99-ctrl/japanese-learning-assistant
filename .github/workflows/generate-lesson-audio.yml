@@ -67,34 +67,33 @@ jobs:
           echo "VOICEVOX did not become ready within 450 seconds."
           exit 1
 
-      - name: Generate only the five approved kana samples
+      - name: Generate all 104 kana assets with phoneme validation
         env:
           VOICEVOX_URL: http://127.0.0.1:50021
           VOICEVOX_PRIMARY_ID: "16"
           VOICEVOX_FALLBACK_ID: "2"
           TARGET_LESSONS: 基础假名
-          # Explicit allowlist: only these five existing MP3 paths may be regenerated.
-          TARGET_AUDIO_IDS: kana_a,kana_i,kana_u,kana_e,kana_o
-          FORCE_AUDIO_IDS: kana_a,kana_i,kana_u,kana_e,kana_o
-        run: node scripts/generate-lesson-audio.cjs
+          # Regenerate every foundation kana asset in the manifest.\n          FORCE_AUDIO: '1'\n        run: node scripts/generate-lesson-audio.cjs
 
-      - name: Verify all 104 kana assets remain valid after the five-file sample update
+      - name: Verify all 104 regenerated kana assets
         run: node scripts/kana-audio-verify.cjs
 
       - name: Commit generated kana MP3 files to this feature branch
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+users.noreply.github.com'
-          git add audio/kana/kana_a.mp3 audio/kana/kana_i.mp3 audio/kana/kana_u.mp3 audio/kana/kana_e.mp3 audio/kana/kana_o.mp3
-          expected="$(printf '%s\n' audio/kana/kana_a.mp3 audio/kana/kana_e.mp3 audio/kana/kana_i.mp3 audio/kana/kana_o.mp3 audio/kana/kana_u.mp3 | sort)"
+          git add audio/kana/*.mp3
           actual="$(git diff --cached --name-only | sort)"
-          if [ "$actual" != "$expected" ]; then
-            echo "Refusing to commit unexpected audio files."
-            echo "Expected:"
-            echo "$expected"
-            echo "Actual:"
+          count="$(printf '%s\\n' "$actual" | sed '/^$/d' | wc -l)"
+          if [ "$count" -lt 1 ] || [ "$count" -gt 104 ]; then
+            echo "Refusing to commit unexpected kana asset count: $count"
             echo "$actual"
             exit 1
           fi
-          git commit -m 'audio: generate five kana comparison samples'
+          if printf '%s\\n' "$actual" | grep -Ev '^audio/kana/kana_[a-z0-9_]+\\.mp3$'; then
+            echo "Refusing to commit a path outside audio/kana/*.mp3."
+            exit 1
+          fi
+          echo "Committing $count changed kana MP3 files (104 generated and verified)."
+          git commit -m 'audio: regenerate all 104 kana with phoneme validation'
           git push origin HEAD:$GITHUB_REF_NAME
