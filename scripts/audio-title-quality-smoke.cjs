@@ -53,7 +53,8 @@ function assert(ok,msg){if(!ok)throw new Error(msg)}
     await page.waitForFunction(wanted=>{const d=KotonohaAudio.getDiagnostics();return d.lastEntryId===wanted&&['playing','ended','error'].includes(d.lastPlaybackEvent)},id,{timeout:10000});
     const d=await page.evaluate(()=>KotonohaAudio.getDiagnostics());
     assert(d.lastEntryId===id,meta.label+' wrong audio entry: '+id+' / '+JSON.stringify(d));
-    const actualSrc=new URL(d.lastSrc, 'http://127.0.0.1').pathname.replace(/^\\/+/, '');
+    const pathname=new URL(d.lastSrc, 'http://127.0.0.1').pathname;
+    const actualSrc=pathname.startsWith('/')?pathname.slice(1):pathname;
     assert(actualSrc===entry.src,meta.label+' wrong MP3 path for '+id+': '+d.lastSrc+' (normalized: '+actualSrc+')');
     assert(['playing','ended'].includes(d.lastPlaybackEvent),meta.label+' playback error for '+id+': '+JSON.stringify(d));
     assert(d.fallbackCount===before,meta.label+' device voice fallback occurred for '+id);
