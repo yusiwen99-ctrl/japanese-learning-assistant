@@ -39,48 +39,52 @@ function resolveStyleId(speakers, preferredId, fallbackId) {
 function toKatakana(value) {
   return String(value).replace(/[\u3041-\u3096]/g, char => String.fromCharCode(char.charCodeAt(0) + 0x60));
 }
-function expectedKanaPhoneme(id) {
-  const romaji = String(id).replace(/^kana_/, '');
-  if (romaji === 'n') return { consonant: null, vowel: 'N' };
-  if (romaji === 'wo') return { consonant: null, vowel: 'o' };
-  const overrides = { shi: 'sh', chi: 'ch', tsu: 'ts', fu: 'f', ji: 'j', di: 'j', du: 'z' };
-  const vowel = romaji.slice(-1);
-  const consonant = overrides[romaji] || romaji.slice(0, -1);
-  if (!'aeiou'.includes(vowel) || !consonant) {
-    if ('aeiou'.includes(romaji)) return { consonant: null, vowel: romaji };
-    throw new Error('No kana phoneme mapping for ' + id);
-  }
-  return { consonant, vowel };
+function moraDuration(mora) {
+  return Number(mora && mora.consonant_length || 0) + Number(mora && mora.vowel_length || 0);
 }
-function validateKanaQuery(query, katakana, expected, id) {
-  const moras = (query.accent_phrases || []).flatMap(phrase => phrase.moras || []);
-  if (moras.length !== 1) throw new Error('VOICEVOX mora count mismatch for ' + id + ': expected 1, got ' + moras.length);
-  const mora = moras[0];
-  const actualConsonant = mora.consonant || null;
-  const actualVowel = String(mora.vowel || '');
-  if (actualConsonant !== expected.consonant || actualVowel !== expected.vowel) {
-    throw new Error('VOICEVOX phoneme mismatch for ' + id + ' (' + katakana + '): expected consonant=' + expected.consonant + ', vowel=' + expected.vowel + '; got text=' + mora.text + ', consonant=' + actualConsonant + ', vowel=' + actualVowel);
+function validateKanaQuery(query, katakana, id) {
+  const phrases = query.accent_phrases || [];
+  const carrierPhrase = phrases[0];
+  const carrierMoras = carrierPhrase && carrierPhrase.moras || [];
+  if (carrierMoras.length !== 1 || String(carrierMoras[0].text || '') !== 'ア') {
+    throw new Error('VOICEVOX carrier mora mismatch for ' + id + ': expected first phrase ア');
   }
+  const targetMoras = phrases.slice(1).flatMap(phrase => phrase.moras || []);
+  const actualTarget = targetMoras.map(mora => String(mora.text || '')).join('');
+  if (actualTarget !== katakana || !targetMoras.length) {
+    throw new Error('VOICEVOX target mora mismatch for ' + id + ': expected ' + katakana + ', got ' + actualTarget);
+  }
+  const phrase0Duration = carrierMoras.reduce((sum, mora) => sum + moraDuration(mora), 0);
+  const pauseMoraDuration = moraDuration(carrierPhrase.pause_mora);
+  const startSec = Number(query.prePhonemeLength || 0) + phrase0Duration + pauseMoraDuration;
+  const targetMoraDuration = targetMoras.reduce((sum, mora) => sum + moraDuration(mora), 0);
+  const durSec = targetMoraDuration + Number(query.postPhonemeLength || 0);
+  if (!Number.isFinite(startSec) || !Number.isFinite(durSec) || durSec <= 0) {
+    throw new Error('Invalid VOICEVOX mora timing for ' + id + ': start=' + startSec + ', duration=' + durSec);
+  }
+  return { startSec, durSec };
 }
-async function synthesize(text, speakerId, output, isKana = false, expected = null, id = '') {
+async function synthesize(text, speakerId, output, isKana = false, targetKana = '', id = '') {
   const qurl = new URL('/audio_query', ENGINE);
   qurl.searchParams.set('text', text);
   qurl.searchParams.set('speaker', String(speakerId));
   const query = await json(qurl, { method: 'POST' });
+  let clipWindow = null;
   if (isKana) {
-    validateKanaQuery(query, text, expected, id);
     query.speedScale = 0.90;
     query.pitchScale = -0.02;
     query.intonationScale = 1.05;
     query.prePhonemeLength = 0.08;
     query.postPhonemeLength = 0.22;
     query.outputSamplingRate = 44100;
+    clipWindow = validateKanaQuery(query, targetKana, id);
   }
   const surl = new URL('/synthesis', ENGINE);
   surl.searchParams.set('speaker', String(speakerId));
   const response = await fetch(surl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(query) });
   if (!response.ok) throw new Error('Synthesis failed: ' + (await response.text()).slice(0, 500));
   fs.writeFileSync(output, Buffer.from(await response.arrayBuffer()));
+  return clipWindow;
 }
 // Measure peak after the low-pass stage so final output normalizes to -12 dBFS.
 function kanaOutputFilter(wavs) {
@@ -127,7 +131,26 @@ function makeMp3(wavs, output, isKana = false) {
   }
   run('ffmpeg', args);
 }
-async function main() {
+async function makeKanaMp3(wav, output, clipWindow) {
+  const trimStart = Math.max(0, clipWindow.startSec - 0.03);
+  const trimEnd = clipWindow.startSec + clipWindow.durSec;
+  const clipDuration = trimEnd - trimStart;
+  const fadeOutStart = Math.max(0, clipDuration - 0.03);
+  const base = 'atrim=start=' + trimStart.toFixed(6) + ':end=' + trimEnd.toFixed(6) +
+    ',asetpts=PTS-STARTPTS,lowpass=f=7500,afade=t=in:st=0:d=0.015,afade=t=out:st=' +
+    fadeOutStart.toFixed(6) + ':d=0.03';
+  const measured = run('ffmpeg', ['-hide_banner','-nostats','-i',wav,'-af',base + ',volumedetect','-f','null','-']);
+  const match = (measured.stderr || '').match(/max_volume:\s*(-?\d+(?:\.\d+)?)\s*dB/);
+  if (!match) throw new Error('Could not measure cropped kana peak for ' + output);
+  const peakDb = Number(match[1]);
+  const gainDb = -12 - peakDb;
+  if (!Number.isFinite(gainDb)) throw new Error('Invalid linear peak gain for ' + output);
+  console.log('Kana crop start=' + trimStart.toFixed(3) + 's end=' + trimEnd.toFixed(3) +
+    's peak=' + peakDb.toFixed(2) + 'dBFS gain=' + gainDb.toFixed(2) + 'dB');
+  run('ffmpeg', ['-y','-i',wav,'-af',base + ',volume=' + gainDb.toFixed(2) + 'dB',
+    '-map_metadata','-1','-vn','-codec:a','libmp3lame','-b:a','128k','-ar','44100','-ac','1',output]);
+}
+function main() {
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'audio-manifest.json'), 'utf8'));
   const requestedIds = String(process.env.TARGET_AUDIO_IDS || '').split(',').map(x => x.trim()).filter(Boolean);
   const requestedSet = new Set(requestedIds);
@@ -162,13 +185,19 @@ async function main() {
     const segments = dialogue
       ? source.split(String.fromCharCode(10)).map(x => x.trim()).filter(Boolean).map(x => /[。！？.!?]$/.test(x) ? x : x + '。')
       : [source.split(String.fromCharCode(10)).join('。')];
-    const wavs = [];
-    for (let i = 0; i < segments.length; i++) {
-      const wav = path.join(TMP, id + '-' + i + '.wav');
-      await synthesize(segments[i], isKana ? kanaPrimary.id : (dialogue && i % 2 === 1 ? secondary.id : primary.id), wav, isKana, isKana ? expectedKanaPhoneme(id) : null, id);
-      wavs.push(wav);
+    if (isKana) {
+      const wav = path.join(TMP, id + '-carrier.wav');
+      const clipWindow = await synthesize('ア　' + source, kanaPrimary.id, wav, true, source, id);
+      makeKanaMp3(wav, output, clipWindow);
+    } else {
+      const wavs = [];
+      for (let i = 0; i < segments.length; i++) {
+        const wav = path.join(TMP, id + '-' + i + '.wav');
+        await synthesize(segments[i], dialogue && i % 2 === 1 ? secondary.id : primary.id, wav, false, '', id);
+        wavs.push(wav);
+      }
+      makeMp3(wavs, output, false);
     }
-    makeMp3(wavs, output, isKana);
     const size = fs.statSync(output).size;
     if (size < 1000) throw new Error('Generated MP3 too small for ' + id);
     generated++;
