@@ -5,8 +5,6 @@ const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const ROOT = process.cwd();
 const ENGINE = process.env.VOICEVOX_URL || 'http://127.0.0.1:50021';
-const PRIMARY_NAME = process.env.VOICEVOX_PRIMARY || '四国めたん';
-const SECONDARY_NAME = process.env.VOICEVOX_SECONDARY || '青山龍星';
 const STYLE_NAME = process.env.VOICEVOX_STYLE || 'ノーマル';
 const TARGET = new Set(String(process.env.TARGET_LESSONS || '第8课,第9课,第10课').split(',').map(x=>x.trim()).filter(Boolean));
 const TMP = path.join(ROOT, '.tmp-voicevox-audio');
@@ -154,25 +152,30 @@ async function main() {
   const requestedIds = String(process.env.TARGET_AUDIO_IDS || '').split(',').map(x => x.trim()).filter(Boolean);
   const requestedSet = new Set(requestedIds);
   if (requestedSet.size !== requestedIds.length) throw new Error('TARGET_AUDIO_IDS contains duplicate IDs');
-  const selected = Object.entries(manifest.entries || {}).filter(([id, e]) => TARGET.has(e.lesson) && (!requestedIds.length || requestedSet.has(id)));
+  const missingOnly = process.env.GENERATE_MISSING_ONLY === '1';
+  const selected = Object.entries(manifest.entries || {}).filter(([id, entry]) => {
+    if (requestedIds.length) return requestedSet.has(id);
+    if (missingOnly) return entry.lesson !== '基础假名' && entry.src && !fs.existsSync(path.join(ROOT, entry.src));
+    return TARGET.has(entry.lesson);
+  });
   const expectedCounts = {'第8课':24,'第9课':41,'第10课':31,'基础假名':104};
-  const expectedCount = requestedIds.length || [...TARGET].reduce((sum, lesson) => sum + (expectedCounts[lesson] || 0), 0);
+  const defaultExpected = requestedIds.length || [...TARGET].reduce((sum, lesson) => sum + (expectedCounts[lesson] || 0), 0);
+  const expectedCount = Number(process.env.EXPECTED_AUDIO_COUNT || defaultExpected);
   if (!expectedCount || selected.length !== expectedCount) throw new Error('Expected ' + expectedCount + ' selected entries, found ' + selected.length);
-  if (requestedIds.length && selected.some(([id, entry]) => !id.startsWith('kana_') || entry.lesson !== '基础假名')) throw new Error('TARGET_AUDIO_IDS may select only foundation kana entries');
-  if (requestedIds.length && selected.length !== requestedSet.size) throw new Error('One or more TARGET_AUDIO_IDS were not found in the target lesson');
+  if (requestedIds.length && selected.length !== requestedSet.size) throw new Error('One or more TARGET_AUDIO_IDS were not found in the manifest');
+  if (missingOnly && selected.some(([id, entry]) => id.startsWith('kana_') || entry.lesson === '基础假名')) throw new Error('Missing-only batch must never select frozen kana assets');
+  if (missingOnly && selected.some(([, entry]) => fs.existsSync(path.join(ROOT, entry.src)))) throw new Error('Missing-only batch selected an existing asset; refusing to overwrite');
   fs.mkdirSync(TMP, { recursive: true });
   const speakers = await json(new URL('/speakers', ENGINE));
-  const primary = resolveStyle(speakers, PRIMARY_NAME);
-  const secondary = resolveStyle(speakers, SECONDARY_NAME);
-  const kanaPrimary = resolveStyleId(speakers, Number(process.env.VOICEVOX_PRIMARY_ID || 16), Number(process.env.VOICEVOX_FALLBACK_ID || 2));
-  console.log('VOICEVOX lesson primary=' + primary.name + ' (' + primary.id + '), secondary=' + secondary.name + ' (' + secondary.id + ')');
-  console.log('VOICEVOX kana voice=' + kanaPrimary.name + ' ' + kanaPrimary.style + ' (' + kanaPrimary.id + '); phoneme validation=enabled; target peak=-12 dBFS');
+  const voice = resolveStyleId(speakers, Number(process.env.VOICEVOX_PRIMARY_ID || 16), Number(process.env.VOICEVOX_FALLBACK_ID || 2));
+  console.log('VOICEVOX full-site voice=' + voice.name + ' ' + voice.style + ' (' + voice.id + '); fallback=2 only when style 16 is unavailable; native audio_query mora fields are preserved.');
   const forceIds = new Set(String(process.env.FORCE_AUDIO_IDS || '').split(',').map(x => x.trim()).filter(Boolean));
   let generated = 0, skipped = 0;
   for (const [id, entry] of selected) {
-    const allowedPath = entry.lesson === '基础假名' ? /^audio\/kana\/kana_[a-z0-9_]+\.mp3$/ : /^audio\/lesson(08|09|10)\/.+\.mp3$/;
+    const allowedPath = entry.lesson === '基础假名' ? /^audio\/kana\/kana_[a-z0-9_]+\.mp3$/ : /^audio\/(?:lesson(?:0[1-9]|10)|listening|verbs)\/.+\.mp3$/;
     if (!entry.src || !allowedPath.test(entry.src) || entry.src.includes('..')) throw new Error('Unsafe audio path for ' + id);
     if (entry.lesson === '基础假名' && !id.startsWith('kana_')) throw new Error('Unexpected kana audio ID: ' + id);
+    if (missingOnly && entry.lesson === '基础假名') throw new Error('Frozen kana audio cannot be regenerated: ' + id);
     const output = path.join(ROOT, entry.src);
     fs.mkdirSync(path.dirname(output), { recursive: true });
     if (fs.existsSync(output) && fs.statSync(output).size > 1000 && process.env.FORCE_AUDIO !== '1' && !forceIds.has(id)) { skipped++; continue; }
@@ -192,7 +195,7 @@ async function main() {
       const wavs = [];
       for (let i = 0; i < segments.length; i++) {
         const wav = path.join(TMP, id + '-' + i + '.wav');
-        await synthesize(segments[i], dialogue && i % 2 === 1 ? secondary.id : primary.id, wav, false, '', id);
+        await synthesize(segments[i], voice.id, wav, false, '', id);
         wavs.push(wav);
       }
       makeMp3(wavs, output, false);
