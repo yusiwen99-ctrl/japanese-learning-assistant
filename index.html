@@ -2,11 +2,11 @@
 <div id="modeBadge" class="mode-badge hide" role="status"></div><div id="storageNotice" class="notice hide storage-notice" role="alert"></div>
 <main><section id="home" class="page">
 <div class="home-main-card home-brand-card" role="button" tabindex="0" aria-label="打开学习分类" onclick="openHomeCategoryMenu()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openHomeCategoryMenu()}">
-<div class="home-card-copy"><span class="home-card-eyebrow">KOTONOHA · JAPANESE LEARNING</span><b>言葉で世界をつなぐ</b><p>日本語入門から世界への一歩</p></div><span class="home-card-arrow" aria-hidden="true">›</span>
+<div class="home-card-copy"><span class="home-card-eyebrow">KOTONOHA · JAPANESE LEARNING</span><b>言葉で世界をつなぐ</b><p>日本語入門から世界への一歩</p></div><button class="btn" type="button" onclick="event.stopPropagation();openHomeCategoryMenu()">メニュー</button>
 </div>
 <div class="banner home-main-card home-resume-card"><div class="home-card-copy"><b>前回の学習</b><p class="sub" id="homeResumeTitle">N5・第9课「から」原因与理由表达</p></div><button class="btn" type="button" onclick="resumeCurrentLesson()">ツヅキ</button></div>
-<div class="tile home-main-card home-training-card" role="button" tabindex="0" onclick="go('vocab')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();go('vocab')}"><div class="home-card-copy"><b>単語トレーニング</b><p class="sub">词汇学习・词卡记忆・掌握状态</p></div><span class="home-card-arrow" aria-hidden="true">›</span></div>
-<div class="tile home-main-card home-industry-card" role="button" tabindex="0" onclick="go('industry')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();go('industry')}"><div class="home-card-copy"><b>食品製造業</b><p class="sub">衛生・安全・包装・現場会話</p></div><span class="home-card-arrow" aria-hidden="true">›</span></div>
+<div class="tile home-main-card home-training-card" role="button" tabindex="0" onclick="go('vocab')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();go('vocab')}"><div class="home-card-copy"><b>単語トレーニング</b><p class="sub">词汇学习・词卡记忆・掌握状态</p></div><button class="btn" type="button" onclick="event.stopPropagation();go('vocab')">トレ開始</button></div>
+<div class="tile home-main-card home-industry-card" role="button" tabindex="0" onclick="go('industry')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();go('industry')}"><div class="home-card-copy"><b>食品製造業</b><p class="sub">衛生・安全・包装・現場会話</p></div><button class="btn" type="button" onclick="event.stopPropagation();go('industry')">テーマ開始</button></div>
 </section>
 <section id="courses" class="page hide">
 <h2 class="section">课程学习</h2><p class="sub">按照 N5 → N4 → N3 顺序逐步学习，已有学习进度、练习成绩和完成标记均会保留。</p>
