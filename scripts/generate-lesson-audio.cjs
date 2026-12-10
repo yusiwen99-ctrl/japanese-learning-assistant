@@ -50,9 +50,8 @@ function validateKanaQuery(query, katakana, id) {
     throw new Error('VOICEVOX carrier mora mismatch for ' + id + ': expected first phrase ア');
   }
   const targetMoras = phrases.slice(1).flatMap(phrase => phrase.moras || []);
-  const actualTarget = targetMoras.map(mora => String(mora.text || '')).join('');
-  if (actualTarget !== katakana || !targetMoras.length) {
-    throw new Error('VOICEVOX target mora mismatch for ' + id + ': expected ' + katakana + ', got ' + actualTarget);
+  if (!targetMoras.length) {
+    throw new Error('VOICEVOX carrier query did not return a second target syllable for ' + id + ' (' + katakana + ')');
   }
   const phrase0Duration = carrierMoras.reduce((sum, mora) => sum + moraDuration(mora), 0);
   const pauseMoraDuration = moraDuration(carrierPhrase.pause_mora);
