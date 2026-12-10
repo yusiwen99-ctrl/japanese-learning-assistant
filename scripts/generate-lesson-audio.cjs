@@ -34,6 +34,13 @@ function resolveStyleId(speakers, preferredId, fallbackId) {
   if (!selected) throw new Error('VOICEVOX style IDs unavailable: ' + preferredId + ' or fallback ' + fallbackId);
   return selected;
 }
+function resolveNamedStyle(speakers, preferredName) {
+  const speaker = speakers.find(item => item.name === preferredName);
+  if (!speaker) throw new Error('VOICEVOX speaker unavailable: ' + preferredName);
+  const style = (speaker.styles || []).find(item => item.name === 'ノーマル') || (speaker.styles || [])[0];
+  if (!style) throw new Error('VOICEVOX normal style unavailable: ' + preferredName);
+  return { name: speaker.name, style: style.name, id: style.id };
+}
 function toKatakana(value) {
   return String(value).replace(/[\u3041-\u3096]/g, char => String.fromCharCode(char.charCodeAt(0) + 0x60));
 }
@@ -177,7 +184,7 @@ const selected = Object.entries(manifest.entries || {}).filter(([id, entry]) => 
   const forceIds = new Set(String(process.env.FORCE_AUDIO_IDS || '').split(',').map(x => x.trim()).filter(Boolean));
   let generated = 0, skipped = 0;
   for (const [id, entry] of selected) {
-    const allowedPath = entry.lesson === '基础假名' ? /^audio\/kana\/kana_[a-z0-9_]+\.mp3$/ : entry.lesson === '食品製造業' ? /^audio\/industry\/word_v(?:16[1-9]|1[7-9][0-9]|20[0-9]|210)\.mp3$/ : /^audio\/(?:lesson(?:0[1-9]|10)|reading|listening|verbs)\/.+\.mp3$/;
+    const allowedPath = entry.lesson === '基础假名' ? /^audio\/kana\/kana_[a-z0-9_]+\.mp3$/ : entry.lesson === '食品製造業' ? /^audio\/industry\/word_v(?:16[1-9]|1[7-9][0-9]|20[0-9]|210)\.mp3$/ : /^audio\/(?:lesson(?:0[1-9]|10)|reading|listening|verbs|ch1)\/.+\.mp3$/;
     if (!entry.src || !allowedPath.test(entry.src) || entry.src.includes('..')) throw new Error('Unsafe audio path for ' + id);
     if (entry.lesson === '基础假名' && !id.startsWith('kana_')) throw new Error('Unexpected kana audio ID: ' + id);
     if (missingOnly && entry.lesson === '基础假名') throw new Error('Frozen kana audio cannot be regenerated: ' + id);
@@ -203,7 +210,8 @@ const selected = Object.entries(manifest.entries || {}).filter(([id, entry]) => 
       const wavs = [];
       for (let i = 0; i < segments.length; i++) {
         const wav = path.join(TMP, id + '-' + i + '.wav');
-        await synthesize(segments[i], voice.id, wav, false, '', id);
+        const selectedVoice = entry.speaker ? resolveNamedStyle(speakers, entry.speaker) : voice;
+        await synthesize(segments[i], selectedVoice.id, wav, false, '', id);
         wavs.push(wav);
       }
       makeMp3(wavs, output, false);
