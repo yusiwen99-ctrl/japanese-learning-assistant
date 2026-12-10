@@ -9,7 +9,7 @@
    const grid=document.createElement('div');grid.className='kana-grid';
    group.items.forEach(([kana,romaji])=>{
     const button=document.createElement('button');button.type='button';button.className='kana-cell';
-    const main=document.createElement('b');main.textContent=kana;
+    const main=document.createElement('b');const katakana=Array.from(kana).map(ch=>String.fromCharCode(ch.charCodeAt(0)+0x60)).join('');main.textContent=kana+' / '+katakana;
     const sub=document.createElement('small');sub.textContent=romaji;
     button.append(main,sub);
     button.addEventListener('click',()=>{
