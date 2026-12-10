@@ -22,7 +22,7 @@ concurrency:
 jobs:
   generate-reading:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     services:
       voicevox:
         image: voicevox/voicevox_engine:cpu-ubuntu20.04-latest
@@ -39,6 +39,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
 
       - name: Install FFmpeg
         run: |
@@ -73,6 +78,9 @@ jobs:
           TARGET_AUDIO_IDS: "reading01_1,reading01_2,reading01_3,reading01_4,reading01_5"
           EXPECTED_AUDIO_COUNT: "5"
         run: node scripts/generate-lesson-audio.cjs
+
+      - name: Run full-site audio integrity and playback smoke test
+        run: node scripts/audio-smoke.cjs
 
       - name: Validate generated audio assets
         run: |
