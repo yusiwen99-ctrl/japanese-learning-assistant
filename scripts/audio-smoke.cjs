@@ -56,14 +56,14 @@ function createServer() {
 }
 
 async function main() {
-  assert(entries.length === 93, 'Expected 93 lesson 8-10 manifest entries, found ' + entries.length);
-  assert(new Set(expected).size === 93, 'Duplicate audio src paths found in manifest');
+  assert(entries.length === 96, 'Expected 96 lesson 8-10 manifest entries, found ' + entries.length);
+  assert(new Set(expected).size === 96, 'Duplicate audio src paths found in manifest');
   assert(expected.every(src => typeof src === 'string' && /^audio\/lesson(08|09|10)\/.+\.mp3$/.test(src) && !src.includes('..')),
     'Manifest contains an invalid lesson 8-10 audio path');
 
   const actual = listActualFiles().sort();
   const expectedSorted = expected.slice().sort();
-  assert(actual.length === 93, 'Expected 93 physical MP3 files, found ' + actual.length);
+  assert(actual.length === 96, 'Expected 96 physical MP3 files, found ' + actual.length);
   assert(JSON.stringify(actual) === JSON.stringify(expectedSorted),
     'Physical MP3 paths do not exactly match manifest src paths.\nMissing: ' +
     expectedSorted.filter(src => !actual.includes(src)).join(', ') +
@@ -74,7 +74,7 @@ async function main() {
     const stat = fs.statSync(file);
     assert(stat.isFile() && stat.size > 0, 'Missing or zero-byte MP3: ' + src);
   }
-  console.log('FILE CHECK PASSED: 93/93 MP3 files exist, non-zero, unique, and exactly match manifest src paths.');
+  console.log('FILE CHECK PASSED: 96/96 MP3 files exist, non-zero, unique, and exactly match manifest src paths.');
 
   const server = createServer();
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
