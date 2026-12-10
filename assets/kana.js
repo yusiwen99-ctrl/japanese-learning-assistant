@@ -6,12 +6,14 @@
   groups.forEach(group=>{
    const card=document.createElement('div');card.className='card kana-card';
    const heading=document.createElement('h3');heading.textContent=group.title;card.append(heading);
-   const grid=document.createElement('div');grid.className='kana-grid';
+   const grid=document.createElement('div');grid.className='kana-grid'+(group.title==='拗音'?' kana-grid--yoon':'');
    group.items.forEach(([kana,romaji])=>{
     const button=document.createElement('button');button.type='button';button.className='kana-cell';
-    const main=document.createElement('b');const katakana=Array.from(kana).map(ch=>String.fromCharCode(ch.charCodeAt(0)+0x60)).join('');main.textContent=kana+' / '+katakana;
-    const sub=document.createElement('small');sub.textContent=romaji;
-    button.append(main,sub);
+    const main=document.createElement('b');main.className='kana-main';const katakana=Array.from(kana).map(ch=>String.fromCharCode(ch.charCodeAt(0)+0x60)).join('');main.textContent=kana;
+    const sub=document.createElement('small');sub.className='kana-meta';sub.textContent=katakana+' · '+romaji;
+    button.setAttribute('aria-label',kana+'、'+katakana+'、'+romaji+'，播放发音');
+    const speaker=document.createElementNS('http://www.w3.org/2000/svg','svg');speaker.setAttribute('viewBox','0 0 24 24');speaker.setAttribute('aria-hidden','true');speaker.classList.add('speaker-icon','kana-audio-icon');const shape=document.createElementNS('http://www.w3.org/2000/svg','path');shape.setAttribute('d','M4 10v4h4l5 4V6l-5 4H4z');const waves=document.createElementNS('http://www.w3.org/2000/svg','path');waves.setAttribute('d','M16 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12');speaker.append(shape,waves);
+    button.append(main,sub,speaker);
     button.addEventListener('click',()=>{
      const fallback=()=>{if(typeof global.speak==='function')global.speak(kana);};
      if(global.KotonohaAudio)global.KotonohaAudio.playFile('./audio/kana/kana_'+romaji+'.mp3',fallback);else fallback();
