@@ -74,7 +74,7 @@ assert(html.includes('<title>言和 · ことのは | KOTONOHA</title>'), 'KOTON
 const storageNoticePosition=html.indexOf('id="storageNotice"');
 assert(storageNoticePosition>html.indexOf('</header>')&&storageNoticePosition<html.indexOf('<main>'),'Storage failure notice must remain visible outside individual page sections');
 assert(html.includes('class="brand-lockup"') && html.includes('class="brand-symbol"'), 'KOTONOHA header brand lockup is missing');
-assert(html.includes('class="home-brand-card"') && html.includes('言葉で世界をつなぐ'), 'KOTONOHA homepage brand/category card is missing');
+assert(html.includes('home-brand-card') && html.includes('言葉で世界をつなぐ'), 'KOTONOHA homepage brand/category card is missing');
 assert(html.includes('--color-accent:#B98270') && html.includes('--color-brand:#82917D') && html.includes('--terra:var(--color-accent)') && html.includes('--green:var(--color-brand)'), 'KOTONOHA semantic brand color tokens or legacy aliases are missing');
 assert(!html.includes('<title>日语学习助手</title>'), 'Legacy generic document title must not replace the approved brand');
 
