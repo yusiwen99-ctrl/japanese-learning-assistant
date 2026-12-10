@@ -6,6 +6,7 @@ on:
       - feat/m1-lessons-8-13
       - fix/m1-audio-key-align
       - feat/chapter1-story-architecture
+      - feat/step1-open-progression-grammar-audio
   pull_request:
     branches:
       - main
@@ -30,11 +31,15 @@ jobs:
           node --check assets/app.js
           node --check assets/boot.js
           node --check assets/audio.js
+          node --check assets/sfx.js
+          node --check assets/grammar-dictionary.js
           node --check scripts/browser-smoke.cjs
           node --check scripts/validate-data.cjs
           node --check scripts/audio-smoke.cjs
           node scripts/validate-data.cjs
       - name: Run browser smoke test
         run: node scripts/browser-smoke.cjs
+      - name: Verify Step 1 progression, dictionary, and answer audio
+        run: node scripts/step1-feature-smoke.cjs
       - name: Run exhaustive lesson 8-10 audio key alignment browser test
         run: node scripts/audio-key-align-smoke.cjs
