@@ -5,6 +5,7 @@ const path=require('node:path');
 const {chromium}=require('playwright');
 const root=path.resolve(__dirname,'..');
 const manifest=JSON.parse(fs.readFileSync(path.join(root,'audio-manifest.json'),'utf8'));
+const normalizeText=value=>String(value||'').replace(/\s+/g,' ').trim();
 const expected={'n5-l09':{label:'第9课',count:41},'n5-l10':{label:'第10课',count:31}};
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.mp3':'audio/mpeg'};
 const server=http.createServer((req,res)=>{let p;try{p=decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname)}catch{res.writeHead(400).end();return}const rel=p==='/'?'index.html':p.replace(/^\/+/,''),file=path.resolve(root,rel);if(file!==root&&!file.startsWith(root+path.sep)){res.writeHead(403).end();return}fs.readFile(file,(e,b)=>{if(e){res.writeHead(404).end('Not found');return}res.writeHead(200,{'content-type':mime[path.extname(file)]||'application/octet-stream','cache-control':'no-store'});res.end(b)})});
@@ -24,6 +25,8 @@ function assert(ok,msg){if(!ok)throw new Error(msg)}
    const rows=page.locator('#modalContent [data-audio-entry-row]'),buttons=page.locator('#modalContent button[data-audio-entry]');
    assert(await rows.count()===meta.count,meta.label+' row count mismatch: '+await rows.count());
    assert(await buttons.count()===meta.count,meta.label+' button count mismatch: '+await buttons.count());
+   const modalText=await page.locator('#modalContent').innerText();
+   assert(!/(?:dialogue|example|listen|word)_n5_l(?:08|09|10)_/i.test(modalText),meta.label+' internal audio key leaked anywhere in the lesson modal');
    for(let i=0;i<meta.count;i++){
     const row=rows.nth(i),button=buttons.nth(i),id=await row.getAttribute('data-audio-entry-row'),buttonId=await button.getAttribute('data-audio-entry');
     const visible=(await row.innerText()).trim();
@@ -33,8 +36,10 @@ function assert(ok,msg){if(!ok)throw new Error(msg)}
     assert(/[ぁ-んァ-ン一-龯]/.test(visible),meta.label+' card lacks Japanese title: '+id);
     const entry=manifest.entries[id];
     assert(entry&&entry.src&&entry.lesson===meta.label,meta.label+' manifest entry missing: '+id);
-    assert(entry.zh&&visible.includes(entry.zh),meta.label+' Chinese translation missing: '+id);
-    assert(visible.includes(entry.text)||visible.includes((entry.text||'').replace(/\n/g,' ')),meta.label+' visible Japanese title does not match manifest text: '+id);
+    assert(entry.zh&&normalizeText(visible).includes(normalizeText(entry.zh)),meta.label+' Chinese translation missing: '+id);
+    assert(normalizeText(visible).includes(normalizeText(entry.text)),meta.label+' visible Japanese title does not match manifest text: '+id);
+    const onclick=await button.getAttribute('onclick');
+    assert(!onclick||!onclick.includes(id),meta.label+' audio ID duplicated outside data attributes: '+id);
    }
    console.log('TITLE CHECK PASSED: '+meta.label+' '+meta.count+'/'+meta.count+' cards show Japanese titles and Chinese translations; no internal audio keys are visible.');
    const before=await page.evaluate(()=>KotonohaAudio.getDiagnostics().fallbackCount);
