@@ -62,7 +62,7 @@ function createServer() {
 async function main() {
   assert(entries.length === 96, 'Expected 96 lesson 8-10 manifest entries, found ' + entries.length);
   assert(kanaEntries.length === 104, 'Expected all 104 basic kana manifest entries, found ' + kanaEntries.length);
-  assert(allExpected.every(src => typeof src === 'string' && /^audio\\/.+\\.mp3$/.test(src) && !src.includes('..')), 'Manifest contains an invalid audio path');
+  assert(allExpected.every(src => typeof src === 'string' && /^audio\/.+\.mp3$/.test(src) && !src.includes('..')), 'Manifest contains an invalid audio path');
   assert(new Set(allExpected).size === allExpected.length, 'Duplicate audio src paths found across the full manifest');
   for (const src of allExpected) {
     const file = path.join(root, src);
