@@ -73,6 +73,7 @@ jobs:
           VOICEVOX_PRIMARY_ID: "16"
           VOICEVOX_FALLBACK_ID: "2"
           TARGET_LESSONS: 基础假名
+          # Explicit allowlist: only these five existing MP3 paths may be regenerated.
           TARGET_AUDIO_IDS: kana_a,kana_i,kana_u,kana_e,kana_o
           FORCE_AUDIO_IDS: kana_a,kana_i,kana_u,kana_e,kana_o
         run: node scripts/generate-lesson-audio.cjs
