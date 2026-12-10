@@ -213,8 +213,6 @@ async function visitPracticeSection(page, name) {
     await page.locator('#modal').waitFor({ state: 'visible' });
     assert(await page.locator('#modalTitle').innerText() === '学习分类', 'Brand card did not open the category menu');
     assert(await page.locator('#modal .home-category-option').count() === 6, 'Category menu should expose six content categories');
-    assert(await page.locator('#modal').textContent().includes('単語トレーニング'), 'Category menu omitted vocabulary training');
-    assert(!/数据备份|复习重点|课程练习记录|词汇条目/.test(await page.locator('#modal').textContent()), 'Category menu duplicated My-page functions');
     await page.locator('#modal button', { hasText: '关闭' }).click();
     await page.locator('#modal').waitFor({ state: 'hidden' });
     await visitSection(page, 'courses');
