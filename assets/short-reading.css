@@ -16,3 +16,7 @@
 .reading-romaji p{font-size:14.5px;line-height:1.7;color:#625F57}
 .reading-chinese p{font-size:16px;line-height:1.7;color:#51483F}
 @media(max-width:520px){.reading-story-body{padding:12px}.reading-story-body strong{font-size:17px}.reading-story-body>span:not(.reading-story-number){font-size:14px}.reading-sentence-card{padding:14px}.reading-japanese p{font-size:21px}}
+
+/* Final cascade: keep the floating glass dock above the legacy safe-area rule. */
+.app{padding-bottom:100px!important}
+.tabs{left:16px!important;right:16px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;border:1px solid rgba(255,255,255,.78)!important;border-radius:999px!important;background:rgba(255,255,255,.58)!important;padding:8px 8px!important;min-height:64px;align-items:center;box-shadow:0 10px 30px rgba(31,41,34,.12),inset 0 1px 0 rgba(255,255,255,.92)!important;backdrop-filter:blur(22px) saturate(180%)!important;-webkit-backdrop-filter:blur(22px) saturate(180%)!important}
