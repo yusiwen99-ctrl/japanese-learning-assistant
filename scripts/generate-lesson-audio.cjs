@@ -71,7 +71,7 @@ async function main() {
   console.log('VOICEVOX primary=' + primary.name + ' (' + primary.id + '), secondary=' + secondary.name + ' (' + secondary.id + ')');
   let generated = 0, skipped = 0;
   for (const [id, entry] of selected) {
-    if (!entry.src || !/^audio\\/lesson(08|09|10)\\//.test(entry.src) || entry.src.includes('..')) throw new Error('Unsafe audio path for ' + id);
+    if (!entry.src || !(entry.src.startsWith('audio/lesson08/') || entry.src.startsWith('audio/lesson09/') || entry.src.startsWith('audio/lesson10/')) || entry.src.includes('..')) throw new Error('Unsafe audio path for ' + id);
     const output = path.join(ROOT, entry.src);
     fs.mkdirSync(path.dirname(output), { recursive: true });
     if (fs.existsSync(output) && fs.statSync(output).size > 1000 && process.env.FORCE_AUDIO !== '1') { skipped++; continue; }
@@ -79,8 +79,8 @@ async function main() {
     if (!source) throw new Error('Missing Japanese text for ' + id);
     const dialogue = entry.category === '双人对话';
     const segments = dialogue
-      ? source.split(/\\r?\\n/).map(x => x.trim()).filter(Boolean).map(x => /[。！？.!?]$/.test(x) ? x : x + '。')
-      : [source.replace(/\\r?\\n/g, '。')];
+      ? source.split(String.fromCharCode(10)).map(x => x.trim()).filter(Boolean).map(x => /[。！？.!?]$/.test(x) ? x : x + '。')
+      : [source.split(String.fromCharCode(10)).join('。')];
     const wavs = [];
     for (let i = 0; i < segments.length; i++) {
       const wav = path.join(TMP, id + '-' + i + '.wav');
