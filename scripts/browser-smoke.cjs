@@ -225,7 +225,7 @@ async function visitSection(page, name) {
     await page.locator('#lessonList .lesson').nth(8).click();
     await page.locator('#modal').waitFor({ state: 'visible' });
     await page.locator('#modal button', { hasText: '开始15题练习' }).click();
-    for (let i = 0; i < 15; i++) {
+    for (let i = 0; i < 19; i++) {
       const correctAnswer = await page.evaluate(() => KARA_QUESTIONS[karaIndex].a);
       const answer = i === 0 ? (correctAnswer + 1) % 4 : correctAnswer;
       await page.locator('#karaChoices button').nth(answer).click();
