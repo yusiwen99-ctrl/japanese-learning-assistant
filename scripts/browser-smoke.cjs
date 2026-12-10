@@ -1758,8 +1758,8 @@ async function visitPracticeSection(page, name) {
       'Primary action did not adopt the semantic brand color: ' + JSON.stringify(componentVisual));
     assert(componentVisual.field.background === 'rgb(255, 254, 251)' && componentVisual.field.radius === '12px',
       'Learning form fields did not adopt shared surface/control tokens: ' + JSON.stringify(componentVisual));
-    assert(componentVisual.navigation.background.includes('rgba(255, 254, 251'),
-      'Bottom navigation did not adopt the shared surface color: ' + JSON.stringify(componentVisual));
+    assert(componentVisual.navigation.background === 'rgba(255, 255, 255, 0.58)' && componentVisual.navigation.radius === '999px' && componentVisual.navigation.shadow !== 'none',
+      'Bottom navigation must render the approved floating Liquid Glass surface: ' + JSON.stringify(componentVisual));
     assert(componentVisual.notice.background === 'rgb(243, 239, 229)',
       'Learning notices did not adopt the shared feedback surface: ' + JSON.stringify(componentVisual));
 
