@@ -380,8 +380,9 @@ async function visitPracticeSection(page, name) {
     const firstIndustryAudio=page.locator('#industryWordList .word button').first();
     const industryFallbackBaseline=await page.evaluate(() => window.KotonohaAudio.getDiagnostics().fallbackCount);
     await firstIndustryAudio.scrollIntoViewIfNeeded();
-    await firstIndustryAudio.evaluate(button => button.click());
     assert(await firstIndustryAudio.getAttribute('data-audio-entry') === 'v161', 'Industry audio button must bind the exact vocabulary ID');
+    // A trusted pointer tap on the word row exercises the same one-instance MP3 player.
+    await page.locator('#industryWordList .word').first().click();
 
     await page.waitForFunction(() => ['playing','ended'].includes(window.KotonohaAudio.getDiagnostics().lastPlaybackEvent));
     const industryPlayback=await page.evaluate(() => window.KotonohaAudio.getDiagnostics());
