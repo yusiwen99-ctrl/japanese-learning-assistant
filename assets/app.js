@@ -156,14 +156,27 @@ questions:[
 ['“在图书馆学习”中的地点助词应选？',['に','で','へ','を'],1,'动作发生的场所用「で」。'],
 ['「食べる」的て形是哪一个？',['食べて','食べって','食べいて','食べんで'],0,'一段动词去掉「る」加「て」：食べて。'],
 ['「行く」的て形是哪一个？',['行いて','行って','行んで','行して'],1,'「行く」是特殊五段变化，て形为「行って」。']]},
-'n5-l10':{title:'N5 第10课｜て形请求与动作连接',intro:'在已学会て形变化的基础上，学习请求表达「てください」和连续动作。',sections:[
-['一、礼貌请求','动词て形 + ください','「てください」表示“请做……”，语气礼貌，常用于说明、请求和工作指示。','ここに名前を書いてください。｜请在这里写名字。','ゆっくり話してください。｜请慢一点说。'],
-['二、连续动作','动词て形、动词て形 + ……','て形可以连接前后动作，表示按顺序进行。','朝ご飯を食べて、学校へ行きます。｜吃过早饭后去学校。','手を洗って、ご飯を食べます。｜洗手后吃饭。'],
-['三、表达注意','てください／て、……','「てください」后面是请求；单纯连接动作时，て形后继续接下一个动作。','ドアを開けてください。｜请开门。','起きて、顔を洗います。｜起床后洗脸。']],
-questions:[
-['“请稍等。”正确表达是？',['待ちますください','待ってください','待ってますください','待ちてください'],1,'「待つ」的て形是「待って」，加「ください」构成请求。'],
-['“洗手后吃饭。”哪句正确？',['手を洗って、ご飯を食べます。','手を洗います、ご飯を食べて。','手を洗うて、ご飯を食べます。','手を洗って、ご飯を食べてください。'],0,'连接连续动作时，前一个动词用て形，后面接下一个动作。'],
-['「書く」的て形加「ください」是哪一个？',['書いてください','書きてください','書ってください','書んでください'],0,'五段动词「く」结尾通常变「いて」：書く→書いて。']]},
+'n5-l10':{title:'N5 第10课｜数量词',intro:'学习常见物品数量、人数，以及「枚／本／冊」三种常用助数词。',sections:[
+ ['一、一般物品数量','一つ／二つ／三つ……','不指定物品类别时，可使用和语数量词：一つ（ひとつ）、二つ（ふたつ）、三つ（みっつ）……十（とお）。询问数量时使用「いくつ」。','りんごを三つください。｜请给我三个苹果。','りんごをいくつ買いましたか。｜买了几个苹果？'],
+ ['二、人数','一人（ひとり）／二人（ふたり）／何人（なんにん）','人数的前两项读法特殊：一人读ひとり，二人读ふたり；三人起通常为数字＋にん。询问人数用「何人（なんにん）」。','学生が一人います。｜有一名学生。','学生は何人いますか。｜有几名学生？'],
+ ['三、枚・本・冊','数字 + 助数词','枚用于纸、照片等薄而扁平的物品；本用于笔、瓶、树等细长物；冊用于书和笔记本。注意「一本」读いっぽん、「一冊」读いっさつ。','紙を一枚ください。｜请给我一张纸。','本を二冊買いました。｜买了两本书。']],
+ questions:[
+ ['「一つ」的读音是哪一个？',['ひとつ','いちつ','ひとっつ','いっつ'],0,'和语数量词「一つ」读作「ひとつ」。'],
+ ['「二つ」的读音是哪一个？',['につ','ふたつ','ふっつ','にっつ'],1,'和语数量词「二つ」读作「ふたつ」。'],
+ ['「三つ」的读音是哪一个？',['さんつ','みつ','みっつ','さんっつ'],2,'「三つ」读作「みっつ」，中间有促音。'],
+ ['「四つ」的读音是哪一个？',['よんつ','よっつ','しつ','よつ'],1,'「四つ」读作「よっつ」。'],
+ ['「五つ」的读音是哪一个？',['いつつ','ごつ','いつっつ','ごっつ'],0,'「五つ」读作「いつつ」。'],
+ ['“一个人”的正确读法是哪一个？',['いちにん','ひとり','いっぴと','ひとにん'],1,'人数中「一人」读作「ひとり」，属于特殊读法。'],
+ ['“两个人”的正确读法是哪一个？',['ににん','ふたり','ふたにん','にたり'],1,'人数中「二人」读作「ふたり」，属于特殊读法。'],
+ ['询问“有几个人？”应使用哪一个？',['いくつ','なんまい','なんにん','なんさつ'],2,'询问人数使用「何人（なんにん）」。'],
+ ['「いくつ」主要询问什么？',['几个人','几本书','几个／多少个','几点钟'],2,'「いくつ」用于询问不指定类别的一般物品数量。'],
+ ['纸张、照片等薄而扁平的物品通常使用哪个助数词？',['本','枚','冊','人'],1,'「枚（まい）」用于纸张、照片等薄而扁平的物品。'],
+ ['笔、瓶等细长物品通常使用哪个助数词？',['冊','人','本','枚'],2,'「本（ほん）」用于笔、瓶等细长物品。'],
+ ['书籍通常使用哪个助数词？',['枚','本','人','冊'],3,'「冊（さつ）」用于书籍、笔记本等成册物品。'],
+ ['「一本」的正确读音是哪一个？',['いちほん','いっぽん','ひとほん','いちぼん'],1,'「一本」读作「いっぽん」。'],
+ ['「一冊」的正确读音是哪一个？',['いちさつ','いっさつ','ひとさつ','いちざつ'],1,'「一冊」读作「いっさつ」。'],
+ ['“请给我三个苹果。”哪句正确？',['りんごを三人ください。','りんごを三冊ください。','りんごを三つください。','りんごを三枚ください。'],2,'一般物品没有指定专用助数词时，可以用「三つ（みっつ）」。']]
+},
 'n5-l11':{title:'N5 第11课｜许可与禁止',intro:'学习询问是否可以做某事，以及表达禁止事项。',sections:[
 ['一、请求许可','动词て形 + もいいですか','表示“可以……吗？”。回答许可可说「はい、いいです」；拒绝时可说「いいえ、いけません」。','ここで写真を撮ってもいいですか。｜可以在这里拍照吗？','はい、撮ってもいいです。｜可以拍。'],
 ['二、表示禁止','动词て形 + はいけません','表示“不可以……／禁止……”，常用于规则、场所规定和安全要求。','ここでタバコを吸ってはいけません。｜这里禁止吸烟。','機械に触ってはいけません。｜不可以触碰机器。'],
@@ -327,7 +340,46 @@ function answerFoundation(choice){
  $('foundationFeedback').innerHTML='<div class="notice" style="margin-top:12px">'+(correct?'回答正确！':'这题答错了。')+'<br>正确答案：'+String.fromCharCode(65+q[2])+'. '+q[1][q[2]]+'<br>'+q[3]+'</div><button class="btn" style="margin-top:10px" onclick="nextFoundationQuestion()">'+(foundationIndex===FOUNDATION_LESSONS[foundationCurrent].questions.length-1?'查看成绩':'下一题')+'</button>';
 }
 function nextFoundationQuestion(){const nextIndex=foundationIndex+1;if(nextIndex<FOUNDATION_LESSONS[foundationCurrent].questions.length){if(!commitState(s=>{s.activePractice={module:'foundationLesson',lessonId:foundationCurrent,index:nextIndex,score:foundationScore,levelScores:{...foundationLevelScores},answered:false,selected:null,updatedAt:new Date().toISOString()};}))return;}foundationIndex=nextIndex;foundationAnswered=false;renderFoundationQuestion()}
-function openLesson(id){const l=LESSONS.find(x=>x.id===id);if(!l)return;const status=state.lessonStatus[l.id]||l.status;$('modalTitle').textContent='课程详情';let body='';if(l.placeholder||status==='locked'){body=`<div class="detail"><h2>${l.title}</h2><p>${l.placeholder?'这节课的内容还在编排中。':'本课内容已准备，按学习顺序开放。请先完成前面的课程。'}</p><p class="sub">我们会按照 N5 → N4 → N3 的顺序逐课开放，不会跳过尚未完成的前序课程。</p></div>`}else if(id==='n5-l08'){body=`<div class="detail"><h2>N5 第8课｜形容词复习</h2><p>い形容词与な形容词：分类、活用和连接</p><div class="notice">这节课按你的学习记录保留为复习课。重点不是重新学习，而是检查容易混淆的变化规则。</div><h3>一、先分清两类形容词</h3><div class="detailgrid"><div><small>い形容词</small>おいしい → おいしくない<br>寒い → 寒かった</div><div><small>な形容词</small>静かです → 静かではありません<br>便利でした</div></div><h3 style="margin-top:18px">二、变化规则</h3><div class="lesson"><b>い形容词</b><p>肯定：おいしいです</p><p>否定：おいしくないです／おいしくありません</p><p>过去：おいしかったです</p><p>过去否定：おいしくなかったです</p><p>连接：おいしくて、安いです</p></div><div class="lesson"><b>な形容词</b><p>肯定：静かです</p><p>否定：静かではありません</p><p>过去：静かでした</p><p>过去否定：静かではありませんでした</p><p>连接：静かで、きれいです</p></div><div class="notice">特别注意：「きれい」虽然以「い」结尾，但它是な形容词，所以不能说「きれいくない」。</div><h3 style="margin-top:18px">三、互动复习</h3><p class="sub">共15题，不提前给提示。每题提交后显示答案和详细解释。</p><div id="adjPractice"><button class="btn" onclick="startAdjPractice()">开始15题复习</button></div><button class="secondary" style="margin-top:12px" onclick="setLessonStatus('n5-l08','review')">保持为持续复习</button></div>`}else if(id==='n5-l09'){body=`<div class="detail"><h2>N5 第9课｜第三部分「から」</h2><p>用「から」说明原因和理由</p><div class="notice">你的前两部分学习进度予以保留。本页面直接进入第三部分，不重新讲解已学内容。</div><h3>一、核心意思</h3><p>「から」放在原因或理由句之后，表示“因为……”。后半句说明结果、判断或行动。</p><div class="detailgrid"><div><small>基本结构</small>原因句 + から、结果句</div><div><small>名词／な形容词</small>雨ですから、行きません。</div><div><small>い形容词</small>寒いですから、窓を閉めます。</div><div><small>动词ます形</small>雨が降りますから、出かけません。</div></div><h3 style="margin-top:18px">二、例句</h3><div class="lesson"><b>今日は雨ですから、出かけません。</b><p>因为今天下雨，所以不出门。</p><button class="secondary" onclick="speak('今日は雨ですから、出かけません。')">🔊 听例句</button></div><div class="lesson"><b>日本語が好きですから、毎日勉強します。</b><p>因为喜欢日语，所以每天学习。</p><button class="secondary" onclick="speak('日本語が好きですから、毎日勉強します。')">🔊 听例句</button></div><div class="lesson"><b>昨日は寒かったですから、窓を開けませんでした。</b><p>因为昨天很冷，所以没有开窗。</p><button class="secondary" onclick="speak('昨日は寒かったですから、窓を開けませんでした。')">🔊 听例句</button></div><h3 style="margin-top:18px">三、容易出错的地方</h3><ul><li>「から」前面必须先说出原因，不能把原因和结果顺序弄反。</li><li>本课先按礼貌体练习：です／ます形式 + から。</li><li>「から」后面通常接结果或说话人的判断、请求等内容。</li></ul><div class="notice">学习顺序：先理解句子结构，再做题。答题前不会显示提示；提交后会显示正确答案和原因。</div><h3 style="margin-top:18px">四、互动练习</h3><p class="sub">共15题，逐题作答，系统会统计本次正确率。</p><div id="karaPractice"><button class="btn" onclick="startKaraPractice()">开始15题练习</button></div><button class="secondary" style="margin-top:12px" onclick="setLessonStatus('n5-l09','in_progress')">保存为正在学习</button></div>`}else if(FOUNDATION_LESSONS[id]){body=renderFoundationLesson(id)}else{body=`<div class="detail"><h2>${l.title}</h2><p>${l.topics.join(' · ')||'课程内容待编排'}</p><p class="sub">本课程内容正在按学习顺序制作。</p></div>`}$('modalContent').innerHTML=body;showModal()}
+function openLesson(id){const l=LESSONS.find(x=>x.id===id);if(!l)return;const status=state.lessonStatus[l.id]||l.status;$('modalTitle').textContent='课程详情';let body='';if(l.placeholder||status==='locked'){body=`<div class="detail"><h2>${l.title}</h2><p>${l.placeholder?'这节课的内容还在编排中。':'本课内容已准备，按学习顺序开放。请先完成前面的课程。'}</p><p class="sub">我们会按照 N5 → N4 → N3 的顺序逐课开放，不会跳过尚未完成的前序课程。</p></div>`}else if(id==='n5-l08'){body=`<div class="detail"><h2>N5 第8课｜形容词复习</h2><p>い形容词与な形容词：分类、活用和连接</p><div class="notice">这节课按你的学习记录保留为复习课。重点不是重新学习，而是检查容易混淆的变化规则。</div><h3>一、先分清两类形容词</h3><div class="detailgrid"><div><small>い形容词</small>おいしい → おいしくない<br>寒い → 寒かった</div><div><small>な形容词</small>静かです → 静かではありません<br>便利でした</div></div><h3 style="margin-top:18px">二、变化规则</h3><div class="lesson"><b>い形容词</b><p>肯定：おいしいです</p><p>否定：おいしくないです／おいしくありません</p><p>过去：おいしかったです</p><p>过去否定：おいしくなかったです</p><p>连接：おいしくて、安いです</p></div><div class="lesson"><b>な形容词</b><p>肯定：静かです</p><p>否定：静かではありません</p><p>过去：静かでした</p><p>过去否定：静かではありませんでした</p><p>连接：静かで、きれいです</p></div><div class="notice">特别注意：「きれい」虽然以「い」结尾，但它是な形容词，所以不能说「きれいくない」。</div><h3 style="margin-top:18px">三、互动复习</h3><p class="sub">共15题，不提前给提示。每题提交后显示答案和详细解释。</p><div id="adjPractice"><button class="btn" onclick="startAdjPractice()">开始15题复习</button></div><button class="secondary" style="margin-top:12px" onclick="setLessonStatus('n5-l08','review')">保持为持续复习</button></div>`}else if(id==='n5-l09'){body=`<div class="detail"><h2>N5 第9课｜第三部分「から」</h2><p>用「から」说明原因和理由</p><div class="notice">你的前两部分学习进度予以保留。本页面直接进入第三部分，不重新讲解已学内容。</div><h3>一、核心意思</h3><p>「から」放在原因或理由句之后，表示“因为……”。后半句说明结果、判断或行动。</p><div class="detailgrid"><div><small>基本结构</small>原因句 + から、结果句</div><div><small>名词／な形容词</small>雨ですから、行きません。</div><div><small>い形容词</small>寒いですから、窓を閉めます。</div><div><small>动词ます形</small>雨が降りますから、出かけません。</div></div><h3 style="margin-top:18px">二、例句</h3><div class="lesson"><b>今日は雨ですから、出かけません。</b><p>因为今天下雨，所以不出门。</p><button class="secondary" onclick="speak('今日は雨ですから、出かけません。')">🔊 听例句</button></div><div class="lesson"><b>日本語が好きですから、毎日勉強します。</b><p>因为喜欢日语，所以每天学习。</p><button class="secondary" onclick="speak('日本語が好きですから、毎日勉強します。')">🔊 听例句</button></div><div class="lesson"><b>昨日は寒かったですから、窓を開けませんでした。</b><p>因为昨天很冷，所以没有开窗。</p><button class="secondary" onclick="speak('昨日は寒かったですから、窓を開けませんでした。')">🔊 听例句</button></div><h3 style="margin-top:18px">三、容易出错的地方</h3><ul><li>「から」前面必须先说出原因，不能把原因和结果顺序弄反。</li><li>本课先按礼貌体练习：です／ます形式 + から。</li><li>「から」后面通常接结果或说话人的判断、请求等内容。</li></ul><div class="notice">学习顺序：先理解句子结构，再做题。答题前不会显示提示；提交后会显示正确答案和原因。</div><h3 style="margin-top:18px">四、互动练习</h3><p class="sub">共15题，逐题作答，系统会统计本次正确率。</p><div id="karaPractice"><button class="btn" onclick="startKaraPractice()">开始15题练习</button></div><button class="secondary" style="margin-top:12px" onclick="setLessonStatus('n5-l09','in_progress')">保存为正在学习</button></div>`}else if(id==='n5-l10'){body=`<div class="detail"><h2>N5 第10课｜数量词</h2><p>一般物品数量、人数与常用助数词</p><div class="notice">本课按你的正式课程规划重建；旧版第10课的て形请求内容已移出本课，不影响第7课已学内容。</div><h3>一、一般物品数量</h3><div class="lesson"><b>一つ（ひとつ）／二つ（ふたつ）／三つ（みっつ）……十（とお）</b><p>不指定物品类别时，可用和语数量词；询问数量用「いくつ」。</p><p>りんごを三つください。｜请给我三个苹果。</p><p>りんごをいくつ買いましたか。｜买了几个苹果？</div><h3>二、人数</h3><div class="lesson"><b>一人（ひとり）／二人（ふたり）／三人（さんにん）／何人（なんにん）</b><p>一人、二人是特殊读法；三人起通常为数字＋にん。询问人数用「何人（なんにん）」。</p><p>学生が一人います。｜有一名学生。</p><p>学生は何人いますか。｜有几名学生？</div><h3>三、枚・本・冊</h3><div class="lesson"><b>枚（まい）／本（ほん）／冊（さつ）</b><p>枚：纸张、照片等薄而扁平的物品。</p><p>本：笔、瓶等细长物品。</p><p>冊：书籍、笔记本等成册物品。</p><p>一枚（いちまい）／一本（いっぽん）／一冊（いっさつ）</p></div><h3>四、核心例句</h3><div class="lesson"><p>りんごを三つください。</p><p>学生は何人いますか。</p><p>紙を一枚ください。</p><p>本を二冊買いました。</p></div><h3>五、互动练习</h3><p class="sub">共15题，不提前给提示。每题提交后显示答案和详细解释，并记录错题。</p><div id="countPractice"><button class="btn" onclick="startCountPractice()">开始15题练习</button></div></div>`}else if(FOUNDATION_LESSONS[id]){body=renderFoundationLesson(id)}else{body=`<div class="detail"><h2>${l.title}</h2><p>${l.topics.join(' · ')||'课程内容待编排'}</p><p class="sub">本课程内容正在按学习顺序制作。</p></div>`}$('modalContent').innerHTML=body;showModal()}
+const COUNT_QUESTIONS=[
+{q:"「一つ」的读音是哪一个？",choices:["ひとつ","いちつ","ひとっつ","いっつ"],a:0,why:"和语数量词「一つ」读作「ひとつ」。"},
+{q:"「二つ」的读音是哪一个？",choices:["につ","ふたつ","ふっつ","にっつ"],a:1,why:"和语数量词「二つ」读作「ふたつ」。"},
+{q:"「三つ」的读音是哪一个？",choices:["さんつ","みつ","みっつ","さんっつ"],a:2,why:"「三つ」读作「みっつ」，中间有促音。"},
+{q:"「四つ」的读音是哪一个？",choices:["よんつ","よっつ","しつ","よつ"],a:1,why:"「四つ」读作「よっつ」。"},
+{q:"「五つ」的读音是哪一个？",choices:["いつつ","ごつ","いつっつ","ごっつ"],a:0,why:"「五つ」读作「いつつ」。"},
+{q:"“一个人”的正确读法是哪一个？",choices:["いちにん","ひとり","いっぴと","ひとにん"],a:1,why:"人数中「一人」读作「ひとり」，属于特殊读法。"},
+{q:"“两个人”的正确读法是哪一个？",choices:["ににん","ふたり","ふたにん","にたり"],a:1,why:"人数中「二人」读作「ふたり」，属于特殊读法。"},
+{q:"询问“有几个人？”应使用哪一个？",choices:["いくつ","なんまい","なんにん","なんさつ"],a:2,why:"询问人数使用「何人（なんにん）」。"},
+{q:"「いくつ」主要询问什么？",choices:["几个人","几本书","几个／多少个","几点钟"],a:2,why:"「いくつ」用于询问不指定类别的一般物品数量。"},
+{q:"纸张、照片等薄而扁平的物品通常使用哪个助数词？",choices:["本","枚","冊","人"],a:1,why:"「枚（まい）」用于纸张、照片等薄而扁平的物品。"},
+{q:"笔、瓶等细长物品通常使用哪个助数词？",choices:["冊","人","本","枚"],a:2,why:"「本（ほん）」用于笔、瓶等细长物品。"},
+{q:"书籍通常使用哪个助数词？",choices:["枚","本","人","冊"],a:3,why:"「冊（さつ）」用于书籍、笔记本等成册物品。"},
+{q:"「一本」的正确读音是哪一个？",choices:["いちほん","いっぽん","ひとほん","いちぼん"],a:1,why:"「一本」读作「いっぽん」。"},
+{q:"「一冊」的正确读音是哪一个？",choices:["いちさつ","いっさつ","ひとさつ","いちざつ"],a:1,why:"「一冊」读作「いっさつ」。"},
+{q:"“请给我三个苹果。”哪句正确？",choices:["りんごを三人ください。","りんごを三冊ください。","りんごを三つください。","りんごを三枚ください。"],a:2,why:"一般物品没有指定专用助数词时，可以用「三つ（みっつ）」。"}
+];
+let countIndex=0,countScore=0,countAnswered=false;
+function startCountPractice(){countIndex=0;countScore=0;countAnswered=false;renderCountQuestion()}
+function renderCountQuestion(){
+ const host=$('countPractice');if(!host)return;
+ if(countIndex>=COUNT_QUESTIONS.length){
+  const pct=Math.round(countScore/COUNT_QUESTIONS.length*100);
+  state.courseResults['n5-l10']={score:countScore,total:COUNT_QUESTIONS.length,percentage:pct,completedAt:new Date().toISOString()};
+  if(!completeLessonAndUnlockNext('n5-l10')){renderPracticeSaveRetry(host,'renderCountQuestion');return;}
+  host.innerHTML=`<div class="notice">第10课练习完成！正确 ${countScore} / ${COUNT_QUESTIONS.length} 题，正确率 ${pct}%。${pct===100?'全部答对，数量词掌握得很好！':pct>=60?'基本掌握，建议针对错题再练习。':'建议复习数量词和助数词读法后再练习。'}</div><button class="btn" onclick="startCountPractice()">重新练习</button>`;return;
+ }
+ const q=COUNT_QUESTIONS[countIndex];
+ host.innerHTML=`<div class="lesson"><p>第 ${countIndex+1} / ${COUNT_QUESTIONS.length} 题</p><b>${q.q}</b><div id="countChoices" style="display:grid;gap:8px;margin-top:12px">${q.choices.map((c,i)=>`<button class="secondary" style="text-align:left;white-space:normal" onclick="answerCount(${i})">${String.fromCharCode(65+i)}. ${c}</button>`).join('')}</div><div id="countFeedback"></div></div>`;
+}
+function answerCount(choice){
+ if(countAnswered)return;
+ const q=COUNT_QUESTIONS[countIndex];countAnswered=true;const correct=choice===q.a;
+ if(correct){countScore++;clearCourseWrong('n5-l10-q'+countIndex);}
+ else{delete state.courseWrongTombstones?.['n5-l10-q'+countIndex];state.courseWrong['n5-l10-q'+countIndex]={lessonId:'n5-l10',question:q.q,selected:q.choices[choice],answer:q.choices[q.a],why:q.why,updatedAt:new Date().toISOString()};}
+ save();applyAnswerFeedback($('countChoices'),q.a,choice);
+ $('countFeedback').innerHTML=`<div class="notice" style="margin-top:12px">${correct?'回答正确！':'这题答错了。'}<br>正确答案：${String.fromCharCode(65+q.a)}. ${q.choices[q.a]}<br>${q.why}</div><button class="btn" style="margin-top:10px" onclick="countNext()">${countIndex===COUNT_QUESTIONS.length-1?'查看成绩':'下一题'}</button>`;
+}
+function countNext(){countIndex++;countAnswered=false;renderCountQuestion()}
 const ADJ_QUESTIONS=[
  {q:"「おいしい」的否定形式是哪一个？",choices:["おいしいくないです","おいしくないです","おいしないです","おいしかないです"],a:1,why:"い形容词否定：去掉词尾「い」再加「くない」：おいしい → おいしくないです。"},
  {q:"「きれい」属于哪一类形容词？",choices:["い形容词","な形容词","动词","名词"],a:1,why:"「きれい」是な形容词。虽然以「い」结尾，但不能按い形容词规则变化。"},
