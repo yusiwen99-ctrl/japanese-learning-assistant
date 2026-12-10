@@ -91,6 +91,16 @@ async function visitPracticeSection(page, name) {
   const browser = await chromium.launch({ headless: true });
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
   const pageErrors = [];
+  const stylesheetResponses = [];
+  page.on('response', response => {
+    if (response.url().includes('/assets/app.css')) {
+      stylesheetResponses.push({
+        url: response.url(),
+        status: response.status(),
+        contentType: response.headers()['content-type'] || ''
+      });
+    }
+  });
   page.on('pageerror', error => pageErrors.push(error.message));
   await page.addInitScript(() => {
     window.__failIndustryLanguageCompletionSave = false;
@@ -128,6 +138,41 @@ async function visitPracticeSection(page, name) {
   try {
     await page.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
     await page.locator('#home').waitFor({ state: 'visible' });
+    await page.waitForFunction(() => Array.from(document.styleSheets).some(sheet => sheet.href && sheet.href.includes('/assets/app.css')));
+    const stylesheetHealth = await page.evaluate(() => ({
+      count: document.styleSheets.length,
+      appCssLoaded: Array.from(document.styleSheets).some(sheet => sheet.href && sheet.href.includes('/assets/app.css'))
+    }));
+    assert(stylesheetHealth.count >= 2 && stylesheetHealth.appCssLoaded,
+      'Stylesheets did not load: ' + JSON.stringify(stylesheetHealth));
+    const appCssResponse = stylesheetResponses.find(item => item.url.includes('/assets/app.css'));
+    assert(appCssResponse && appCssResponse.status === 200 && appCssResponse.contentType.toLowerCase().includes('text/css'),
+      'assets/app.css must return HTTP 200 with text/css: ' + JSON.stringify({ appCssResponse, stylesheetResponses }));
+    const homeStyleHealth = await page.evaluate(() => {
+      const card = document.querySelector('#home .home-brand-card');
+      const logo = document.querySelector('.brand-symbol');
+      const cardStyle = getComputedStyle(card);
+      const logoStyle = getComputedStyle(logo);
+      return {
+        cardDisplay: cardStyle.display,
+        cardRadius: cardStyle.borderRadius,
+        cardPadding: cardStyle.padding,
+        logoWidth: logo.getBoundingClientRect().width,
+        logoCssWidth: logoStyle.width,
+        viewportWidth: document.documentElement.clientWidth
+      };
+    });
+    assert(homeStyleHealth.cardDisplay === 'flex' && homeStyleHealth.cardRadius !== '0px'
+      && homeStyleHealth.cardPadding !== '0px',
+      'Home card CSS did not apply (possible unstyled HTML): ' + JSON.stringify(homeStyleHealth));
+    assert(homeStyleHealth.logoWidth > 0 && homeStyleHealth.logoWidth <= 64
+      && homeStyleHealth.logoWidth < homeStyleHealth.viewportWidth / 2,
+      'Brand SVG is not constrained to its intended compact size: ' + JSON.stringify(homeStyleHealth));
+    assert((await page.locator('#home .home-brand-card button').textContent()).trim() === 'メニュー'
+      && (await page.locator('#home .home-resume-card button').textContent()).trim() === 'ツヅキ'
+      && (await page.locator('#home .home-training-card button').textContent()).trim() === 'トレ開始'
+      && (await page.locator('#home .home-industry-card button').textContent()).trim() === 'テーマ開始',
+      'Home primary-card action labels are inconsistent');
     assert((await page.locator('#myWords').textContent()).trim() !== '0', 'Home vocabulary count did not initialize');
 
     // Shared motion tokens must be present, and reduced-motion must remove nonessential animation.
