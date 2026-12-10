@@ -57,9 +57,9 @@ async function visitSection(page, name) {
     await page.locator(`.tabs button[data-page="${name}"]`).click();
   } else {
     await page.locator('.tabs button[data-page="home"]').click();
-    if (name === 'industry') await page.locator('.tile', { hasText: '食品製造業' }).click();
-    else if (name === 'backup') await page.locator('.tile', { hasText: 'データセンター' }).click();
-    else if (name === 'review') await page.locator('#home [data-home-action="review"]').click();
+    if (name === 'industry') await page.locator('#home .home-industry-card').click();
+    else if (name === 'backup') { await page.locator('.tabs button[data-page="progress"]').click(); await page.locator('.data-center-card').click(); }
+    else if (name === 'review') { await page.locator('.tabs button[data-page="progress"]').click(); await page.locator('#progress [data-action="review"]').click(); }
     else throw new Error('Unknown smoke-test section: ' + name);
   }
   await page.locator(`#${name}`).waitFor({ state: 'visible' });
@@ -128,7 +128,7 @@ async function visitPracticeSection(page, name) {
   try {
     await page.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
     await page.locator('#home').waitFor({ state: 'visible' });
-    assert((await page.locator('#homeWords').textContent()).trim() !== '0', 'Home vocabulary count did not initialize');
+    assert((await page.locator('#myWords').textContent()).trim() !== '0', 'Home vocabulary count did not initialize');
 
     // Shared motion tokens must be present, and reduced-motion must remove nonessential animation.
     const motionTokens = await page.evaluate(() => {
@@ -207,24 +207,33 @@ async function visitPracticeSection(page, name) {
       await visitPracticeSection(page, practicePage);
     }
     await visitSection(page, 'home');
-    await page.locator('#home [data-home-action="review"]').click();
-    await page.locator('#review').waitFor({ state: 'visible' });
-    await visitSection(page, 'home');
-    await page.locator('#home [data-home-action="review"]').focus();
-    await page.keyboard.press('Enter');
-    await page.locator('#review').waitFor({ state: 'visible' });
-    await visitSection(page, 'home');
-    await page.locator('#home [data-home-action="course-records"]').click();
+    assert(await page.locator('#home .home-main-card').count() === 4, 'Home must show exactly four full-width main cards');
+    assert(await page.locator('#home .stats, #home .home-quick-links, #home .section').count() === 0, 'Removed home summary tiles or transition heading are still present');
+    await page.locator('.home-brand-card').click();
     await page.locator('#modal').waitFor({ state: 'visible' });
-    assert(await page.locator('#modalTitle').innerText() === '课程练习记录', 'Home course-record shortcut did not open its records modal');
+    assert(await page.locator('#modalTitle').innerText() === '学习分类', 'Brand card did not open the category menu');
+    assert(await page.locator('#modal .home-category-option').count() === 6, 'Category menu should expose six content categories');
+    assert(await page.locator('#modal').innerText().includes('単語トレーニング'), 'Category menu omitted vocabulary training');
+    assert(!/数据备份|复习重点|课程练习记录|词汇条目/.test(await page.locator('#modal').innerText()), 'Category menu duplicated My-page functions');
     await page.locator('#modal button', { hasText: '关闭' }).click();
     await page.locator('#modal').waitFor({ state: 'hidden' });
-    await page.locator('#home [data-home-action="course-records"]').focus();
-    await page.keyboard.press('Enter');
+    await visitSection(page, 'courses');
+    assert(await page.locator('#n5LessonList .lesson').count() === 25, 'N5 section must retain all 25 configured N5 lessons');
+    assert(await page.locator('#n5LessonList').isVisible(), 'N5 section should be expanded by default');
+    await page.locator('#n4LevelTrigger').click();
     await page.locator('#modal').waitFor({ state: 'visible' });
-    assert(await page.locator('#modalTitle').innerText() === '课程练习记录', 'Home course-record shortcut failed on keyboard activation');
+    assert((await page.locator('#modalTitle').innerText()).includes('N4'), 'N4 placeholder did not show a friendly preparing notice');
     await page.locator('#modal button', { hasText: '关闭' }).click();
     await page.locator('#modal').waitFor({ state: 'hidden' });
+    await page.locator('#n3LevelTrigger').click();
+    await page.locator('#modal').waitFor({ state: 'visible' });
+    assert((await page.locator('#modalTitle').innerText()).includes('N3'), 'N3 placeholder did not show a friendly preparing notice');
+    await page.locator('#modal button', { hasText: '关闭' }).click();
+    await page.locator('#modal').waitFor({ state: 'hidden' });
+    await visitSection(page, 'progress');
+    assert(await page.locator('#progress .profile-group').count() === 2, 'My page should contain progress/review and data-management groups');
+    assert(await page.locator('#progress [data-action="review"]').count() === 1, 'My page must contain one review-focus entry');
+    assert(await page.locator('#progress [data-action="course-records"]').count() === 1, 'My page must contain one course-practice-record entry');
     await visitSection(page, 'progress');
     await page.locator('#progress [data-action="review"]').click();
     await page.locator('#review').waitFor({ state: 'visible' });
@@ -503,16 +512,17 @@ async function visitPracticeSection(page, name) {
     await page.reload({ waitUntil: 'domcontentloaded' });
     const listeningCheckpointAfterReload = await page.evaluate(() => ({
       activePractice: JSON.parse(localStorage.getItem('jpStudyApp_v1'))?.activePractice || null,
-      notice: document.querySelector('#resumePracticeNotice')?.innerText || '',
+      notice: document.querySelector('#myResumePracticeCard')?.innerText || '',
       homeClass: document.querySelector('#home')?.className || '',
       storageNotice: document.querySelector('#storageNotice')?.innerText || '',
       pageErrors: window.__smokePageErrors || []
     }));
     assert(listeningCheckpointAfterReload.activePractice?.module === 'basicListening',
       'Listening checkpoint did not survive reload: ' + JSON.stringify(listeningCheckpointAfterReload));
-    await page.locator('#resumePracticeNotice').waitFor({ state: 'visible' });
-    assert((await page.locator('#resumePracticeNotice').innerText()).includes('继续'), 'Saved listening practice did not offer a resume action');
-    await page.locator('#resumePracticeNotice button', { hasText: '继续练习' }).click();
+    await page.locator('.tabs button[data-page="progress"]').click();
+    await page.locator('#myResumePracticeCard').waitFor({ state: 'visible' });
+    assert((await page.locator('#myResumePracticeCard').innerText()).includes('继续'), 'Saved listening practice did not offer a resume action');
+    await page.locator('#myResumePracticeCard button', { hasText: '继续练习' }).click();
     await page.locator('#listenChoices button').first().waitFor({ state: 'visible' });
     const firstListeningAnswer = await page.evaluate(() => LISTENING_QUESTIONS[window.__KOTONOHA_TEST__.listenIndex].a);
     await page.locator('#listenChoices button').nth(firstListeningAnswer).click();
@@ -520,8 +530,9 @@ async function visitPracticeSection(page, name) {
     assert(answeredListening.module === 'basicListening' && answeredListening.answered === true,
       'Listening answer was not persisted before reload');
     await page.reload({ waitUntil: 'domcontentloaded' });
-    await page.locator('#resumePracticeNotice').waitFor({ state: 'visible' });
-    await page.locator('#resumePracticeNotice button', { hasText: '继续练习' }).click();
+    await page.locator('.tabs button[data-page="progress"]').click();
+    await page.locator('#myResumePracticeCard').waitFor({ state: 'visible' });
+    await page.locator('#myResumePracticeCard button', { hasText: '继续练习' }).click();
     await page.locator('#listenFeedback button').waitFor({ state: 'visible' });
     const restoredListening = await page.evaluate(() => ({
       index: window.__KOTONOHA_TEST__.listenIndex,
@@ -547,10 +558,11 @@ async function visitPracticeSection(page, name) {
     assert(listeningState.activePractice === null, 'Completed listening exercise left a stale checkpoint');
 
     await page.locator('.tabs button[data-page="home"]').click();
-    await page.locator('.tile', { hasText: '食品製造業' }).click();
+    await page.locator('#home .home-industry-card').click();
     await page.locator('#industry').waitFor({ state: 'visible' });
     await page.locator('.tabs button[data-page="home"]').click();
-    await page.locator('.tile', { hasText: 'データセンター' }).click();
+    await page.locator('.tabs button[data-page="progress"]').click();
+    await page.locator('.data-center-card').click();
     await page.locator('#backup').waitFor({ state: 'visible' });
     await page.locator('.tabs button[data-page="progress"]').click();
     await page.locator('#courseProgress').waitFor({ state: 'visible' });
@@ -582,8 +594,9 @@ async function visitPracticeSection(page, name) {
     assert(interrupted.module === 'mockExam' && interrupted.index === 1 && interrupted.answered === true,
       'Mock exam did not persist the answered-question checkpoint');
     await page.reload({ waitUntil: 'domcontentloaded' });
-    await page.locator('#resumePracticeNotice').waitFor({ state: 'visible' });
-    await page.locator('#resumePracticeNotice button', { hasText: '继续练习' }).click();
+    await page.locator('.tabs button[data-page="progress"]').click();
+    await page.locator('#myResumePracticeCard').waitFor({ state: 'visible' });
+    await page.locator('#myResumePracticeCard button', { hasText: '继续练习' }).click();
     await page.locator('#exam').waitFor({ state: 'visible' });
     const resumedExam = await page.evaluate(() => ({
       index: window.__KOTONOHA_TEST__.examIndex,
@@ -626,7 +639,7 @@ async function visitPracticeSection(page, name) {
 
     // Complete the food-manufacturing knowledge quiz and verify its result is saved.
     await page.locator('.tabs button[data-page="home"]').click();
-    await page.locator('.tile', { hasText: '食品製造業' }).click();
+    await page.locator('#home .home-industry-card').click();
     await page.locator('#industry').waitFor({ state: 'visible' });
     await page.locator('#industryQuiz button', { hasText: '开始小测' }).click();
     for (let question = 0; question < 5; question++) {
@@ -735,8 +748,9 @@ async function visitPracticeSection(page, name) {
         assert(checkpoint.module === 'industryLanguage' && checkpoint.index === 0 && checkpoint.answered === true,
           'Food-factory language matching did not persist its answered checkpoint');
         await page.reload({ waitUntil: 'domcontentloaded' });
-        await page.locator('#resumePracticeNotice button', { hasText: '继续练习' }).waitFor({ state: 'visible' });
-        await page.locator('#resumePracticeNotice button', { hasText: '继续练习' }).click();
+        await page.locator('.tabs button[data-page="progress"]').click();
+        await page.locator('#myResumePracticeCard button', { hasText: '继续练习' }).waitFor({ state: 'visible' });
+        await page.locator('#myResumePracticeCard button', { hasText: '继续练习' }).click();
         await page.locator('#industryLanguageFeedback button').last().waitFor({ state: 'visible' });
         const restored = await page.evaluate(() => ({
           index: window.__KOTONOHA_TEST__.industryLangIndex,
@@ -844,8 +858,9 @@ async function visitPracticeSection(page, name) {
         assert(Array.isArray(checkpointBeforeReload.order) && checkpointBeforeReload.order.length === practicalTotal,
           'Practical examination did not persist its randomized question order');
         await page.reload({ waitUntil: 'domcontentloaded' });
-        await page.locator('#resumePracticeNotice button', { hasText: '继续练习' }).waitFor({ state: 'visible' });
-        await page.locator('#resumePracticeNotice button', { hasText: '继续练习' }).click();
+        await page.locator('.tabs button[data-page="progress"]').click();
+        await page.locator('#myResumePracticeCard button', { hasText: '继续练习' }).waitFor({ state: 'visible' });
+        await page.locator('#myResumePracticeCard button', { hasText: '继续练习' }).click();
         await page.locator('#industryPracticalFeedback button').waitFor({ state: 'visible' });
         const restoredPractical = await page.evaluate(() => ({
           order: window.__KOTONOHA_TEST__.industryPracticalOrder,
@@ -874,7 +889,8 @@ async function visitPracticeSection(page, name) {
 
     // Export the resulting learning state and import it into an isolated browser profile.
     await page.locator('.tabs button[data-page="home"]').click();
-    await page.locator('.tile', { hasText: 'データセンター' }).click();
+    await page.locator('.tabs button[data-page="progress"]').click();
+    await page.locator('.data-center-card').click();
     const [download] = await Promise.all([
       page.waitForEvent('download'),
       page.locator('#export').click()
