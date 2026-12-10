@@ -1,5 +1,5 @@
 (function(global){'use strict';
- const AUDIO_ASSET_VERSION='20261210-v6';
+ const AUDIO_ASSET_VERSION='20261211-industry-v1';
  const state={manifest:null,baseUrl:null,audio:null,utterance:null,rate:1,lastEntryId:null,lastSrc:null,lastStatus:'idle',lastPlaybackEvent:'idle',fallbackCount:0,playingButton:null,pendingButton:null,playToken:0,normalizedTextToEntry:{},audioContext:null,kanaBuffers:new Map(),kanaLoading:new Map(),bufferSource:null,kanaPreloadStarted:false,audioController:null,audioTimeout:null,speechUnlocked:false};
  function controls(){return document.getElementById('audioSpeedControls');}
  function clearButton(button){if(!button)return;button.classList.remove('is-loading','is-playing','is-audio-error');button.setAttribute('aria-pressed','false');}
