@@ -29,10 +29,12 @@ assert(!/\sstyle\s*=/.test(markup), 'Static page markup must use shared CSS clas
 assert(Array.isArray(vocabulary), 'vocabulary.json must contain an array');
 assert(Array.isArray(curriculum), 'curriculum_n5.json must contain an array');
 
-assert(markup.includes('<script src="./assets/storage.js"></script><script src="./assets/backup.js"></script><script src="./assets/progress.js"></script><script src="./assets/timer.js"></script><script src="./assets/audio.js"></script><script src="./assets/boot.js"></script>'), 'Storage, backup, progress, timer, and audio services must load before the data-gated application bootstrap');
+assert(markup.includes('<script src="./assets/storage.js"></script><script src="./assets/backup.js"></script><script src="./assets/progress.js"></script><script src="./assets/timer.js"></script><script src="./assets/audio.js"></script><script src="./assets/kana.js"></script><script src="./assets/boot.js"></script>'), 'Storage, backup, progress, timer, audio, and kana services must load before the data-gated application bootstrap');
 assert(bootJs.includes("fetch('./vocabulary.json'") && bootJs.includes("window.KOTONOHA_WORDS=words"), 'The application must load the canonical vocabulary JSON before starting');
 assert(audioJs.includes('function playFile') && audioJs.includes('playbackRate=state.rate') && audioJs.includes('data-audio-rate'), 'Shared audio player must support standard assets and selectable playback rates');
 assert(audioManifest.rateOptions.includes(1) && audioManifest.rateOptions.includes(0.75), 'Audio manifest must expose 1.0x and 0.75x playback rates');
+assert(audioJs.includes('function playDictionary') && audioJs.includes('preservesPitch'), 'Verb dictionary audio must be independently playable with pitch preservation when supported');
+assert(markup.includes('id="kanaArea"') && markup.includes('data-page="kana"'), 'Basic kana learning page must be reachable from the main navigation');
 assert(/function appendStudyInterval\(startAt,endAt(?:,|\))/.test(timerJs) && timerJs.includes('function endTimer()'), 'Study-time accounting and manual timer controls must live in the timer service');
 assert(!appJs.includes('function appendStudyInterval(startAt,endAt)') && !appJs.includes('function endTimer()'), 'Application code must not duplicate extracted timer behavior');
 assert(backupJs.includes('function migrateBackupPayload(data)') && backupJs.includes('function mergeBackupState(current,incoming)'), 'Backup migration and merge policies must live in the extracted backup service');
