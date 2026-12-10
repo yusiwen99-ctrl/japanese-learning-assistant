@@ -64,6 +64,15 @@ async function visitSection(page, name) {
   // Let the existing page transition settle before measuring the rendered layout.
   await page.waitForTimeout(260);
 }
+async function assertSpeakerSvgButtons(page, selector, description) {
+  const result = await page.locator(selector).evaluateAll(nodes => ({
+    total: nodes.length,
+    missing: nodes.filter(node => !node.querySelector('svg.speaker-icon')).map(node => node.outerHTML.slice(0, 180))
+  }));
+  assert(result.total > 0, description + ': no playback controls were found');
+  assert(result.missing.length === 0, description + ': playback controls missing shared SVG speaker icon: ' + JSON.stringify(result.missing));
+}
+
 async function visitPracticeSection(page, name) {
   await page.waitForFunction(() => typeof window.go === 'function');
   await page.locator('.tabs button[data-page="practice"]').click();
@@ -199,9 +208,19 @@ async function visitPracticeSection(page, name) {
     await page.locator('#home [data-home-action="review"]').click();
     await page.locator('#review').waitFor({ state: 'visible' });
     await visitSection(page, 'home');
+    await page.locator('#home [data-home-action="review"]').focus();
+    await page.keyboard.press('Enter');
+    await page.locator('#review').waitFor({ state: 'visible' });
+    await visitSection(page, 'home');
     await page.locator('#home [data-home-action="course-records"]').click();
     await page.locator('#modal').waitFor({ state: 'visible' });
     assert(await page.locator('#modalTitle').innerText() === '课程练习记录', 'Home course-record shortcut did not open its records modal');
+    await page.locator('#modal button', { hasText: '关闭' }).click();
+    await page.locator('#modal').waitFor({ state: 'hidden' });
+    await page.locator('#home [data-home-action="course-records"]').focus();
+    await page.keyboard.press('Enter');
+    await page.locator('#modal').waitFor({ state: 'visible' });
+    assert(await page.locator('#modalTitle').innerText() === '课程练习记录', 'Home course-record shortcut failed on keyboard activation');
     await page.locator('#modal button', { hasText: '关闭' }).click();
     await page.locator('#modal').waitFor({ state: 'hidden' });
     await visitSection(page, 'progress');
@@ -211,6 +230,12 @@ async function visitPracticeSection(page, name) {
     await page.locator('#progress [data-action="course-records"]').click();
     await page.locator('#modal').waitFor({ state: 'visible' });
     assert(await page.locator('#modalTitle').innerText() === '课程练习记录', 'My-page course-record card did not open its records modal');
+    await page.locator('#modal button', { hasText: '关闭' }).click();
+    await page.locator('#modal').waitFor({ state: 'hidden' });
+    await page.locator('#progress [data-action="course-records"]').focus();
+    await page.keyboard.press('Enter');
+    await page.locator('#modal').waitFor({ state: 'visible' });
+    assert(await page.locator('#modalTitle').innerText() === '课程练习记录', 'My-page course-record shortcut failed on keyboard activation');
     await page.locator('#modal button', { hasText: '关闭' }).click();
     await page.locator('#modal').waitFor({ state: 'hidden' });
     await page.locator('.tabs button[data-page="kana"]').click();
@@ -229,6 +254,24 @@ async function visitPracticeSection(page, name) {
     assert(yoonLayout.nowrap, 'Yoon katakana/romaji labels must not wrap');
     assert(yoonLayout.labels[0] === 'キャ · kya' && yoonLayout.labels[1] === 'キュ · kyu',
       'Yoon cells must show katakana paired with romaji: ' + JSON.stringify(yoonLayout.labels));
+    await visitSection(page, 'industry');
+    await assertSpeakerSvgButtons(page, 'button[onclick*="speak("]', 'Food-industry playback buttons');
+    await visitSection(page, 'vocab');
+    await assertSpeakerSvgButtons(page, '#wordList .word button', 'Vocabulary playback buttons');
+    await visitPracticeSection(page, 'grammar');
+    await assertSpeakerSvgButtons(page, '#grammarList .lesson .row button', 'Grammar example playback buttons');
+    await page.evaluate(() => {
+      const synth = window.speechSynthesis;
+      if (!synth) return;
+      window.__kotonohaDeviceSpeechCalls = 0;
+      const original = synth.speak;
+      synth.speak = function () { window.__kotonohaDeviceSpeechCalls += 1; };
+      window.speak('unmapped smoke-test phrase');
+      synth.speak = original;
+    });
+    const deviceSpeechCalls = await page.evaluate(() => window.__kotonohaDeviceSpeechCalls || 0);
+    assert(deviceSpeechCalls === 0, 'Missing standard audio unexpectedly invoked device speech synthesis');
+
     const visibleText = await page.locator('body').innerText();
     for (const forbidden of ['标准音频素材待补', '该条标准音频尚未登记', '已使用设备语音兜底']) {
       assert(!visibleText.includes(forbidden), 'A legacy audio fallback/debug prompt is visible: ' + forbidden);
