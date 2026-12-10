@@ -51,6 +51,14 @@ async function visitSection(page, name) {
   // Let the existing page transition settle before measuring the rendered layout.
   await page.waitForTimeout(260);
 }
+async function visitPracticeSection(page, name) {
+  await page.locator('.tabs button[data-page="practice"]').click();
+  await page.locator('#listening').waitFor({ state: 'visible' });
+  await page.waitForTimeout(180);
+  await page.locator(`#listening .practice-switcher button[data-practice-page="${name}"]`).click();
+  await page.locator(`#${name}`).waitFor({ state: 'visible' });
+  await page.waitForTimeout(260);
+}
 
 (async () => {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -163,10 +171,34 @@ async function visitSection(page, name) {
     assert(reducedMotionErrors.length === 0, 'Reduced-motion browser runtime errors: ' + reducedMotionErrors.join(' | '));
     await reducedMotionContext.close();
 
-    for (const pageName of ['courses', 'kana', 'listening', 'shadowing', 'vocab', 'grammar', 'progress']) {
+    const bottomNavigation = await page.locator('.tabs button').evaluateAll(nodes => nodes.map(node => node.dataset.page));
+    assert(JSON.stringify(bottomNavigation) === JSON.stringify(['home', 'courses', 'kana', 'practice', 'progress']),
+      'Bottom navigation must contain exactly the five agreed destinations: ' + JSON.stringify(bottomNavigation));
+    for (const pageName of ['courses', 'kana', 'progress']) {
       await page.locator(`.tabs button[data-page="${pageName}"]`).click();
       await page.locator(`#${pageName}`).waitFor({ state: 'visible' });
     }
+    for (const practicePage of ['listening', 'shadowing', 'vocab', 'grammar', 'exam']) {
+      await visitPracticeSection(page, practicePage);
+    }
+    await visitSection(page, 'home');
+    await page.locator('#home [data-home-action="review"]').click();
+    await page.locator('#review').waitFor({ state: 'visible' });
+    await visitSection(page, 'home');
+    await page.locator('#home [data-home-action="course-records"]').click();
+    await page.locator('#modal').waitFor({ state: 'visible' });
+    assert(await page.locator('#modalTitle').innerText() === '课程练习记录', 'Home course-record shortcut did not open its records modal');
+    await page.locator('#modal button', { hasText: '关闭' }).click();
+    await page.locator('#modal').waitFor({ state: 'hidden' });
+    await visitSection(page, 'progress');
+    await page.locator('#progress [data-action="review"]').click();
+    await page.locator('#review').waitFor({ state: 'visible' });
+    await visitSection(page, 'progress');
+    await page.locator('#progress [data-action="course-records"]').click();
+    await page.locator('#modal').waitFor({ state: 'visible' });
+    assert(await page.locator('#modalTitle').innerText() === '课程练习记录', 'My-page course-record card did not open its records modal');
+    await page.locator('#modal button', { hasText: '关闭' }).click();
+    await page.locator('#modal').waitFor({ state: 'hidden' });
     await page.locator('.tabs button[data-page="kana"]').click();
     await page.locator('#kanaArea .kana-cell').first().waitFor({ state: 'visible' });
     assert(await page.locator('#kanaArea .kana-cell').count() === 104, 'Basic kana module did not render all 104 kana entries');
@@ -174,8 +206,9 @@ async function visitSection(page, name) {
     // Rapid navigation must settle on one page and never leave stale outgoing surfaces visible.
     await page.locator('.tabs button[data-page="home"]').click();
     await page.locator('.tabs button[data-page="courses"]').click();
-    await page.locator('.tabs button[data-page="vocab"]').click();
-    await page.locator('.tabs button[data-page="grammar"]').click();
+    await page.locator('.tabs button[data-page="practice"]').click();
+    await page.locator('#listening .practice-switcher button[data-practice-page="vocab"]').click();
+    await page.locator('#vocab .practice-switcher button[data-practice-page="grammar"]').click();
     await page.waitForTimeout(220);
     const settledPages = await page.locator('main section:not(.hide)').evaluateAll(nodes => nodes.map(node => node.id));
     assert(settledPages.length === 1 && settledPages[0] === 'grammar',
@@ -195,7 +228,7 @@ async function visitSection(page, name) {
     await page.locator('#modal button', { hasText: '关闭' }).click();
     await page.locator('#modal').waitFor({ state: 'hidden' });
 
-    await page.locator('.tabs button[data-page="vocab"]').click();
+    await visitSection(page, 'vocab');
     assert(await page.locator('#wordList .word').count() > 0, 'Vocabulary list did not render');
     await page.locator('#search').fill('日本語');
     assert(await page.locator('#wordList .word').count() > 0, 'Vocabulary search returned no matching entries');
@@ -216,7 +249,7 @@ async function visitSection(page, name) {
     assert(!unflippedCard.flipped && unflippedCard.frontHidden === 'false' && unflippedCard.backHidden === 'true',
       'Flashcard reverse flip did not restore the front face: ' + JSON.stringify(unflippedCard));
 
-    await page.locator('.tabs button[data-page="grammar"]').click();
+    await visitSection(page, 'grammar');
     assert(await page.locator('#grammarList .lesson').count() > 0, 'Grammar knowledge list did not render');
     await page.locator('#grammarSearch').fill('から');
     assert(await page.locator('#grammarList .lesson').count() > 0, 'Grammar search did not return the から entry');
@@ -347,7 +380,7 @@ async function visitSection(page, name) {
     assert(courseProgressText.includes('N5 7/7题（100%）') && courseProgressText.includes('N4 0/3题（0%）'),
       'New N5/N4 breakdown was not retained in course progress');
     await page.locator('.tabs button[data-page="courses"]').click();
-    await page.locator('.tabs button[data-page="listening"]').click();
+    await visitSection(page, 'listening');
     await page.locator('#listenArea button', { hasText: '开始听力练习' }).click();
     assert(await page.locator('#listenArea button').count() >= 2, 'Listening exercise did not render its answer choices');
     const listeningCheckpointBeforeReload = await page.evaluate(() => JSON.parse(localStorage.getItem('jpStudyApp_v1'))?.activePractice || null);
@@ -1034,7 +1067,7 @@ async function visitSection(page, name) {
     const writeFailurePage = await writeFailureContext.newPage();
     writeFailurePage.on('pageerror', error => pageErrors.push(error.message));
     await writeFailurePage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
-    await writeFailurePage.locator('.tabs button[data-page="vocab"]').click();
+    await visitSection(writeFailurePage, 'vocab');
     await writeFailurePage.locator('#flashcardKnown').click();
     const beforeWriteFailure = await writeFailurePage.evaluate(() => ({
       state: JSON.stringify(state),
@@ -1074,7 +1107,7 @@ async function visitSection(page, name) {
     const vocabPage = await vocabContext.newPage();
     vocabPage.on('pageerror', error => pageErrors.push(error.message));
     await vocabPage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
-    await vocabPage.locator('.tabs button[data-page="vocab"]').click();
+    await visitSection(vocabPage, 'vocab');
     const vocabBefore = await vocabPage.evaluate(async () => {
       const japanese = document.querySelector('#flashcardJapanese')?.textContent || '';
       const words = await fetch('./vocabulary.json').then(response => response.json());
@@ -1141,7 +1174,7 @@ async function visitSection(page, name) {
     const mediaPage = await mediaContext.newPage();
     mediaPage.on('pageerror', error => pageErrors.push(error.message));
     await mediaPage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
-    await mediaPage.locator('.tabs button[data-page="shadowing"]').click();
+    await visitSection(mediaPage, 'shadowing');
     await mediaPage.locator('#recordStart').click();
     await mediaPage.waitForFunction(() => document.querySelector('#recordStatus').textContent.startsWith('正在录音'));
     await mediaPage.locator('button', { hasText: '下一句' }).click();
@@ -1239,7 +1272,7 @@ async function visitSection(page, name) {
         'Corrupt local storage did not explain that original data is protected');
       assert(await corruptPage.evaluate(() => localStorage.getItem('jpStudyApp_v1')) === malformedRaw,
         'Startup replaced malformed local storage instead of preserving the original bytes');
-      await corruptPage.locator('.tabs button[data-page="vocab"]').click();
+      await visitSection(corruptPage, 'vocab');
       await corruptPage.locator('#flashcardKnown').click();
       assert(await corruptPage.evaluate(() => localStorage.getItem('jpStudyApp_v1')) === malformedRaw,
         'A normal learner interaction overwrote malformed local storage after startup');
@@ -1319,7 +1352,7 @@ async function visitSection(page, name) {
     await readFailurePage.locator('#storageNotice').waitFor({ state: 'visible' });
     assert((await readFailurePage.locator('#storageNotice').innerText()).includes('无法正常读取'),
       'A denied storage read did not show the protected-data recovery notice');
-    await readFailurePage.locator('.tabs button[data-page="vocab"]').click();
+    await visitSection(readFailurePage, 'vocab');
     await readFailurePage.locator('#flashcardKnown').click();
     assert(await readFailurePage.evaluate(() => window.__storageWriteAttempts) === 0,
       'A denied initial storage read was followed by an automatic write');
@@ -1349,7 +1382,7 @@ async function visitSection(page, name) {
     const writeFailureErrors = [];
     storageSetDeniedPage.on('pageerror', error => writeFailureErrors.push(error.message));
     await storageSetDeniedPage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
-    await storageSetDeniedPage.locator('.tabs button[data-page="vocab"]').click();
+    await visitSection(storageSetDeniedPage, 'vocab');
     await storageSetDeniedPage.locator('#flashcardKnown').click();
     await storageSetDeniedPage.locator('#storageNotice').waitFor({ state: 'visible' });
     assert((await storageSetDeniedPage.locator('#storageNotice').innerText()).includes('学习记录保存失败'),
@@ -1569,7 +1602,7 @@ async function visitSection(page, name) {
     await touchPage.locator('#modal').waitFor({ state: 'visible' });
     await touchPage.locator('#modal button', { hasText: '关闭' }).tap();
     await touchPage.locator('#modal').waitFor({ state: 'hidden' });
-    await touchPage.locator('.tabs button[data-page="vocab"]').tap();
+    await visitSection(touchPage, 'vocab');
     await touchPage.locator('#flashcardFlip').tap();
     await touchPage.waitForFunction(() => document.querySelector('#flashcardInner').classList.contains('is-flipped'));
     await touchPage.locator('#flashcardNext').tap();
