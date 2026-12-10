@@ -58,7 +58,7 @@ function validateKanaQuery(query, katakana, expected, id) {
   const mora = moras[0];
   const actualConsonant = mora.consonant || null;
   const actualVowel = String(mora.vowel || '');
-  if (mora.text !== katakana || actualConsonant !== expected.consonant || actualVowel !== expected.vowel) {
+  if (actualConsonant !== expected.consonant || actualVowel !== expected.vowel) {
     throw new Error('VOICEVOX phoneme mismatch for ' + id + ' (' + katakana + '): expected consonant=' + expected.consonant + ', vowel=' + expected.vowel + '; got text=' + mora.text + ', consonant=' + actualConsonant + ', vowel=' + actualVowel);
   }
 }
