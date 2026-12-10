@@ -287,15 +287,14 @@ async function visitPracticeSection(page, name) {
     assert(await page.locator('#modal .home-category-option .menu-icon').count() === 7, 'Each category card must have a clear icon');
     assert(await page.locator('#modal .home-category-option[data-category-page="shortReading"] svg[aria-label="東京タワー"]').count() === 1, 'Short-reading category must use its custom Tokyo Tower SVG icon');
     assert(await page.locator('#modal .menu-modal, #modal.menu-modal').count() === 1, 'Category menu must use the clean header style');
+    assert(await page.locator('#modal .home-category-option strong').first().evaluate(node => getComputedStyle(node).fontSize) === '20px', 'Category menu titles must use 20px bold typography');
     await page.locator('#modal .home-category-option[data-category-page="shortReading"]').click();
     await page.locator('#shortReading').waitFor({state:'visible'});
     assert((await page.locator('#shortReading').innerText()).includes('日本語の短文読解'), 'Short-reading page did not open');
     assert((await page.locator('#shortReading').innerText()).includes('JR東京駅・車内アナウンス'), 'Short-reading page must reserve the JR Tokyo Station announcement module');
     assert((await page.locator('#shortReading').innerText()).includes('職場での会話'), 'Short-reading page must reserve workplace dialogue modules');
-    await visitSection(page, 'home');
-    assert(await page.locator('#modal .home-category-option strong').first().evaluate(node => getComputedStyle(node).fontSize) === '20px', 'Category menu titles must use 20px bold typography');
-    await page.locator('#modal button', { hasText: '关闭' }).click();
     await page.locator('#modal').waitFor({ state: 'hidden' });
+    await visitSection(page, 'home');
     await visitSection(page, 'courses');
     assert(await page.locator('#n5LessonList .lesson').count() === 25, 'N5 section must retain all 25 configured N5 lessons');
     assert(await page.locator('#n5LessonList').isVisible(), 'N5 section should be expanded by default');
