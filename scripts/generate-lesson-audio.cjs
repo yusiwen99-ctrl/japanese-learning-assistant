@@ -149,6 +149,8 @@ function makeKanaMp3(wav, output, clipWindow) {
 }
 async function main() {
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'audio-manifest.json'), 'utf8'));
+  const manifestEntryCount = Object.keys(manifest.entries || {}).length;
+  if (process.env.GENERATE_MISSING_ONLY === '1' && manifestEntryCount !== 389) throw new Error('Full-site manifest must contain exactly 389 entries; found ' + manifestEntryCount);
   const requestedIds = String(process.env.TARGET_AUDIO_IDS || '').split(',').map(x => x.trim()).filter(Boolean);
   const requestedSet = new Set(requestedIds);
   if (requestedSet.size !== requestedIds.length) throw new Error('TARGET_AUDIO_IDS contains duplicate IDs');
@@ -178,6 +180,8 @@ async function main() {
     if (missingOnly && entry.lesson === '基础假名') throw new Error('Frozen kana audio cannot be regenerated: ' + id);
     const output = path.join(ROOT, entry.src);
     fs.mkdirSync(path.dirname(output), { recursive: true });
+    // In full-site missing-only mode, existence alone is authoritative: never touch an existing MP3, regardless of size.
+    if (missingOnly && fs.existsSync(output)) { skipped++; console.log('SKIP EXISTING (frozen): ' + id + ' -> ' + entry.src); continue; }
     if (fs.existsSync(output) && fs.statSync(output).size > 1000 && process.env.FORCE_AUDIO !== '1' && !forceIds.has(id)) { skipped++; continue; }
     const isKana = entry.lesson === '基础假名';
     const rawSource = String(entry.reading || entry.text || '').trim();
