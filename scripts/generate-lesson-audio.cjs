@@ -28,6 +28,13 @@ function resolveStyle(speakers, preferred) {
   if (!style) throw new Error('No style for ' + candidate.name);
   return { name: candidate.name, id: style.id };
 }
+function resolveStyleId(speakers, preferredId, fallbackId) {
+  const styles = speakers.flatMap(speaker => (speaker.styles || []).map(style => ({ name: speaker.name, id: style.id, style: style.name })));
+  const preferred = styles.find(style => Number(style.id) === preferredId);
+  const selected = preferred || styles.find(style => Number(style.id) === fallbackId);
+  if (!selected) throw new Error('VOICEVOX style IDs unavailable: ' + preferredId + ' or fallback ' + fallbackId);
+  return selected;
+}
 function toKatakana(value) {
   return String(value).replace(/[\u3041-\u3096]/g, char => String.fromCharCode(char.charCodeAt(0) + 0x60));
 }
@@ -37,10 +44,11 @@ async function synthesize(text, speakerId, output, isKana = false) {
   qurl.searchParams.set('speaker', String(speakerId));
   const query = await json(qurl, { method: 'POST' });
   if (isKana) {
-    query.speedScale = 0.95;
-    query.intonationScale = 0.7;
-    query.prePhonemeLength = 0.15;
-    query.postPhonemeLength = 0.15;
+    query.speedScale = 0.90;
+    query.pitchScale = -0.02;
+    query.intonationScale = 1.05;
+    query.prePhonemeLength = 0.08;
+    query.postPhonemeLength = 0.22;
     query.outputSamplingRate = 44100;
   }
   const surl = new URL('/synthesis', ENGINE);
@@ -49,11 +57,30 @@ async function synthesize(text, speakerId, output, isKana = false) {
   if (!response.ok) throw new Error('Synthesis failed: ' + (await response.text()).slice(0, 500));
   fs.writeFileSync(output, Buffer.from(await response.arrayBuffer()));
 }
+function kanaOutputFilter(wavs) {
+  const peakValues = wavs.map(file => {
+    const measured = run('ffmpeg', ['-hide_banner','-nostats','-i',file,'-af','volumedetect','-f','null','-']);
+    const match = (measured.stderr || '').match(/max_volume:\\s*(-?\\d+(?:\\.\\d+)?)\\s*dB/);
+    if (!match) throw new Error('Could not measure kana source peak: ' + file);
+    return Number(match[1]);
+  });
+  const peakDb = Math.max(...peakValues);
+  const gainDb = Number.isFinite(peakDb) ? -12 - peakDb : 0;
+  const durations = wavs.map(file => {
+    const measured = spawnSync('ffprobe', ['-v','error','-show_entries','format=duration','-of','default=noprint_wrappers=1:nokey=1',file], { cwd: ROOT, encoding: 'utf8' });
+    if (measured.status !== 0) throw new Error('ffprobe duration failed: ' + file);
+    return Number(measured.stdout.trim());
+  });
+  const totalDuration = durations.reduce((sum, value) => sum + value, 0) + Math.max(0, wavs.length - 1) * 0.28 + 0.10;
+  const fadeStart = Math.max(0, totalDuration - 0.03);
+  console.log('Kana peak target=-12dBFS source_peak=' + peakDb.toFixed(2) + 'dBFS gain=' + gainDb.toFixed(2) + 'dB');
+  return 'aresample=44100,aformat=sample_rates=44100:channel_layouts=mono,lowpass=f=7500,volume=' + gainDb.toFixed(2) + 'dB,adelay=50:all=1,apad=pad_dur=0.05,afade=t=out:st=' + fadeStart.toFixed(3) + ':d=0.03';
+}
 function makeMp3(wavs, output, isKana = false) {
   const args = ['-y'];
   wavs.forEach(file => args.push('-i', file));
   const outputFilter = isKana
-    ? 'aresample=44100,aformat=sample_rates=44100:channel_layouts=mono,volume=0.9,adelay=50:all=1,apad=pad_dur=0.05'
+    ? kanaOutputFilter(wavs)
     : 'aresample=44100,aformat=sample_rates=44100:channel_layouts=mono,adelay=50:all=1,apad=pad_dur=0.05,loudnorm=I=-20:TP=-2:LRA=7,alimiter=limit=0.89:level=false:attack=5:release=50';
   if (wavs.length === 1) {
     args.push('-af', outputFilter, '-map_metadata', '-1', '-vn', '-codec:a', 'libmp3lame', '-b:a', '128k', '-ar', '44100', '-ac', '1', output);
@@ -76,15 +103,22 @@ function makeMp3(wavs, output, isKana = false) {
 }
 async function main() {
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'audio-manifest.json'), 'utf8'));
-  const selected = Object.entries(manifest.entries || {}).filter(([, e]) => TARGET.has(e.lesson));
+  const requestedIds = String(process.env.TARGET_AUDIO_IDS || '').split(',').map(x => x.trim()).filter(Boolean);
+  const requestedSet = new Set(requestedIds);
+  if (requestedSet.size !== requestedIds.length) throw new Error('TARGET_AUDIO_IDS contains duplicate IDs');
+  const selected = Object.entries(manifest.entries || {}).filter(([id, e]) => TARGET.has(e.lesson) && (!requestedIds.length || requestedSet.has(id)));
   const expectedCounts = {'第8课':24,'第9课':41,'第10课':31,'基础假名':104};
-  const expectedCount = [...TARGET].reduce((sum, lesson) => sum + (expectedCounts[lesson] || 0), 0);
+  const expectedCount = requestedIds.length || [...TARGET].reduce((sum, lesson) => sum + (expectedCounts[lesson] || 0), 0);
   if (!expectedCount || selected.length !== expectedCount) throw new Error('Expected ' + expectedCount + ' selected entries, found ' + selected.length);
+  if (requestedIds.length && selected.some(([id, entry]) => !id.startsWith('kana_') || entry.lesson !== '基础假名')) throw new Error('TARGET_AUDIO_IDS may select only foundation kana entries');
+  if (requestedIds.length && selected.length !== requestedSet.size) throw new Error('One or more TARGET_AUDIO_IDS were not found in the target lesson');
   fs.mkdirSync(TMP, { recursive: true });
   const speakers = await json(new URL('/speakers', ENGINE));
   const primary = resolveStyle(speakers, PRIMARY_NAME);
   const secondary = resolveStyle(speakers, SECONDARY_NAME);
-  console.log('VOICEVOX primary=' + primary.name + ' (' + primary.id + '), secondary=' + secondary.name + ' (' + secondary.id + ')');
+  const kanaPrimary = resolveStyleId(speakers, Number(process.env.VOICEVOX_PRIMARY_ID || 16), Number(process.env.VOICEVOX_FALLBACK_ID || 2));
+  console.log('VOICEVOX lesson primary=' + primary.name + ' (' + primary.id + '), secondary=' + secondary.name + ' (' + secondary.id + ')');
+  console.log('VOICEVOX kana voice=' + kanaPrimary.name + ' ' + kanaPrimary.style + ' (' + kanaPrimary.id + ')');
   const forceIds = new Set(String(process.env.FORCE_AUDIO_IDS || '').split(',').map(x => x.trim()).filter(Boolean));
   let generated = 0, skipped = 0;
   for (const [id, entry] of selected) {
@@ -105,7 +139,7 @@ async function main() {
     const wavs = [];
     for (let i = 0; i < segments.length; i++) {
       const wav = path.join(TMP, id + '-' + i + '.wav');
-      await synthesize(segments[i], dialogue && i % 2 === 1 ? secondary.id : primary.id, wav, isKana);
+      await synthesize(segments[i], isKana ? kanaPrimary.id : (dialogue && i % 2 === 1 ? secondary.id : primary.id), wav, isKana);
       wavs.push(wav);
     }
     makeMp3(wavs, output, isKana);
