@@ -8,12 +8,15 @@ on:
       - 'audio-manifest.json'
       - 'scripts/generate-lesson-audio.cjs'
       - '.github/workflows/generate-reading-audio.yml'
+  pull_request:
+    branches:
+      - main
 
 permissions:
   contents: write
 
 concurrency:
-  group: kotonoha-reading-audio-${{ github.ref }}
+  group: kotonoha-reading-audio-${{ github.head_ref || github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -29,7 +32,7 @@ jobs:
       - name: Check out development branch
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref }}
+          ref: ${{ github.head_ref || github.ref }}
           fetch-depth: 0
 
       - name: Set up Node.js
@@ -86,4 +89,4 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+users.noreply.github.com'
           git commit -m 'audio(reading): add five JR Tokyo VOICEVOX tracks'
-          git push origin HEAD:$GITHUB_REF_NAME
+          git push origin HEAD:${{ github.head_ref || github.ref_name }}
