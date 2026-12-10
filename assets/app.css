@@ -557,3 +557,19 @@ button:active:not(:disabled),[role="button"]:active,.tile:active,.lesson:active{
 .short-reading-topic b{display:block;font-size:14px;color:#263129;}
 .short-reading-topic small{display:block;margin-top:3px;color:#778077;font-size:11px;}
 .short-reading-topic em{font-style:normal;color:#B98270;font-size:10px;font-weight:700;white-space:nowrap;}
+
+/* Phase 3.1 home card restoration, reading typography and floating glass navigation. */
+#home .home-brand-card{min-height:128px}
+#home .home-card-eyebrow{display:block;font-size:12px;letter-spacing:1.45px;color:#596D5C;font-weight:800;line-height:1.35}
+#home .home-main-card>.btn{white-space:nowrap;flex-shrink:0;min-width:108px;min-height:42px;display:inline-flex;align-items:center;justify-content:center;padding:10px 14px}
+#home .home-resume-card .btn{min-width:108px}
+#home .home-vocab-card{background:linear-gradient(120deg,#FFFEFB,#F1F3EC);border-color:#DCE4D8}
+#home .home-industry-card .btn{min-width:108px}
+.home-category-option .menu-icon--tokyo-tower svg{width:32px;height:32px;display:block}
+.home-category-option .menu-icon--tokyo-tower{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center}
+.app{padding-bottom:100px}
+.tabs{left:16px;right:16px;bottom:calc(10px + env(safe-area-inset-bottom));border:1px solid rgba(255,255,255,.78);border-radius:999px;background:rgba(255,255,255,.58);padding:8px 8px;min-height:64px;align-items:center;box-shadow:0 10px 30px rgba(31,41,34,.12),inset 0 1px 0 rgba(255,255,255,.92);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%)}
+.tabs button{flex:1 1 0;min-width:0;padding:5px 2px;font-size:12px;white-space:nowrap}
+.tabs span{display:block;height:22px;font-size:20px;margin-bottom:2px}
+.tabs span svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:420px){#home .home-main-card{gap:10px;padding:18px 16px}#home .home-main-card>.btn{min-width:108px;padding:9px 10px;font-size:14px}}
