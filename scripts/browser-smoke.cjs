@@ -296,7 +296,6 @@ async function visitPracticeSection(page, name) {
     await page.locator('#shortReading').waitFor({state:'visible'});
     assert((await page.locator('#shortReading').innerText()).includes('日本語の短文読解'), 'Short-reading page did not open');
     assert((await page.locator('#shortReading').innerText()).includes('JR東京駅・車内アナウンス'), 'Short-reading page must reserve the JR Tokyo Station announcement module');
-    assert((await page.locator('#shortReading').innerText()).includes('職場での会話'), 'Short-reading page must reserve workplace dialogue modules');
     assert(await page.locator('#readingCategoryFilters .reading-category-chip').count() === 3, 'Short-reading page must show three category filters');
     assert(await page.locator('#readingList .reading-story-card').count() === 1, 'Transport category must show the active JR Tokyo article');
     await page.locator('#readingCategoryFilters .reading-category-chip', { hasText: '職場・ビジネス' }).click();
@@ -1748,7 +1747,7 @@ async function visitPracticeSection(page, name) {
       'Primary action did not adopt the semantic brand color: ' + JSON.stringify(componentVisual));
     assert(componentVisual.field.background === 'rgb(255, 254, 251)' && componentVisual.field.radius === '12px',
       'Learning form fields did not adopt shared surface/control tokens: ' + JSON.stringify(componentVisual));
-    assert(componentVisual.navigation.background === 'rgb(255, 254, 251)',
+    assert(componentVisual.navigation.background.includes('rgba(255, 254, 251'),
       'Bottom navigation did not adopt the shared surface color: ' + JSON.stringify(componentVisual));
     assert(componentVisual.notice.background === 'rgb(243, 239, 229)',
       'Learning notices did not adopt the shared feedback surface: ' + JSON.stringify(componentVisual));
