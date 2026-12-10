@@ -131,7 +131,7 @@ function makeMp3(wavs, output, isKana = false) {
   }
   run('ffmpeg', args);
 }
-async function makeKanaMp3(wav, output, clipWindow) {
+function makeKanaMp3(wav, output, clipWindow) {
   const trimStart = Math.max(0, clipWindow.startSec - 0.03);
   const trimEnd = clipWindow.startSec + clipWindow.durSec;
   const clipDuration = trimEnd - trimStart;
@@ -150,7 +150,7 @@ async function makeKanaMp3(wav, output, clipWindow) {
   run('ffmpeg', ['-y','-i',wav,'-af',base + ',volume=' + gainDb.toFixed(2) + 'dB',
     '-map_metadata','-1','-vn','-codec:a','libmp3lame','-b:a','128k','-ar','44100','-ac','1',output]);
 }
-function main() {
+async function main() {
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'audio-manifest.json'), 'utf8'));
   const requestedIds = String(process.env.TARGET_AUDIO_IDS || '').split(',').map(x => x.trim()).filter(Boolean);
   const requestedSet = new Set(requestedIds);
