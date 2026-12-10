@@ -80,6 +80,8 @@ jobs:
         run: node scripts/generate-lesson-audio.cjs
 
       - name: Run full-site audio integrity and playback smoke test
+        env:
+          REQUIRE_READING_AUDIO: '1'
         run: node scripts/audio-smoke.cjs
 
       - name: Validate generated audio assets
