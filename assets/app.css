@@ -573,3 +573,34 @@ button:active:not(:disabled),[role="button"]:active,.tile:active,.lesson:active{
 .tabs span{display:block;height:22px;font-size:20px;margin-bottom:2px}
 .tabs span svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:420px){#home .home-main-card{gap:10px;padding:18px 16px}#home .home-main-card>.btn{min-width:108px;padding:9px 10px;font-size:14px}}
+
+/* Step 1 — progression and grammar logic dictionary */
+.course-stage-overview{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 18px}
+.course-stage-pill{display:inline-flex;align-items:center;padding:8px 11px;border-radius:999px;background:#FFFEFB;border:1px solid #E4E0D7;color:#687267;font-size:11px;white-space:nowrap}
+.course-stage-pill.is-live{background:#E8EDE6;border-color:#D7E0D3;color:#526A57;font-weight:700}
+.course-stage-pill.is-next{background:#F5F3EC;color:#70776D}
+.course-stage-pill.is-future{background:#F0EEE8;color:#96968D}
+.course-level-advanced{background:linear-gradient(145deg,#FFFEFB,#F7F5EF)}
+.course-level-advanced .course-level-status{max-width:132px;white-space:normal;text-align:right;line-height:1.4}
+.grammar-dictionary-launch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 14px}
+.grammar-dictionary-launch .sub{margin:5px 0 0}
+.grammar-dictionary-panel{margin:12px 0 18px;min-width:0}
+.grammar-dictionary-head{display:grid;gap:10px}
+.grammar-dictionary-head .sub{margin:5px 0 0}
+.grammar-dictionary-tabs{display:flex;gap:7px;overflow-x:auto;padding:3px 0 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.grammar-dictionary-tabs::-webkit-scrollbar{display:none}
+.grammar-dictionary-tab{flex:0 0 auto;border:1px solid #E1DED5;border-radius:999px;background:#FFFEFB;color:#687267;padding:9px 13px;font-size:12px;min-height:40px}
+.grammar-dictionary-tab.is-active{background:#E8EDE6;border-color:#C8D4C5;color:#526A57;font-weight:700}
+.grammar-dictionary-cards{display:grid;gap:10px;margin-top:12px}
+.grammar-logic-card{background:#FFFEFB;border:1px solid #E4E0D7;border-radius:17px;padding:14px;box-shadow:0 5px 18px #343B3607;min-width:0}
+.grammar-logic-card summary{display:grid;gap:6px;cursor:pointer;list-style:none}
+.grammar-logic-card summary::-webkit-details-marker{display:none}
+.grammar-logic-card summary:after{content:"＋";justify-self:end;color:#82917D;font-size:16px;margin-top:-22px}
+.grammar-logic-card[open] summary:after{content:"－"}
+.grammar-logic-card summary b{font-size:14px;color:#3D463F;padding-right:25px}
+.grammar-logic-role{font-size:12px;color:#6C776B;line-height:1.55}
+.grammar-logic-body{padding-top:10px;min-width:0}
+.grammar-logic-body p{font-size:13px;line-height:1.75;overflow-wrap:anywhere}
+.grammar-logic-example{padding:12px;border-radius:13px;background:#F0F3ED;color:#435448;font-family:var(--font-japanese);font-weight:650}
+.grammar-logic-compare{padding:11px;border-radius:12px;background:#F7F3EC;color:#756C5B}
+@media(max-width:420px){.grammar-dictionary-launch{align-items:flex-start;flex-direction:column}.grammar-dictionary-launch .btn{width:100%}.course-stage-pill{font-size:10px;padding:7px 9px}}
