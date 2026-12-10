@@ -63,9 +63,14 @@ async function main() {
   const allowedAudioPath = src => {
     if (typeof src !== 'string' || !src.startsWith('audio/') || !src.endsWith('.mp3') || src.includes('..')) return false;
     const folder = src.split('/')[1];
-    return /^lesson(0[1-9]|10)$/.test(folder) || ['listening', 'verbs', 'kana'].includes(folder);
+    return /^lesson(0[1-9]|10)$/.test(folder) || ['listening', 'verbs', 'kana', 'industry'].includes(folder);
   };
   assert(expected.every(allowedAudioPath), 'Manifest contains an invalid full-site audio path');
+  const industryEntries = entries.filter(([, entry]) => entry && entry.lesson === '食品製造業');
+  assert(industryEntries.length === 50, 'Expected exactly 50 food-manufacturing audio manifest entries');
+  assert(industryEntries.every(([id, entry]) => /^v(?:16[1-9]|1[7-9][0-9]|20[0-9]|210)$/.test(id) && entry.src === 'audio/industry/word_' + id + '.mp3'),
+    'Food-manufacturing audio IDs and paths must match one-to-one');
+
   assert(new Set(expected).size === 439, 'Expected 439 unique audio src paths across the full manifest');
   const shippedExpected = expected;
   for (const src of shippedExpected) {
