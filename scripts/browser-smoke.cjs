@@ -260,15 +260,17 @@ async function visitSection(page, name) {
     await lessonTenCard.click();
     await page.locator('#modal').waitFor({ state: 'visible' });
     const lessonTenModalText = await page.locator('#modalContent').innerText();
-    assert(lessonTenModalText.includes('第10课') && lessonTenModalText.includes('て形请求与动作连接'),
-      'Newly unlocked N5 lesson 10 did not open its lesson content: ' + lessonTenModalText.slice(0, 350));
-    assert(await page.locator('#modalContent #foundationPractice button').count() === 1, 'Unlocked lesson 10 practice start button was not rendered');
-    await page.locator('#modalContent #foundationPractice button').click();
-    for (let i = 0; i < 3; i++) {
-      const answer = await page.evaluate(() => FOUNDATION_LESSONS['n5-l10'].questions[window.__KOTONOHA_TEST__.foundationIndex][2]);
-      await page.locator('#foundationChoices button').nth(answer).click();
-      await page.locator('#foundationFeedback button').click();
+    assert(lessonTenModalText.includes('第10课') && lessonTenModalText.includes('数量词') && lessonTenModalText.includes('一つ'),
+      'Newly unlocked N5 lesson 10 did not open its quantity-counter lesson content: ' + lessonTenModalText.slice(0, 350));
+    assert(await page.locator('#modalContent #countPractice button').count() === 1, 'Unlocked lesson 10 quantity practice start button was not rendered');
+    await page.locator('#modalContent #countPractice button').click();
+    for (let i = 0; i < 15; i++) {
+      const answer = await page.evaluate(() => COUNT_QUESTIONS[countIndex].a);
+      await page.locator('#countChoices button').nth(answer).click();
+      await page.locator('#countFeedback button').click();
     }
+    assert((await page.locator('#countPractice').innerText()).includes('第10课练习完成'),
+      'N5 lesson 10 quantity practice did not complete after all 15 questions');
     const lessonTenProgress = await page.evaluate(() => JSON.parse(localStorage.getItem('jpStudyApp_v1')).lessonStatus);
     assert(lessonTenProgress['n5-l10'] === 'completed' && lessonTenProgress['n5-l11'] === 'in_progress',
       'Completing N5 lesson 10 did not unlock lesson 11');
