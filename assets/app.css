@@ -470,8 +470,7 @@ button,[role="button"],.tile,.lesson{transition:transform .12s ease,opacity .12s
 button:active:not(:disabled),[role="button"]:active,.tile:active,.lesson:active{transform:scale(.985);opacity:.94}
 @media(max-width:420px){#home .home-main-card{min-height:104px;padding:18px 17px}.home-card-copy b{font-size:19px}.course-level-trigger{min-height:96px;padding:18px}.course-level-content{padding:0 11px 10px}}
 @media(prefers-reduced-motion:reduce){button,[role="button"],.tile,.lesson{transition:none}}
-/* Global type scale also improves kana legibility without changing its markup or logic. */
-.kana-cell .kana-main{font-size:26px;font-weight:700}
+/* The global readability scale also raises the existing kana reading label without changing its markup or logic. */
 .kana-cell .kana-meta{font-size:14px;font-weight:600;line-height:1.45}
 
 /* Bring small brand metadata up to the same accessible minimum size. */
