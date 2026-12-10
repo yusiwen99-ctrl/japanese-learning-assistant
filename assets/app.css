@@ -478,3 +478,7 @@ button:active:not(:disabled),[role="button"]:active,.tile:active,.lesson:active{
 
 /* Japanese example sentences and question prompts use the larger learning type scale. */
 .lesson b,.detail b{font-size:20px;font-weight:700;line-height:1.6;color:#111827}
+
+/* Raise legacy helper-label selectors whose specificity would otherwise retain 10–13px text. */
+.hero p,.tile .sub,.detailgrid div,.mode-badge,.audio-speed-controls,.practice-vocab-tag{font-size:15px;font-weight:500;line-height:1.6}
+.stat small,.kana-cell small,.kana-grid--yoon .kana-cell .kana-meta,.practice-switcher button,.practice-vocab-tags>small{font-size:14px;font-weight:600;line-height:1.5}
