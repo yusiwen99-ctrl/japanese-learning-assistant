@@ -77,7 +77,7 @@
 
 1. 项目负责人侧尚未交付标准MP3/OGG文件；当前只有播放器、清单和文件路径映射，尚未进行真实音频播放验收。
 2. 尚未在真实Google Chrome桌面与移动端设备完成浏览器实测；本报告的播放验证为模拟环境测试，不替代真机验收。
-3. 已创建 Draft PR #3（https://github.com/yusiwen99-ctrl/japanese-learning-assistant/pull/3），未合并。GitHub 当前返回 mergeable=false；分支比较为 ahead 43 / behind 1，尚未执行同步或合并操作，需先核对与main的分叉原因。GitHub Actions当前没有返回该PR的workflow运行记录。
+3. 已创建 Draft PR #3（https://github.com/yusiwen99-ctrl/japanese-learning-assistant/pull/3），未合并。GitHub 当前返回 mergeable=false；分支比较为 ahead 47 / behind 1，尚未执行同步或合并操作，需先核对与main的分叉原因。GitHub Actions当前没有返回该PR的workflow运行记录。
 4. 第1～9课逐课双人对话文本当前没有完整来源，本轮未擅自编写。
 5. 第8～9课补充听力材料已列出，但仍需逐题核对题干、选项、答案与解析。
 6. 第14课准确主题待负责人批准记录恢复后补齐；不以猜测替代。
