@@ -16,6 +16,7 @@ const markup = fs.readFileSync('index.html', 'utf8');
 const appJs = fs.readFileSync('assets/app.js', 'utf8');
 const audioJs = fs.readFileSync('assets/audio.js', 'utf8');
 const bootJs = fs.readFileSync('assets/boot.js', 'utf8');
+const kanaJs = fs.readFileSync('assets/kana.js', 'utf8');
 const audioManifest = JSON.parse(fs.readFileSync('audio-manifest.json', 'utf8'));
 const storageJs = fs.readFileSync('assets/storage.js', 'utf8');
 const backupJs = fs.readFileSync('assets/backup.js', 'utf8');
@@ -23,6 +24,19 @@ const progressJs = fs.readFileSync('assets/progress.js', 'utf8');
 const timerJs = fs.readFileSync('assets/timer.js', 'utf8');
 const appCss = fs.readFileSync('assets/app.css', 'utf8');
 const html = markup + '\n' + storageJs + '\n' + backupJs + '\n' + progressJs + '\n' + timerJs + '\n' + audioJs + '\n' + bootJs + '\n' + appJs + '\n' + appCss;
+
+const primaryNav = markup.match(/<nav class="tabs"[\\s\\S]*?<\\/nav>/);
+assert(primaryNav, 'Primary five-key navigation is missing');
+const primaryNavPages = [...primaryNav[0].matchAll(/data-page="([^"]+)"/g)].map(match => match[1]);
+assert(JSON.stringify(primaryNavPages) === JSON.stringify(['home', 'courses', 'kana', 'practice', 'progress']), 'Primary navigation must expose exactly five agreed destinations');
+const runtimeSources = [markup, appJs, audioJs, bootJs, kanaJs, progressJs, appCss];
+const hiddenAudioPrompt = /\\u6807\\u51c6\\u97f3\\u9891\\u7d20\\u6750\\u5f85\\u8865|\\u8be5\\u6761\\u6807\\u51c6\\u97f3\\u9891\\u5c1a\\u672a\\u767b\\u8bb0|\\u5df2\\u4f7f\\u7528\\u8bbe\\u5907\\u8bed\\u97f3\\u515c\\u5e95|\\u8be5\\u52a8\\u8bcd\\u8f9e\\u4e66\\u5f62\\u97f3\\u9891\\u5c1a\\u672a\\u767b\\u8bb0/;
+assert(runtimeSources.every(source => !hiddenAudioPrompt.test(source)), 'A legacy audio fallback diagnostic is still present in a runtime source');
+assert(!/[\\uD83D\\uDD0A]/u.test(markup + appJs), 'A legacy speaker emoji remains in a rendered source');
+assert((markup + appJs).includes('class="speaker-icon"'), 'Unified SVG speaker controls are missing');
+assert(markup.includes('data-home-action="review"') && markup.includes('data-home-action="course-records"'), 'Home review/course-record shortcuts are missing');
+assert(appJs.includes('function openCoursePracticeRecords('), 'Course practice records modal handler is missing');
+
 
 assert(!/\sstyle\s*=/.test(markup), 'Static page markup must use shared CSS classes instead of inline presentation styles');
 
