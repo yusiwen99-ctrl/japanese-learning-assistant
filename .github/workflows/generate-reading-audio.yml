@@ -99,6 +99,11 @@ jobs:
         run: |
           git add audio/reading
           count="$(git diff --cached --name-only | awk 'END {print NR}')"
+          if [ "$count" -eq 0 ]; then
+            test "$(find audio/reading -maxdepth 1 -type f -name '*.mp3' | wc -l | tr -d ' ')" = "5"
+            echo "All five reading tracks are already committed."
+            exit 0
+          fi
           test "$count" = "5"
           git diff --cached --quiet -- assets/timer.js assets/storage.js assets/backup.js
           git config user.name 'github-actions[bot]'
