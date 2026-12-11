@@ -1742,6 +1742,7 @@ async function visitPracticeSection(page, name) {
       assert(focusedInput.height >= 40 && focusedInput.bottom <= 844,
         `Vocabulary search field is not comfortably visible at ${width}px: ${JSON.stringify(focusedInput)}`);
       await visitSection(page, 'courses');
+      if (!(await page.locator('#n5LessonList').isVisible())) await page.locator('#n5LevelTrigger').click();
       await page.locator('#lessonList .lesson').first().click();
       await page.locator('#modal').waitFor({ state: 'visible' });
       const modalMetrics = await page.locator('#modal>.card').evaluate(node => ({
