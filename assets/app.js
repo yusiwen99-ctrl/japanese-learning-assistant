@@ -676,26 +676,26 @@ function setListeningRate(rate){listenRate=rate===0.8?0.8:1;if(window.KotonohaAu
 
 // accent is the Tokyo pitch-accent nucleus for accentWord; cross-checked against Kanjium-derived dictionary entries.
 const SHADOW_LINES=[
-{jp:'毎日、日本語を勉強します。',kana:'まいにち、にほんごをべんきょうします。',accent:1,accentWord:'毎日',zh:'我每天学习日语。'},
-{jp:'日本語は難しいですが、おもしろいです。',kana:'にほんごはむずかしいですが、おもしろいです。',accent:0,accentWord:'日本語',zh:'日语虽然难，但是很有趣。'},
-{jp:'将来、日本で働きたいです。',kana:'しょうらい、にほんではたらきたいです。',accent:1,accentWord:'将来',zh:'将来我想在日本工作。'},
-{jp:'おはようございます。今日もよろしくお願いします。',kana:'おはようございます。きょうもよろしくおねがいします。',accent:1,accentWord:'今日',zh:'早上好。今天也请多关照。'},
-{jp:'お疲れさまです。先に失礼します。',kana:'おつかれさまです。さきにしつれいします。',accent:2,accentWord:'失礼',zh:'辛苦了。我先告辞了。'},
-{jp:'確認していただき、ありがとうございます。',kana:'かくにんしていただき、ありがとうございます。',accent:0,accentWord:'確認',zh:'感谢您帮忙确认。'},
-{jp:'もう一度説明していただけませんか。',kana:'もういちどせつめいしていただけませんか。',accent:0,accentWord:'説明',zh:'能请您再说明一次吗？'},
-{jp:'少し待ってもらってもいいですか。',kana:'すこしまってもらってもいいですか。',accent:2,accentWord:'少し',zh:'可以请您稍等一下吗？'},
-{jp:'明日は早く出勤するつもりです。',kana:'あしたははやくしゅっきんするつもりです。',accent:3,accentWord:'明日',zh:'我打算明天早点上班。'},
-{jp:'雨が降りそうなので、傘を持って行きます。',kana:'あめがふりそうなので、かさをもっていきます。',accent:1,accentWord:'雨',zh:'看起来要下雨，所以我带伞去。'},
-{jp:'仕事が終わってから、買い物に行きます。',kana:'しごとがおわってから、かいものにいきます。',accent:0,accentWord:'仕事',zh:'工作结束后，我去购物。'},
-{jp:'日本へ来る前に、少し日本語を勉強しました。',kana:'にほんへくるまえに、すこしにほんごをべんきょうしました。',accent:2,accentWord:'日本',zh:'来日本之前，我学了一点日语。'},
-{jp:'分からないことがあったら、聞いてください。',kana:'わからないことがあったら、きいてください。',accent:2,accentWord:'分かる',zh:'如果有不明白的地方，请问我。'},
-{jp:'手洗いの後、アルコールで消毒してください。',kana:'てあらいのあと、あるこおるでしょうどくしてください。',accent:0,accentWord:'消毒',zh:'洗手之后，请用酒精消毒。'},
-{jp:'作業を始める前に、体調を確認します。',kana:'さぎょうをはじめるまえに、たいちょうをかくにんします。',accent:1,accentWord:'作業',zh:'开始作业之前，确认身体状况。'},
-{jp:'冷蔵庫の温度を記録しました。',kana:'れいぞうこのおんどをきろくしました。',accent:1,accentWord:'温度',zh:'已经记录了冷藏库的温度。'},
-{jp:'賞味期限とロット番号を確認してください。',kana:'しょうみきげんとろっとばんごうをかくにんしてください。',accent:1,accentWord:'賞味',zh:'请确认最佳食用期限和批次编号。'},
-{jp:'手袋が破れたので、新しいものに交換します。',kana:'てぶくろがやぶれたので、あたらしいものにこうかんします。',accent:2,accentWord:'手袋',zh:'因为手套破了，所以我换一副新的。'},
-{jp:'機械に異常があります。すぐに報告します。',kana:'きかいにいじょうがあります。すぐにほうこくします。',accent:0,accentWord:'異常',zh:'机器有异常。我马上报告。'},
-{jp:'記録の数字をもう一度確認してもいいですか。',kana:'きろくのすうじをもういちどかくにんしてもいいですか。',accent:0,accentWord:'記録',zh:'可以让我再确认一次记录上的数字吗？'}
+{jp:'毎日、日本語を勉強します。',kana:'まいにち、にほんごをべんきょうします。',group:'N4核心口语',accent:1,accentWord:'毎日',zh:'我每天学习日语。'},
+{jp:'日本語は難しいですが、おもしろいです。',kana:'にほんごはむずかしいですが、おもしろいです。',group:'N4核心口语',accent:0,accentWord:'日本語',zh:'日语虽然难，但是很有趣。'},
+{jp:'将来、日本で働きたいです。',kana:'しょうらい、にほんではたらきたいです。',group:'N4核心口语',accent:1,accentWord:'将来',zh:'将来我想在日本工作。'},
+{jp:'おはようございます。今日もよろしくお願いします。',kana:'おはようございます。きょうもよろしくおねがいします。',group:'寒暄与职场敬语',accent:1,accentWord:'今日',zh:'早上好。今天也请多关照。'},
+{jp:'お疲れさまです。先に失礼します。',kana:'おつかれさまです。さきにしつれいします。',group:'寒暄与职场敬语',accent:2,accentWord:'失礼',zh:'辛苦了。我先告辞了。'},
+{jp:'確認していただき、ありがとうございます。',kana:'かくにんしていただき、ありがとうございます。',group:'寒暄与职场敬语',accent:0,accentWord:'確認',zh:'感谢您帮忙确认。'},
+{jp:'もう一度説明していただけませんか。',kana:'もういちどせつめいしていただけませんか。',group:'寒暄与职场敬語',accent:0,accentWord:'説明',zh:'能请您再说明一次吗？'},
+{jp:'少し待ってもらってもいいですか。',kana:'すこしまってもらってもいいですか。',group:'寒暄与职场敬語',accent:2,accentWord:'少し',zh:'可以请您稍等一下吗？'},
+{jp:'明日は早く出勤するつもりです。',kana:'あしたははやくしゅっきんするつもりです。',group:'N4核心口语',accent:3,accentWord:'明日',zh:'我打算明天早点上班。'},
+{jp:'雨が降りそうなので、傘を持って行きます。',kana:'あめがふりそうなので、かさをもっていきます。',group:'N4核心口语',accent:1,accentWord:'雨',zh:'看起来要下雨，所以我带伞去。'},
+{jp:'仕事が終わってから、買い物に行きます。',kana:'しごとがおわってから、かいものにいきます。',group:'N4核心口语',accent:0,accentWord:'仕事',zh:'工作结束后，我去购物。'},
+{jp:'日本へ来る前に、少し日本語を勉強しました。',kana:'にほんへくるまえに、すこしにほんごをべんきょうしました。',group:'N4核心口语',accent:2,accentWord:'日本',zh:'来日本之前，我学了一点日语。'},
+{jp:'分からないことがあったら、聞いてください。',kana:'わからないことがあったら、きいてください。',group:'寒暄与职场敬語',accent:2,accentWord:'分かる',zh:'如果有不明白的地方，请问我。'},
+{jp:'手洗いの後、アルコールで消毒してください。',kana:'てあらいのあと、あるこおるでしょうどくしてください。',group:'食品制造现场',accent:0,accentWord:'消毒',zh:'洗手之后，请用酒精消毒。'},
+{jp:'作業を始める前に、体調を確認します。',kana:'さぎょうをはじめるまえに、たいちょうをかくにんします。',group:'食品制造现场',accent:1,accentWord:'作業',zh:'开始作业之前，确认身体状况。'},
+{jp:'冷蔵庫の温度を記録しました。',kana:'れいぞうこのおんどをきろくしました。',group:'食品制造现场',accent:1,accentWord:'温度',zh:'已经记录了冷藏库的温度。'},
+{jp:'賞味期限とロット番号を確認してください。',kana:'しょうみきげんとろっとばんごうをかくにんしてください。',group:'食品制造现场',accent:1,accentWord:'賞味',zh:'请确认最佳食用期限和批次编号。'},
+{jp:'手袋が破れたので、新しいものに交換します。',kana:'てぶくろがやぶれたので、あたらしいものにこうかんします。',group:'食品制造现场',accent:2,accentWord:'手袋',zh:'因为手套破了，所以我换一副新的。'},
+{jp:'機械に異常があります。すぐに報告します。',kana:'きかいにいじょうがあります。すぐにほうこくします。',group:'食品制造现场',accent:0,accentWord:'異常',zh:'机器有异常。我马上报告。'},
+{jp:'記録の数字をもう一度確認してもいいですか。',kana:'きろくのすうじをもういちどかくにんしてもいいですか。',group:'食品制造现场',accent:0,accentWord:'記録',zh:'可以让我再确认一次记录上的数字吗？'}
 ];
 let shadowIndex=0,shadowMode='sentence',shadowRecorder=null,shadowChunks=[],shadowBlob=null,shadowUrl=null,shadowStream=null,shadowRecognition=null,shadowSessionToken=0,shadowPlayback=null;
 function syncShadowRecordingControls(){
@@ -705,7 +705,7 @@ function syncShadowRecordingControls(){
  if(!recording&&$('recordStatus').textContent.startsWith('正在录音'))$('recordStatus').textContent='录音状态已中断。请确认麦克风已释放后重新开始。';
 }
 function renderShadowing(){syncShadowRecordingControls();updateShadowSentence();updateShadowMode();}
-function updateShadowSentence(){const x=SHADOW_LINES[shadowIndex];$('shadowSentenceLabel').textContent='第'+(shadowIndex+1)+'句 / 共'+SHADOW_LINES.length+'句';$('shadowJapanese').textContent=x.jp;$('shadowChinese').textContent=x.zh;let meta=$('shadowPronunciationMeta');if(!meta){meta=document.createElement('p');meta.id='shadowPronunciationMeta';meta.className='sub';$('shadowJapanese').insertAdjacentElement('afterend',meta);}const circles=['⓪','①','②','③','④','⑤'];meta.textContent='假名：'+x.kana+'　东京音声调核：'+(circles[x.accent]||'⓪')+'（'+x.accentWord+'）';}
+function updateShadowSentence(){const x=SHADOW_LINES[shadowIndex];$('shadowSentenceLabel').textContent='第'+(shadowIndex+1)+'句 / 共'+SHADOW_LINES.length+'句';$('shadowJapanese').textContent=x.jp;$('shadowChinese').textContent=x.zh;let meta=$('shadowPronunciationMeta');if(!meta){meta=document.createElement('p');meta.id='shadowPronunciationMeta';meta.className='sub';$('shadowJapanese').insertAdjacentElement('afterend',meta);}const circles=['⓪','①','②','③','④','⑤'];meta.textContent=(x.group||'')+' · 假名：'+x.kana+'　东京音声调核：'+(circles[x.accent]||'⓪')+'（'+x.accentWord+'）';}
 function updateShadowMode(){$('modeSentence').style.background=shadowMode==='sentence'?'#e5eee2':'';$('modeShadow').style.background=shadowMode==='shadow'?'#e5eee2':'';$('shadowModeDesc').textContent=shadowMode==='sentence'?'逐句模式：先播放一句标准音，再录制这一句。':'影子跟读：录音与标准音同步进行，请跟随播放即时朗读。';}
 function shadowRecordingActive(){return Boolean(shadowRecorder&&shadowRecorder.state!=='inactive');}
 function prepareShadowSentenceChange(){
