@@ -291,6 +291,8 @@ async function visitPracticeSection(page, name) {
     assert(JSON.stringify(menuOrder) === JSON.stringify(['about','shortReading','grammar']), 'World drawer must permanently order intro first and short reading second: ' + JSON.stringify(menuOrder));
     const menuText = await page.locator('#modal .home-category-menu').innerText();
     assert(!['基礎学習','復習','食品製造業','マイページ'].some(label => menuText.includes(label)), 'The four redundant drawer destinations must be removed');
+    assert((await page.locator('#modal .home-category-option[data-category-page="shortReading"] span:last-child').innerText()) === '分主题日语短文与跟读训练',
+      'Short-reading menu subtitle must use the updated description');
     assert(await page.locator('#modal .home-category-option[data-category-page="shortReading"] svg[aria-label="東京タワー"]').count() === 1, 'Short-reading entry must use its terracotta Tokyo Tower icon');
     assert(await page.locator('#modal .home-category-option[data-category-page="grammar"] svg[aria-label="文法辞典"]').count() === 1, 'Grammar dictionary entry must use its sage dictionary icon');
     assert(await page.locator('#modal .home-category-option[data-category-page="about"] svg[aria-label="新芽"]').count() === 1, 'Japanese intro entry must use the sage sprout SVG');
@@ -303,6 +305,19 @@ async function visitPracticeSection(page, name) {
     assert((await page.locator('#modalContent .home-intro-route').innerText()).includes('① 认拼音') && (await page.locator('#modalContent .home-intro-route').innerText()).includes('④ 练实战'), 'Four-step learning route is incomplete');
     await page.locator('#modal button', {hasText:'关闭'}).click();
     await page.locator('#modal').waitFor({state:'hidden'});
+    const modalCleanup = await page.evaluate(() => ({
+      bodyOverflow: document.body.style.overflow,
+      htmlOverflow: document.documentElement.style.overflow,
+      bodyLocked: document.body.classList.contains('modal-open'),
+      htmlLocked: document.documentElement.classList.contains('modal-open'),
+      modalPointerEvents: getComputedStyle(document.querySelector('#modal')).pointerEvents,
+      speedVisibility: getComputedStyle(document.querySelector('#audioSpeedControls')).visibility,
+      speedPointerEvents: getComputedStyle(document.querySelector('#audioSpeedControls')).pointerEvents
+    }));
+    assert(!modalCleanup.bodyLocked && !modalCleanup.htmlLocked && modalCleanup.bodyOverflow !== 'hidden' && modalCleanup.htmlOverflow !== 'hidden',
+      'Closing intro modal must restore document scroll state: ' + JSON.stringify(modalCleanup));
+    assert(modalCleanup.modalPointerEvents === 'none' && modalCleanup.speedVisibility === 'hidden' && modalCleanup.speedPointerEvents === 'none',
+      'Closed modal/backdrop and hidden audio-rate controls must not intercept input: ' + JSON.stringify(modalCleanup));
     await visitSection(page,'home');
     await page.locator('.home-brand-card').click();
     await page.locator('#modal').waitFor({state:'visible'});
