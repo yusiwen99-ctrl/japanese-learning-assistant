@@ -19,9 +19,62 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Verify five protected files and all 489 MP3 SHA-256 hashes
+        shell: bash
+        run: |
+          git fetch --no-tags origin main
+          BASE_SHA="$(git merge-base origin/main HEAD)"
+          protected_files=(vocabulary.json assets/audio.js assets/storage.js assets/timer.js assets/backup.js)
+          for file in "${protected_files[@]}"; do
+            base_hash="$(git show "${BASE_SHA}:${file}" | sha256sum | awk '{print $1}')"
+            head_hash="$(sha256sum "${file}" | awk '{print $1}')"
+            test "$base_hash" = "$head_hash" || { echo "Protected SHA-256 mismatch: $file"; exit 1; }
+          done
+          git diff --quiet "$BASE_SHA" HEAD -- audio || { echo "Audio directory changed from main"; exit 1; }
+          mapfile -t mp3_files < <(git ls-tree -r --name-only "$BASE_SHA" -- audio | grep -E '\.mp3
+      - name: Install Chromium
+        timeout-minutes: 4
+        run: npx playwright install chromium
+      - name: Validate JavaScript syntax and learning data
+        run: |
+          node --check assets/short-reading.js
+          node --check assets/app.js
+          node --check assets/boot.js
+          node --check assets/audio.js
+          node --check assets/sfx.js
+          node --check assets/grammar-dictionary.js
+          node --check scripts/browser-smoke.cjs
+          node --check scripts/validate-data.cjs
+          node --check scripts/audio-smoke.cjs
+          node scripts/validate-data.cjs
+      - name: Run browser smoke test
+        run: node scripts/browser-smoke.cjs
+      - name: Verify Step 1 progression, dictionary, and answer audio
+        if: always()
+        run: node scripts/step1-feature-smoke.cjs
+      - name: Verify all 489 audio paths and representative playback
+        if: always()
+        env:
+          REQUIRE_READING_AUDIO: '1'
+          REQUIRE_CHAPTER1_AUDIO: '1'
+          REQUIRE_CHAPTER23_AUDIO: '1'
+        run: node scripts/audio-smoke.cjs
+      - name: Run exhaustive lesson 8-10 audio key alignment browser test
+        if: always()
+        run: node scripts/audio-key-align-smoke.cjs
+)
+          test "${#mp3_files[@]}" -eq 489 || { echo "Expected 489 baseline MP3 files, found ${#mp3_files[@]}"; exit 1; }
+          for file in "${mp3_files[@]}"; do
+            base_hash="$(git show "${BASE_SHA}:${file}" | sha256sum | awk '{print $1}')"
+            head_hash="$(sha256sum "${file}" | awk '{print $1}')"
+            test "$base_hash" = "$head_hash" || { echo "MP3 SHA-256 mismatch: $file"; exit 1; }
+          done
+          echo "PASS: 5 protected files and all 489 MP3 SHA-256 hashes match main."
       - name: Install Playwright
         run: npm install --no-save playwright
       - name: Install Chromium
