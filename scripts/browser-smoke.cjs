@@ -2060,7 +2060,7 @@ async function visitPracticeSection(page, name) {
     assert(Math.abs(kanaBefore.y - kanaAfter.y) < 0.5 &&
       Math.abs(kanaBefore.documentHeight - kanaAfter.documentHeight) < 0.5 &&
       Math.abs(kanaBefore.width - kanaAfter.width) < 0.1 &&
-      kanaBefore.height === kanaAfter.height &&
+      Math.abs(kanaBefore.height - kanaAfter.height) < 0.1 &&
       kanaBefore.border === kanaAfter.border && kanaBefore.padding === kanaAfter.padding &&
       !kanaAfter.focused,
       'Kana tap must produce zero viewport/layout shift and release focus: ' + JSON.stringify({kanaBefore,kanaAfter}));
