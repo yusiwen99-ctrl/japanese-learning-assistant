@@ -342,19 +342,26 @@ async function visitPracticeSection(page, name) {
     assert(await page.locator('#n5LessonList').isVisible(), 'N5 section should be expanded by default');
     await page.locator('#n4LevelTrigger').click();
     await page.locator('#n4LessonList').waitFor({ state: 'visible' });
-    assert(await page.locator('#n4LessonList .lesson').count() === 3, 'N4 must expose exactly its first three published lessons');
+    assert(await page.locator('#n4LessonList .lesson').count() === 2, 'N4 must expose exactly the two published curriculum lessons');
     await page.locator('#n4LessonList [data-lesson-id="n4-l01"]').click();
     await page.locator('#modal').waitFor({ state: 'visible' });
     const n4FirstLesson = await page.locator('#modalContent').innerText();
     const n4VocabularyCount = await page.locator('#modalContent .word').count();
     const n4RenderChecks = {
-      title: n4FirstLesson.includes('N4 第1课｜经历与动作列举'),
-      example: n4FirstLesson.includes('日本へ行ったことがあります。'),
+      title: n4FirstLesson.includes('N4 第1课：说明原因与解释情况'),
+      example: n4FirstLesson.includes('今日は少し具合が悪いんです。'),
       vocabularyCount: n4VocabularyCount,
       excerpt: n4FirstLesson.slice(0, 700)
     };
-    assert(n4RenderChecks.title && n4RenderChecks.example && n4VocabularyCount === 12,
+    assert(n4RenderChecks.title && n4RenderChecks.example && n4VocabularyCount === 14,
       'N4 first lesson render mismatch: ' + JSON.stringify(n4RenderChecks));
+    await page.locator('#modal button', { hasText: '关闭' }).click();
+    await page.locator('#modal').waitFor({ state: 'hidden' });
+    await page.locator('#n4LessonList [data-lesson-id="n4-l02"]').click();
+    await page.locator('#modal').waitFor({ state: 'visible' });
+    const n4SecondLesson = await page.locator('#modalContent').innerText();
+    assert(n4SecondLesson.includes('N4 第2课：尝试、样态与程度') && n4SecondLesson.includes('この料理を一度食べてみたいです。') && await page.locator('#modalContent .word').count() === 14,
+      'N4 second lesson did not render its curriculum title, grammar example, and 14 vocabulary items');
     await page.locator('#modal button', { hasText: '关闭' }).click();
     await page.locator('#modal').waitFor({ state: 'hidden' });
     await page.locator('#n3LevelTrigger').click();
