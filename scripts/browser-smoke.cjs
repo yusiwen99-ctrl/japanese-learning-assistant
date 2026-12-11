@@ -2021,7 +2021,12 @@ async function visitPracticeSection(page, name) {
     await touchPage.locator('#modal button', { hasText: '关闭' }).tap();
     await touchPage.locator('#modal').waitFor({ state: 'hidden' });
     await visitSection(touchPage, 'vocab');
-    await touchPage.evaluate(() => window.scrollTo(0, 0));
+    await touchPage.evaluate(() => {
+      document.documentElement.style.scrollBehavior = 'auto';
+      document.body.style.scrollBehavior = 'auto';
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    });
+    await touchPage.waitForFunction(() => window.scrollY < 0.5);
     const topSafeAreaCheck = await touchPage.evaluate(() => {
       const app = document.querySelector('.app');
       const nav = document.querySelector('.tabs');
