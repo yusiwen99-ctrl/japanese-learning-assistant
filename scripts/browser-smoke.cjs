@@ -341,8 +341,15 @@ async function visitPracticeSection(page, name) {
     assert(await page.locator('#n5LessonList .lesson').count() === 25, 'N5 section must retain all 25 configured N5 lessons');
     assert(await page.locator('#n5LessonList').isVisible(), 'N5 section should be expanded by default');
     await page.locator('#n4LevelTrigger').click();
+    await page.locator('#n4LessonList').waitFor({ state: 'visible' });
+    assert(await page.locator('#n4LessonList .lesson').count() === 3, 'N4 must expose exactly its first three published lessons');
+    await page.locator('#n4LessonList [data-lesson-id="n4-l01"]').click();
     await page.locator('#modal').waitFor({ state: 'visible' });
-    assert((await page.locator('#modalTitle').innerText()).includes('N4'), 'N4 placeholder did not show a friendly preparing notice');
+    const n4FirstLesson = await page.locator('#modalContent').innerText();
+    assert(n4FirstLesson.includes('N4 第1课｜经历与动作列举')
+      && n4FirstLesson.includes('日本へ行ったことがあります。')
+      && await page.locator('#modalContent .word').count() === 12,
+      'N4 first lesson must render its Japanese grammar examples and 12 linked vocabulary cards');
     await page.locator('#modal button', { hasText: '关闭' }).click();
     await page.locator('#modal').waitFor({ state: 'hidden' });
     await page.locator('#n3LevelTrigger').click();
