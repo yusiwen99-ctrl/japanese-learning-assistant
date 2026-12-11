@@ -86,6 +86,7 @@ jobs:
           VOICEVOX_URL: http://127.0.0.1:50021
           VOICEVOX_PRIMARY_ID: "16"
           VOICEVOX_FALLBACK_ID: "2"
+          SKIP_EXISTING_AUDIO: '1'
           TARGET_AUDIO_IDS: "ch2_01_s1,ch2_01_s2,ch2_01_s3,ch2_01_s4,ch2_02_s1,ch2_02_s2,ch2_02_s3,ch2_02_s4,ch2_03_s1,ch2_03_s2,ch2_03_s3,ch2_03_s4,ch3_01_s1,ch3_01_s2,ch3_01_s3,ch3_01_s4,ch3_02_s1,ch3_02_s2,ch3_02_s3,ch3_02_s4,ch3_03_s1,ch3_03_s2,ch3_03_s3,ch3_03_s4"
           EXPECTED_AUDIO_COUNT: "24"
         run: node scripts/generate-lesson-audio.cjs

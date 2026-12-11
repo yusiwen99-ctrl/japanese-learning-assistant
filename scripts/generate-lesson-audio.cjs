@@ -189,6 +189,7 @@ const selected = Object.entries(manifest.entries || {}).filter(([id, entry]) => 
     if (entry.lesson === '基础假名' && !id.startsWith('kana_')) throw new Error('Unexpected kana audio ID: ' + id);
     if (missingOnly && entry.lesson === '基础假名') throw new Error('Frozen kana audio cannot be regenerated: ' + id);
     const output = path.join(ROOT, entry.src);
+    if (process.env.SKIP_EXISTING_AUDIO === '1' && fs.existsSync(output) && !forceIds.has(id)) { skipped++; console.log('SKIP EXISTING (protected): ' + id + ' -> ' + entry.src); continue; }
     fs.mkdirSync(path.dirname(output), { recursive: true });
     if (industryOnly && (entry.lesson !== '食品製造業' || fs.existsSync(output))) throw new Error('Industry generation refuses non-industry IDs or any existing MP3: ' + id);
     // In full-site missing-only mode, existence alone is authoritative: never touch an existing MP3, regardless of size.
