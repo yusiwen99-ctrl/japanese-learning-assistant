@@ -2021,6 +2021,42 @@ async function visitPracticeSection(page, name) {
     await touchPage.locator('#modal button', { hasText: '关闭' }).tap();
     await touchPage.locator('#modal').waitFor({ state: 'hidden' });
     await visitSection(touchPage, 'vocab');
+    await touchPage.evaluate(() => window.scrollTo(0, 0));
+    const topSafeAreaCheck = await touchPage.evaluate(() => {
+      const app = document.querySelector('.app');
+      const nav = document.querySelector('.tabs');
+      const navRect = nav.getBoundingClientRect();
+      return { appTop: app.getBoundingClientRect().top,
+        appPaddingTop: getComputedStyle(app).paddingTop,
+        navBottom: navRect.bottom, viewport: innerHeight };
+    });
+    assert(Math.abs(topSafeAreaCheck.navBottom - topSafeAreaCheck.viewport) < 0.5,
+      'Fixed navigation must remain at bottom=0 while the page is at its top: ' + JSON.stringify(topSafeAreaCheck));
+    await touchPage.locator('.tabs button[data-page="kana"]').tap();
+    const kanaBefore = await touchPage.evaluate(() => {
+      const cell = document.querySelector('#kanaArea .kana-cell');
+      const rect = cell.getBoundingClientRect();
+      return { y: scrollY, documentHeight: document.documentElement.scrollHeight,
+        width: rect.width, height: rect.height, border: getComputedStyle(cell).borderWidth,
+        padding: getComputedStyle(cell).padding };
+    });
+    await touchPage.locator('#kanaArea .kana-cell').first().tap();
+    await touchPage.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    const kanaAfter = await touchPage.evaluate(() => {
+      const cell = document.querySelector('#kanaArea .kana-cell');
+      const rect = cell.getBoundingClientRect();
+      return { y: scrollY, documentHeight: document.documentElement.scrollHeight,
+        width: rect.width, height: rect.height, border: getComputedStyle(cell).borderWidth,
+        padding: getComputedStyle(cell).padding, focused: document.activeElement === cell };
+    });
+    assert(Math.abs(kanaBefore.y - kanaAfter.y) < 0.5 &&
+      Math.abs(kanaBefore.documentHeight - kanaAfter.documentHeight) < 0.5 &&
+      Math.abs(kanaBefore.width - kanaAfter.width) < 0.1 &&
+      kanaBefore.height === kanaAfter.height &&
+      kanaBefore.border === kanaAfter.border && kanaBefore.padding === kanaAfter.padding &&
+      !kanaAfter.focused,
+      'Kana tap must produce zero viewport/layout shift and release focus: ' + JSON.stringify({kanaBefore,kanaAfter}));
+    await touchPage.locator('.tabs button[data-page="vocab"]').tap();
     await touchPage.locator('#flashcardFlip').tap();
     await touchPage.waitForFunction(() => document.querySelector('#flashcardInner').classList.contains('is-flipped'));
     await touchPage.locator('#flashcardNext').tap();
@@ -2036,8 +2072,23 @@ async function visitPracticeSection(page, name) {
       return { bottom: rect.bottom, viewport: innerHeight, height: rect.height };
     });
     const floatingGap = fixedNavigation.viewport - fixedNavigation.bottom;
-    assert(floatingGap >= 8 && floatingGap <= 14 && fixedNavigation.height >= 44,
-      `Mobile Liquid Glass navigation must float above the screen edge with a usable touch target: ${JSON.stringify({...fixedNavigation, floatingGap})}`);
+    assert(Math.abs(floatingGap) < 0.5 && fixedNavigation.height >= 44,
+      `Mobile navigation must be flush with the visual viewport bottom (bottom=0): ${JSON.stringify({...fixedNavigation, floatingGap})}`);
+    const safeAreaTop = await touchPage.evaluate(() => ({
+      appTop: document.querySelector('.app').getBoundingClientRect().top,
+      appPaddingTop: parseFloat(getComputedStyle(document.querySelector('.app')).paddingTop) || 0,
+      visualTop: window.visualViewport ? window.visualViewport.offsetTop : 0
+    }));
+    assert(safeAreaTop.appTop >= safeAreaTop.visualTop - 0.5 && safeAreaTop.appPaddingTop >= 0,
+      `Top content must respect the iOS safe-area inset: ${JSON.stringify(safeAreaTop)}`);
+    const speedOverlay = await touchPage.locator('#audioSpeedControls').evaluate(node => {
+      const rect = node.getBoundingClientRect();
+      const nav = document.querySelector('.tabs').getBoundingClientRect();
+      return { visible: getComputedStyle(node).visibility === 'visible' && getComputedStyle(node).pointerEvents !== 'none',
+        bottom: rect.bottom, navTop: nav.top, gap: nav.top - rect.bottom };
+    });
+    if (speedOverlay.visible) assert(speedOverlay.gap >= 0,
+      `Audio speed control must stay directly above, not overlap, the fixed navigation: ${JSON.stringify(speedOverlay)}`);
     assert(touchErrors.length === 0, 'Touch-emulated browser runtime errors: ' + touchErrors.join(' | '));
     await touchContext.close();
 
