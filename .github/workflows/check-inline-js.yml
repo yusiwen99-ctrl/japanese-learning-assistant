@@ -5,6 +5,7 @@ on:
     branches:
       - codex/upgrade-japanese-learning-assistant-2026-12-08
       - fix/m1-audio-key-align
+      - feat/home-intro-reading-chapters-2-3
   pull_request:
     branches:
       - main
