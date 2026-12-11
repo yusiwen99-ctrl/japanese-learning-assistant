@@ -8,6 +8,7 @@ on:
       - feat/chapter1-story-architecture
       - feat/step1-open-progression-grammar-audio
       - feat/home-intro-reading-chapters-2-3
+      - fix/modal-cleanup-and-layout-jitter
   pull_request:
     branches:
       - main
@@ -43,11 +44,12 @@ jobs:
       - name: Verify Step 1 progression, dictionary, and answer audio
         if: always()
         run: node scripts/step1-feature-smoke.cjs
-      - name: Verify all 465 audio paths and representative playback
+      - name: Verify all 489 audio paths and representative playback
         if: always()
         env:
           REQUIRE_READING_AUDIO: '1'
           REQUIRE_CHAPTER1_AUDIO: '1'
+          REQUIRE_CHAPTER23_AUDIO: '1'
         run: node scripts/audio-smoke.cjs
       - name: Run exhaustive lesson 8-10 audio key alignment browser test
         if: always()
