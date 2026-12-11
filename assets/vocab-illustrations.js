@@ -24,7 +24,7 @@
     swim: ['<circle cx="36" cy="17" r="7" fill="#E8C9B5"/><path d="m28 28 16 0 9 12-16 2-12-7M10 48q7-6 14 0t14 0 14 0 10 0M10 58q7-6 14 0t14 0 14 0 10 0"/>','blue'],
     buy: ['<path d="M13 26h46l-5 33H18z" fill="#E8C9B5"/><path d="M24 26q0-15 12-15t12 15M24 39h24"/>','vermilion'],
     study: ['<path d="M12 19q14-6 24 3v35q-10-9-24-3zM60 19q-14-6-24 3v35q10-9 24-3z" fill="#E8EEE5"/><path d="M24 31h8m-8 8h8m8-8h8m-8 8h8M36 22v35"/>','green'],
-    number: ['<circle cx="36" cy="36" r="24" fill="#F3EDE1"/><path d="M25 29q2-7 10-7 8 0 8 7 0 5-8 11l-9 8h18M19 55h34"/>','tea']
+    number: ['<circle cx="36" cy="36" r="24" fill="#F3EDE1"/><path d="M25 29q2-7 10-7 8 0 8 7 0 5-8 11l-9 8h18M19 55h34"/>','tea'],
     person: ['<circle cx="36" cy="23" r="9" fill="#E8C8AE"/><path d="M18 57c2-13 9-20 18-20s16 7 18 20" fill="#B8C9B3"/><path d="M27 43l9 7 9-7" fill="none"/>','green'],
     book: ['<path d="M12 18c9-4 17-2 24 3v35c-7-5-15-7-24-3z" fill="#F3EDE1"/><path d="M60 18c-9-4-17-2-24 3v35c7-5 15-7 24-3z" fill="#E8EEE5"/><path d="M36 21v35M18 27l11 2m-11 6 11 2m14-10 11-2m-11 8 11-2"/>','tea'],
     dictionary: ['<rect x="17" y="12" width="38" height="48" rx="5" fill="#E8EEE5"/><path d="M25 12v48M33 25h14M33 33h14M33 41h10"/><path d="M17 20h8" />','green'],
