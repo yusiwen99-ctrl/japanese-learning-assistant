@@ -1015,6 +1015,8 @@ assert(listeningGroups.N5===10&&listeningGroups.N4===12&&listeningGroups['食品
 const shadowBank=extractArrayLiteral(html,'SHADOW_LINES');
 assert(shadowBank.length===20,'Shadowing practice must contain exactly 20 lines');
 assert(shadowBank.every(q=>[q.jp,q.kana,q.zh,q.accentWord].every(x=>typeof x==='string'&&x.trim())&&Number.isInteger(q.accent)&&q.accent>=0&&q.accent<=5),'Every shadowing line must include Japanese, kana, Chinese, accent word, and a 0-5 accent nucleus');
+const shadowGroups=shadowBank.reduce((out,q)=>(out[q.group]=(out[q.group]||0)+1,out),{});
+assert(shadowGroups['寒暄与职场敬语']===6&&shadowGroups['N4核心口语']===7&&shadowGroups['食品制造现场']===7,'Shadowing group distribution must be greetings/workplace 6 / N4 speaking 7 / food manufacturing 7');
 const mockBank=extractArrayLiteral(html,'MOCK_EXAM_QUESTIONS');
 assert(mockBank.length===50,'Mock exam bank must contain exactly 50 questions');
 assert(mockBank.every(q=>[q.jp,q.kana,q.zh,q.why,q.distractors].every(x=>typeof x==='string'&&x.trim())),'Every mock exam question must include full answer sentence, kana, translation, detailed explanation, and distractor analysis');
