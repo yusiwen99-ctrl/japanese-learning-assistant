@@ -2033,6 +2033,8 @@ async function visitPracticeSection(page, name) {
     assert(Math.abs(topSafeAreaCheck.navBottom - topSafeAreaCheck.viewport) < 0.5,
       'Fixed navigation must remain at bottom=0 while the page is at its top: ' + JSON.stringify(topSafeAreaCheck));
     await touchPage.locator('.tabs button[data-page="kana"]').tap();
+    await touchPage.locator('#vocab').waitFor({ state: 'hidden' });
+    await touchPage.waitForTimeout(40);
     const kanaBefore = await touchPage.evaluate(() => {
       const cell = document.querySelector('#kanaArea .kana-cell');
       const rect = cell.getBoundingClientRect();
