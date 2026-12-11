@@ -325,6 +325,13 @@ async function visitPracticeSection(page, name) {
     await page.locator('#readingDetail').waitFor({state:'visible'});
     assert(await page.locator('#readingSentenceList .reading-sentence-card').count() === 4, 'Chapter 2 story must contain four audio-linked sentences');
     assert(await page.locator('#readingArticle .reading-study-notes').count() === 1 && await page.locator('#readingArticle .reading-vocab-card').count() >= 4 && await page.locator('#readingArticle .reading-grammar-card').count() >= 2, 'Chapter 2 story must display vocabulary and grammar notes');
+    const ch2FallbackBefore = await page.evaluate(() => window.KotonohaAudio.getDiagnostics().fallbackCount);
+    const ch2FirstSentence = page.locator('#readingSentenceList .reading-sentence-card').first();
+    await ch2FirstSentence.locator('.reading-play-button').click();
+    await ch2FirstSentence.locator('.reading-char.is-current, .reading-char.is-read').first().waitFor({state:'visible',timeout:6000});
+    const ch2Playback = await page.evaluate(() => window.KotonohaAudio.getDiagnostics());
+    assert(ch2Playback.lastEntryId === 'ch2_01_s1' && ch2Playback.lastSrc.endsWith('/audio/ch2/01_01.mp3') && ['playing','ended'].includes(ch2Playback.lastPlaybackEvent) && ch2Playback.fallbackCount === ch2FallbackBefore, 'Chapter 2 must use its registered MP3 without TTS fallback and synchronize character highlighting: ' + JSON.stringify(ch2Playback));
+    await ch2FirstSentence.locator('.reading-play-button').click();
     await page.locator('.reading-back').click();
     await page.locator('#readingChapterTabs [data-source="chapter3_global"]').click();
     assert(await page.locator('#readingList .reading-story-card').count() === 3, 'Chapter 3 must contain three complete story cards');
@@ -332,6 +339,13 @@ async function visitPracticeSection(page, name) {
     await page.locator('#readingDetail').waitFor({state:'visible'});
     assert(await page.locator('#readingSentenceList .reading-sentence-card').count() === 4, 'Chapter 3 story must contain four audio-linked sentences');
     assert(await page.locator('#readingArticle .reading-study-notes').count() === 1 && await page.locator('#readingArticle .reading-vocab-card').count() >= 4 && await page.locator('#readingArticle .reading-grammar-card').count() >= 2, 'Chapter 3 story must display vocabulary and grammar notes');
+    const ch3FallbackBefore = await page.evaluate(() => window.KotonohaAudio.getDiagnostics().fallbackCount);
+    const ch3FirstSentence = page.locator('#readingSentenceList .reading-sentence-card').first();
+    await ch3FirstSentence.locator('.reading-play-button').click();
+    await ch3FirstSentence.locator('.reading-char.is-current, .reading-char.is-read').first().waitFor({state:'visible',timeout:6000});
+    const ch3Playback = await page.evaluate(() => window.KotonohaAudio.getDiagnostics());
+    assert(ch3Playback.lastEntryId === 'ch3_01_s1' && ch3Playback.lastSrc.endsWith('/audio/ch3/01_01.mp3') && ['playing','ended'].includes(ch3Playback.lastPlaybackEvent) && ch3Playback.fallbackCount === ch3FallbackBefore, 'Chapter 3 must use its registered MP3 without TTS fallback and synchronize character highlighting: ' + JSON.stringify(ch3Playback));
+    await ch3FirstSentence.locator('.reading-play-button').click();
     await page.locator('.reading-back').click();
     await page.locator('#readingChapterTabs [data-source="free_culture"]').click();
     assert((await page.locator('#readingList').innerText()).includes('JR東京駅・車内アナウンス'), 'JR Tokyo announcement must remain in free culture');
