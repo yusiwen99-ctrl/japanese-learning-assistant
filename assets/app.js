@@ -833,6 +833,7 @@ EQ('e50','听力','listening','異常があったとき、最初に何をしま�
 
 let examQuestions=[],examIndex=0,examScore=0,examAnswered=false,examActive=false;
 function startMockExamFromHome(event){if(event){event.preventDefault();event.stopPropagation();}startMockExam('random25');if(examActive)go('exam');}
+function startMockExamAllFromHome(event){if(event){event.preventDefault();event.stopPropagation();}startMockExam('all50');if(examActive)go('exam');}
 function startMockExam(mode='random25'){if(!preparePracticeStart('mockExam'))return;const pool=MOCK_EXAM_QUESTIONS.slice();if(mode==='random25'){for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}examQuestions=pool.slice(0,25);}else examQuestions=pool;examIndex=0;examScore=0;examAnswered=false;examActive=true;storeActivePractice({module:'mockExam',index:examIndex,score:examScore,questions:examQuestions,answered:false,selected:null});renderMockQuestion();}
 function renderMockQuestionHomeIfIdle(){if(state.activePractice?.module!=='mockExam'&&!examActive){$('examArea').innerHTML='<div class="lesson"><p>题库共50题：助词15题、词汇15题、语法10题、阅读与听力10题。</p><button class="btn" onclick="startMockExam(\'random25\')">随机抽题 25 题模拟考</button><button class="secondary" style="margin:10px 0 0 8px" onclick="startMockExam(\'all50\')">全量 50 题顺序刷题</button></div>';$('examProgress').textContent='尚未开始';}}
 function mockQuestionLabel(q){return q.group==='助词'?'助词专项':q.group==='词汇'?'文字词汇与汉字读音':q.group==='语法'?'基础语法与句型接续':q.group==='阅读'?'短文阅读理解':'听力理解';}
