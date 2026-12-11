@@ -355,7 +355,7 @@ function extractArrayLiteral(source, name) {
       stack.pop();
       if (!stack.length) {
         try {
-          return require('node:vm').runInNewContext('(' + source.slice(start, i + 1) + ')');
+          return require('node:vm').runInNewContext('(' + source.slice(start, i + 1) + ')', { LQ:(id,group,audio,kana,q,choices,a,zh,clue,why)=>({id,group,audio,kana,q,choices,a,zh,clue,why}), EQ:(id,group,kind,question,choices,answer,jp,kana,zh,why,distractors,audioText)=>({id,lessonId:'mockExam',index:Number(id.slice(1))-1,group,kind,question,choices,answer,jp,kana,zh,why,distractors,audioText:audioText||''}) });
         } catch (error) {
           fail('Cannot parse question bank ' + name + ': ' + error.message);
         }
@@ -982,7 +982,7 @@ const questionBanks = [
   'INDUSTRY_KNOWLEDGE_QUESTIONS', 'INDUSTRY_SAFETY_QUESTIONS',
   'INDUSTRY_QUESTIONS', 'INDUSTRY_LANGUAGE_SAFETY',
   'INDUSTRY_ROLEPLAY', 'INDUSTRY_PRACTICAL_QUESTIONS',
-  'INDUSTRY_LISTENING', 'LISTENING_QUESTIONS'
+  'INDUSTRY_LISTENING', 'LISTENING_QUESTIONS', 'MOCK_EXAM_QUESTIONS'
 ];
 let checkedQuestions = 0;
 for (const name of questionBanks) {
@@ -1007,7 +1007,21 @@ for (const name of questionBanks) {
   });
 }
 
-console.log('Validated ' + checkedQuestions + ' questions across ' + questionBanks.length + ' question banks.');
+const listeningBank=extractArrayLiteral(html,'LISTENING_QUESTIONS');
+assert(listeningBank.length===30,'Listening practice must contain exactly 30 questions');
+assert(listeningBank.every(q=>[q.audio,q.kana,q.zh,q.clue,q.why].every(x=>typeof x==='string'&&x.trim())),'Every listening item must include audio, kana, Chinese translation, clue, and explanation');
+const listeningGroups=listeningBank.reduce((out,q)=>(out[q.group]=(out[q.group]||0)+1,out),{});
+assert(listeningGroups.N5===10&&listeningGroups.N4===12&&listeningGroups['食品製造']===8,'Listening topic distribution must be N5 10 / N4 12 / food manufacturing 8');
+const shadowBank=extractArrayLiteral(html,'SHADOW_LINES');
+assert(shadowBank.length===20,'Shadowing practice must contain exactly 20 lines');
+assert(shadowBank.every(q=>[q.jp,q.kana,q.zh,q.accentWord].every(x=>typeof x==='string'&&x.trim())&&Number.isInteger(q.accent)&&q.accent>=0&&q.accent<=5),'Every shadowing line must include Japanese, kana, Chinese, accent word, and a 0-5 accent nucleus');
+const mockBank=extractArrayLiteral(html,'MOCK_EXAM_QUESTIONS');
+assert(mockBank.length===50,'Mock exam bank must contain exactly 50 questions');
+assert(mockBank.every(q=>[q.jp,q.kana,q.zh,q.why,q.distractors].every(x=>typeof x==='string'&&x.trim())),'Every mock exam question must include full answer sentence, kana, translation, detailed explanation, and distractor analysis');
+assert(mockBank.filter(q=>q.group==='助词').length===15&&mockBank.filter(q=>q.group==='词汇').length===15&&mockBank.filter(q=>q.group==='语法').length===10&&mockBank.filter(q=>q.group==='阅读').length===5&&mockBank.filter(q=>q.group==='听力').length===5,'Mock exam distribution must be particles 15 / vocabulary 15 / grammar 10 / reading 5 / listening 5');
+assert(mockBank.filter(q=>q.kind==='listening').every(q=>typeof q.audioText==='string'&&q.audioText.trim()),'Every mock listening question must have pre-answer audio text');
+assert(html.includes("startMockExam('random25')")&&html.includes("startMockExam('all50')"),'Mock exam must expose random-25 and sequential-50 modes');
+console.log('Validated ' + checkedQuestions + ' questions across ' + questionBanks.length + ' question banks, plus 30 listening, 20 shadowing, and 50 mock-exam items.');
 console.log('Validated ' + vocabulary.length + ' vocabulary items, ' + verbs.length + ' verb conjugation sets, ' + adjectives.length + ' adjective sets, ' + vocabulary.filter(word => word.category === '行业词汇').length + ' industry terms, ' + grammarIds.length + ' grammar points, and ' + curriculum.length + ' linked N5 lesson entries.');
 
 // Keep exported Blob URLs alive long enough for slower mobile browser download handoff.
