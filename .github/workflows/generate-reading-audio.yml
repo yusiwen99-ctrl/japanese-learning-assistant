@@ -3,7 +3,7 @@ name: Generate JR Tokyo reading VOICEVOX audio
 on:
   push:
     branches:
-      - feat/phase3-reading-menu-cleanup
+      - feat/phase3-reading-menu-cleanup\n      - feat/home-intro-reading-chapters-2-3
     paths:
       - 'audio-manifest.json'
       - 'scripts/generate-lesson-audio.cjs'
@@ -75,29 +75,29 @@ jobs:
           echo "VOICEVOX did not become ready."
           exit 1
 
-      - name: Generate the five JR Tokyo announcement audio files
+      - name: Generate 24 Chapter 2/3 VOICEVOX reading audio files
         env:
           VOICEVOX_URL: http://127.0.0.1:50021
           VOICEVOX_PRIMARY_ID: "16"
           VOICEVOX_FALLBACK_ID: "2"
-          TARGET_AUDIO_IDS: "reading01_1,reading01_2,reading01_3,reading01_4,reading01_5"
-          EXPECTED_AUDIO_COUNT: "5"
+          TARGET_AUDIO_IDS: "ch2_01_s1,ch2_01_s2,ch2_01_s3,ch2_01_s4,ch2_02_s1,ch2_02_s2,ch2_02_s3,ch2_02_s4,ch2_03_s1,ch2_03_s2,ch2_03_s3,ch2_03_s4,ch3_01_s1,ch3_01_s2,ch3_01_s3,ch3_01_s4,ch3_02_s1,ch3_02_s2,ch3_02_s3,ch3_02_s4,ch3_03_s1,ch3_03_s2,ch3_03_s3,ch3_03_s4"
+          EXPECTED_AUDIO_COUNT: "24"
         run: node scripts/generate-lesson-audio.cjs
 
       - name: Run full-site audio integrity and playback smoke test
         env:
-          REQUIRE_READING_AUDIO: '1'
+          REQUIRE_READING_AUDIO: '1'\n          REQUIRE_CHAPTER23_AUDIO: '1'
         run: node scripts/audio-smoke.cjs
 
       - name: Validate generated audio assets
         run: |
-          test "$(find audio/reading -maxdepth 1 -type f -name '*.mp3' | wc -l | tr -d ' ')" = "5"
+          test "$(find audio/ch2 audio/ch3 -type f -name '*.mp3' | wc -l | tr -d ' ')" = "24"
           find audio/reading -maxdepth 1 -type f -name '*.mp3' -size +1000c
-          node -e "const m=require('./audio-manifest.json'); for(const id of ['reading01_1','reading01_2','reading01_3','reading01_4','reading01_5']) if(!m.entries[id]) process.exit(1);"
+          node -e "const m=require('./audio-manifest.json'); for(const id of ['ch2_01_s1','ch2_01_s2','ch2_01_s3','ch2_01_s4','ch2_02_s1','ch2_02_s2','ch2_02_s3','ch2_02_s4','ch2_03_s1','ch2_03_s2','ch2_03_s3','ch2_03_s4','ch3_01_s1','ch3_01_s2','ch3_01_s3','ch3_01_s4','ch3_02_s1','ch3_02_s2','ch3_02_s3','ch3_02_s4','ch3_03_s1','ch3_03_s2','ch3_03_s3','ch3_03_s4']) if(!m.entries[id]) process.exit(1);"
 
-      - name: Commit and push only the five reading MP3 files
+      - name: Commit and push only the 24 Chapter 2/3 reading MP3 files
         run: |
-          git add audio/reading
+          git add audio/ch2 audio/ch3
           count="$(git diff --cached --name-only | awk 'END {print NR}')"
           if [ "$count" -eq 0 ]; then
             test "$(find audio/reading -maxdepth 1 -type f -name '*.mp3' | wc -l | tr -d ' ')" = "5"
@@ -108,7 +108,7 @@ jobs:
           git diff --cached --quiet -- assets/timer.js assets/storage.js assets/backup.js
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+users.noreply.github.com'
-          git commit -m 'audio(reading): add five JR Tokyo VOICEVOX tracks'
+          git commit -m 'audio(reading): add 24 Chapter 2/3 VOICEVOX tracks'
           BRANCH='${{ github.head_ref || github.ref_name }}'
           git fetch origin "$BRANCH"
           git rebase "origin/$BRANCH"
