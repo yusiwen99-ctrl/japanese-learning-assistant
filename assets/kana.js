@@ -16,9 +16,10 @@
     const speaker=document.createElementNS('http://www.w3.org/2000/svg','svg');speaker.setAttribute('viewBox','0 0 24 24');speaker.setAttribute('aria-hidden','true');speaker.classList.add('speaker-icon','kana-audio-icon');const shape=document.createElementNS('http://www.w3.org/2000/svg','path');shape.setAttribute('d','M4 10v4h4l5 4V6l-5 4H4z');const waves=document.createElementNS('http://www.w3.org/2000/svg','path');waves.setAttribute('d','M16 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12');speaker.append(shape,waves);
     button.append(main,sub,speaker);
     button.dataset.audioEntry='kana_'+romaji;
-    button.addEventListener('click',()=>{
+    button.addEventListener('click',event=>{
      if(global.KotonohaAudio)global.KotonohaAudio.playEntry('kana_'+romaji,null,button,kana);
      else{button.classList.add('is-audio-error');global.setTimeout(()=>button.classList.remove('is-audio-error'),650);}
+     if(event.detail!==0)button.blur();
     });
     grid.append(button);
    });

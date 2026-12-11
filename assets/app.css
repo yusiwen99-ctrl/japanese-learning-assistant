@@ -643,3 +643,21 @@ button:active:not(:disabled),[role="button"]:active,.tile:active,.lesson:active{
 #wordList .word>button{flex:0 0 44px}
 #modalContent .detail>.vocab-illustration{margin-left:auto;margin-right:auto}
 @media(max-width:380px){.vocab-illustration--list{width:58px;height:58px}.vocab-word-layout{gap:10px}}
+
+
+/* Modal lifecycle hardening: hidden/closing overlays must never intercept page input. */
+html.modal-open,body.modal-open{overflow:hidden!important;overscroll-behavior:none}
+.modal-overlay.hide,.modal-overlay.is-closing{pointer-events:none}
+.modal-overlay.hide{visibility:hidden!important}
+.modal-overlay:not(.hide):not(.is-closing){visibility:visible;pointer-events:auto}
+#audioSpeedControls:not(.is-visible){visibility:hidden!important;pointer-events:none!important}
+#audioSpeedControls.is-visible{visibility:visible;pointer-events:auto}
+
+/* Kana tiles keep a constant box model through audio and focus state changes. */
+.kana-grid{align-content:start;min-height:0;scrollbar-gutter:stable}
+.kana-cell{box-sizing:border-box;height:68px;min-height:68px;max-height:68px;padding:7px 3px;border-width:1px;outline-offset:2px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transform:none!important;transition:background-color .12s ease,box-shadow .12s ease,color .12s ease}
+.kana-cell:active,.kana-cell.is-loading,.kana-cell.is-playing{background:var(--mint);border-width:1px;box-shadow:inset 0 0 0 2px rgba(89,109,92,.18);transform:none!important}
+.kana-cell:focus:not(:focus-visible){outline:none;box-shadow:none}
+.kana-cell.is-loading:focus:not(:focus-visible),.kana-cell.is-playing:focus:not(:focus-visible){box-shadow:inset 0 0 0 2px rgba(89,109,92,.18)}
+.kana-cell .kana-audio-icon{width:16px;height:16px;flex:0 0 16px;margin-top:3px}
+@media(prefers-reduced-motion:reduce){.kana-cell{transition:none}}

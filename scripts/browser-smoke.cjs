@@ -291,6 +291,8 @@ async function visitPracticeSection(page, name) {
     assert(JSON.stringify(menuOrder) === JSON.stringify(['about','shortReading','grammar']), 'World drawer must permanently order intro first and short reading second: ' + JSON.stringify(menuOrder));
     const menuText = await page.locator('#modal .home-category-menu').innerText();
     assert(!['基礎学習','復習','食品製造業','マイページ'].some(label => menuText.includes(label)), 'The four redundant drawer destinations must be removed');
+    assert((await page.locator('#modal .home-category-option[data-category-page="shortReading"] span:last-child').innerText()) === '分主题日语短文与跟读训练',
+      'Short-reading menu subtitle must use the updated description');
     assert(await page.locator('#modal .home-category-option[data-category-page="shortReading"] svg[aria-label="東京タワー"]').count() === 1, 'Short-reading entry must use its terracotta Tokyo Tower icon');
     assert(await page.locator('#modal .home-category-option[data-category-page="grammar"] svg[aria-label="文法辞典"]').count() === 1, 'Grammar dictionary entry must use its sage dictionary icon');
     assert(await page.locator('#modal .home-category-option[data-category-page="about"] svg[aria-label="新芽"]').count() === 1, 'Japanese intro entry must use the sage sprout SVG');
@@ -303,7 +305,31 @@ async function visitPracticeSection(page, name) {
     assert((await page.locator('#modalContent .home-intro-route').innerText()).includes('① 认拼音') && (await page.locator('#modalContent .home-intro-route').innerText()).includes('④ 练实战'), 'Four-step learning route is incomplete');
     await page.locator('#modal button', {hasText:'关闭'}).click();
     await page.locator('#modal').waitFor({state:'hidden'});
+    const modalCleanup = await page.evaluate(() => ({
+      bodyOverflow: document.body.style.overflow,
+      htmlOverflow: document.documentElement.style.overflow,
+      bodyLocked: document.body.classList.contains('modal-open'),
+      htmlLocked: document.documentElement.classList.contains('modal-open'),
+      modalPointerEvents: getComputedStyle(document.querySelector('#modal')).pointerEvents,
+      speedVisibility: getComputedStyle(document.querySelector('#audioSpeedControls')).visibility,
+      speedPointerEvents: getComputedStyle(document.querySelector('#audioSpeedControls')).pointerEvents
+    }));
+    assert(!modalCleanup.bodyLocked && !modalCleanup.htmlLocked && modalCleanup.bodyOverflow !== 'hidden' && modalCleanup.htmlOverflow !== 'hidden',
+      'Closing intro modal must restore document scroll state: ' + JSON.stringify(modalCleanup));
+    assert(modalCleanup.modalPointerEvents === 'none' && modalCleanup.speedVisibility === 'hidden' && modalCleanup.speedPointerEvents === 'none',
+      'Closed modal/backdrop and hidden audio-rate controls must not intercept input: ' + JSON.stringify(modalCleanup));
     await visitSection(page,'home');
+    await page.locator('.home-brand-card').click();
+    await page.locator('#modal').waitFor({state:'visible'});
+    await page.locator('#modal button', {hasText:'关闭'}).click();
+    await page.locator('#modal').waitFor({state:'hidden'});
+    const menuCleanup = await page.evaluate(() => ({
+      bodyLocked: document.body.classList.contains('modal-open'),
+      htmlLocked: document.documentElement.classList.contains('modal-open'),
+      modalPointerEvents: getComputedStyle(document.querySelector('#modal')).pointerEvents
+    }));
+    assert(!menuCleanup.bodyLocked && !menuCleanup.htmlLocked && menuCleanup.modalPointerEvents === 'none',
+      'Closing the World second-level menu must also clear overlay state: '+JSON.stringify(menuCleanup));
     await page.locator('.home-brand-card').click();
     await page.locator('#modal').waitFor({state:'visible'});
     await page.waitForFunction(() => typeof window.openReadingArticle === 'function');
@@ -448,6 +474,23 @@ async function visitPracticeSection(page, name) {
     assert(yoonLayout.nowrap, 'Yoon katakana/romaji labels must not wrap');
     assert(yoonLayout.labels[0] === 'キャ · kya' && yoonLayout.labels[1] === 'キュ · kyu',
       'Yoon cells must show katakana paired with romaji: ' + JSON.stringify(yoonLayout.labels));
+    const firstKana = page.locator('#kanaArea .kana-cell').first();
+    await firstKana.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(80);
+    const beforeKanaTap = await firstKana.evaluate(node => {
+      const rect=node.getBoundingClientRect(),grid=node.closest('.kana-grid').getBoundingClientRect();
+      return {width:rect.width,height:rect.height,gridWidth:grid.width,gridHeight:grid.height,scrollY:window.scrollY,clientWidth:document.documentElement.clientWidth};
+    });
+    await firstKana.click();
+    const afterKanaTap = await firstKana.evaluate(node => {
+      const rect=node.getBoundingClientRect(),grid=node.closest('.kana-grid').getBoundingClientRect();
+      return {width:rect.width,height:rect.height,gridWidth:grid.width,gridHeight:grid.height,scrollY:window.scrollY,clientWidth:document.documentElement.clientWidth,focused:document.activeElement===node};
+    });
+    assert(Math.abs(beforeKanaTap.width-afterKanaTap.width)<0.1 && beforeKanaTap.height===afterKanaTap.height
+      && Math.abs(beforeKanaTap.gridWidth-afterKanaTap.gridWidth)<0.1 && Math.abs(beforeKanaTap.gridHeight-afterKanaTap.gridHeight)<0.1
+      && beforeKanaTap.clientWidth===afterKanaTap.clientWidth && !afterKanaTap.focused,
+      'Kana audio feedback must not resize the grid, shift viewport width, or retain touch focus: '+JSON.stringify({beforeKanaTap,afterKanaTap}));
+    await page.evaluate(() => window.KotonohaAudio.stop());
     // Every kana card must synchronously enter a visible loading state and resolve to its manifest-backed MP3.
     for (let index = 0; index < 104; index++) {
       const button = page.locator('#kanaArea .kana-cell').nth(index);
