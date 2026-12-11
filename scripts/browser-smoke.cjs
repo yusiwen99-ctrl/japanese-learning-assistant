@@ -321,6 +321,17 @@ async function visitPracticeSection(page, name) {
     await visitSection(page,'home');
     await page.locator('.home-brand-card').click();
     await page.locator('#modal').waitFor({state:'visible'});
+    await page.locator('#modal button', {hasText:'关闭'}).click();
+    await page.locator('#modal').waitFor({state:'hidden'});
+    const menuCleanup = await page.evaluate(() => ({
+      bodyLocked: document.body.classList.contains('modal-open'),
+      htmlLocked: document.documentElement.classList.contains('modal-open'),
+      modalPointerEvents: getComputedStyle(document.querySelector('#modal')).pointerEvents
+    }));
+    assert(!menuCleanup.bodyLocked && !menuCleanup.htmlLocked && menuCleanup.modalPointerEvents === 'none',
+      'Closing the World second-level menu must also clear overlay state: '+JSON.stringify(menuCleanup));
+    await page.locator('.home-brand-card').click();
+    await page.locator('#modal').waitFor({state:'visible'});
     await page.waitForFunction(() => typeof window.openReadingArticle === 'function');
     await page.locator('#modal .home-category-option[data-category-page="shortReading"]').click();
     await page.locator('#shortReading').waitFor({state:'visible'});
