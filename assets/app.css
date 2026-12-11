@@ -622,3 +622,24 @@ button:active:not(:disabled),[role="button"]:active,.tile:active,.lesson:active{
 .n4-grammar-card.n4-grammar-focus{border-color:#A8BCA5!important;background:linear-gradient(135deg,#EAF1E8 0%,#F7F8F3 100%)!important;box-shadow:0 0 0 2px rgba(130,145,125,.20),0 9px 24px rgba(46,74,62,.10)!important;animation:teacherGrammarFocus .55s ease-out}
 @keyframes teacherGrammarFocus{0%{box-shadow:0 0 0 5px rgba(130,145,125,.25),0 9px 24px rgba(46,74,62,.10)}100%{box-shadow:0 0 0 2px rgba(130,145,125,.20),0 9px 24px rgba(46,74,62,.10)}}
 @media(prefers-reduced-motion:reduce){.n4-grammar-card.n4-grammar-focus{animation:none}.n4-grammar-card{transition:none}}
+
+
+/* Wafu flat hand-drawn SVG vocabulary illustrations — inline vectors only. */
+.vocab-word-layout{display:flex;align-items:center;gap:13px;min-width:0;flex:1 1 auto}
+.vocab-word-copy{min-width:0;flex:1 1 auto}
+.vocab-illustration{display:grid;place-items:center;flex:0 0 auto;overflow:hidden;border:1px solid rgba(130,145,125,.16);border-radius:17px;background:linear-gradient(145deg,#F7F5EE 0%,#EEF2EA 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.85)}
+.vocab-illustration svg{display:block;width:100%;height:100%;max-width:100%}
+.vocab-illustration--list{width:66px;height:66px;border-radius:16px}
+.vocab-illustration--flashcard{width:132px;height:112px;margin:4px auto 13px;border-radius:22px;background:linear-gradient(145deg,#F6F3EA 0%,#EAF0E7 100%)}
+.vocab-illustration--detail{width:148px;height:132px;margin:5px auto 17px;border-radius:24px;background:linear-gradient(145deg,#F7F4EC 0%,#EAF0E7 100%)}
+.flashcard-illustration{min-height:0;display:grid;place-items:center}
+#flashcardFront{padding-top:10px}
+#flashcardFront .jp{text-align:center}
+#flashcardFront .kana{text-align:center}
+#wordList .word{align-items:center;gap:10px;min-width:0}
+#wordList .word .vocab-word-layout{cursor:pointer}
+#wordList .word .vocab-word-copy .jp{overflow-wrap:anywhere}
+#wordList .word .vocab-word-copy .meaning{overflow-wrap:anywhere}
+#wordList .word>button{flex:0 0 44px}
+#modalContent .detail>.vocab-illustration{margin-left:auto;margin-right:auto}
+@media(max-width:380px){.vocab-illustration--list{width:58px;height:58px}.vocab-word-layout{gap:10px}}
