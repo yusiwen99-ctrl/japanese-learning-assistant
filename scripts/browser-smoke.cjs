@@ -461,6 +461,26 @@ async function visitPracticeSection(page, name) {
       'Food-industry vocabulary must play its own manifest MP3: ' + JSON.stringify(industryPlayback));
 
     await visitSection(page, 'vocab');
+    const vocabularyArtAudit = await page.evaluate(() => ({
+      wordCount: window.KOTONOHA_WORDS.length,
+      mappedCount: window.KOTONOHA_WORDS.filter(word => window.KOTONOHA_VOCAB_ART.render(word).includes('<svg')).length,
+      visibleListCount: document.querySelectorAll('#wordList .vocab-illustration[data-vocab-theme] svg').length,
+      flashcardVisible: !!document.querySelector('#flashcardIllustration svg'),
+      themeCount: window.KOTONOHA_VOCAB_ART.themes.length,
+      literalNewline: formatQuestionHtml('第一行\\n第二行')
+    }));
+    assert(vocabularyArtAudit.wordCount === 267 && vocabularyArtAudit.mappedCount === 267,
+      'Every vocabulary entry must resolve to a vector illustration: ' + JSON.stringify(vocabularyArtAudit));
+    assert(vocabularyArtAudit.visibleListCount > 0 && vocabularyArtAudit.flashcardVisible && vocabularyArtAudit.themeCount >= 40,
+      'Vocabulary list and flashcard illustrations are not rendered as expected: ' + JSON.stringify(vocabularyArtAudit));
+    assert(vocabularyArtAudit.literalNewline === '第一行<br>第二行',
+      'Literal backslash-n question stems must become HTML line breaks: ' + vocabularyArtAudit.literalNewline);
+    await page.locator('#wordList .word .vocab-word-layout').first().click();
+    await page.locator('#modal').waitFor({ state: 'visible' });
+    assert(await page.locator('#modalContent .vocab-illustration--detail svg').count() === 1,
+      'Vocabulary detail modal must render its thematic SVG illustration');
+    await page.locator('#modal button', { hasText: '关闭' }).click();
+    await page.locator('#modal').waitFor({ state: 'hidden' });
     await assertSpeakerSvgButtons(page, '#wordList .word button', 'Vocabulary playback buttons');
     await visitPracticeSection(page, 'grammar');
     await assertSpeakerSvgButtons(page, '#grammarList .lesson .row button[aria-label="播放日语例句"]', 'Grammar example playback buttons');
