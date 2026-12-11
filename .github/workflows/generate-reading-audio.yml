@@ -3,7 +3,8 @@ name: Generate JR Tokyo reading VOICEVOX audio
 on:
   push:
     branches:
-      - feat/phase3-reading-menu-cleanup\n      - feat/home-intro-reading-chapters-2-3
+      - feat/phase3-reading-menu-cleanup
+      - feat/home-intro-reading-chapters-2-3
     paths:
       - 'audio-manifest.json'
       - 'scripts/generate-lesson-audio.cjs'
