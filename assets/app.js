@@ -29,7 +29,7 @@ function renderPracticeSaveRetry(host,retry){host.innerHTML='<div class="notice"
 function preparePracticeStart(module){const current=state.activePractice;if(current){const titles={foundationLesson:'N5课程练习',mockExam:'N5模拟考试',basicListening:'N5基础听力',industryListening:'食品工厂主管指令听力',industryRoleplay:'食品工厂现场角色扮演',industrySafety:'卫生管理与食品安全情景考试',industryQuiz:'食品工厂基础小测',industryPractical:'食品工厂现场综合测验',industryKnowledge:'食品卫生与质量专业考核',industryLanguage:'日语词汇×食品安全配对'};const oldTitle=titles[current.module]||'当前练习';const sameModule=current.module===module;const message=sameModule?'「'+oldTitle+'」尚未完成。重新开始会丢弃当前未完成进度，但不会影响历史成绩。确定重新开始吗？':'你还有未完成的「'+oldTitle+'」。开始新的练习会替换这条未完成进度，历史成绩不会受影响。确定切换吗？';if(!confirm(message))return false;clearActivePractice();}return true;}
 function renderResumePracticeNotice(){const host=$('myResumePracticeCard'),details=$('myResumePracticeDetails'),actionsHost=$('myResumePracticeActions');if(!host||!details||!actionsHost)return;const p=state.activePractice;const titles={foundationLesson:'N5课程练习',mockExam:'N5模拟考试',basicListening:'N5基础听力',industryListening:'食品工厂主管指令听力',industryRoleplay:'食品工厂现场角色扮演',industrySafety:'卫生管理与食品安全情景考试',industryQuiz:'食品工厂基础小测',industryPractical:'食品工厂现场综合测验',industryKnowledge:'食品卫生与质量专业考核',industryLanguage:'日语词汇×食品安全配对'};const actions={foundationLesson:resumeFoundationLesson,mockExam:resumeMockExam,basicListening:resumeBasicListening,industryListening:resumeIndustryListening,industryRoleplay:resumeIndustryRoleplay,industrySafety:resumeIndustrySafetyExam,industryQuiz:resumeIndustryQuiz,industryPractical:resumeIndustryPracticalExam,industryKnowledge:resumeIndustryKnowledgeExam,industryLanguage:resumeIndustryLanguageSafety};if(!p||!titles[p.module]||typeof actions[p.module]!=='function'){host.classList.add('hide');details.textContent='';actionsHost.replaceChildren();return;}const progress=p.answered?'第 '+(p.index+1)+' 题已作答':'准备回答第 '+(p.index+1)+' 题';details.textContent=titles[p.module]+' · '+progress+'（进度保存在本机）';actionsHost.replaceChildren();const resume=document.createElement('button');resume.type='button';resume.className='btn';resume.textContent='继续练习';resume.addEventListener('click',()=>actions[p.module]());const discard=document.createElement('button');discard.type='button';discard.className='secondary';discard.textContent='放弃本次练习';discard.addEventListener('click',discardSavedPractice);actionsHost.append(resume,discard);host.classList.remove('hide');}
 function discardSavedPractice(){if(!state.activePractice)return;if(!confirm('确定放弃这次未完成的练习吗？不会计入成绩。'))return;clearActivePractice();examActive=false;examAnswered=false;listenActive=false;listenAnswered=false;renderResumePracticeNotice();renderMockQuestionHomeIfIdle();renderListeningHome();}
-function renderMockQuestionHomeIfIdle(){if(state.activePractice?.module!=='mockExam'&&!examActive){$('examArea').innerHTML='<button class="btn" onclick="startMockExam()">开始考试</button>'; $('examProgress').textContent='尚未开始';}}
+function renderMockQuestionHomeIfIdle(){if(state.activePractice?.module!=='mockExam'&&!examActive){$('examArea').innerHTML='<div class="lesson"><p>题库共50题：助词15题、词汇15题、语法10题、阅读与听力10题。</p><button class="btn" onclick="startMockExam(\'random25\')">随机抽题 25 题模拟考</button><button class="secondary" style="margin:10px 0 0 8px" onclick="startMockExam(\'all50\')">全量 50 题顺序刷题</button></div>'; $('examProgress').textContent='尚未开始';}}
 
 function sortPracticeSessionsByCompletion(list){return [...(Array.isArray(list)?list:[])].sort((a,b)=>{const at=Date.parse(a?.completedAt||a?.date||'')||0,bt=Date.parse(b?.completedAt||b?.date||'')||0;return at-bt;});}
 function latestPracticeSession(list){return sortPracticeSessionsByCompletion(list).pop()||null;}
@@ -636,20 +636,66 @@ function speak(t,button){if(window.KotonohaAudio)return window.KotonohaAudio.pla
 function playVerbDictionaryAudio(text,button){if(window.KotonohaAudio)return window.KotonohaAudio.playDictionary(String(text),null,button);return false;}
 
 
-const LISTENING_QUESTIONS=[
-{id:'l1',audio:'私は毎日、日本語を勉強します。',q:'この人は毎日何をしますか。',choices:['日本語を勉強します','英語を勉強します','テレビを見ます','本を買います'],a:0,zh:'我每天学习日语。'},
-{id:'l2',audio:'今日は雨ですから、出かけません。',q:'この人はどうして出かけませんか。',choices:['忙しいから','雨だから','寒いから','病気だから'],a:1,zh:'因为今天下雨，所以不出门。'},
-{id:'l3',audio:'朝七時に起きて、朝ご飯を食べます。',q:'朝、何時に起きますか。',choices:['六時','七時','八時','九時'],a:1,zh:'早上七点起床，然后吃早饭。'},
-{id:'l4',audio:'このりんごは大きくて、おいしいです。',q:'りんごはどうですか。',choices:['小さくて、安いです','大きくて、おいしいです','高くて、まずいです','新しくて、きれいです'],a:1,zh:'这个苹果又大又好吃。'},
-{id:'l5',audio:'日曜日は働きません。家で本を読みます。',q:'日曜日、この人は何をしますか。',choices:['会社で働きます','学校へ行きます','家で本を読みます','友達に会います'],a:2,zh:'星期天不工作，在家读书。'},
-{id:'l6',audio:'日本の食べ物が好きです。特に、すしが好きです。',q:'この人は何が一番好きですか。',choices:['ラーメン','すし','カレー','納豆'],a:1,zh:'我喜欢日本食物，尤其喜欢寿司。'}
-];
-let listenIndex=0,listenScore=0,listenAnswered=false,listenActive=false;
 
+const LQ=(id,group,audio,kana,q,choices,a,zh,clue,why)=>({id,group,audio,kana,q,choices,a,zh,clue,why});
+const LISTENING_QUESTIONS=[
+LQ('l1','N5','私は毎日、日本語を勉強します。','わたしはまいにち、にほんごをべんきょうします。','この人は毎日何をしますか。',['日本語を勉強します','英語を勉強します','テレビを見ます','本を買います'],0,'我每天学习日语。','听清「毎日」之后的动作。','原文明确说每天学习日语。'),
+LQ('l2','N5','今日は雨ですから、出かけません。','きょうはあめですから、でかけません。','どうして出かけませんか。',['忙しいから','雨だから','寒いから','病気だから'],1,'因为今天下雨，所以不出门。','「ですから」前面说明原因。','原因是下雨，「から」表示理由。'),
+LQ('l3','N5','朝七時に起きて、朝ご飯を食べます。','あさしちじにおきて、あさごはんをたべます。','何時に起きますか。',['六時','七時','八時','九時'],1,'早上七点起床，然后吃早饭。','注意时间「七時に」。','起床时间是七点。'),
+LQ('l4','N5','このりんごは大きくて、おいしいです。','このりんごはおおきくて、おいしいです。','りんごはどうですか。',['小さくて安い','大きくておいしい','高くてまずい','新しくてきれい'],1,'这个苹果又大又好吃。','听两个形容词。','「大きくて、おいしい」说明苹果的特点。'),
+LQ('l5','N5','日曜日は働きません。家で本を読みます。','にちようびははたらきません。いえでほんをよみます。','日曜日に何をしますか。',['会社で働く','学校へ行く','家で本を読む','友達に会う'],2,'星期天不工作，在家读书。','注意「家で」后面的动作。','星期天在家读书。'),
+LQ('l6','N5','日本の食べ物が好きです。特に、すしが好きです。','にほんのたべものがすきです。とくに、すしがすきです。','特に何が好きですか。',['ラーメン','すし','カレー','納豆'],1,'我喜欢日本食物，尤其喜欢寿司。','「特に」表示尤其。','尤其喜欢寿司。'),
+LQ('l7','N5','このシャツは二千円です。カードで払います。','このしゃつはにせんえんです。かあどではらいます。','シャツはいくらですか。',['千円','千五百円','二千円','三千円'],2,'这件衬衫两千日元。我用卡付款。','价格是「二千円」。','衣服价格是两千日元。'),
+LQ('l8','N5','電車は八時十五分に駅を出ます。','でんしゃははちじじゅうごふんにえきをでます。','電車は何時に出ますか。',['八時','八時十五分','八時半','九時'],1,'电车八点十五分从车站出发。','听清分钟数。','出发时间是八点十五分。'),
+LQ('l9','N5','このりんごを三つください。','このりんごをみっつください。','りんごをいくつ買いますか。',['一つ','二つ','三つ','四つ'],2,'请给我三个苹果。','「三つ」是数量。','购买数量为三个。'),
+LQ('l10','N5','駅まで歩いて十分ぐらいです。','えきまであるいてじゅっぷんぐらいです。','駅までどのくらいかかりますか。',['五分','十分ぐらい','十五分','三十分'],1,'走到车站大约需要十分钟。','「ぐらい」表示大约。','步行约十分钟。'),
+LQ('l11','N4','窓を開けてもいいですか。少し暑いです。','まどをあけてもいいですか。すこしあついです。','何をしたいですか。',['窓を閉めたい','窓を開けたい','電気を消したい','外へ行きたい'],1,'可以打开窗户吗？有点热。','「てもいいですか」请求许可。','说话人想开窗。'),
+LQ('l12','N4','電車が遅れたので、会議に間に合いませんでした。','でんしゃがおくれたので、かいぎにまにあいませんでした。','会議に間に合わなかった理由は何ですか。',['寝坊','電車の遅れ','道に迷った','病院へ行った'],1,'因为电车晚点，所以没赶上会议。','「ので」前面是原因。','原因是电车晚点。'),
+LQ('l13','N4','週末は家で休もうと思っています。','しゅうまつはいえでやすもうとおもっています。','週末は何をするつもりですか。',['旅行する','仕事をする','家で休む','買い物する'],2,'我打算周末在家休息。','「ようと思っています」表示打算。','周末计划在家休息。'),
+LQ('l14','N4','荷物を持ちましょうか。','にもつをもちましょうか。','何を申し出ていますか。',['荷物を運ぶ','荷物を買う','荷物を送る','荷物を捨てる'],0,'我来帮你拿行李吧？','「ましょうか」提出帮助。','说话人主动提出拿行李。'),
+LQ('l15','N4','ここで写真を撮ってはいけません。','ここでしゃしんをとってはいけません。','何をしてはいけませんか。',['食べる','写真を撮る','話す','座る'],1,'这里禁止拍照。','「てはいけません」表示禁止。','禁止拍照。'),
+LQ('l16','N4','雨が降りそうなので、傘を持って行きます。','あめがふりそうなので、かさをもっていきます。','どうして傘を持って行きますか。',['雨が降りそう','日差しが強い','寒い','風がない'],0,'看起来要下雨了，所以我带伞去。','「そう」表示样态推测。','因为看起来要下雨。'),
+LQ('l17','N4','この薬を飲んだほうがいいですよ。','このくすりをのんだほうがいいですよ。','何を勧めていますか。',['薬を飲む','薬を買わない','病院へ行かない','水を飲まない'],0,'最好吃这种药哦。','「たほうがいい」提出建议。','建议服药。'),
+LQ('l18','N4','駅に着いたら、電話してください。','えきについたら、でんわしてください。','駅に着いた後、何をしますか。',['メール','電話','買い物','帰宅'],1,'到了车站之后，请打电话。','「たら」表示条件或先后。','到站后打电话。'),
+LQ('l19','N4','日本へ来てから、三か月になります。','にほんへきてから、さんかげつになります。','日本へ来てどのくらいですか。',['一か月','二か月','三か月','半年'],2,'来日本已经三个月了。','听清「三か月」。','来日本三个月。'),
+LQ('l20','N4','明日は早いので、今夜は早く寝るつもりです。','あしたははやいので、こんやははやくねるつもりです。','今夜どうするつもりですか。',['遅くまで起きる','早く寝る','友達に会う','映画を見る'],1,'明天要早起，所以今晚打算早点睡。','「つもりです」表示计划。','今晚计划早睡。'),
+LQ('l21','N4','もう一度説明していただけませんか。','もういちどせつめいしていただけませんか。','何を頼んでいますか。',['再说明一次','资料を捨てる','会议を开始する','回家'],0,'能请您再说明一次吗？','「ていただけませんか」礼貌请求。','请求对方再次说明。'),
+LQ('l22','N4','バスより電車のほうが早いと思います。','ばすよりでんしゃのほうがはやいとおもいます。','どちらが早いと思っていますか。',['バス','電車','タクシー','自転車'],1,'我觉得电车比公交车快。','「AよりBのほうが」表示B更……。','说话人认为电车更快。'),
+LQ('l23','食品製造','作業場に入る前に、石けんで手を洗い、消毒してください。','さぎょうばにはいるまえに、せっけんでてをあらい、しょうどくしてください。','入る前に何をしますか。',['手を洗って消毒','帽子を外す','原料を運ぶ','機械を動かす'],0,'进入作业区前，请用肥皂洗手并消毒。','注意「入る前に」和两个卫生动作。','进入车间前先洗手，再消毒。'),
+LQ('l24','食品製造','冷蔵庫の温度を確認して、記録表に書いてください。','れいぞうこのおんどをかくにんして、きろくひょうにかいてください。','温度を確認した後、何をしますか。',['記録表に書く','電源を切る','出荷する','床を洗う'],0,'请确认冷藏库温度并填写记录表。','「確認して」连接后续指令。','确认后填写记录表。'),
+LQ('l25','食品製造','賞味期限が昨日までの商品は、出荷しないでください。','しょうみきげんがきのうまでのしょうひんは、しゅっかしないでください。','どの商品を出荷してはいけませんか。',['期限が来月の商品','期限が昨日までの商品','今日作った商品','確認済みの商品'],1,'保质期截至昨天的商品不要出货。','「昨日まで」是期限线索。','过期商品不得出货。'),
+LQ('l26','食品製造','手袋が破れた場合は、作業を止めて新しい手袋に交換してください。','てぶくろがやぶれたばあいは、さぎょうをとめてあたらしいてぶくろにこうかんしてください。','手袋が破れたら、どうしますか。',['そのまま続ける','止めて交換する','洗わず続ける','出荷する'],1,'手套破损时停止作业并更换新手套。','「場合は」引出对应处理。','必须停止作业并更换手套。'),
+LQ('l27','食品製造','班長から今日の作業内容と注意点を確認してください。','はんちょうからきょうのさぎょうないようとちゅういてんをかくにんしてください。','誰に確認しますか。',['お客様','班長','運転手','店員'],1,'请向班长确认今天的工作内容和注意事项。','「班長から」表示信息来源。','向班长确认。'),
+LQ('l28','食品製造','加熱後の食品の中心温度を測り、基準値と比べてください。','かねつごのしょくひんのちゅうしんおんどをはかり、きじゅんちとくらべてください。','何を基準値と比べますか。',['室温','食品の中心温度','外箱の重さ','作業時間'],1,'测量加热后食品中心温度，并与标准值比较。','「中心温度を測り」是比较对象。','测量食品中心温度并核对标准。'),
+LQ('l29','食品製造','原材料のロット番号を確認してから、記録してください。','げんざいりょうのろっとばんごうをかくにんしてから、きろくしてください。','記録する前に何をしますか。',['ロット番号を確認','商品を洗う','機械を修理','休憩する'],0,'先确认原材料批次编号，再记录。','「てから」表示先后顺序。','记录前先核对批次编号。'),
+LQ('l30','食品製造','機械から異音がしたら、すぐに停止して責任者に報告してください。','きかいからいおんがしたら、すぐにていししてせきにんしゃにほうこくしてください。','異音がしたとき最初に何をしますか。',['作業を続ける','機械を停止する','音を無視する','包装する'],1,'机器发出异响时，立即停机并向负责人报告。','「すぐに停止して」是第一步。','先停止机器，再向负责人报告。')
+];
+let listenIndex=0,listenScore=0,listenAnswered=false,listenActive=false,listenRate=1;
+function setListeningRate(rate){listenRate=rate===0.8?0.8:1;if(window.KotonohaAudio)window.KotonohaAudio.setRate(listenRate);document.querySelectorAll('[data-listen-rate]').forEach(b=>{const on=Number(b.dataset.listenRate)===listenRate;b.setAttribute('aria-pressed',String(on));b.classList.toggle('active',on);});}
+
+
+// accent is the Tokyo pitch-accent nucleus for accentWord; cross-checked against Kanjium-derived dictionary entries.
 const SHADOW_LINES=[
-{jp:'毎日、日本語を勉強します。',zh:'我每天学习日语。'},
-{jp:'日本語は難しいですが、おもしろいです。',zh:'日语虽然难，但是很有趣。'},
-{jp:'将来、日本で働きたいです。',zh:'将来我想在日本工作。'}
+{jp:'毎日、日本語を勉強します。',kana:'まいにち、にほんごをべんきょうします。',group:'N4核心口语',accent:1,accentWord:'毎日',zh:'我每天学习日语。'},
+{jp:'日本語は難しいですが、おもしろいです。',kana:'にほんごはむずかしいですが、おもしろいです。',group:'N4核心口语',accent:0,accentWord:'日本語',zh:'日语虽然难，但是很有趣。'},
+{jp:'将来、日本で働きたいです。',kana:'しょうらい、にほんではたらきたいです。',group:'N4核心口语',accent:1,accentWord:'将来',zh:'将来我想在日本工作。'},
+{jp:'おはようございます。今日もよろしくお願いします。',kana:'おはようございます。きょうもよろしくおねがいします。',group:'寒暄与职场敬语',accent:1,accentWord:'今日',zh:'早上好。今天也请多关照。'},
+{jp:'お疲れさまです。先に失礼します。',kana:'おつかれさまです。さきにしつれいします。',group:'寒暄与职场敬语',accent:2,accentWord:'失礼',zh:'辛苦了。我先告辞了。'},
+{jp:'確認していただき、ありがとうございます。',kana:'かくにんしていただき、ありがとうございます。',group:'寒暄与职场敬语',accent:0,accentWord:'確認',zh:'感谢您帮忙确认。'},
+{jp:'もう一度説明していただけませんか。',kana:'もういちどせつめいしていただけませんか。',group:'寒暄与职场敬语',accent:0,accentWord:'説明',zh:'能请您再说明一次吗？'},
+{jp:'少し待ってもらってもいいですか。',kana:'すこしまってもらってもいいですか。',group:'寒暄与职场敬语',accent:2,accentWord:'少し',zh:'可以请您稍等一下吗？'},
+{jp:'明日は早く出勤するつもりです。',kana:'あしたははやくしゅっきんするつもりです。',group:'N4核心口语',accent:3,accentWord:'明日',zh:'我打算明天早点上班。'},
+{jp:'雨が降りそうなので、傘を持って行きます。',kana:'あめがふりそうなので、かさをもっていきます。',group:'N4核心口语',accent:1,accentWord:'雨',zh:'看起来要下雨，所以我带伞去。'},
+{jp:'仕事が終わってから、買い物に行きます。',kana:'しごとがおわってから、かいものにいきます。',group:'N4核心口语',accent:0,accentWord:'仕事',zh:'工作结束后，我去购物。'},
+{jp:'日本へ来る前に、少し日本語を勉強しました。',kana:'にほんへくるまえに、すこしにほんごをべんきょうしました。',group:'N4核心口语',accent:2,accentWord:'日本',zh:'来日本之前，我学了一点日语。'},
+{jp:'分からないことがあったら、聞いてください。',kana:'わからないことがあったら、きいてください。',group:'寒暄与职场敬语',accent:2,accentWord:'分かる',zh:'如果有不明白的地方，请问我。'},
+{jp:'手洗いの後、アルコールで消毒してください。',kana:'てあらいのあと、あるこおるでしょうどくしてください。',group:'食品制造现场',accent:0,accentWord:'消毒',zh:'洗手之后，请用酒精消毒。'},
+{jp:'作業を始める前に、体調を確認します。',kana:'さぎょうをはじめるまえに、たいちょうをかくにんします。',group:'食品制造现场',accent:1,accentWord:'作業',zh:'开始作业之前，确认身体状况。'},
+{jp:'冷蔵庫の温度を記録しました。',kana:'れいぞうこのおんどをきろくしました。',group:'食品制造现场',accent:1,accentWord:'温度',zh:'已经记录了冷藏库的温度。'},
+{jp:'賞味期限とロット番号を確認してください。',kana:'しょうみきげんとろっとばんごうをかくにんしてください。',group:'食品制造现场',accent:1,accentWord:'賞味',zh:'请确认最佳食用期限和批次编号。'},
+{jp:'手袋が破れたので、新しいものに交換します。',kana:'てぶくろがやぶれたので、あたらしいものにこうかんします。',group:'食品制造现场',accent:2,accentWord:'手袋',zh:'因为手套破了，所以我换一副新的。'},
+{jp:'機械に異常があります。すぐに報告します。',kana:'きかいにいじょうがあります。すぐにほうこくします。',group:'食品制造现场',accent:0,accentWord:'異常',zh:'机器有异常。我马上报告。'},
+{jp:'記録の数字をもう一度確認してもいいですか。',kana:'きろくのすうじをもういちどかくにんしてもいいですか。',group:'食品制造现场',accent:0,accentWord:'記録',zh:'可以让我再确认一次记录上的数字吗？'}
 ];
 let shadowIndex=0,shadowMode='sentence',shadowRecorder=null,shadowChunks=[],shadowBlob=null,shadowUrl=null,shadowStream=null,shadowRecognition=null,shadowSessionToken=0,shadowPlayback=null;
 function syncShadowRecordingControls(){
@@ -659,7 +705,7 @@ function syncShadowRecordingControls(){
  if(!recording&&$('recordStatus').textContent.startsWith('正在录音'))$('recordStatus').textContent='录音状态已中断。请确认麦克风已释放后重新开始。';
 }
 function renderShadowing(){syncShadowRecordingControls();updateShadowSentence();updateShadowMode();}
-function updateShadowSentence(){const x=SHADOW_LINES[shadowIndex];$('shadowSentenceLabel').textContent='第'+(shadowIndex+1)+'句 / 共'+SHADOW_LINES.length+'句';$('shadowJapanese').textContent=x.jp;$('shadowChinese').textContent=x.zh;}
+function updateShadowSentence(){const x=SHADOW_LINES[shadowIndex];$('shadowSentenceLabel').textContent='第'+(shadowIndex+1)+'句 / 共'+SHADOW_LINES.length+'句';$('shadowJapanese').textContent=x.jp;$('shadowChinese').textContent=x.zh;let meta=$('shadowPronunciationMeta');if(!meta){meta=document.createElement('p');meta.id='shadowPronunciationMeta';meta.className='sub';$('shadowJapanese').insertAdjacentElement('afterend',meta);}const circles=['⓪','①','②','③','④','⑤'];meta.textContent=(x.group||'')+' · 假名：'+x.kana+'　东京音声调核：'+(circles[x.accent]||'⓪')+'（'+x.accentWord+'）';}
 function updateShadowMode(){$('modeSentence').style.background=shadowMode==='sentence'?'#e5eee2':'';$('modeShadow').style.background=shadowMode==='shadow'?'#e5eee2':'';$('shadowModeDesc').textContent=shadowMode==='sentence'?'逐句模式：先播放一句标准音，再录制这一句。':'影子跟读：录音与标准音同步进行，请跟随播放即时朗读。';}
 function shadowRecordingActive(){return Boolean(shadowRecorder&&shadowRecorder.state!=='inactive');}
 function prepareShadowSentenceChange(){
@@ -731,30 +777,72 @@ function stopShadowPlayback(){if(shadowPlayback){shadowPlayback.pause();shadowPl
 function playShadowRecording(){if(!shadowUrl){$('recordStatus').textContent='请先完成一次录音。';return;}stopShadowPlayback();const audio=new Audio(shadowUrl);shadowPlayback=audio;audio.onended=()=>{if(shadowPlayback===audio)shadowPlayback=null;};audio.onerror=()=>{$('recordStatus').textContent='录音无法播放，请重试或检查浏览器音频权限。';if(shadowPlayback===audio)shadowPlayback=null;};audio.play().catch(()=>{$('recordStatus').textContent='录音无法播放，请重试或检查浏览器音频权限。';if(shadowPlayback===audio)shadowPlayback=null;});}
 
 
+
+const EQ=(id,group,kind,question,choices,answer,jp,kana,zh,why,distractors,audioText)=>({id,lessonId:'mockExam',index:Number(id.slice(1))-1,group,kind,question,choices,answer,jp,kana,zh,why,distractors,audioText:audioText||''});
+const MOCK_EXAM_QUESTIONS=[
+EQ('e01','助词','particle','私は毎朝六時（　）起きます。',['で','に','を','へ'],1,'私は毎朝六時に起きます。','わたしはまいあさろくじにおきます。','我每天早上六点起床。','具体时间点用「に」标记。「で」是动作场所或手段；「を」标记对象；「へ」表示方向。','で：不是动作场所。を：起きる不以时间为宾语。へ：不是移动方向。'),
+EQ('e02','助词','particle','図書館（　）本を読みます。',['に','へ','で','を'],2,'図書館で本を読みます。','としょかんでほんをよみます。','我在图书馆读书。','「で」标记读书动作发生的场所。存在地点「に」常与「あります／います」搭配。','に：不是静态存在地点。へ：移动方向。を：图书馆不是动作对象。'),
+EQ('e03','助词','particle','毎朝、水（　）飲みます。',['が','を','に','で'],1,'毎朝、水を飲みます。','まいあさ、みずをのみます。','我每天早上喝水。','他动词「飲む」的动作对象用「を」。','が：不是主语焦点。に：不是到达点。で：不是地点或手段。'),
+EQ('e04','助词','particle','教室（　）先生がいます。',['で','を','に','へ'],2,'教室に先生がいます。','きょうしつにせんせいがいます。','教室里有老师。','人或物存在的地点用「に」；动作发生的地点才用「で」。','で：动作场所。を：不能标记存在地点。へ：表示方向。'),
+EQ('e05','助词','particle','毎日、会社（　）行きます。',['で','へ','を','から'],1,'毎日、会社へ行きます。','まいにち、かいしゃへいきます。','我每天去公司。','「へ」表示移动方向，也可用「に」表示到达点。','で：不是动作发生地点。を：不是离开的场所。から：起点。'),
+EQ('e06','助词','particle','週末、友達（　）映画を見ました。',['と','に','で','から'],0,'週末、友達と映画を見ました。','しゅうまつ、ともだちとえいがをみました。','周末我和朋友看了电影。','「と」表示共同动作对象，即“和朋友一起”。','に：常用于「会う」的对象。で：地点或手段。から：起点。'),
+EQ('e07','助词','particle','仕事は午前九時（　）午後五時までです。',['まで','から','に','で'],1,'仕事は午前九時から午後五時までです。','しごとはごぜんくじからごごごじまでです。','工作时间从上午九点到下午五点。','「から～まで」成对表示起点和终点，空格处为起点。','まで：终点。に：具体时间点但不构成起点。で：不表示时间起点。'),
+EQ('e08','助词','particle','私（　）日本語を勉強しています。',['も','を','で','へ'],0,'私も日本語を勉強しています。','わたしもにほんごをべんきょうしています。','我也在学习日语。','「も」表示“也”，将说话人加入同类情况。','を：学习对象已由日本語标记。で：地点或手段。へ：方向。'),
+EQ('e09','助词','particle','この店（　）安いですが、あの店は高いです。',['が','を','は','に'],2,'この店は安いですが、あの店は高いです。','このみせはやすいですが、あのみせはたかいです。','这家店便宜，但是那家店贵。','「は」提示主题，并与后句的「は」构成对比。','が：不如「は」适合主题对比。を：不能标记形容词句主题。に：不是时间或到达点。'),
+EQ('e10','助词','particle','外で雨（　）降っています。',['を','が','に','と'],1,'外で雨が降っています。','そとであめがふっています。','外面正在下雨。','自然现象「雨が降る」中「雨」是主语，用「が」。','を：降る不是以雨为宾语的他动词。に：不是存在地点。と：不是并列或引用。'),
+EQ('e11','助词','particle','駅（　）友達に会いました。',['に','で','を','へ'],1,'駅で友達に会いました。','えきでともだちにあいました。','我在车站见了朋友。','动作发生地点用「で」，会面的对象用「に」。','に：在句中标记友達而不是地点。を：不是动作对象。へ：方向。'),
+EQ('e12','助词','particle','机の上（　）本があります。',['で','を','に','と'],2,'机の上に本があります。','つくえのうえにほんがあります。','桌子上有一本书。','存在句「あります」表示物品所在地点用「に」。','で：动作地点。を：不是存在句宾语。と：不表示位置。'),
+EQ('e13','助词','particle','スーパー（　）牛乳を買いました。',['に','で','へ','が'],1,'スーパーで牛乳を買いました。','すうぱあでぎゅうにゅうをかいました。','我在超市买了牛奶。','买东西是动作，动作发生地点用「で」；牛奶是对象，用「を」。','に：不是牛奶的存在地点。へ：移动方向。が：不标记购买对象。'),
+EQ('e14','助词','particle','母（　）電話がありました。',['まで','から','へ','で'],1,'母から電話がありました。','ははからでんわがありました。','接到了妈妈打来的电话。','「から」表示来源，即电话来自妈妈。','まで：终点。へ：方向。で：地点或手段。'),
+EQ('e15','助词','particle','駅（　）歩いて十分です。',['まで','から','に','を'],0,'駅まで歩いて十分です。','えきまであるいてじゅっぷんです。','走到车站需要十分钟。','「まで」表示移动终点或范围终点。','から：起点。に：也可表示到达点，但本题考查终点范围。を：不表示目的地终点。'),
+EQ('e16','词汇','vocab','「原材料」的读音是？',['げんざいりょう','げんさいりょう','げんざいれい','げんざいろう'],0,'原材料を確認します。','げんざいりょうをかくにんします。','确认原材料。','「原材料」读作「げんざいりょう」，指制造产品所用的基础材料。','げんさいりょう：ざい误读为さい。げんざいれい：末尾错误。げんざいろう：料不是ろう。'),
+EQ('e17','词汇','vocab','「賞味期限」是什么意思？',['生产日期','最佳食用期限','批次编号','保存温度'],1,'賞味期限を確認してください。','しょうみきげんをかくにんしてください。','请确认最佳食用期限。','「賞味期限」指在规定保存条件下品质保持良好的期限，不等于制造日期。','生产日期是製造日。批次编号是ロット番号。保存温度是保管温度。'),
+EQ('e18','词汇','vocab','「消毒」的读音是？',['しょうとく','しょうどく','せいどく','しょうど'],1,'手を洗ってから消毒します。','てをあらってからしょうどくします。','洗手之后进行消毒。','「消毒」读作「しょうどく」，指按规定方式进行消毒。','しょうとく：浊音误读清音。せいどく：首字错误。しょうど：漏掉く。'),
+EQ('e19','词汇','vocab','食品の「中心温度」は何ですか。',['车间空气温度','食品中心部位温度','包装机表面温度','冷藏库外部温度'],1,'食品の中心温度を測ります。','しょくひんのちゅうしんおんどをはかります。','测量食品中心部位的温度。','「中心温度」是食品内部中心位置的温度，按产品标准和现场程序核对。','室温、设备表面温度、冷库外温都不是食品中心温度。'),
+EQ('e20','词汇','vocab','「手袋」的读音是？',['てぶくろ','てふくろ','しゅぶくろ','てぶく'],0,'新しい手袋に交換してください。','あたらしいてぶくろにこうかんしてください。','请更换新的手套。','「手袋」读作「てぶくろ」，注意「ぶ」是浊音。','てふくろ：漏掉浊音。しゅぶくろ：首字错误。てぶく：漏掉末尾。'),
+EQ('e21','词汇','vocab','「異物」是什么意思？',['异物','原材料','包装标签','清洁工具'],0,'商品に異物が入っていないか確認します。','しょうひんにいぶつがはいっていないかかくにんします。','确认商品中是否混入异物。','「異物」指不应出现在食品或产品中的物质。','原材料是原材料。标签是ラベル。清洁工具是清掃用具。'),
+EQ('e22','词汇','vocab','「加熱」的读音是？',['かねつ','かあつ','がねつ','かねち'],0,'食品を十分に加熱します。','しょくひんをじゅうぶんにかねつします。','充分加热食品。','「加熱」读作「かねつ」，意思是加热。','かあつ：误拆音节。がねつ：首字不浊化。かねち：末尾错误。'),
+EQ('e23','词汇','vocab','「冷蔵庫」是什么意思？',['冷冻车','冷藏库／冰箱','烤箱','包装机'],1,'冷蔵庫の温度を記録します。','れいぞうこのおんどをきろくします。','记录冷藏库的温度。','「冷蔵庫」读作「れいぞうこ」，用于低温冷藏保存；冷冻库是「冷凍庫」。','冷冻车、烤箱、包装机均不是冷蔵庫。'),
+EQ('e24','词汇','vocab','「検品」是什么意思？',['检验商品或原料','清洗地面','安排休息','运输货物'],0,'届いた原料を検品します。','とどいたげんりょうをけんぴんします。','检查到货的原料。','「検品」检查数量、外观和状态是否符合要求。','清洗是洗浄／清掃。休息不是检品。运输是運搬。'),
+EQ('e25','词汇','vocab','「清掃」的读音是？',['せいそう','しょうそう','せいぞう','せいしょう'],0,'作業後、機械を清掃します。','さぎょうご、きかいをせいそうします。','作业后清洁机器。','「清掃」读作「せいそう」，注意与「製造（せいぞう）」区分。','しょうそう首字错误；せいぞう是製造；せいしょう末尾错误。'),
+EQ('e26','词汇','vocab','「報告」是什么意思？',['报告','交换','测量','消毒'],0,'異常があったら、すぐに報告します。','いじょうがあったら、すぐにほうこくします。','发生异常时我会立即报告。','「報告」是向负责人或相关人员传达情况。','交换是交換。测量是測定。消毒是消毒。'),
+EQ('e27','词汇','vocab','「出勤」的读音是？',['しゅっきん','しゅつきん','でっきん','しゅっこん'],0,'八時までに出勤してください。','はちじまでにしゅっきんしてください。','请在八点之前到岗。','「出勤」读作「しゅっきん」，促音「っ」需要短暂停顿。','しゅつきん没有正确促音。でっきん首字错误。しゅっこん后半错误。'),
+EQ('e28','词汇','vocab','「伝票」指什么？',['送货单／票据','工作手套','温度计','消毒液'],0,'伝票の数量を確認します。','でんぴょうのすうりょうをかくにんします。','确认票据上的数量。','「伝票」是业务票据或单据，用于核对货物和数量。','手套是手袋。温度计是温度計。消毒液是消毒液。'),
+EQ('e29','词汇','vocab','「休憩」的读音是？',['きゅうけい','きゅけい','きゅうげい','きょうけい'],0,'昼休みに休憩します。','ひるやすみにきゅうけいします。','午休时休息。','「休憩」读作「きゅうけい」，注意长音。','きゅけい漏长音；きゅうげい清浊音错误；きょうけい读音错误。'),
+EQ('e30','词汇','vocab','「予定」是什么意思？',['计划／安排','异常','数量','期限'],0,'明日の予定を確認します。','あしたのよていをかくにんします。','确认明天的安排。','「予定」读作「よてい」，表示预定的计划或安排。','异常是異常。数量是数量。期限是期限。'),
+EQ('e31','语法','grammar','手を洗って（　）、作業場に入ります。',['から','まで','ので','のに'],0,'手を洗ってから、作業場に入ります。','てをあらってから、さぎょうばにはいります。','洗手之后进入作业区。','「て形＋から」表示先完成前项，再进行后项。','まで是终点；ので表原因；のに表逆接。'),
+EQ('e32','语法','grammar','ここで写真を撮って（　）いけません。',['も','は','が','を'],1,'ここで写真を撮ってはいけません。','ここでしゃしんをとってはいけません。','这里禁止拍照。','「てはいけません」表示禁止，结构是て形＋は＋いけません。','てもいい表示许可；が、を不能组成该句型。'),
+EQ('e33','语法','grammar','今日は早く帰ら（　）なりません。',['なくて','ないと','ないで','なかった'],1,'今日は早く帰らないとなりません。','きょうははやくかえらないとなりません。','今天必须早点回去。','「ないといけません／なりません」表达义务；帰る的ない形是帰らない。','なくて常表原因或并列；ないで表不做；なかった是过去否定。'),
+EQ('e34','语法','grammar','明日は休みなので、友達に会う（　）です。',['つもり','ながら','こと','そう'],0,'明日は休みなので、友達に会うつもりです。','あしたはやすみなので、ともだちにあうつもりです。','因为明天休息，所以打算见朋友。','「辞书形＋つもりです」表示打算。','ながら表同时进行；こと需组成其他结构；そう表样态或传闻。'),
+EQ('e35','语法','grammar','この機械を使って（　）いいですか。',['は','も','が','を'],1,'この機械を使ってもいいですか。','このきかいをつかってもいいですか。','可以使用这台机器吗？','「て形＋もいいですか」用于请求许可。','てはいけません才表示禁止；が、を不能构成许可句型。'),
+EQ('e36','语法','grammar','以前、寿司を（　）ことがあります。',['食べる','食べて','食べた','食べない'],2,'以前、寿司を食べたことがあります。','いぜん、すしをたべたことがあります。','以前吃过寿司。','经历表达是「た形＋ことがあります」；食べる的た形为食べた。','食べる是辞书形；食べて是て形；食べない是否定形。'),
+EQ('e37','语法','grammar','雨が降っている（　）、出かけません。',['から','まで','しか','でも'],0,'雨が降っているから、出かけません。','あめがふっているから、でかけません。','因为正在下雨，所以不出门。','「から」接在普通形后说明原因。','まで表终点；しか需否定；でも不表示这里的原因。'),
+EQ('e38','语法','grammar','この部屋は静か（　）、勉強しやすいです。',['くて','で','に','な'],1,'この部屋は静かで、勉強しやすいです。','このへやはしずかで、べんきょうしやすいです。','这个房间很安静，容易学习。','な形容词连接句子用「で」；い形容词才用「くて」。','くて用于い形容词；に常作副词化；な用于名词修饰。'),
+EQ('e39','语法','grammar','友達が私に本を貸して（　）ました。',['あげ','くれ','もらい','ください'],1,'友達が私に本を貸してくれました。','ともだちがわたしにほんをかしてくれました。','朋友把书借给了我。','「くれる」表示别人为说话人或说话人一方做某事。句中动作主体是朋友，受益者是「私」，因此用「貸してくれました」。','あげる通常表示说话人一方向别人给予；もらう需要把受益者作为主语，如「私は友達に貸してもらいました」；ください是请求表达，不能接在此处构成过去叙述。'),
+EQ('e40','语法','grammar','ご飯を食べ（　）、薬を飲みます。',['てから','ながら','たり','ても'],0,'ご飯を食べてから、薬を飲みます。','ごはんをたべてから、くすりをのみます。','吃完饭之后吃药。','「てから」表示明确先后：先吃饭，再吃药。','ながら表同时；たり列举动作；ても表让步或许可。'),
+EQ('e41','阅读','reading','【短文】田中さんは毎朝七時に起きます。朝ご飯を食べてから、八時の電車で会社へ行きます。\\n問題：何時の電車に乗りますか。',['七時','八時','九時','十時'],1,'田中さんは八時の電車で会社へ行きます。','たなかさんははちじのでんしゃでかいしゃへいきます。','田中先生乘坐八点的电车去公司。','关键句是「八時の電車」。七点是起床时间，不是乘车时间。','七時混淆起床时间；九時、十時没有出现在短文。'),
+EQ('e42','阅读','reading','【短文】今日は雨です。山田さんは傘を持っていません。駅の店で傘を買ってから、学校へ行きました。\\n問題：どこで傘を買いましたか。',['学校','駅の店','家','会社'],1,'山田さんは駅の店で傘を買いました。','やまださんはえきのみせでかさをかいました。','山田先生在车站的商店买了伞。','「駅の店で傘を買ってから」直接给出购买地点。','学校是之后前往的地点；家和公司没有提及。'),
+EQ('e43','阅读','reading','【短文】工場では、作業を始める前に手を洗います。その後、清潔な手袋を着用します。\\n問題：手を洗った後、何をしますか。',['休憩する','手袋を着用する','商品を出荷する','機械を掃除する'],1,'その後、清潔な手袋を着用します。','そのご、せいけつなてぶくろをちゃくようします。','之后佩戴干净的手套。','「その後」指洗手之后，接着佩戴清洁手套。','休息、出货、清扫机器均非短文中的后续步骤。'),
+EQ('e44','阅读','reading','【短文】佐藤さんは土曜日に病院へ行きます。日曜日は家で休みます。月曜日から仕事をします。\\n問題：いつ仕事をしますか。',['土曜日','日曜日','月曜日','金曜日'],2,'佐藤さんは月曜日から仕事をします。','さとうさんはげつようびからしごとをします。','佐藤先生从星期一开始工作。','「月曜日から」说明开始工作的日期。','土曜日去医院，日曜日休息；金曜日没有提及。'),
+EQ('e45','阅读','reading','【短文】商品を包装した後、ラベルを確認します。賞味期限に間違いがあった場合は、リーダーに報告します。\\n問題：期限に間違いがあったら、どうしますか。',['そのまま出荷する','ラベルを捨てる','リーダーに報告する','作業を隠す'],2,'賞味期限に間違いがあった場合は、リーダーに報告します。','しょうみきげんにまちがいがあったばあいは、りいだあにほうこくします。','如果最佳食用期限有错误，就向组长报告。','发现期限错误要向组长报告，不能擅自放行。','直接出货或隐瞒都不合规；短文未要求丢弃标签。'),
+EQ('e46','听力','listening','何時に集合しますか。',['七時','七時半','八時','八時半'],1,'明日の朝、駅の前に七時半に集合してください。','あしたのあさ、えきのまえにしちじはんにしゅうごうしてください。','请明天早上七点半在车站前集合。','注意听「七時半」的「半」，不要只记住七点。','七时漏掉半点；八时、八时半均不符。','明日の朝、駅の前に七時半に集合してください。'),
+EQ('e47','听力','listening','話し手は何を買いますか。',['牛乳','パン','卵','水'],2,'スーパーで牛乳とパンを見ましたが、今日は卵を二つ買います。','すうぱあでぎゅうにゅうとぱんをみましたが、きょうはたまごをふたつかいます。','我在超市看了牛奶和面包，不过今天要买两个鸡蛋。','关键名词是「卵」，数量是两个。','牛奶、面包和水不是最终购买对象。','スーパーで牛乳とパンを見ましたが、今日は卵を二つ買います。'),
+EQ('e48','听力','listening','どうして遅れましたか。',['バスが来なかった','電車が遅れた','道に迷った','寝坊した'],1,'電車が遅れたので、会社に10分遅れました。','でんしゃがおくれたので、かいしゃにじゅっぷんおくれました。','因为电车晚点，所以我上班迟到了十分钟。','「電車が遅れたので」是迟到的直接原因。','公交车、迷路、睡过头均非原声原因。','電車が遅れたので、会社に10分遅れました。'),
+EQ('e49','听力','listening','作業の前に何を確認しますか。',['機械の色','原材料の数量','休憩時間','社員の住所'],1,'作業を始める前に、原材料の数量を確認してください。','さぎょうをはじめるまえに、げんざいりょうのすうりょうをかくにんしてください。','开始作业前，请确认原材料的数量。','听清「原材料の数量」这一检查对象。','机器颜色、休息时间和员工住址均非现场指令内容。','作業を始める前に、原材料の数量を確認してください。'),
+EQ('e50','听力','listening','異常があったとき、最初に何をしますか。',['作業を続ける','責任者へ報告する','商品を出荷する','記録を消す'],1,'機械に異常があったら、作業を止めて、すぐに責任者に報告してください。','きかいにいじょうがあったら、さぎょうをとめて、すぐにせきにんしゃにほうこくしてください。','机器发生异常时，请停止作业并立即向负责人报告。','现场异常时先停止相关作业，再按程序报告负责人。','继续作业、出货或删除记录都不符合异常处理流程。','機械に異常があったら、作業を止めて、すぐに責任者に報告してください。')
+];
+
 let examQuestions=[],examIndex=0,examScore=0,examAnswered=false,examActive=false;
-function startMockExamFromHome(event){if(event){event.preventDefault();event.stopPropagation();}startMockExam();if(examActive)go('exam');}
-function startMockExam(){if(!preparePracticeStart('mockExam'))return;
- const pool=[];Object.entries(FOUNDATION_LESSONS).filter(([lessonId])=>/^n5-l0[1-7]$/.test(lessonId)).forEach(([lessonId,lesson])=>(lesson.questions||[]).forEach((q,index)=>pool.push({lessonId,index,question:q[0],choices:q[1],answer:q[2],why:q[3]})));ADJ_QUESTIONS.forEach((q,index)=>pool.push({lessonId:'n5-l08',index,question:q.q,choices:q.choices,answer:q.a,why:q.why}));KARA_QUESTIONS.forEach((q,index)=>pool.push({lessonId:'n5-l09',index,question:q.q,choices:q.choices,answer:q.a,why:q.why}));
- for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
- examQuestions=pool.slice(0,Math.min(15,pool.length));examIndex=0;examScore=0;examAnswered=false;examActive=true;storeActivePractice({module:'mockExam',index:examIndex,score:examScore,questions:examQuestions,answered:false,selected:null});renderMockQuestion();
-}
-function renderMockQuestion(){
- const host=$('examArea');if(!host)return;
- if(examIndex>=examQuestions.length){
-  if(!examActive)return;examActive=false;
-  const pct=Math.round(examScore/examQuestions.length*100);if(!persistPracticeCompletion('mockExam','examSessions',{id:createSessionId(),date:today(),completedAt:new Date().toISOString(),score:examScore,total:examQuestions.length,percent:pct})){examActive=true;renderPracticeSaveRetry(host,'renderMockQuestion');return;}$('examProgress').textContent='考试完成';host.innerHTML='<div class="notice">考试完成！答对 '+examScore+' / '+examQuestions.length+' 题，正确率 '+pct+'%。'+(pct>=80?'表现不错，继续保持！':pct>=60?'基础已有一定掌握，建议复习错题。':'建议回到课程讲解巩固基础。')+'</div><button class="btn" onclick="startMockExam()">再考一次</button><button class="secondary" style="margin-left:8px" onclick="go(\'review\');renderWrongReview()">查看错题</button>';return;
- }
- const q=examQuestions[examIndex];examAnswered=state.activePractice?.module==='mockExam'&&state.activePractice.index===examIndex&&state.activePractice.answered===true;$('examProgress').textContent='第 '+(examIndex+1)+' / '+examQuestions.length+' 题';
- host.innerHTML='<div class="lesson"><p>第 '+(examIndex+1)+' 题</p><b>'+q.question+'</b><div id="examChoices" style="display:grid;gap:8px;margin-top:12px"></div><div id="examFeedback"></div></div>';
- const choices=$('examChoices');q.choices.forEach((c,i)=>{const b=document.createElement('button');b.className='secondary';b.style.textAlign='left';b.textContent=String.fromCharCode(65+i)+'. '+c;b.onclick=()=>answerMockQuestion(i);choices.append(b);});if(examAnswered&&Number.isInteger(state.activePractice.selected))answerMockQuestion(state.activePractice.selected,true);
-}
-function answerMockQuestion(choice,restoring=false){
- if(examAnswered&&!restoring)return;const q=examQuestions[examIndex];if(!q||!Number.isInteger(choice)||choice<0||choice>=q.choices.length)return;examAnswered=true;const correct=choice===q.answer;if(correct&&!restoring)examScore++;if(!restoring)storeActivePractice({module:'mockExam',index:examIndex,score:examScore,questions:examQuestions,answered:true,selected:choice});
- const key=q.lessonId+'-q'+q.index;
- if(!restoring){if(correct){clearCourseWrong(key);}else{delete state.courseWrongTombstones?.[key];state.courseWrong[key]={lessonId:q.lessonId,question:q.question,selected:q.choices[choice],answer:q.choices[q.answer],why:q.why,updatedAt:new Date().toISOString()};}}
- if(!restoring)save();applyAnswerFeedback($('examChoices'),q.answer,choice,!restoring);
- $('examFeedback').innerHTML='<div class="notice" style="margin-top:12px">'+(correct?'回答正确！':'回答错误。')+'<br>正确答案：'+q.choices[q.answer]+'<br>'+q.why+'</div><button class="btn" style="margin-top:10px" onclick="nextMockQuestion()">'+(examIndex===examQuestions.length-1?'查看成绩':'下一题')+'</button>';
-}
+function startMockExamFromHome(event){if(event){event.preventDefault();event.stopPropagation();}startMockExam('random25');if(examActive)go('exam');}
+function startMockExamAllFromHome(event){if(event){event.preventDefault();event.stopPropagation();}startMockExam('all50');if(examActive)go('exam');}
+function startMockExam(mode='random25'){if(!preparePracticeStart('mockExam'))return;const pool=MOCK_EXAM_QUESTIONS.slice();if(mode==='random25'){for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}examQuestions=pool.slice(0,25);}else examQuestions=pool;examIndex=0;examScore=0;examAnswered=false;examActive=true;storeActivePractice({module:'mockExam',index:examIndex,score:examScore,questions:examQuestions,answered:false,selected:null});renderMockQuestion();}
+function renderMockQuestionHomeIfIdle(){if(state.activePractice?.module!=='mockExam'&&!examActive){$('examArea').innerHTML='<div class="lesson"><p>题库共50题：助词15题、词汇15题、语法10题、阅读与听力10题。</p><button class="btn" onclick="startMockExam(\'random25\')">随机抽题 25 题模拟考</button><button class="secondary" style="margin:10px 0 0 8px" onclick="startMockExam(\'all50\')">全量 50 题顺序刷题</button></div>';$('examProgress').textContent='尚未开始';}}
+function mockQuestionLabel(q){return q.group==='助词'?'助词专项':q.group==='词汇'?'文字词汇与汉字读音':q.group==='语法'?'基础语法与句型接续':q.group==='阅读'?'短文阅读理解':'听力理解';}
+function playMockQuestionAudio(){const q=examQuestions[examIndex];if(q&&q.kind==='listening'&&!examAnswered)speak(q.audioText||q.jp);}
+function playMockAnswerAudio(){const q=examQuestions[examIndex];if(q&&examAnswered)speak(q.jp||q.question);}
+function mockExplanationHtml(q){return '<div class="notice" style="margin-top:12px"><b>正确答案：</b>'+escapeAudioHtml(q.choices[q.answer])+'<br><b>完整正确原句：</b>'+escapeAudioHtml(q.jp||q.question)+'<br><b>假名：</b>'+escapeAudioHtml(q.kana||'')+'<br><b>整句中文：</b>'+escapeAudioHtml(q.zh||'')+'<br><b>详细解析：</b>'+escapeAudioHtml(q.why||'请结合题干理解正确选项。')+'<br><b>干扰项错误原因：</b>'+escapeAudioHtml(q.distractors||'其他选项与题干语法或语义不符。')+'</div><button class="secondary" style="margin-top:10px" onclick="playMockAnswerAudio()">朗读完整正确原句</button>';}
+function renderMockQuestion(){const host=$('examArea');if(!host)return;if(examIndex>=examQuestions.length){if(!examActive)return;examActive=false;const pct=Math.round(examScore/examQuestions.length*100);if(!persistPracticeCompletion('mockExam','examSessions',{id:createSessionId(),date:today(),completedAt:new Date().toISOString(),score:examScore,total:examQuestions.length,percent:pct})){examActive=true;renderPracticeSaveRetry(host,'renderMockQuestion');return;}$('examProgress').textContent='考试完成';host.innerHTML='<div class="notice">考试完成！答对 '+examScore+' / '+examQuestions.length+' 题，正确率 '+pct+'%。'+(pct>=80?'表现不错，继续保持！':pct>=60?'基础已有一定掌握，建议复习错题。':'建议复习错题并回到课程巩固基础。')+'</div><button class="btn" onclick="startMockExam(\'random25\')">再做随机25题</button><button class="secondary" style="margin:10px 0 0 8px" onclick="startMockExam(\'all50\')">全量50题顺序刷题</button><button class="secondary" style="margin-left:8px" onclick="go(\'review\');renderWrongReview()">查看错题</button>';return;}const q=examQuestions[examIndex];examAnswered=state.activePractice?.module==='mockExam'&&state.activePractice.index===examIndex&&state.activePractice.answered===true;$('examProgress').textContent='第 '+(examIndex+1)+' / '+examQuestions.length+' 题 · '+(q.group||'综合');host.innerHTML='<div class="lesson"><p>第 '+(examIndex+1)+' 题 / '+escapeAudioHtml(mockQuestionLabel(q))+'</p><div style="white-space:pre-line;font-weight:700">'+escapeAudioHtml(q.question)+'</div>'+(q.kind==='listening'&&!examAnswered?'<button class="btn" style="margin-top:12px" onclick="playMockQuestionAudio()">播放听力题目原声</button>':'')+'<div id="examChoices" style="display:grid;gap:8px;margin-top:12px"></div><div id="examFeedback"></div></div>';const choices=$('examChoices');q.choices.forEach((c,i)=>{const button=document.createElement('button');button.className='secondary';button.style.textAlign='left';button.style.whiteSpace='normal';button.textContent=String.fromCharCode(65+i)+'. '+c;button.onclick=()=>answerMockQuestion(i);choices.append(button);});if(examAnswered&&Number.isInteger(state.activePractice.selected))answerMockQuestion(state.activePractice.selected,true);}
+function answerMockQuestion(choice,restoring=false){if(examAnswered&&!restoring)return;const q=examQuestions[examIndex];if(!q||!Number.isInteger(choice)||choice<0||choice>=q.choices.length)return;examAnswered=true;const correct=choice===q.answer;if(correct&&!restoring)examScore++;if(!restoring)storeActivePractice({module:'mockExam',index:examIndex,score:examScore,questions:examQuestions,answered:true,selected:choice});const key=(q.lessonId||'mockExam')+'-q'+q.index;if(!restoring){if(correct)clearCourseWrong(key);else{delete state.courseWrongTombstones?.[key];state.courseWrong[key]={lessonId:q.lessonId||'mockExam',question:q.question,selected:q.choices[choice],answer:q.choices[q.answer],why:q.why,updatedAt:new Date().toISOString()};}}if(!restoring)save();applyAnswerFeedback($('examChoices'),q.answer,choice,!restoring);$('examFeedback').innerHTML=(correct?'<div class="notice" style="margin-top:12px">回答正确！</div>':'<div class="notice" style="margin-top:12px">回答错误，请记住正确答案。</div>')+mockExplanationHtml(q)+'<button class="btn" style="margin-top:10px" onclick="nextMockQuestion()">'+(examIndex===examQuestions.length-1?'查看成绩':'下一题')+'</button>';}
 function nextMockQuestion(){if(!examAnswered)return;examIndex++;examAnswered=false;if(examIndex<examQuestions.length)storeActivePractice({module:'mockExam',index:examIndex,score:examScore,questions:examQuestions,answered:false,selected:null});renderMockQuestion();}
 
 const INDUSTRY_SCENES=[
@@ -1023,20 +1111,12 @@ function renderWrongReview(){
  entries.forEach(x=>{const card=document.createElement('div');card.className='lesson';const title=document.createElement('b');title.textContent=x.question||'未命名题目';const selected=document.createElement('p');selected.textContent='你的答案：'+(x.selected||'未记录');const answer=document.createElement('p');answer.textContent='正确答案：'+(x.answer||'未记录');const why=document.createElement('p');why.className='sub';why.textContent=x.why||'';const done=document.createElement('button');done.className='secondary';done.textContent='标记已复习';done.onclick=()=>{if(x.kind==='course')clearCourseWrong(x.key);else if(x.kind==='industry'){const item=(state.industryWrong||[]).find(v=>v&&v.id===x.key);if(item)item.reviewed=true;}else if(x.source)x.source.reviewed=true;save();renderWrongReview();};card.append(title,selected,answer,why,done);host.append(card);});
 }
 
-function renderListeningHome(){if(!listenActive){$('listenProgress').textContent='准备开始';$('listenArea').innerHTML='<button class="btn" onclick="startListeningQuiz()">开始听力练习</button>';}}
+
+function renderListeningHome(){if(!listenActive){$('listenProgress').textContent='共30题 · N5 10题 / N4 12题 / 食品制造现场8题';$('listenArea').innerHTML='<button class="btn" onclick="startListeningQuiz()">开始听力练习</button>';}}
 function startListeningQuiz(){if(!preparePracticeStart('basicListening'))return;listenIndex=0;listenScore=0;listenAnswered=false;listenActive=true;storeActivePractice({module:'basicListening',index:listenIndex,score:listenScore,answered:false,selected:null});renderListeningQuestion();}
-function playListeningAudio(){const q=LISTENING_QUESTIONS[listenIndex];if(q)speak(q.audio);}
-function renderListeningQuestion(){
- const host=$('listenArea');if(!host)return;
- if(listenIndex>=LISTENING_QUESTIONS.length){if(!listenActive)return;listenActive=false;const pct=Math.round(listenScore/LISTENING_QUESTIONS.length*100);const rec={id:createSessionId(),date:today(),completedAt:new Date().toISOString(),score:listenScore,total:LISTENING_QUESTIONS.length,percent:pct};if(!persistPracticeCompletion('basicListening','listeningSessions',rec)){listenActive=true;renderPracticeSaveRetry(host,'renderListeningQuestion');return;}$('listenProgress').textContent='练习完成';host.innerHTML='<div class="notice">完成！答对 '+listenScore+' / '+LISTENING_QUESTIONS.length+' 题，正确率 '+pct+'%。</div><button class="btn" onclick="startListeningQuiz()">再练一次</button>';return;}
- const q=LISTENING_QUESTIONS[listenIndex];listenAnswered=state.activePractice?.module==='basicListening'&&state.activePractice.index===listenIndex&&state.activePractice.answered===true;$('listenProgress').textContent='第 '+(listenIndex+1)+' / '+LISTENING_QUESTIONS.length+' 题';
- host.innerHTML='<div class="lesson"><p><b>第 '+(listenIndex+1)+' 题</b></p><button class="btn" onclick="playListeningAudio()"><svg class="speaker-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4z"/><path d="M16 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"/></svg> 播放日语音频</button><p style="margin-top:16px"><b>'+q.q+'</b></p><div id="listenChoices" style="display:grid;gap:8px;margin-top:12px">'+q.choices.map((c,i)=>'<button class="secondary" style="text-align:left;white-space:normal" onclick="answerListening('+i+')">'+String.fromCharCode(65+i)+'. '+c+'</button>').join('')+'</div><div id="listenFeedback"></div></div>';if(listenAnswered&&Number.isInteger(state.activePractice.selected))answerListening(state.activePractice.selected,true);
-}
-function answerListening(choice,restoring=false){
- if(listenAnswered&&!restoring)return;const q=LISTENING_QUESTIONS[listenIndex];if(!q||!Number.isInteger(choice)||choice<0||choice>=q.choices.length)return;listenAnswered=true;const ok=choice===q.a;if(ok&&!restoring)listenScore++;if(!restoring&&!ok)recordIndustryWrong('basicListening',listenIndex,q,choice,q.choices,q.a);if(!restoring)storeActivePractice({module:'basicListening',index:listenIndex,score:listenScore,answered:true,selected:choice});
- applyAnswerFeedback($('listenChoices'),q.a,choice,!restoring);
- $('listenFeedback').innerHTML='<div class="notice" style="margin-top:12px">'+(ok?'回答正确！':'这题答错了。')+'<br>正确答案：'+q.choices[q.a]+'<br><b>听力原文：</b>'+q.audio+'<br><b>中文：</b>'+q.zh+'</div><button class="btn" style="margin-top:10px" onclick="nextListeningQuestion()">'+(listenIndex===LISTENING_QUESTIONS.length-1?'查看成绩':'下一题')+'</button>';
-}
+function playListeningAudio(){const q=LISTENING_QUESTIONS[listenIndex];if(q){if(window.KotonohaAudio)window.KotonohaAudio.setRate(listenRate);speak(q.audio);}}
+function renderListeningQuestion(){const host=$('listenArea');if(!host)return;if(listenIndex>=LISTENING_QUESTIONS.length){if(!listenActive)return;listenActive=false;const pct=Math.round(listenScore/LISTENING_QUESTIONS.length*100);const rec={id:createSessionId(),date:today(),completedAt:new Date().toISOString(),score:listenScore,total:LISTENING_QUESTIONS.length,percent:pct};if(!persistPracticeCompletion('basicListening','listeningSessions',rec)){listenActive=true;renderPracticeSaveRetry(host,'renderListeningQuestion');return;}$('listenProgress').textContent='练习完成';host.innerHTML='<div class="notice">完成！答对 '+listenScore+' / '+LISTENING_QUESTIONS.length+' 题，正确率 '+pct+'%。</div><button class="btn" onclick="startListeningQuiz()">再练一次</button>';return;}const q=LISTENING_QUESTIONS[listenIndex];listenAnswered=state.activePractice?.module==='basicListening'&&state.activePractice.index===listenIndex&&state.activePractice.answered===true;$('listenProgress').textContent='第 '+(listenIndex+1)+' / '+LISTENING_QUESTIONS.length+' 题 · '+q.group;host.innerHTML='<div class="lesson"><p><b>第 '+(listenIndex+1)+' 题</b></p><button class="btn" onclick="playListeningAudio()">播放日语原声 / 重听</button><div style="display:flex;gap:8px;margin:10px 0"><button type="button" data-listen-rate="1" aria-pressed="'+(listenRate===1)+'" onclick="setListeningRate(1)">常速 1.0x</button><button type="button" data-listen-rate="0.8" aria-pressed="'+(listenRate===0.8)+'" onclick="setListeningRate(0.8)">慢速 0.8x</button></div><p style="margin-top:16px"><b>'+escapeAudioHtml(q.q)+'</b></p><div id="listenChoices" style="display:grid;gap:8px;margin-top:12px"></div><div id="listenFeedback"></div></div>';const choices=$('listenChoices');q.choices.forEach((c,i)=>{const button=document.createElement('button');button.className='secondary';button.style.textAlign='left';button.style.whiteSpace='normal';button.textContent=String.fromCharCode(65+i)+'. '+c;button.onclick=()=>answerListening(i);choices.append(button);});if(listenAnswered&&Number.isInteger(state.activePractice.selected))answerListening(state.activePractice.selected,true);}
+function answerListening(choice,restoring=false){if(listenAnswered&&!restoring)return;const q=LISTENING_QUESTIONS[listenIndex];if(!q||!Number.isInteger(choice)||choice<0||choice>=q.choices.length)return;listenAnswered=true;const ok=choice===q.a;if(ok&&!restoring)listenScore++;if(!restoring&&!ok)recordIndustryWrong('basicListening',listenIndex,q,choice,q.choices,q.a);if(!restoring)storeActivePractice({module:'basicListening',index:listenIndex,score:listenScore,answered:true,selected:choice});applyAnswerFeedback($('listenChoices'),q.a,choice,!restoring);$('listenFeedback').innerHTML='<div class="notice" style="margin-top:12px">'+(ok?'回答正确！':'这题答错了。')+'<br><b>听力原文：</b>'+escapeAudioHtml(q.audio)+'<br><b>假名：</b>'+escapeAudioHtml(q.kana)+'<br><b>整句中文：</b>'+escapeAudioHtml(q.zh)+'<br><b>解题关键：</b>'+escapeAudioHtml(q.clue)+'<br><b>详细解析：</b>'+escapeAudioHtml(q.why)+'</div><button class="secondary" style="margin-top:10px" onclick="playListeningAudio()">重听原声对照</button><button class="btn" style="margin-top:10px;margin-left:8px" onclick="nextListeningQuestion()">'+(listenIndex===LISTENING_QUESTIONS.length-1?'查看成绩':'下一题')+'</button>';}
 function nextListeningQuestion(){if(!listenAnswered)return;listenIndex++;listenAnswered=false;if(listenIndex<LISTENING_QUESTIONS.length)storeActivePractice({module:'basicListening',index:listenIndex,score:listenScore,answered:false,selected:null});renderListeningQuestion();}
 
 $('search').addEventListener('input',()=>{renderWords();renderFlashcard()});$('filter').addEventListener('change',()=>{renderWords();renderFlashcard()});$('grammarSearch').addEventListener('input',renderGrammar);
