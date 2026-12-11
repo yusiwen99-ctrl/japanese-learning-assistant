@@ -477,19 +477,14 @@ async function visitPracticeSection(page, name) {
     const firstKana = page.locator('#kanaArea .kana-cell').first();
     await firstKana.scrollIntoViewIfNeeded();
     await page.waitForTimeout(80);
-    const beforeKanaTap = await firstKana.evaluate(node => {
-      const rect=node.getBoundingClientRect(),grid=node.closest('.kana-grid').getBoundingClientRect();
-      return {width:rect.width,height:rect.height,gridWidth:grid.width,gridHeight:grid.height,scrollY:window.scrollY,clientWidth:document.documentElement.clientWidth};
-    });
+    const beforeKanaTap = await page.evaluate(() => ({scrollY:window.scrollY,documentHeight:document.documentElement.scrollHeight,appHeight:document.querySelector('.app').getBoundingClientRect().height,clientWidth:document.documentElement.clientWidth}));
     await firstKana.click();
-    const afterKanaTap = await firstKana.evaluate(node => {
-      const rect=node.getBoundingClientRect(),grid=node.closest('.kana-grid').getBoundingClientRect();
-      return {width:rect.width,height:rect.height,gridWidth:grid.width,gridHeight:grid.height,scrollY:window.scrollY,clientWidth:document.documentElement.clientWidth,focused:document.activeElement===node};
-    });
-    assert(Math.abs(beforeKanaTap.width-afterKanaTap.width)<0.1 && beforeKanaTap.height===afterKanaTap.height
-      && Math.abs(beforeKanaTap.gridWidth-afterKanaTap.gridWidth)<0.1 && Math.abs(beforeKanaTap.gridHeight-afterKanaTap.gridHeight)<0.1
-      && beforeKanaTap.clientWidth===afterKanaTap.clientWidth && !afterKanaTap.focused,
-      'Kana audio feedback must not resize the grid, shift viewport width, or retain touch focus: '+JSON.stringify({beforeKanaTap,afterKanaTap}));
+    await page.waitForFunction(() => ['playing','ended','error'].includes(window.KotonohaAudio.getDiagnostics().lastPlaybackEvent));
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    const afterKanaTap = await firstKana.evaluate(node => {const rect=node.getBoundingClientRect(),grid=node.closest('.kana-grid').getBoundingClientRect();return {width:rect.width,height:rect.height,gridWidth:grid.width,gridHeight:grid.height,scrollY:window.scrollY,documentHeight:document.documentElement.scrollHeight,appHeight:document.querySelector('.app').getBoundingClientRect().height,clientWidth:document.documentElement.clientWidth,focused:document.activeElement===node};});
+    assert(Math.abs(beforeKanaTap.scrollY-afterKanaTap.scrollY)<0.5 && Math.abs(beforeKanaTap.documentHeight-afterKanaTap.documentHeight)<0.5 && Math.abs(beforeKanaTap.appHeight-afterKanaTap.appHeight)<0.5 && beforeKanaTap.clientWidth===afterKanaTap.clientWidth && !afterKanaTap.focused,
+      'Kana audio start must cause zero scrollY/document/app-height shift and must not retain pointer focus: '+JSON.stringify({beforeKanaTap,afterKanaTap}));
+    assert(afterKanaTap.height===68 && afterKanaTap.gridHeight>0,'Kana tap changed fixed tile geometry: '+JSON.stringify(afterKanaTap));
     await page.evaluate(() => window.KotonohaAudio.stop());
     // Every kana card must synchronously enter a visible loading state and resolve to its manifest-backed MP3.
     for (let index = 0; index < 104; index++) {
@@ -534,6 +529,10 @@ async function visitPracticeSection(page, name) {
     const firstIndustryAudio=page.locator('#industryWordList .word button').first();
     const industryFallbackBaseline=await page.evaluate(() => window.KotonohaAudio.getDiagnostics().fallbackCount);
     await firstIndustryAudio.scrollIntoViewIfNeeded();
+    const industryScrollBaseline=await page.evaluate(()=>({y:window.scrollY,height:document.documentElement.scrollHeight,appHeight:document.querySelector('.app').getBoundingClientRect().height}));
+    const industryScrollAfter=await page.evaluate(async()=>{const root=document.documentElement,previousBehavior=root.style.scrollBehavior;root.style.scrollBehavior='auto';const max=()=>root.scrollHeight-window.innerHeight;for(let i=1;i<=5;i++){window.scrollTo(0,max()*i/5);await new Promise(resolve=>requestAnimationFrame(resolve));}await new Promise(resolve=>requestAnimationFrame(resolve));const result={y:window.scrollY,maxY:max(),height:root.scrollHeight,appHeight:document.querySelector('.app').getBoundingClientRect().height,industryOverflow:getComputedStyle(document.querySelector('#industry')).overflowY,listOverflow:getComputedStyle(document.querySelector('#industryWordList')).overflowY};root.style.scrollBehavior=previousBehavior;return result;});
+    assert(Math.abs(industryScrollAfter.y-industryScrollAfter.maxY)<2 && Math.abs(industryScrollAfter.height-industryScrollBaseline.height)<0.5 && Math.abs(industryScrollAfter.appHeight-industryScrollBaseline.appHeight)<0.5 && industryScrollAfter.industryOverflow==='visible' && industryScrollAfter.listOverflow==='visible',
+      'Food-industry list scrolling must remain a single stable document scroller without layout-height changes: '+JSON.stringify({industryScrollBaseline,industryScrollAfter}));
     assert(await firstIndustryAudio.getAttribute('data-audio-entry') === 'v161', 'Industry audio button must bind the exact vocabulary ID');
     // A trusted pointer tap on the word row exercises the same one-instance MP3 player.
     await page.locator('#industryWordList .word').first().click();
