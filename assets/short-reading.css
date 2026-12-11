@@ -65,7 +65,7 @@
 
 /* Preserve the approved floating iOS Liquid Glass dock from the previous release. */
 .app{padding-bottom:100px!important}
-.tabs{position:fixed!important;left:0!important;right:0!important;bottom:0!important;height:calc(66px + env(safe-area-inset-bottom))!important;min-height:calc(66px + env(safe-area-inset-bottom))!important;border:0!important;border-top:1px solid rgba(255,255,255,.78)!important;border-radius:22px 22px 0 0!important;background:rgba(255,255,255,.58)!important;padding:8px 8px env(safe-area-inset-bottom)!important;box-sizing:border-box!important;align-items:center;box-shadow:0 -8px 28px rgba(31,41,34,.12),inset 0 1px 0 rgba(255,255,255,.92)!important;backdrop-filter:blur(22px) saturate(180%)!important;-webkit-backdrop-filter:blur(22px) saturate(180%)!important}
+.tabs{left:16px!important;right:16px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;border:1px solid rgba(255,255,255,.78)!important;border-radius:999px!important;background:rgba(255,255,255,.58)!important;padding:8px 8px!important;min-height:64px;align-items:center;box-shadow:0 10px 30px rgba(31,41,34,.12),inset 0 1px 0 rgba(255,255,255,.92)!important;backdrop-filter:blur(22px) saturate(180%)!important;-webkit-backdrop-filter:blur(22px) saturate(180%)!important}
 
 #shortReading>.section{font-size:24px;font-weight:800;line-height:1.35}
 #shortReading .short-reading-intro{font-size:15px;line-height:1.65;color:#50594F}
