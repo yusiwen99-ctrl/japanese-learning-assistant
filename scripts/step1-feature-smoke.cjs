@@ -19,8 +19,9 @@ function assert(ok,message){if(!ok)throw new Error(message);}
  await page.locator('#modal').waitFor({state:'visible'});
  assert(!(await page.locator('#modalContent').innerText()).includes('完成前序课程'),'Lesson 25 remains blocked by prerequisite gating');
  await page.locator('#modal button', {hasText:'关闭'}).click();
- await page.evaluate(()=>window.go('grammar'));
- await page.locator('#openGrammarDictionary').click();
+ await page.locator('.tabs button[data-page="home"]').click();
+ await page.locator('#home .home-brand-card button').click();
+ await page.locator('.home-category-option[data-category-page="grammar"]').click();
  await page.locator('#grammarDictionaryPanel').waitFor({state:'visible'});
  await page.locator('.grammar-dictionary-tab').nth(0).waitFor();
  const dictTabs=await page.locator('.grammar-dictionary-tab').count();
