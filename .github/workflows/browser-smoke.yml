@@ -7,6 +7,7 @@ on:
       - fix/m1-audio-key-align
       - feat/chapter1-story-architecture
       - feat/step1-open-progression-grammar-audio
+      - feat/home-intro-reading-chapters-2-3
   pull_request:
     branches:
       - main

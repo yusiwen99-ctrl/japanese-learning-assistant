@@ -184,11 +184,12 @@ const selected = Object.entries(manifest.entries || {}).filter(([id, entry]) => 
   const forceIds = new Set(String(process.env.FORCE_AUDIO_IDS || '').split(',').map(x => x.trim()).filter(Boolean));
   let generated = 0, skipped = 0;
   for (const [id, entry] of selected) {
-    const allowedPath = entry.lesson === '基础假名' ? /^audio\/kana\/kana_[a-z0-9_]+\.mp3$/ : entry.lesson === '食品製造業' ? /^audio\/industry\/word_v(?:16[1-9]|1[7-9][0-9]|20[0-9]|210)\.mp3$/ : /^audio\/(?:lesson(?:0[1-9]|10)|reading|listening|verbs|ch1)\/.+\.mp3$/;
+    const allowedPath = entry.lesson === '基础假名' ? /^audio\/kana\/kana_[a-z0-9_]+\.mp3$/ : entry.lesson === '食品製造業' ? /^audio\/industry\/word_v(?:16[1-9]|1[7-9][0-9]|20[0-9]|210)\.mp3$/ : /^audio\/(?:lesson(?:0[1-9]|10)|reading|listening|verbs|ch[123])\/.+\.mp3$/;
     if (!entry.src || !allowedPath.test(entry.src) || entry.src.includes('..')) throw new Error('Unsafe audio path for ' + id);
     if (entry.lesson === '基础假名' && !id.startsWith('kana_')) throw new Error('Unexpected kana audio ID: ' + id);
     if (missingOnly && entry.lesson === '基础假名') throw new Error('Frozen kana audio cannot be regenerated: ' + id);
     const output = path.join(ROOT, entry.src);
+    if (process.env.SKIP_EXISTING_AUDIO === '1' && fs.existsSync(output) && !forceIds.has(id)) { skipped++; console.log('SKIP EXISTING (protected): ' + id + ' -> ' + entry.src); continue; }
     fs.mkdirSync(path.dirname(output), { recursive: true });
     if (industryOnly && (entry.lesson !== '食品製造業' || fs.existsSync(output))) throw new Error('Industry generation refuses non-industry IDs or any existing MP3: ' + id);
     // In full-site missing-only mode, existence alone is authoritative: never touch an existing MP3, regardless of size.
