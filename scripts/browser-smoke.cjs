@@ -737,9 +737,8 @@ async function visitPracticeSection(page, name) {
     await page.locator('.tabs button[data-page="progress"]').click();
     await page.locator('#courseProgress').waitFor({ state: 'visible' });
     page.once('dialog', dialog => dialog.accept());
-    await page.locator('button', { hasText: '开始模拟考试' }).click();
+    await page.locator('button', { hasText: '随机抽题 25 题模拟考' }).click();
     await page.locator('#exam').waitFor({ state: 'visible' });
-    await page.locator('#examArea button', { hasText: '随机抽题 25 题模拟考' }).click();
     const chooseAndAnswer = async question => {
       await page.locator('#examChoices button').first().waitFor({ state: 'visible' });
       const answerInfo = await page.evaluate(() => ({
