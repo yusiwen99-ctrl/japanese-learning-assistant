@@ -28,7 +28,7 @@ function renderInteraction(interaction,index){
  const options=document.createElement('div');options.className='reading-choice-options';
  const feedback=document.createElement('p');feedback.className='reading-choice-feedback';feedback.setAttribute('aria-live','polite');
  interaction.options.forEach(option=>{
-  const b=button('','reading-choice-button',()=>{feedback.textContent=option.feedback;feedback.classList.toggle('is-correct',!!option.correct);feedback.classList.toggle('is-correction',!option.correct);play(option.audioId,b);});
+  const b=button('','reading-choice-button',()=>{feedback.textContent=option.feedback;feedback.classList.toggle('is-correct',!!option.correct);feedback.classList.toggle('is-correction',!option.correct);if(global.KotonohaSfx)global.KotonohaSfx.playAnswer(!!option.correct);play(option.audioId,b);});
   b.dataset.choice=option.id;
   if(preferences.jp){const jp=document.createElement('strong');jp.textContent=option.id+'｜'+option.jp;b.append(jp);}
   [['kana','reading-choice-kana'],['romaji','reading-choice-romaji'],['zh','reading-choice-zh']].forEach(([key,className])=>{if(!preferences[key])return;const p=document.createElement('p');p.className='reading-choice-dimension '+className;p.textContent=option[key]||'';b.append(p);});

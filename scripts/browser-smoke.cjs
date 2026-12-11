@@ -285,11 +285,12 @@ async function visitPracticeSection(page, name) {
     await page.locator('#modal').waitFor({ state: 'visible' });
     assert(await page.locator('#modalTitle').isHidden(), 'Category menu must not show the redundant 学習メニュー title');
     assert(await page.locator('#modal .modal-sheet>.row button').count() === 1 && await page.locator('#modal .modal-sheet>.row button').innerText() === '关闭', 'Category modal header must contain only the close control');
-    assert(await page.locator('#modal .home-category-option').count() === 1, 'Learning drawer must contain only the short-reading entry');
-    assert(await page.locator('#modal .home-category-option .menu-icon svg').count() === 1, 'The remaining Tokyo Tower entry must use its custom SVG');
+    assert(await page.locator('#modal .home-category-option').count() === 2, 'Learning drawer must contain the short-reading and grammar-dictionary entries');
+    assert(await page.locator('#modal .home-category-option .menu-icon svg').count() === 2, 'Both learning drawer entries must use their custom SVG icons');
     const menuText = await page.locator('#modal .home-category-menu').innerText();
     assert(!['基礎学習','復習','食品製造業','マイページ'].some(label => menuText.includes(label)), 'The four redundant drawer destinations must be removed');
     assert(await page.locator('#modal .home-category-option[data-category-page="shortReading"] svg[aria-label="東京タワー"]').count() === 1, 'Short-reading entry must use its terracotta Tokyo Tower icon');
+    assert(await page.locator('#modal .home-category-option[data-category-page="grammar"] svg[aria-label="文法辞典"]').count() === 1, 'Grammar dictionary entry must use its sage dictionary icon');
     assert(await page.locator('#modal .menu-modal, #modal.menu-modal').count() === 1, 'Category modal must use the clean header style');
     await page.waitForFunction(() => typeof window.openReadingArticle === 'function');
     await page.locator('#modal .home-category-option[data-category-page="shortReading"]').click();
@@ -1579,13 +1580,27 @@ async function visitPracticeSection(page, name) {
     const timerRecoveryErrors = [];
     timerRecoveryPage.on('pageerror', error => timerRecoveryErrors.push(error.message));
     await timerRecoveryPage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
-    await timerRecoveryPage.waitForFunction(() => {
-      const saved = JSON.parse(localStorage.getItem('jpStudyApp_v1') || '{}');
-      const button = document.querySelector('#toggleTimer');
-      return saved.timer?.active === true && saved.timer?.startedAt !== null &&
-        Array.isArray(saved.sessions) && saved.sessions.length === 0 &&
-        button?.textContent === 'タイマー終了';
-    });
+    try {
+      await timerRecoveryPage.waitForFunction(() => {
+        const saved = JSON.parse(localStorage.getItem('jpStudyApp_v1') || '{}');
+        const button = document.querySelector('#toggleTimer');
+        return saved.timer?.active === true && saved.timer?.startedAt !== null &&
+          Array.isArray(saved.sessions) && saved.sessions.length === 0 &&
+          button?.textContent === 'タイマー終了';
+      });
+    } catch (error) {
+      const diagnostic = await timerRecoveryPage.evaluate(() => ({
+        ready: document.readyState,
+        appReady: typeof window.go === 'function',
+        timer: JSON.parse(localStorage.getItem('jpStudyApp_v1') || '{}').timer || null,
+        sessions: JSON.parse(localStorage.getItem('jpStudyApp_v1') || '{}').sessions || null,
+        buttonText: document.querySelector('#toggleTimer')?.textContent || null,
+        storageNotice: document.querySelector('#storageNotice')?.textContent || null,
+        scripts: [...document.scripts].map(script => script.src).filter(Boolean)
+      }));
+      throw new Error(error.message + ' TIMER_RECOVERY_DIAGNOSTIC ' + JSON.stringify(diagnostic) +
+        ' PAGE_ERRORS ' + timerRecoveryErrors.join(' | '));
+    }
     const activeTimerAfterReload = await timerRecoveryPage.evaluate(() => JSON.parse(localStorage.getItem('jpStudyApp_v1')));
     assert(activeTimerAfterReload.timer.active === true && activeTimerAfterReload.timer.startedAt <= Date.now() - 60000,
       'Reloading must preserve the active timer session without prematurely closing it');
