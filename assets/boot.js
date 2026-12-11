@@ -1,9 +1,10 @@
 (function(){'use strict';
  const notice=document.getElementById('storageNotice');
  function fail(message){if(notice){notice.textContent=message;notice.classList.remove('hide');notice.setAttribute('role','alert');}}
- Promise.all([fetch('./vocabulary.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('vocabulary.json '+r.status);return r.json();}),fetch('./audio-manifest.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('audio-manifest.json '+r.status);return r.json();}).catch(()=>({version:1,entries:{},textToEntry:{}}))]).then(([words,manifest])=>{
-  if(!Array.isArray(words)||!manifest||!manifest.entries)throw new Error('课程数据格式不正确');
+ Promise.all([fetch('./vocabulary.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('vocabulary.json '+r.status);return r.json();}),fetch('./audio-manifest.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('audio-manifest.json '+r.status);return r.json();}).catch(()=>({version:1,entries:{},textToEntry:{}})),fetch('./curriculum_n4.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('curriculum_n4.json '+r.status);return r.json();})]).then(([words,manifest,n4Curriculum])=>{
+  if(!Array.isArray(words)||!manifest||!manifest.entries||!Array.isArray(n4Curriculum)||!n4Curriculum.some(item=>item.id==='n4-l01')||!n4Curriculum.some(item=>item.id==='n4-l02'))throw new Error('课程数据格式不正确');
   window.KOTONOHA_WORDS=words;
+  window.KOTONOHA_N4_CURRICULUM=n4Curriculum;
   if(window.KotonohaAudio)window.KotonohaAudio.configure(manifest);
   Promise.all([
 fetch('./data/chapter1_prep.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('chapter1_prep.json '+r.status);return r.json();}),
