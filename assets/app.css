@@ -667,8 +667,7 @@ html.modal-open,body.modal-open{overflow:hidden!important;overscroll-behavior:no
 html,body{min-height:100%;}
 body{min-height:100svh;}
 .app{min-height:100svh;}
-#kanaArea .kana-cell{height:68px;min-height:68px;max-height:68px;box-sizing:border-box;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(0)!important;}
-#kanaArea .kana-cell:active,#kanaArea .kana-cell.is-loading,#kanaArea .kana-cell.is-playing{transform:translateZ(0)!important;}
+#kanaArea .kana-cell{height:68px;min-height:68px;max-height:68px;box-sizing:border-box;}
 #kanaArea .kana-cell:focus{outline:none!important;}
 #industry .industry-word-list .word,#industry .industry-scene-content .lesson,#industry>.card{backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(0);}
 #industry .industry-word-list .word:active,#industry .industry-scene-content .lesson:active{transform:translateZ(0)!important;}
@@ -723,4 +722,34 @@ body{min-height:100svh;}
 #kanaArea .kana-cell.is-loading,
 #kanaArea .kana-cell.is-playing {
   transform: none !important;
+}
+
+
+/* iOS kana tap stability: preserve the layout viewport and never promote/scale the tile layer. */
+html{height:100%;min-height:100svh;overflow-anchor:none}
+body,.app{min-height:100svh;overflow-anchor:none}
+@supports (height:-webkit-fill-available){
+  html{height:-webkit-fill-available}
+  body,.app{min-height:-webkit-fill-available}
+}
+#kanaArea,.kana-grid,#kanaArea .kana-cell{overflow-anchor:none}
+#kanaArea .kana-grid,
+#kanaArea .kana-cell{
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+#kanaArea .kana-cell,
+#kanaArea .kana-cell:active,
+#kanaArea .kana-cell.active,
+#kanaArea .kana-cell.is-active,
+#kanaArea .kana-cell.is-loading,
+#kanaArea .kana-cell.is-playing{
+  height:68px;
+  min-height:68px;
+  max-height:68px;
+  padding:7px 3px;
+  border-width:1px;
+  box-sizing:border-box;
+  transform:none!important;
+  transition:background-color .12s ease,box-shadow .12s ease,color .12s ease,border-color .12s ease;
 }
