@@ -2050,9 +2050,22 @@ async function visitPracticeSection(page, name) {
     const kanaBefore = await touchPage.evaluate(() => {
       const cell = document.querySelector('#kanaArea .kana-cell');
       const rect = cell.getBoundingClientRect();
+      const gridRect = document.querySelector('#kanaArea .kana-grid').getBoundingClientRect();
+      const style = getComputedStyle(cell);
+      const boxModel = { height: style.height, minHeight: style.minHeight, maxHeight: style.maxHeight,
+        boxSizing: style.boxSizing, borderWidth: style.borderWidth, padding: style.padding };
+      const stateBoxModels = { default: boxModel };
+      for (const state of ['active', 'is-active', 'is-loading', 'is-playing']) {
+        cell.classList.add(state);
+        const current = getComputedStyle(cell);
+        stateBoxModels[state] = { height: current.height, minHeight: current.minHeight, maxHeight: current.maxHeight,
+          boxSizing: current.boxSizing, borderWidth: current.borderWidth, padding: current.padding };
+        cell.classList.remove(state);
+      }
       return { y: scrollY, documentHeight: document.documentElement.scrollHeight,
-        width: rect.width, height: rect.height, border: getComputedStyle(cell).borderWidth,
-        padding: getComputedStyle(cell).padding };
+        gridTop: gridRect.top, gridHeight: gridRect.height,
+        width: rect.width, height: rect.height, border: style.borderWidth,
+        padding: style.padding, boxModel, stateBoxModels };
     });
     const kanaTapPoint = await touchPage.locator('#kanaArea .kana-cell').first().evaluate(node => {
       const rect = node.getBoundingClientRect();
@@ -2065,17 +2078,24 @@ async function visitPracticeSection(page, name) {
     const kanaAfter = await touchPage.evaluate(() => {
       const cell = document.querySelector('#kanaArea .kana-cell');
       const rect = cell.getBoundingClientRect();
+      const gridRect = document.querySelector('#kanaArea .kana-grid').getBoundingClientRect();
       return { y: scrollY, documentHeight: document.documentElement.scrollHeight,
+        gridTop: gridRect.top, gridHeight: gridRect.height,
         width: rect.width, height: rect.height, border: getComputedStyle(cell).borderWidth,
         padding: getComputedStyle(cell).padding, focused: document.activeElement === cell };
     });
-    assert(Math.abs(kanaBefore.y - kanaAfter.y) < 0.5 &&
+    const stateBoxModelsStable = Object.values(kanaBefore.stateBoxModels)
+      .every(value => JSON.stringify(value) === JSON.stringify(kanaBefore.stateBoxModels.default));
+    assert(stateBoxModelsStable &&
+      Math.abs(kanaBefore.y - kanaAfter.y) < 0.5 &&
+      Math.abs(kanaBefore.gridTop - kanaAfter.gridTop) < 0.5 &&
+      Math.abs(kanaBefore.gridHeight - kanaAfter.gridHeight) < 0.5 &&
       Math.abs(kanaBefore.documentHeight - kanaAfter.documentHeight) < 0.5 &&
       Math.abs(kanaBefore.width - kanaAfter.width) < 0.1 &&
       Math.abs(kanaBefore.height - kanaAfter.height) < 0.1 &&
       kanaBefore.border === kanaAfter.border && kanaBefore.padding === kanaAfter.padding &&
       !kanaAfter.focused,
-      'Kana tap must produce zero viewport/layout shift and release focus: ' + JSON.stringify({kanaBefore,kanaAfter}));
+      'Kana tap must preserve scrollY, grid top/height, and all tile box-model states: ' + JSON.stringify({kanaBefore,kanaAfter,stateBoxModelsStable}));
     await visitSection(touchPage, 'vocab');
     await touchPage.locator('#flashcardFlip').tap();
     await touchPage.waitForFunction(() => document.querySelector('#flashcardInner').classList.contains('is-flipped'));
