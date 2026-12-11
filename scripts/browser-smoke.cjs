@@ -285,11 +285,12 @@ async function visitPracticeSection(page, name) {
     await page.locator('#modal').waitFor({ state: 'visible' });
     assert(await page.locator('#modalTitle').isHidden(), 'Category menu must not show the redundant 学習メニュー title');
     assert(await page.locator('#modal .modal-sheet>.row button').count() === 1 && await page.locator('#modal .modal-sheet>.row button').innerText() === '关闭', 'Category modal header must contain only the close control');
-    assert(await page.locator('#modal .home-category-option').count() === 1, 'Learning drawer must contain only the short-reading entry');
-    assert(await page.locator('#modal .home-category-option .menu-icon svg').count() === 1, 'The remaining Tokyo Tower entry must use its custom SVG');
+    assert(await page.locator('#modal .home-category-option').count() === 2, 'Learning drawer must contain the short-reading and grammar-dictionary entries');
+    assert(await page.locator('#modal .home-category-option .menu-icon svg').count() === 2, 'Both learning drawer entries must use their custom SVG icons');
     const menuText = await page.locator('#modal .home-category-menu').innerText();
     assert(!['基礎学習','復習','食品製造業','マイページ'].some(label => menuText.includes(label)), 'The four redundant drawer destinations must be removed');
     assert(await page.locator('#modal .home-category-option[data-category-page="shortReading"] svg[aria-label="東京タワー"]').count() === 1, 'Short-reading entry must use its terracotta Tokyo Tower icon');
+    assert(await page.locator('#modal .home-category-option[data-category-page="grammar"] svg[aria-label="文法辞典"]').count() === 1, 'Grammar dictionary entry must use its sage dictionary icon');
     assert(await page.locator('#modal .menu-modal, #modal.menu-modal').count() === 1, 'Category modal must use the clean header style');
     await page.waitForFunction(() => typeof window.openReadingArticle === 'function');
     await page.locator('#modal .home-category-option[data-category-page="shortReading"]').click();
