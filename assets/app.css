@@ -661,3 +661,17 @@ html.modal-open,body.modal-open{overflow:hidden!important;overscroll-behavior:no
 .kana-cell.is-loading:focus:not(:focus-visible),.kana-cell.is-playing:focus:not(:focus-visible){box-shadow:inset 0 0 0 2px rgba(89,109,92,.18)}
 .kana-cell .kana-audio-icon{width:16px;height:16px;flex:0 0 16px;margin-top:3px}
 @media(prefers-reduced-motion:reduce){.kana-cell{transition:none}}
+
+
+/* iOS Safari stability: keep kana feedback and food-industry cards out of layout/compositing churn. */
+html,body{min-height:100%;}
+body{min-height:100svh;}
+.app{min-height:100svh;}
+#kanaArea .kana-cell{height:68px;min-height:68px;max-height:68px;box-sizing:border-box;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(0)!important;}
+#kanaArea .kana-cell:active,#kanaArea .kana-cell.is-loading,#kanaArea .kana-cell.is-playing{transform:translateZ(0)!important;}
+#kanaArea .kana-cell:focus{outline:none!important;}
+#industry .industry-word-list .word,#industry .industry-scene-content .lesson,#industry>.card{backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(0);}
+#industry .industry-word-list .word:active,#industry .industry-scene-content .lesson:active{transform:translateZ(0)!important;}
+#industry{min-height:0;height:auto;overflow:visible;overscroll-behavior-y:auto;}
+#industry .industry-word-list{height:auto;max-height:none;overflow:visible;}
+@media(max-width:560px){body,.app{min-height:100svh;}#industry{padding-bottom:calc(132px + env(safe-area-inset-bottom));}}
