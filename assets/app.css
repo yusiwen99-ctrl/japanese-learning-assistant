@@ -568,7 +568,7 @@ button:active:not(:disabled),[role="button"]:active,.tile:active,.lesson:active{
 .home-category-option .menu-icon--tokyo-tower svg{width:32px;height:32px;display:block}
 .home-category-option .menu-icon--tokyo-tower{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center}
 .app{padding-bottom:100px}
-.tabs{left:0;right:0;bottom:0;border:0;border-top:1px solid rgba(255,255,255,.78);border-radius:22px 22px 0 0;background:rgba(255,255,255,.58);height:calc(66px + env(safe-area-inset-bottom));min-height:66px;padding:8px 8px env(safe-area-inset-bottom);align-items:center;box-shadow:0 -8px 28px rgba(31,41,34,.12),inset 0 1px 0 rgba(255,255,255,.92);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);box-sizing:border-box}
+.tabs{left:0;right:0;bottom:0;border:0;border-top:1px solid rgba(255,255,255,.78);border-radius:22px 22px 0 0;background:rgba(255,255,255,.72);height:calc(66px + env(safe-area-inset-bottom));min-height:66px;padding:8px 8px env(safe-area-inset-bottom);align-items:center;box-shadow:0 -8px 28px rgba(31,41,34,.12),inset 0 1px 0 rgba(255,255,255,.92);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);box-sizing:border-box}
 .tabs button{flex:1 1 0;min-width:0;padding:5px 2px;font-size:12px;white-space:nowrap}
 .tabs span{display:block;height:22px;font-size:20px;margin-bottom:2px}
 .tabs span svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
