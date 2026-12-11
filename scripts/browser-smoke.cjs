@@ -2094,12 +2094,36 @@ async function visitPracticeSection(page, name) {
     const floatingGap = fixedNavigation.viewport - fixedNavigation.bottom;
     assert(Math.abs(floatingGap) < 0.5 && fixedNavigation.height >= 44,
       `Mobile navigation must be flush with the visual viewport bottom (bottom=0): ${JSON.stringify({...fixedNavigation, floatingGap})}`);
-    const safeAreaTop = await touchPage.evaluate(() => ({
-      appTop: document.querySelector('.app').getBoundingClientRect().top,
-      appPaddingTop: parseFloat(getComputedStyle(document.querySelector('.app')).paddingTop) || 0,
-      visualTop: window.visualViewport ? window.visualViewport.offsetTop : 0
-    }));
-    assert(safeAreaTop.appTop >= safeAreaTop.visualTop - 0.5 && safeAreaTop.appPaddingTop >= 0,
+    // Return to the document start before measuring top safe-area content; a prior
+    // deep scroll must never make the app shell's bounding rectangle negative.
+    await touchPage.evaluate(() => {
+      document.documentElement.style.scrollBehavior = 'auto';
+      document.body.style.scrollBehavior = 'auto';
+      window.scrollTo(0, 0);
+    });
+    await touchPage.waitForFunction(() => {
+      const scroller = document.scrollingElement || document.documentElement;
+      return window.scrollY < 0.5 && scroller.scrollTop < 0.5;
+    });
+    const safeAreaTop = await touchPage.evaluate(() => {
+      const probe = document.createElement('div');
+      probe.style.cssText = 'position:absolute;visibility:hidden;padding-top:env(safe-area-inset-top)';
+      document.body.append(probe);
+      const safeAreaInsetTop = parseFloat(getComputedStyle(probe).paddingTop) || 0;
+      probe.remove();
+      const content = document.querySelector('#vocab .section')
+        || document.querySelector('#vocab .field')
+        || document.querySelector('#vocab');
+      const contentRect = content.getBoundingClientRect();
+      return {
+        contentSelector: content.id ? '#' + content.id : content.className,
+        contentTop: contentRect.top,
+        safeAreaInsetTop,
+        scrollY: window.scrollY,
+        viewportTop: window.visualViewport ? window.visualViewport.offsetTop : 0
+      };
+    });
+    assert(safeAreaTop.contentTop >= safeAreaTop.safeAreaInsetTop + safeAreaTop.viewportTop - 0.5,
       `Top content must respect the iOS safe-area inset: ${JSON.stringify(safeAreaTop)}`);
     const speedOverlay = await touchPage.locator('#audioSpeedControls').evaluate(node => {
       const rect = node.getBoundingClientRect();
