@@ -531,8 +531,8 @@ async function visitPracticeSection(page, name) {
     await firstIndustryAudio.scrollIntoViewIfNeeded();
     const industryScrollBaseline=await page.evaluate(()=>({y:window.scrollY,height:document.documentElement.scrollHeight,appHeight:document.querySelector('.app').getBoundingClientRect().height}));
     await page.evaluate(async()=>{const max=document.documentElement.scrollHeight-window.innerHeight;for(let i=1;i<=5;i++){window.scrollTo(0,max*i/5);await new Promise(resolve=>setTimeout(resolve,35));}await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));});
-    const industryScrollAfter=await page.evaluate(()=>({y:window.scrollY,height:document.documentElement.scrollHeight,appHeight:document.querySelector('.app').getBoundingClientRect().height}));
-    assert(Math.abs(industryScrollAfter.y-(document.documentElement.scrollHeight-window.innerHeight))<2 && Math.abs(industryScrollAfter.height-industryScrollBaseline.height)<0.5 && Math.abs(industryScrollAfter.appHeight-industryScrollBaseline.appHeight)<0.5,
+    const industryScrollAfter=await page.evaluate(()=>({y:window.scrollY,maxY:document.documentElement.scrollHeight-window.innerHeight,height:document.documentElement.scrollHeight,appHeight:document.querySelector('.app').getBoundingClientRect().height}));
+    assert(Math.abs(industryScrollAfter.y-industryScrollAfter.maxY)<2 && Math.abs(industryScrollAfter.height-industryScrollBaseline.height)<0.5 && Math.abs(industryScrollAfter.appHeight-industryScrollBaseline.appHeight)<0.5,
       'Food-industry list scrolling must remain a single stable document scroller without layout-height changes: '+JSON.stringify({industryScrollBaseline,industryScrollAfter}));
     assert(await firstIndustryAudio.getAttribute('data-audio-entry') === 'v161', 'Industry audio button must bind the exact vocabulary ID');
     // A trusted pointer tap on the word row exercises the same one-instance MP3 player.
