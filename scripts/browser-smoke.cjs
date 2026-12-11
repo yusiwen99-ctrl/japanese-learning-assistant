@@ -448,6 +448,21 @@ async function visitPracticeSection(page, name) {
     assert(yoonLayout.nowrap, 'Yoon katakana/romaji labels must not wrap');
     assert(yoonLayout.labels[0] === 'キャ · kya' && yoonLayout.labels[1] === 'キュ · kyu',
       'Yoon cells must show katakana paired with romaji: ' + JSON.stringify(yoonLayout.labels));
+    const firstKana = page.locator('#kanaArea .kana-cell').first();
+    const beforeKanaTap = await firstKana.evaluate(node => {
+      const rect=node.getBoundingClientRect(),grid=node.closest('.kana-grid').getBoundingClientRect();
+      return {width:rect.width,height:rect.height,gridWidth:grid.width,gridHeight:grid.height,scrollY:window.scrollY,clientWidth:document.documentElement.clientWidth};
+    });
+    await firstKana.click();
+    const afterKanaTap = await firstKana.evaluate(node => {
+      const rect=node.getBoundingClientRect(),grid=node.closest('.kana-grid').getBoundingClientRect();
+      return {width:rect.width,height:rect.height,gridWidth:grid.width,gridHeight:grid.height,scrollY:window.scrollY,clientWidth:document.documentElement.clientWidth,focused:document.activeElement===node};
+    });
+    assert(Math.abs(beforeKanaTap.width-afterKanaTap.width)<0.1 && beforeKanaTap.height===afterKanaTap.height
+      && Math.abs(beforeKanaTap.gridWidth-afterKanaTap.gridWidth)<0.1 && Math.abs(beforeKanaTap.gridHeight-afterKanaTap.gridHeight)<0.1
+      && beforeKanaTap.clientWidth===afterKanaTap.clientWidth && !afterKanaTap.focused,
+      'Kana audio feedback must not resize the grid, shift viewport width, or retain touch focus: '+JSON.stringify({beforeKanaTap,afterKanaTap}));
+    await page.evaluate(() => window.KotonohaAudio.stop());
     // Every kana card must synchronously enter a visible loading state and resolve to its manifest-backed MP3.
     for (let index = 0; index < 104; index++) {
       const button = page.locator('#kanaArea .kana-cell').nth(index);
