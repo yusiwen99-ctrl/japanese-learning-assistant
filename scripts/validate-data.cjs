@@ -29,6 +29,7 @@ const backupJs = fs.readFileSync('assets/backup.js', 'utf8');
 const progressJs = fs.readFileSync('assets/progress.js', 'utf8');
 const timerJs = fs.readFileSync('assets/timer.js', 'utf8');
 const appCss = fs.readFileSync('assets/app.css', 'utf8');
+const illustrationJs = fs.readFileSync('assets/vocab-illustrations.js', 'utf8');
 const html = markup + '\n' + storageJs + '\n' + backupJs + '\n' + progressJs + '\n' + timerJs + '\n' + audioJs + '\n' + bootJs + '\n' + appJs + '\n' + readingJs + '\n' + appCss + '\n' + readingCss;
 
 const navStart = markup.indexOf('<nav class="tabs"');
@@ -62,6 +63,17 @@ assert(readingJs.includes("PREF_KEY='kotonoha.shortReading.display.v1'") && read
 assert(audioJs.includes('rate===0.8?0.8') && audioJs.includes('data-audio-rate="0.8"'), 'Shared audio engine must support 0.8x playback');
 assert(!/[\p{Extended_Pictographic}]/u.test(markup+appJs), 'Emoji glyphs must not appear in homepage or application interface source');
 assert(vocabulary.length === 267, 'The core vocabulary set must contain 267 entries including the first three N4 lessons');
+const illustrationContext = { window: {} };
+vm.runInNewContext(illustrationJs, illustrationContext);
+const illustrationApi = illustrationContext.window.KOTONOHA_VOCAB_ART;
+assert(illustrationApi && typeof illustrationApi.themeFor === 'function' && typeof illustrationApi.render === 'function', 'Wafu vocabulary SVG illustration API is missing');
+assert(vocabulary.every(word => illustrationApi.themeFor(word) && illustrationApi.render(word).includes('<svg')), 'Every one of the 267 vocabulary entries must resolve to a lightweight inline SVG illustration');
+assert(illustrationApi.themes.length >= 40, 'The illustration library must include a broad set of distinct semantic SVG themes');
+assert(!/<img\\b|https?:\\/\\//i.test(illustrationJs), 'Vocabulary illustrations must not load raster images or external resources');
+assert(markup.includes('vocab-illustrations.js') && markup.includes('id="flashcardIllustration"') && appJs.includes('vocabIllustrationHtml'), 'Vocabulary illustration asset must be loaded and rendered in flashcards, lists, and detail modal');
+assert(appCss.includes('.vocab-illustration--list') && appCss.includes('.vocab-illustration--flashcard') && appCss.includes('.vocab-illustration--detail'), 'Vocabulary illustration microcard styles are incomplete');
+assert(appJs.includes('function formatQuestionHtml(value)') && appJs.includes("replace(/\\\\n/g,'<br>')") && appJs.includes('formatQuestionHtml(q.question)'), 'Literal \\n question-stem normalization is missing');
+
 assert(vocabulary.every(word => typeof word.accent === 'string' && typeof word.example === 'string' && typeof word.exampleZh === 'string'), 'All 231 vocabulary entries must carry explicit accent/example fields');
 assert(vocabulary.every(word => !word.accent || ['⓪','①','②','③'].includes(word.accent)), 'Only verified Tokyo accent nucleus markers ⓪①②③ may be stored');
 assert(vocabulary.every(word => word.example.length >= 5 && word.example.length <= 12), 'Every vocabulary example must stay within 5–12 Japanese characters');
