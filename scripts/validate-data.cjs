@@ -61,7 +61,7 @@ assert(Object.keys(audioManifest.entries).filter(id=>/^ch1_0[1-3]_(?:s[1-4]|q|a|
 assert(readingJs.includes("PREF_KEY='kotonoha.shortReading.display.v1'") && readingJs.includes('jp:true,zh:true,kana:false,romaji:false'), 'Short-reading display preferences or defaults are missing');
 assert(audioJs.includes('rate===0.8?0.8') && audioJs.includes('data-audio-rate="0.8"'), 'Shared audio engine must support 0.8x playback');
 assert(!/[\p{Extended_Pictographic}]/u.test(markup+appJs), 'Emoji glyphs must not appear in homepage or application interface source');
-assert(vocabulary.length === 231, 'The core vocabulary set must contain 231 entries');
+assert(vocabulary.length === 267, 'The core vocabulary set must contain 267 entries including the first three N4 lessons');
 assert(vocabulary.every(word => typeof word.accent === 'string' && typeof word.example === 'string' && typeof word.exampleZh === 'string'), 'All 231 vocabulary entries must carry explicit accent/example fields');
 assert(vocabulary.every(word => !word.accent || ['⓪','①','②','③'].includes(word.accent)), 'Only verified Tokyo accent nucleus markers ⓪①②③ may be stored');
 assert(vocabulary.every(word => word.example.length >= 5 && word.example.length <= 12), 'Every vocabulary example must stay within 5–12 Japanese characters');
@@ -249,10 +249,10 @@ assert(foundationStart >= 0, 'FOUNDATION_LESSONS is missing');
 const foundationEnd = html.indexOf('\nlet foundationIndex', foundationStart);
 assert(foundationEnd >= 0, 'FOUNDATION_LESSONS block is not closed');
 const foundationSource = html.slice(foundationStart, foundationEnd);
-const foundationEntries = [...foundationSource.matchAll(/'(n5-l\d+)':\{title:/g)];
+const foundationEntries = [...foundationSource.matchAll(/['"](n[45]-l\d+)['"]:\{title:/g)];
 const expectedFoundationIds = curriculum.map(item => item.id).filter(id => id !== 'n5-l08' && id !== 'n5-l09').sort();
 const actualFoundationIds = foundationEntries.map(match => match[1]).sort();
-assert(JSON.stringify(actualFoundationIds) === JSON.stringify(expectedFoundationIds), 'Foundation lesson content IDs do not cover the expected 23 N5 lessons');
+assert(JSON.stringify(actualFoundationIds) === JSON.stringify(expectedFoundationIds), 'Foundation lesson content IDs do not cover all unlocked N5/N4 lessons');
 const lesson25Start=foundationSource.indexOf("'n5-l25':{title:");
 const lesson25End=foundationSource.indexOf("\n}};",lesson25Start);
 assert(lesson25Start>=0&&lesson25End>lesson25Start,'Lesson 25 review bank is missing or malformed');
@@ -276,16 +276,16 @@ assert(grammarStart >= 0, 'N5 grammar library is missing');
 const grammarEnd = html.indexOf('\n];', grammarStart);
 assert(grammarEnd >= 0, 'N5 grammar library is not closed');
 const grammarSource = html.slice(grammarStart, grammarEnd);
-const grammarIds = [...grammarSource.matchAll(/\{id:'(g\d+)',lessonId:'(n5-l\d+)'/g)];
+const grammarIds = [...grammarSource.matchAll(/\{id:['"](g\d+)['"],lessonId:['"](n[45]-l\d+)['"']/g)];
 assert(grammarIds.length >= 20, 'N5 grammar library has fewer than 20 grammar points');
-const grammarLevelTags = [...grammarSource.matchAll(/\{id:'(g\d+)',lessonId:'(n5-l\d+)',lesson:'第\d+课',levelTag:'([^']+)'/g)];
+const grammarLevelTags = [...grammarSource.matchAll(/\{id:['"](g\d+)['"],lessonId:['"](n[45]-l\d+)['"],lesson:['"]第\d+课['"],levelTag:['"]([^'"]+)['"]/g)];
 assert(grammarLevelTags.length === grammarIds.length, 'Every grammar point must declare an individual levelTag');
 for (const match of grammarLevelTags) {
   assert(['N5', 'N4', 'N5_N4', 'review'].includes(match[3]), 'Invalid levelTag for grammar point ' + match[1] + ': ' + match[3]);
 }
 for (const lesson of curriculum) {
   const lessonNumber = Number(lesson.id.slice(-2));
-  const expectedVocabularyIds = vocabulary.filter(word => word.lesson === '第' + lessonNumber + '课').map(word => word.id);
+  const expectedVocabularyIds = vocabulary.filter(word => word.lesson === (lesson.level === 'N4' ? 'N4第' + lessonNumber + '课' : '第' + lessonNumber + '课')).map(word => word.id);
   const expectedGrammarIds = grammarIds.filter(match => match[2] === lesson.id).map(match => match[1]);
   assert(JSON.stringify(lesson.vocabularyIds || []) === JSON.stringify(expectedVocabularyIds), 'Vocabulary links mismatch for ' + lesson.id);
   assert(JSON.stringify(lesson.grammarIds || []) === JSON.stringify(expectedGrammarIds), 'Grammar links mismatch for ' + lesson.id);
