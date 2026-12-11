@@ -40,6 +40,8 @@ function assert(ok,message){if(!ok)throw new Error(message);}
  await choice.click();
  const audioState=await page.evaluate(()=>({available:!!window.KotonohaSfx,context:!!(window.AudioContext||window.webkitAudioContext)}));
  assert(audioState.available&&audioState.context,'Web Audio answer feedback module is unavailable');
+ await page.locator('#modal button', {hasText:'关闭'}).click();
+ await page.locator('#modal').waitFor({state:'hidden'});
  await page.evaluate(()=>window.go('shortReading'));
  await page.locator('#readingList .reading-story-card').first().click();
  await page.locator('.reading-choice-button').first().waitFor({state:'visible'});
