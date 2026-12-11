@@ -2024,9 +2024,16 @@ async function visitPracticeSection(page, name) {
     await touchPage.evaluate(() => {
       document.documentElement.style.scrollBehavior = 'auto';
       document.body.style.scrollBehavior = 'auto';
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      const scroller = document.scrollingElement || document.documentElement;
+      scroller.scrollTop = 0;
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+      window.scrollTo(0, 0);
     });
-    await touchPage.waitForFunction(() => window.scrollY < 0.5);
+    await touchPage.waitForFunction(() => {
+      const scroller = document.scrollingElement || document.documentElement;
+      return window.scrollY < 0.5 && scroller.scrollTop < 0.5 && document.body.scrollTop < 0.5;
+    });
     const topSafeAreaCheck = await touchPage.evaluate(() => {
       const app = document.querySelector('.app');
       const nav = document.querySelector('.tabs');
