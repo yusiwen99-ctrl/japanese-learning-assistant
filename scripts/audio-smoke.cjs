@@ -61,11 +61,14 @@ async function main() {
   const requireReadingAudio = process.env.REQUIRE_READING_AUDIO === '1';
   const readingEntries = entries.filter(([id]) => /^reading01_[1-5]$/.test(id));
   const includeReadingAudio = requireReadingAudio || fs.existsSync(path.join(root, 'audio/reading/jr_tokyo_01.mp3'));
-  const includeChapter1Audio = process.env.REQUIRE_CHAPTER1_AUDIO === '1' || fs.existsSync(path.join(root, 'audio/ch1/01_01.mp3'));\n  const chapter23Entries = entries.filter(([id]) => /^ch[23]_0[1-3]_s[1-4]$/.test(id));\n  const includeChapter23Audio = process.env.REQUIRE_CHAPTER23_AUDIO === '1' || fs.existsSync(path.join(root, 'audio/ch2/01_01.mp3'));
+  const includeChapter1Audio = process.env.REQUIRE_CHAPTER1_AUDIO === '1' || fs.existsSync(path.join(root, 'audio/ch1/01_01.mp3'));
+  const chapter23Entries = entries.filter(([id]) => /^ch[23]_0[1-3]_s[1-4]$/.test(id));
+  const includeChapter23Audio = process.env.REQUIRE_CHAPTER23_AUDIO === '1' || fs.existsSync(path.join(root, 'audio/ch2/01_01.mp3'));
   const chapter1Entries = entries.filter(([id]) => /^ch1_0[1-3]_(?:s[1-4]|q|a|b)$/.test(id));
   const expectedPhysicalCount = 439 + (includeReadingAudio ? 5 : 0) + (includeChapter1Audio ? 21 : 0) + (includeChapter23Audio ? 24 : 0);
   assert(entries.length === 489, 'Expected all 489 manifest audio entries, found ' + entries.length);
-  assert(chapter1Entries.length === 21, 'Expected 21 Chapter 1 multi-role audio entries');\n  assert(chapter23Entries.length === 24, 'Expected all 24 Chapter 2/3 independent reading audio entries');
+  assert(chapter1Entries.length === 21, 'Expected 21 Chapter 1 multi-role audio entries');
+  assert(chapter23Entries.length === 24, 'Expected all 24 Chapter 2/3 independent reading audio entries');
   assert(readingEntries.length === 5, 'Expected five JR Tokyo reading audio manifest entries');
   assert(kanaEntries.length === 104, 'Expected all 104 basic kana manifest entries, found ' + kanaEntries.length);
   const allowedAudioPath = src => {
