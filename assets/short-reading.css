@@ -73,3 +73,6 @@
 #readingDetail #readingArticle>.sub{font-size:14.5px;line-height:1.65;color:#50594F}
 
 .reading-voice-credit{font-size:11px!important;line-height:1.5;color:#7A746B;margin:8px 0 0!important}
+
+.reading-sentence-card.is-speaking{border-color:#82917D;background:linear-gradient(135deg,#F0F4EC,#FFFEFB);box-shadow:0 0 0 2px rgba(130,145,125,.16),0 8px 22px rgba(52,59,54,.08);transition:border-color .2s ease,background .2s ease,box-shadow .2s ease}
+.reading-play-button.is-queue-playing{background:#596D5C;border-color:#596D5C;color:#fff}
