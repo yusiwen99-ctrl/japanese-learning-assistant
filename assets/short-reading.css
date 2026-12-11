@@ -76,3 +76,8 @@
 
 .reading-sentence-card.is-speaking{border-color:#82917D;background:linear-gradient(135deg,#F0F4EC,#FFFEFB);box-shadow:0 0 0 2px rgba(130,145,125,.16),0 8px 22px rgba(52,59,54,.08);transition:border-color .2s ease,background .2s ease,box-shadow .2s ease}
 .reading-play-button.is-queue-playing{background:#596D5C;border-color:#596D5C;color:#fff}
+
+/* Karaoke-style per-character reading progress. */
+.reading-char{color:inherit;background:transparent;border-radius:4px;transition:color .16s ease,background-color .16s ease,box-shadow .16s ease}
+.reading-char.is-read{color:#2E4A3E}
+.reading-char.is-current{color:#2E4A3E;background:#E8EDE6;box-shadow:0 0 0 2px #E8EDE6;border-radius:4px}
