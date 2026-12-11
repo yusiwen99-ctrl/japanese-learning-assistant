@@ -2042,7 +2042,13 @@ async function visitPracticeSection(page, name) {
         width: rect.width, height: rect.height, border: getComputedStyle(cell).borderWidth,
         padding: getComputedStyle(cell).padding };
     });
-    await touchPage.locator('#kanaArea .kana-cell').first().tap();
+    const kanaTapPoint = await touchPage.locator('#kanaArea .kana-cell').first().evaluate(node => {
+      const rect = node.getBoundingClientRect();
+      return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2,
+        fullyVisible: rect.top >= 0 && rect.bottom <= innerHeight && rect.left >= 0 && rect.right <= innerWidth };
+    });
+    assert(kanaTapPoint.fullyVisible, 'Kana touch target must be fully visible before a coordinate tap: ' + JSON.stringify(kanaTapPoint));
+    await touchPage.touchscreen.tap(kanaTapPoint.x, kanaTapPoint.y);
     await touchPage.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     const kanaAfter = await touchPage.evaluate(() => {
       const cell = document.querySelector('#kanaArea .kana-cell');
