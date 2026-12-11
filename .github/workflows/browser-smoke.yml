@@ -40,11 +40,14 @@ jobs:
       - name: Run browser smoke test
         run: node scripts/browser-smoke.cjs
       - name: Verify Step 1 progression, dictionary, and answer audio
+        if: always()
         run: node scripts/step1-feature-smoke.cjs
       - name: Verify all 465 audio paths and representative playback
+        if: always()
         env:
           REQUIRE_READING_AUDIO: '1'
           REQUIRE_CHAPTER1_AUDIO: '1'
         run: node scripts/audio-smoke.cjs
       - name: Run exhaustive lesson 8-10 audio key alignment browser test
+        if: always()
         run: node scripts/audio-key-align-smoke.cjs
