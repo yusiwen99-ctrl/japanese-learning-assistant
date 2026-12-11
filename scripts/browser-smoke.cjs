@@ -699,7 +699,7 @@ async function visitPracticeSection(page, name) {
     await page.locator('.tabs button[data-page="progress"]').click();
     await page.locator('#myResumePracticeCard').waitFor({ state: 'visible' });
     await page.locator('#myResumePracticeCard button', { hasText: '继续练习' }).click();
-    await page.locator('#listenFeedback button').waitFor({ state: 'visible' });
+    await page.locator('#listenFeedback button').last().waitFor({ state: 'visible' });
     const restoredListening = await page.evaluate(() => ({
       index: window.__KOTONOHA_TEST__.listenIndex,
       score: window.__KOTONOHA_TEST__.listenScore,
@@ -711,7 +711,7 @@ async function visitPracticeSection(page, name) {
     for (let question = 1; question < 30; question++) {
       const correctAnswer = await page.evaluate(() => LISTENING_QUESTIONS[window.__KOTONOHA_TEST__.listenIndex].a);
       await page.locator('#listenChoices button').nth(correctAnswer).click();
-      await page.locator('#listenFeedback button').waitFor({ state: 'visible' });
+      await page.locator('#listenFeedback button').last().waitFor({ state: 'visible' });
       await page.locator('#listenFeedback button').last().click();
     }
     await page.getByText('完成！答对 30 / 30 题').waitFor({ state: 'visible' });
@@ -749,7 +749,7 @@ async function visitPracticeSection(page, name) {
         ? answerInfo.answer
         : (answerInfo.answer + 1) % answerInfo.count;
       await page.locator('#examChoices button').nth(choice).click();
-      await page.locator('#examFeedback button').waitFor({ state: 'visible' });
+      await page.locator('#examFeedback button').last().waitFor({ state: 'visible' });
     };
 
     // Interrupt after an answered question and verify the exact checkpoint survives reload.
