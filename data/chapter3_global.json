@@ -1,13 +1,269 @@
 {
   "sourceId": "chapter3_global",
-  "title": "第三章｜NZ・欧州へ",
-  "subtitle": "新西兰／欧洲定居与永久居留目标",
+  "title": "第三章｜未来への一歩",
+  "subtitle": "在日本积累经验、持续学习，并为更广阔的未来做准备",
   "audioDirectory": "audio/ch3/",
-  "status": "preparing",
-  "notice": "準備中｜Coming soon",
-  "bilingual": {
-    "ja": "英語を学び、世界へ。ニュージーランドまたはヨーロッパで新しい暮らしを築く。",
-    "en": "Keep learning English and build a new life in New Zealand or Europe.",
-    "zh": "持续提升英语能力，向新西兰或欧洲的长期定居与永久居留目标迈进。"
-  }
+  "articles": [
+    {
+      "id": "ch3-1",
+      "number": "01",
+      "title": "休憩時間に少しずつ勉強",
+      "subtitle": "工作间隙｜利用休息时间学习日语与英语",
+      "scene": "主人公在午休时复习当天的日语表达，也用简单英语记录未来目标。",
+      "sentences": [
+        {
+          "jp": "休憩時間に、今日覚えた日本語をノートに書いています。",
+          "kana": "きゅうけいじかんに、きょうおぼえたにほんごをのーとにかいています。",
+          "romaji": "Kyūkei jikan ni, kyō oboeta Nihongo o nōto ni kaite imasu.",
+          "zh": "我正在休息时间把今天学到的日语写在笔记本上。",
+          "speaker": "四国めたん",
+          "audioId": "ch3_01_s1"
+        },
+        {
+          "jp": "毎日少しずつ続けることが大切ですね。",
+          "kana": "まいにちすこしずつつづけることがたいせつですね。",
+          "romaji": "Mainichi sukoshi zutsu tsuzukeru koto ga taisetsu desu ne.",
+          "zh": "每天一点一点坚持下去很重要呢。",
+          "speaker": "青山龍星",
+          "audioId": "ch3_01_s2"
+        },
+        {
+          "jp": "仕事が終わったら、英語も二十分勉強するつもりです。",
+          "kana": "しごとがおわったら、えいごもにじゅっぷんべんきょうするつもりです。",
+          "romaji": "Shigoto ga owattara, Eigo mo nijuppun benkyō suru tsumori desu.",
+          "zh": "工作结束后，我打算也学习二十分钟英语。",
+          "speaker": "四国めたん",
+          "audioId": "ch3_01_s3"
+        },
+        {
+          "jp": "無理をしないで、休む時間も大切にしてください。",
+          "kana": "むりをしないで、やすむじかんもたいせつにしてください。",
+          "romaji": "Muri o shinaide, yasumu jikan mo taisetsu ni shite kudasai.",
+          "zh": "不要勉强自己，也要珍惜休息时间。",
+          "speaker": "青山龍星",
+          "audioId": "ch3_01_s4"
+        }
+      ],
+      "vocabulary": [
+        {
+          "jp": "休憩",
+          "kana": "きゅうけい",
+          "zh": "休息",
+          "accent": "⓪"
+        },
+        {
+          "jp": "毎日",
+          "kana": "まいにち",
+          "zh": "每天",
+          "accent": "①"
+        },
+        {
+          "jp": "続ける",
+          "kana": "つづける",
+          "zh": "坚持",
+          "accent": "③"
+        },
+        {
+          "jp": "英語",
+          "kana": "えいご",
+          "zh": "英语",
+          "accent": "⓪"
+        },
+        {
+          "jp": "無理",
+          "kana": "むり",
+          "zh": "勉强",
+          "accent": "①"
+        }
+      ],
+      "grammar": [
+        {
+          "pattern": "Vたら、〜",
+          "explanation": "表示前一动作完成后再做后一动作，也可表达条件。",
+          "example": "仕事が終わったら、勉強します。",
+          "translation": "工作结束后学习。"
+        },
+        {
+          "pattern": "Vるつもりです",
+          "explanation": "表示说话人已经有计划或打算要做某事。",
+          "example": "毎日二十分読むつもりです。",
+          "translation": "我打算每天阅读二十分钟。"
+        }
+      ]
+    },
+    {
+      "id": "ch3-2",
+      "number": "02",
+      "title": "小さな異常を見逃さない",
+      "subtitle": "质量意识｜发现问题并按流程报告",
+      "scene": "检查成品时发现封口不整齐，员工没有自行放行，而是依照现场流程隔离并报告。",
+      "sentences": [
+        {
+          "jp": "製品を確認していたら、袋の封が少し開いていました。",
+          "kana": "せいひんをかくにんしていたら、ふくろのふうがすこしあいていました。",
+          "romaji": "Seihin o kakunin shite itara, fukuro no fū ga sukoshi aite imashita.",
+          "zh": "检查产品时，我发现包装袋的封口有一点开了。",
+          "speaker": "四国めたん",
+          "audioId": "ch3_02_s1"
+        },
+        {
+          "jp": "気づいてくれてありがとうございます。すぐに教えてください。",
+          "kana": "きづいてくれてありがとうございます。すぐにおしえてください。",
+          "romaji": "Kizuite kurete arigatō gozaimasu. Sugu ni oshiete kudasai.",
+          "zh": "谢谢你及时发现，请马上告诉我。",
+          "speaker": "青山龍星",
+          "audioId": "ch3_02_s2"
+        },
+        {
+          "jp": "この製品は分けておきました。確認が終わるまで出荷しません。",
+          "kana": "このせいひんはわけておきました。かくにんがおわるまでしゅっかしません。",
+          "romaji": "Kono seihin wa wakete okimashita. Kakunin ga owaru made shukka shimasen.",
+          "zh": "我已经把这批产品分开。在确认结束前不会出货。",
+          "speaker": "四国めたん",
+          "audioId": "ch3_02_s3"
+        },
+        {
+          "jp": "記録を残して、責任者の指示に従ってください。",
+          "kana": "きろくをのこして、せきにんしゃのしじにしたがってください。",
+          "romaji": "Kiroku o nokoshite, sekininsha no shiji ni shitagatte kudasai.",
+          "zh": "请留下记录，并按照负责人的指示处理。",
+          "speaker": "青山龍星",
+          "audioId": "ch3_02_s4"
+        }
+      ],
+      "vocabulary": [
+        {
+          "jp": "封",
+          "kana": "ふう",
+          "zh": "封口",
+          "accent": "⓪"
+        },
+        {
+          "jp": "出荷",
+          "kana": "しゅっか",
+          "zh": "出货",
+          "accent": "⓪"
+        },
+        {
+          "jp": "記録",
+          "kana": "きろく",
+          "zh": "记录",
+          "accent": "⓪"
+        },
+        {
+          "jp": "指示",
+          "kana": "しじ",
+          "zh": "指示",
+          "accent": "①"
+        },
+        {
+          "jp": "従う",
+          "kana": "したがう",
+          "zh": "遵从",
+          "accent": "③"
+        }
+      ],
+      "grammar": [
+        {
+          "pattern": "Vていたら、〜",
+          "explanation": "表示正在做某事时，出现或发现了另一件事。",
+          "example": "掃除していたら、汚れを見つけました。",
+          "translation": "打扫时发现了污渍。"
+        },
+        {
+          "pattern": "Vるまで、〜ない",
+          "explanation": "表示在某个动作或状态完成之前，不进行后面的动作。",
+          "example": "確認が終わるまで、使いません。",
+          "translation": "确认结束之前不使用。"
+        }
+      ]
+    },
+    {
+      "id": "ch3-3",
+      "number": "03",
+      "title": "休日に生活を整える",
+      "subtitle": "日本生活｜办理手续、整理预算与制定计划",
+      "scene": "休息日，主人公整理每月开支、确认必要手续，并为今后的语言学习和职业发展安排时间。",
+      "sentences": [
+        {
+          "jp": "今日は休みなので、市役所で必要な手続きを確認します。",
+          "kana": "きょうはやすみなので、しやくしょでひつようなてつづきをかくにんします。",
+          "romaji": "Kyō wa yasumi na node, shiyakusho de hitsuyō na tetsuzuki o kakunin shimasu.",
+          "zh": "今天休息，所以我要去市政府确认必要的手续。",
+          "speaker": "四国めたん",
+          "audioId": "ch3_03_s1"
+        },
+        {
+          "jp": "分からない書類があれば、窓口で聞いてみてください。",
+          "kana": "わからないしょるいがあれば、まどぐちできいてみてください。",
+          "romaji": "Wakaranai shorui ga areba, madoguchi de kiite mite kudasai.",
+          "zh": "如果有不明白的文件，可以在服务窗口问一问。",
+          "speaker": "青山龍星",
+          "audioId": "ch3_03_s2"
+        },
+        {
+          "jp": "毎月の生活費を記録して、少しずつ貯金しています。",
+          "kana": "まいつきのせいかつひをきろくして、すこしずつちょきんしています。",
+          "romaji": "Maitsuki no seikatsuhi o kiroku shite, sukoshi zutsu chokin shite imasu.",
+          "zh": "我记录每个月的生活费，并一点一点存钱。",
+          "speaker": "四国めたん",
+          "audioId": "ch3_03_s3"
+        },
+        {
+          "jp": "日本で経験を積みながら、将来の選択肢を広げたいです。",
+          "kana": "にほんでけいけんをつみながら、しょうらいのせんたくしをひろげたいです。",
+          "romaji": "Nihon de keiken o tsuminagara, shōrai no sentakushi o hirogetai desu.",
+          "zh": "我希望一边在日本积累经验，一边拓宽未来的选择。",
+          "speaker": "青山龍星",
+          "audioId": "ch3_03_s4"
+        }
+      ],
+      "vocabulary": [
+        {
+          "jp": "市役所",
+          "kana": "しやくしょ",
+          "zh": "市政府",
+          "accent": "②"
+        },
+        {
+          "jp": "手続き",
+          "kana": "てつづき",
+          "zh": "手续",
+          "accent": "②"
+        },
+        {
+          "jp": "窓口",
+          "kana": "まどぐち",
+          "zh": "服务窗口",
+          "accent": "②"
+        },
+        {
+          "jp": "生活費",
+          "kana": "せいかつひ",
+          "zh": "生活费",
+          "accent": "④"
+        },
+        {
+          "jp": "貯金",
+          "kana": "ちょきん",
+          "zh": "储蓄",
+          "accent": "⓪"
+        }
+      ],
+      "grammar": [
+        {
+          "pattern": "〜ので、〜",
+          "explanation": "表示原因或理由，语气较柔和，常用于说明情况。",
+          "example": "今日は休みなので、出かけます。",
+          "translation": "因为今天休息，所以出门。"
+        },
+        {
+          "pattern": "Vながら、〜",
+          "explanation": "表示两个动作同时进行，前后动作的主体通常相同。",
+          "example": "働きながら、日本語を勉強します。",
+          "translation": "一边工作，一边学习日语。"
+        }
+      ]
+    }
+  ]
 }

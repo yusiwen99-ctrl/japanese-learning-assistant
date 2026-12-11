@@ -1,12 +1,269 @@
 {
   "sourceId": "chapter2_japan",
   "title": "第二章｜日本生活",
-  "subtitle": "在日工作与下班后的英语自学",
+  "subtitle": "在日生活安顿、食品工厂初次上班与现场沟通",
   "audioDirectory": "audio/ch2/",
-  "status": "preparing",
-  "notice": "敬请期待｜準備中",
-  "placeholder": {
-    "ja": "日本で働きながら、仕事の経験を積み、毎日の生活を整えていく物語です。",
-    "zh": "在日本食品饮料制造厂工作、积累经验与储蓄，并在下班后持续自学英语。"
-  }
+  "articles": [
+    {
+      "id": "ch2-1",
+      "number": "01",
+      "title": "日本の駅から新しい部屋へ",
+      "subtitle": "抵达日本｜问路、确认地址与入住",
+      "scene": "第一次从车站前往租住的房间，向车站工作人员确认路线。",
+      "sentences": [
+        {
+          "jp": "すみません、この住所へ行きたいのですが、出口はどちらですか。",
+          "kana": "すみません、このじゅうしょへいきたいのですが、でぐちはどちらですか。",
+          "romaji": "Sumimasen, kono jūsho e ikitai no desu ga, deguchi wa dochira desu ka.",
+          "zh": "不好意思，我想去这个地址，请问应该从哪个出口出去？",
+          "speaker": "四国めたん",
+          "audioId": "ch2_01_s1"
+        },
+        {
+          "jp": "この駅の南口を出て、まっすぐ進んでください。",
+          "kana": "このえきのみなみぐちをでて、まっすぐすすんでください。",
+          "romaji": "Kono eki no minamiguchi o dete, massugu susunde kudasai.",
+          "zh": "请从这个车站的南口出去，然后一直往前走。",
+          "speaker": "青山龍星",
+          "audioId": "ch2_01_s2"
+        },
+        {
+          "jp": "ありがとうございます。歩いて何分ぐらいかかりますか。",
+          "kana": "ありがとうございます。あるいてなんぷんぐらいかかりますか。",
+          "romaji": "Arigatō gozaimasu. Aruite nanpun gurai kakarimasu ka.",
+          "zh": "谢谢您。步行大约需要几分钟？",
+          "speaker": "四国めたん",
+          "audioId": "ch2_01_s3"
+        },
+        {
+          "jp": "十分ぐらいです。信号を二つ渡ると、右側に建物があります。",
+          "kana": "じゅっぷんぐらいです。しんごうをふたつわたると、みぎがわにたてものがあります。",
+          "romaji": "Juppun gurai desu. Shingō o futatsu wataru to, migigawa ni tatemono ga arimasu.",
+          "zh": "大约十分钟。过两个红绿灯后，右手边就有一栋建筑。",
+          "speaker": "青山龍星",
+          "audioId": "ch2_01_s4"
+        }
+      ],
+      "vocabulary": [
+        {
+          "jp": "住所",
+          "kana": "じゅうしょ",
+          "zh": "地址",
+          "accent": "⓪"
+        },
+        {
+          "jp": "出口",
+          "kana": "でぐち",
+          "zh": "出口",
+          "accent": "①"
+        },
+        {
+          "jp": "南口",
+          "kana": "みなみぐち",
+          "zh": "南口",
+          "accent": "③"
+        },
+        {
+          "jp": "信号",
+          "kana": "しんごう",
+          "zh": "红绿灯",
+          "accent": "⓪"
+        },
+        {
+          "jp": "建物",
+          "kana": "たてもの",
+          "zh": "建筑物",
+          "accent": "②"
+        }
+      ],
+      "grammar": [
+        {
+          "pattern": "Nを出て、〜",
+          "explanation": "「を」标记离开的地点；「出て」是「出る」的て形，用来连接下一步动作。",
+          "example": "駅の南口を出てください。",
+          "translation": "请从车站南口出去。"
+        },
+        {
+          "pattern": "〜と、〜があります",
+          "explanation": "「と」表示前项发生后自然出现的结果，常用于路线说明。",
+          "example": "右へ曲がると、コンビニがあります。",
+          "translation": "向右转就有便利店。"
+        }
+      ]
+    },
+    {
+      "id": "ch2-2",
+      "number": "02",
+      "title": "食品工場の初出勤",
+      "subtitle": "食品制造职场｜更衣、洗手与卫生确认",
+      "scene": "进入食品工厂的第一天，班长说明更衣、洗手、消毒和进入生产区前的检查步骤。",
+      "sentences": [
+        {
+          "jp": "作業を始める前に、作業服と帽子を正しく着用してください。",
+          "kana": "さぎょうをはじめるまえに、さぎょうふくとぼうしをただしくちゃくようしてください。",
+          "romaji": "Sagyō o hajimeru mae ni, sagyōfuku to bōshi o tadashiku chakuyō shite kudasai.",
+          "zh": "开始作业之前，请正确穿好工作服并戴好帽子。",
+          "speaker": "四国めたん",
+          "audioId": "ch2_02_s1"
+        },
+        {
+          "jp": "はい。次に、手を洗って消毒すればいいですか。",
+          "kana": "はい。つぎに、てをあらってしょうどくすればいいですか。",
+          "romaji": "Hai. Tsugi ni, te o aratte shōdoku sureba ii desu ka.",
+          "zh": "好的。接下来洗手并消毒就可以了吗？",
+          "speaker": "青山龍星",
+          "audioId": "ch2_02_s2"
+        },
+        {
+          "jp": "はい。指の間まで洗い、決められた時間、消毒してください。",
+          "kana": "はい。ゆびのあいだまであらい、きめられたじかん、しょうどくしてください。",
+          "romaji": "Hai. Yubi no aida made arai, kimerareta jikan, shōdoku shite kudasai.",
+          "zh": "是的。要洗到手指缝，并按照规定时间进行消毒。",
+          "speaker": "四国めたん",
+          "audioId": "ch2_02_s3"
+        },
+        {
+          "jp": "体調が悪いときや、手に傷があるときは、作業前に責任者へ報告してください。",
+          "kana": "たいちょうがわるいときや、てにきずがあるときは、さぎょうまえにせきにんしゃへほうこくしてください。",
+          "romaji": "Taichō ga warui toki ya, te ni kizu ga aru toki wa, sagyōmae ni sekininsha e hōkoku shite kudasai.",
+          "zh": "身体不舒服或手上有伤时，请在作业前向负责人报告。",
+          "speaker": "青山龍星",
+          "audioId": "ch2_02_s4"
+        }
+      ],
+      "vocabulary": [
+        {
+          "jp": "作業服",
+          "kana": "さぎょうふく",
+          "zh": "工作服",
+          "accent": "②"
+        },
+        {
+          "jp": "着用",
+          "kana": "ちゃくよう",
+          "zh": "穿戴",
+          "accent": "⓪"
+        },
+        {
+          "jp": "消毒",
+          "kana": "しょうどく",
+          "zh": "消毒",
+          "accent": "⓪"
+        },
+        {
+          "jp": "責任者",
+          "kana": "せきにんしゃ",
+          "zh": "负责人",
+          "accent": "③"
+        },
+        {
+          "jp": "報告",
+          "kana": "ほうこく",
+          "zh": "报告",
+          "accent": "⓪"
+        }
+      ],
+      "grammar": [
+        {
+          "pattern": "Vる前に、〜",
+          "explanation": "表示在做前一动作之前，先完成后面的准备或规定动作。",
+          "example": "作業を始める前に、手を洗います。",
+          "translation": "开始作业前先洗手。"
+        },
+        {
+          "pattern": "〜ばいいですか",
+          "explanation": "用来询问“怎样做比较好／这样做可以吗”。",
+          "example": "ここに名前を書けばいいですか。",
+          "translation": "在这里写名字就可以了吗？"
+        }
+      ]
+    },
+    {
+      "id": "ch2-3",
+      "number": "03",
+      "title": "休憩前の報告と引き継ぎ",
+      "subtitle": "食品制造职场｜报告异常、交接班",
+      "scene": "生产线上发现包装标签有误，员工按现场流程隔离相关产品、记录情况并向下一班交接。",
+      "sentences": [
+        {
+          "jp": "班長、包装の表示に間違いがあるようです。",
+          "kana": "はんちょう、ほうそうのひょうじにまちがいがあるようです。",
+          "romaji": "Hanchō, hōsō no hyōji ni machigai ga aru yō desu.",
+          "zh": "班长，包装上的标示好像有错误。",
+          "speaker": "四国めたん",
+          "audioId": "ch2_03_s1"
+        },
+        {
+          "jp": "分かりました。まず、その製品を分けて、作業を止めてください。",
+          "kana": "わかりました。まず、そのせいひんをわけて、さぎょうをとめてください。",
+          "romaji": "Wakarimashita. Mazu, sono seihin o wakete, sagyō o tomete kudasai.",
+          "zh": "知道了。首先请把那批产品分开，并暂停相关作业。",
+          "speaker": "青山龍星",
+          "audioId": "ch2_03_s2"
+        },
+        {
+          "jp": "はい。確認した数量と発見した時間を記録しました。",
+          "kana": "はい。かくにんしたすうりょうとはっけんしたじかんをきろくしました。",
+          "romaji": "Hai. Kakunin shita sūryō to hakken shita jikan o kiroku shimashita.",
+          "zh": "好的。我已经记录了确认的数量和发现问题的时间。",
+          "speaker": "四国めたん",
+          "audioId": "ch2_03_s3"
+        },
+        {
+          "jp": "次の担当者にも伝えてください。判断する前に、必ず責任者に確認しましょう。",
+          "kana": "つぎのたんとうしゃにもつたえてください。はんだんするまえに、かならずせきにんしゃにかくにんしましょう。",
+          "romaji": "Tsugi no tantōsha ni mo tsutaete kudasai. Handan suru mae ni, kanarazu sekininsha ni kakunin shimashō.",
+          "zh": "也请告诉下一位负责人。在作出判断前，一定要向主管确认。",
+          "speaker": "青山龍星",
+          "audioId": "ch2_03_s4"
+        }
+      ],
+      "vocabulary": [
+        {
+          "jp": "包装",
+          "kana": "ほうそう",
+          "zh": "包装",
+          "accent": "⓪"
+        },
+        {
+          "jp": "表示",
+          "kana": "ひょうじ",
+          "zh": "标示",
+          "accent": "⓪"
+        },
+        {
+          "jp": "製品",
+          "kana": "せいひん",
+          "zh": "产品",
+          "accent": "⓪"
+        },
+        {
+          "jp": "数量",
+          "kana": "すうりょう",
+          "zh": "数量",
+          "accent": "③"
+        },
+        {
+          "jp": "担当者",
+          "kana": "たんとうしゃ",
+          "zh": "负责人",
+          "accent": "③"
+        }
+      ],
+      "grammar": [
+        {
+          "pattern": "〜ようです",
+          "explanation": "根据看到或听到的情况作出推测，语气比直接断言柔和。",
+          "example": "ラベルに間違いがあるようです。",
+          "translation": "标签好像有错误。"
+        },
+        {
+          "pattern": "Vる前に、必ず〜",
+          "explanation": "「必ず」强调必须执行；现场处置应遵循工厂SOP并向主管确认。",
+          "example": "作業を続ける前に、必ず確認してください。",
+          "translation": "继续作业前请务必确认。"
+        }
+      ]
+    }
+  ]
 }
