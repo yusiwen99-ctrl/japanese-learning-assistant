@@ -380,7 +380,7 @@ async function visitPracticeSection(page, name) {
     await page.locator('#readingList .reading-story-card').first().click();
     await page.locator('#readingDetail').waitFor({state:'visible'});
     const readingTypeScale = await page.evaluate(() => ({title:getComputedStyle(document.querySelector('#readingArticle>.section')).fontSize,japanese:getComputedStyle(document.querySelector('.reading-japanese p')).fontSize,glassRadius:getComputedStyle(document.querySelector('.tabs')).borderRadius,glassLeft:document.querySelector('.tabs').getBoundingClientRect().left,glassRight:document.querySelector('.tabs').getBoundingClientRect().right,buttonWhiteSpace:getComputedStyle(document.querySelector('#home .home-brand-card button')).whiteSpace}));
-    assert(readingTypeScale.title === '22px' && parseFloat(readingTypeScale.japanese) >= 20 && readingTypeScale.glassRadius === '999px' && readingTypeScale.glassLeft >= 15 && readingTypeScale.glassRight <= 375 && readingTypeScale.buttonWhiteSpace === 'nowrap', 'Mobile reading typography, floating glass geometry, or single-line action button failed: ' + JSON.stringify(readingTypeScale));
+    assert(readingTypeScale.title === '22px' && parseFloat(readingTypeScale.japanese) >= 20 && readingTypeScale.glassRadius === '22px 22px 0px 0px' && Math.abs(readingTypeScale.glassLeft) < 0.5 && Math.abs(readingTypeScale.glassRight - 390) < 0.5 && readingTypeScale.buttonWhiteSpace === 'nowrap', 'Mobile reading typography, floating glass geometry, or single-line action button failed: ' + JSON.stringify(readingTypeScale));
     assert(await page.locator('#readingSentenceList .reading-sentence-card').count() === 5, 'JR Tokyo article must contain five sentence cards');
     assert(await page.locator('#readingSentenceList .reading-japanese').count() === 5 && await page.locator('#readingSentenceList .reading-chinese').count() === 5, 'Japanese and Chinese dimensions must be visible by default');
     assert(await page.locator('#readingSentenceList .reading-kana').count() === 0 && await page.locator('#readingSentenceList .reading-romaji').count() === 0, 'Hiragana and romaji dimensions must be folded by default');
@@ -1895,7 +1895,7 @@ async function visitPracticeSection(page, name) {
       'Primary action did not adopt the semantic brand color: ' + JSON.stringify(componentVisual));
     assert(componentVisual.field.background === 'rgb(255, 254, 251)' && componentVisual.field.radius === '12px',
       'Learning form fields did not adopt shared surface/control tokens: ' + JSON.stringify(componentVisual));
-    assert(componentVisual.navigation.background === 'rgba(255, 255, 255, 0.58)' && componentVisual.navigation.radius === '999px' && componentVisual.navigation.shadow !== 'none',
+    assert(componentVisual.navigation.background === 'rgba(255, 255, 255, 0.58)' && ['999px', '22px 22px 0px 0px'].includes(componentVisual.navigation.radius) && componentVisual.navigation.shadow !== 'none',
       'Bottom navigation must render the approved floating Liquid Glass surface: ' + JSON.stringify(componentVisual));
     assert(componentVisual.notice.background === 'rgb(243, 239, 229)',
       'Learning notices did not adopt the shared feedback surface: ' + JSON.stringify(componentVisual));
@@ -2021,6 +2021,62 @@ async function visitPracticeSection(page, name) {
     await touchPage.locator('#modal button', { hasText: '关闭' }).tap();
     await touchPage.locator('#modal').waitFor({ state: 'hidden' });
     await visitSection(touchPage, 'vocab');
+    await touchPage.evaluate(() => {
+      document.documentElement.style.scrollBehavior = 'auto';
+      document.body.style.scrollBehavior = 'auto';
+      const scroller = document.scrollingElement || document.documentElement;
+      scroller.scrollTop = 0;
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+      window.scrollTo(0, 0);
+    });
+    await touchPage.waitForFunction(() => {
+      const scroller = document.scrollingElement || document.documentElement;
+      return window.scrollY < 0.5 && scroller.scrollTop < 0.5 && document.body.scrollTop < 0.5;
+    });
+    const topSafeAreaCheck = await touchPage.evaluate(() => {
+      const app = document.querySelector('.app');
+      const nav = document.querySelector('.tabs');
+      const navRect = nav.getBoundingClientRect();
+      return { appTop: app.getBoundingClientRect().top,
+        appPaddingTop: getComputedStyle(app).paddingTop,
+        navBottom: navRect.bottom, viewport: innerHeight };
+    });
+    assert(Math.abs(topSafeAreaCheck.navBottom - topSafeAreaCheck.viewport) < 0.5,
+      'Fixed navigation must remain at bottom=0 while the page is at its top: ' + JSON.stringify(topSafeAreaCheck));
+    await touchPage.locator('.tabs button[data-page="kana"]').tap();
+    await touchPage.locator('#vocab').waitFor({ state: 'hidden' });
+    await touchPage.waitForTimeout(40);
+    const kanaBefore = await touchPage.evaluate(() => {
+      const cell = document.querySelector('#kanaArea .kana-cell');
+      const rect = cell.getBoundingClientRect();
+      return { y: scrollY, documentHeight: document.documentElement.scrollHeight,
+        width: rect.width, height: rect.height, border: getComputedStyle(cell).borderWidth,
+        padding: getComputedStyle(cell).padding };
+    });
+    const kanaTapPoint = await touchPage.locator('#kanaArea .kana-cell').first().evaluate(node => {
+      const rect = node.getBoundingClientRect();
+      return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2,
+        fullyVisible: rect.top >= 0 && rect.bottom <= innerHeight && rect.left >= 0 && rect.right <= innerWidth };
+    });
+    assert(kanaTapPoint.fullyVisible, 'Kana touch target must be fully visible before a coordinate tap: ' + JSON.stringify(kanaTapPoint));
+    await touchPage.touchscreen.tap(kanaTapPoint.x, kanaTapPoint.y);
+    await touchPage.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    const kanaAfter = await touchPage.evaluate(() => {
+      const cell = document.querySelector('#kanaArea .kana-cell');
+      const rect = cell.getBoundingClientRect();
+      return { y: scrollY, documentHeight: document.documentElement.scrollHeight,
+        width: rect.width, height: rect.height, border: getComputedStyle(cell).borderWidth,
+        padding: getComputedStyle(cell).padding, focused: document.activeElement === cell };
+    });
+    assert(Math.abs(kanaBefore.y - kanaAfter.y) < 0.5 &&
+      Math.abs(kanaBefore.documentHeight - kanaAfter.documentHeight) < 0.5 &&
+      Math.abs(kanaBefore.width - kanaAfter.width) < 0.1 &&
+      Math.abs(kanaBefore.height - kanaAfter.height) < 0.1 &&
+      kanaBefore.border === kanaAfter.border && kanaBefore.padding === kanaAfter.padding &&
+      !kanaAfter.focused,
+      'Kana tap must produce zero viewport/layout shift and release focus: ' + JSON.stringify({kanaBefore,kanaAfter}));
+    await visitSection(touchPage, 'vocab');
     await touchPage.locator('#flashcardFlip').tap();
     await touchPage.waitForFunction(() => document.querySelector('#flashcardInner').classList.contains('is-flipped'));
     await touchPage.locator('#flashcardNext').tap();
@@ -2036,8 +2092,47 @@ async function visitPracticeSection(page, name) {
       return { bottom: rect.bottom, viewport: innerHeight, height: rect.height };
     });
     const floatingGap = fixedNavigation.viewport - fixedNavigation.bottom;
-    assert(floatingGap >= 8 && floatingGap <= 14 && fixedNavigation.height >= 44,
-      `Mobile Liquid Glass navigation must float above the screen edge with a usable touch target: ${JSON.stringify({...fixedNavigation, floatingGap})}`);
+    assert(Math.abs(floatingGap) < 0.5 && fixedNavigation.height >= 44,
+      `Mobile navigation must be flush with the visual viewport bottom (bottom=0): ${JSON.stringify({...fixedNavigation, floatingGap})}`);
+    // Return to the document start before measuring top safe-area content; a prior
+    // deep scroll must never make the app shell's bounding rectangle negative.
+    await touchPage.evaluate(() => {
+      document.documentElement.style.scrollBehavior = 'auto';
+      document.body.style.scrollBehavior = 'auto';
+      window.scrollTo(0, 0);
+    });
+    await touchPage.waitForFunction(() => {
+      const scroller = document.scrollingElement || document.documentElement;
+      return window.scrollY < 0.5 && scroller.scrollTop < 0.5;
+    });
+    const safeAreaTop = await touchPage.evaluate(() => {
+      const probe = document.createElement('div');
+      probe.style.cssText = 'position:absolute;visibility:hidden;padding-top:env(safe-area-inset-top)';
+      document.body.append(probe);
+      const safeAreaInsetTop = parseFloat(getComputedStyle(probe).paddingTop) || 0;
+      probe.remove();
+      const content = document.querySelector('#vocab .section')
+        || document.querySelector('#vocab .field')
+        || document.querySelector('#vocab');
+      const contentRect = content.getBoundingClientRect();
+      return {
+        contentSelector: content.id ? '#' + content.id : content.className,
+        contentTop: contentRect.top,
+        safeAreaInsetTop,
+        scrollY: window.scrollY,
+        viewportTop: window.visualViewport ? window.visualViewport.offsetTop : 0
+      };
+    });
+    assert(safeAreaTop.contentTop >= safeAreaTop.safeAreaInsetTop + safeAreaTop.viewportTop - 0.5,
+      `Top content must respect the iOS safe-area inset: ${JSON.stringify(safeAreaTop)}`);
+    const speedOverlay = await touchPage.locator('#audioSpeedControls').evaluate(node => {
+      const rect = node.getBoundingClientRect();
+      const nav = document.querySelector('.tabs').getBoundingClientRect();
+      return { visible: getComputedStyle(node).visibility === 'visible' && getComputedStyle(node).pointerEvents !== 'none',
+        bottom: rect.bottom, navTop: nav.top, gap: nav.top - rect.bottom };
+    });
+    if (speedOverlay.visible) assert(speedOverlay.gap >= 0,
+      `Audio speed control must stay directly above, not overlap, the fixed navigation: ${JSON.stringify(speedOverlay)}`);
     assert(touchErrors.length === 0, 'Touch-emulated browser runtime errors: ' + touchErrors.join(' | '));
     await touchContext.close();
 
