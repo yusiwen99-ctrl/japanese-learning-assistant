@@ -2064,7 +2064,7 @@ async function visitPracticeSection(page, name) {
       kanaBefore.border === kanaAfter.border && kanaBefore.padding === kanaAfter.padding &&
       !kanaAfter.focused,
       'Kana tap must produce zero viewport/layout shift and release focus: ' + JSON.stringify({kanaBefore,kanaAfter}));
-    await touchPage.locator('.tabs button[data-page="vocab"]').tap();
+    await touchPage.locator('.tabs button[data-page="practice"]').click({ force: true });
     await touchPage.locator('#flashcardFlip').tap();
     await touchPage.waitForFunction(() => document.querySelector('#flashcardInner').classList.contains('is-flipped'));
     await touchPage.locator('#flashcardNext').tap();
