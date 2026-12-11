@@ -755,31 +755,24 @@ body,.app{min-height:100svh;overflow-anchor:none}
 }
 
 
-/* iOS Safari: lock the layout viewport and keep document scrolling inside .app. */
-@media (max-width: 560px) {
-  html, body {
-    width: 100%;
-    height: 100%;
-    min-height: 100%;
-    overflow: hidden;
-    overscroll-behavior: none;
-  }
-  body {
-    position: fixed;
-    inset: 0;
-    overflow: hidden;
-  }
-  .app {
-    width: 100%;
-    height: 100svh;
-    min-height: 0;
-    max-height: 100svh;
-    overflow-x: hidden;
-    overflow-y: auto;
-    overscroll-behavior-y: contain;
-    -webkit-overflow-scrolling: touch;
-    overflow-anchor: none;
-  }
+/* iOS Safari: stabilize the page against browser-chrome resizing while preserving native root scrolling. */
+html, body {
+  height: auto;
+  min-height: 100svh;
+  overflow-anchor: none;
+}
+body {
+  position: static;
+  inset: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.app {
+  height: auto;
+  min-height: 100svh;
+  max-height: none;
+  overflow: visible;
+  overflow-anchor: none;
 }
 
 /* Speed control is present from initial HTML; playback changes paint/interaction only. */
