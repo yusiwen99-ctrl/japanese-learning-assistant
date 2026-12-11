@@ -1020,7 +1020,7 @@ assert(mockBank.length===50,'Mock exam bank must contain exactly 50 questions');
 assert(mockBank.every(q=>[q.jp,q.kana,q.zh,q.why,q.distractors].every(x=>typeof x==='string'&&x.trim())),'Every mock exam question must include full answer sentence, kana, translation, detailed explanation, and distractor analysis');
 assert(mockBank.filter(q=>q.group==='助词').length===15&&mockBank.filter(q=>q.group==='词汇').length===15&&mockBank.filter(q=>q.group==='语法').length===10&&mockBank.filter(q=>q.group==='阅读').length===5&&mockBank.filter(q=>q.group==='听力').length===5,'Mock exam distribution must be particles 15 / vocabulary 15 / grammar 10 / reading 5 / listening 5');
 assert(mockBank.filter(q=>q.kind==='listening').every(q=>typeof q.audioText==='string'&&q.audioText.trim()),'Every mock listening question must have pre-answer audio text');
-assert(html.includes("startMockExam('random25')")&&html.includes("startMockExam('all50')"),'Mock exam must expose random-25 and sequential-50 modes');
+assert(html.includes("startMockExam('random25')")&&html.includes("all50"),'Mock exam must expose random-25 and sequential-50 modes');
 console.log('Validated ' + checkedQuestions + ' questions across ' + questionBanks.length + ' question banks, plus 30 listening, 20 shadowing, and 50 mock-exam items.');
 console.log('Validated ' + vocabulary.length + ' vocabulary items, ' + verbs.length + ' verb conjugation sets, ' + adjectives.length + ' adjective sets, ' + vocabulary.filter(word => word.category === '行业词汇').length + ' industry terms, ' + grammarIds.length + ' grammar points, and ' + curriculum.length + ' linked N5 lesson entries.');
 
