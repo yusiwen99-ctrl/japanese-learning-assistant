@@ -471,8 +471,8 @@ async function visitPracticeSection(page, name) {
     }));
     assert(vocabularyArtAudit.wordCount === 267 && vocabularyArtAudit.mappedCount === 267,
       'Every vocabulary entry must resolve to a vector illustration: ' + JSON.stringify(vocabularyArtAudit));
-    assert(vocabularyArtAudit.visibleListCount > 0 && vocabularyArtAudit.flashcardVisible && vocabularyArtAudit.themeCount >= 40,
-      'Vocabulary list and flashcard illustrations are not rendered as expected: ' + JSON.stringify(vocabularyArtAudit));
+    assert(vocabularyArtAudit.visibleListCount === 267 && vocabularyArtAudit.flashcardVisible && vocabularyArtAudit.themeCount >= 40,
+      'Vocabulary list must render all 267 illustrations and the flashcard illustration: ' + JSON.stringify(vocabularyArtAudit));
     assert(vocabularyArtAudit.literalNewline === '第一行<br>第二行',
       'Literal backslash-n question stems must become HTML line breaks: ' + vocabularyArtAudit.literalNewline);
     await page.locator('#wordList .word .vocab-word-layout').first().click();
