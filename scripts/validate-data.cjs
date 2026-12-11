@@ -67,7 +67,7 @@ const illustrationContext = { window: {} };
 vm.runInNewContext(illustrationJs, illustrationContext);
 const illustrationApi = illustrationContext.window.KOTONOHA_VOCAB_ART;
 assert(illustrationApi && typeof illustrationApi.themeFor === 'function' && typeof illustrationApi.render === 'function', 'Wafu vocabulary SVG illustration API is missing');
-assert(vocabulary.every(word => illustrationApi.themeFor(word) && illustrationApi.render(word).includes('<svg')), 'Every one of the 267 vocabulary entries must resolve to a lightweight inline SVG illustration');
+assert(vocabulary.every(word => illustrationApi.themes.includes(illustrationApi.themeFor(word)) && illustrationApi.render(word).includes('<svg')), 'Every one of the 267 vocabulary entries must resolve to a dedicated lightweight inline SVG theme');
 assert(illustrationApi.themes.length >= 40, 'The illustration library must include a broad set of distinct semantic SVG themes');
 assert(!illustrationJs.includes('<img') && !illustrationJs.includes('http://') && !illustrationJs.includes('https://'), 'Vocabulary illustrations must not load raster images or external resources');
 assert(markup.includes('vocab-illustrations.js') && markup.includes('id="flashcardIllustration"') && appJs.includes('vocabIllustrationHtml'), 'Vocabulary illustration asset must be loaded and rendered in flashcards, lists, and detail modal');
