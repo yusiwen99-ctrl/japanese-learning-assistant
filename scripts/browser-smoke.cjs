@@ -464,6 +464,8 @@ async function visitPracticeSection(page, name) {
     assert(yoonLayout.labels[0] === 'キャ · kya' && yoonLayout.labels[1] === 'キュ · kyu',
       'Yoon cells must show katakana paired with romaji: ' + JSON.stringify(yoonLayout.labels));
     const firstKana = page.locator('#kanaArea .kana-cell').first();
+    await firstKana.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(80);
     const beforeKanaTap = await firstKana.evaluate(node => {
       const rect=node.getBoundingClientRect(),grid=node.closest('.kana-grid').getBoundingClientRect();
       return {width:rect.width,height:rect.height,gridWidth:grid.width,gridHeight:grid.height,scrollY:window.scrollY,clientWidth:document.documentElement.clientWidth};
