@@ -753,3 +753,38 @@ body,.app{min-height:100svh;overflow-anchor:none}
   transform:none!important;
   transition:background-color .12s ease,box-shadow .12s ease,color .12s ease,border-color .12s ease;
 }
+
+
+/* iOS Safari: stabilize the page against browser-chrome resizing while preserving native root scrolling. */
+html, body {
+  height: auto;
+  min-height: 100svh;
+  overflow-anchor: none;
+}
+body {
+  position: static;
+  inset: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.app {
+  height: auto;
+  min-height: 100svh;
+  max-height: none;
+  overflow: visible;
+  overflow-anchor: none;
+}
+
+/* Speed control is present from initial HTML; playback changes paint/interaction only. */
+#audioSpeedControls {
+  display: flex !important;
+  opacity: 0;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: opacity .16s ease, visibility .16s ease;
+}
+#audioSpeedControls.is-visible {
+  opacity: 1;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
