@@ -1579,13 +1579,27 @@ async function visitPracticeSection(page, name) {
     const timerRecoveryErrors = [];
     timerRecoveryPage.on('pageerror', error => timerRecoveryErrors.push(error.message));
     await timerRecoveryPage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
-    await timerRecoveryPage.waitForFunction(() => {
-      const saved = JSON.parse(localStorage.getItem('jpStudyApp_v1') || '{}');
-      const button = document.querySelector('#toggleTimer');
-      return saved.timer?.active === true && saved.timer?.startedAt !== null &&
-        Array.isArray(saved.sessions) && saved.sessions.length === 0 &&
-        button?.textContent === 'タイマー終了';
-    });
+    try {
+      await timerRecoveryPage.waitForFunction(() => {
+        const saved = JSON.parse(localStorage.getItem('jpStudyApp_v1') || '{}');
+        const button = document.querySelector('#toggleTimer');
+        return saved.timer?.active === true && saved.timer?.startedAt !== null &&
+          Array.isArray(saved.sessions) && saved.sessions.length === 0 &&
+          button?.textContent === 'タイマー終了';
+      });
+    } catch (error) {
+      const diagnostic = await timerRecoveryPage.evaluate(() => ({
+        ready: document.readyState,
+        appReady: typeof window.go === 'function',
+        timer: JSON.parse(localStorage.getItem('jpStudyApp_v1') || '{}').timer || null,
+        sessions: JSON.parse(localStorage.getItem('jpStudyApp_v1') || '{}').sessions || null,
+        buttonText: document.querySelector('#toggleTimer')?.textContent || null,
+        storageNotice: document.querySelector('#storageNotice')?.textContent || null,
+        scripts: [...document.scripts].map(script => script.src).filter(Boolean)
+      }));
+      throw new Error(error.message + ' TIMER_RECOVERY_DIAGNOSTIC ' + JSON.stringify(diagnostic) +
+        ' PAGE_ERRORS ' + timerRecoveryErrors.join(' | '));
+    }
     const activeTimerAfterReload = await timerRecoveryPage.evaluate(() => JSON.parse(localStorage.getItem('jpStudyApp_v1')));
     assert(activeTimerAfterReload.timer.active === true && activeTimerAfterReload.timer.startedAt <= Date.now() - 60000,
       'Reloading must preserve the active timer session without prematurely closing it');
