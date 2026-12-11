@@ -36,7 +36,7 @@ jobs:
             test "$base_hash" = "$head_hash" || { echo "Protected SHA-256 mismatch: $file"; exit 1; }
           done
           git diff --quiet "$BASE_SHA" HEAD -- audio || { echo "Audio directory changed from main"; exit 1; }
-          mapfile -t mp3_files < <(git ls-tree -r --name-only "$BASE_SHA" -- audio | grep -E '\.mp3
+          mapfile -t mp3_files < <(git ls-tree -r --name-only "$BASE_SHA" -- audio | grep -E '\\.mp3
       - name: Install Chromium
         timeout-minutes: 4
         run: npx playwright install chromium
