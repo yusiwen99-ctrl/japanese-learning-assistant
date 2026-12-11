@@ -254,7 +254,7 @@ const expectedFoundationIds = curriculum.map(item => item.id).filter(id => id !=
 const actualFoundationIds = foundationEntries.map(match => match[1]).sort();
 assert(JSON.stringify(actualFoundationIds) === JSON.stringify(expectedFoundationIds), 'Foundation lesson content IDs do not cover all unlocked N5/N4 lessons');
 const lesson25Start=foundationSource.indexOf("'n5-l25':{title:");
-const lesson25End=foundationSource.indexOf("\n}};",lesson25Start);
+const lesson25End=foundationSource.indexOf("\n'n4-l01':{",lesson25Start);
 assert(lesson25Start>=0&&lesson25End>lesson25Start,'Lesson 25 review bank is missing or malformed');
 const lesson25Source=foundationSource.slice(lesson25Start,lesson25End);
 const lesson25Tags=[...lesson25Source.matchAll(/,\s*'(N5|N4|review)'\]/g)].map(match=>match[1]);
