@@ -328,7 +328,8 @@ async function visitPracticeSection(page, name) {
     const ch2FallbackBefore = await page.evaluate(() => window.KotonohaAudio.getDiagnostics().fallbackCount);
     const ch2FirstSentence = page.locator('#readingSentenceList .reading-sentence-card').first();
     await ch2FirstSentence.locator('.reading-play-button').click();
-    await ch2FirstSentence.locator('.reading-char.is-current, .reading-char.is-read').first().waitFor({state:'visible',timeout:6000});
+    await page.waitForFunction(() => ['playing','ended'].includes(window.KotonohaAudio.getDiagnostics().lastPlaybackEvent), null, {timeout:6000});
+    await ch2FirstSentence.locator('.reading-char.is-read').first().waitFor({state:'visible',timeout:6000});
     const ch2Playback = await page.evaluate(() => window.KotonohaAudio.getDiagnostics());
     assert(ch2Playback.lastEntryId === 'ch2_01_s1' && ch2Playback.lastSrc.endsWith('/audio/ch2/01_01.mp3') && ['playing','ended'].includes(ch2Playback.lastPlaybackEvent) && ch2Playback.fallbackCount === ch2FallbackBefore, 'Chapter 2 must use its registered MP3 without TTS fallback and synchronize character highlighting: ' + JSON.stringify(ch2Playback));
     await ch2FirstSentence.locator('.reading-play-button').click();
@@ -342,7 +343,8 @@ async function visitPracticeSection(page, name) {
     const ch3FallbackBefore = await page.evaluate(() => window.KotonohaAudio.getDiagnostics().fallbackCount);
     const ch3FirstSentence = page.locator('#readingSentenceList .reading-sentence-card').first();
     await ch3FirstSentence.locator('.reading-play-button').click();
-    await ch3FirstSentence.locator('.reading-char.is-current, .reading-char.is-read').first().waitFor({state:'visible',timeout:6000});
+    await page.waitForFunction(() => ['playing','ended'].includes(window.KotonohaAudio.getDiagnostics().lastPlaybackEvent), null, {timeout:6000});
+    await ch3FirstSentence.locator('.reading-char.is-read').first().waitFor({state:'visible',timeout:6000});
     const ch3Playback = await page.evaluate(() => window.KotonohaAudio.getDiagnostics());
     assert(ch3Playback.lastEntryId === 'ch3_01_s1' && ch3Playback.lastSrc.endsWith('/audio/ch3/01_01.mp3') && ['playing','ended'].includes(ch3Playback.lastPlaybackEvent) && ch3Playback.fallbackCount === ch3FallbackBefore, 'Chapter 3 must use its registered MP3 without TTS fallback and synchronize character highlighting: ' + JSON.stringify(ch3Playback));
     await ch3FirstSentence.locator('.reading-play-button').click();
