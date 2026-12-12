@@ -91,6 +91,8 @@
   }
   function render(word, variant) {
     const theme = themeFor(word);
+    // In detail modals, omit the generic person placeholder when no dedicated artwork matches.
+    if (variant === 'detail' && theme === 'person') return '';
     const shape = shapes[theme] || shapes.person;
     const colors = palette[shape[1]];
     const label = String(word.zh || word.jp || '词汇').replace(/[&<>"']/g, '');
