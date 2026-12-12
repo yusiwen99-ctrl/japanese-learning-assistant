@@ -1042,3 +1042,14 @@ body.is-kana-page .app {
 
 .flashcard-speech-button{display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .flashcard-speech-icon{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* Flashcard actions: stable three-column rhythm on mobile */
+.flashcard-actions-grid,.flashcard-nav-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
+.flashcard-actions-grid>button,.flashcard-nav-grid>button{min-width:0;width:100%;white-space:normal}
+.flashcard-speech-wrap{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0}
+.flashcard-speech-button{width:min(100%,260px);display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.flashcard-feedback-modes{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;width:100%}
+.flashcard-feedback-modes button{border:1px solid #d9ded4;background:#f7f7f2;color:#687164;border-radius:999px;padding:5px 9px;font-size:10px;line-height:1.35;white-space:nowrap}
+.flashcard-feedback-modes button.is-selected{background:#e8eee5;border-color:#9eaf98;color:#48634b;font-weight:600}
+.flashcard-speech-icon{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:420px){.flashcard-actions-grid,.flashcard-nav-grid{gap:6px}.flashcard-actions-grid>button,.flashcard-nav-grid>button{padding-left:5px;padding-right:5px;font-size:12px}.flashcard-feedback-modes button{padding:5px 7px;font-size:9px}}
