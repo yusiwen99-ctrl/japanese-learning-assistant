@@ -145,6 +145,39 @@ async function visitPracticeSection(page, name) {
     }));
     assert(stylesheetHealth.count >= 2 && stylesheetHealth.appCssLoaded,
       'Stylesheets did not load: ' + JSON.stringify(stylesheetHealth));
+    // A fresh load must fail closed: the modal is inert, invisible, and cannot intercept the first navigation tap.
+    const initialModalState = await page.evaluate(() => {
+      const modal = document.getElementById('modal');
+      const style = getComputedStyle(modal);
+      const rect = modal.getBoundingClientRect();
+      const center = document.elementFromPoint(innerWidth / 2, innerHeight / 2);
+      return {
+        className: modal.className,
+        display: style.display,
+        visibility: style.visibility,
+        pointerEvents: style.pointerEvents,
+        opacity: style.opacity,
+        ariaHidden: modal.getAttribute('aria-hidden'),
+        inert: modal.inert,
+        width: rect.width,
+        height: rect.height,
+        centerHitIsModal: center === modal || modal.contains(center)
+      };
+    });
+    assert(initialModalState.className.split(/\\s+/).includes('hide')
+      && initialModalState.display === 'none'
+      && initialModalState.visibility === 'hidden'
+      && initialModalState.pointerEvents === 'none'
+      && initialModalState.opacity === '0'
+      && initialModalState.ariaHidden === 'true'
+      && initialModalState.inert
+      && !initialModalState.centerHitIsModal,
+      'Initial modal must be fully hidden and non-interactive: ' + JSON.stringify(initialModalState));
+    await page.locator('.tabs button[data-page="courses"]').click();
+    await page.locator('#courses').waitFor({ state: 'visible' });
+    assert(await page.locator('#modal').isHidden(), 'Initial bottom-navigation click was intercepted by the modal overlay');
+    await page.locator('.tabs button[data-page="home"]').click();
+    await page.locator('#home').waitFor({ state: 'visible' });
     const appCssResponse = stylesheetResponses.find(item => item.url.includes('/assets/app.css'));
     assert(appCssResponse && appCssResponse.status === 200 && appCssResponse.contentType.toLowerCase().includes('text/css'),
       'assets/app.css must return HTTP 200 with text/css: ' + JSON.stringify({ appCssResponse, stylesheetResponses }));
