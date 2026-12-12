@@ -3752,6 +3752,216 @@
       "text": "すみません、ここで飲み物を飲んでもいいですか。\\n申し訳ありません。ここでは飲んではいけません。\\nでは、外で飲んでもいいですか。\\nはい、外なら大丈夫です。\\nわかりました。ありがとうございます。",
       "lesson": "N5 第20课｜许可与禁止",
       "category": "场景对话"
+    },
+    "example_n5_l21_01": {
+      "src": "audio/lesson21/example_n5_l21_01.mp3",
+      "text": "毎日、薬を飲まなければなりません。",
+      "lesson": "N5 第21课｜义务与不必",
+      "category": "核心例句"
+    },
+    "example_n5_l21_02": {
+      "src": "audio/lesson21/example_n5_l21_02.mp3",
+      "text": "明日、早く起きなければなりません。",
+      "lesson": "N5 第21课｜义务与不必",
+      "category": "核心例句"
+    },
+    "example_n5_l21_03": {
+      "src": "audio/lesson21/example_n5_l21_03.mp3",
+      "text": "今日は残業しなくてもいいです。",
+      "lesson": "N5 第21课｜义务与不必",
+      "category": "核心例句"
+    },
+    "example_n5_l21_04": {
+      "src": "audio/lesson21/example_n5_l21_04.mp3",
+      "text": "全部食べなくてもいいです。",
+      "lesson": "N5 第21课｜义务与不必",
+      "category": "核心例句"
+    },
+    "example_n5_l21_05": {
+      "src": "audio/lesson21/example_n5_l21_05.mp3",
+      "text": "工場では帽子をかぶらなければなりません。",
+      "lesson": "N5 第21课｜义务与不必",
+      "category": "核心例句"
+    },
+    "example_n5_l21_06": {
+      "src": "audio/lesson21/example_n5_l21_06.mp3",
+      "text": "日曜日は会社へ行かなくてもいいです。",
+      "lesson": "N5 第21课｜义务与不必",
+      "category": "核心例句"
+    },
+    "dialogue_n5_l21_01": {
+      "src": "audio/lesson21/dialogue_n5_l21_01.mp3",
+      "text": "仕事の前に、何をしなければなりませんか。\n手を洗って、帽子をかぶらなければなりません。\n毎日、報告書を書かなければなりませんか。\nいいえ、今日は書かなくてもいいです。\nわかりました。ありがとうございます。",
+      "lesson": "N5 第21课｜义务与不必",
+      "category": "场景对话"
+    },
+    "example_n5_l22_01": {
+      "src": "audio/lesson22/example_n5_l22_01.mp3",
+      "text": "読みます → 読む",
+      "lesson": "N5 第22课｜辞书形与能力",
+      "category": "核心例句"
+    },
+    "example_n5_l22_02": {
+      "src": "audio/lesson22/example_n5_l22_02.mp3",
+      "text": "食べます → 食べる；します → する",
+      "lesson": "N5 第22课｜辞书形与能力",
+      "category": "核心例句"
+    },
+    "example_n5_l22_03": {
+      "src": "audio/lesson22/example_n5_l22_03.mp3",
+      "text": "私は日本語を話すことができます。",
+      "lesson": "N5 第22课｜辞书形与能力",
+      "category": "核心例句"
+    },
+    "example_n5_l22_04": {
+      "src": "audio/lesson22/example_n5_l22_04.mp3",
+      "text": "妹は一人で料理を作ることができます。",
+      "lesson": "N5 第22课｜辞书形与能力",
+      "category": "核心例句"
+    },
+    "example_n5_l22_05": {
+      "src": "audio/lesson22/example_n5_l22_05.mp3",
+      "text": "私の趣味は写真を撮ることです。",
+      "lesson": "N5 第22课｜辞书形与能力",
+      "category": "核心例句"
+    },
+    "example_n5_l22_06": {
+      "src": "audio/lesson22/example_n5_l22_06.mp3",
+      "text": "趣味は音楽を聞くことです。",
+      "lesson": "N5 第22课｜辞书形与能力",
+      "category": "核心例句"
+    },
+    "dialogue_n5_l22_01": {
+      "src": "audio/lesson22/dialogue_n5_l22_01.mp3",
+      "text": "日本語を話すことができますか。\nはい、簡単な会話をすることができます。\n趣味は何ですか。\n写真を撮ることです。\nすてきですね。",
+      "lesson": "N5 第22课｜辞书形与能力",
+      "category": "场景对话"
+    },
+    "example_n5_l23_01": {
+      "src": "audio/lesson23/example_n5_l23_01.mp3",
+      "text": "日本へ行ったことがあります。",
+      "lesson": "N5 第23课｜过去经验与动作列举",
+      "category": "核心例句"
+    },
+    "example_n5_l23_02": {
+      "src": "audio/lesson23/example_n5_l23_02.mp3",
+      "text": "納豆を食べたことがありません。",
+      "lesson": "N5 第23课｜过去经验与动作列举",
+      "category": "核心例句"
+    },
+    "example_n5_l23_03": {
+      "src": "audio/lesson23/example_n5_l23_03.mp3",
+      "text": "週末は本を読んだり、映画を見たりします。",
+      "lesson": "N5 第23课｜过去经验与动作列举",
+      "category": "核心例句"
+    },
+    "example_n5_l23_04": {
+      "src": "audio/lesson23/example_n5_l23_04.mp3",
+      "text": "休みの日は料理を作ったり、散歩したりします。",
+      "lesson": "N5 第23课｜过去经验与动作列举",
+      "category": "核心例句"
+    },
+    "example_n5_l23_05": {
+      "src": "audio/lesson23/example_n5_l23_05.mp3",
+      "text": "富士山を見たことがありますか。",
+      "lesson": "N5 第23课｜过去经验与动作列举",
+      "category": "核心例句"
+    },
+    "example_n5_l23_06": {
+      "src": "audio/lesson23/example_n5_l23_06.mp3",
+      "text": "旅行では写真を撮ったり、お土産を買ったりします。",
+      "lesson": "N5 第23课｜过去经验与动作列举",
+      "category": "核心例句"
+    },
+    "dialogue_n5_l23_01": {
+      "src": "audio/lesson23/dialogue_n5_l23_01.mp3",
+      "text": "日本へ行ったことがありますか。\nはい、一度あります。\n休みの日は何をしますか。\n本を読んだり、料理を作ったりします。\nいいですね。",
+      "lesson": "N5 第23课｜过去经验与动作列举",
+      "category": "场景对话"
+    },
+    "example_n5_l24_01": {
+      "src": "audio/lesson24/example_n5_l24_01.mp3",
+      "text": "私は友達に本をあげました。",
+      "lesson": "N5 第24课｜给予与接受",
+      "category": "核心例句"
+    },
+    "example_n5_l24_02": {
+      "src": "audio/lesson24/example_n5_l24_02.mp3",
+      "text": "妹は母に花をあげました。",
+      "lesson": "N5 第24课｜给予与接受",
+      "category": "核心例句"
+    },
+    "example_n5_l24_03": {
+      "src": "audio/lesson24/example_n5_l24_03.mp3",
+      "text": "私は先生から辞書をもらいました。",
+      "lesson": "N5 第24课｜给予与接受",
+      "category": "核心例句"
+    },
+    "example_n5_l24_04": {
+      "src": "audio/lesson24/example_n5_l24_04.mp3",
+      "text": "弟は友達にプレゼントをもらいました。",
+      "lesson": "N5 第24课｜给予与接受",
+      "category": "核心例句"
+    },
+    "example_n5_l24_05": {
+      "src": "audio/lesson24/example_n5_l24_05.mp3",
+      "text": "友達は私に本をくれました。",
+      "lesson": "N5 第24课｜给予与接受",
+      "category": "核心例句"
+    },
+    "example_n5_l24_06": {
+      "src": "audio/lesson24/example_n5_l24_06.mp3",
+      "text": "先生は妹に日本語の辞書をくれました。",
+      "lesson": "N5 第24课｜给予与接受",
+      "category": "核心例句"
+    },
+    "dialogue_n5_l24_01": {
+      "src": "audio/lesson24/dialogue_n5_l24_01.mp3",
+      "text": "これは誰からもらいましたか。\n友達からもらいました。\n私は妹に本をあげました。\n先生もあなたに辞書をくれましたか。\nはい、先生がくれました。",
+      "lesson": "N5 第24课｜给予与接受",
+      "category": "场景对话"
+    },
+    "example_n5_l25_01": {
+      "src": "audio/lesson25/example_n5_l25_01.mp3",
+      "text": "雨が降ったら、家にいます。",
+      "lesson": "N5 第25课｜条件与假设",
+      "category": "核心例句"
+    },
+    "example_n5_l25_02": {
+      "src": "audio/lesson25/example_n5_l25_02.mp3",
+      "text": "仕事が終わったら、電話してください。",
+      "lesson": "N5 第25课｜条件与假设",
+      "category": "核心例句"
+    },
+    "example_n5_l25_03": {
+      "src": "audio/lesson25/example_n5_l25_03.mp3",
+      "text": "雨が降っても、学校へ行きます。",
+      "lesson": "N5 第25课｜条件与假设",
+      "category": "核心例句"
+    },
+    "example_n5_l25_04": {
+      "src": "audio/lesson25/example_n5_l25_04.mp3",
+      "text": "高くても、この靴を買います。",
+      "lesson": "N5 第25课｜条件与假设",
+      "category": "核心例句"
+    },
+    "example_n5_l25_05": {
+      "src": "audio/lesson25/example_n5_l25_05.mp3",
+      "text": "時間があったら、映画を見ます。",
+      "lesson": "N5 第25课｜条件与假设",
+      "category": "核心例句"
+    },
+    "example_n5_l25_06": {
+      "src": "audio/lesson25/example_n5_l25_06.mp3",
+      "text": "忙しくても、毎日日本語を勉強します。",
+      "lesson": "N5 第25课｜条件与假设",
+      "category": "核心例句"
+    },
+    "dialogue_n5_l25_01": {
+      "src": "audio/lesson25/dialogue_n5_l25_01.mp3",
+      "text": "雨が降ったら、どうしますか。\n家で本を読みます。\n雨が降っても、出かけますか。\nはい、友達と映画を見ます。\n忙しくても、楽しみましょう。",
+      "lesson": "N5 第25课｜条件与假设",
+      "category": "场景对话"
     }
   },
   "textToEntry": {
