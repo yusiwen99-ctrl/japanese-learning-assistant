@@ -181,19 +181,19 @@ async function visitPracticeSection(page, name) {
     await page.locator('#home').waitFor({ state: 'visible' });
 
     // Corrupt legacy storage must be skipped safely and must not open a blocking modal.
-    const legacyContext = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
-    await legacyContext.addInitScript(() => localStorage.setItem('jpStudyApp_v1', '{broken-legacy-json'));
-    const legacyPage = await legacyContext.newPage();
-    await legacyPage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
-    await legacyPage.locator('#home').waitFor({ state: 'visible' });
-    await legacyPage.waitForFunction(() => typeof window.go === 'function');
-    const legacyModal = await legacyPage.locator('#modal').evaluate(node => ({ display: getComputedStyle(node).display, hidden: node.getAttribute('aria-hidden'), inert: node.inert, open: node.classList.contains('is-open') }));
+    const modalRecoveryContext = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
+    await modalRecoveryContext.addInitScript(() => localStorage.setItem('jpStudyApp_v1', '{broken-legacy-json'));
+    const modalRecoveryPage = await modalRecoveryContext.newPage();
+    await modalRecoveryPage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
+    await modalRecoveryPage.locator('#home').waitFor({ state: 'visible' });
+    await modalRecoveryPage.waitForFunction(() => typeof window.go === 'function');
+    const legacyModal = await modalRecoveryPage.locator('#modal').evaluate(node => ({ display: getComputedStyle(node).display, hidden: node.getAttribute('aria-hidden'), inert: node.inert, open: node.classList.contains('is-open') }));
     assert(legacyModal.display === 'none' && legacyModal.hidden === 'true' && legacyModal.inert && !legacyModal.open,
       'Corrupt legacy localStorage must not open or expose the modal: ' + JSON.stringify(legacyModal));
-    await legacyPage.locator('.tabs button[data-page="courses"]').tap();
-    await legacyPage.locator('#courses').waitFor({ state: 'visible' });
-    assert(await legacyPage.locator('#modal').isHidden(), 'Corrupt legacy localStorage caused a blocking overlay');
-    await legacyContext.close();
+    await modalRecoveryPage.locator('.tabs button[data-page="courses"]').tap();
+    await modalRecoveryPage.locator('#courses').waitFor({ state: 'visible' });
+    assert(await modalRecoveryPage.locator('#modal').isHidden(), 'Corrupt legacy localStorage caused a blocking overlay');
+    await modalRecoveryContext.close();
 
     const appCssResponse = stylesheetResponses.find(item => item.url.includes('/assets/app.css'));
     assert(appCssResponse && appCssResponse.status === 200 && appCssResponse.contentType.toLowerCase().includes('text/css'),
@@ -1468,15 +1468,15 @@ async function visitPracticeSection(page, name) {
     await restoreContext.close();
 
     // Import a legacy 1.0.0 backup and verify safe defaults are supplied.
-    const legacyContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
-    const legacyPage = await legacyContext.newPage();
-    legacyPage.on('pageerror', error => pageErrors.push(error.message));
-    await legacyPage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
-    await legacyPage.locator('.tabs button[data-page="home"]').click();
-    await legacyPage.locator('.tabs button[data-page="progress"]').click();
-    await legacyPage.locator('.data-center-card').click();
+    const modalRecoveryContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const modalRecoveryPage = await modalRecoveryContext.newPage();
+    modalRecoveryPage.on('pageerror', error => pageErrors.push(error.message));
+    await modalRecoveryPage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
+    await modalRecoveryPage.locator('.tabs button[data-page="home"]').click();
+    await modalRecoveryPage.locator('.tabs button[data-page="progress"]').click();
+    await modalRecoveryPage.locator('.data-center-card').click();
     const legacyDialogs = [];
-    legacyPage.on('dialog', async dialog => {
+    modalRecoveryPage.on('dialog', async dialog => {
       legacyDialogs.push(dialog.message());
       await dialog.accept();
     });
@@ -1488,22 +1488,22 @@ async function visitPracticeSection(page, name) {
       }),
       'utf8'
     );
-    await legacyPage.locator('#importFile').setInputFiles({
+    await modalRecoveryPage.locator('#importFile').setInputFiles({
       name: 'kotonoha-legacy-1.0.0.json',
       mimeType: 'application/json',
       buffer: legacyBackup
     });
-    await legacyPage.locator('#import').click();
-    await legacyPage.waitForFunction(() => {
+    await modalRecoveryPage.locator('#import').click();
+    await modalRecoveryPage.waitForFunction(() => {
       const raw = localStorage.getItem('jpStudyApp_v1');
       return raw && JSON.parse(raw).known?.includes('日本語');
     });
     assert(legacyDialogs.some(message => message.includes('备份导入成功')), 'Legacy 1.0.0 backup did not migrate successfully');
-    const migratedLegacy = await legacyPage.evaluate(() => JSON.parse(localStorage.getItem('jpStudyApp_v1')));
+    const migratedLegacy = await modalRecoveryPage.evaluate(() => JSON.parse(localStorage.getItem('jpStudyApp_v1')));
     assert(migratedLegacy.timer?.active === false, 'Legacy backup migration did not default the learning timer to paused');
     assert(migratedLegacy.lessonStatusUpdatedAt && typeof migratedLegacy.lessonStatusUpdatedAt === 'object',
       'Legacy backup migration did not initialize lesson status timestamps');
-    await legacyContext.close();
+    await modalRecoveryContext.close();
 
     // Simulate a browser storage quota failure during backup import and verify atomic rollback.
     const writeFailureContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
