@@ -792,3 +792,53 @@ body {
 
 /* Kana cards are semantic div buttons; preserve the pointer affordance without native button focus behavior. */
 #kanaArea .kana-cell{cursor:pointer}
+
+
+/* iOS PWA safe-area cover: keep scrolling content completely below the status bar. */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 9999;
+  background: #F7F4ED;
+  opacity: 1;
+  pointer-events: none;
+}
+
+/* Kana single-tap playback must not toggle or animate the speed-control surface. */
+body:has(#kana:not(.hide)) #audioSpeedControls {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: none !important;
+}
+
+/* Kana interaction states are paint-only: no geometry, border, outline or shadow changes. */
+#kanaArea .kana-cell,
+#kanaArea .kana-cell:active,
+#kanaArea .kana-cell.is-loading,
+#kanaArea .kana-cell.is-playing,
+#kanaArea .kana-cell:focus,
+#kanaArea .kana-cell:focus-visible,
+#kanaArea .kana-cell:focus:not(:focus-visible) {
+  height: 68px !important;
+  min-height: 68px !important;
+  max-height: 68px !important;
+  padding: 7px 3px !important;
+  border-width: 1px !important;
+  border-color: var(--color-line, #E4E0D7) !important;
+  outline: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: background-color .12s ease, color .12s ease !important;
+}
+
+#kanaArea .kana-cell:active,
+#kanaArea .kana-cell.is-loading,
+#kanaArea .kana-cell.is-playing {
+  background-color: var(--color-brand-soft, #E8EDE6) !important;
+  color: var(--color-brand-strong, #596D5C) !important;
+}
