@@ -220,14 +220,14 @@ for (const word of vocabulary) {
   }
 }
 
-const adjectives = vocabulary.filter(word => word.category === 'い形容词' || word.category === 'な形容词');
+const adjectives = vocabulary.filter(word => word.pos === 'い形容词' || word.pos === 'な形容词');
 for (const adjective of adjectives) {
   for (const field of ['negative', 'past', 'pastNegative', 'adverb']) {
     assert(adjective.adjectiveForms && typeof adjective.adjectiveForms[field] === 'string' && adjective.adjectiveForms[field].length > 0, 'Missing adjective form ' + field + ' for ' + adjective.id);
   }
 }
 
-const verbs = vocabulary.filter(word => word.category === '动词');
+const verbs = vocabulary.filter(word => word.pos === '动词');
 for (const verb of verbs) {
   assert(['五段', '一段', '不规则'].includes(verb.verbClass), 'Invalid canonical verbClass for ' + verb.id);
   assert(verb.verbClass === verb.verbType, 'verbClass and verbType differ for ' + verb.id);
@@ -1196,11 +1196,11 @@ assert(mockBank.filter(q=>q.group==='助词').length===15&&mockBank.filter(q=>q.
 assert(mockBank.filter(q=>q.kind==='listening').every(q=>typeof q.audioText==='string'&&q.audioText.trim()),'Every mock listening question must have pre-answer audio text');
 assert(html.includes("startMockExam('random25')")&&html.includes("all50"),'Mock exam must expose random-25 and sequential-50 modes');
 console.log('Validated ' + checkedQuestions + ' questions across ' + questionBanks.length + ' question banks, plus 30 listening, 20 shadowing, and 50 mock-exam items.');
-console.log('Validated ' + vocabulary.length + ' vocabulary items, ' + verbs.length + ' verb conjugation sets, ' + adjectives.length + ' adjective sets, ' + vocabulary.filter(word => word.category === '行业词汇').length + ' industry terms, ' + grammarIds.length + ' grammar points, and ' + curriculum.length + ' linked N5 lesson entries.');
+console.log('Validated ' + vocabulary.length + ' vocabulary items, ' + verbs.length + ' verb conjugation sets, ' + adjectives.length + ' adjective sets, ' + vocabulary.filter(word => word.pos === '行业词汇').length + ' industry terms, ' + grammarIds.length + ' grammar points, and ' + curriculum.length + ' linked N5 lesson entries.');
 
 // Keep exported Blob URLs alive long enough for slower mobile browser download handoff.
 assert(html.includes('setTimeout(()=>URL.revokeObjectURL(url),60000)'), 'Backup export must not revoke its object URL too early on mobile browsers');
-assert(html.includes("else if(activePage!==page&&'speechSynthesis'in window){speakToken++;window.speechSynthesis.cancel();}"), 'Changing sections must cancel pending and active speech playback');
+assert(html.includes("else if(activePage!==page&&'speechSynthesis'in window&&!flashcardEncouragementPlaying){speakToken++;window.speechSynthesis.cancel();}"), 'Changing sections must cancel pending and active speech playback');
 assert(html.includes("document.addEventListener('visibilitychange',()=>{if(document.hidden){") && html.includes("speakToken++;if('speechSynthesis'in window)window.speechSynthesis.cancel();"), 'Backgrounding the browser must stop speech playback from every section');
 assert(html.includes("speakToken++;if('speechSynthesis'in window)window.speechSynthesis.cancel();});setInterval"), 'Leaving the page must cancel pending speech playback');
 assert(html.includes('if(!shadowBlob.size){shadowBlob=null;') && html.includes('没有采集到有效音频'), 'Empty microphone recordings must not be exposed as playable recordings');
