@@ -973,22 +973,24 @@ body.is-kana-page #audioSpeedControls {
 }
 
 
-/* iOS Safari kana stability: no native button focus, smooth-scroll correction, or state-driven geometry. */
+/* iOS Safari kana stability: keep the document root stable only while the kana view is active. */
 html {
   scroll-behavior: auto !important;
-  scroll-padding-top: 0;
+  scroll-padding-top: 16px;
+}
+html.is-kana-page {
   height: auto;
   min-height: 100svh;
   overflow-anchor: none;
 }
-body {
+html.is-kana-page body.is-kana-page {
   height: auto;
   min-height: 100svh;
   overflow-x: clip;
   overflow-y: visible;
   overflow-anchor: none;
 }
-.app {
+body.is-kana-page .app {
   height: auto;
   min-height: 100svh;
   max-height: none;
