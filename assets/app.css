@@ -809,13 +809,6 @@ body::before {
 }
 
 /* Kana single-tap playback must not toggle or animate the speed-control surface. */
-body:has(#kana:not(.hide)) #audioSpeedControls {
-  opacity: 0 !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
-  transform: none !important;
-}
-
 /* Kana interaction states are paint-only: no geometry, border, outline or shadow changes. */
 #kanaArea .kana-cell,
 #kanaArea .kana-cell:active,
@@ -868,15 +861,6 @@ body {
 }
 
 /* Kana view: remove the floating playback controls entirely to avoid any visibility/position transition. */
-body:has(#kana:not(.hide)) #audioSpeedControls {
-  display: none !important;
-  opacity: 0 !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
-  transform: none !important;
-  transition: none !important;
-}
-
 /* Kana feedback is strictly paint-only; geometry, borders, outlines and shadows remain unchanged. */
 #kanaArea .kana-cell,
 #kanaArea .kana-cell:active,
@@ -898,4 +882,53 @@ body:has(#kana:not(.hide)) #audioSpeedControls {
 #kanaArea .kana-cell[aria-pressed="true"] {
   background-color: var(--color-brand-soft, #E8EDE6) !important;
   color: var(--color-brand-strong, #596D5C) !important;
+}
+
+
+/* iOS PWA: a real body child paints the status-bar safe area above all page content. */
+.ios-status-bar-shield {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: env(safe-area-inset-top, 47px);
+  background: #F7F4ED;
+  z-index: 2147483647;
+  pointer-events: none;
+}
+
+/* Native kana buttons: remove platform button chrome without changing their fixed geometry. */
+button.kana-cell {
+  appearance: none;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  font-family: inherit;
+}
+
+/* The kana page toggles this body class; no :has() selector or flow-affecting controls. */
+body.is-kana-page #audioSpeedControls {
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+/* Keep native kana controls at a fixed size and limit feedback to paint-only properties. */
+#kanaArea button.kana-cell,
+#kanaArea button.kana-cell:active,
+#kanaArea button.kana-cell.is-loading,
+#kanaArea button.kana-cell.is-playing,
+#kanaArea button.kana-cell[aria-pressed="true"],
+#kanaArea button.kana-cell:focus,
+#kanaArea button.kana-cell:focus-visible {
+  box-sizing: border-box !important;
+  height: 68px !important;
+  min-height: 68px !important;
+  max-height: 68px !important;
+  border-width: 1px !important;
+  outline: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: background-color .12s ease, color .12s ease !important;
 }
