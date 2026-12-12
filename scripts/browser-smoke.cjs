@@ -612,6 +612,8 @@ async function visitPracticeSection(page, name) {
     await visitSection(page, 'vocab');
     const vocabularyArtAudit = await page.evaluate(() => ({
       wordCount: window.KOTONOHA_WORDS.length,
+      visibleWordCount: document.querySelectorAll('#wordList .word').length,
+      expectedVisiblePitchCount: Array.from(document.querySelectorAll('#wordList .word')).filter(row => { const word=window.KOTONOHA_WORDS.find(item=>item.id===row.dataset.vocabId); return word&&Number.isInteger(window.KOTONOHA_PITCH_ACCENTS.get(word.jp+'\\u0000'+word.kana)); }).length,
       mappedCount: window.KOTONOHA_WORDS.filter(word => window.KOTONOHA_VOCAB_ART.render(word).includes('<svg')).length,
       visibleListCount: document.querySelectorAll('#wordList .vocab-illustration[data-vocab-theme] svg').length,
       flashcardIllustrationCount: document.querySelectorAll('#flashcardIllustration svg').length,
@@ -626,8 +628,21 @@ async function visitPracticeSection(page, name) {
       'Every vocabulary entry must resolve to a vector illustration: ' + JSON.stringify(vocabularyArtAudit));
     assert(vocabularyArtAudit.visibleListCount === 0 && vocabularyArtAudit.flashcardIllustrationCount === 0 && vocabularyArtAudit.themeCount >= 40,
       'Vocabulary list and interactive flashcard must not render illustrations: ' + JSON.stringify(vocabularyArtAudit));
-    assert(vocabularyArtAudit.expectedPitchCount === 180 && vocabularyArtAudit.listPitchBadgeCount === 180 && vocabularyArtAudit.pitchMismatchCount === 0,
+    assert(vocabularyArtAudit.expectedPitchCount === 180 && vocabularyArtAudit.visibleWordCount === 30 && vocabularyArtAudit.listPitchBadgeCount === vocabularyArtAudit.expectedVisiblePitchCount && vocabularyArtAudit.pitchMismatchCount === 0,
       'Every uniquely matched Kanjium vocabulary entry must show its exact pitch circle, with no badge on unmatched entries: ' + JSON.stringify(vocabularyArtAudit));
+    assert(await page.locator('#vocabCategoryTabs .vocab-category-chip').count()===9,'Vocabulary browser must expose All plus eight topic chips');
+    await page.locator('#vocabCategoryTabs .vocab-category-chip').nth(1).click();
+    assert(await page.locator('#wordList .word').count()===16,'The demonstratives/question-word category must contain 16 mapped entries');
+    assert((await page.locator('#flashcardMeta').textContent()).includes('指示词与疑问词'),'Flashcard queue must follow the selected topic category');
+    await page.locator('#vocabCategoryTabs .vocab-category-chip').nth(0).click();
+    await page.locator('#vocabStatusTabs [data-vocab-status="unknown"]').click();
+    assert(await page.locator('#wordList .word').count()===30,'Unknown filter must retain the first 30 unmastered entries');
+    await page.locator('#vocabStatusTabs [data-vocab-status="known"]').click();
+    assert(await page.locator('#wordList .word').count()===0,'Known filter must return an empty list when no vocabulary is marked known');
+    await page.locator('#vocabStatusTabs [data-vocab-status="all"]').click();
+    assert(await page.locator('#wordList .word').count()===30,'All filter must restore the default 30-item vocabulary page');
+    await page.locator('#wordList .vocab-load-more').click();
+    assert(await page.locator('#wordList .word').count()===60,'Load more must append the next 30 vocabulary entries');
     assert(vocabularyArtAudit.literalNewline === '第一行<br>第二行',
       'Literal backslash-n question stems must become HTML line breaks: ' + vocabularyArtAudit.literalNewline);
     await page.locator('#wordList .word .vocab-word-layout').first().click();
