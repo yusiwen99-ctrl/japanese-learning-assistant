@@ -1050,9 +1050,9 @@ body.is-kana-page .app {
 .flashcard-speech-wrap{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0}
 .flashcard-speech-button{width:100%;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .flashcard-feedback-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:100%}
-.flashcard-feedback-modes button{width:100%;min-width:0;border:1px solid #d9ded4;background:#f7f7f2;color:#687164;border-radius:999px;padding:7px 5px;font-size:11px;line-height:1.35;white-space:nowrap}
+.flashcard-feedback-modes button{width:100%;min-width:0;border:1px solid #d9ded4;background:#f7f7f2;color:#687164;border-radius:999px;padding:7px 5px;font-size:14px;line-height:1.35;white-space:nowrap}
 .flashcard-feedback-modes button.is-selected{background:#e8eee5;border-color:#9eaf98;color:#48634b;font-weight:600}
 .flashcard-encouragement-bubble{max-width:100%;padding:7px 13px;border:1px solid #d9e4d3;border-radius:14px;background:#f0f5eb;color:#49634b;font-size:13px;font-weight:600;text-align:center;box-shadow:0 2px 8px rgba(62,83,58,.07)}
 .flashcard-encouragement-bubble[hidden]{display:none!important}
 .flashcard-speech-icon{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:420px){.flashcard-actions-grid,.flashcard-nav-grid{gap:6px}.flashcard-actions-grid>button,.flashcard-nav-grid>button{padding-left:5px;padding-right:5px;font-size:12px}.flashcard-feedback-modes button{padding:5px 7px;font-size:9px}}
+@media(max-width:420px){.flashcard-actions-grid,.flashcard-nav-grid{gap:6px}.flashcard-actions-grid>button,.flashcard-nav-grid>button{padding-left:5px;padding-right:5px;font-size:12px}.flashcard-feedback-modes button{padding:5px 7px;font-size:12px}}
