@@ -23,7 +23,7 @@
 
 /* KOTONOHA design system: shared components and accessible interaction states */
 :root{color-scheme:light;--radius-card:18px;--radius-control:12px;--focus-ring:0 0 0 3px #82917D35}
-html{scroll-behavior:smooth;scroll-padding-top:16px}
+html{scroll-behavior:auto;scroll-padding-top:0}
 body{background:linear-gradient(180deg,#F4F1EA 0,#F1EEE7 260px);-webkit-font-smoothing:antialiased}
 button,.tile,.word,.lesson,.card{ -webkit-tap-highlight-color:transparent}
 button{font:inherit;cursor:pointer;transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease}
@@ -970,4 +970,60 @@ body.is-kana-page #audioSpeedControls {
   visibility: visible;
   opacity: 1;
   pointer-events: auto;
+}
+
+
+/* iOS Safari kana stability: no native button focus, smooth-scroll correction, or state-driven geometry. */
+html {
+  scroll-behavior: auto !important;
+  scroll-padding-top: 0;
+  height: auto;
+  min-height: 100svh;
+  overflow-anchor: none;
+}
+body {
+  height: auto;
+  min-height: 100svh;
+  overflow-x: clip;
+  overflow-y: visible;
+  overflow-anchor: none;
+}
+.app {
+  height: auto;
+  min-height: 100svh;
+  max-height: none;
+  overflow: visible;
+  overflow-anchor: none;
+}
+#kanaArea .kana-cell,
+#kanaArea .kana-cell:active,
+#kanaArea .kana-cell.is-active,
+#kanaArea .kana-cell.is-loading,
+#kanaArea .kana-cell.is-playing,
+#kanaArea .kana-cell.is-audio-error,
+#kanaArea .kana-cell[aria-pressed="true"],
+#kanaArea .kana-cell:focus,
+#kanaArea .kana-cell:focus-visible {
+  box-sizing: border-box !important;
+  height: 68px !important;
+  min-height: 68px !important;
+  max-height: 68px !important;
+  padding: 7px 3px !important;
+  border-width: 1px !important;
+  border-color: var(--color-line, #E4E0D7) !important;
+  outline: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: background-color .12s ease, color .12s ease !important;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+#kanaArea .kana-cell:active,
+#kanaArea .kana-cell.is-loading,
+#kanaArea .kana-cell.is-playing,
+#kanaArea .kana-cell[aria-pressed="true"] {
+  background-color: var(--color-brand-soft, #E8EDE6) !important;
+  color: var(--color-brand-strong, #596D5C) !important;
 }
