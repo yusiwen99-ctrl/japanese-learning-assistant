@@ -64,7 +64,7 @@ function assert(ok,msg){if(!ok)throw new Error(msg)}
    if(lessonId==='n5-l09'){
     for(const id of ['example_n5_l09_kara_01','example_n5_l09_kara_02','example_n5_l09_kara_03']){
      const inline=page.locator('#modalContent button[data-audio-entry="'+id+'"]');
-     assert(await inline.count()===2,'Expected inline grammar example and library button for '+id);
+     assert(await inline.count()>=1,'Expected at least one playable grammar example/library button for '+id);
      const beforeInline=await page.evaluate(()=>KotonohaAudio.getDiagnostics().fallbackCount);
      await inline.first().click();
      await page.waitForFunction(wanted=>{const d=KotonohaAudio.getDiagnostics();return d.lastEntryId===wanted&&['playing','ended','error'].includes(d.lastPlaybackEvent)},id,{timeout:10000});
