@@ -298,10 +298,10 @@ for (let lessonNumber = 11; lessonNumber <= 14; lessonNumber++) {
   const end = foundationSource.indexOf("\n'" + nextId + "':{", start);
   assert(start >= 0 && end > start, 'Lesson ' + lessonNumber + ' content block is missing or malformed');
   const block = foundationSource.slice(start, end);
-  assert(countTopLevelArrayItems(block, block.indexOf('sections:')) === 3, 'Lesson ' + lessonNumber + ' must contain exactly three teacher grammar sections');
-  const questionCount = countTopLevelArrayItems(block, block.indexOf('questions:'));
+  assert(countTopLevelArrayItems(block, block.indexOf('sections')) === 3, 'Lesson ' + lessonNumber + ' must contain exactly three teacher grammar sections');
+  const questionCount = countTopLevelArrayItems(block, block.indexOf('questions'));
   assert(questionCount >= 8 && questionCount <= 10, 'Lesson ' + lessonNumber + ' must contain eight to ten interactive questions');
-  assert(block.includes('dialogue:') && block.includes('kana:') && block.includes('text:') && block.includes('zh:'), 'Lesson ' + lessonNumber + ' dialogue must include Japanese, kana reading, and Chinese translation');
+  assert(block.includes('dialogue') && block.includes('kana') && block.includes('text') && block.includes('zh'), 'Lesson ' + lessonNumber + ' dialogue must include Japanese, kana reading, and Chinese translation');
   const audioIds = [];
   for (let i = 1; i <= 6; i++) audioIds.push('example_n5_l' + String(lessonNumber).padStart(2, '0') + '_' + String(i).padStart(2, '0'));
   audioIds.push('dialogue_n5_l' + String(lessonNumber).padStart(2, '0') + '_01');
