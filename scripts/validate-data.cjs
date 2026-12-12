@@ -314,7 +314,7 @@ assert(lesson11To14.length === 4, 'Lessons 11–14 validation coverage is incomp
 
 
 const foundationDataContext = {};
-vm.runInNewContext(foundationSource + '\\nglobalThis.__foundationData = FOUNDATION_LESSONS;', foundationDataContext);
+vm.runInNewContext(foundationSource + '\\nglobalThis.__foundationData = FOUNDATION_LESSONS; globalThis.__n5Review = N5_COMPREHENSIVE_REVIEW;', foundationDataContext);
 const foundationData = foundationDataContext.__foundationData;
 let strictQuestionCount = 0;
 for (const [lessonId, lesson] of Object.entries(foundationData)) {
@@ -356,15 +356,36 @@ for (let lessonNumber = 15; lessonNumber <= 20; lessonNumber++) {
 }
 assert(lesson15To20.length === 6, 'Lessons 15–20 validation coverage is incomplete');
 
-const lesson25Start=foundationSource.indexOf("'n5-l25':{title:");
-const lesson25End=foundationSource.indexOf("\n'n4-l01':{",lesson25Start);
-assert(lesson25Start>=0&&lesson25End>lesson25Start,'Lesson 25 review bank is missing or malformed');
-const lesson25Source=foundationSource.slice(lesson25Start,lesson25End);
-const lesson25Tags=[...lesson25Source.matchAll(/,\s*'(N5|N4|review)'\]/g)].map(match=>match[1]);
-assert(lesson25Tags.length===10,'Every Lesson 25 question must have an individual levelTag');
-assert(JSON.stringify(lesson25Tags)===JSON.stringify(['N5','N5','N5','N5','N4','N5','N5','N5','N4','N4']),'Lesson 25 question-level classifications changed unexpectedly');
-assert(html.includes('levelBreakdown')&&html.includes('分级表现：')&&html.includes('｜分级：'),'Foundation test results and saved progress history must report N5/N4 performance separately');
 
+const lesson21To25 = [];
+for (let lessonNumber = 21; lessonNumber <= 25; lessonNumber++) {
+ const id = 'n5-l' + String(lessonNumber).padStart(2, '0'), lesson = foundationData[id];
+ assert(lesson && lesson.intro && lesson.intro.trim(), 'Lesson ' + lessonNumber + ' intro is missing');
+ assert(Array.isArray(lesson.sections) && lesson.sections.length === 3, 'Lesson ' + lessonNumber + ' must contain exactly three grammar sections');
+ const exampleIds = [];
+ for (let sectionIndex = 0; sectionIndex < 3; sectionIndex++) {
+  const section = lesson.sections[sectionIndex];
+  assert(Array.isArray(section) && section.length === 6 && section[0] && section[1] && section[2] && section[3] && section[4], 'Lesson ' + lessonNumber + ' grammar section is incomplete');
+  assert(section[3].includes('かな：') && section[3].includes('Romaji：') && section[3].includes('中文：') && section[4].includes('かな：') && section[4].includes('Romaji：') && section[4].includes('中文：'), 'Lesson ' + lessonNumber + ' examples must include kana, romaji, and Chinese');
+  assert(Array.isArray(section[5]) && section[5].length === 2, 'Lesson ' + lessonNumber + ' must register two example audio IDs per section');
+  exampleIds.push(...section[5]);
+ }
+ assert(lesson.dialogue && lesson.dialogue.id && lesson.dialogue.text && lesson.dialogue.kana && lesson.dialogue.zh, 'Lesson ' + lessonNumber + ' dialogue must include Japanese, kana, and Chinese');
+ const audioIds = [...exampleIds, lesson.dialogue.id];
+ assert(audioIds.every(audioId => audioManifest.entries[audioId] && audioManifest.entries[audioId].src && audioManifest.entries[audioId].text), 'Lesson ' + lessonNumber + ' audio manifest mappings are incomplete');
+ assert(lesson.questions.length === 9, 'Lesson ' + lessonNumber + ' must contain exactly nine interactive questions');
+ lesson21To25.push({ id, exampleIds, audioIds });
+}
+assert(lesson21To25.length === 5, 'Lessons 21–25 validation coverage is incomplete');
+assert(appJs.includes('日本語の文字') && appJs.includes('日本語の構造'), 'Intro must contain the approved two modules');
+assert(appJs.includes('inline-flex') && appJs.includes('home-intro-word') && appJs.includes('home-intro-particle'), 'Intro sentence blocks must use aligned inline-flex word capsules and particles');
+assert(appJs.includes('n5-review-shortcut') && appJs.includes('N5_COMPREHENSIVE_REVIEW'), 'N5 comprehensive review shortcut or data is missing');
+assert(foundationDataContext.__n5Review && foundationDataContext.__n5Review.questions.length >= 20, 'N5 comprehensive review must contain at least twenty test questions');
+assert(foundationDataContext.__n5Review.quickReferences.some(group => group.title.includes('助词')) && foundationDataContext.__n5Review.quickReferences.some(group => group.title.includes('动词活用')), 'N5 review quick references are incomplete');
+for (const question of foundationDataContext.__n5Review.questions) {
+ assert(Array.isArray(question) && question.length === 4 && Array.isArray(question[1]) && question[1].length === 4, 'N5 review question schema must be four elements with four options');
+ assert(Number.isInteger(question[2]) && question[2] >= 0 && question[2] <= 3 && typeof question[3] === 'string' && question[3].trim(), 'N5 review answer index or explanation is invalid');
+}
 for (let i = 0; i < foundationEntries.length; i++) {
   const start = foundationEntries[i].index;
   const end = i + 1 < foundationEntries.length ? foundationEntries[i + 1].index : foundationSource.length;
