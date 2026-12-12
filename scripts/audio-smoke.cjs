@@ -8,7 +8,9 @@ const { chromium } = require('playwright');
 const root = path.resolve(__dirname, '..');
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'audio-manifest.json'), 'utf8'));
 const entries = Object.entries(manifest.entries || {});
-const expected = entries.map(([, entry]) => entry.src);
+const pendingN5LessonEntries = entries.filter(([id]) => /^(example|dialogue)_n5_l(1[1-9]|2[0-5])_/.test(id));
+const shippedEntries = entries.filter(([id]) => !/^(example|dialogue)_n5_l(1[1-9]|2[0-5])_/.test(id));
+const expected = shippedEntries.map(([, entry]) => entry.src);
 const kanaEntries = entries.filter(([, entry]) => entry.lesson === '基础假名');
 
 function assert(condition, message) {
@@ -66,7 +68,9 @@ async function main() {
   const includeChapter23Audio = process.env.REQUIRE_CHAPTER23_AUDIO === '1' || fs.existsSync(path.join(root, 'audio/ch2/01_01.mp3'));
   const chapter1Entries = entries.filter(([id]) => /^ch1_0[1-3]_(?:s[1-4]|q|a|b)$/.test(id));
   const expectedPhysicalCount = 439 + (includeReadingAudio ? 5 : 0) + (includeChapter1Audio ? 21 : 0) + (includeChapter23Audio ? 24 : 0);
-  assert(entries.length === 489, 'Expected all 489 manifest audio entries, found ' + entries.length);
+  assert(shippedEntries.length === 489 && pendingN5LessonEntries.length === 105, 'Expected 489 shipped manifest entries plus 105 registered N5 lesson 11-25 mappings; found ' + shippedEntries.length + ' shipped and ' + pendingN5LessonEntries.length + ' pending');
+  assert(pendingN5LessonEntries.every(([id, entry]) => entry && entry.src && entry.text && /^audio\/lesson(1[1-9]|2[0-5])\//.test(entry.src)), 'N5 lesson 11-25 pending manifest mappings must include text and lesson-specific audio paths');
+  assert(new Set(pendingN5LessonEntries.map(([, entry]) => entry.src)).size === 105, 'N5 lesson 11-25 pending audio paths must be unique');
   assert(chapter1Entries.length === 21, 'Expected 21 Chapter 1 multi-role audio entries');
   assert(chapter23Entries.length === 24, 'Expected all 24 Chapter 2/3 independent reading audio entries');
   assert(readingEntries.length === 5, 'Expected five JR Tokyo reading audio manifest entries');
@@ -82,7 +86,7 @@ async function main() {
   assert(industryEntries.every(([id, entry]) => /^v(?:16[1-9]|1[7-9][0-9]|20[0-9]|210)$/.test(id) && entry.src === 'audio/industry/word_' + id + '.mp3'),
     'Food-manufacturing audio IDs and paths must match one-to-one');
 
-  assert(new Set(expected).size === 489, 'Expected 489 unique audio src paths across the full manifest');
+  assert(new Set(expected).size === 489, 'Expected 489 unique shipped audio src paths across the full manifest');
   const shippedExpected = expected.filter(src => (includeReadingAudio || !src.startsWith('audio/reading/')) && (includeChapter1Audio || !src.startsWith('audio/ch1/')) && (includeChapter23Audio || (!src.startsWith('audio/ch2/') && !src.startsWith('audio/ch3/'))));
   for (const src of shippedExpected) {
     const file = path.join(root, src);
