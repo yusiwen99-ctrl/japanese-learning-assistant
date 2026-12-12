@@ -72,7 +72,7 @@ function go(page){
  const outgoing=document.getElementById(previousPage);
  const incoming=document.getElementById(page);
  if(previousPage==='shadowing'&&page!=='shadowing'){shadowSessionToken++;stopShadowPlayback();if(shadowRecorder&&shadowRecorder.state!=='inactive')stopShadowRecording();if(shadowRecognition){try{shadowRecognition.abort();}catch(e){}shadowRecognition=null;}speakToken++;if('speechSynthesis'in window)window.speechSynthesis.cancel();}
- else if(activePage!==page&&'speechSynthesis'in window){speakToken++;window.speechSynthesis.cancel();}
+ else if(activePage!==page&&'speechSynthesis'in window&&!flashcardEncouragementPlaying){speakToken++;window.speechSynthesis.cancel();}
  if(pageExitTimer!==null){window.clearTimeout(pageExitTimer);pageExitTimer=null;}
  const sections=[...document.querySelectorAll('main section')];
  sections.forEach(section=>{section.classList.remove('is-exiting');if(section!==outgoing&&section!==incoming)section.classList.add('hide');});
@@ -730,23 +730,22 @@ let vocabularyStatusFilter='all';function openVocabularyStatus(filter){if(filter
 function formatQuestionHtml(value){return escapeAudioHtml(String(value??'')).replace(/\\n/g,'<br>').replace(/\r?\n/g,'<br>');}
 function renderWords(){let q=$('search').value.trim().toLowerCase(),f=$('filter').value;let list=WORDS.filter(w=>(!q||[w.jp,w.kana,w.zh].join(' ').toLowerCase().includes(q))&&(!f||w.category===f)&&(vocabularyStatusFilter!=='known'||state.known.includes(w.id)));let el=$('wordList');el.innerHTML='';if(!list.length){el.innerHTML='<div class="empty">没有找到匹配词汇</div>';return}list.slice(0,300).forEach(w=>{let d=document.createElement('div');d.className='word';d.innerHTML=`<div class="vocab-word-layout"><div class="vocab-word-copy"><div class="jp"></div><div class="kana"></div><div class="meaning"></div><span class="pill"></span></div></div><button><svg class="speaker-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4z"/><path d="M16 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"/></svg></button>`;d.dataset.vocabId=w.id;d.querySelector('.jp').innerHTML=escapeAudioHtml(w.jp)+pitchBadgeHtml(w);d.querySelector('.kana').textContent=w.kana;d.querySelector('.meaning').textContent=w.zh;d.querySelector('.pill').textContent=w.category||'词性待核验';d.querySelector('button').type='button';d.querySelector('button').setAttribute('aria-label','播放 '+w.jp);d.querySelector('button').onclick=()=>speakEntry(w.id,w.kana||w.jp);d.querySelector('div').onclick=()=>detail(w);el.append(d)})}
 let flashcardDeck=[],flashcardIndex=0,flashcardFlipped=false,flashcardFilterKey='';
-let flashcardRecognition=null,flashcardRecognitionListening=false,flashcardRecognitionToken=0,flashcardRecognitionAdvanceTimer=null,flashcardSpeechTimeoutTimer=null,flashcardSpeechPassed=false,flashcardSpeechLastTranscript='',flashcardSpeechError='',flashcardAudioContext=null,flashcardSpeechStreak=0,flashcardFeedbackMode='combo',flashcardLastEncouragement='',flashcardEncouragementTimer=null;
+let flashcardRecognition=null,flashcardRecognitionListening=false,flashcardRecognitionToken=0,flashcardRecognitionAdvanceTimer=null,flashcardSpeechTimeoutTimer=null,flashcardSpeechPassed=false,flashcardSpeechLastTranscript='',flashcardSpeechError='',flashcardAudioContext=null,flashcardFeedbackMode='combo',flashcardLastEncouragement='',flashcardEncouragementTimer=null,flashcardEncouragementPlaying=false;
 function flashcardSpeechSupported(){return typeof window!=='undefined'&&!!(window.SpeechRecognition||window.webkitSpeechRecognition);}
-function flashcardSpeechButtonMarkup(){return '<svg class="flashcard-speech-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8"/></svg><span>跟读检测</span>';}
+function flashcardSpeechButtonMarkup(){return '<svg class="flashcard-speech-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8"/></svg><span>録音</span>';}
 function syncFlashcardSpeechAvailability(){const button=$('flashcardSpeech'),supported=flashcardSpeechSupported();if(button)button.hidden=!supported;const wrap=button?.closest('.flashcard-speech-wrap');if(wrap)wrap.hidden=!supported;}
 function resetFlashcardSpeechUi(clearFeedback=true){
  const button=$('flashcardSpeech'),status=$('flashcardSpeechStatus');
  flashcardRecognitionListening=false;flashcardSpeechPassed=false;
  if(button){button.disabled=false;button.classList.remove('is-listening','is-passed');button.innerHTML=flashcardSpeechButtonMarkup();}
- if(status&&clearFeedback){status.textContent='';status.classList.remove('is-success','is-error');}const bubble=$('flashcardEncouragementBubble');if(bubble)bubble.hidden=true;
+ if(status&&clearFeedback){status.textContent='';status.classList.remove('is-success','is-error');}const bubble=$('flashcardEncouragementBubble');if(bubble&&!flashcardEncouragementPlaying)bubble.hidden=true;
 }
 function clearFlashcardSpeechTimeout(){if(flashcardSpeechTimeoutTimer!==null){window.clearTimeout(flashcardSpeechTimeoutTimer);flashcardSpeechTimeoutTimer=null;}}
 function cancelFlashcardSpeechCheck(clearFeedback=true){
+ // Card changes and rerenders stop recognition only; an active encouragement utterance must finish naturally.
  flashcardRecognitionToken++;
  clearFlashcardSpeechTimeout();
  if(flashcardRecognitionAdvanceTimer!==null){window.clearTimeout(flashcardRecognitionAdvanceTimer);flashcardRecognitionAdvanceTimer=null;}
- if(flashcardEncouragementTimer!==null){window.clearTimeout(flashcardEncouragementTimer);flashcardEncouragementTimer=null;}
- try{if('speechSynthesis' in window)window.speechSynthesis.cancel();}catch(error){}
  const current=flashcardRecognition;flashcardRecognition=null;
  if(current){try{current.abort();}catch(e){}}
  flashcardSpeechLastTranscript='';flashcardSpeechError='';
@@ -832,20 +831,23 @@ function speakFlashcardEncouragement(phrase){
  return new Promise(resolve=>{
   if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined'){resolve();return;}
   let settled=false;
-  const finish=()=>{if(settled)return;settled=true;if(flashcardEncouragementTimer!==null){window.clearTimeout(flashcardEncouragementTimer);flashcardEncouragementTimer=null;}resolve();};
+  const finish=()=>{if(settled)return;settled=true;flashcardEncouragementPlaying=false;if(flashcardEncouragementTimer!==null){window.clearTimeout(flashcardEncouragementTimer);flashcardEncouragementTimer=null;}resolve();};
   try{
    flashcardEncouragementTimer=window.setTimeout(()=>{
     try{
      const synthesis=window.speechSynthesis;
+     // Cancel only the previous queue immediately before a new encouragement.
      synthesis.cancel();
      const utterance=new SpeechSynthesisUtterance(phrase);
-     utterance.lang='ja-JP';utterance.pitch=1.26;utterance.rate=1.08;utterance.volume=1;
+     utterance.lang='ja-JP';utterance.volume=1;utterance.pitch=1.26;utterance.rate=1.05;
      const voice=chooseFlashcardJapaneseVoice();if(voice)utterance.voice=voice;
      utterance.onend=finish;utterance.onerror=finish;
-     flashcardEncouragementTimer=window.setTimeout(()=>{try{synthesis.cancel();}catch(error){}finish();},1400);
+     flashcardEncouragementPlaying=true;
      synthesis.speak(utterance);
+     // iOS Safari may omit onend; resolve without cancelling or truncating the utterance.
+     flashcardEncouragementTimer=window.setTimeout(finish,1800);
     }catch(error){finish();}
-   },160);
+   },250);
   }catch(error){finish();}
  });
 }
@@ -854,31 +856,27 @@ function finishFlashcardSpeechPass(recognition,token,wordId,word){
  flashcardSpeechPassed=true;flashcardRecognitionListening=false;clearFlashcardSpeechTimeout();
  try{recognition.stop();}catch(error){}
  if(flashcardRecognition===recognition)flashcardRecognition=null;
- flashcardSpeechStreak++;
  const button=$('flashcardSpeech'),status=$('flashcardSpeechStatus'),bubble=$('flashcardEncouragementBubble');
- if(button){button.disabled=true;button.classList.remove('is-listening');button.classList.add('is-passed');button.textContent='✓ 已通过';}
- const needsVoice=flashcardFeedbackMode==='every'||(flashcardFeedbackMode==='combo'&&flashcardSpeechStreak%3===0);
+ if(button){button.disabled=true;button.classList.remove('is-listening');button.classList.add('is-passed');button.textContent='✓ 正解';}
+ const needsVoice=flashcardFeedbackMode==='every';
  const phrase=needsVoice?chooseFlashcardEncouragementPhrase():'';
- if(status){status.textContent='✓ '+word.jp+(needsVoice?' · '+flashcardSpeechStreak+' 连击':'');status.classList.remove('is-error');status.classList.add('is-success');}
+ if(status){status.textContent='✓ '+word.jp;status.classList.remove('is-error');status.classList.add('is-success');}
  if(bubble){bubble.textContent=phrase;bubble.hidden=!needsVoice;}
- if(flashcardFeedbackMode==='combo'&&!needsVoice){try{playFlashcardPassTone();}catch(error){}}
+ if(!needsVoice){try{playFlashcardPassTone();}catch(error){}}
  const advance=()=>{
   if(token!==flashcardRecognitionToken||flashcardDeck[flashcardIndex]?.id!==wordId)return;
   if(flashcardRecognitionAdvanceTimer!==null){window.clearTimeout(flashcardRecognitionAdvanceTimer);flashcardRecognitionAdvanceTimer=null;}
   nextFlashcard();
  };
  if(needsVoice){
-  try{
-   void speakFlashcardEncouragement(phrase).then(advance);
-   flashcardRecognitionAdvanceTimer=window.setTimeout(advance,1560);
-  }catch(error){flashcardRecognitionAdvanceTimer=window.setTimeout(advance,0);}
+  // Advance only after utterance.onend or its 1800ms safety fallback.
+  speakFlashcardEncouragement(phrase).then(advance);
  }else{
   flashcardRecognitionAdvanceTimer=window.setTimeout(advance,700);
  }
 }
 function finishFlashcardSpeechFailure(token){
  if(token!==flashcardRecognitionToken||flashcardSpeechPassed)return;
- flashcardSpeechStreak=0;
  clearFlashcardSpeechTimeout();flashcardRecognitionListening=false;
  const button=$('flashcardSpeech'),status=$('flashcardSpeechStatus');
  if(button){button.disabled=false;button.classList.remove('is-listening');button.innerHTML=flashcardSpeechButtonMarkup();}
@@ -899,11 +897,11 @@ function startFlashcardSpeechCheck(){
  flashcardRecognition=recognition;recognition.lang='ja-JP';recognition.interimResults=true;recognition.continuous=false;recognition.maxAlternatives=3;
  const button=$('flashcardSpeech'),status=$('flashcardSpeechStatus');
  flashcardSpeechLastTranscript='';flashcardSpeechError='';flashcardRecognitionListening=true;
- if(button){button.disabled=true;button.classList.add('is-listening');button.textContent='正在聆听...';}
+ if(button){button.disabled=true;button.classList.add('is-listening');button.textContent='録音中…';}
  if(status){status.textContent='请清晰朗读日语单词';status.classList.remove('is-success','is-error');}
  flashcardSpeechTimeoutTimer=window.setTimeout(()=>{
   if(token!==flashcardRecognitionToken||!flashcardRecognitionListening||flashcardSpeechPassed)return;
-  flashcardRecognitionToken++;clearFlashcardSpeechTimeout();flashcardRecognitionListening=false;flashcardSpeechStreak=0;
+  flashcardRecognitionToken++;clearFlashcardSpeechTimeout();flashcardRecognitionListening=false;
   const active=flashcardRecognition;flashcardRecognition=null;
   if(active){try{active.abort();}catch(error){}}
   const timeoutButton=$('flashcardSpeech'),timeoutStatus=$('flashcardSpeechStatus');
@@ -977,16 +975,16 @@ function renderFlashcard(){
  const extra=w.category==='动词'?'动词分类：'+(w.verbType||w.verbClass||'待核验')+' · 辞书形：'+(w.dictionary||w.jp):w.category==='い形容词'||w.category==='な形容词'?'形容词分类：'+w.category:'记住读音、词义和使用场景。';
  $('flashcardExtra').textContent=extra;
  ['flashcardFlip','flashcardAudio','flashcardPrevious','flashcardNext','flashcardShuffle'].forEach(id=>$(id).disabled=false);
- $('flashcardFlip').textContent=flashcardFlipped?'收起答案':'查看中文';
+ $('flashcardFlip').textContent=flashcardFlipped?'閉じる':'意味を見る';
  const known=state.known.includes(w.id);
  $('flashcardKnown').disabled=false;
- $('flashcardKnown').textContent=known?'取消已掌握':'标记已掌握';
+ $('flashcardKnown').textContent=known?'習得済みを解除':'習得済みにする';
 }
 function flipFlashcard(){if(!flashcardDeck.length)return;flashcardFlipped=!flashcardFlipped;renderFlashcard();}
 function nextFlashcard(){if(!flashcardDeck.length)return;cancelFlashcardSpeechCheck(true);if(!flashcardDeck.length)return;flashcardIndex=(flashcardIndex+1)%flashcardDeck.length;flashcardFlipped=false;renderFlashcard();}
 function previousFlashcard(){if(!flashcardDeck.length)return;cancelFlashcardSpeechCheck(true);flashcardIndex=(flashcardIndex-1+flashcardDeck.length)%flashcardDeck.length;flashcardFlipped=false;renderFlashcard();}
 function shuffleFlashcards(){cancelFlashcardSpeechCheck(true);syncFlashcardDeck();for(let i=flashcardDeck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[flashcardDeck[i],flashcardDeck[j]]=[flashcardDeck[j],flashcardDeck[i]];}flashcardIndex=0;flashcardFlipped=false;renderFlashcard();}
-function playFlashcardAudio(){const w=flashcardDeck[flashcardIndex];if(w)speakEntry(w.id,w.kana||w.jp);}
+function playFlashcardAudio(){const w=flashcardDeck[flashcardIndex];if(!w)return;try{if('speechSynthesis'in window)window.speechSynthesis.cancel();}catch(error){}speakEntry(w.id,w.kana||w.jp);}
 function markFlashcardKnown(){const w=flashcardDeck[flashcardIndex];if(!w)return;const saved=commitState(s=>{const index=s.known.indexOf(w.id);if(index>=0)s.known.splice(index,1);else s.known.push(w.id);});if(saved)renderFlashcard();}
 function detail(w){
  let rows=[['所属课程',w.lesson],['词性',w.category||'待核验']];
