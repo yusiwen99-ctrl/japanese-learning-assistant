@@ -397,6 +397,9 @@ async function visitPracticeSection(page, name) {
     await page.locator('#readingDetail').waitFor({state:'visible'});
     assert(await page.locator('#readingSentenceList .reading-sentence-card').count() === 5, 'Story 01 must show four sentences and the fifth interactive choice card');
     assert(await page.locator('.reading-choice-options .reading-choice-button').count() === 2, 'Story 01 must expose two Japanese answer choices');
+    await page.locator('.reading-interaction-question-card .reading-play-button').click();
+    await page.waitForFunction(() => { const d=window.KotonohaAudio.getDiagnostics(); return d.lastEntryId==='ch1_01_q' && ['playing','ended'].includes(d.lastPlaybackEvent); }, null, {timeout:8000});
+    assert((await page.evaluate(() => window.KotonohaAudio.getDiagnostics())).lastEntryId==='ch1_01_q', 'JFT Chapter 1 question 05 audio button must play its own ch1_01_q entry');
     await page.locator('.reading-choice-options .reading-choice-button').first().click();
     assert((await page.locator('.reading-choice-feedback').innerText()).includes('礼貌'), 'Answer A must show concise feedback');
     await page.locator('.reading-back').click();
