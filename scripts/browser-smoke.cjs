@@ -599,6 +599,8 @@ async function visitPracticeSection(page, name) {
       visibleListCount: document.querySelectorAll('#wordList .vocab-illustration[data-vocab-theme] svg').length,
       flashcardIllustrationCount: document.querySelectorAll('#flashcardIllustration svg').length,
       listPitchBadgeCount: document.querySelectorAll('#wordList .kotonoha-pitch-badge').length,
+      expectedPitchCount: window.KOTONOHA_WORDS.filter(word => Number.isInteger(window.KOTONOHA_PITCH_ACCENTS.get(word.jp+'\\u0000'+word.kana))).length,
+      pitchMismatchCount: Array.from(document.querySelectorAll('#wordList .word')).filter(row => { const word=window.KOTONOHA_WORDS.find(item=>item.id===row.dataset.vocabId); const expected=word?window.KOTONOHA_PITCH_ACCENTS.get(word.jp+'\\u0000'+word.kana):null; const badge=row.querySelector('.kotonoha-pitch-badge'); return Number.isInteger(expected)?(!badge||badge.textContent!==['⓪','①','②','③','④','⑤'][expected]):!!badge; }).length,
       flashcardPitchBadgeCount: document.querySelectorAll('#flashcardKana .kotonoha-pitch-badge').length,
       themeCount: window.KOTONOHA_VOCAB_ART.themes.length,
       literalNewline: formatQuestionHtml('第一行\\n第二行')
@@ -607,8 +609,8 @@ async function visitPracticeSection(page, name) {
       'Every vocabulary entry must resolve to a vector illustration: ' + JSON.stringify(vocabularyArtAudit));
     assert(vocabularyArtAudit.visibleListCount === 0 && vocabularyArtAudit.flashcardIllustrationCount === 0 && vocabularyArtAudit.themeCount >= 40,
       'Vocabulary list and interactive flashcard must not render illustrations: ' + JSON.stringify(vocabularyArtAudit));
-    assert(vocabularyArtAudit.listPitchBadgeCount === 0 && vocabularyArtAudit.flashcardPitchBadgeCount === 0,
-      'Vocabulary list and interactive flashcard must not render partial pitch-circle badges: ' + JSON.stringify(vocabularyArtAudit));
+    assert(vocabularyArtAudit.expectedPitchCount === 180 && vocabularyArtAudit.listPitchBadgeCount === 180 && vocabularyArtAudit.pitchMismatchCount === 0,
+      'Every uniquely matched Kanjium vocabulary entry must show its exact pitch circle, with no badge on unmatched entries: ' + JSON.stringify(vocabularyArtAudit));
     assert(vocabularyArtAudit.literalNewline === '第一行<br>第二行',
       'Literal backslash-n question stems must become HTML line breaks: ' + vocabularyArtAudit.literalNewline);
     await page.locator('#wordList .word .vocab-word-layout').first().click();
@@ -674,6 +676,14 @@ async function visitPracticeSection(page, name) {
     assert(detailGridText.includes('アクセント核'), 'Word details must expose the Tokyo pitch-accent field, leaving unverified values blank');
     await page.locator('#modal button', {hasText:'关闭'}).click();
     await page.locator('#modal').waitFor({state:'hidden'});
+
+    await page.locator('#search').fill('私');
+    await page.waitForFunction(() => document.querySelectorAll('#flashcardJapanese .kotonoha-pitch-badge').length === 1);
+    const mappedFlashcardPitch = await page.locator('#flashcardJapanese .kotonoha-pitch-badge').textContent();
+    assert(mappedFlashcardPitch === '⓪', 'A uniquely matched flashcard must show its exact Kanjium circle: ' + mappedFlashcardPitch);
+    await page.locator('#search').fill('あなた');
+    await page.waitForFunction(() => document.querySelectorAll('#flashcardJapanese .kotonoha-pitch-badge').length === 0);
+    assert(await page.locator('#flashcardJapanese .kotonoha-pitch-badge').count() === 0, 'An unmatched flashcard must remain free of placeholder pitch badges');
 
     await page.locator('#search').fill('日本語');
     assert(await page.locator('#wordList .word').count() > 0, 'Vocabulary search returned no matching entries');
