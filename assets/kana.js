@@ -4,7 +4,9 @@
  function syncKanaPageState(){
   const page=document.getElementById('kana');
   if(!page||!document.body)return;
-  document.body.classList.toggle('is-kana-page',!page.classList.contains('hide'));
+  const active=!page.classList.contains('hide');
+   document.body.classList.toggle('is-kana-page',active);
+   document.documentElement.classList.toggle('is-kana-page',active);
   if(!kanaPageObserver&&typeof global.MutationObserver==='function'){
    kanaPageObserver=new global.MutationObserver(syncKanaPageState);
    kanaPageObserver.observe(page,{attributes:true,attributeFilter:['class']});
@@ -27,10 +29,41 @@
     const speaker=document.createElementNS('http://www.w3.org/2000/svg','svg');speaker.setAttribute('viewBox','0 0 24 24');speaker.setAttribute('aria-hidden','true');speaker.classList.add('speaker-icon','kana-audio-icon');const shape=document.createElementNS('http://www.w3.org/2000/svg','path');shape.setAttribute('d','M4 10v4h4l5 4V6l-5 4H4z');const waves=document.createElementNS('http://www.w3.org/2000/svg','path');waves.setAttribute('d','M16 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12');speaker.append(shape,waves);
     button.append(main,sub,speaker);
     button.dataset.audioEntry='kana_'+romaji;
-    button.addEventListener('pointerdown',event=>{event.preventDefault();},{passive:false});
+    let pointerActivationPending=false,pointerScrollY=0,pointerActivationToken=0;
+    const restorePointerViewport=()=>{
+     if(!pointerActivationPending)return;
+     if(document.activeElement===button)button.blur();
+     const currentY=global.scrollY||global.pageYOffset||0;
+     if(Math.abs(currentY-pointerScrollY)>0.5)global.scrollTo(0,pointerScrollY);
+    };
+    button.addEventListener('pointerdown',event=>{
+     pointerScrollY=global.scrollY||global.pageYOffset||0;
+     pointerActivationPending=true;
+     pointerActivationToken++;
+     event.preventDefault();
+    },{passive:false});
+    button.addEventListener('focus',()=>{
+     // WebKit may apply native-button focus during its synthesized click even after pointerdown was canceled.
+     // Drop only pointer-induced focus; keyboard focus remains available to keyboard and assistive-technology users.
+     if(pointerActivationPending)restorePointerViewport();
+    });
+    button.addEventListener('pointercancel',()=>{pointerActivationPending=false;pointerActivationToken++;});
     button.addEventListener('click',event=>{
      event.preventDefault();
      event.stopPropagation();
+     if(pointerActivationPending){
+      const token=pointerActivationToken;
+      restorePointerViewport();
+      global.requestAnimationFrame(()=>global.requestAnimationFrame(()=>{
+       if(token!==pointerActivationToken)return;
+       restorePointerViewport();
+      }));
+      global.setTimeout(()=>{
+       if(token!==pointerActivationToken)return;
+       restorePointerViewport();
+       pointerActivationPending=false;
+      },180);
+     }
      if(global.KotonohaAudio)global.KotonohaAudio.playEntry('kana_'+romaji,null,event.currentTarget,kana);
      else{button.classList.add('is-audio-error');global.setTimeout(()=>button.classList.remove('is-audio-error'),650);}
     });
