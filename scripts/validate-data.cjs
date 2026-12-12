@@ -414,7 +414,7 @@ for (const match of grammarLevelTags) {
 const particleGroupStart = grammarDictionaryJs.indexOf("{id:'particles',label:'助词角色图鉴',items:");
 assert(particleGroupStart >= 0, '助词角色图鉴数据组缺失');
 const particleItemsStart = grammarDictionaryJs.indexOf('items:', particleGroupStart) + 'items:'.length;
-const particleItemsEnd = grammarDictionaryJs.indexOf('\n]}', particleItemsStart);
+const particleItemsEnd = grammarDictionaryJs.indexOf(']},\n{id:\'switches\'', particleItemsStart) + 1;
 assert(particleItemsStart >= 'items:'.length && particleItemsEnd > particleItemsStart, '助词角色图鉴数据结构不完整');
 const particleItems = JSON.parse(grammarDictionaryJs.slice(particleItemsStart, particleItemsEnd));
 const expectedParticleTitles = [
