@@ -613,7 +613,7 @@ async function visitPracticeSection(page, name) {
     const vocabularyArtAudit = await page.evaluate(() => ({
       wordCount: window.KOTONOHA_WORDS.length,
       visibleWordCount: document.querySelectorAll('#wordList .word').length,
-      expectedVisiblePitchCount: Array.from(document.querySelectorAll('#wordList .word')).filter(row => { const word=window.KOTONOHA_WORDS.find(item=>item.id===row.dataset.vocabId); return word&&Number.isInteger(window.KOTONOHA_PITCH_ACCENTS.get(word.jp+'\\u0000'+word.kana)); }).length,
+      expectedVisiblePitchCount: Array.from(document.querySelectorAll('#wordList .word')).filter(row => { const word=window.KOTONOHA_WORDS.find(item=>item.id===row.dataset.vocabId); return word&&Number.isInteger(window.KOTONOHA_PITCH_ACCENTS.get(word.jp+'\u0000'+word.kana)); }).length,
       mappedCount: window.KOTONOHA_WORDS.filter(word => window.KOTONOHA_VOCAB_ART.render(word).includes('<svg')).length,
       visibleListCount: document.querySelectorAll('#wordList .vocab-illustration[data-vocab-theme] svg').length,
       flashcardIllustrationCount: document.querySelectorAll('#flashcardIllustration svg').length,
