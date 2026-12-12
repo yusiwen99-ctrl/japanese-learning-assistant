@@ -20,21 +20,26 @@
    const heading=document.createElement('h3');heading.textContent=group.title;card.append(heading);
    const grid=document.createElement('div');grid.className='kana-grid'+(group.title==='拗音'?' kana-grid--yoon':'');
    group.items.forEach(([kana,romaji])=>{
-    const button=document.createElement('button');button.type='button';button.className='kana-cell';
+    const cardButton=document.createElement('div');cardButton.className='kana-cell';
+    cardButton.setAttribute('role','button');cardButton.setAttribute('tabindex','-1');
+    cardButton.setAttribute('aria-pressed','false');
     const main=document.createElement('b');main.className='kana-main';const katakana=Array.from(kana).map(ch=>String.fromCharCode(ch.charCodeAt(0)+0x60)).join('');main.textContent=kana;
     const sub=document.createElement('small');sub.className='kana-meta';sub.textContent=katakana+' · '+romaji;
-    button.setAttribute('aria-label',kana+'、'+katakana+'、'+romaji+'，播放发音');
+    cardButton.setAttribute('aria-label',kana+'、'+katakana+'、'+romaji+'，播放发音');
     const speaker=document.createElementNS('http://www.w3.org/2000/svg','svg');speaker.setAttribute('viewBox','0 0 24 24');speaker.setAttribute('aria-hidden','true');speaker.classList.add('speaker-icon','kana-audio-icon');const shape=document.createElementNS('http://www.w3.org/2000/svg','path');shape.setAttribute('d','M4 10v4h4l5 4V6l-5 4H4z');const waves=document.createElementNS('http://www.w3.org/2000/svg','path');waves.setAttribute('d','M16 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12');speaker.append(shape,waves);
-    button.append(main,sub,speaker);
-    button.dataset.audioEntry='kana_'+romaji;
-    button.addEventListener('pointerdown',event=>{event.preventDefault();},{passive:false});
-    button.addEventListener('click',event=>{
+    cardButton.append(main,sub,speaker);
+    cardButton.dataset.audioEntry='kana_'+romaji;
+    cardButton.addEventListener('pointerdown',event=>{event.preventDefault();},{passive:false});
+    cardButton.addEventListener('click',event=>{
      event.preventDefault();
      event.stopPropagation();
      if(global.KotonohaAudio)global.KotonohaAudio.playEntry('kana_'+romaji,null,event.currentTarget,kana);
-     else{button.classList.add('is-audio-error');global.setTimeout(()=>button.classList.remove('is-audio-error'),650);}
+     else{cardButton.classList.add('is-audio-error');global.setTimeout(()=>cardButton.classList.remove('is-audio-error'),650);}
     });
-    grid.append(button);
+    cardButton.addEventListener('keydown',event=>{
+     if(event.key==='Enter'||event.key===' '){event.preventDefault();cardButton.click();}
+    });
+    grid.append(cardButton);
    });
    card.append(grid);host.append(card);
   });
