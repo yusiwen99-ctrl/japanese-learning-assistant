@@ -975,10 +975,10 @@ function renderFlashcard(){
  const extra=w.category==='动词'?'动词分类：'+(w.verbType||w.verbClass||'待核验')+' · 辞书形：'+(w.dictionary||w.jp):w.category==='い形容词'||w.category==='な形容词'?'形容词分类：'+w.category:'记住读音、词义和使用场景。';
  $('flashcardExtra').textContent=extra;
  ['flashcardFlip','flashcardAudio','flashcardPrevious','flashcardNext','flashcardShuffle'].forEach(id=>$(id).disabled=false);
- $('flashcardFlip').textContent=flashcardFlipped?'閉じる':'意味を見る';
+ $('flashcardFlip').textContent=flashcardFlipped?'收起释义':'显示释义';
  const known=state.known.includes(w.id);
  $('flashcardKnown').disabled=false;
- $('flashcardKnown').textContent=known?'習得済みを解除':'習得済みにする';
+ $('flashcardKnown').textContent=known?'取消已掌握':'已掌握';
 }
 function flipFlashcard(){if(!flashcardDeck.length)return;flashcardFlipped=!flashcardFlipped;renderFlashcard();}
 function nextFlashcard(){if(!flashcardDeck.length)return;cancelFlashcardSpeechCheck(true);if(!flashcardDeck.length)return;flashcardIndex=(flashcardIndex+1)%flashcardDeck.length;flashcardFlipped=false;renderFlashcard();}
