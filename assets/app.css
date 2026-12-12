@@ -932,3 +932,22 @@ body.is-kana-page #audioSpeedControls {
   transform: none !important;
   transition: background-color .12s ease, color .12s ease !important;
 }
+
+
+/* Emergency modal overlay fail-closed state: hidden overlays must never paint or receive input. */
+.hide,
+#modal.hide,
+.modal-overlay.hide,
+#modal.modal-overlay.hide {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+}
+#modal[aria-hidden="true"],
+.modal-overlay[aria-hidden="true"] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+}
