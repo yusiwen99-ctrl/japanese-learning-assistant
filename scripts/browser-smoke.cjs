@@ -164,7 +164,7 @@ async function visitPracticeSection(page, name) {
         centerHitIsModal: center === modal || modal.contains(center)
       };
     });
-    assert(initialModalState.className.split(/\\s+/).includes('hide')
+    assert(initialModalState.className.split(/\s+/).includes('hide')
       && initialModalState.display === 'none'
       && initialModalState.visibility === 'hidden'
       && initialModalState.pointerEvents === 'none'
