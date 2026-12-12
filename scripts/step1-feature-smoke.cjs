@@ -21,7 +21,11 @@ function assert(ok,message){if(!ok)throw new Error(message);}
  await page.locator('#modal button', {hasText:'关闭'}).click();
  await page.locator('.tabs button[data-page="home"]').click();
  await page.locator('#home .home-brand-card button').click();
- await page.locator('.home-category-option[data-category-page="grammar"]').click();
+ assert(await page.locator('.home-category-option[data-category-page="grammar"]').count()===0,'Grammar dictionary must not be duplicated in the homepage introduction menu');
+ await page.locator('#modal button', {hasText:'关闭'}).click();
+ await page.locator('.tabs button[data-page="practice"]').click();
+ await page.locator('.practice-switcher button[data-practice-page="grammar"]').click();
+ await page.locator('#openGrammarDictionary').click();
  await page.locator('#grammarDictionaryPanel').waitFor({state:'visible'});
  await page.locator('.grammar-dictionary-tab').nth(0).waitFor();
  const dictTabs=await page.locator('.grammar-dictionary-tab').count();
