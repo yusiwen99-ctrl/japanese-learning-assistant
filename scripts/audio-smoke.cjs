@@ -217,6 +217,10 @@ async function main() {
 
 
 
+    if (await page.locator('#modal').isVisible()) {
+      await page.locator('#modal button', { hasText: '关闭' }).click();
+      await page.locator('#modal').waitFor({ state: 'hidden' });
+    }
     await page.locator('.tabs button[data-page="practice"]').click();
     await page.locator('#listening .practice-switcher button[data-practice-page="vocab"]').click();
     await page.locator('#wordList .word').first().locator('button').click();
