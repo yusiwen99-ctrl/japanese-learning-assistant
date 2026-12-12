@@ -349,10 +349,16 @@ async function visitPracticeSection(page, name) {
     assert(await page.locator('#modal .menu-modal, #modal.menu-modal').count() === 1, 'Category modal must use the clean header style');
     await page.locator('#modal .home-category-option[data-category-page="about"]').click();
     await page.locator('#modal').waitFor({state:'visible'});
-    assert(await page.locator('#modalContent h2').innerText() === '零基础日语入门全景地图', 'Intro map heading is missing');
-    assert(await page.locator('#modalContent .home-intro-card').count() === 4, 'Intro map must contain four beginner cards');
-    assert(await page.locator('#modalContent .home-intro-action').count() === 4, 'Intro map must expose all four quick links');
-    assert((await page.locator('#modalContent .home-intro-route').innerText()).includes('① 认拼音') && (await page.locator('#modalContent .home-intro-route').innerText()).includes('④ 练实战'), 'Four-step learning route is incomplete');
+    const introHeadings = await page.locator('#modalContent .home-intro-module h3').allTextContents();
+    assert(JSON.stringify(introHeadings) === JSON.stringify(['日本語の文字', '日本語の構造']), 'Intro must contain only the two approved modules');
+    assert(await page.locator('#modalContent .home-intro-module').count() === 2, 'Intro must contain exactly two modules');
+    assert(await page.locator('#modalContent .home-intro-script').count() === 3, 'Intro must compare hiragana, katakana, and kanji');
+    assert(await page.locator('#modalContent .home-intro-word').count() === 9 && await page.locator('#modalContent .home-intro-particle').count() === 7, 'Intro sentence word capsules and independent particles are incomplete');
+    assert(await page.locator('#modalContent .home-intro-word .tag').count() === 9, 'Every sentence word capsule must have a centered Chinese component label');
+    const introFlex = await page.locator('#modalContent .home-intro-word').first().evaluate(node => ({ inlineDisplay: node.style.display, flexDirection: getComputedStyle(node).flexDirection }));
+    assert(introFlex.inlineDisplay === 'inline-flex' && introFlex.flexDirection === 'column', 'Intro word capsules must use inline-flex vertical alignment');
+    const introText = await page.locator('#modalContent').innerText();
+    assert(introText.includes('ありがとう') && introText.includes('コーヒー') && introText.includes('私・日本・食べる') && !introText.includes('零基础日语入门全景地图'), 'Intro character examples or legacy text are incorrect');
     await page.locator('#modal button', {hasText:'关闭'}).click();
     await page.locator('#modal').waitFor({state:'hidden'});
     const modalCleanup = await page.evaluate(() => ({
@@ -723,34 +729,34 @@ async function visitPracticeSection(page, name) {
     await page.locator('.tabs button[data-page="courses"]').click();
     await page.locator('#lessonList .lesson').nth(8).click();
     await page.locator('#modal').waitFor({ state: 'visible' });
-    await page.locator('#modal button', { hasText: '开始15题练习' }).click();
-    for (let i = 0; i < 15; i++) {
-      const correctAnswer = await page.evaluate(() => KARA_QUESTIONS[karaIndex].a);
+    await page.locator('#modalContent #foundationPractice button', { hasText: '开始本课练习' }).click();
+    for (let i = 0; i < 9; i++) {
+      const correctAnswer = await page.evaluate(() => FOUNDATION_LESSONS['n5-l09'].questions[window.__KOTONOHA_TEST__.foundationIndex][2]);
       const answer = i === 0 ? (correctAnswer + 1) % 4 : correctAnswer;
-      await page.locator('#karaChoices button').nth(answer).click();
+      await page.locator('#foundationChoices button').nth(answer).click();
       if (i === 0) {
-        assert(await page.locator('#karaChoices button.answer-correct').count() === 1,
+        assert(await page.locator('#foundationChoices button.answer-correct').count() === 1,
           'Correct answer feedback class was not applied');
-        assert(await page.locator('#karaChoices button.answer-incorrect').count() === 1,
+        assert(await page.locator('#foundationChoices button.answer-incorrect').count() === 1,
           'Incorrect selected-answer feedback class was not applied');
       }
-      if (i === 14) await page.evaluate(() => { window.__failLessonCompletionSave = true; });
-      await page.locator('#karaFeedback button').click();
+      if (i === 8) await page.evaluate(() => { window.__failLessonCompletionSave = true; });
+      await page.locator('#foundationFeedback button').click();
     }
-    assert((await page.locator('#karaPractice .notice').innerText()).includes('成绩暂时未能保存'),
+    assert((await page.locator('#foundationPractice .notice').innerText()).includes('成绩暂时未能保存'),
       'Lesson completion save failure was incorrectly shown as completed');
     const failedLessonNineState = await page.evaluate(() => JSON.parse(localStorage.getItem('jpStudyApp_v1')));
     assert(failedLessonNineState.lessonStatus['n5-l09'] !== 'completed' && failedLessonNineState.lessonStatus['n5-l10'] !== 'in_progress',
       'Lesson progression was persisted despite the simulated storage failure');
     await page.evaluate(() => { window.__failLessonCompletionSave = false; });
-    await page.locator('#karaPractice button', { hasText: '重试保存成绩' }).click();
+    await page.locator('#foundationPractice button', { hasText: '重试保存成绩' }).click();
     const lessonNineProgress = await page.evaluate(() => {
       const saved = JSON.parse(localStorage.getItem('jpStudyApp_v1'));
       return { current: saved.lessonStatus['n5-l09'], next: saved.lessonStatus['n5-l10'], score: saved.courseResults['n5-l09'] };
     });
     assert(lessonNineProgress.current === 'completed' && lessonNineProgress.next === 'in_progress',
       'Completing N5 lesson 9 did not unlock lesson 10');
-    assert(lessonNineProgress.score?.total === 15, 'N5 lesson 9 completion score was not saved');
+    assert(lessonNineProgress.score?.total === 9, 'N5 lesson 9 completion score was not saved');
     await page.locator('#modal button', { hasText: '关闭' }).click();
     await page.locator('#modal').waitFor({ state: 'hidden' });
     const lessonTenCard = page.locator('#lessonList .lesson').filter({ hasText: '第10课' });
@@ -778,10 +784,10 @@ async function visitPracticeSection(page, name) {
     assert((await lessonElevenCard.innerText()).includes('正在学习'), 'Unlocked N5 lesson 11 card did not show its active status');
     await lessonElevenCard.click();
     const lessonElevenModalText = await page.locator('#modalContent').innerText();
-    assert(lessonElevenModalText.includes('N5 第11课｜许可与禁止') && await page.locator('#modalContent #foundationPractice button').count() === 1,
+    assert(lessonElevenModalText.includes('N5 第11课｜时间、日期与日程') && await page.locator('#modalContent #foundationPractice button').count() === 1,
       'Unlocked N5 lesson 11 did not render its lesson content and practice entry');
     await page.locator('#modalContent #foundationPractice button').click();
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < 9; i++) {
       const answer = await page.evaluate(() => FOUNDATION_LESSONS['n5-l11'].questions[window.__KOTONOHA_TEST__.foundationIndex][2]);
       await page.locator('#foundationChoices button').nth(answer).click();
       await page.locator('#foundationFeedback button').click();
@@ -804,32 +810,41 @@ async function visitPracticeSection(page, name) {
     assert((await lessonTwelveCard.innerText()).includes('正在学习'), 'Unlocked N5 lesson 12 card did not show its active status');
     await lessonTwelveCard.click();
     const lessonTwelveModalText = await page.locator('#modalContent').innerText();
-    assert(lessonTwelveModalText.includes('N5 第12课｜ています的基本用法') && lessonTwelveModalText.includes('正在进行'),
+    assert(lessonTwelveModalText.includes('N5 第12课｜频率与日常习惯') && lessonTwelveModalText.includes('いつも') && lessonTwelveModalText.includes('ぜんぜん'),
       'Unlocked N5 lesson 12 did not render its lesson content');
     await page.locator('#modal button', { hasText: '关闭' }).click();
 
-    // Lesson 25 reports the learner's result by the individual N5/N4 tags, not only the overall score.
+    // Lesson 25 now teaches conditionals; the separate comprehensive review covers the full N5 syllabus.
     await page.evaluate(() => {
       $('modalContent').innerHTML = renderFoundationLesson('n5-l25');
       showModal();
     });
+    const lesson25Text = await page.locator('#modalContent').innerText();
+    assert(lesson25Text.includes('N5 第25课｜条件与假设') && lesson25Text.includes('た形＋ら') && lesson25Text.includes('ても'),
+      'Lesson 25 must teach conditional and concessive forms');
     await page.locator('#modalContent #foundationPractice button').click();
-    for (let i = 0; i < 10; i++) {
-      const answer = await page.evaluate(() => {
-        const q = FOUNDATION_LESSONS['n5-l25'].questions[window.__KOTONOHA_TEST__.foundationIndex];
-        return q[4] === 'N5' ? q[2] : (q[2] + 1) % q[1].length;
-      });
+    for (let i = 0; i < 9; i++) {
+      const answer = await page.evaluate(() => FOUNDATION_LESSONS['n5-l25'].questions[window.__KOTONOHA_TEST__.foundationIndex][2]);
       await page.locator('#foundationChoices button').nth(answer).click();
       await page.locator('#foundationFeedback button').click();
     }
-    const level25Result = await page.evaluate(() => JSON.parse(localStorage.getItem('jpStudyApp_v1')).courseResults['n5-l25']);
-    assert(level25Result?.levelBreakdown?.N5?.correct === 7 && level25Result.levelBreakdown.N5.total === 7,
-      'Lesson 25 did not save the N5 score breakdown correctly: ' + JSON.stringify(level25Result));
-    assert(level25Result?.levelBreakdown?.N4?.correct === 0 && level25Result.levelBreakdown.N4.total === 3,
-      'Lesson 25 did not save the N4 score breakdown correctly: ' + JSON.stringify(level25Result));
-    assert((await page.locator('#foundationPractice .notice').innerText()).includes('N5 7/7题（100%）') &&
-      (await page.locator('#foundationPractice .notice').innerText()).includes('N4 0/3题（0%）'),
-      'Lesson 25 completion screen did not display separate N5/N4 results');
+    const lesson25Result = await page.evaluate(() => JSON.parse(localStorage.getItem('jpStudyApp_v1')).courseResults['n5-l25']);
+    assert(lesson25Result?.score === 9 && lesson25Result.total === 9, 'Lesson 25 condition lesson must save all nine question results');
+    assert((await page.locator('#foundationPractice .notice').innerText()).includes('答对 9 / 9 题'),
+      'Lesson 25 completion screen did not show the nine-question result');
+
+    await page.evaluate(() => openN5ComprehensiveReview());
+    const reviewText = await page.locator('#modalContent').innerText();
+    assert(reviewText.includes('核心助词速查') && reviewText.includes('动词活用速查') && reviewText.includes('20道综合测试题'),
+      'N5 comprehensive review quick-reference module is incomplete');
+    await page.locator('#modalContent button', { hasText: '开始综合测试' }).click();
+    for (let i = 0; i < 20; i++) {
+      const answer = await page.evaluate(() => N5_COMPREHENSIVE_REVIEW.questions[n5ReviewIndex][2]);
+      await page.locator('#modalContent button').nth(answer).click();
+      await page.locator('#modalContent button').last().click();
+    }
+    assert((await page.locator('#modalContent').innerText()).includes('答对 20 / 20 题（100%）'),
+      'N5 comprehensive review did not complete all twenty questions');
     
     // Older lesson results without levelBreakdown must remain readable beside newly tagged results.
     // Dismiss the lesson modal through its visible UI control before navigating to progress.

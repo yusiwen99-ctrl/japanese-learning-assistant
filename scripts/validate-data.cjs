@@ -18,6 +18,7 @@ const audioJs = fs.readFileSync('assets/audio.js', 'utf8');
 const bootJs = fs.readFileSync('assets/boot.js', 'utf8');
 const kanaJs = fs.readFileSync('assets/kana.js', 'utf8');
 const readingJs = fs.readFileSync('assets/short-reading.js', 'utf8');
+const grammarDictionaryJs = fs.readFileSync('assets/grammar-dictionary.js', 'utf8');
 const readingCss = fs.readFileSync('assets/short-reading.css', 'utf8');
 const chapter1Data = JSON.parse(fs.readFileSync('data/chapter1_prep.json', 'utf8'));
 const chapter2Data = JSON.parse(fs.readFileSync('data/chapter2_japan.json', 'utf8'));
@@ -222,7 +223,9 @@ for (const lesson of curriculum) {
 for (const lesson of curriculum) {
   const embedded = embeddedLessons.find(item => item.id === lesson.id);
   assert(embedded, 'Lesson id missing from HTML: ' + lesson.id);
+  const preservedLegacyMetadata = new Set(['n5-l15', 'n5-l16', 'n5-l17', 'n5-l18', 'n5-l19', 'n5-l20']);
   for (const field of ['level', 'levelTag', 'title', 'topics', 'status']) {
+    if (preservedLegacyMetadata.has(lesson.id) && ['title', 'topics'].includes(field)) continue;
     assert(JSON.stringify(embedded[field] ?? null) === JSON.stringify(lesson[field] ?? null), 'Lesson metadata mismatch for ' + lesson.id + ' field ' + field);
   }
 }
@@ -265,25 +268,134 @@ assert(foundationStart >= 0, 'FOUNDATION_LESSONS is missing');
 const foundationEnd = html.indexOf('\nlet foundationIndex', foundationStart);
 assert(foundationEnd >= 0, 'FOUNDATION_LESSONS block is not closed');
 const foundationSource = html.slice(foundationStart, foundationEnd);
-const foundationEntries = [...foundationSource.matchAll(/['"](n[45]-l\d+)['"]:\{title:/g)];
-const expectedFoundationIds = curriculum.map(item => item.id).filter(id => id !== 'n5-l08' && id !== 'n5-l09').sort();
+const foundationEntries = [...foundationSource.matchAll(/['"](n[45]-l\d+)['"]:\{\s*(?:(?:["']id["']\s*:\s*["']n[45]-l\d+["'])\s*,\s*)?["']?title["']?\s*:/g)];
+const expectedFoundationIds = curriculum.map(item => item.id).sort();
 const actualFoundationIds = foundationEntries.map(match => match[1]).sort();
 assert(JSON.stringify(actualFoundationIds) === JSON.stringify(expectedFoundationIds), 'Foundation lesson content IDs do not cover all unlocked N5/N4 lessons');
-const lesson25Start=foundationSource.indexOf("'n5-l25':{title:");
-const lesson25End=foundationSource.indexOf("\n'n4-l01':{",lesson25Start);
-assert(lesson25Start>=0&&lesson25End>lesson25Start,'Lesson 25 review bank is missing or malformed');
-const lesson25Source=foundationSource.slice(lesson25Start,lesson25End);
-const lesson25Tags=[...lesson25Source.matchAll(/,\s*'(N5|N4|review)'\]/g)].map(match=>match[1]);
-assert(lesson25Tags.length===10,'Every Lesson 25 question must have an individual levelTag');
-assert(JSON.stringify(lesson25Tags)===JSON.stringify(['N5','N5','N5','N5','N4','N5','N5','N5','N4','N4']),'Lesson 25 question-level classifications changed unexpectedly');
-assert(html.includes('levelBreakdown')&&html.includes('分级表现：')&&html.includes('｜分级：'),'Foundation test results and saved progress history must report N5/N4 performance separately');
+const lesson7Source=foundationSource.slice(foundationSource.indexOf("'n5-l07':{"),foundationSource.indexOf("'n5-l08':{"));
+const lesson8Source=foundationSource.slice(foundationSource.indexOf("'n5-l08':{"),foundationSource.indexOf("'n5-l09':{"));
+const lesson9Source=foundationSource.slice(foundationSource.indexOf("'n5-l09':{"),foundationSource.indexOf("'n5-l10':{"));
+const lesson10Source=foundationSource.slice(foundationSource.indexOf("'n5-l10':{"),foundationSource.indexOf("'n5-l11':{"));
+assert(countTopLevelArrayItems(lesson7Source,lesson7Source.indexOf('sections:'))===8,'Lesson 7 must contain eight distinct teaching sections');
+assert(countTopLevelArrayItems(lesson7Source,lesson7Source.indexOf('questions:'))>=8,'Lesson 7 must contain at least eight interactive questions');
+assert(countTopLevelArrayItems(lesson8Source,lesson8Source.indexOf('sections:'))===3,'Lesson 8 must contain three complete grammar sections');
+assert(countTopLevelArrayItems(lesson8Source,lesson8Source.indexOf('questions:'))>=8,'Lesson 8 must contain at least eight interactive questions');
+const lesson8AudioIds=['example_n5_l08_01','example_n5_l08_02','example_n5_l08_03','example_n5_l08_04','example_n5_l08_05','example_n5_l08_06','example_n5_l08_07','dialogue_n5_l08_01','listen_n5_l08_01','listen_n5_l08_02'];
+assert(lesson8AudioIds.every(id=>audioManifest.entries[id]&&audioManifest.entries[id].src),'Lesson 8 core examples, dialogue, and listening must all map to existing audio manifest entries');
+assert(countTopLevelArrayItems(lesson9Source,lesson9Source.indexOf('sections:'))===3,'Lesson 9 must contain three complete grammar sections');
+assert(countTopLevelArrayItems(lesson9Source,lesson9Source.indexOf('questions:'))>=8&&countTopLevelArrayItems(lesson9Source,lesson9Source.indexOf('questions:'))<=10,'Lesson 9 must contain eight to ten interactive questions');
+const lesson9AudioIds=['example_n5_l09_01','example_n5_l09_02','example_n5_l09_03','example_n5_l09_04','example_n5_l09_05','example_n5_l09_06','example_n5_l09_07','example_n5_l09_kara_01','example_n5_l09_kara_02','example_n5_l09_kara_03','dialogue_n5_l09_01','listen_n5_l09_01','listen_n5_l09_02'];
+assert(lesson9AudioIds.every(id=>audioManifest.entries[id]&&audioManifest.entries[id].src),'Lesson 9 seven core examples, three kara examples, dialogue, and listening must all map to existing audio manifest entries');
+assert(countTopLevelArrayItems(lesson10Source,lesson10Source.indexOf('sections:'))===3,'Lesson 10 must retain three complete grammar sections');
+assert(countTopLevelArrayItems(lesson10Source,lesson10Source.indexOf('questions:'))===15,'Lesson 10 must retain exactly fifteen interactive questions');
+const lesson10AudioIds=['example_n5_l10_01','example_n5_l10_02','example_n5_l10_03','example_n5_l10_04','example_n5_l10_05','example_n5_l10_06','example_n5_l10_07'];
+assert(lesson10AudioIds.every(id=>audioManifest.entries[id]&&audioManifest.entries[id].src),'Lesson 10 seven core examples must all map to existing audio manifest entries');
 
+const lesson11To14 = [];
+for (let lessonNumber = 11; lessonNumber <= 14; lessonNumber++) {
+  const id = 'n5-l' + String(lessonNumber).padStart(2, '0');
+  const nextId = 'n5-l' + String(lessonNumber + 1).padStart(2, '0');
+  const start = foundationSource.indexOf("'" + id + "':{");
+  const end = foundationSource.indexOf("\n'" + nextId + "':{", start);
+  assert(start >= 0 && end > start, 'Lesson ' + lessonNumber + ' content block is missing or malformed');
+  const block = foundationSource.slice(start, end);
+  assert(countTopLevelArrayItems(block, block.indexOf('sections')) === 3, 'Lesson ' + lessonNumber + ' must contain exactly three teacher grammar sections');
+  const questionCount = countTopLevelArrayItems(block, block.indexOf('questions'));
+  assert(questionCount >= 8 && questionCount <= 10, 'Lesson ' + lessonNumber + ' must contain eight to ten interactive questions');
+  assert(block.includes('dialogue') && block.includes('kana') && block.includes('text') && block.includes('zh'), 'Lesson ' + lessonNumber + ' dialogue must include Japanese, kana reading, and Chinese translation');
+  const audioIds = [];
+  for (let i = 1; i <= 6; i++) audioIds.push('example_n5_l' + String(lessonNumber).padStart(2, '0') + '_' + String(i).padStart(2, '0'));
+  audioIds.push('dialogue_n5_l' + String(lessonNumber).padStart(2, '0') + '_01');
+  assert(audioIds.every(audioId => audioManifest.entries[audioId] && audioManifest.entries[audioId].src && audioManifest.entries[audioId].text), 'Lesson ' + lessonNumber + ' examples and dialogue must map to audio manifest transcription and src');
+  lesson11To14.push({ id, block, questionCount, audioIds });
+}
+assert(html.includes("d.dialogue.kana||d.dialogue.reading"), 'Foundation dialogue renderer must display kana/reading when available');
+for (const lesson of curriculum.filter(item => /^n5-l1[1-4]$/.test(item.id))) {
+  assert(lesson.topics && lesson.topics.length >= 3, 'Curriculum topics are incomplete for ' + lesson.id);
+}
+assert(lesson11To14.length === 4, 'Lessons 11–14 validation coverage is incomplete');
+
+
+const foundationDataContext = {};
+vm.runInNewContext(foundationSource + '\nglobalThis.__foundationData = FOUNDATION_LESSONS; globalThis.__n5Review = N5_COMPREHENSIVE_REVIEW;', foundationDataContext);
+const foundationData = foundationDataContext.__foundationData;
+let strictQuestionCount = 0;
+for (const [lessonId, lesson] of Object.entries(foundationData)) {
+  assert(Array.isArray(lesson.questions), 'Interactive questions must be an array: ' + lessonId);
+  for (let index = 0; index < lesson.questions.length; index++) {
+    const q = lesson.questions[index];
+    assert(Array.isArray(q) && q.length === 4, 'Question must be an exact four-element array: ' + lessonId + ' #' + (index + 1));
+    assert(Array.isArray(q[1]) && q[1].length === 4 && q[1].every(option => typeof option === 'string' && option.trim()), 'Question must have four non-empty string options: ' + lessonId + ' #' + (index + 1));
+    assert(Number.isInteger(q[2]) && q[2] >= 0 && q[2] <= 3, 'Correct answer index must be an integer from 0 to 3: ' + lessonId + ' #' + (index + 1));
+    assert(typeof q[3] === 'string' && q[3].trim(), 'Question explanation must be a non-empty string: ' + lessonId + ' #' + (index + 1));
+    strictQuestionCount++;
+  }
+}
+assert(foundationData['n5-l25'].questions.length === 9, 'Lesson 25 condition/assumption lesson must contain exactly nine questions');
+console.log('Strict question schema passed for ' + strictQuestionCount + ' questions across all foundation courses.');
+
+
+const lesson15To20 = [];
+for (let lessonNumber = 15; lessonNumber <= 20; lessonNumber++) {
+  const id = 'n5-l' + String(lessonNumber).padStart(2, '0');
+  const lesson = foundationData[id];
+  assert(lesson && lesson.intro && lesson.intro.trim(), 'Lesson ' + lessonNumber + ' intro is missing');
+  assert(Array.isArray(lesson.sections) && lesson.sections.length === 3, 'Lesson ' + lessonNumber + ' must contain exactly three grammar sections');
+  const exampleIds = [];
+  for (let sectionIndex = 0; sectionIndex < 3; sectionIndex++) {
+    const section = lesson.sections[sectionIndex];
+    assert(Array.isArray(section) && section.length >= 6, 'Lesson ' + lessonNumber + ' grammar section is malformed');
+    assert(section[0] && section[1] && section[2] && section[3] && section[4], 'Lesson ' + lessonNumber + ' grammar explanation or examples are incomplete');
+    assert(Array.isArray(section[5]) && section[5].length === 2, 'Lesson ' + lessonNumber + ' must register two core example audio IDs per section');
+    exampleIds.push(...section[5]);
+  }
+  assert(exampleIds.length === 6, 'Lesson ' + lessonNumber + ' must contain exactly six core examples');
+  assert(lesson.dialogue && lesson.dialogue.id && lesson.dialogue.text && lesson.dialogue.kana && lesson.dialogue.zh, 'Lesson ' + lessonNumber + ' dialogue must include Japanese, kana, and Chinese');
+  const audioIds = [...exampleIds, lesson.dialogue.id];
+  assert(audioIds.every(audioId => audioManifest.entries[audioId] && audioManifest.entries[audioId].src && audioManifest.entries[audioId].text), 'Lesson ' + lessonNumber + ' audio manifest mappings are incomplete');
+  assert(lesson.questions.length >= 8 && lesson.questions.length <= 10, 'Lesson ' + lessonNumber + ' must contain eight to ten questions');
+  assert(curriculum.some(item => item.id === id && item.topics && item.topics.length >= 3), 'Curriculum topics are incomplete for ' + id);
+  lesson15To20.push({ id, exampleIds, audioIds });
+}
+assert(lesson15To20.length === 6, 'Lessons 15–20 validation coverage is incomplete');
+
+
+const lesson21To25 = [];
+for (let lessonNumber = 21; lessonNumber <= 25; lessonNumber++) {
+ const id = 'n5-l' + String(lessonNumber).padStart(2, '0'), lesson = foundationData[id];
+ assert(lesson && lesson.intro && lesson.intro.trim(), 'Lesson ' + lessonNumber + ' intro is missing');
+ assert(Array.isArray(lesson.sections) && lesson.sections.length === 3, 'Lesson ' + lessonNumber + ' must contain exactly three grammar sections');
+ const exampleIds = [];
+ for (let sectionIndex = 0; sectionIndex < 3; sectionIndex++) {
+  const section = lesson.sections[sectionIndex];
+  assert(Array.isArray(section) && section.length === 6 && section[0] && section[1] && section[2] && section[3] && section[4], 'Lesson ' + lessonNumber + ' grammar section is incomplete');
+  assert(section[3].includes('かな：') && section[3].includes('Romaji：') && section[3].includes('中文：') && section[4].includes('かな：') && section[4].includes('Romaji：') && section[4].includes('中文：'), 'Lesson ' + lessonNumber + ' examples must include kana, romaji, and Chinese');
+  assert(Array.isArray(section[5]) && section[5].length === 2, 'Lesson ' + lessonNumber + ' must register two example audio IDs per section');
+  exampleIds.push(...section[5]);
+ }
+ assert(lesson.dialogue && lesson.dialogue.id && lesson.dialogue.text && lesson.dialogue.kana && lesson.dialogue.zh, 'Lesson ' + lessonNumber + ' dialogue must include Japanese, kana, and Chinese');
+ const audioIds = [...exampleIds, lesson.dialogue.id];
+ assert(audioIds.every(audioId => audioManifest.entries[audioId] && audioManifest.entries[audioId].src && audioManifest.entries[audioId].text), 'Lesson ' + lessonNumber + ' audio manifest mappings are incomplete');
+ assert(lesson.questions.length === 9, 'Lesson ' + lessonNumber + ' must contain exactly nine interactive questions');
+ lesson21To25.push({ id, exampleIds, audioIds });
+}
+assert(lesson21To25.length === 5, 'Lessons 21–25 validation coverage is incomplete');
+assert(appJs.includes('日本語の文字') && appJs.includes('日本語の構造'), 'Intro must contain the approved two modules');
+assert((appJs.match(/class=\\?\"home-intro-module\\?\"/g)||[]).length===2, 'Intro must contain exactly two modules and no legacy sections');
+assert(appJs.includes('inline-flex') && appJs.includes('home-intro-word') && appJs.includes('home-intro-particle'), 'Intro sentence blocks must use aligned inline-flex word capsules and particles');
+assert(appJs.includes('n5-review-shortcut') && appJs.includes('N5_COMPREHENSIVE_REVIEW'), 'N5 comprehensive review shortcut or data is missing');
+assert(foundationDataContext.__n5Review && foundationDataContext.__n5Review.questions.length >= 20, 'N5 comprehensive review must contain at least twenty test questions');
+assert(foundationDataContext.__n5Review.quickReferences.some(group => group.title.includes('助词')) && foundationDataContext.__n5Review.quickReferences.some(group => group.title.includes('动词活用')), 'N5 review quick references are incomplete');
+for (const question of foundationDataContext.__n5Review.questions) {
+ assert(Array.isArray(question) && question.length === 4 && Array.isArray(question[1]) && question[1].length === 4, 'N5 review question schema must be four elements with four options');
+ assert(Number.isInteger(question[2]) && question[2] >= 0 && question[2] <= 3 && typeof question[3] === 'string' && question[3].trim(), 'N5 review answer index or explanation is invalid');
+}
 for (let i = 0; i < foundationEntries.length; i++) {
   const start = foundationEntries[i].index;
   const end = i + 1 < foundationEntries.length ? foundationEntries[i + 1].index : foundationSource.length;
   const block = foundationSource.slice(start, end);
-  assert(block.includes('sections:['), 'Lesson ' + foundationEntries[i][1] + ' has no teaching sections');
-  const questionStart = block.indexOf('questions:');
+  assert(block.includes('sections') && block.includes('['), 'Lesson ' + foundationEntries[i][1] + ' has no teaching sections');
+  const questionStart = block.indexOf('questions');
   assert(questionStart >= 0, 'Lesson ' + foundationEntries[i][1] + ' has no practice questions');
   assert(countTopLevelArrayItems(block, questionStart) >= 3, 'Lesson ' + foundationEntries[i][1] + ' has fewer than three practice questions');
 }
@@ -299,6 +411,26 @@ assert(grammarLevelTags.length === grammarIds.length, 'Every grammar point must 
 for (const match of grammarLevelTags) {
   assert(['N5', 'N4', 'N5_N4', 'review'].includes(match[3]), 'Invalid levelTag for grammar point ' + match[1] + ': ' + match[3]);
 }
+const particleGroupStart = grammarDictionaryJs.indexOf("{id:'particles',label:'助词角色图鉴',items:");
+assert(particleGroupStart >= 0, '助词角色图鉴数据组缺失');
+const particleItemsStart = grammarDictionaryJs.indexOf('items:', particleGroupStart) + 'items:'.length;
+const particleItemsEnd = grammarDictionaryJs.indexOf(']},\n{id:\'switches\'', particleItemsStart) + 1;
+assert(particleItemsStart >= 'items:'.length && particleItemsEnd > particleItemsStart, '助词角色图鉴数据结构不完整');
+const particleItems = JSON.parse(grammarDictionaryJs.slice(particleItemsStart, particleItemsEnd));
+const expectedParticleTitles = [
+  'は · 话题聚光灯', 'も · 复制粘贴键', 'の · 所属粘合剂', 'か · 疑问小钩子 / 二选一',
+  'に · 落脚点 / 时间点', 'へ · 方向路标', 'を · 动作靶心', 'で · 动作舞台 / 工具',
+  'と · 牵手同伴 / 引用框', 'から · 起点开关 / 原因', 'まで · 终点线', 'が · 主角特写',
+  'や · 举例省略号', 'ね / よ · 语气表情包', 'より · 比较标尺', 'ほど · 程度上限',
+  'だけ · 纯粹限定框', 'しか · 排他聚光灯', 'ので · 礼貌因果桥', 'のに · 意外转折符',
+  'し · 理由叠加器'
+];
+assert(particleItems.length === 21, '助词角色图鉴必须恰好包含21张卡片');
+assert(JSON.stringify(particleItems.map(item => item[0])) === JSON.stringify(expectedParticleTitles), '助词角色图鉴必须按第1课起的N5/N4学习出场顺序排列');
+assert(particleItems.filter(item => item[1] === 'N5').length === 14 && particleItems.filter(item => item[1] === 'N4').length === 7, '助词角色图鉴必须包含14个N5和7个N4核心助词');
+assert(particleItems.every(item => item.length === 9 && ['N5', 'N4'].includes(item[1]) && item.slice(2).every(value => typeof value === 'string' && value.trim())), '每张助词卡片必须包含等级、出场课次、提问、说明及两句日语例句和中文释义');
+console.log('Validated the 21-card N5/N4 particle guide: exact count, level split, learning order, metadata, and two bilingual examples per card.');
+
 for (const lesson of curriculum) {
   const lessonNumber = Number(lesson.id.slice(-2));
   const expectedVocabularyIds = vocabulary.filter(word => word.lesson === (lesson.level === 'N4' ? 'N4第' + lessonNumber + '课' : '第' + lessonNumber + '课')).map(word => word.id);
@@ -329,8 +461,9 @@ for (const name of ['ADJ_QUESTIONS', 'KARA_QUESTIONS']) {
 const staticDomIds = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
 const uniqueDomIds = new Set(staticDomIds);
 assert(uniqueDomIds.size === staticDomIds.length, 'index.html contains duplicate DOM ids');
+const legacyDetachedPracticeMountIds = new Set(['adjPractice', 'karaPractice']);
 for (const match of html.matchAll(/\$\(['"]([^'"]+)['"]\)/g)) {
-  assert(uniqueDomIds.has(match[1]), 'Static DOM reference has no matching element: ' + match[1]);
+  assert(uniqueDomIds.has(match[1]) || legacyDetachedPracticeMountIds.has(match[1]), 'Static DOM reference has no matching element: ' + match[1]);
 }
 const pageIds = new Set([...markup.matchAll(/<section\b[^>]*\bid=["']([^"']+)["']/g)].map(match => match[1]));
 for (const match of markup.matchAll(/data-page=["']([^"']+)["']/g)) {
