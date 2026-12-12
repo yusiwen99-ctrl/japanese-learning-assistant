@@ -733,7 +733,7 @@ let flashcardDeck=[],flashcardIndex=0,flashcardFlipped=false,flashcardFilterKey=
 let flashcardRecognition=null,flashcardRecognitionListening=false,flashcardRecognitionToken=0,flashcardRecognitionAdvanceTimer=null,flashcardSpeechTimeoutTimer=null,flashcardSpeechPassed=false,flashcardSpeechLastTranscript='',flashcardSpeechError='',flashcardAudioContext=null,flashcardSpeechStreak=0,flashcardFeedbackMode='combo',flashcardLastEncouragement='',flashcardEncouragementTimer=null;
 function flashcardSpeechSupported(){return typeof window!=='undefined'&&!!(window.SpeechRecognition||window.webkitSpeechRecognition);}
 function flashcardSpeechButtonMarkup(){return '<svg class="flashcard-speech-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8"/></svg><span>跟读检测</span>';}
-function syncFlashcardSpeechAvailability(){const button=$('flashcardSpeech');if(button)button.hidden=!flashcardSpeechSupported();}
+function syncFlashcardSpeechAvailability(){const button=$('flashcardSpeech'),supported=flashcardSpeechSupported();if(button)button.hidden=!supported;const wrap=button?.closest('.flashcard-speech-wrap');if(wrap)wrap.hidden=!supported;}
 function resetFlashcardSpeechUi(clearFeedback=true){
  const button=$('flashcardSpeech'),status=$('flashcardSpeechStatus');
  flashcardRecognitionListening=false;flashcardSpeechPassed=false;
