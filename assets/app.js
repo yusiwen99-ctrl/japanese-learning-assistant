@@ -738,7 +738,7 @@ function resetFlashcardSpeechUi(clearFeedback=true){
  const button=$('flashcardSpeech'),status=$('flashcardSpeechStatus');
  flashcardRecognitionListening=false;flashcardSpeechPassed=false;
  if(button){button.disabled=false;button.classList.remove('is-listening','is-passed');button.innerHTML=flashcardSpeechButtonMarkup();}
- if(status&&clearFeedback){status.textContent='';status.classList.remove('is-success','is-error');}
+ if(status&&clearFeedback){status.textContent='';status.classList.remove('is-success','is-error');}const bubble=$('flashcardEncouragementBubble');if(bubble)bubble.hidden=true;
 }
 function clearFlashcardSpeechTimeout(){if(flashcardSpeechTimeoutTimer!==null){window.clearTimeout(flashcardSpeechTimeoutTimer);flashcardSpeechTimeoutTimer=null;}}
 function cancelFlashcardSpeechCheck(clearFeedback=true){
@@ -752,8 +752,20 @@ function cancelFlashcardSpeechCheck(clearFeedback=true){
  flashcardSpeechLastTranscript='';flashcardSpeechError='';
  resetFlashcardSpeechUi(clearFeedback);
 }
+function unlockFlashcardSpeechFromGesture(){
+ if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined')return;
+ try{
+  const synthesis=window.speechSynthesis;
+  synthesis.cancel();
+  const warmup=new SpeechSynthesisUtterance('');
+  warmup.lang='ja-JP';warmup.volume=0;
+  synthesis.speak(warmup);
+  synthesis.cancel();
+ }catch(error){}
+}
 function setFlashcardFeedbackMode(mode){
- if(!['combo','every','tone'].includes(mode))return;
+ if(!['combo','every'].includes(mode))return;
+ unlockFlashcardSpeechFromGesture();
  flashcardFeedbackMode=mode;
  document.querySelectorAll('[data-flashcard-feedback]').forEach(button=>{
   const selected=button.dataset.flashcardFeedback===mode;
@@ -809,23 +821,31 @@ function chooseFlashcardJapaneseVoice(){
  const preferred=japanese.find(voice=>/kyoko|o-ren|oren|google.*日本語|japanese.*female|female/i.test(voice.name||''));
  return preferred||japanese[0]||null;
 }
-function speakFlashcardEncouragement(){
+function chooseFlashcardEncouragementPhrase(){
+ const phrases=['おぉ〜！すごいゾ！','さすがだゾ〜！','バッチリだゾ！','ほほ〜い！完璧だゾ！','やるじゃん〜！','その調子だゾ！'];
+ let phrase=phrases[Math.floor(Math.random()*phrases.length)];
+ if(phrase===flashcardLastEncouragement){const choices=phrases.filter(item=>item!==phrase);phrase=choices[Math.floor(Math.random()*choices.length)];}
+ flashcardLastEncouragement=phrase;
+ return phrase;
+}
+function speakFlashcardEncouragement(phrase){
  return new Promise(resolve=>{
   if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined'){resolve();return;}
   let settled=false;
   const finish=()=>{if(settled)return;settled=true;if(flashcardEncouragementTimer!==null){window.clearTimeout(flashcardEncouragementTimer);flashcardEncouragementTimer=null;}resolve();};
-  const phrases=['やったね！','すごいすごい！','バッチリだよ！','その調子♪','さすがだね！','完璧っ！'];
-  let phrase=phrases[Math.floor(Math.random()*phrases.length)];
-  if(phrase===flashcardLastEncouragement){const choices=phrases.filter(item=>item!==phrase);phrase=choices[Math.floor(Math.random()*choices.length)];}
-  flashcardLastEncouragement=phrase;
   try{
-   window.speechSynthesis.cancel();
-   const utterance=new SpeechSynthesisUtterance(phrase);
-   utterance.lang='ja-JP';utterance.pitch=1.18;utterance.rate=1.05;
-   const voice=chooseFlashcardJapaneseVoice();if(voice)utterance.voice=voice;
-   utterance.onend=finish;utterance.onerror=finish;
-   flashcardEncouragementTimer=window.setTimeout(()=>{try{window.speechSynthesis.cancel();}catch(error){}finish();},1400);
-   window.speechSynthesis.speak(utterance);
+   flashcardEncouragementTimer=window.setTimeout(()=>{
+    try{
+     const synthesis=window.speechSynthesis;
+     synthesis.cancel();
+     const utterance=new SpeechSynthesisUtterance(phrase);
+     utterance.lang='ja-JP';utterance.pitch=1.26;utterance.rate=1.08;utterance.volume=1;
+     const voice=chooseFlashcardJapaneseVoice();if(voice)utterance.voice=voice;
+     utterance.onend=finish;utterance.onerror=finish;
+     flashcardEncouragementTimer=window.setTimeout(()=>{try{synthesis.cancel();}catch(error){}finish();},1400);
+     synthesis.speak(utterance);
+    }catch(error){finish();}
+   },160);
   }catch(error){finish();}
  });
 }
@@ -835,18 +855,23 @@ function finishFlashcardSpeechPass(recognition,token,wordId,word){
  try{recognition.stop();}catch(error){}
  if(flashcardRecognition===recognition)flashcardRecognition=null;
  flashcardSpeechStreak++;
- const button=$('flashcardSpeech'),status=$('flashcardSpeechStatus');
+ const button=$('flashcardSpeech'),status=$('flashcardSpeechStatus'),bubble=$('flashcardEncouragementBubble');
  if(button){button.disabled=true;button.classList.remove('is-listening');button.classList.add('is-passed');button.textContent='✓ 已通过';}
  const needsVoice=flashcardFeedbackMode==='every'||(flashcardFeedbackMode==='combo'&&flashcardSpeechStreak%3===0);
+ const phrase=needsVoice?chooseFlashcardEncouragementPhrase():'';
  if(status){status.textContent='✓ '+word.jp+(needsVoice?' · '+flashcardSpeechStreak+' 连击':'');status.classList.remove('is-error');status.classList.add('is-success');}
- if(flashcardFeedbackMode==='tone'||(flashcardFeedbackMode==='combo'&&!needsVoice)){try{playFlashcardPassTone();}catch(error){}}
+ if(bubble){bubble.textContent=phrase;bubble.hidden=!needsVoice;}
+ if(flashcardFeedbackMode==='combo'&&!needsVoice){try{playFlashcardPassTone();}catch(error){}}
  const advance=()=>{
   if(token!==flashcardRecognitionToken||flashcardDeck[flashcardIndex]?.id!==wordId)return;
-  flashcardRecognitionAdvanceTimer=null;nextFlashcard();
+  if(flashcardRecognitionAdvanceTimer!==null){window.clearTimeout(flashcardRecognitionAdvanceTimer);flashcardRecognitionAdvanceTimer=null;}
+  nextFlashcard();
  };
  if(needsVoice){
-  try{void speakFlashcardEncouragement().then(advance);}catch(error){flashcardRecognitionAdvanceTimer=window.setTimeout(advance,0);}
-  flashcardRecognitionAdvanceTimer=window.setTimeout(advance,1450);
+  try{
+   void speakFlashcardEncouragement(phrase).then(advance);
+   flashcardRecognitionAdvanceTimer=window.setTimeout(advance,1560);
+  }catch(error){flashcardRecognitionAdvanceTimer=window.setTimeout(advance,0);}
  }else{
   flashcardRecognitionAdvanceTimer=window.setTimeout(advance,700);
  }
@@ -864,11 +889,12 @@ function finishFlashcardSpeechFailure(token){
  if(flashcardRecognition)flashcardRecognition=null;
 }
 function startFlashcardSpeechCheck(){
- // iOS Safari requires AudioContext creation/resume directly in the trusted click handler.
- unlockFlashcardAudioFromGesture();
  const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition,w=flashcardDeck[flashcardIndex];
  if(!Recognition||!w||flashcardRecognitionListening||flashcardSpeechPassed)return;
  cancelFlashcardSpeechCheck(true);
+ // Keep both audio unlocks in the trusted, synchronous click event on iOS Safari.
+ unlockFlashcardAudioFromGesture();
+ unlockFlashcardSpeechFromGesture();
  const token=flashcardRecognitionToken,wordId=w.id,recognition=new Recognition();
  flashcardRecognition=recognition;recognition.lang='ja-JP';recognition.interimResults=true;recognition.continuous=false;recognition.maxAlternatives=3;
  const button=$('flashcardSpeech'),status=$('flashcardSpeechStatus');
