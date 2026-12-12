@@ -287,6 +287,31 @@ assert(countTopLevelArrayItems(lesson10Source,lesson10Source.indexOf('sections:'
 assert(countTopLevelArrayItems(lesson10Source,lesson10Source.indexOf('questions:'))===15,'Lesson 10 must retain exactly fifteen interactive questions');
 const lesson10AudioIds=['example_n5_l10_01','example_n5_l10_02','example_n5_l10_03','example_n5_l10_04','example_n5_l10_05','example_n5_l10_06','example_n5_l10_07'];
 assert(lesson10AudioIds.every(id=>audioManifest.entries[id]&&audioManifest.entries[id].src),'Lesson 10 seven core examples must all map to existing audio manifest entries');
+
+const lesson11To14 = [];
+for (let lessonNumber = 11; lessonNumber <= 14; lessonNumber++) {
+  const id = 'n5-l' + String(lessonNumber).padStart(2, '0');
+  const nextId = 'n5-l' + String(lessonNumber + 1).padStart(2, '0');
+  const start = foundationSource.indexOf("'" + id + "':{");
+  const end = foundationSource.indexOf("\\n'" + nextId + "':{", start);
+  assert(start >= 0 && end > start, 'Lesson ' + lessonNumber + ' content block is missing or malformed');
+  const block = foundationSource.slice(start, end);
+  assert(countTopLevelArrayItems(block, block.indexOf('sections:')) === 3, 'Lesson ' + lessonNumber + ' must contain exactly three teacher grammar sections');
+  const questionCount = countTopLevelArrayItems(block, block.indexOf('questions:'));
+  assert(questionCount >= 8 && questionCount <= 10, 'Lesson ' + lessonNumber + ' must contain eight to ten interactive questions');
+  assert(block.includes('dialogue:') && block.includes('kana:') && block.includes('text:') && block.includes('zh:'), 'Lesson ' + lessonNumber + ' dialogue must include Japanese, kana reading, and Chinese translation');
+  const audioIds = [];
+  for (let i = 1; i <= 6; i++) audioIds.push('example_n5_l' + String(lessonNumber).padStart(2, '0') + '_' + String(i).padStart(2, '0'));
+  audioIds.push('dialogue_n5_l' + String(lessonNumber).padStart(2, '0') + '_01');
+  assert(audioIds.every(audioId => audioManifest.entries[audioId] && audioManifest.entries[audioId].src && audioManifest.entries[audioId].text), 'Lesson ' + lessonNumber + ' examples and dialogue must map to audio manifest transcription and src');
+  lesson11To14.push({ id, block, questionCount, audioIds });
+}
+assert(html.includes("d.dialogue.kana||d.dialogue.reading"), 'Foundation dialogue renderer must display kana/reading when available');
+for (const lesson of curriculum.filter(item => /^n5-l1[1-4]$/.test(item.id))) {
+  assert(lesson.topics && lesson.topics.length >= 3, 'Curriculum topics are incomplete for ' + lesson.id);
+}
+assert(lesson11To14.length === 4, 'Lessons 11–14 validation coverage is incomplete');
+
 const lesson25Start=foundationSource.indexOf("'n5-l25':{title:");
 const lesson25End=foundationSource.indexOf("\n'n4-l01':{",lesson25Start);
 assert(lesson25Start>=0&&lesson25End>lesson25Start,'Lesson 25 review bank is missing or malformed');
