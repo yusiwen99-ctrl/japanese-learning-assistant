@@ -56,7 +56,7 @@ async function visitSection(page, name) {
   if (['home', 'courses', 'kana', 'progress'].includes(name)) {
     await page.locator(`.tabs button[data-page="${name}"]`).click();
   } else {
-    await page.locator('.tabs button[data-page="home"]').click();
+    await page.locator('.tabs button[data-page="home"]').tap();
     if (name === 'industry') await page.locator('#home .home-industry-card').click();
     else if (name === 'backup') { await page.locator('.tabs button[data-page="progress"]').click(); await page.locator('.data-center-card').click(); }
     else if (name === 'review') { await page.locator('.tabs button[data-page="progress"]').click(); await page.locator('#progress [data-action="review"]').click(); }
@@ -89,7 +89,7 @@ async function visitPracticeSection(page, name) {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const address = server.address();
   const browser = await chromium.launch({ headless: true });
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
   const pageErrors = [];
   const stylesheetResponses = [];
   page.on('response', response => {
@@ -174,11 +174,27 @@ async function visitPracticeSection(page, name) {
       && !initialModalState.centerHitIsModal,
       'Initial modal must be fully hidden and non-interactive: ' + JSON.stringify(initialModalState));
     await page.waitForFunction(() => typeof window.go === 'function');
-    await page.locator('.tabs button[data-page="courses"]').click();
+    await page.locator('.tabs button[data-page="courses"]').tap();
     await page.locator('#courses').waitFor({ state: 'visible' });
     assert(await page.locator('#modal').isHidden(), 'Initial bottom-navigation click was intercepted by the modal overlay');
     await page.locator('.tabs button[data-page="home"]').click();
     await page.locator('#home').waitFor({ state: 'visible' });
+
+    // Corrupt legacy storage must be skipped safely and must not open a blocking modal.
+    const legacyContext = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
+    await legacyContext.addInitScript(() => localStorage.setItem('jpStudyApp_v1', '{broken-legacy-json'));
+    const legacyPage = await legacyContext.newPage();
+    await legacyPage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
+    await legacyPage.locator('#home').waitFor({ state: 'visible' });
+    await legacyPage.waitForFunction(() => typeof window.go === 'function');
+    const legacyModal = await legacyPage.locator('#modal').evaluate(node => ({ display: getComputedStyle(node).display, hidden: node.getAttribute('aria-hidden'), inert: node.inert, open: node.classList.contains('is-open') }));
+    assert(legacyModal.display === 'none' && legacyModal.hidden === 'true' && legacyModal.inert && !legacyModal.open,
+      'Corrupt legacy localStorage must not open or expose the modal: ' + JSON.stringify(legacyModal));
+    await legacyPage.locator('.tabs button[data-page="courses"]').tap();
+    await legacyPage.locator('#courses').waitFor({ state: 'visible' });
+    assert(await legacyPage.locator('#modal').isHidden(), 'Corrupt legacy localStorage caused a blocking overlay');
+    await legacyContext.close();
+
     const appCssResponse = stylesheetResponses.find(item => item.url.includes('/assets/app.css'));
     assert(appCssResponse && appCssResponse.status === 200 && appCssResponse.contentType.toLowerCase().includes('text/css'),
       'assets/app.css must return HTTP 200 with text/css: ' + JSON.stringify({ appCssResponse, stylesheetResponses }));
