@@ -839,7 +839,7 @@ function finishFlashcardSpeechPass(recognition,token,wordId,word){
  if(button){button.disabled=true;button.classList.remove('is-listening');button.classList.add('is-passed');button.textContent='✓ 已通过';}
  const needsVoice=flashcardFeedbackMode==='every'||(flashcardFeedbackMode==='combo'&&flashcardSpeechStreak%3===0);
  if(status){status.textContent='✓ '+word.jp+(needsVoice?' · '+flashcardSpeechStreak+' 连击':'');status.classList.remove('is-error');status.classList.add('is-success');}
- if(flashcardFeedbackMode!=='tone'&&!needsVoice){try{playFlashcardPassTone();}catch(error){}}
+ if(flashcardFeedbackMode==='tone'||(flashcardFeedbackMode==='combo'&&!needsVoice)){try{playFlashcardPassTone();}catch(error){}}
  const advance=()=>{
   if(token!==flashcardRecognitionToken||flashcardDeck[flashcardIndex]?.id!==wordId)return;
   flashcardRecognitionAdvanceTimer=null;nextFlashcard();
@@ -877,7 +877,7 @@ function startFlashcardSpeechCheck(){
  if(status){status.textContent='请清晰朗读日语单词';status.classList.remove('is-success','is-error');}
  flashcardSpeechTimeoutTimer=window.setTimeout(()=>{
   if(token!==flashcardRecognitionToken||!flashcardRecognitionListening||flashcardSpeechPassed)return;
-  flashcardRecognitionToken++;clearFlashcardSpeechTimeout();flashcardRecognitionListening=false;
+  flashcardRecognitionToken++;clearFlashcardSpeechTimeout();flashcardRecognitionListening=false;flashcardSpeechStreak=0;
   const active=flashcardRecognition;flashcardRecognition=null;
   if(active){try{active.abort();}catch(error){}}
   const timeoutButton=$('flashcardSpeech'),timeoutStatus=$('flashcardSpeechStatus');
