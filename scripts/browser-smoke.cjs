@@ -173,6 +173,7 @@ async function visitPracticeSection(page, name) {
       && initialModalState.inert
       && !initialModalState.centerHitIsModal,
       'Initial modal must be fully hidden and non-interactive: ' + JSON.stringify(initialModalState));
+    await page.waitForFunction(() => typeof window.go === 'function');
     await page.locator('.tabs button[data-page="courses"]').click();
     await page.locator('#courses').waitFor({ state: 'visible' });
     assert(await page.locator('#modal').isHidden(), 'Initial bottom-navigation click was intercepted by the modal overlay');
