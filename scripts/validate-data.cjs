@@ -1398,6 +1398,7 @@ for(const [module,resumeFn,page,renderFn] of resumeCases){
  const ctx={
   state:{activePractice:{module,index:1,score:1,answered:true,selected:0,questions:[{question:'q1',choices:['a','b'],answer:0},{question:'q2',choices:['a','b'],answer:0}],order:[1,0],sessionId:'session-fixture'}},
   LISTENING_QUESTIONS:[{choices:['a','b']},{choices:['a','b']}],
+  listenOrder:[0,1],listenShuffle:false,resetListeningOrder(){this.listenOrder=this.LISTENING_QUESTIONS.map((_,index)=>index);},
   INDUSTRY_LISTENING:[{choices:['a','b']},{choices:['a','b']}],
   INDUSTRY_ROLEPLAY:[{choices:['a','b']},{choices:['a','b']}],
   INDUSTRY_SAFETY_QUESTIONS:[{c:['a','b']},{c:['a','b']}],
