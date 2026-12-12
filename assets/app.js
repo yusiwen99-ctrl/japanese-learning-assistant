@@ -764,7 +764,6 @@ function unlockFlashcardSpeechFromGesture(){
 }
 function setFlashcardFeedbackMode(mode){
  if(!['combo','every'].includes(mode))return;
- unlockFlashcardSpeechFromGesture();
  flashcardFeedbackMode=mode;
  document.querySelectorAll('[data-flashcard-feedback]').forEach(button=>{
   const selected=button.dataset.flashcardFeedback===mode;
@@ -830,6 +829,7 @@ function chooseFlashcardEncouragementPhrase(){
 function speakFlashcardEncouragement(phrase){
  return new Promise(resolve=>{
   if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined'){resolve();return;}
+  flashcardEncouragementPlaying=true;
   let settled=false;
   const finish=()=>{if(settled)return;settled=true;flashcardEncouragementPlaying=false;if(flashcardEncouragementTimer!==null){window.clearTimeout(flashcardEncouragementTimer);flashcardEncouragementTimer=null;}resolve();};
   try{
