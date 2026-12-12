@@ -881,6 +881,12 @@ async function visitPracticeSection(page, name) {
       'New N5/N4 breakdown was not retained in course progress');
     await page.locator('.tabs button[data-page="courses"]').click();
     await visitSection(page, 'listening');
+    const shuffleControl = page.locator('#listenShuffleToggle');
+    assert(await shuffleControl.textContent() === '随机打乱' && await shuffleControl.getAttribute('aria-pressed') === 'false', 'Listening must start in original question order');
+    await shuffleControl.click();
+    assert(await shuffleControl.textContent() === '恢复顺序' && await shuffleControl.getAttribute('aria-pressed') === 'true', 'Listening shuffle toggle did not activate');
+    await shuffleControl.click();
+    assert(await shuffleControl.textContent() === '随机打乱' && await shuffleControl.getAttribute('aria-pressed') === 'false', 'Listening shuffle toggle did not restore original order');
     await page.locator('#listenArea button', { hasText: '开始听力练习' }).click();
     assert(await page.locator('#listenArea button').count() >= 2, 'Listening exercise did not render its answer choices');
     const listeningCheckpointBeforeReload = await page.evaluate(() => JSON.parse(localStorage.getItem('jpStudyApp_v1'))?.activePractice || null);
