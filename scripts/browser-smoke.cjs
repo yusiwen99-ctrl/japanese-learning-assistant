@@ -877,8 +877,9 @@ async function visitPracticeSection(page, name) {
     const courseProgressText = await page.locator('#courseProgress').innerText();
     assert(courseProgressText.includes('4/5 题（80%）'),
       'Legacy course result without levelBreakdown was not displayed');
-    assert(courseProgressText.includes('N5 7/7题（100%）') && courseProgressText.includes('N4 0/3题（0%）'),
-      'New N5/N4 breakdown was not retained in course progress');
+    const expectedCourseBreakdown = Object.entries(lesson25Result.levelBreakdown || {}).map(([level, item]) => level + ' ' + item.correct + '/' + item.total + '题（' + item.percentage + '%）').join('；');
+    assert(expectedCourseBreakdown && courseProgressText.includes(expectedCourseBreakdown),
+      'New N5/N4 breakdown was not retained in course progress: ' + expectedCourseBreakdown);
     await page.locator('.tabs button[data-page="courses"]').click();
     await visitSection(page, 'listening');
     const shuffleControl = page.locator('#listenShuffleToggle');
