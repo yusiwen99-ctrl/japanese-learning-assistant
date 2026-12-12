@@ -788,3 +788,46 @@ body {
   visibility: visible !important;
   pointer-events: auto !important;
 }
+
+
+/* iOS PWA audio controls: keep one fixed, composited layer; playback toggles opacity only. */
+#audioSpeedControls,
+#audioSpeedControls:not(.is-visible),
+#audioSpeedControls.is-visible {
+  position: fixed !important;
+  display: flex !important;
+  visibility: visible !important;
+  transform: translate3d(0, 0, 0) !important;
+  -webkit-transform: translate3d(0, 0, 0) !important;
+  will-change: opacity;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .16s ease !important;
+}
+#audioSpeedControls.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Kana button states share identical geometry, border and positioning in every interaction state. */
+#kanaArea .kana-cell,
+#kanaArea .kana-cell:active,
+#kanaArea .kana-cell.is-loading,
+#kanaArea .kana-cell.is-playing,
+#kanaArea .kana-cell:focus,
+#kanaArea .kana-cell:focus-visible {
+  position: relative;
+  inset: auto;
+  box-sizing: border-box;
+  height: 68px;
+  min-height: 68px;
+  max-height: 68px;
+  margin: 0;
+  padding: 7px 3px;
+  border-width: 1px;
+  border-style: solid;
+  transform: none !important;
+  -webkit-transform: none !important;
+  outline: none !important;
+  transition: background-color .12s ease, color .12s ease, box-shadow .12s ease, border-color .12s ease;
+}
