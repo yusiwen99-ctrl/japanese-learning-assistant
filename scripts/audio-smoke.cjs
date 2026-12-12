@@ -217,7 +217,8 @@ async function main() {
 
 
 
-    await page.evaluate(id => window.KotonohaAudio.playEntry(id), samples[2][0]);
+    await visitSection(page, 'vocab');
+    await page.locator('#wordList .word').first().locator('button').click();
     await page.locator('#audioSpeedControls.is-visible').waitFor({ state: 'visible' });
     await page.locator('#audioSpeedControls [data-audio-rate="1"]').click();
     let rate = await page.evaluate(() => window.KotonohaAudio.getRate());
