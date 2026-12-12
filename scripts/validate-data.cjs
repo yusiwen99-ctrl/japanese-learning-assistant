@@ -1135,7 +1135,7 @@ for (const marker of [
   "choice>=q.choices.length)return;industryListenAnswered=true",
   "choice>=q.choices.length)return;listenAnswered=true",
   "recordIndustryWrong('industryListening',industryListenIndex,q,choice,q.choices,q.a)",
-  "recordIndustryWrong('basicListening',listenIndex,q,choice,q.choices,q.a)",
+  "recordIndustryWrong('basicListening',listenOrder[listenIndex]??listenIndex,q,choice,q.choices,q.a)",
   "selected:x.selected,answer:x.answer,why:x.why,source:x",
   "selected:q.c[choice],answer:q.c[q.a],why:q.why,reviewed:false",
   "if(item)item.reviewed=true",
