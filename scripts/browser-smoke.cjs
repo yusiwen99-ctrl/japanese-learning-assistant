@@ -181,19 +181,19 @@ async function visitPracticeSection(page, name) {
     await page.locator('#home').waitFor({ state: 'visible' });
 
     // Corrupt legacy storage must be skipped safely and must not open a blocking modal.
-    const modalRecoveryContext = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
-    await modalRecoveryContext.addInitScript(() => localStorage.setItem('jpStudyApp_v1', '{broken-legacy-json'));
-    const modalRecoveryPage = await modalRecoveryContext.newPage();
-    await modalRecoveryPage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
-    await modalRecoveryPage.locator('#home').waitFor({ state: 'visible' });
-    await modalRecoveryPage.waitForFunction(() => typeof window.go === 'function');
-    const legacyModal = await modalRecoveryPage.locator('#modal').evaluate(node => ({ display: getComputedStyle(node).display, hidden: node.getAttribute('aria-hidden'), inert: node.inert, open: node.classList.contains('is-open') }));
+    const startupCorruptContext = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
+    await startupCorruptContext.addInitScript(() => localStorage.setItem('jpStudyApp_v1', '{broken-legacy-json'));
+    const startupCorruptPage = await startupCorruptContext.newPage();
+    await startupCorruptPage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
+    await startupCorruptPage.locator('#home').waitFor({ state: 'visible' });
+    await startupCorruptPage.waitForFunction(() => typeof window.go === 'function');
+    const legacyModal = await startupCorruptPage.locator('#modal').evaluate(node => ({ display: getComputedStyle(node).display, hidden: node.getAttribute('aria-hidden'), inert: node.inert, open: node.classList.contains('is-open') }));
     assert(legacyModal.display === 'none' && legacyModal.hidden === 'true' && legacyModal.inert && !legacyModal.open,
       'Corrupt legacy localStorage must not open or expose the modal: ' + JSON.stringify(legacyModal));
-    await modalRecoveryPage.locator('.tabs button[data-page="courses"]').tap();
-    await modalRecoveryPage.locator('#courses').waitFor({ state: 'visible' });
-    assert(await modalRecoveryPage.locator('#modal').isHidden(), 'Corrupt legacy localStorage caused a blocking overlay');
-    await modalRecoveryContext.close();
+    await startupCorruptPage.locator('.tabs button[data-page="courses"]').tap();
+    await startupCorruptPage.locator('#courses').waitFor({ state: 'visible' });
+    assert(await startupCorruptPage.locator('#modal').isHidden(), 'Corrupt legacy localStorage caused a blocking overlay');
+    await startupCorruptContext.close();
 
     const appCssResponse = stylesheetResponses.find(item => item.url.includes('/assets/app.css'));
     assert(appCssResponse && appCssResponse.status === 200 && appCssResponse.contentType.toLowerCase().includes('text/css'),
