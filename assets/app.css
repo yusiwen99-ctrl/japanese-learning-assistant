@@ -1059,3 +1059,11 @@ body.is-kana-page .app {
 
 /* Vocabulary detail heading: keep the word, kana and meaning centered when generic art is omitted. */
 #modalContent .vocab-word-detail>h2,#modalContent .vocab-word-detail>p:not(.sub){text-align:center}
+
+
+/* Vocabulary detail modal: text-first header, single full-width action, no speed-pill overlap. */
+#modalContent .vocab-word-detail{display:flex;flex-direction:column;align-items:center;gap:0}
+#modalContent .vocab-word-detail>h2,#modalContent .vocab-word-detail>p:not(.sub){width:100%;text-align:center}
+#modalContent .vocab-word-detail>.detailgrid,#modalContent .vocab-word-detail>.word-example-card{width:100%}
+#modalContent .vocab-word-detail>.btn{display:block;width:100%;margin:16px 0 0;box-sizing:border-box}
+html.modal-open #audioSpeedControls{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
