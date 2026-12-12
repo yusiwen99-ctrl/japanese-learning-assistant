@@ -265,7 +265,7 @@ assert(foundationStart >= 0, 'FOUNDATION_LESSONS is missing');
 const foundationEnd = html.indexOf('\nlet foundationIndex', foundationStart);
 assert(foundationEnd >= 0, 'FOUNDATION_LESSONS block is not closed');
 const foundationSource = html.slice(foundationStart, foundationEnd);
-const foundationEntries = [...foundationSource.matchAll(/['"](n[45]-l\d+)['"]:\{title:/g)];
+const foundationEntries = [...foundationSource.matchAll(/['"](n[45]-l\d+)['"]:\{\s*(?:(?:["']id["']\s*:\s*["']n[45]-l\d+["'])\s*,\s*)?["']?title["']?\s*:/g)];
 const expectedFoundationIds = curriculum.map(item => item.id).sort();
 const actualFoundationIds = foundationEntries.map(match => match[1]).sort();
 assert(JSON.stringify(actualFoundationIds) === JSON.stringify(expectedFoundationIds), 'Foundation lesson content IDs do not cover all unlocked N5/N4 lessons');
@@ -293,7 +293,7 @@ for (let lessonNumber = 11; lessonNumber <= 14; lessonNumber++) {
   const id = 'n5-l' + String(lessonNumber).padStart(2, '0');
   const nextId = 'n5-l' + String(lessonNumber + 1).padStart(2, '0');
   const start = foundationSource.indexOf("'" + id + "':{");
-  const end = foundationSource.indexOf("\\n'" + nextId + "':{", start);
+  const end = foundationSource.indexOf("\n'" + nextId + "':{", start);
   assert(start >= 0 && end > start, 'Lesson ' + lessonNumber + ' content block is missing or malformed');
   const block = foundationSource.slice(start, end);
   assert(countTopLevelArrayItems(block, block.indexOf('sections:')) === 3, 'Lesson ' + lessonNumber + ' must contain exactly three teacher grammar sections');
