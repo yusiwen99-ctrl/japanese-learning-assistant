@@ -3304,6 +3304,202 @@
       "lesson": "短文第三章",
       "category": "短文朗读",
       "speaker": "青山龍星"
+    },
+    "example_n5_l11_01": {
+      "src": "audio/lesson11/example_n5_l11_01.mp3",
+      "text": "今日は十二月十二日です。",
+      "lesson": "第11课",
+      "category": "核心例句",
+      "reading": "今日は十二月十二日です。"
+    },
+    "example_n5_l11_02": {
+      "src": "audio/lesson11/example_n5_l11_02.mp3",
+      "text": "明日は月曜日です。",
+      "lesson": "第11课",
+      "category": "核心例句",
+      "reading": "明日は月曜日です。"
+    },
+    "example_n5_l11_03": {
+      "src": "audio/lesson11/example_n5_l11_03.mp3",
+      "text": "毎朝七時に起きます。",
+      "lesson": "第11课",
+      "category": "核心例句",
+      "reading": "毎朝七時に起きます。"
+    },
+    "example_n5_l11_04": {
+      "src": "audio/lesson11/example_n5_l11_04.mp3",
+      "text": "日曜日に友達に会います。",
+      "lesson": "第11课",
+      "category": "核心例句",
+      "reading": "日曜日に友達に会います。"
+    },
+    "example_n5_l11_05": {
+      "src": "audio/lesson11/example_n5_l11_05.mp3",
+      "text": "会議は何時に始まりますか。",
+      "lesson": "第11课",
+      "category": "核心例句",
+      "reading": "会議は何時に始まりますか。"
+    },
+    "example_n5_l11_06": {
+      "src": "audio/lesson11/example_n5_l11_06.mp3",
+      "text": "午後二時に始まります。",
+      "lesson": "第11课",
+      "category": "核心例句",
+      "reading": "午後二時に始まります。"
+    },
+    "dialogue_n5_l11_01": {
+      "src": "audio/lesson11/dialogue_n5_l11_01.mp3",
+      "text": "来週、いつ会いますか。 土曜日はどうですか。 土曜日は大丈夫です。何時に会いますか。 午前十時に駅で会いましょう。 わかりました。土曜日の十時ですね。",
+      "lesson": "第11课",
+      "category": "场景对话",
+      "reading": "らいしゅう、いつ あいますか。 どようびは どうですか。 どようびは だいじょうぶです。なんじに あいますか。 ごぜん じゅうじに えきで あいましょう。 わかりました。どようびの じゅうじですね。"
+    },
+    "example_n5_l12_01": {
+      "src": "audio/lesson12/example_n5_l12_01.mp3",
+      "text": "私はいつも朝ご飯を食べます。",
+      "lesson": "第12课",
+      "category": "核心例句",
+      "reading": "私はいつも朝ご飯を食べます。"
+    },
+    "example_n5_l12_02": {
+      "src": "audio/lesson12/example_n5_l12_02.mp3",
+      "text": "週末はよく図書館へ行きます。",
+      "lesson": "第12课",
+      "category": "核心例句",
+      "reading": "週末はよく図書館へ行きます。"
+    },
+    "example_n5_l12_03": {
+      "src": "audio/lesson12/example_n5_l12_03.mp3",
+      "text": "私はあまりテレビを見ません。",
+      "lesson": "第12课",
+      "category": "核心例句",
+      "reading": "私はあまりテレビを見ません。"
+    },
+    "example_n5_l12_04": {
+      "src": "audio/lesson12/example_n5_l12_04.mp3",
+      "text": "朝はぜんぜんコーヒーを飲みません。",
+      "lesson": "第12课",
+      "category": "核心例句",
+      "reading": "朝はぜんぜんコーヒーを飲みません。"
+    },
+    "example_n5_l12_05": {
+      "src": "audio/lesson12/example_n5_l12_05.mp3",
+      "text": "一週間に三回、日本語を勉強します。",
+      "lesson": "第12课",
+      "category": "核心例句",
+      "reading": "一週間に三回、日本語を勉強します。"
+    },
+    "example_n5_l12_06": {
+      "src": "audio/lesson12/example_n5_l12_06.mp3",
+      "text": "毎晩寝る前に本を読みます。",
+      "lesson": "第12课",
+      "category": "核心例句",
+      "reading": "毎晩寝る前に本を読みます。"
+    },
+    "dialogue_n5_l12_01": {
+      "src": "audio/lesson12/dialogue_n5_l12_01.mp3",
+      "text": "毎朝、運動しますか。 はい、よく散歩します。 一週間に何回ぐらい歩きますか。 五回ぐらいです。雨の日はあまり歩きません。 健康にいいですね。",
+      "lesson": "第12课",
+      "category": "场景对话",
+      "reading": "まいあさ、うんどうしますか。 はい、よく さんぽします。 いっしゅうかんに なんかいぐらい あるきますか。 ごかいぐらいです。あめのひは あまり あるきません。 けんこうに いいですね。"
+    },
+    "example_n5_l13_01": {
+      "src": "audio/lesson13/example_n5_l13_01.mp3",
+      "text": "机の上に本があります。",
+      "lesson": "第13课",
+      "category": "核心例句",
+      "reading": "机の上に本があります。"
+    },
+    "example_n5_l13_02": {
+      "src": "audio/lesson13/example_n5_l13_02.mp3",
+      "text": "箱の中に猫がいます。",
+      "lesson": "第13课",
+      "category": "核心例句",
+      "reading": "箱の中に猫がいます。"
+    },
+    "example_n5_l13_03": {
+      "src": "audio/lesson13/example_n5_l13_03.mp3",
+      "text": "銀行は郵便局の隣にあります。",
+      "lesson": "第13课",
+      "category": "核心例句",
+      "reading": "銀行は郵便局の隣にあります。"
+    },
+    "example_n5_l13_04": {
+      "src": "audio/lesson13/example_n5_l13_04.mp3",
+      "text": "学校は駅の向かいにあります。",
+      "lesson": "第13课",
+      "category": "核心例句",
+      "reading": "学校は駅の向かいにあります。"
+    },
+    "example_n5_l13_05": {
+      "src": "audio/lesson13/example_n5_l13_05.mp3",
+      "text": "公園に子どもがいます。",
+      "lesson": "第13课",
+      "category": "核心例句",
+      "reading": "公園に子どもがいます。"
+    },
+    "example_n5_l13_06": {
+      "src": "audio/lesson13/example_n5_l13_06.mp3",
+      "text": "図書館で日本語を勉強します。",
+      "lesson": "第13课",
+      "category": "核心例句",
+      "reading": "図書館で日本語を勉強します。"
+    },
+    "dialogue_n5_l13_01": {
+      "src": "audio/lesson13/dialogue_n5_l13_01.mp3",
+      "text": "すみません、銀行はどこですか。 駅の右にあります。 郵便局の近くですか。 はい、郵便局の隣です。 ありがとうございます。",
+      "lesson": "第13课",
+      "category": "场景对话",
+      "reading": "すみません、ぎんこうは どこですか。 えきの みぎに あります。 ゆうびんきょくの ちかくですか。 はい、ゆうびんきょくの となりです。 ありがとうございます。"
+    },
+    "example_n5_l14_01": {
+      "src": "audio/lesson14/example_n5_l14_01.mp3",
+      "text": "電車で会社へ行きます。",
+      "lesson": "第14课",
+      "category": "核心例句",
+      "reading": "電車で会社へ行きます。"
+    },
+    "example_n5_l14_02": {
+      "src": "audio/lesson14/example_n5_l14_02.mp3",
+      "text": "バスで学校に行きます。",
+      "lesson": "第14课",
+      "category": "核心例句",
+      "reading": "バスで学校に行きます。"
+    },
+    "example_n5_l14_03": {
+      "src": "audio/lesson14/example_n5_l14_03.mp3",
+      "text": "家から駅まで歩きます。",
+      "lesson": "第14课",
+      "category": "核心例句",
+      "reading": "家から駅まで歩きます。"
+    },
+    "example_n5_l14_04": {
+      "src": "audio/lesson14/example_n5_l14_04.mp3",
+      "text": "東京から大阪まで新幹線で行きます。",
+      "lesson": "第14课",
+      "category": "核心例句",
+      "reading": "東京から大阪まで新幹線で行きます。"
+    },
+    "example_n5_l14_05": {
+      "src": "audio/lesson14/example_n5_l14_05.mp3",
+      "text": "駅で電車に乗ります。",
+      "lesson": "第14课",
+      "category": "核心例句",
+      "reading": "駅で電車に乗ります。"
+    },
+    "example_n5_l14_06": {
+      "src": "audio/lesson14/example_n5_l14_06.mp3",
+      "text": "次の駅でバスを降ります。",
+      "lesson": "第14课",
+      "category": "核心例句",
+      "reading": "次の駅でバスを降ります。"
+    },
+    "dialogue_n5_l14_01": {
+      "src": "audio/lesson14/dialogue_n5_l14_01.mp3",
+      "text": "学校までどうやって行きますか。 駅からバスで行きます。 どこでバスに乗りますか。 駅の前で乗ります。学校の近くで降ります。 ありがとうございます。",
+      "lesson": "第14课",
+      "category": "场景对话",
+      "reading": "がっこうまで どうやって いきますか。 えきから バスで いきます。 どこで バスに のりますか。 えきの まえで のります。がっこうの ちかくで おります。 ありがとうございます。"
     }
   },
   "textToEntry": {
@@ -3582,7 +3778,7 @@
     "駅はどちらですか。": "example_n5_l04_04",
     "銀行はどこですか。": "example_n5_l04_05",
     "あそこです。": "example_n5_l04_06",
-    "机の上に本があります。": "example_n5_l05_01",
+    "机の上に本があります。": "example_n5_l13_01",
     "部屋にテレビがあります。": "example_n5_l05_02",
     "教室に先生がいます。": "example_n5_l05_03",
     "公園に犬がいます。": "example_n5_l05_04",
@@ -3822,7 +4018,34 @@
     "音楽": "v134",
     "おんがく": "v134",
     "スポーツ": "v135",
-    "昨日は寒かったですから、窓を開けませんでした。": "example_n5_l09_kara_03"
+    "昨日は寒かったですから、窓を開けませんでした。": "example_n5_l09_kara_03",
+    "今日は十二月十二日です。": "example_n5_l11_01",
+    "明日は月曜日です。": "example_n5_l11_02",
+    "毎朝七時に起きます。": "example_n5_l11_03",
+    "日曜日に友達に会います。": "example_n5_l11_04",
+    "会議は何時に始まりますか。": "example_n5_l11_05",
+    "午後二時に始まります。": "example_n5_l11_06",
+    "来週、いつ会いますか。 土曜日はどうですか。 土曜日は大丈夫です。何時に会いますか。 午前十時に駅で会いましょう。 わかりました。土曜日の十時ですね。": "dialogue_n5_l11_01",
+    "私はいつも朝ご飯を食べます。": "example_n5_l12_01",
+    "週末はよく図書館へ行きます。": "example_n5_l12_02",
+    "私はあまりテレビを見ません。": "example_n5_l12_03",
+    "朝はぜんぜんコーヒーを飲みません。": "example_n5_l12_04",
+    "一週間に三回、日本語を勉強します。": "example_n5_l12_05",
+    "毎晩寝る前に本を読みます。": "example_n5_l12_06",
+    "毎朝、運動しますか。 はい、よく散歩します。 一週間に何回ぐらい歩きますか。 五回ぐらいです。雨の日はあまり歩きません。 健康にいいですね。": "dialogue_n5_l12_01",
+    "箱の中に猫がいます。": "example_n5_l13_02",
+    "銀行は郵便局の隣にあります。": "example_n5_l13_03",
+    "学校は駅の向かいにあります。": "example_n5_l13_04",
+    "公園に子どもがいます。": "example_n5_l13_05",
+    "図書館で日本語を勉強します。": "example_n5_l13_06",
+    "すみません、銀行はどこですか。 駅の右にあります。 郵便局の近くですか。 はい、郵便局の隣です。 ありがとうございます。": "dialogue_n5_l13_01",
+    "電車で会社へ行きます。": "example_n5_l14_01",
+    "バスで学校に行きます。": "example_n5_l14_02",
+    "家から駅まで歩きます。": "example_n5_l14_03",
+    "東京から大阪まで新幹線で行きます。": "example_n5_l14_04",
+    "駅で電車に乗ります。": "example_n5_l14_05",
+    "次の駅でバスを降ります。": "example_n5_l14_06",
+    "学校までどうやって行きますか。 駅からバスで行きます。 どこでバスに乗りますか。 駅の前で乗ります。学校の近くで降ります。 ありがとうございます。": "dialogue_n5_l14_01"
   },
   "dictionaryToEntry": {
     "ある": "verb_v060",
