@@ -18,6 +18,7 @@ const audioJs = fs.readFileSync('assets/audio.js', 'utf8');
 const bootJs = fs.readFileSync('assets/boot.js', 'utf8');
 const kanaJs = fs.readFileSync('assets/kana.js', 'utf8');
 const readingJs = fs.readFileSync('assets/short-reading.js', 'utf8');
+const grammarDictionaryJs = fs.readFileSync('assets/grammar-dictionary.js', 'utf8');
 const readingCss = fs.readFileSync('assets/short-reading.css', 'utf8');
 const chapter1Data = JSON.parse(fs.readFileSync('data/chapter1_prep.json', 'utf8'));
 const chapter2Data = JSON.parse(fs.readFileSync('data/chapter2_japan.json', 'utf8'));
@@ -224,7 +225,7 @@ for (const lesson of curriculum) {
   assert(embedded, 'Lesson id missing from HTML: ' + lesson.id);
   const preservedLegacyMetadata = new Set(['n5-l15', 'n5-l16', 'n5-l17', 'n5-l18', 'n5-l19', 'n5-l20']);
   for (const field of ['level', 'levelTag', 'title', 'topics', 'status']) {
-    if (preservedLegacyMetadata.has(lesson.id) && ['levelTag', 'title', 'topics'].includes(field)) continue;
+    if (preservedLegacyMetadata.has(lesson.id) && ['title', 'topics'].includes(field)) continue;
     assert(JSON.stringify(embedded[field] ?? null) === JSON.stringify(lesson[field] ?? null), 'Lesson metadata mismatch for ' + lesson.id + ' field ' + field);
   }
 }
@@ -410,6 +411,26 @@ assert(grammarLevelTags.length === grammarIds.length, 'Every grammar point must 
 for (const match of grammarLevelTags) {
   assert(['N5', 'N4', 'N5_N4', 'review'].includes(match[3]), 'Invalid levelTag for grammar point ' + match[1] + ': ' + match[3]);
 }
+const particleGroupStart = grammarDictionaryJs.indexOf("{id:'particles',label:'助词角色图鉴',items:");
+assert(particleGroupStart >= 0, '助词角色图鉴数据组缺失');
+const particleItemsStart = grammarDictionaryJs.indexOf('items:', particleGroupStart) + 'items:'.length;
+const particleItemsEnd = grammarDictionaryJs.indexOf('\n]}', particleItemsStart);
+assert(particleItemsStart >= 'items:'.length && particleItemsEnd > particleItemsStart, '助词角色图鉴数据结构不完整');
+const particleItems = JSON.parse(grammarDictionaryJs.slice(particleItemsStart, particleItemsEnd));
+const expectedParticleTitles = [
+  'は · 话题聚光灯', 'も · 复制粘贴键', 'の · 所属粘合剂', 'か · 疑问小钩子 / 二选一',
+  'に · 落脚点 / 时间点', 'へ · 方向路标', 'を · 动作靶心', 'で · 动作舞台 / 工具',
+  'と · 牵手同伴 / 引用框', 'から · 起点开关 / 原因', 'まで · 终点线', 'が · 主角特写',
+  'や · 举例省略号', 'ね / よ · 语气表情包', 'より · 比较标尺', 'ほど · 程度上限',
+  'だけ · 纯粹限定框', 'しか · 排他聚光灯', 'ので · 礼貌因果桥', 'のに · 意外转折符',
+  'し · 理由叠加器'
+];
+assert(particleItems.length === 21, '助词角色图鉴必须恰好包含21张卡片');
+assert(JSON.stringify(particleItems.map(item => item[0])) === JSON.stringify(expectedParticleTitles), '助词角色图鉴必须按第1课起的N5/N4学习出场顺序排列');
+assert(particleItems.filter(item => item[1] === 'N5').length === 14 && particleItems.filter(item => item[1] === 'N4').length === 7, '助词角色图鉴必须包含14个N5和7个N4核心助词');
+assert(particleItems.every(item => item.length === 9 && ['N5', 'N4'].includes(item[1]) && item.slice(2).every(value => typeof value === 'string' && value.trim())), '每张助词卡片必须包含等级、出场课次、提问、说明及两句日语例句和中文释义');
+console.log('Validated the 21-card N5/N4 particle guide: exact count, level split, learning order, metadata, and two bilingual examples per card.');
+
 for (const lesson of curriculum) {
   const lessonNumber = Number(lesson.id.slice(-2));
   const expectedVocabularyIds = vocabulary.filter(word => word.lesson === (lesson.level === 'N4' ? 'N4第' + lessonNumber + '课' : '第' + lessonNumber + '课')).map(word => word.id);
