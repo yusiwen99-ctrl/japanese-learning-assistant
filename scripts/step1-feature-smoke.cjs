@@ -23,6 +23,7 @@ function assert(ok,message){if(!ok)throw new Error(message);}
  await page.locator('#home .home-brand-card button').click();
  assert(await page.locator('.home-category-option[data-category-page="grammar"]').count()===0,'Grammar dictionary must not be duplicated in the homepage introduction menu');
  await page.locator('#modal button', {hasText:'关闭'}).click();
+ await page.locator('#modal').waitFor({state:'hidden'});
  await page.locator('.tabs button[data-page="practice"]').click();
  await page.locator('#listening .practice-switcher button[data-practice-page="grammar"]').click();
  await page.locator('#openGrammarDictionary').click();
