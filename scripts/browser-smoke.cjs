@@ -355,8 +355,8 @@ async function visitPracticeSection(page, name) {
     assert(await page.locator('#modalContent .home-intro-script').count() === 3, 'Intro must compare hiragana, katakana, and kanji');
     assert(await page.locator('#modalContent .home-intro-word').count() === 9 && await page.locator('#modalContent .home-intro-particle').count() === 7, 'Intro sentence word capsules and independent particles are incomplete');
     assert(await page.locator('#modalContent .home-intro-word .tag').count() === 9, 'Every sentence word capsule must have a centered Chinese component label');
-    const introFlex = await page.locator('#modalContent .home-intro-word').first().evaluate(node => getComputedStyle(node).display);
-    assert(introFlex === 'inline-flex', 'Intro word capsules must use inline-flex vertical alignment');
+    const introFlex = await page.locator('#modalContent .home-intro-word').first().evaluate(node => ({ inlineDisplay: node.style.display, flexDirection: getComputedStyle(node).flexDirection }));
+    assert(introFlex.inlineDisplay === 'inline-flex' && introFlex.flexDirection === 'column', 'Intro word capsules must use inline-flex vertical alignment');
     const introText = await page.locator('#modalContent').innerText();
     assert(introText.includes('ありがとう') && introText.includes('コーヒー') && introText.includes('私・日本・食べる') && !introText.includes('零基础日语入门全景地图'), 'Intro character examples or legacy text are incorrect');
     await page.locator('#modal button', {hasText:'关闭'}).click();
