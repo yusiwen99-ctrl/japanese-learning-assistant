@@ -4,7 +4,9 @@
  function syncKanaPageState(){
   const page=document.getElementById('kana');
   if(!page||!document.body)return;
-  document.body.classList.toggle('is-kana-page',!page.classList.contains('hide'));
+  const isKanaPage=!page.classList.contains('hide');
+  document.body.classList.toggle('is-kana-page',isKanaPage);
+  document.documentElement.classList.toggle('is-kana-page',isKanaPage);
   if(!kanaPageObserver&&typeof global.MutationObserver==='function'){
    kanaPageObserver=new global.MutationObserver(syncKanaPageState);
    kanaPageObserver.observe(page,{attributes:true,attributeFilter:['class']});
