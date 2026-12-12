@@ -1067,3 +1067,44 @@ body.is-kana-page .app {
 #modalContent .vocab-word-detail>.detailgrid,#modalContent .vocab-word-detail>.word-example-card{width:100%}
 #modalContent .vocab-word-detail>.btn{display:block;width:100%;margin:16px 0 0;box-sizing:border-box}
 html.modal-open #audioSpeedControls{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+
+/* Batch 1 — vocabulary taxonomy, listening shuffle and mobile readability */
+.vocab-category-tabs{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;padding:3px 1px 10px;margin:12px 0 7px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.vocab-category-tabs::-webkit-scrollbar{display:none}
+.vocab-category-chip{flex:0 0 auto;max-width:245px;min-height:38px;padding:8px 12px;border:1px solid #E1DED5;border-radius:999px;background:#FFFEFB;color:#687267;font-size:12px;line-height:1.25;white-space:nowrap}
+.vocab-category-chip.is-active{background:#E8EDE6;border-color:#BFCFBA;color:#435B49;font-weight:750}
+.vocab-status-tabs{display:flex;gap:7px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none}
+.vocab-status-tabs button{flex:0 0 auto;padding:7px 12px;border:1px solid #E1DED5;border-radius:999px;background:#FFFEFB;color:#687267;font-size:12px;white-space:nowrap}
+.vocab-status-tabs button.is-active{background:#F3E9DF;border-color:#D9BBA8;color:#8B5845;font-weight:700}
+#filter[hidden]{display:none!important}
+.vocab-load-more{display:block;width:100%;margin:12px 0 4px;min-height:42px;border-radius:999px}
+.listening-control-row{align-items:center;gap:8px}
+.listening-shuffle-toggle{min-height:34px;padding:7px 12px;border-radius:999px;font-size:12px;white-space:nowrap}
+.listening-shuffle-toggle.is-active{background:#E8EDE6;border-color:#BFCFBA;color:#435B49;font-weight:700}
+body{font-size:16px;line-height:1.65}
+.page p,.page .meaning,.page .notice,.page .detail,.page .lesson p,.grammar-logic-body p{font-size:15px;line-height:1.7}
+.page .sub{font-size:15px;line-height:1.7}
+#wordList .word .vocab-word-copy .jp{font-size:19px;line-height:1.45}
+#wordList .word .vocab-word-copy .meaning{font-size:15px;line-height:1.65}
+#flashcardJapanese{font-size:34px;line-height:1.35}
+#flashcardMeaning{font-size:17px;line-height:1.65}
+.page .jp,.page .shadow-japanese{font-size:18px;line-height:1.6}
+ruby rt{font-size:12px;line-height:1.2}
+.reading-japanese p,.reading-char-line{font-size:18px;line-height:1.8}
+.reading-kana p{font-size:16px;line-height:1.8}
+.reading-chinese p,.reading-romaji p{font-size:15px;line-height:1.7}
+#modalContent .detail>h2{font-size:28px;line-height:1.4}
+#modalContent .detail>p{font-size:16px;line-height:1.7}
+#modalContent .detailgrid small{font-size:12px}
+#modalContent .detailgrid{font-size:15px;line-height:1.6}
+.tabs button,.vocab-category-chip,.vocab-status-tabs button,.listening-shuffle-toggle,.pill,.stat small{font-size:12px}
+@media(max-width:560px){
+ .page p,.page .meaning,.page .notice,.page .detail,.page .lesson p{font-size:15px;line-height:1.7}
+ #wordList .word .vocab-word-copy .jp{font-size:19px}
+ #flashcardJapanese{font-size:34px}
+ .reading-japanese p,.reading-char-line{font-size:18px;line-height:1.8}
+ ruby rt{font-size:12px}
+ .vocab-category-chip{max-width:225px;padding:8px 11px}
+ .listening-control-row{min-width:0;flex-wrap:nowrap}
+ .listening-control-row .pill{font-size:12px}
+}
