@@ -82,7 +82,7 @@
     if (word.jp === '本' && word.pos === '名词') return 'book';
     const text = [word.jp, word.kana, word.zh].filter(Boolean).join(' ');
     for (const [theme, keys] of rules) if (keys.some(key => text.includes(key))) return theme;
-    if (word.pos === '动词') return 'exercise';
+    if (word.pos === '动词' || word.pos === 'verb') return 'exercise';
     if (word.pos === 'い形容词' || word.pos === 'な形容词') return 'sparkle';
     if (word.pos === '副词' || word.pos === '接续词' || word.pos === '连体词') return 'speech';
     if (word.pos === '疑问词' || word.pos === '表达/指示词') return 'location';
