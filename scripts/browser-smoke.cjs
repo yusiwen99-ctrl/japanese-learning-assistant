@@ -951,11 +951,10 @@ async function visitPracticeSection(page, name) {
     await page.locator('.tabs button[data-page="progress"]').click();
     await page.locator('#courseProgress').waitFor({ state: 'visible' });
 
-    // Complete a real random 25-question mock exam, alternating correct and incorrect answers.
-    await page.locator('.tabs button[data-page="progress"]').click();
-    await page.locator('#courseProgress').waitFor({ state: 'visible' });
+    // Complete a real random 25-question mock exam through Practice (not the removed My Page duplicate).
+    await visitSection(page, 'exam');
     page.once('dialog', dialog => dialog.accept());
-    await page.locator('#progress button', { hasText: '随机抽题 25 题模拟考' }).click();
+    await page.locator('#exam button', { hasText: '随机抽题 25 题模拟考' }).click();
     await page.locator('#exam').waitFor({ state: 'visible' });
     const chooseAndAnswer = async question => {
       await page.locator('#examChoices button').first().waitFor({ state: 'visible' });
