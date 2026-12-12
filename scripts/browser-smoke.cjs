@@ -335,16 +335,15 @@ async function visitPracticeSection(page, name) {
     await page.locator('#modal').waitFor({ state: 'visible' });
     assert(await page.locator('#modalTitle').isHidden(), 'Category menu must not show the redundant 学習メニュー title');
     assert(await page.locator('#modal .modal-sheet>.row button').count() === 1 && await page.locator('#modal .modal-sheet>.row button').innerText() === '关闭', 'Category modal header must contain only the close control');
-    assert(await page.locator('#modal .home-category-option').count() === 3, 'World drawer must contain intro, short-reading, and grammar entries');
-    assert(await page.locator('#modal .home-category-option .menu-icon svg').count() === 3, 'All World drawer entries must use their custom SVG icons');
+    assert(await page.locator('#modal .home-category-option').count() === 2, 'World drawer must contain only intro and short-reading entries');
+    assert(await page.locator('#modal .home-category-option .menu-icon svg').count() === 2, 'All World drawer entries must use their custom SVG icons');
     const menuOrder = await page.locator('#modal .home-category-option').evaluateAll(nodes => nodes.map(node => node.dataset.categoryPage));
-    assert(JSON.stringify(menuOrder) === JSON.stringify(['about','shortReading','grammar']), 'World drawer must permanently order intro first and short reading second: ' + JSON.stringify(menuOrder));
+    assert(JSON.stringify(menuOrder) === JSON.stringify(['about','shortReading']) && await page.locator('#modal .home-category-option[data-category-page="grammar"]').count()===0, 'World drawer must contain only intro and short-reading; grammar belongs in Practice: ' + JSON.stringify(menuOrder));
     const menuText = await page.locator('#modal .home-category-menu').innerText();
     assert(!['基礎学習','復習','食品製造業','マイページ'].some(label => menuText.includes(label)), 'The four redundant drawer destinations must be removed');
     assert((await page.locator('#modal .home-category-option[data-category-page="shortReading"] span:last-child').innerText()) === '分主题日语短文与跟读训练',
       'Short-reading menu subtitle must use the updated description');
     assert(await page.locator('#modal .home-category-option[data-category-page="shortReading"] svg[aria-label="東京タワー"]').count() === 1, 'Short-reading entry must use its terracotta Tokyo Tower icon');
-    assert(await page.locator('#modal .home-category-option[data-category-page="grammar"] svg[aria-label="文法辞典"]').count() === 1, 'Grammar dictionary entry must use its sage dictionary icon');
     assert(await page.locator('#modal .home-category-option[data-category-page="about"] svg[aria-label="新芽"]').count() === 1, 'Japanese intro entry must use the sage sprout SVG');
     assert(await page.locator('#modal .menu-modal, #modal.menu-modal').count() === 1, 'Category modal must use the clean header style');
     await page.locator('#modal .home-category-option[data-category-page="about"]').click();
