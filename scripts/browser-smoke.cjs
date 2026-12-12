@@ -527,12 +527,12 @@ async function visitPracticeSection(page, name) {
     const firstKana = page.locator('#kanaArea .kana-cell').first();
     await firstKana.scrollIntoViewIfNeeded();
     await page.waitForTimeout(80);
-    const beforeKanaTap = await page.evaluate(() => ({scrollY:window.scrollY,documentHeight:document.documentElement.scrollHeight,appHeight:document.querySelector('.app').getBoundingClientRect().height,clientWidth:document.documentElement.clientWidth}));
+    const beforeKanaTap = await firstKana.evaluate(node => {const rect=node.getBoundingClientRect(),grid=node.closest('.kana-grid').getBoundingClientRect();return {scrollY:window.scrollY,cardTop:rect.top,cardOffsetTop:rect.top-grid.top,documentHeight:document.documentElement.scrollHeight,appHeight:document.querySelector('.app').getBoundingClientRect().height,clientWidth:document.documentElement.clientWidth};});
     await firstKana.click();
     await page.waitForFunction(() => ['playing','ended','error'].includes(window.KotonohaAudio.getDiagnostics().lastPlaybackEvent));
     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-    const afterKanaTap = await firstKana.evaluate(node => {const rect=node.getBoundingClientRect(),grid=node.closest('.kana-grid').getBoundingClientRect();return {width:rect.width,height:rect.height,gridWidth:grid.width,gridHeight:grid.height,scrollY:window.scrollY,documentHeight:document.documentElement.scrollHeight,appHeight:document.querySelector('.app').getBoundingClientRect().height,clientWidth:document.documentElement.clientWidth,focused:document.activeElement===node};});
-    assert(Math.abs(beforeKanaTap.scrollY-afterKanaTap.scrollY)<0.5 && Math.abs(beforeKanaTap.documentHeight-afterKanaTap.documentHeight)<0.5 && Math.abs(beforeKanaTap.appHeight-afterKanaTap.appHeight)<0.5 && beforeKanaTap.clientWidth===afterKanaTap.clientWidth && !afterKanaTap.focused,
+    const afterKanaTap = await firstKana.evaluate(node => {const rect=node.getBoundingClientRect(),grid=node.closest('.kana-grid').getBoundingClientRect();return {width:rect.width,height:rect.height,gridWidth:grid.width,gridHeight:grid.height,scrollY:window.scrollY,cardTop:rect.top,cardOffsetTop:rect.top-grid.top,documentHeight:document.documentElement.scrollHeight,appHeight:document.querySelector('.app').getBoundingClientRect().height,clientWidth:document.documentElement.clientWidth,focused:document.activeElement===node};});
+    assert(Math.abs(beforeKanaTap.scrollY-afterKanaTap.scrollY)<0.5 && Math.abs(beforeKanaTap.cardTop-afterKanaTap.cardTop)<0.5 && Math.abs(beforeKanaTap.cardOffsetTop-afterKanaTap.cardOffsetTop)<0.5 && Math.abs(beforeKanaTap.documentHeight-afterKanaTap.documentHeight)<0.5 && Math.abs(beforeKanaTap.appHeight-afterKanaTap.appHeight)<0.5 && beforeKanaTap.clientWidth===afterKanaTap.clientWidth && !afterKanaTap.focused,
       'Kana audio start must cause zero scrollY/document/app-height shift and must not retain pointer focus: '+JSON.stringify({beforeKanaTap,afterKanaTap}));
     assert(afterKanaTap.height===68 && afterKanaTap.gridHeight>0,'Kana tap changed fixed tile geometry: '+JSON.stringify(afterKanaTap));
     await page.evaluate(() => window.KotonohaAudio.stop());
@@ -2127,7 +2127,7 @@ async function visitPracticeSection(page, name) {
         cell.classList.remove(state);
       }
       return { y: scrollY, documentHeight: document.documentElement.scrollHeight,
-        gridTop: gridRect.top, gridHeight: gridRect.height,
+        gridTop: gridRect.top, gridHeight: gridRect.height, cellTop: rect.top, cellOffsetTop: rect.top - gridRect.top,
         width: rect.width, height: rect.height, border: style.borderWidth,
         padding: style.padding, boxModel, stateBoxModels };
     });
@@ -2144,7 +2144,7 @@ async function visitPracticeSection(page, name) {
       const rect = cell.getBoundingClientRect();
       const gridRect = document.querySelector('#kanaArea .kana-grid').getBoundingClientRect();
       return { y: scrollY, documentHeight: document.documentElement.scrollHeight,
-        gridTop: gridRect.top, gridHeight: gridRect.height,
+        gridTop: gridRect.top, gridHeight: gridRect.height, cellTop: rect.top, cellOffsetTop: rect.top - gridRect.top,
         width: rect.width, height: rect.height, border: getComputedStyle(cell).borderWidth,
         padding: getComputedStyle(cell).padding, focused: document.activeElement === cell };
     });
@@ -2154,6 +2154,8 @@ async function visitPracticeSection(page, name) {
       Math.abs(kanaBefore.y - kanaAfter.y) < 0.5 &&
       Math.abs(kanaBefore.gridTop - kanaAfter.gridTop) < 0.5 &&
       Math.abs(kanaBefore.gridHeight - kanaAfter.gridHeight) < 0.5 &&
+      Math.abs(kanaBefore.cellTop - kanaAfter.cellTop) < 0.5 &&
+      Math.abs(kanaBefore.cellOffsetTop - kanaAfter.cellOffsetTop) < 0.5 &&
       Math.abs(kanaBefore.documentHeight - kanaAfter.documentHeight) < 0.5 &&
       Math.abs(kanaBefore.width - kanaAfter.width) < 0.1 &&
       Math.abs(kanaBefore.height - kanaAfter.height) < 0.1 &&
