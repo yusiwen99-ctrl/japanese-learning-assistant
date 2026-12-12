@@ -1056,3 +1056,6 @@ body.is-kana-page .app {
 .flashcard-encouragement-bubble[hidden]{display:none!important}
 .flashcard-speech-icon{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:420px){.flashcard-actions-grid,.flashcard-nav-grid{gap:6px}.flashcard-actions-grid>button,.flashcard-nav-grid>button{padding-left:5px;padding-right:5px;font-size:12px}.flashcard-feedback-modes button{padding:5px 7px;font-size:12px}}
+
+/* Vocabulary detail heading: keep the word, kana and meaning centered when generic art is omitted. */
+#modalContent .vocab-word-detail>h2,#modalContent .vocab-word-detail>p:not(.sub){text-align:center}
