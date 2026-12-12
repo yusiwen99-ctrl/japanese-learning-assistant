@@ -951,3 +951,23 @@ body.is-kana-page #audioSpeedControls {
   pointer-events: none !important;
   opacity: 0 !important;
 }
+
+
+/* iOS fail-closed modal policy: only an explicitly populated modal may become visible. */
+#modal:not(.is-open),
+.modal-overlay:not(.is-open),
+:is(#modal,.modal-overlay,[class*="overlay"],[class*="backdrop"]):is(:empty,.hide,[aria-hidden="true"]),
+#modal:has(#modalContent:empty),
+.modal-overlay:has(#modalContent:empty) {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+#modal.is-open,
+.modal-overlay.is-open {
+  display: flex;
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
