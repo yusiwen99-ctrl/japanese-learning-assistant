@@ -1027,3 +1027,15 @@ body.is-kana-page .app {
   background-color: var(--color-brand-soft, #E8EDE6) !important;
   color: var(--color-brand-strong, #596D5C) !important;
 }
+
+/* Interactive flashcard speech-check states */
+.flashcard-speech-button[hidden]{display:none!important}
+.flashcard-speech-button{white-space:nowrap;transition:background .2s ease,border-color .2s ease,box-shadow .2s ease}
+.flashcard-speech-button.is-listening{background:#eef2e9;border-color:#91a58d;box-shadow:0 0 0 3px #82917d20;animation:flashcard-speech-breathe 1.7s ease-in-out infinite}
+.flashcard-speech-button.is-passed{background:#e8f0e7;color:#496b4e;border-color:#b7cbb4}
+.flashcard-speech-status{min-height:0;margin:3px 2px 0;font-size:10px;line-height:1.5;color:#92968e}
+.flashcard-speech-status:empty{display:none}
+.flashcard-speech-status.is-success{color:#527b58}
+.flashcard-speech-status.is-error{color:#8b8d85}
+@keyframes flashcard-speech-breathe{0%,100%{box-shadow:0 0 0 2px #82917d12}50%{box-shadow:0 0 0 5px #82917d25}}
+@media(prefers-reduced-motion:reduce){.flashcard-speech-button.is-listening{animation:none}}
