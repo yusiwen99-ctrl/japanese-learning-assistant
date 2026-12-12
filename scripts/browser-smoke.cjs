@@ -1577,10 +1577,10 @@ async function visitPracticeSection(page, name) {
     await vocabPage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
     await visitSection(vocabPage, 'vocab');
     const vocabBefore = await vocabPage.evaluate(async () => {
-      const japanese = document.querySelector('#flashcardJapanese')?.childNodes[0]?.textContent?.trim() || '';
+      const id = document.querySelector('#flashcardCard')?.dataset.wordId || '';
       const words = await fetch('./vocabulary.json').then(response => response.json());
       const saved = JSON.parse(localStorage.getItem('jpStudyApp_v1') || '{}');
-      return { id: words.find(word => word.jp === japanese)?.id, known: saved.known || [] };
+      return { id: words.find(word => word.id === id)?.id, known: saved.known || [] };
     });
     assert(vocabBefore.id, 'Vocabulary flashcard did not provide a stable word id');
     assert(!vocabBefore.known.includes(vocabBefore.id), 'Fresh vocabulary profile unexpectedly starts with the current word mastered');
