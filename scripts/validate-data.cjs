@@ -331,6 +331,31 @@ for (const [lessonId, lesson] of Object.entries(foundationData)) {
 assert(foundationData['n5-l25'].questionLevelTags.length === foundationData['n5-l25'].questions.length, 'Lesson 25 level tags must remain aligned after normalization');
 console.log('Strict question schema passed for ' + strictQuestionCount + ' questions across all foundation courses.');
 
+
+const lesson15To20 = [];
+for (let lessonNumber = 15; lessonNumber <= 20; lessonNumber++) {
+  const id = 'n5-l' + String(lessonNumber).padStart(2, '0');
+  const lesson = foundationData[id];
+  assert(lesson && lesson.intro && lesson.intro.trim(), 'Lesson ' + lessonNumber + ' intro is missing');
+  assert(Array.isArray(lesson.sections) && lesson.sections.length === 3, 'Lesson ' + lessonNumber + ' must contain exactly three grammar sections');
+  const exampleIds = [];
+  for (let sectionIndex = 0; sectionIndex < 3; sectionIndex++) {
+    const section = lesson.sections[sectionIndex];
+    assert(Array.isArray(section) && section.length >= 6, 'Lesson ' + lessonNumber + ' grammar section is malformed');
+    assert(section[0] && section[1] && section[2] && section[3] && section[4], 'Lesson ' + lessonNumber + ' grammar explanation or examples are incomplete');
+    assert(Array.isArray(section[5]) && section[5].length === 2, 'Lesson ' + lessonNumber + ' must register two core example audio IDs per section');
+    exampleIds.push(...section[5]);
+  }
+  assert(exampleIds.length === 6, 'Lesson ' + lessonNumber + ' must contain exactly six core examples');
+  assert(lesson.dialogue && lesson.dialogue.id && lesson.dialogue.text && lesson.dialogue.kana && lesson.dialogue.zh, 'Lesson ' + lessonNumber + ' dialogue must include Japanese, kana, and Chinese');
+  const audioIds = [...exampleIds, lesson.dialogue.id];
+  assert(audioIds.every(audioId => audioManifest.entries[audioId] && audioManifest.entries[audioId].src && audioManifest.entries[audioId].text), 'Lesson ' + lessonNumber + ' audio manifest mappings are incomplete');
+  assert(lesson.questions.length >= 8 && lesson.questions.length <= 10, 'Lesson ' + lessonNumber + ' must contain eight to ten questions');
+  assert(curriculum.some(item => item.id === id && item.topics && item.topics.length >= 3), 'Curriculum topics are incomplete for ' + id);
+  lesson15To20.push({ id, exampleIds, audioIds });
+}
+assert(lesson15To20.length === 6, 'Lessons 15–20 validation coverage is incomplete');
+
 const lesson25Start=foundationSource.indexOf("'n5-l25':{title:");
 const lesson25End=foundationSource.indexOf("\n'n4-l01':{",lesson25Start);
 assert(lesson25Start>=0&&lesson25End>lesson25Start,'Lesson 25 review bank is missing or malformed');
