@@ -3500,6 +3500,258 @@
       "lesson": "第14课",
       "category": "场景对话",
       "reading": "がっこうまで どうやって いきますか。 えきから バスで いきます。 どこで バスに のりますか。 えきの まえで のります。がっこうの ちかくで おります。 ありがとうございます。"
+    },
+    "example_n5_l15_01": {
+      "src": "audio/lesson15/example_n5_l15_01.mp3",
+      "text": "今、日本語を勉強しています。",
+      "lesson": "N5 第15课｜正在进行与动作状态",
+      "category": "核心例句"
+    },
+    "example_n5_l15_02": {
+      "src": "audio/lesson15/example_n5_l15_02.mp3",
+      "text": "母は台所で料理を作っています。",
+      "lesson": "N5 第15课｜正在进行与动作状态",
+      "category": "核心例句"
+    },
+    "example_n5_l15_03": {
+      "src": "audio/lesson15/example_n5_l15_03.mp3",
+      "text": "田中さんは何を読んでいますか。",
+      "lesson": "N5 第15课｜正在进行与动作状态",
+      "category": "核心例句"
+    },
+    "example_n5_l15_04": {
+      "src": "audio/lesson15/example_n5_l15_04.mp3",
+      "text": "音楽を聞いています。",
+      "lesson": "N5 第15课｜正在进行与动作状态",
+      "category": "核心例句"
+    },
+    "example_n5_l15_05": {
+      "src": "audio/lesson15/example_n5_l15_05.mp3",
+      "text": "雨が降っています。",
+      "lesson": "N5 第15课｜正在进行与动作状态",
+      "category": "核心例句"
+    },
+    "example_n5_l15_06": {
+      "src": "audio/lesson15/example_n5_l15_06.mp3",
+      "text": "子どもたちは公園で遊んでいます。",
+      "lesson": "N5 第15课｜正在进行与动作状态",
+      "category": "核心例句"
+    },
+    "dialogue_n5_l15_01": {
+      "src": "audio/lesson15/dialogue_n5_l15_01.mp3",
+      "text": "今、何をしていますか。\\n昼ご飯を食べています。\\nそうですか。私はコーヒーを飲んでいます。\\n午後は何をしますか。\\n日本語を勉強します。",
+      "lesson": "N5 第15课｜正在进行与动作状态",
+      "category": "场景对话"
+    },
+    "example_n5_l16_01": {
+      "src": "audio/lesson16/example_n5_l16_01.mp3",
+      "text": "私は大阪に住んでいます。",
+      "lesson": "N5 第16课｜状态持续与职业、居住、持有",
+      "category": "核心例句"
+    },
+    "example_n5_l16_02": {
+      "src": "audio/lesson16/example_n5_l16_02.mp3",
+      "text": "姉は結婚しています。",
+      "lesson": "N5 第16课｜状态持续与职业、居住、持有",
+      "category": "核心例句"
+    },
+    "example_n5_l16_03": {
+      "src": "audio/lesson16/example_n5_l16_03.mp3",
+      "text": "父は銀行に勤めています。",
+      "lesson": "N5 第16课｜状态持续与职业、居住、持有",
+      "category": "核心例句"
+    },
+    "example_n5_l16_04": {
+      "src": "audio/lesson16/example_n5_l16_04.mp3",
+      "text": "母は病院で働いています。",
+      "lesson": "N5 第16课｜状态持续与职业、居住、持有",
+      "category": "核心例句"
+    },
+    "example_n5_l16_05": {
+      "src": "audio/lesson16/example_n5_l16_05.mp3",
+      "text": "私は日本の友達を持っています。",
+      "lesson": "N5 第16课｜状态持续与职业、居住、持有",
+      "category": "核心例句"
+    },
+    "example_n5_l16_06": {
+      "src": "audio/lesson16/example_n5_l16_06.mp3",
+      "text": "その人の名前を知っています。",
+      "lesson": "N5 第16课｜状态持续与职业、居住、持有",
+      "category": "核心例句"
+    },
+    "dialogue_n5_l16_01": {
+      "src": "audio/lesson16/dialogue_n5_l16_01.mp3",
+      "text": "今、どこに住んでいますか。\\n大阪に住んでいます。\\nどこで働いていますか。\\n駅の近くの会社に勤めています。\\nそうですか。私は東京に住んでいます。",
+      "lesson": "N5 第16课｜状态持续与职业、居住、持有",
+      "category": "场景对话"
+    },
+    "example_n5_l17_01": {
+      "src": "audio/lesson17/example_n5_l17_01.mp3",
+      "text": "朝ご飯を食べてから、学校へ行きます。",
+      "lesson": "N5 第17课｜动作先后与顺序",
+      "category": "核心例句"
+    },
+    "example_n5_l17_02": {
+      "src": "audio/lesson17/example_n5_l17_02.mp3",
+      "text": "手を洗ってから、ご飯を食べます。",
+      "lesson": "N5 第17课｜动作先后与顺序",
+      "category": "核心例句"
+    },
+    "example_n5_l17_03": {
+      "src": "audio/lesson17/example_n5_l17_03.mp3",
+      "text": "寝る前に、歯を磨きます。",
+      "lesson": "N5 第17课｜动作先后与顺序",
+      "category": "核心例句"
+    },
+    "example_n5_l17_04": {
+      "src": "audio/lesson17/example_n5_l17_04.mp3",
+      "text": "授業の前に、宿題をします。",
+      "lesson": "N5 第17课｜动作先后与顺序",
+      "category": "核心例句"
+    },
+    "example_n5_l17_05": {
+      "src": "audio/lesson17/example_n5_l17_05.mp3",
+      "text": "仕事が終わったあとで、買い物をします。",
+      "lesson": "N5 第17课｜动作先后与顺序",
+      "category": "核心例句"
+    },
+    "example_n5_l17_06": {
+      "src": "audio/lesson17/example_n5_l17_06.mp3",
+      "text": "食事のあとで、薬を飲みます。",
+      "lesson": "N5 第17课｜动作先后与顺序",
+      "category": "核心例句"
+    },
+    "dialogue_n5_l17_01": {
+      "src": "audio/lesson17/dialogue_n5_l17_01.mp3",
+      "text": "仕事のあとで、何をしますか。\\n家に帰ってから、晩ご飯を作ります。\\n晩ご飯を食べる前に、買い物をしますか。\\nいいえ、仕事が終わったあとで買い物をします。\\nそれから家に帰ります。",
+      "lesson": "N5 第17课｜动作先后与顺序",
+      "category": "场景对话"
+    },
+    "example_n5_l18_01": {
+      "src": "audio/lesson18/example_n5_l18_01.mp3",
+      "text": "日本へ行ったことがあります。",
+      "lesson": "N5 第18课｜经验与经历",
+      "category": "核心例句"
+    },
+    "example_n5_l18_02": {
+      "src": "audio/lesson18/example_n5_l18_02.mp3",
+      "text": "馬に乗ったことがあります。",
+      "lesson": "N5 第18课｜经验与经历",
+      "category": "核心例句"
+    },
+    "example_n5_l18_03": {
+      "src": "audio/lesson18/example_n5_l18_03.mp3",
+      "text": "富士山を見たことがありますか。",
+      "lesson": "N5 第18课｜经验与经历",
+      "category": "核心例句"
+    },
+    "example_n5_l18_04": {
+      "src": "audio/lesson18/example_n5_l18_04.mp3",
+      "text": "いいえ、一度も見たことがありません。",
+      "lesson": "N5 第18课｜经验与经历",
+      "category": "核心例句"
+    },
+    "example_n5_l18_05": {
+      "src": "audio/lesson18/example_n5_l18_05.mp3",
+      "text": "週末は映画を見たり、買い物をしたりします。",
+      "lesson": "N5 第18课｜经验与经历",
+      "category": "核心例句"
+    },
+    "example_n5_l18_06": {
+      "src": "audio/lesson18/example_n5_l18_06.mp3",
+      "text": "休みの日は本を読んだり、音楽を聞いたりします。",
+      "lesson": "N5 第18课｜经验与经历",
+      "category": "核心例句"
+    },
+    "dialogue_n5_l18_01": {
+      "src": "audio/lesson18/dialogue_n5_l18_01.mp3",
+      "text": "北海道へ行ったことがありますか。\\nはい、二回行ったことがあります。\\n何をしましたか。\\n写真を撮ったり、おいしい物を食べたりしました。\\nいいですね。私も行ってみたいです。",
+      "lesson": "N5 第18课｜经验与经历",
+      "category": "场景对话"
+    },
+    "example_n5_l19_01": {
+      "src": "audio/lesson19/example_n5_l19_01.mp3",
+      "text": "ここに名前を書いてください。",
+      "lesson": "N5 第19课｜请求与委托",
+      "category": "核心例句"
+    },
+    "example_n5_l19_02": {
+      "src": "audio/lesson19/example_n5_l19_02.mp3",
+      "text": "ゆっくり話してください。",
+      "lesson": "N5 第19课｜请求与委托",
+      "category": "核心例句"
+    },
+    "example_n5_l19_03": {
+      "src": "audio/lesson19/example_n5_l19_03.mp3",
+      "text": "荷物を持ちましょうか。",
+      "lesson": "N5 第19课｜请求与委托",
+      "category": "核心例句"
+    },
+    "example_n5_l19_04": {
+      "src": "audio/lesson19/example_n5_l19_04.mp3",
+      "text": "窓を開けましょうか。",
+      "lesson": "N5 第19课｜请求与委托",
+      "category": "核心例句"
+    },
+    "example_n5_l19_05": {
+      "src": "audio/lesson19/example_n5_l19_05.mp3",
+      "text": "いっしょに昼ご飯を食べませんか。",
+      "lesson": "N5 第19课｜请求与委托",
+      "category": "核心例句"
+    },
+    "example_n5_l19_06": {
+      "src": "audio/lesson19/example_n5_l19_06.mp3",
+      "text": "週末、映画を見に行きませんか。",
+      "lesson": "N5 第19课｜请求与委托",
+      "category": "核心例句"
+    },
+    "dialogue_n5_l19_01": {
+      "src": "audio/lesson19/dialogue_n5_l19_01.mp3",
+      "text": "すみません、駅はどこですか。\\nあの道をまっすぐ行ってください。\\n荷物を持ちましょうか。\\nありがとうございます。\\nこのあと、いっしょにコーヒーを飲みませんか。",
+      "lesson": "N5 第19课｜请求与委托",
+      "category": "场景对话"
+    },
+    "example_n5_l20_01": {
+      "src": "audio/lesson20/example_n5_l20_01.mp3",
+      "text": "ここで写真を撮ってもいいですか。",
+      "lesson": "N5 第20课｜许可与禁止",
+      "category": "核心例句"
+    },
+    "example_n5_l20_02": {
+      "src": "audio/lesson20/example_n5_l20_02.mp3",
+      "text": "この席に座ってもいいですか。",
+      "lesson": "N5 第20课｜许可与禁止",
+      "category": "核心例句"
+    },
+    "example_n5_l20_03": {
+      "src": "audio/lesson20/example_n5_l20_03.mp3",
+      "text": "窓を開けてもいいです。",
+      "lesson": "N5 第20课｜许可与禁止",
+      "category": "核心例句"
+    },
+    "example_n5_l20_04": {
+      "src": "audio/lesson20/example_n5_l20_04.mp3",
+      "text": "ここで電話を使ってもいいです。",
+      "lesson": "N5 第20课｜许可与禁止",
+      "category": "核心例句"
+    },
+    "example_n5_l20_05": {
+      "src": "audio/lesson20/example_n5_l20_05.mp3",
+      "text": "ここでタバコを吸ってはいけません。",
+      "lesson": "N5 第20课｜许可与禁止",
+      "category": "核心例句"
+    },
+    "example_n5_l20_06": {
+      "src": "audio/lesson20/example_n5_l20_06.mp3",
+      "text": "機械に触ってはいけません。",
+      "lesson": "N5 第20课｜许可与禁止",
+      "category": "核心例句"
+    },
+    "dialogue_n5_l20_01": {
+      "src": "audio/lesson20/dialogue_n5_l20_01.mp3",
+      "text": "すみません、ここで飲み物を飲んでもいいですか。\\n申し訳ありません。ここでは飲んではいけません。\\nでは、外で飲んでもいいですか。\\nはい、外なら大丈夫です。\\nわかりました。ありがとうございます。",
+      "lesson": "N5 第20课｜许可与禁止",
+      "category": "场景对话"
     }
   },
   "textToEntry": {
@@ -3792,7 +4044,7 @@
     "毎日日本語を勉強します。": "example_n5_l06_06",
     "学校に行きます。": "example_n5_l07_01",
     "図書館で勉強します。": "example_n5_l07_02",
-    "ここに名前を書いてください。": "example_n5_l07_03",
+    "ここに名前を書いてください。": "example_n5_l19_01",
     "少し待ってください。": "example_n5_l07_04",
     "書く → 書いて": "example_n5_l07_05",
     "飲む → 飲んで；話す → 話して": "example_n5_l07_06",
@@ -4045,7 +4297,48 @@
     "東京から大阪まで新幹線で行きます。": "example_n5_l14_04",
     "駅で電車に乗ります。": "example_n5_l14_05",
     "次の駅でバスを降ります。": "example_n5_l14_06",
-    "学校までどうやって行きますか。 駅からバスで行きます。 どこでバスに乗りますか。 駅の前で乗ります。学校の近くで降ります。 ありがとうございます。": "dialogue_n5_l14_01"
+    "学校までどうやって行きますか。 駅からバスで行きます。 どこでバスに乗りますか。 駅の前で乗ります。学校の近くで降ります。 ありがとうございます。": "dialogue_n5_l14_01",
+    "今、日本語を勉強しています。": "example_n5_l15_01",
+    "母は台所で料理を作っています。": "example_n5_l15_02",
+    "田中さんは何を読んでいますか。": "example_n5_l15_03",
+    "音楽を聞いています。": "example_n5_l15_04",
+    "雨が降っています。": "example_n5_l15_05",
+    "子どもたちは公園で遊んでいます。": "example_n5_l15_06",
+    "今、何をしていますか。\\n昼ご飯を食べています。\\nそうですか。私はコーヒーを飲んでいます。\\n午後は何をしますか。\\n日本語を勉強します。": "dialogue_n5_l15_01",
+    "私は大阪に住んでいます。": "example_n5_l16_01",
+    "姉は結婚しています。": "example_n5_l16_02",
+    "父は銀行に勤めています。": "example_n5_l16_03",
+    "母は病院で働いています。": "example_n5_l16_04",
+    "私は日本の友達を持っています。": "example_n5_l16_05",
+    "その人の名前を知っています。": "example_n5_l16_06",
+    "今、どこに住んでいますか。\\n大阪に住んでいます。\\nどこで働いていますか。\\n駅の近くの会社に勤めています。\\nそうですか。私は東京に住んでいます。": "dialogue_n5_l16_01",
+    "朝ご飯を食べてから、学校へ行きます。": "example_n5_l17_01",
+    "手を洗ってから、ご飯を食べます。": "example_n5_l17_02",
+    "寝る前に、歯を磨きます。": "example_n5_l17_03",
+    "授業の前に、宿題をします。": "example_n5_l17_04",
+    "仕事が終わったあとで、買い物をします。": "example_n5_l17_05",
+    "食事のあとで、薬を飲みます。": "example_n5_l17_06",
+    "仕事のあとで、何をしますか。\\n家に帰ってから、晩ご飯を作ります。\\n晩ご飯を食べる前に、買い物をしますか。\\nいいえ、仕事が終わったあとで買い物をします。\\nそれから家に帰ります。": "dialogue_n5_l17_01",
+    "日本へ行ったことがあります。": "example_n5_l18_01",
+    "馬に乗ったことがあります。": "example_n5_l18_02",
+    "富士山を見たことがありますか。": "example_n5_l18_03",
+    "いいえ、一度も見たことがありません。": "example_n5_l18_04",
+    "週末は映画を見たり、買い物をしたりします。": "example_n5_l18_05",
+    "休みの日は本を読んだり、音楽を聞いたりします。": "example_n5_l18_06",
+    "北海道へ行ったことがありますか。\\nはい、二回行ったことがあります。\\n何をしましたか。\\n写真を撮ったり、おいしい物を食べたりしました。\\nいいですね。私も行ってみたいです。": "dialogue_n5_l18_01",
+    "ゆっくり話してください。": "example_n5_l19_02",
+    "荷物を持ちましょうか。": "example_n5_l19_03",
+    "窓を開けましょうか。": "example_n5_l19_04",
+    "いっしょに昼ご飯を食べませんか。": "example_n5_l19_05",
+    "週末、映画を見に行きませんか。": "example_n5_l19_06",
+    "すみません、駅はどこですか。\\nあの道をまっすぐ行ってください。\\n荷物を持ちましょうか。\\nありがとうございます。\\nこのあと、いっしょにコーヒーを飲みませんか。": "dialogue_n5_l19_01",
+    "ここで写真を撮ってもいいですか。": "example_n5_l20_01",
+    "この席に座ってもいいですか。": "example_n5_l20_02",
+    "窓を開けてもいいです。": "example_n5_l20_03",
+    "ここで電話を使ってもいいです。": "example_n5_l20_04",
+    "ここでタバコを吸ってはいけません。": "example_n5_l20_05",
+    "機械に触ってはいけません。": "example_n5_l20_06",
+    "すみません、ここで飲み物を飲んでもいいですか。\\n申し訳ありません。ここでは飲んではいけません。\\nでは、外で飲んでもいいですか。\\nはい、外なら大丈夫です。\\nわかりました。ありがとうございます。": "dialogue_n5_l20_01"
   },
   "dictionaryToEntry": {
     "ある": "verb_v060",
