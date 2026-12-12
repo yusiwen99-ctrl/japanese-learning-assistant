@@ -33,7 +33,7 @@ function assert(ok,message){if(!ok)throw new Error(message);}
  assert(dictTabs===3,'Grammar dictionary must expose all three categories');
  await page.locator('.grammar-dictionary-tab').nth(0).click();
  const particleText=await page.locator('#grammarDictionaryPanel').textContent();
- for(const marker of ['本①','読む①','学校⓪','家②','ご飯①','雨①','降る①']) assert(particleText.includes(marker),'Incorrect or missing Tokyo accent marker: '+marker);
+ for(const marker of ['本（ほん）を読（よ）みます。','学校（がっこう）に行（い）きます。','ご飯（はん）を食（た）べます。','雨（あめ）だから']) assert(particleText.includes(marker),'Missing or incorrect particle example: '+marker);
  await page.locator('.grammar-dictionary-tab').nth(2).click();
  assert(await page.locator('.grammar-logic-card').count()===6,'Five-dan sound change cards are incomplete');
  const soundText=await page.locator('#grammarDictionaryPanel').textContent();
