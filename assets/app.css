@@ -728,11 +728,8 @@ body{min-height:100svh;}
 /* iOS kana tap stability: preserve the layout viewport and never promote/scale the tile layer. */
 html{height:100%;min-height:100svh;overflow-anchor:none}
 body,.app{min-height:100svh;overflow-anchor:none}
-@supports (height:-webkit-fill-available){
-  html{height:-webkit-fill-available}
-  body,.app{min-height:-webkit-fill-available}
-}
-#kanaArea,.kana-grid,#kanaArea .kana-cell{overflow-anchor:none}
+/* Use stable small-viewport sizing; do not replace it with Safari's changing fill-available height. */
+#kana,#kanaArea,.kana-grid,#kanaArea .kana-cell{overflow-anchor:none}
 #kanaArea .kana-grid,
 #kanaArea .kana-cell{
   touch-action:manipulation;
