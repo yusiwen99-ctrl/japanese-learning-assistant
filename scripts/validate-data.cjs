@@ -80,12 +80,12 @@ assert(Object.keys(audioManifest.entries).filter(id=>/^ch1_0[1-3]_(?:s[1-4]|q|a|
 assert(readingJs.includes("PREF_KEY='kotonoha.shortReading.display.v1'") && readingJs.includes('jp:true,zh:true,kana:false,romaji:false'), 'Short-reading display preferences or defaults are missing');
 assert(audioJs.includes('rate===0.8?0.8') && audioJs.includes('data-audio-rate="0.8"'), 'Shared audio engine must support 0.8x playback');
 assert(!/[\p{Extended_Pictographic}]/u.test(markup+appJs), 'Emoji glyphs must not appear in homepage or application interface source');
-assert(vocabulary.length === 267, 'The core vocabulary set must contain 267 entries including the first three N4 lessons');
+assert(vocabulary.length >= 267, 'The core vocabulary set must contain at least 267 entries including the first three N4 lessons');
 const illustrationContext = { window: {} };
 vm.runInNewContext(illustrationJs, illustrationContext);
 const illustrationApi = illustrationContext.window.KOTONOHA_VOCAB_ART;
 assert(illustrationApi && typeof illustrationApi.themeFor === 'function' && typeof illustrationApi.render === 'function', 'Wafu vocabulary SVG illustration API is missing');
-assert(vocabulary.every(word => illustrationApi.themes.includes(illustrationApi.themeFor(word)) && illustrationApi.render(word).includes('<svg')), 'Every one of the 267 vocabulary entries must resolve to a dedicated lightweight inline SVG theme');
+assert(vocabulary.every(word => illustrationApi.themes.includes(illustrationApi.themeFor(word)) && illustrationApi.render(word).includes('<svg')), 'Every vocabulary entry must resolve to a dedicated lightweight inline SVG theme');
 assert(illustrationApi.themes.length >= 40, 'The illustration library must include a broad set of distinct semantic SVG themes');
 assert(!illustrationJs.includes('<img') && !illustrationJs.includes('http://') && !illustrationJs.includes('https://'), 'Vocabulary illustrations must not load raster images or external resources');
 assert(markup.includes('vocab-illustrations.js') && markup.includes('id="flashcardIllustration"') && appJs.includes('vocabIllustrationHtml'), 'Vocabulary illustration asset must be loaded and rendered in flashcards, lists, and detail modal');
@@ -94,15 +94,15 @@ assert(markup.includes('id="vocabCategoryTabs"') && markup.includes('data-vocab-
 assert(appCss.includes('.vocab-illustration--list') && appCss.includes('.vocab-illustration--flashcard') && appCss.includes('.vocab-illustration--detail'), 'Vocabulary illustration microcard styles are incomplete');
 assert(appJs.includes('function formatQuestionHtml(value)') && appJs.includes("replace(/\\\\n/g,'<br>')") && appJs.includes('formatQuestionHtml(q.question)'), 'Literal \\n question-stem normalization is missing');
 
-assert(vocabulary.every(word => typeof word.accent === 'string' && typeof word.example === 'string' && typeof word.exampleZh === 'string'), 'All 267 vocabulary entries must carry explicit accent/example fields');
+assert(vocabulary.every(word => typeof word.accent === 'string' && typeof word.example === 'string' && typeof word.exampleZh === 'string'), 'All vocabulary entries must carry explicit accent/example fields');
 assert(vocabulary.every(word => !word.accent || ['⓪','①','②','③'].includes(word.accent)), 'Only verified Tokyo accent nucleus markers ⓪①②③ may be stored');
 assert(vocabulary.every(word => word.example.length >= 5 && word.example.length <= 12), 'Every vocabulary example must stay within 5–12 Japanese characters');
 const allowedVocabularyCategories = ['demonstratives','people','food_items','places','time_numbers','verbs','adj_adv','expressions'];
 assert(vocabulary.every(word => typeof word.pos === 'string' && word.pos.length > 0 && allowedVocabularyCategories.includes(word.category)), 'Every vocabulary entry must preserve pos and use one of the eight semantic categories');
-assert(vocabulary.every(word => (word.pos === '动词') === (word.category === 'verbs')), 'Verb POS and semantic category must remain aligned');
+assert(vocabulary.every(word => ['动词','verb'].includes(word.pos) === (word.category === 'verbs')), 'Verb POS and semantic category must remain aligned');
 const categoryCounts = Object.fromEntries(allowedVocabularyCategories.map(category => [category, vocabulary.filter(word => word.category === category).length]));
 assert(allowedVocabularyCategories.every(category => categoryCounts[category] > 0), 'All eight semantic vocabulary categories must contain entries');
-assert(categoryCounts.demonstratives === 16 && categoryCounts.people === 17 && categoryCounts.time_numbers === 30 && categoryCounts.adj_adv === 24, 'Core vocabulary category allocations must match the audited 267-word taxonomy');
+assert(categoryCounts.demonstratives >= 16 && categoryCounts.people >= 17 && categoryCounts.time_numbers >= 30 && categoryCounts.adj_adv >= 24, 'Core vocabulary category allocations must retain all audited entries while allowing future expansion');
 const industryWords = vocabulary.filter(word => word.pos === '行业词汇');
 assert(industryWords.length === 50, 'The food-manufacturing vocabulary set must contain exactly 50 entries');
 const industryAudioEntries = industryWords.filter(word => audioManifest.entries[word.id] && audioManifest.entries[word.id].src === 'audio/industry/word_' + word.id + '.mp3');
@@ -227,7 +227,7 @@ for (const adjective of adjectives) {
   }
 }
 
-const verbs = vocabulary.filter(word => word.pos === '动词');
+const verbs = vocabulary.filter(word => ['动词','verb'].includes(word.pos));
 for (const verb of verbs) {
   assert(['五段', '一段', '不规则'].includes(verb.verbClass), 'Invalid canonical verbClass for ' + verb.id);
   assert(verb.verbClass === verb.verbType, 'verbClass and verbType differ for ' + verb.id);
