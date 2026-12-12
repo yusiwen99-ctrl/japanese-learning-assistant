@@ -314,7 +314,7 @@ assert(lesson11To14.length === 4, 'Lessons 11–14 validation coverage is incomp
 
 
 const foundationDataContext = {};
-vm.runInNewContext(foundationSource + '\\nglobalThis.__foundationData = FOUNDATION_LESSONS; globalThis.__n5Review = N5_COMPREHENSIVE_REVIEW;', foundationDataContext);
+vm.runInNewContext(foundationSource + '\nglobalThis.__foundationData = FOUNDATION_LESSONS; globalThis.__n5Review = N5_COMPREHENSIVE_REVIEW;', foundationDataContext);
 const foundationData = foundationDataContext.__foundationData;
 let strictQuestionCount = 0;
 for (const [lessonId, lesson] of Object.entries(foundationData)) {
