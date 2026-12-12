@@ -820,7 +820,7 @@ function chooseFlashcardJapaneseVoice(){
  return preferred||japanese[0]||null;
 }
 function chooseFlashcardEncouragementPhrase(){
- const phrases=['おぉ〜！すごいゾ！','さすがだゾ〜！','バッチリだゾ！','ほほ〜い！完璧だゾ！','やるじゃん〜！','その調子だゾ！'];
+ const phrases=['おぉー！すごいゾ！','さすがだゾー！','バッチリだゾ！','ほほーい！完璧だゾ！','やるじゃんー！','その調子だゾ！'];
  let phrase=phrases[Math.floor(Math.random()*phrases.length)];
  if(phrase===flashcardLastEncouragement){const choices=phrases.filter(item=>item!==phrase);phrase=choices[Math.floor(Math.random()*choices.length)];}
  flashcardLastEncouragement=phrase;
@@ -839,13 +839,13 @@ function speakFlashcardEncouragement(phrase){
      // Cancel only the previous queue immediately before a new encouragement.
      synthesis.cancel();
      const utterance=new SpeechSynthesisUtterance(phrase);
-     utterance.lang='ja-JP';utterance.volume=1;utterance.pitch=1.26;utterance.rate=1.05;
+     utterance.lang='ja-JP';utterance.volume=1.0;utterance.pitch=1.18;utterance.rate=1.02;
      const voice=chooseFlashcardJapaneseVoice();if(voice)utterance.voice=voice;
      utterance.onend=finish;utterance.onerror=finish;
      flashcardEncouragementPlaying=true;
      synthesis.speak(utterance);
      // iOS Safari may omit onend; resolve without cancelling or truncating the utterance.
-     flashcardEncouragementTimer=window.setTimeout(finish,1800);
+     flashcardEncouragementTimer=window.setTimeout(finish,1350);
     }catch(error){finish();}
    },250);
   }catch(error){finish();}
