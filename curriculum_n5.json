@@ -34,16 +34,19 @@
       "g02",
       "g03"
     ],
-    "levelTag": "N5"
+    "levelTag": "N5",
+    "teacherExplanation": "这一课先用「は」标出谈话主题，再用「です」礼貌说明身份或职业。否定时把句尾换成「ではありません」，口语也常用「じゃありません」。一般疑问句只要在句尾加「か」。名词句的核心是「AはBです」，不是动词ます形。",
+    "teacherAudioId": "teacher_n5_l01",
+    "teacherAudioPath": "audio/lesson01/teacher_explanation.mp3"
   },
   {
     "id": "n5-l02",
     "level": "N5",
-    "title": "第2课：疑问词与助词",
+    "title": "第2课：指示词与物品",
     "topics": [
-      "何",
-      "も",
-      "の"
+      "これ／それ／あれ／どれ",
+      "この／その／あの／どの",
+      "何・も・の"
     ],
     "status": "completed",
     "vocabularyIds": [
@@ -71,15 +74,18 @@
       "g05",
       "g06"
     ],
-    "levelTag": "N5"
+    "levelTag": "N5",
+    "teacherExplanation": "本课用「これ・それ・あれ」指代物品，用「この・その・あの」放在名词前。询问物品是什么时说「それは何ですか」。助词「の」连接两个名词，表示所属或类别；「も」表示“也”，替代前面的主题助词。",
+    "teacherAudioId": "teacher_n5_l02",
+    "teacherAudioPath": "audio/lesson02/teacher_explanation.mp3"
   },
   {
     "id": "n5-l03",
     "level": "N5",
-    "title": "第3课：物品指示词",
+    "title": "第3课：地点与场所",
     "topics": [
-      "これ／それ／あれ／どれ",
-      "この／その／あの／どの"
+      "ここ／そこ／あそこ／どこ",
+      "駅・病院・図書館・教室等场所词"
     ],
     "status": "completed",
     "vocabularyIds": [
@@ -101,14 +107,18 @@
       "g07",
       "g08"
     ],
-    "levelTag": "N5"
+    "levelTag": "N5",
+    "teacherExplanation": "本课从物品转向地点。用「ここ・そこ・あそこ」指示位置，用「どこ」询问地点。地点名称如「駅」「病院」「図書館」要和地点句型搭配，先练习「ここは教室です」和「トイレはどこですか」。",
+    "teacherAudioId": "teacher_n5_l03",
+    "teacherAudioPath": "audio/lesson03/teacher_explanation.mp3"
   },
   {
     "id": "n5-l04",
     "level": "N5",
-    "title": "第4课：地点指示词",
+    "title": "第4课：方位与位置关系",
     "topics": [
-      "ここ／そこ／あそこ／どこ"
+      "上／下／中／前／後ろ／隣",
+      "AはBの上です等位置表达"
     ],
     "status": "completed",
     "vocabularyIds": [
@@ -121,14 +131,15 @@
       "v056",
       "v057",
       "v058",
-      "v059",
-      "v060",
-      "v061"
+      "v059"
     ],
     "grammarIds": [
       "g09"
     ],
-    "levelTag": "N5"
+    "levelTag": "N5",
+    "teacherExplanation": "本课学习位置关系词「上・下・中・前・後ろ・隣」。先用「AはBの上です」等结构说明位置，学会区分「上」和「下」，并用猫、狗、公园、房间等词描述所在位置。下一课再系统学习存在动词「あります・います」。",
+    "teacherAudioId": "teacher_n5_l04",
+    "teacherAudioPath": "audio/lesson04/teacher_explanation.mp3"
   },
   {
     "id": "n5-l05",
@@ -136,7 +147,31 @@
     "title": "第5课：存在表达",
     "topics": [
       "あります／います",
-      "に"
+      "地点に＋が＋あります／います"
+    ],
+    "status": "completed",
+    "vocabularyIds": [
+      "v060",
+      "v061",
+      "v233",
+      "v234",
+      "v235"
+    ],
+    "grammarIds": [
+      "g10"
+    ],
+    "levelTag": "N5",
+    "teacherExplanation": "存在句用地点加「に」标记存在的位置，再用「あります」表示物品存在，用「います」表示人或动物存在。存在对象通常用「が」标记。例：「机の上に本があります」「教室に先生がいます」。注意不要把两种动词混用。",
+    "teacherAudioId": "teacher_n5_l05",
+    "teacherAudioPath": "audio/lesson05/teacher_explanation.mp3"
+  },
+  {
+    "id": "n5-l06",
+    "level": "N5",
+    "title": "第6课：日常动作与ます形",
+    "topics": [
+      "ます／ません／ました／ませんでした",
+      "动作对象を・具体时间に"
     ],
     "status": "completed",
     "vocabularyIds": [
@@ -150,23 +185,7 @@
       "v069",
       "v070",
       "v071",
-      "v072"
-    ],
-    "grammarIds": [
-      "g10"
-    ],
-    "levelTag": "N5"
-  },
-  {
-    "id": "n5-l06",
-    "level": "N5",
-    "title": "第6课：日常动作与ます形",
-    "topics": [
-      "ます／ません／ました／ませんでした",
-      "を"
-    ],
-    "status": "completed",
-    "vocabularyIds": [
+      "v072",
       "v073",
       "v074",
       "v075",
@@ -178,14 +197,18 @@
       "v081",
       "v082",
       "v083",
-      "v084"
+      "v084",
+      "v232"
     ],
     "grammarIds": [
       "g11",
       "g12",
       "g13"
     ],
-    "levelTag": "N5"
+    "levelTag": "N5",
+    "teacherExplanation": "本课开始系统学习日常动作的ます形。动词后接「ます」表示礼貌的现在或习惯；「ません」是否定；「ました」是过去肯定；「ませんでした」是过去否定。动作对象用「を」标记，具体时刻常用「に」，「毎日」等时间词通常不加「に」。",
+    "teacherAudioId": "teacher_n5_l06",
+    "teacherAudioPath": "audio/lesson06/teacher_explanation.mp3"
   },
   {
     "id": "n5-l07",
@@ -193,7 +216,7 @@
     "title": "第7课：助词与て形",
     "topics": [
       "に／で／へ",
-      "て形"
+      "ます形到て形・てください"
     ],
     "status": "completed",
     "vocabularyIds": [
@@ -211,7 +234,10 @@
       "g14",
       "g15"
     ],
-    "levelTag": "N5"
+    "levelTag": "N5",
+    "teacherExplanation": "本课区分「に」「で」「へ」：「に」可标记到达点，「で」标记动作发生场所，「へ」强调移动方向。て形用于连接动作，也可接「ください」构成请求。先从ます形变化：一段动词去掉ます加て；五段动词按ます形词尾变化，熟记「買います→買って」「飲みます→飲んで」「書きます→書いて」「泳ぎます→泳いで」「話します→話して」。",
+    "teacherAudioId": "teacher_n5_l07",
+    "teacherAudioPath": "audio/lesson07/teacher_explanation.mp3"
   },
   {
     "id": "n5-l08",
