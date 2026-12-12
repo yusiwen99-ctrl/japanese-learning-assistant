@@ -1039,3 +1039,6 @@ body.is-kana-page .app {
 .flashcard-speech-status.is-error{color:#8b8d85}
 @keyframes flashcard-speech-breathe{0%,100%{box-shadow:0 0 0 2px #82917d12}50%{box-shadow:0 0 0 5px #82917d25}}
 @media(prefers-reduced-motion:reduce){.flashcard-speech-button.is-listening{animation:none}}
+
+.flashcard-speech-button{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.flashcard-speech-icon{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
