@@ -1,7 +1,17 @@
 (function(global){'use strict';
- const state={manifest:null,audio:null,rate:1,onFallback:null};
- function stop(){if(state.audio){try{state.audio.pause();state.audio.currentTime=0;}catch(e){}state.audio=null;}}
- function setRate(rate){state.rate=rate===0.75?0.75:1;if(state.audio)state.audio.playbackRate=state.rate;document.querySelectorAll('[data-audio-rate]').forEach(b=>{const active=Number(b.dataset.audioRate)===state.rate;b.setAttribute('aria-pressed',String(active));b.classList.toggle('active',active);});return state.rate;}
+ const state={manifest:null,audio:null,rate:1,onFallback:null,speechToken:0,speechQueue:[],speechActive:false};
+ function cancelSpeech(){state.speechToken++;state.speechQueue=[];state.speechActive=false;if('speechSynthesis'in global){try{global.speechSynthesis.cancel();}catch(e){}}}function stop(){if(state.audio){try{state.audio.pause();state.audio.currentTime=0;}catch(e){}state.audio=null;}cancelSpeech();}
+ function speakFallback(text,language='ja-JP'){
+ if(!('speechSynthesis'in global)||typeof global.SpeechSynthesisUtterance!=='function'){status('当前浏览器不支持设备语音');return false;}
+ cancelSpeech();const synth=global.speechSynthesis,token=state.speechToken;
+ const parts=String(text).match(/[^。！？]+[。！？]?/g)||[String(text)];
+ state.speechQueue=parts.map(part=>part.trim()).filter(Boolean);state.speechActive=state.speechQueue.length>0;
+ const voices=()=>synth.getVoices?synth.getVoices():[];
+ const chooseVoice=()=>{const prefix=String(language).toLowerCase().split('-')[0],available=voices();return available.find(v=>String(v.lang).toLowerCase().startsWith(prefix)&&/premium|enhanced/i.test(v.name))||available.find(v=>String(v.lang).toLowerCase().startsWith(prefix));};
+ const next=()=>{if(token!==state.speechToken||!state.speechQueue.length){state.speechActive=false;return;}const sentence=state.speechQueue.shift(),utter=new global.SpeechSynthesisUtterance(sentence);utter.lang=language;utter.rate=state.rate;utter.pitch=1;utter.volume=1;const voice=chooseVoice();if(voice)utter.voice=voice;utter.onend=next;utter.onerror=event=>{if(token===state.speechToken){state.speechQueue=[];state.speechActive=false;console.warn('设备语音播放异常',event.error);}};synth.speak(utter);};
+ if(state.speechQueue.length)next();return true;
+}
+function setRate(rate){state.rate=rate===0.75?0.75:1;if(state.audio)state.audio.playbackRate=state.rate;document.querySelectorAll('[data-audio-rate]').forEach(b=>{const active=Number(b.dataset.audioRate)===state.rate;b.setAttribute('aria-pressed',String(active));b.classList.toggle('active',active);});return state.rate;}
  function status(message){const el=document.getElementById('audioPlaybackStatus');if(el)el.textContent=message;}
  function configure(manifest){state.manifest=manifest||null;mountControls();}
  function mountControls(){if(!document.body||document.getElementById('audioSpeedControls'))return;const wrap=document.createElement('div');wrap.id='audioSpeedControls';wrap.className='audio-speed-controls';wrap.setAttribute('aria-label','音频播放速度');wrap.innerHTML='<span>语速</span><button type="button" data-audio-rate="1" aria-pressed="true">1.0x</button><button type="button" data-audio-rate="0.75" aria-pressed="false">0.75x</button><span id="audioPlaybackStatus" role="status" aria-live="polite">标准音频优先</span>';wrap.addEventListener('click',e=>{const b=e.target.closest('[data-audio-rate]');if(b)setRate(Number(b.dataset.audioRate));});document.body.append(wrap);setRate(state.rate);}
@@ -9,5 +19,5 @@
  function playText(text,fallback){const id=state.manifest&&state.manifest.textToEntry&&state.manifest.textToEntry[String(text)];const entry=id&&state.manifest.entries&&state.manifest.entries[id];if(!entry||!entry.src){status('该条标准音频尚未登记，已使用设备语音兜底');return false;}return playFile(entry.src,fallback);}
  function playDictionary(text,fallback){const id=state.manifest&&state.manifest.dictionaryToEntry&&state.manifest.dictionaryToEntry[String(text)];if(!id){status('该动词辞书形音频尚未登记，已使用设备语音兜底');return false;}return playEntry(id,fallback);}
  function playEntry(id,fallback){const entry=state.manifest&&state.manifest.entries&&state.manifest.entries[id];if(!entry||!entry.src){status('该条标准音频尚未登记，已使用设备语音兜底');return false;}return playFile(entry.src,fallback);}
- global.KotonohaAudio=Object.freeze({configure,playText,playEntry,playDictionary,playFile,setRate,stop,getRate:()=>state.rate});
+ global.KotonohaAudio=Object.freeze({configure,playText,playEntry,playDictionary,playFile,setRate,stop,speakFallback,cancelSpeech,getRate:()=>state.rate});
 })(window);
