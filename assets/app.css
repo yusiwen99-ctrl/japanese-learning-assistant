@@ -764,8 +764,8 @@ html, body {
 body {
   position: static;
   inset: auto;
-  overflow-x: hidden;
-  overflow-y: auto;
+  overflow-x: clip;
+  overflow-y: visible;
 }
 .app {
   height: auto;
@@ -839,6 +839,63 @@ body:has(#kana:not(.hide)) #audioSpeedControls {
 #kanaArea .kana-cell:active,
 #kanaArea .kana-cell.is-loading,
 #kanaArea .kana-cell.is-playing {
+  background-color: var(--color-brand-soft, #E8EDE6) !important;
+  color: var(--color-brand-strong, #596D5C) !important;
+}
+
+
+/* iOS PWA status bar: paint the safe area as part of the page header, not a translucent overlay. */
+.app {
+  padding-top: 0 !important;
+}
+.hero {
+  padding-top: calc(22px + env(safe-area-inset-top, 0px));
+}
+@media (max-width: 420px) {
+  .hero {
+    padding-top: calc(17px + env(safe-area-inset-top, 0px));
+  }
+}
+
+/* Keep one native document scroller; the body must not establish a second scroll container. */
+html,
+body {
+  height: auto;
+  overflow-x: clip;
+}
+body {
+  overflow-y: visible;
+}
+
+/* Kana view: remove the floating playback controls entirely to avoid any visibility/position transition. */
+body:has(#kana:not(.hide)) #audioSpeedControls {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+/* Kana feedback is strictly paint-only; geometry, borders, outlines and shadows remain unchanged. */
+#kanaArea .kana-cell,
+#kanaArea .kana-cell:active,
+#kanaArea .kana-cell.is-loading,
+#kanaArea .kana-cell.is-playing,
+#kanaArea .kana-cell[aria-pressed="true"],
+#kanaArea .kana-cell:focus,
+#kanaArea .kana-cell:focus-visible,
+#kanaArea .kana-cell:focus:not(:focus-visible) {
+  border-width: 1px !important;
+  outline: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: background-color .12s ease, color .12s ease !important;
+}
+#kanaArea .kana-cell:active,
+#kanaArea .kana-cell.is-loading,
+#kanaArea .kana-cell.is-playing,
+#kanaArea .kana-cell[aria-pressed="true"] {
   background-color: var(--color-brand-soft, #E8EDE6) !important;
   color: var(--color-brand-strong, #596D5C) !important;
 }
