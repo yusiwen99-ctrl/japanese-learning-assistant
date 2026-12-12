@@ -330,7 +330,7 @@ for (const [lessonId, lesson] of Object.entries(foundationData)) {
     strictQuestionCount++;
   }
 }
-assert(foundationData['n5-l25'].questionLevelTags.length === foundationData['n5-l25'].questions.length, 'Lesson 25 level tags must remain aligned after normalization');
+assert(foundationData['n5-l25'].questions.length === 9, 'Lesson 25 condition/assumption lesson must contain exactly nine questions');
 console.log('Strict question schema passed for ' + strictQuestionCount + ' questions across all foundation courses.');
 
 
