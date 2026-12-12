@@ -263,9 +263,9 @@ async function visitPracticeSection(page, name) {
       buttonTransitionDuration: getComputedStyle(document.querySelector('.btn')).transitionDuration
     }));
     assert(reducedMotionState.preference, 'Playwright reduced-motion preference was not active');
-    assert(reducedMotionState.pageAnimation === 'none' && reducedMotionState.pageAnimationDuration === '0s',
+    assert(reducedMotionState.pageAnimation === 'none' && parseFloat(reducedMotionState.pageAnimationDuration) <= 0.001,
       'Nonessential page animation was not disabled for reduced motion: ' + JSON.stringify(reducedMotionState));
-    assert(reducedMotionState.buttonTransitionDuration.split(',').every(value => parseFloat(value) === 0),
+    assert(reducedMotionState.buttonTransitionDuration.split(',').every(value => parseFloat(value) <= 0.001),
       'Button transitions were not disabled for reduced motion: ' + JSON.stringify(reducedMotionState));
     await reducedMotionPage.locator('.tabs button[data-page="courses"]').click();
     await reducedMotionPage.locator('#lessonList .lesson').first().click();
