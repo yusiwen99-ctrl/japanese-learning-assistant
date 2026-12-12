@@ -312,6 +312,25 @@ for (const lesson of curriculum.filter(item => /^n5-l1[1-4]$/.test(item.id))) {
 }
 assert(lesson11To14.length === 4, 'Lessons 11–14 validation coverage is incomplete');
 
+
+const foundationDataContext = {};
+vm.runInNewContext(foundationSource + '\\nglobalThis.__foundationData = FOUNDATION_LESSONS;', foundationDataContext);
+const foundationData = foundationDataContext.__foundationData;
+let strictQuestionCount = 0;
+for (const [lessonId, lesson] of Object.entries(foundationData)) {
+  assert(Array.isArray(lesson.questions), 'Interactive questions must be an array: ' + lessonId);
+  for (let index = 0; index < lesson.questions.length; index++) {
+    const q = lesson.questions[index];
+    assert(Array.isArray(q) && q.length === 4, 'Question must be an exact four-element array: ' + lessonId + ' #' + (index + 1));
+    assert(Array.isArray(q[1]) && q[1].length === 4 && q[1].every(option => typeof option === 'string' && option.trim()), 'Question must have four non-empty string options: ' + lessonId + ' #' + (index + 1));
+    assert(Number.isInteger(q[2]) && q[2] >= 0 && q[2] <= 3, 'Correct answer index must be an integer from 0 to 3: ' + lessonId + ' #' + (index + 1));
+    assert(typeof q[3] === 'string' && q[3].trim(), 'Question explanation must be a non-empty string: ' + lessonId + ' #' + (index + 1));
+    strictQuestionCount++;
+  }
+}
+assert(foundationData['n5-l25'].questionLevelTags.length === foundationData['n5-l25'].questions.length, 'Lesson 25 level tags must remain aligned after normalization');
+console.log('Strict question schema passed for ' + strictQuestionCount + ' questions across all foundation courses.');
+
 const lesson25Start=foundationSource.indexOf("'n5-l25':{title:");
 const lesson25End=foundationSource.indexOf("\n'n4-l01':{",lesson25Start);
 assert(lesson25Start>=0&&lesson25End>lesson25Start,'Lesson 25 review bank is missing or malformed');
