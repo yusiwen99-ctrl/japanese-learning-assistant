@@ -378,6 +378,7 @@ for (let lessonNumber = 21; lessonNumber <= 25; lessonNumber++) {
 }
 assert(lesson21To25.length === 5, 'Lessons 21–25 validation coverage is incomplete');
 assert(appJs.includes('日本語の文字') && appJs.includes('日本語の構造'), 'Intro must contain the approved two modules');
+assert((appJs.match(/class=\\?\"home-intro-module\\?\"/g)||[]).length===2, 'Intro must contain exactly two modules and no legacy sections');
 assert(appJs.includes('inline-flex') && appJs.includes('home-intro-word') && appJs.includes('home-intro-particle'), 'Intro sentence blocks must use aligned inline-flex word capsules and particles');
 assert(appJs.includes('n5-review-shortcut') && appJs.includes('N5_COMPREHENSIVE_REVIEW'), 'N5 comprehensive review shortcut or data is missing');
 assert(foundationDataContext.__n5Review && foundationDataContext.__n5Review.questions.length >= 20, 'N5 comprehensive review must contain at least twenty test questions');
