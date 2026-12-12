@@ -971,3 +971,35 @@ body.is-kana-page #audioSpeedControls {
   opacity: 1;
   pointer-events: auto;
 }
+
+/* iOS Safari kana tap hardening: disable smooth root scrolling while the kana view is active.
+   Keep the document on one stable small-viewport root scroller; never use dynamic viewport height here. */
+html.is-kana-page {
+  scroll-behavior: auto !important;
+  scroll-padding-top: 0 !important;
+  height: auto !important;
+  min-height: 100svh !important;
+  overflow-anchor: none !important;
+}
+html.is-kana-page,
+html.is-kana-page body {
+  overflow-y: visible !important;
+  overflow-anchor: none !important;
+}
+html.is-kana-page body {
+  height: auto !important;
+  min-height: 100svh !important;
+}
+html.is-kana-page body .app {
+  height: auto !important;
+  min-height: 100svh !important;
+  max-height: none !important;
+  overflow: visible !important;
+  overflow-anchor: none !important;
+}
+/* Pointer-induced focus is removed in kana.js; preserve a visible ring for keyboard focus. */
+html.is-kana-page #kanaArea .kana-cell:focus-visible {
+  outline: 2px solid var(--color-brand, #82917D) !important;
+  outline-offset: 2px !important;
+  box-shadow: none !important;
+}
