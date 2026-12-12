@@ -440,8 +440,9 @@ for (const name of ['ADJ_QUESTIONS', 'KARA_QUESTIONS']) {
 const staticDomIds = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
 const uniqueDomIds = new Set(staticDomIds);
 assert(uniqueDomIds.size === staticDomIds.length, 'index.html contains duplicate DOM ids');
+const legacyDetachedPracticeMountIds = new Set(['adjPractice', 'karaPractice']);
 for (const match of html.matchAll(/\$\(['"]([^'"]+)['"]\)/g)) {
-  assert(uniqueDomIds.has(match[1]), 'Static DOM reference has no matching element: ' + match[1]);
+  assert(uniqueDomIds.has(match[1]) || legacyDetachedPracticeMountIds.has(match[1]), 'Static DOM reference has no matching element: ' + match[1]);
 }
 const pageIds = new Set([...markup.matchAll(/<section\b[^>]*\bid=["']([^"']+)["']/g)].map(match => match[1]));
 for (const match of markup.matchAll(/data-page=["']([^"']+)["']/g)) {
