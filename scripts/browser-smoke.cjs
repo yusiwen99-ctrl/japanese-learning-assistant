@@ -186,10 +186,19 @@ async function visitSection(page, name) {
     await page.locator('.tabs button[data-page="courses"]').click();
     await page.locator('#lessonList .lesson').first().click();
     await page.locator('#modal').waitFor({ state: 'visible' });
+    const firstLessonText = await page.locator('#modalContent').innerText();
+    assert(firstLessonText.includes('老师讲解') && firstLessonText.includes('名词判断句'),
+      'N5 lesson 1 teacher explanation module did not render');
+    assert(await page.locator('#modalContent button', { hasText: '听老师讲解' }).count() === 1,
+      'N5 lesson 1 teacher explanation audio control did not render');
     await page.locator('#modal button', { hasText: '关闭' }).click();
     // Reopening during the close animation must cancel the stale close timer.
     await page.locator('#lessonList .lesson').nth(1).click();
     await page.locator('#modal').waitFor({ state: 'visible' });
+    const secondLessonText = await page.locator('#modalContent').innerText();
+    assert(secondLessonText.includes('老师讲解') && secondLessonText.includes('それは何ですか。')
+      && !secondLessonText.includes('何を食べますか'),
+      'N5 lesson 2 teacher module or corrected item-indicator example did not render');
     await page.waitForTimeout(220);
     assert(await page.locator('#modal').isVisible(), 'A stale close timer hid a modal that had been reopened');
     await page.locator('#modal button', { hasText: '关闭' }).click();
@@ -350,6 +359,9 @@ async function visitSection(page, name) {
     await page.locator('.tabs button[data-page="listening"]').click();
     await page.locator('#listenArea button', { hasText: '开始听力练习' }).click();
     assert(await page.locator('#listenArea button').count() >= 2, 'Listening exercise did not render its answer choices');
+    const firstListeningOriginal = await page.evaluate(() => LISTENING_QUESTIONS[0].audio);
+    assert(!(await page.locator('#listenArea').innerText()).includes(firstListeningOriginal),
+      'Blind-listening original was visible before answer submission');
     const listeningCheckpointBeforeReload = await page.evaluate(() => JSON.parse(localStorage.getItem('jpStudyApp_v1'))?.activePractice || null);
     assert(listeningCheckpointBeforeReload?.module === 'basicListening' && listeningCheckpointBeforeReload.index === 0,
       'Listening checkpoint was not persisted before reload: ' + JSON.stringify(listeningCheckpointBeforeReload));
@@ -369,6 +381,8 @@ async function visitSection(page, name) {
     await page.locator('#listenChoices button').first().waitFor({ state: 'visible' });
     const firstListeningAnswer = await page.evaluate(() => LISTENING_QUESTIONS[window.__KOTONOHA_TEST__.listenIndex].a);
     await page.locator('#listenChoices button').nth(firstListeningAnswer).click();
+    assert((await page.locator('#listenArea').innerText()).includes(firstListeningOriginal),
+      'Blind-listening original was not revealed after answer submission');
     const answeredListening = await page.evaluate(() => JSON.parse(localStorage.getItem('jpStudyApp_v1')).activePractice);
     assert(answeredListening.module === 'basicListening' && answeredListening.answered === true,
       'Listening answer was not persisted before reload');
