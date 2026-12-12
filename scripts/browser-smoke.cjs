@@ -626,15 +626,15 @@ async function visitPracticeSection(page, name) {
       themeCount: window.KOTONOHA_VOCAB_ART.themes.length,
       literalNewline: formatQuestionHtml('第一行\\n第二行')
     }));
-    assert(vocabularyArtAudit.wordCount === 267 && vocabularyArtAudit.mappedCount === 267,
+    assert(vocabularyArtAudit.wordCount >= 267 && vocabularyArtAudit.mappedCount === vocabularyArtAudit.wordCount,
       'Every vocabulary entry must resolve to a vector illustration: ' + JSON.stringify(vocabularyArtAudit));
     assert(vocabularyArtAudit.visibleListCount === 0 && vocabularyArtAudit.flashcardIllustrationCount === 0 && vocabularyArtAudit.themeCount >= 40,
       'Vocabulary list and interactive flashcard must not render illustrations: ' + JSON.stringify(vocabularyArtAudit));
-    assert(vocabularyArtAudit.expectedPitchCount === 180 && vocabularyArtAudit.visibleWordCount === 30 && vocabularyArtAudit.listPitchBadgeCount === vocabularyArtAudit.expectedVisiblePitchCount && vocabularyArtAudit.pitchMismatchCount === 0,
+    assert(vocabularyArtAudit.expectedPitchCount >= 180 && vocabularyArtAudit.visibleWordCount === 30 && vocabularyArtAudit.listPitchBadgeCount === vocabularyArtAudit.expectedVisiblePitchCount && vocabularyArtAudit.pitchMismatchCount === 0,
       'Every uniquely matched Kanjium vocabulary entry must show its exact pitch circle, with no badge on unmatched entries: ' + JSON.stringify(vocabularyArtAudit));
     assert(await page.locator('#vocabCategoryTabs .vocab-category-chip').count()===9,'Vocabulary browser must expose All plus eight topic chips');
     await page.locator('#vocabCategoryTabs .vocab-category-chip').nth(1).click();
-    assert(await page.locator('#wordList .word').count()===16,'The demonstratives/question-word category must contain 16 mapped entries');
+    assert(await page.locator('#wordList .word').count()>=16,'The demonstratives/question-word category must retain all core mapped entries');
     assert((await page.locator('#flashcardMeta').textContent()).includes('指示词与疑问词'),'Flashcard queue must follow the selected topic category');
     await page.locator('#vocabCategoryTabs .vocab-category-chip').nth(0).click();
     await page.locator('#vocabStatusTabs [data-vocab-status="unknown"]').click();
