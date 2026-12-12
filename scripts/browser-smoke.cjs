@@ -632,8 +632,10 @@ async function visitPracticeSection(page, name) {
       'Literal backslash-n question stems must become HTML line breaks: ' + vocabularyArtAudit.literalNewline);
     await page.locator('#wordList .word .vocab-word-layout').first().click();
     await page.locator('#modal').waitFor({ state: 'visible' });
-    assert(await page.locator('#modalContent .vocab-illustration--detail svg').count() === 1,
-      'Vocabulary detail modal must render its thematic SVG illustration');
+    assert(await page.locator('#modalContent .vocab-illustration--detail svg').count() === 0,
+      'Vocabulary detail modal must remain compact without a generic top illustration');
+    assert(!(await page.locator('#modalContent').innerText()).includes('这是非动词词条，不适用动词活用'),
+      'Non-verb detail modal must not show an irrelevant conjugation placeholder');
     await page.locator('#modal button', { hasText: '关闭' }).click();
     await page.locator('#modal').waitFor({ state: 'hidden' });
     await assertSpeakerSvgButtons(page, '#wordList .word button', 'Vocabulary playback buttons');
