@@ -599,8 +599,8 @@ async function visitPracticeSection(page, name) {
       visibleListCount: document.querySelectorAll('#wordList .vocab-illustration[data-vocab-theme] svg').length,
       flashcardIllustrationCount: document.querySelectorAll('#flashcardIllustration svg').length,
       listPitchBadgeCount: document.querySelectorAll('#wordList .kotonoha-pitch-badge').length,
-      expectedPitchCount: window.KOTONOHA_WORDS.filter(word => Number.isInteger(window.KOTONOHA_PITCH_ACCENTS.get(word.jp+'\\u0000'+word.kana))).length,
-      pitchMismatchCount: Array.from(document.querySelectorAll('#wordList .word')).filter(row => { const word=window.KOTONOHA_WORDS.find(item=>item.id===row.dataset.vocabId); const expected=word?window.KOTONOHA_PITCH_ACCENTS.get(word.jp+'\\u0000'+word.kana):null; const badge=row.querySelector('.kotonoha-pitch-badge'); return Number.isInteger(expected)?(!badge||badge.textContent!==['⓪','①','②','③','④','⑤'][expected]):!!badge; }).length,
+      expectedPitchCount: window.KOTONOHA_WORDS.filter(word => Number.isInteger(window.KOTONOHA_PITCH_ACCENTS.get(word.jp+'\u0000'+word.kana))).length,
+      pitchMismatchCount: Array.from(document.querySelectorAll('#wordList .word')).filter(row => { const word=window.KOTONOHA_WORDS.find(item=>item.id===row.dataset.vocabId); const expected=word?window.KOTONOHA_PITCH_ACCENTS.get(word.jp+'\u0000'+word.kana):null; const badge=row.querySelector('.kotonoha-pitch-badge'); return Number.isInteger(expected)?(!badge||badge.textContent!==['⓪','①','②','③','④','⑤'][expected]):!!badge; }).length,
       flashcardPitchBadgeCount: document.querySelectorAll('#flashcardKana .kotonoha-pitch-badge').length,
       themeCount: window.KOTONOHA_VOCAB_ART.themes.length,
       literalNewline: formatQuestionHtml('第一行\\n第二行')
