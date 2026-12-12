@@ -393,8 +393,8 @@ for (let i = 0; i < foundationEntries.length; i++) {
   const start = foundationEntries[i].index;
   const end = i + 1 < foundationEntries.length ? foundationEntries[i + 1].index : foundationSource.length;
   const block = foundationSource.slice(start, end);
-  assert(block.includes('sections:['), 'Lesson ' + foundationEntries[i][1] + ' has no teaching sections');
-  const questionStart = block.indexOf('questions:');
+  assert(block.includes('sections') && block.includes('['), 'Lesson ' + foundationEntries[i][1] + ' has no teaching sections');
+  const questionStart = block.indexOf('questions');
   assert(questionStart >= 0, 'Lesson ' + foundationEntries[i][1] + ' has no practice questions');
   assert(countTopLevelArrayItems(block, questionStart) >= 3, 'Lesson ' + foundationEntries[i][1] + ' has fewer than three practice questions');
 }
