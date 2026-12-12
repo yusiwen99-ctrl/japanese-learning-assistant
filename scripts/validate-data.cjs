@@ -52,6 +52,20 @@ assert(markup.includes('data-action="review"') && markup.includes('data-action="
 assert(['home-brand-card','home-resume-card','home-vocab-card','home-industry-card'].every(name=>markup.includes(name)) && !markup.includes('home-reading-card') && markup.includes('単語トレーニング'), 'The restored four full-width homepage cards are incomplete');
 assert(markup.includes('id="shortReading"') && markup.includes('id="readingDetail"') && markup.includes('short-reading.css'), 'Short-reading list, detail route, or stylesheet is missing');
 assert(readingJs.includes('readingChapterTabs') && readingJs.includes('renderInteraction') && readingJs.includes('playEntry'), 'Four-tab reading UI and interactive voice choices are missing');
+const readingSources = [chapter1Data, chapter2Data, chapter3Data, freeCultureData];
+const missingReadingAudio = [];
+readingSources.forEach(source => (source.articles || []).forEach(article => {
+  (article.sentences || []).forEach(sentence => { if (!sentence.audioId || !audioManifest.entries[sentence.audioId]) missingReadingAudio.push(source.sourceId + ':' + article.id + ':' + sentence.audioId); });
+  if (article.interaction) {
+    const interaction = article.interaction;
+    if (!interaction.audioId || !audioManifest.entries[interaction.audioId]) missingReadingAudio.push(source.sourceId + ':' + article.id + ':interaction:' + interaction.audioId);
+    (interaction.options || []).forEach(option => { if (!option.audioId || !audioManifest.entries[option.audioId]) missingReadingAudio.push(source.sourceId + ':' + article.id + ':option:' + option.audioId); });
+  }
+}));
+assert(missingReadingAudio.length === 0, 'Short-reading audio bindings are missing manifest entries: ' + missingReadingAudio.join(', '));
+assert(audioManifest.entries.ch1_01_q && audioManifest.entries.ch1_01_q.text === '試験の開始まであと10分です。お手洗いは大丈夫ですか。', 'Chapter 1 Q05 question audio manifest mapping is missing or text-mismatched');
+assert(readingJs.includes('singlePlayback=false') && readingJs.includes('index-1,true'), 'Interactive short-reading question audio must play its own manifest entry instead of an out-of-range sentence queue');
+
 assert(['chapter1_prep','chapter2_japan','chapter3_global','free_culture'].every(key=>bootJs.includes(key)), 'Four independent reading data sources must load separately');
 assert(chapter1Data.sourceId==='chapter1_prep' && chapter1Data.articles.length===3 && chapter1Data.protagonist.age===29, 'Chapter 1 must include the 29-year-old protagonist and three stories');
 assert(chapter1Data.articles.every(article=>article.sentences.length===4 && article.interaction.options.length===2), 'Each Chapter 1 story must contain four sentences and two interactive choices');
@@ -71,18 +85,18 @@ assert(vocabulary.every(word => illustrationApi.themes.includes(illustrationApi.
 assert(illustrationApi.themes.length >= 40, 'The illustration library must include a broad set of distinct semantic SVG themes');
 assert(!illustrationJs.includes('<img') && !illustrationJs.includes('http://') && !illustrationJs.includes('https://'), 'Vocabulary illustrations must not load raster images or external resources');
 assert(markup.includes('vocab-illustrations.js') && markup.includes('id="flashcardIllustration"') && appJs.includes('vocabIllustrationHtml'), 'Vocabulary illustration asset must be loaded and rendered in flashcards, lists, and detail modal');
-assert(appJs.includes('.slice(0,300).forEach(w=>'), 'The vocabulary list must expose all 267 words, not truncate the final entries');
+assert(appJs.includes('vocabVisibleLimit=30') && appJs.includes('vocab-load-more') && appJs.includes('getFilteredVocabulary'), 'The vocabulary list must use incremental rendering and share filters with flashcards');\nassert(markup.includes('id="vocabCategoryTabs"') && markup.includes('data-vocab-status="unknown"') && markup.includes('data-vocab-status="known"'), 'Eight-category horizontal chips and mastery filters are missing');
 assert(appCss.includes('.vocab-illustration--list') && appCss.includes('.vocab-illustration--flashcard') && appCss.includes('.vocab-illustration--detail'), 'Vocabulary illustration microcard styles are incomplete');
 assert(appJs.includes('function formatQuestionHtml(value)') && appJs.includes("replace(/\\\\n/g,'<br>')") && appJs.includes('formatQuestionHtml(q.question)'), 'Literal \\n question-stem normalization is missing');
 
-assert(vocabulary.every(word => typeof word.accent === 'string' && typeof word.example === 'string' && typeof word.exampleZh === 'string'), 'All 231 vocabulary entries must carry explicit accent/example fields');
+assert(vocabulary.every(word => typeof word.accent === 'string' && typeof word.example === 'string' && typeof word.exampleZh === 'string'), 'All 267 vocabulary entries must carry explicit accent/example fields');
 assert(vocabulary.every(word => !word.accent || ['⓪','①','②','③'].includes(word.accent)), 'Only verified Tokyo accent nucleus markers ⓪①②③ may be stored');
 assert(vocabulary.every(word => word.example.length >= 5 && word.example.length <= 12), 'Every vocabulary example must stay within 5–12 Japanese characters');
-const industryWords = vocabulary.filter(word => word.category === '行业词汇');
+const allowedVocabularyCategories = ['demonstratives','people','food_items','places','time_numbers','verbs','adj_adv','expressions'];\nassert(vocabulary.every(word => typeof word.pos === 'string' && word.pos.length > 0 && allowedVocabularyCategories.includes(word.category)), 'Every vocabulary entry must preserve pos and use one of the eight semantic categories');\nassert(vocabulary.every(word => (word.pos === '动词') === (word.category === 'verbs')), 'Verb POS and semantic category must remain aligned');\nconst categoryCounts = Object.fromEntries(allowedVocabularyCategories.map(category => [category, vocabulary.filter(word => word.category === category).length]));\nassert(allowedVocabularyCategories.every(category => categoryCounts[category] > 0), 'All eight semantic vocabulary categories must contain entries');\nconst industryWords = vocabulary.filter(word => word.pos === '行业词汇');
 assert(industryWords.length === 50, 'The food-manufacturing vocabulary set must contain exactly 50 entries');
 const industryAudioEntries = industryWords.filter(word => audioManifest.entries[word.id] && audioManifest.entries[word.id].src === 'audio/industry/word_' + word.id + '.mp3');
 assert(industryAudioEntries.length === 50, 'All 50 industry words must map to dedicated MP3 manifest entries');
-assert(markup.includes('profile-title') && markup.includes('profile-subtitle') && !markup.includes('マイページ｜我的'), 'My page header must use the refined two-line Japanese hierarchy');
+assert(markup.includes('profile-title') && markup.includes('profile-subtitle') && !markup.includes('マイページ｜我的') && !markup.includes('<b>日语综合模拟考试</b>'), 'My page header must be refined and must not duplicate the mock exam entry');\nassert(appJs.includes("['reading','日本語の短文読解'") && !appJs.includes("['dictionary','文法ロジック辞典'"), 'The home introduction must not duplicate the grammar dictionary entry');\nassert(markup.includes('id="listenShuffleToggle"') && appJs.includes('function toggleListeningShuffle()') && appJs.includes('getListeningQuestion()'), 'Listening shuffle and restore-order controls are missing');
 
 assert(['n5LevelTrigger','n4LevelTrigger','n3LevelTrigger'].every(id=>markup.includes('id="'+id+'"')), 'N5/N4/N3 course level panels are incomplete');
 assert(appJs.includes('function openCoursePracticeRecords('), 'Course practice records modal handler is missing');
