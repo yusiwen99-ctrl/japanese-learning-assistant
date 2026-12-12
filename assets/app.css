@@ -788,3 +788,7 @@ body {
   visibility: visible !important;
   pointer-events: auto !important;
 }
+
+
+/* Kana cards are semantic div buttons; preserve the pointer affordance without native button focus behavior. */
+#kanaArea .kana-cell{cursor:pointer}
