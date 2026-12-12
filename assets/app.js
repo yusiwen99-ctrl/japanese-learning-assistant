@@ -737,6 +737,7 @@ function renderFlashcard(){
  const root=$('flashcardCard');if(!root)return;
  syncFlashcardDeck();
  const w=flashcardDeck[flashcardIndex],empty=!w;
+ if(empty)delete root.dataset.wordId;else root.dataset.wordId=w.id;
  const flipped=flashcardFlipped&&!empty;
  $('flashcardInner').classList.toggle('is-flipped',flipped);
  $('flashcardFront').setAttribute('aria-hidden',String(flipped));
