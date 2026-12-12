@@ -597,14 +597,18 @@ async function visitPracticeSection(page, name) {
       wordCount: window.KOTONOHA_WORDS.length,
       mappedCount: window.KOTONOHA_WORDS.filter(word => window.KOTONOHA_VOCAB_ART.render(word).includes('<svg')).length,
       visibleListCount: document.querySelectorAll('#wordList .vocab-illustration[data-vocab-theme] svg').length,
-      flashcardVisible: !!document.querySelector('#flashcardIllustration svg'),
+      flashcardIllustrationCount: document.querySelectorAll('#flashcardIllustration svg').length,
+      listPitchBadgeCount: document.querySelectorAll('#wordList .kotonoha-pitch-badge').length,
+      flashcardPitchBadgeCount: document.querySelectorAll('#flashcardKana .kotonoha-pitch-badge').length,
       themeCount: window.KOTONOHA_VOCAB_ART.themes.length,
       literalNewline: formatQuestionHtml('第一行\\n第二行')
     }));
     assert(vocabularyArtAudit.wordCount === 267 && vocabularyArtAudit.mappedCount === 267,
       'Every vocabulary entry must resolve to a vector illustration: ' + JSON.stringify(vocabularyArtAudit));
-    assert(vocabularyArtAudit.visibleListCount === 0 && vocabularyArtAudit.flashcardVisible && vocabularyArtAudit.themeCount >= 40,
-      'Vocabulary list must not render extra illustrations, while the flashcard illustration remains visible: ' + JSON.stringify(vocabularyArtAudit));
+    assert(vocabularyArtAudit.visibleListCount === 0 && vocabularyArtAudit.flashcardIllustrationCount === 0 && vocabularyArtAudit.themeCount >= 40,
+      'Vocabulary list and interactive flashcard must not render illustrations: ' + JSON.stringify(vocabularyArtAudit));
+    assert(vocabularyArtAudit.listPitchBadgeCount === 0 && vocabularyArtAudit.flashcardPitchBadgeCount === 0,
+      'Vocabulary list and interactive flashcard must not render partial pitch-circle badges: ' + JSON.stringify(vocabularyArtAudit));
     assert(vocabularyArtAudit.literalNewline === '第一行<br>第二行',
       'Literal backslash-n question stems must become HTML line breaks: ' + vocabularyArtAudit.literalNewline);
     await page.locator('#wordList .word .vocab-word-layout').first().click();
