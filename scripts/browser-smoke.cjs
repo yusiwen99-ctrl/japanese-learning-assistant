@@ -511,6 +511,17 @@ async function visitPracticeSection(page, name) {
     await page.locator('.tabs button[data-page="kana"]').click();
     await page.locator('#kanaArea .kana-cell').first().waitFor({ state: 'visible' });
     assert(await page.locator('#kanaArea .kana-cell').count() === 104, 'Basic kana module did not render all 104 kana entries');
+    const kanaSemantics = await page.locator('#kanaArea .kana-cell').evaluateAll(nodes => ({
+      allStaticContainers: nodes.every(node => node.tagName === 'DIV'),
+      allButtonRoles: nodes.every(node => node.getAttribute('role') === 'button'),
+      allRemovedFromTabOrder: nodes.every(node => node.getAttribute('tabindex') === '-1'),
+      allUnpressedInitially: nodes.every(node => node.getAttribute('aria-pressed') === 'false')
+    }));
+    assert(kanaSemantics.allStaticContainers && kanaSemantics.allButtonRoles &&
+      kanaSemantics.allRemovedFromTabOrder && kanaSemantics.allUnpressedInitially,
+      'Kana controls must be non-native, non-tabbable role=button containers: ' + JSON.stringify(kanaSemantics));
+    assert(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior) === 'auto',
+      'Document scrolling must not use global smooth behavior on the kana page');
     assert(await page.locator('#kanaArea .kana-cell .speaker-icon').count() === 104,
       'Kana playback controls must use the shared SVG speaker icon');
     const yoonGrid = page.locator('#kanaArea .kana-card').filter({ has: page.locator('h3', { hasText: '拗音' }) }).locator('.kana-grid');
@@ -2119,6 +2130,11 @@ async function visitPracticeSection(page, name) {
       const boxModel = { height: style.height, minHeight: style.minHeight, maxHeight: style.maxHeight,
         boxSizing: style.boxSizing, borderWidth: style.borderWidth, padding: style.padding };
       const stateBoxModels = { default: boxModel };
+      cell.setAttribute('aria-pressed','true');
+      const pressedStyle = getComputedStyle(cell);
+      stateBoxModels.pressed = { height: pressedStyle.height, minHeight: pressedStyle.minHeight, maxHeight: pressedStyle.maxHeight,
+        boxSizing: pressedStyle.boxSizing, borderWidth: pressedStyle.borderWidth, padding: pressedStyle.padding };
+      cell.setAttribute('aria-pressed','false');
       for (const state of ['active', 'is-active', 'is-loading', 'is-playing']) {
         cell.classList.add(state);
         const current = getComputedStyle(cell);
