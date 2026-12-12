@@ -748,7 +748,7 @@ function cancelFlashcardSpeechCheck(clearFeedback=true){
 }
 function cleanFlashcardSpeechText(value){return String(value??'').normalize('NFC').replace(/[\\s。、！？!?.,，．]/g,'');}
 function cleanFlashcardReading(value){
- return String(value??'').normalize('NFC').replace(/[（(][^）)]*[）)]/g,'').replace(/[0-9０-９⓪-⑳①-⑳]/g,'').replace(/[\\s。、！？!?.,，．]/g,'');
+ return String(value??'').normalize('NFC').replace(/[（(][^）)]*[）)]/g,'').replace(/[0-9０-９⓪①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳]/g,'').replace(/[\\s。、！？!?.,，．]/g,'');
 }
 function playFlashcardPassTone(){
  const AudioContextClass=window.AudioContext||window.webkitAudioContext;if(!AudioContextClass)return;
@@ -758,7 +758,7 @@ function playFlashcardPassTone(){
   const first=context.createOscillator(),second=context.createOscillator();first.type='sine';second.type='sine';
   first.frequency.setValueAtTime(587,start);first.frequency.exponentialRampToValueAtTime(880,start+0.19);
   second.frequency.setValueAtTime(880,start+0.21);second.frequency.exponentialRampToValueAtTime(1174,start+0.40);
-  first.connect(gain);second.connect(gain);first.start(start);first.stop(start+0.20);second.connect(gain);second.start(start+0.21);second.stop(start+0.42);
+  first.connect(gain);second.connect(gain);first.start(start);first.stop(start+0.20);second.start(start+0.21);second.stop(start+0.42);
   if(context.state==='suspended')context.resume().catch(()=>{});
   window.setTimeout(()=>context.close().catch(()=>{}),700);
  }catch(e){}
@@ -776,8 +776,8 @@ function startFlashcardSpeechCheck(){
  recognition.onresult=event=>{
   if(token!==flashcardRecognitionToken||flashcardDeck[flashcardIndex]?.id!==wordId)return;
   const result=event.results?.[event.resultIndex??0],alternatives=Array.from({length:result?.length||0},(_,i)=>String(result[i]?.transcript||'').trim()).filter(Boolean);
-  const expectedWord=cleanFlashcardSpeechText(w.jp),expectedReading=cleanFlashcardReading(w.kana);
-  const passed=alternatives.some(text=>{const candidate=cleanFlashcardSpeechText(text);return candidate===expectedWord||(expectedReading&&cleanFlashcardReading(text)===expectedReading);});
+  const expectedWord=cleanFlashcardSpeechText(w.jp),expectedReadings=String(w.kana??'').split(/[／/]/).map(cleanFlashcardReading).filter(Boolean);
+  const passed=alternatives.some(text=>{const candidate=cleanFlashcardSpeechText(text),reading=cleanFlashcardReading(text);return candidate===expectedWord||expectedReadings.includes(reading);});
   flashcardRecognitionListening=false;
   if(passed){
    flashcardSpeechPassed=true;
