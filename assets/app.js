@@ -732,11 +732,12 @@ function renderWords(){let q=$('search').value.trim().toLowerCase(),f=$('filter'
 let flashcardDeck=[],flashcardIndex=0,flashcardFlipped=false,flashcardFilterKey='';
 let flashcardRecognition=null,flashcardRecognitionListening=false,flashcardRecognitionToken=0,flashcardRecognitionAdvanceTimer=null,flashcardSpeechTimeoutTimer=null,flashcardSpeechPassed=false,flashcardSpeechLastTranscript='',flashcardSpeechError='',flashcardAudioContext=null;
 function flashcardSpeechSupported(){return typeof window!=='undefined'&&!!(window.SpeechRecognition||window.webkitSpeechRecognition);}
+function flashcardSpeechButtonMarkup(){return '<svg class="flashcard-speech-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8"/></svg><span>跟读检测</span>';}
 function syncFlashcardSpeechAvailability(){const button=$('flashcardSpeech');if(button)button.hidden=!flashcardSpeechSupported();}
 function resetFlashcardSpeechUi(clearFeedback=true){
  const button=$('flashcardSpeech'),status=$('flashcardSpeechStatus');
  flashcardRecognitionListening=false;flashcardSpeechPassed=false;
- if(button){button.disabled=false;button.classList.remove('is-listening','is-passed');button.textContent='🎤 跟读检测';}
+ if(button){button.disabled=false;button.classList.remove('is-listening','is-passed');button.innerHTML=flashcardSpeechButtonMarkup();}
  if(status&&clearFeedback){status.textContent='';status.classList.remove('is-success','is-error');}
 }
 function clearFlashcardSpeechTimeout(){if(flashcardSpeechTimeoutTimer!==null){window.clearTimeout(flashcardSpeechTimeoutTimer);flashcardSpeechTimeoutTimer=null;}}
@@ -793,7 +794,7 @@ function finishFlashcardSpeechFailure(token){
  if(token!==flashcardRecognitionToken||flashcardSpeechPassed)return;
  clearFlashcardSpeechTimeout();flashcardRecognitionListening=false;
  const button=$('flashcardSpeech'),status=$('flashcardSpeechStatus');
- if(button){button.disabled=false;button.classList.remove('is-listening');button.textContent='🎤 跟读检测';}
+ if(button){button.disabled=false;button.classList.remove('is-listening');button.innerHTML=flashcardSpeechButtonMarkup();}
  if(status){
   status.textContent=flashcardSpeechLastTranscript?'识别为「'+flashcardSpeechLastTranscript+'」，请重新朗读':(flashcardSpeechError==='no-speech'?'未检测到声音，请点击重试':flashcardSpeechError||'未检测到声音，请点击重试');
   status.classList.remove('is-success');status.classList.add('is-error');
@@ -818,7 +819,7 @@ function startFlashcardSpeechCheck(){
   const active=flashcardRecognition;flashcardRecognition=null;
   if(active){try{active.abort();}catch(error){}}
   const timeoutButton=$('flashcardSpeech'),timeoutStatus=$('flashcardSpeechStatus');
-  if(timeoutButton){timeoutButton.disabled=false;timeoutButton.classList.remove('is-listening');timeoutButton.textContent='🎤 跟读检测';}
+  if(timeoutButton){timeoutButton.disabled=false;timeoutButton.classList.remove('is-listening');timeoutButton.innerHTML=flashcardSpeechButtonMarkup();}
   if(timeoutStatus){timeoutStatus.textContent=flashcardSpeechLastTranscript?'识别为「'+flashcardSpeechLastTranscript+'」，请重新朗读':'未检测到声音，请点击重试';timeoutStatus.classList.remove('is-success');timeoutStatus.classList.add('is-error');}
  },6000);
  recognition.onresult=event=>{
@@ -854,7 +855,7 @@ function startFlashcardSpeechCheck(){
  try{recognition.start();}catch(error){
   if(token===flashcardRecognitionToken){
    clearFlashcardSpeechTimeout();flashcardRecognitionListening=false;flashcardRecognition=null;
-   if(button){button.disabled=false;button.classList.remove('is-listening');button.textContent='🎤 跟读检测';}
+   if(button){button.disabled=false;button.classList.remove('is-listening');button.innerHTML=flashcardSpeechButtonMarkup();}
    if(status){status.textContent='无法启动语音识别，请点击重试';status.classList.add('is-error');}
   }
  }
