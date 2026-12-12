@@ -349,10 +349,16 @@ async function visitPracticeSection(page, name) {
     assert(await page.locator('#modal .menu-modal, #modal.menu-modal').count() === 1, 'Category modal must use the clean header style');
     await page.locator('#modal .home-category-option[data-category-page="about"]').click();
     await page.locator('#modal').waitFor({state:'visible'});
-    assert(await page.locator('#modalContent h2').innerText() === '零基础日语入门全景地图', 'Intro map heading is missing');
-    assert(await page.locator('#modalContent .home-intro-card').count() === 4, 'Intro map must contain four beginner cards');
-    assert(await page.locator('#modalContent .home-intro-action').count() === 4, 'Intro map must expose all four quick links');
-    assert((await page.locator('#modalContent .home-intro-route').innerText()).includes('① 认拼音') && (await page.locator('#modalContent .home-intro-route').innerText()).includes('④ 练实战'), 'Four-step learning route is incomplete');
+    const introHeadings = await page.locator('#modalContent .home-intro-module h3').allTextContents();
+    assert(JSON.stringify(introHeadings) === JSON.stringify(['日本語の文字', '日本語の構造']), 'Intro must contain only the two approved modules');
+    assert(await page.locator('#modalContent .home-intro-module').count() === 2, 'Intro must contain exactly two modules');
+    assert(await page.locator('#modalContent .home-intro-script').count() === 3, 'Intro must compare hiragana, katakana, and kanji');
+    assert(await page.locator('#modalContent .home-intro-word').count() === 9 && await page.locator('#modalContent .home-intro-particle').count() === 7, 'Intro sentence word capsules and independent particles are incomplete');
+    assert(await page.locator('#modalContent .home-intro-word .tag').count() === 9, 'Every sentence word capsule must have a centered Chinese component label');
+    const introFlex = await page.locator('#modalContent .home-intro-word').first().evaluate(node => getComputedStyle(node).display);
+    assert(introFlex === 'inline-flex', 'Intro word capsules must use inline-flex vertical alignment');
+    const introText = await page.locator('#modalContent').innerText();
+    assert(introText.includes('ありがとう') && introText.includes('コーヒー') && introText.includes('私・日本・食べる') && !introText.includes('零基础日语入门全景地图'), 'Intro character examples or legacy text are incorrect');
     await page.locator('#modal button', {hasText:'关闭'}).click();
     await page.locator('#modal').waitFor({state:'hidden'});
     const modalCleanup = await page.evaluate(() => ({
