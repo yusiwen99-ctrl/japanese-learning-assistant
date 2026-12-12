@@ -1577,7 +1577,7 @@ async function visitPracticeSection(page, name) {
     await vocabPage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
     await visitSection(vocabPage, 'vocab');
     const vocabBefore = await vocabPage.evaluate(async () => {
-      const japanese = document.querySelector('#flashcardJapanese')?.textContent || '';
+      const japanese = document.querySelector('#flashcardJapanese')?.childNodes[0]?.textContent?.trim() || '';
       const words = await fetch('./vocabulary.json').then(response => response.json());
       const saved = JSON.parse(localStorage.getItem('jpStudyApp_v1') || '{}');
       return { id: words.find(word => word.jp === japanese)?.id, known: saved.known || [] };
