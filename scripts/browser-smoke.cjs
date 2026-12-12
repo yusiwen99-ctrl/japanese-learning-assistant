@@ -2148,6 +2148,51 @@ async function visitPracticeSection(page, name) {
         width: rect.width, height: rect.height, border: getComputedStyle(cell).borderWidth,
         padding: getComputedStyle(cell).padding, focused: document.activeElement === cell };
     });
+    // Force the WebKit native-button focus path while scrolled away from the tile.
+    // This catches the synthesized-click focus behavior that ordinary headless taps may not reproduce.
+    const focusGuardBefore = await touchPage.evaluate(() => {
+      const cell = document.querySelector('#kanaArea .kana-cell');
+      window.scrollTo(0, document.documentElement.scrollHeight);
+      const before = {
+        y: window.scrollY,
+        cardTop: cell.getBoundingClientRect().top,
+        pageTop: window.visualViewport ? window.visualViewport.pageTop : window.scrollY,
+        viewportHeight: window.visualViewport ? window.visualViewport.height : window.innerHeight,
+        scrollBehavior: getComputedStyle(document.documentElement).scrollBehavior,
+        tabIndex: cell.tabIndex
+      };
+      cell.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, pointerType: 'touch' }));
+      cell.focus();
+      const focusedAfterPointerFocus = document.activeElement === cell;
+      cell.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
+      return { ...before, focusedAfterPointerFocus, focusedAfterClick: document.activeElement === cell };
+    });
+    await touchPage.waitForTimeout(220);
+    await touchPage.evaluate(() => new Promise(resolve =>
+      requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(resolve)))));
+    const focusGuardAfter = await touchPage.evaluate(() => {
+      const cell = document.querySelector('#kanaArea .kana-cell');
+      return {
+        y: window.scrollY,
+        cardTop: cell.getBoundingClientRect().top,
+        pageTop: window.visualViewport ? window.visualViewport.pageTop : window.scrollY,
+        viewportHeight: window.visualViewport ? window.visualViewport.height : window.innerHeight,
+        scrollBehavior: getComputedStyle(document.documentElement).scrollBehavior,
+        focused: document.activeElement === cell,
+        htmlKanaClass: document.documentElement.classList.contains('is-kana-page'),
+        bodyKanaClass: document.body.classList.contains('is-kana-page')
+      };
+    });
+    assert(focusGuardBefore.tabIndex === 0 && focusGuardBefore.scrollBehavior === 'auto' &&
+      !focusGuardBefore.focusedAfterPointerFocus && !focusGuardBefore.focusedAfterClick &&
+      !focusGuardAfter.focused && focusGuardAfter.htmlKanaClass && focusGuardAfter.bodyKanaClass &&
+      Math.abs(focusGuardBefore.y - focusGuardAfter.y) < 0.5 &&
+      Math.abs(focusGuardBefore.cardTop - focusGuardAfter.cardTop) < 0.5 &&
+      Math.abs(focusGuardBefore.pageTop - focusGuardAfter.pageTop) < 0.5 &&
+      Math.abs(focusGuardBefore.viewportHeight - focusGuardAfter.viewportHeight) < 0.5 &&
+      focusGuardAfter.scrollBehavior === 'auto',
+      'Pointer-induced native button focus must be blurred without changing document/visual viewport position, while retaining keyboard tab access: ' +
+      JSON.stringify({ focusGuardBefore, focusGuardAfter }));
     const stateBoxModelsStable = Object.values(kanaBefore.stateBoxModels)
       .every(value => JSON.stringify(value) === JSON.stringify(kanaBefore.stateBoxModels.default));
     assert(stateBoxModelsStable &&
