@@ -835,8 +835,6 @@ function renderFlashcard(){
   return;
  }
  $('flashcardProgress').textContent=(flashcardIndex+1)+' / '+flashcardDeck.length;
- if($('flashcardSpeechStatus')){$('flashcardSpeechStatus').textContent='';$('flashcardSpeechStatus').classList.remove('is-success','is-error');}
- if($('flashcardSpeech')){$('flashcardSpeech').disabled=false;$('flashcardSpeech').classList.remove('is-listening','is-passed');$('flashcardSpeech').textContent='🎤 跟读检测';}
  $('flashcardJapanese').innerHTML=escapeAudioHtml(w.jp)+pitchBadgeHtml(w);
  $('flashcardKana').textContent=w.kana;
  $('flashcardMeaning').textContent=w.zh;
