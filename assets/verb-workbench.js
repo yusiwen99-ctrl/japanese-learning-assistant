@@ -119,10 +119,10 @@ function renderTips(){
  $('vw-tips-list').innerHTML=tips.map((t,i)=>'<article class="vw-tip '+(i===0?'is-open':'')+'" data-tip-card><button type="button" class="vw-tip-heading" aria-expanded="'+(i===0?'true':'false')+'"><span>第 '+(i+1)+' 课</span><b>'+t[0]+'</b><i class="vw-tip-arrow" aria-hidden="true"></i></button><div class="vw-tip-body" style="display:'+(i===0?'block':'none')+'"><section><b>卡壳现场</b><p>'+t[1]+'</p></section><section><b>大白话破局</b><p>'+t[2]+'</p></section><section><b>一秒口诀</b><p class="vw-rule">'+t[3]+'</p></section><section><b>错误 vs 正确对比例句</b><div class="vw-example"><b class="vw-example-label wrong">错误示例</b><strong>'+t[4]+'</strong><small>'+t[5]+'</small><span>'+t[6]+'</span><button class="secondary" data-say="'+t[4]+'">朗读</button></div><div class="vw-example"><b class="vw-example-label correct">正确示例</b><strong>'+t[7]+'</strong><small>'+t[8]+'</small><span>'+t[9]+'</span><button class="secondary" data-say="'+t[7]+'">朗读</button></div></section></div></article>').join('');
 }
 function open(id){
- if(active)return;let visible=[...document.querySelectorAll('main section')].find(x=>!x.classList.contains('hide')&&!x.id.startsWith('vw-'));
+ if(active)return;let visible=[...document.querySelectorAll('main > section')].find(x=>!x.classList.contains('hide')&&!x.id.startsWith('vw-'));
  sourcePage=visible?visible.id:'home';sourceScroll=window.scrollY;sourceExpandedLevels=['N5','N4','N3'].filter(level=>{let list=$(level==='N5'?'n5LessonList':level.toLowerCase()+'LessonList');return list&&!list.classList.contains('hide');});
  if(typeof window.go==='function')window.go('home');
- document.querySelectorAll('main section').forEach(x=>x.classList.add('hide'));
+ document.querySelectorAll('main > section').forEach(x=>x.classList.add('hide'));
  $(id).classList.remove('hide');active=true;document.querySelector('.tabs').classList.add('vw-nav-hidden');document.querySelectorAll('.vw-back').forEach(button=>button.textContent=sourcePage==='home'?'← 返回首页':'← 返回课程');window.scrollTo(0,0);
 }
 function back(){if(!active)return;active=false;document.querySelector('.tabs').classList.remove('vw-nav-hidden');if(typeof window.go==='function')window.go(sourcePage);if(sourcePage==='courses'){['N5','N4','N3'].forEach(level=>{let list=$(level==='N5'?'n5LessonList':level.toLowerCase()+'LessonList'),trigger=$(level.toLowerCase()+'LevelTrigger');if(list){let open=sourceExpandedLevels.includes(level);list.classList.toggle('hide',!open);if(trigger)trigger.setAttribute('aria-expanded',String(open));}});}window.scrollTo(0,sourceScroll);}
