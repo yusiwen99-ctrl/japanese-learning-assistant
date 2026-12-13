@@ -71,7 +71,7 @@ function go(page){
  const previousPage=activePage;
  const outgoing=document.getElementById(previousPage);
  const incoming=document.getElementById(page);
- if(previousPage==='shadowing'&&page!=='shadowing'){shadowSessionToken++;stopShadowPlayback();if(shadowRecorder&&shadowRecorder.state!=='inactive')stopShadowRecording();if(shadowRecognition){try{shadowRecognition.abort();}catch(e){}shadowRecognition=null;}speakToken++;if('speechSynthesis'in window)window.speechSynthesis.cancel();}
+ if(previousPage==='shadowing'&&page!=='shadowing'){shadowSessionToken++;resetShadowRecognition();stopShadowPlayback();if(shadowRecorder&&shadowRecorder.state!=='inactive')stopShadowRecording();if(shadowRecognition){try{shadowRecognition.abort();}catch(e){}shadowRecognition=null;}speakToken++;if('speechSynthesis'in window&&!flashcardEncouragementPlaying)window.speechSynthesis.cancel();}
  else if(activePage!==page&&'speechSynthesis'in window&&!flashcardEncouragementPlaying){speakToken++;window.speechSynthesis.cancel();}
  if(pageExitTimer!==null){window.clearTimeout(pageExitTimer);pageExitTimer=null;}
  const sections=[...document.querySelectorAll('main section')];
@@ -896,7 +896,7 @@ function speakFlashcardEncouragement(phrase){
      flashcardEncouragementPlaying=true;
      synthesis.speak(utterance);
      // iOS Safari may omit onend; resolve without cancelling or truncating the utterance.
-     flashcardEncouragementTimer=window.setTimeout(finish,1350);
+     flashcardEncouragementTimer=window.setTimeout(finish,Math.max(5000,phrase.length*350));
     }catch(error){finish();}
    },250);
   }catch(error){finish();}
@@ -1162,52 +1162,90 @@ function setListeningRate(rate){listenRate=rate===0.8?0.8:1;if(window.KotonohaAu
 
 // accent is the Tokyo pitch-accent nucleus for accentWord; cross-checked against Kanjium-derived dictionary entries.
 const SHADOW_LINES=[
-{jp:'毎日、日本語を勉強します。',kana:'まいにち、にほんごをべんきょうします。',group:'N4核心口语',accent:1,accentWord:'毎日',zh:'我每天学习日语。'},
-{jp:'日本語は難しいですが、おもしろいです。',kana:'にほんごはむずかしいですが、おもしろいです。',group:'N4核心口语',accent:0,accentWord:'日本語',zh:'日语虽然难，但是很有趣。'},
-{jp:'将来、日本で働きたいです。',kana:'しょうらい、にほんではたらきたいです。',group:'N4核心口语',accent:1,accentWord:'将来',zh:'将来我想在日本工作。'},
-{jp:'おはようございます。今日もよろしくお願いします。',kana:'おはようございます。きょうもよろしくおねがいします。',group:'寒暄与职场敬语',accent:1,accentWord:'今日',zh:'早上好。今天也请多关照。'},
-{jp:'お疲れさまです。先に失礼します。',kana:'おつかれさまです。さきにしつれいします。',group:'寒暄与职场敬语',accent:2,accentWord:'失礼',zh:'辛苦了。我先告辞了。'},
-{jp:'確認していただき、ありがとうございます。',kana:'かくにんしていただき、ありがとうございます。',group:'寒暄与职场敬语',accent:0,accentWord:'確認',zh:'感谢您帮忙确认。'},
-{jp:'もう一度説明していただけませんか。',kana:'もういちどせつめいしていただけませんか。',group:'寒暄与职场敬语',accent:0,accentWord:'説明',zh:'能请您再说明一次吗？'},
-{jp:'少し待ってもらってもいいですか。',kana:'すこしまってもらってもいいですか。',group:'寒暄与职场敬语',accent:2,accentWord:'少し',zh:'可以请您稍等一下吗？'},
-{jp:'明日は早く出勤するつもりです。',kana:'あしたははやくしゅっきんするつもりです。',group:'N4核心口语',accent:3,accentWord:'明日',zh:'我打算明天早点上班。'},
-{jp:'雨が降りそうなので、傘を持って行きます。',kana:'あめがふりそうなので、かさをもっていきます。',group:'N4核心口语',accent:1,accentWord:'雨',zh:'看起来要下雨，所以我带伞去。'},
-{jp:'仕事が終わってから、買い物に行きます。',kana:'しごとがおわってから、かいものにいきます。',group:'N4核心口语',accent:0,accentWord:'仕事',zh:'工作结束后，我去购物。'},
-{jp:'日本へ来る前に、少し日本語を勉強しました。',kana:'にほんへくるまえに、すこしにほんごをべんきょうしました。',group:'N4核心口语',accent:2,accentWord:'日本',zh:'来日本之前，我学了一点日语。'},
-{jp:'分からないことがあったら、聞いてください。',kana:'わからないことがあったら、きいてください。',group:'寒暄与职场敬语',accent:2,accentWord:'分かる',zh:'如果有不明白的地方，请问我。'},
-{jp:'手洗いの後、アルコールで消毒してください。',kana:'てあらいのあと、あるこおるでしょうどくしてください。',group:'食品制造现场',accent:0,accentWord:'消毒',zh:'洗手之后，请用酒精消毒。'},
-{jp:'作業を始める前に、体調を確認します。',kana:'さぎょうをはじめるまえに、たいちょうをかくにんします。',group:'食品制造现场',accent:1,accentWord:'作業',zh:'开始作业之前，确认身体状况。'},
-{jp:'冷蔵庫の温度を記録しました。',kana:'れいぞうこのおんどをきろくしました。',group:'食品制造现场',accent:1,accentWord:'温度',zh:'已经记录了冷藏库的温度。'},
-{jp:'賞味期限とロット番号を確認してください。',kana:'しょうみきげんとろっとばんごうをかくにんしてください。',group:'食品制造现场',accent:1,accentWord:'賞味',zh:'请确认最佳食用期限和批次编号。'},
-{jp:'手袋が破れたので、新しいものに交換します。',kana:'てぶくろがやぶれたので、あたらしいものにこうかんします。',group:'食品制造现场',accent:2,accentWord:'手袋',zh:'因为手套破了，所以我换一副新的。'},
-{jp:'機械に異常があります。すぐに報告します。',kana:'きかいにいじょうがあります。すぐにほうこくします。',group:'食品制造现场',accent:0,accentWord:'異常',zh:'机器有异常。我马上报告。'},
-{jp:'記録の数字をもう一度確認してもいいですか。',kana:'きろくのすうじをもういちどかくにんしてもいいですか。',group:'食品制造现场',accent:0,accentWord:'記録',zh:'可以让我再确认一次记录上的数字吗？'}
+{jp:"おはようございます。",kana:"おはようございます。",group:"基础问候",zh:"早上好。"},
+{jp:"こんにちは。",kana:"こんにちは。",group:"基础问候",zh:"你好／下午好。"},
+{jp:"こんばんは。",kana:"こんばんは。",group:"基础问候",zh:"晚上好。"},
+{jp:"ありがとうございます。",kana:"ありがとうございます。",group:"基础问候",zh:"非常感谢。"},
+{jp:"すみません。",kana:"すみません。",group:"基础问候",zh:"不好意思／对不起。"},
+{jp:"お願いします。",kana:"おねがいします。",group:"基础问候",zh:"拜托了。"},
+{jp:"お元気ですか。",kana:"おげんきですか。",group:"基础问候",zh:"你好吗？"},
+{jp:"はい、元気です。",kana:"はい、げんきです。",group:"基础问候",zh:"是的，我很好。"},
+{jp:"また明日。",kana:"またあした。",group:"基础问候",zh:"明天见。"},
+{jp:"お先に失礼します。",kana:"おさきにしつれいします。",group:"基础问候",zh:"我先告辞了。"},
+{jp:"私は中国人です。",kana:"わたしはちゅうごくじんです。",group:"日常交流",zh:"我是中国人。"},
+{jp:"これは何ですか。",kana:"これはなんですか。",group:"日常交流",zh:"这是什么？"},
+{jp:"水をください。",kana:"みずをください。",group:"日常交流",zh:"请给我水。"},
+{jp:"もう一度お願いします。",kana:"もういちどおねがいします。",group:"日常交流",zh:"请再说一遍。"},
+{jp:"ゆっくり話してください。",kana:"ゆっくりはなしてください。",group:"日常交流",zh:"请说慢一点。"},
+{jp:"日本語が少し分かります。",kana:"にほんごがすこしわかります。",group:"日常交流",zh:"我懂一点日语。"},
+{jp:"今日は忙しいです。",kana:"きょうはいそがしいです。",group:"日常交流",zh:"今天很忙。"},
+{jp:"今、時間がありますか。",kana:"いま、じかんがありますか。",group:"日常交流",zh:"现在有时间吗？"},
+{jp:"大丈夫です。",kana:"だいじょうぶです。",group:"日常交流",zh:"没关系／没问题。"},
+{jp:"ちょっと待ってください。",kana:"ちょっとまってください。",group:"日常交流",zh:"请稍等一下。"},
+{jp:"これはいくらですか。",kana:"これはいくらですか。",group:"购物与点餐",zh:"这个多少钱？"},
+{jp:"これをください。",kana:"これをください。",group:"购物与点餐",zh:"请给我这个。"},
+{jp:"カードで払えますか。",kana:"かあどではらえますか。",group:"购物与点餐",zh:"可以刷卡吗？"},
+{jp:"袋をお願いします。",kana:"ふくろをおねがいします。",group:"购物与点餐",zh:"请给我一个袋子。"},
+{jp:"メニューを見せてください。",kana:"めにゅうをみせてください。",group:"购物与点餐",zh:"请给我看菜单。"},
+{jp:"おすすめは何ですか。",kana:"おすすめはなんですか。",group:"购物与点餐",zh:"有什么推荐？"},
+{jp:"水を一つお願いします。",kana:"みずをひとつおねがいします。",group:"购物与点餐",zh:"请来一杯水。"},
+{jp:"これは辛いですか。",kana:"これはからいですか。",group:"购物与点餐",zh:"这个辣吗？"},
+{jp:"ここで食べます。",kana:"ここでたべます。",group:"购物与点餐",zh:"我在这里吃。"},
+{jp:"お会計をお願いします。",kana:"おかいけいをおねがいします。",group:"购物与点餐",zh:"麻烦结账。"},
+{jp:"駅はどこですか。",kana:"えきはどこですか。",group:"问路与交通",zh:"车站在哪里？"},
+{jp:"ここへ行きたいです。",kana:"ここへいきたいです。",group:"问路与交通",zh:"我想去这里。"},
+{jp:"この電車は東京へ行きますか。",kana:"このでんしゃはとうきょうへいきますか。",group:"问路与交通",zh:"这趟电车去东京吗？"},
+{jp:"次の駅で降ります。",kana:"つぎのえきでおります。",group:"问路与交通",zh:"我在下一站下车。"},
+{jp:"切符はどこで買いますか。",kana:"きっぷはどこでかいますか。",group:"问路与交通",zh:"车票在哪里买？"},
+{jp:"何時に始まりますか。",kana:"なんじにはじまりますか。",group:"问路与交通",zh:"几点开始？"},
+{jp:"今、何時ですか。",kana:"いま、なんじですか。",group:"问路与交通",zh:"现在几点？"},
+{jp:"何分かかりますか。",kana:"なんぷんかかりますか。",group:"问路与交通",zh:"需要几分钟？"},
+{jp:"右に曲がってください。",kana:"みぎにまがってください。",group:"问路与交通",zh:"请向右转。"},
+{jp:"まっすぐ行ってください。",kana:"まっすぐいってください。",group:"问路与交通",zh:"请一直往前走。"},
+{jp:"助けてください。",kana:"たすけてください。",group:"求助与确认",zh:"请帮帮我。"},
+{jp:"道が分かりません。",kana:"みちがわかりません。",group:"求助与确认",zh:"我不认识路。"},
+{jp:"日本語で何と言いますか。",kana:"にほんごでなんといいますか。",group:"求助与确认",zh:"用日语怎么说？"},
+{jp:"もう分かりました。",kana:"もうわかりました。",group:"求助与确认",zh:"我已经明白了。"},
+{jp:"まだ分かりません。",kana:"まだわかりません。",group:"求助与确认",zh:"我还不明白。"},
+{jp:"これは合っていますか。",kana:"これはあっていますか。",group:"求助与确认",zh:"这个是正确的吗？"},
+{jp:"もう一度確認してください。",kana:"もういちどかくにんしてください。",group:"求助与确认",zh:"请再确认一次。"},
+{jp:"気分が悪いです。",kana:"きぶんがわるいです。",group:"求助与确认",zh:"我身体不舒服。"},
+{jp:"病院へ行きたいです。",kana:"びょういんへいきたいです。",group:"求助与确认",zh:"我想去医院。"},
+{jp:"ゆっくりお願いします。",kana:"ゆっくりおねがいします。",group:"求助与确认",zh:"请慢一点。"}
 ];
-let shadowIndex=0,shadowMode='sentence',shadowRecorder=null,shadowChunks=[],shadowBlob=null,shadowUrl=null,shadowStream=null,shadowRecognition=null,shadowSessionToken=0,shadowPlayback=null;
+let shadowIndex=0,shadowGroupIndex=0,shadowMode='sentence',shadowOrderMode='sequential',shadowOrder=[],shadowRecorder=null,shadowChunks=[],shadowBlob=null,shadowUrl=null,shadowStream=null,shadowRecognition=null,shadowSessionToken=0,shadowPlayback=null,shadowSpeechPassed=false,shadowLastEncouragement='';
 function syncShadowRecordingControls(){
  const recording=Boolean(shadowRecorder&&shadowRecorder.state!=='inactive');
  $('recordStart').disabled=recording;
  $('recordStop').disabled=!recording;
  if(!recording&&$('recordStatus').textContent.startsWith('正在录音'))$('recordStatus').textContent='录音状态已中断。请确认麦克风已释放后重新开始。';
 }
-function renderShadowing(){syncShadowRecordingControls();updateShadowSentence();updateShadowMode();}
-function updateShadowSentence(){const x=SHADOW_LINES[shadowIndex];$('shadowSentenceLabel').textContent='第'+(shadowIndex+1)+'句 / 共'+SHADOW_LINES.length+'句';$('shadowJapanese').textContent=x.jp;$('shadowChinese').textContent=x.zh;let meta=$('shadowPronunciationMeta');if(!meta){meta=document.createElement('p');meta.id='shadowPronunciationMeta';meta.className='sub';$('shadowJapanese').insertAdjacentElement('afterend',meta);}const circles=['⓪','①','②','③','④','⑤'];meta.textContent=(x.group||'')+' · 假名：'+x.kana+'　东京音声调核：'+(circles[x.accent]||'⓪')+'（'+x.accentWord+'）';}
-function updateShadowMode(){$('modeSentence').style.background=shadowMode==='sentence'?'#e5eee2':'';$('modeShadow').style.background=shadowMode==='shadow'?'#e5eee2':'';$('shadowModeDesc').textContent=shadowMode==='sentence'?'逐句模式：先播放一句标准音，再录制这一句。':'影子跟读：录音与标准音同步进行，请跟随播放即时朗读。';}
+const SHADOW_GROUPS=['基础问候','日常交流','购物与点餐','问路与交通','求助与确认'];
+function currentShadowLine(){return SHADOW_LINES[shadowOrder[shadowIndex]??shadowGroupIndex*10+shadowIndex];}
+function resetShadowRecognition(){if(shadowRecognition){try{shadowRecognition.abort();}catch(e){}shadowRecognition=null;}shadowSpeechPassed=false;}
+function resetShadowOrder(){const first=shadowGroupIndex*10;shadowOrder=Array.from({length:10},(_,i)=>first+i);if(shadowOrderMode==='random'){for(let i=shadowOrder.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shadowOrder[i],shadowOrder[j]]=[shadowOrder[j],shadowOrder[i]];}}shadowIndex=0;}
+function renderShadowGroupTabs(){const root=$('shadowGroupTabs');if(!root)return;root.replaceChildren();SHADOW_GROUPS.forEach((name,index)=>{const button=document.createElement('button');button.type='button';button.className='secondary shadow-group-tab'+(index===shadowGroupIndex?' is-active':'');button.textContent='第'+(index+1)+'组';button.setAttribute('aria-pressed',String(index===shadowGroupIndex));button.onclick=()=>setShadowGroup(index);root.append(button);});}
+function updateShadowOrderButton(){const b=$('shadowOrderToggle');if(!b)return;b.textContent=shadowOrderMode==='random'?'随机打乱':'顺序练习';b.setAttribute('aria-pressed',String(shadowOrderMode==='random'));}
+function renderShadowing(){resetShadowOrder();renderShadowGroupTabs();updateShadowSentence();updateShadowMode();syncShadowRecordingControls();updateShadowOrderButton();}
+function toggleShadowOrder(){if(shadowRecordingActive()){$('recordStatus').textContent='请先停止录音，再切换练习顺序。';return;}prepareShadowSentenceChange();shadowOrderMode=shadowOrderMode==='random'?'sequential':'random';resetShadowOrder();updateShadowOrderButton();updateShadowSentence();}
+function setShadowGroup(index){if(index<0||index>=5||index===shadowGroupIndex)return;if(shadowRecordingActive()){$('recordStatus').textContent='请先停止录音，再切换分组。';return;}prepareShadowSentenceChange();shadowGroupIndex=index;resetShadowOrder();renderShadowGroupTabs();updateShadowSentence();}
+function syncShadowRecordingControls(){const recording=Boolean(shadowRecorder&&shadowRecorder.state!=='inactive');$('recordStart').disabled=recording;$('recordStop').disabled=!recording;if(!recording&&$('recordStatus').textContent.startsWith('正在录音'))$('recordStatus').textContent='录音状态已中断。请确认麦克风已释放后重新开始。';}
+function updateShadowSentence(){const x=currentShadowLine();$('shadowSentenceLabel').textContent='第'+(shadowIndex+1)+'句 / 本组10句';$('shadowJapanese').textContent=x.jp;$('shadowChinese').textContent=x.zh;$('shadowPronunciationMeta').textContent='假名：'+x.kana;}
+function updateShadowMode(){$('shadowModeDesc').textContent='听一句标准日语，录一句自己的朗读；识别后自动核对文字。';}
 function shadowRecordingActive(){return Boolean(shadowRecorder&&shadowRecorder.state!=='inactive');}
-function prepareShadowSentenceChange(){
- if(shadowRecordingActive()){$('recordStatus').textContent='请先停止当前录音，再切换句子。';return false;}
- stopShadowPlayback();
- if(shadowUrl){URL.revokeObjectURL(shadowUrl);shadowUrl=null;}
- shadowBlob=null;shadowChunks=[];$('playUserRecording').disabled=true;
- $('recordStatus').textContent='已切换句子，请重新录音。';
- $('shadowTranscript').textContent='语音识别仅用于检查转写文字，不代表发音准确度。';
- return true;
-}
-function setShadowMode(mode){if(shadowRecordingActive()){$('recordStatus').textContent='录音进行中，请先停止录音再切换跟读模式。';return;}shadowMode=mode;updateShadowMode();}
-function playShadowStandard(){speak(SHADOW_LINES[shadowIndex].jp);}
+function prepareShadowSentenceChange(){if(shadowRecordingActive()){$('recordStatus').textContent='请先停止当前录音，再切换句子。';return false;}shadowSessionToken++;stopShadowPlayback();resetShadowRecognition();if(shadowUrl){URL.revokeObjectURL(shadowUrl);shadowUrl=null;}shadowBlob=null;shadowChunks=[];$('playUserRecording').disabled=true;const bubble=$('shadowEncouragementBubble');if(bubble){bubble.hidden=true;bubble.textContent='';}$('recordStatus').textContent='已切换句子，请重新录音。';$('shadowTranscript').textContent='录音后将自动识别并核对当前短句。';return true;}
+function setShadowMode(mode){shadowMode=mode;updateShadowMode();}
+function playShadowStandard(){speak(currentShadowLine().jp);}
 function previousShadowSentence(){if(shadowIndex===0||!prepareShadowSentenceChange())return;shadowIndex--;updateShadowSentence();}
-function nextShadowSentence(){if(shadowIndex===SHADOW_LINES.length-1||!prepareShadowSentenceChange())return;shadowIndex++;updateShadowSentence();}
+function nextShadowSentence(){if(shadowIndex===9||!prepareShadowSentenceChange())return;shadowIndex++;updateShadowSentence();}
+function normalizeShadowKana(value){return cleanFlashcardReading(value).replace(/[ァ-ヶ]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0x60));}
+function shadowSpeechCandidates(value){const base=normalizeShadowKana(value),set=new Set([base]);for(const [from,to] of [['は','わ'],['へ','え'],['を','お']]){if(base.includes(from))set.add(base.replaceAll(from,to));if(base.includes(to))set.add(base.replaceAll(to,from));}return set;}
+function shadowSpeechMatches(transcript,line){const spoken=cleanFlashcardSpeechText(transcript),kana=normalizeShadowKana(transcript),expected=cleanFlashcardSpeechText(line.jp),reading=normalizeShadowKana(line.kana);if(spoken===expected||kana===reading)return true;const expectedForms=shadowSpeechCandidates(reading);for(const candidate of shadowSpeechCandidates(kana))if(expectedForms.has(candidate))return true;return false;}
+function startShadowRecognition(token,line){const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;if(!Recognition){$('shadowTranscript').textContent='当前浏览器不支持日语语音识别；录音仍可回放，但无法自动判题。';return;}resetShadowRecognition();const recognition=new Recognition();shadowRecognition=recognition;recognition.lang='ja-JP';recognition.interimResults=false;recognition.continuous=false;recognition.maxAlternatives=3;$('shadowTranscript').textContent='正在听取朗读……';recognition.onresult=event=>{if(token!==shadowSessionToken||currentShadowLine()!==line||shadowSpeechPassed)return;const alternatives=event.results?.[event.results.length-1]||[];const heard=Array.from(alternatives).map(x=>String(x.transcript||'')).filter(Boolean);const matched=heard.find(x=>shadowSpeechMatches(x,line));if(matched)finishShadowSpeechPass(recognition,token,line,matched);else $('shadowTranscript').textContent='识别结果：'+(heard[0]||'未识别')+'。请对照假名再试一次。';};recognition.onerror=event=>{if(token!==shadowSessionToken||shadowSpeechPassed)return;const messages={'no-speech':'没有检测到清晰语音，请重新录制。','not-allowed':'麦克风或语音识别权限未开启。','network':'语音识别网络连接失败，请检查网络。','audio-capture':'没有检测到麦克风。','language-not-supported':'当前设备不支持日语语音识别，请使用支持 ja-JP 的浏览器。'};$('shadowTranscript').textContent=messages[event.error]||'语音识别未完成，请重新录制。';};recognition.onend=()=>{if(shadowRecognition===recognition)shadowRecognition=null;};try{recognition.start();}catch(e){shadowRecognition=null;$('shadowTranscript').textContent='无法启动语音识别，请重新点击录音。';}}
+async function finishShadowSpeechPass(recognition,token,line,transcript){if(shadowSpeechPassed||token!==shadowSessionToken)return;shadowSpeechPassed=true;try{recognition.stop();}catch(e){}if(shadowRecognition===recognition)shadowRecognition=null;if(shadowRecorder&&shadowRecorder.state!=='inactive')stopShadowRecording();$('shadowTranscript').textContent='✓ 识别正确：'+transcript;$('recordStatus').textContent='读准了！正在播放新之助的鼓励语音。';const phrase=chooseFlashcardEncouragementPhrase();const bubble=$('shadowEncouragementBubble');bubble.textContent=phrase;bubble.hidden=false;playFlashcardPassTone();await speakFlashcardEncouragement(phrase);if(token!==shadowSessionToken||currentShadowLine()!==line)return;if(shadowIndex<9){if(shadowUrl){URL.revokeObjectURL(shadowUrl);shadowUrl=null;}shadowBlob=null;shadowChunks=[];$('playUserRecording').disabled=true;shadowIndex++;updateShadowSentence();$('recordStatus').textContent='下一句已就绪，请继续录音。';}else $('recordStatus').textContent='本组10句已完成！可以切换下一组继续练习。';}
 async function startShadowRecording(){
+ unlockFlashcardAudioFromGesture();unlockFlashcardSpeechFromGesture();
+ const bubble=$('shadowEncouragementBubble');if(bubble)bubble.hidden=true;
  const sessionToken=++shadowSessionToken;
  if(!window.isSecureContext){$('recordStatus').textContent='录音需要安全连接。请通过 https:// 打开网站，不要使用本地文件地址。';return;}if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){$('recordStatus').textContent='当前浏览器不支持网页录音。请更新 Safari 或 Chrome，并确认使用 HTTPS。';return;}
  $('recordStart').disabled=true;
@@ -1242,10 +1280,9 @@ async function startShadowRecording(){
    if(shadowUrl)URL.revokeObjectURL(shadowUrl);
    shadowUrl=URL.createObjectURL(shadowBlob);
    $('playUserRecording').disabled=false;$('recordStart').disabled=false;$('recordStop').disabled=true;
-   $('recordStatus').textContent='录音完成，可以回放并与标准音对比。';
+   if(!shadowSpeechPassed)$('recordStatus').textContent='录音完成，可以回放并与标准音对比。';
   };
-  recorder.start();$('recordStart').disabled=true;$('recordStop').disabled=false;$('recordStatus').textContent='正在录音……请清晰朗读当前句子。';
-  if(shadowMode==='shadow'){playShadowStandard();}
+  recorder.start();$('recordStart').disabled=true;$('recordStop').disabled=false;$('recordStatus').textContent='正在录音……请清晰朗读当前短句。';startShadowRecognition(sessionToken,currentShadowLine());
  }catch(e){
   if(acquiredStream){acquiredStream.getTracks().forEach(t=>t.stop());if(shadowStream===acquiredStream)shadowStream=null;}
   if(createdRecorder&&shadowRecorder===createdRecorder)shadowRecorder=null;
@@ -1253,12 +1290,7 @@ async function startShadowRecording(){
   if(sessionToken===shadowSessionToken&&activePage==='shadowing'){$('recordStart').disabled=false;$('recordStop').disabled=true;const reasons={NotAllowedError:'麦克风权限被拒绝。请在 iPhone 设置中允许当前浏览器使用麦克风，并检查网站权限。',PermissionDeniedError:'麦克风权限被拒绝。请在浏览器的网站设置中允许麦克风。',NotFoundError:'没有检测到可用麦克风，请检查设备输入设备。',NotReadableError:'麦克风可能正被其他应用占用，请关闭其他录音或通话应用后重试。',SecurityError:'浏览器安全策略阻止了麦克风访问，请使用 HTTPS 并检查网站权限。',OverconstrainedError:'当前设备无法满足录音设置，请检查麦克风设备后重试。',AbortError:'麦克风启动被中断，请重新点击开始录音。'};$('recordStatus').textContent='无法启用麦克风：'+(reasons[e.name]||e.message||'请检查设备、麦克风权限和浏览器设置。');}
  }
 }
-function stopShadowRecording(){if(!shadowRecorder||shadowRecorder.state==='inactive')return;$('recordStart').disabled=true;$('recordStop').disabled=true;try{shadowRecorder.stop();}catch(e){if(shadowStream){shadowStream.getTracks().forEach(t=>t.stop());shadowStream=null;}shadowRecorder=null;shadowChunks=[];$('recordStart').disabled=false;$('recordStop').disabled=true;$('recordStatus').textContent='录音未能正常结束，麦克风已释放。请重新尝试。';}}
-function recognizeShadowSpeech(){
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){$('shadowTranscript').textContent='当前浏览器没有提供网页语音识别功能。你仍可播放标准音和自己的录音进行听觉对比。';return;}
- try{if(shadowRecognition){shadowRecognition.abort();}shadowRecognition=new SR();shadowRecognition.lang='ja-JP';shadowRecognition.interimResults=false;shadowRecognition.maxAlternatives=1;$('shadowTranscript').textContent='正在识别……请在提示后朗读当前句子。';shadowRecognition.onresult=e=>{$('shadowTranscript').textContent='识别结果：'+e.results[0][0].transcript+'。注意：这是语音转文字结果，不是发音评分。';};shadowRecognition.onerror=e=>{const reasons={'not-allowed':'语音识别权限被拒绝，请检查浏览器麦克风权限。','service-not-allowed':'当前浏览器或系统未开放语音识别服务。','audio-capture':'没有检测到可用麦克风。','no-speech':'没有检测到清晰语音，请靠近麦克风再试。','network':'语音识别网络连接失败，请检查网络后重试。','language-not-supported':'当前设备不支持日语语音识别。','aborted':'语音识别已取消。'};$('shadowTranscript').textContent='语音识别未成功：'+(reasons[e.error]||e.error||'未知错误')+'。可继续使用录音回放对比；识别结果不代表发音评分。';};shadowRecognition.onend=()=>{};shadowRecognition.start();}catch(e){$('shadowTranscript').textContent='无法启动语音识别，请稍后重试。';}
-}
+function stopShadowRecording(){if(!shadowRecorder||shadowRecorder.state==='inactive')return;$('recordStart').disabled=true;$('recordStop').disabled=true;if(shadowRecognition){try{shadowRecognition.stop();}catch(e){}}try{shadowRecorder.stop();}catch(e){if(shadowStream){shadowStream.getTracks().forEach(t=>t.stop());shadowStream=null;}shadowRecorder=null;shadowChunks=[];$('recordStart').disabled=false;$('recordStop').disabled=true;$('recordStatus').textContent='录音未能正常结束，麦克风已释放。请重新尝试。';}}
 function stopShadowPlayback(){if(shadowPlayback){shadowPlayback.pause();shadowPlayback.currentTime=0;shadowPlayback=null;}}
 function playShadowRecording(){if(!shadowUrl){$('recordStatus').textContent='请先完成一次录音。';return;}stopShadowPlayback();const audio=new Audio(shadowUrl);shadowPlayback=audio;audio.onended=()=>{if(shadowPlayback===audio)shadowPlayback=null;};audio.onerror=()=>{$('recordStatus').textContent='录音无法播放，请重试或检查浏览器音频权限。';if(shadowPlayback===audio)shadowPlayback=null;};audio.play().catch(()=>{$('recordStatus').textContent='录音无法播放，请重试或检查浏览器音频权限。';if(shadowPlayback===audio)shadowPlayback=null;});}
 
@@ -1611,7 +1643,7 @@ $('toggleTimer').onclick=()=>state.timer.active?endTimer():startTimer();
 const kotonohaStartTimer=startTimer,kotonohaEndTimer=endTimer;
 startTimer=function(){kotonohaStartTimer();if(state.timer.active){$('toggleTimer').textContent='タイマー終了';$('timerState').textContent='学習時間を記録中';}};
 endTimer=function(){kotonohaEndTimer();if(!state.timer.active){$('toggleTimer').textContent='タイマー開始';$('timerState').textContent='今回の学習を記録しました';}};
-if(state.timer.active){$('toggleTimer').textContent='タイマー終了';$('timerState').textContent='学習時間を記録中';}else{$('toggleTimer').textContent='タイマー開始';$('timerState').textContent='学習時間を記録していません';}document.addEventListener('visibilitychange',()=>{if(document.hidden){if(window.KotonohaAudio)window.KotonohaAudio.stop();shadowSessionToken++;stopShadowPlayback();if(shadowRecorder&&shadowRecorder.state!=='inactive')stopShadowRecording();if(shadowRecognition){try{shadowRecognition.abort();}catch(e){}shadowRecognition=null;}speakToken++;if('speechSynthesis'in window)window.speechSynthesis.cancel();}else if(activePage==='shadowing'){syncShadowRecordingControls();}});window.addEventListener('pagehide',()=>{shadowSessionToken++;stopShadowPlayback();if(shadowRecorder&&shadowRecorder.state!=='inactive')stopShadowRecording();if(shadowRecognition){try{shadowRecognition.abort();}catch(e){}shadowRecognition=null;}if(shadowUrl){URL.revokeObjectURL(shadowUrl);shadowUrl=null;shadowBlob=null;}speakToken++;if('speechSynthesis'in window)window.speechSynthesis.cancel();});setInterval(()=>{let t=fmt(secondsToday());$('timer').textContent=t;$('progressTimer').textContent=t;if($('toggleTimer'))$('toggleTimer').textContent=state.timer.active?'タイマー終了':'タイマー開始';if($('timerState'))$('timerState').textContent=state.timer.active?'学習時間を記録中':'学習時間を記録していません';},1000);
+if(state.timer.active){$('toggleTimer').textContent='タイマー終了';$('timerState').textContent='学習時間を記録中';}else{$('toggleTimer').textContent='タイマー開始';$('timerState').textContent='学習時間を記録していません';}document.addEventListener('visibilitychange',()=>{if(document.hidden){if(window.KotonohaAudio)window.KotonohaAudio.stop();shadowSessionToken++;stopShadowPlayback();if(shadowRecorder&&shadowRecorder.state!=='inactive')stopShadowRecording();if(shadowRecognition){try{shadowRecognition.abort();}catch(e){}shadowRecognition=null;}speakToken++;if('speechSynthesis'in window&&!flashcardEncouragementPlaying)window.speechSynthesis.cancel();}else if(activePage==='shadowing'){syncShadowRecordingControls();}});window.addEventListener('pagehide',()=>{shadowSessionToken++;stopShadowPlayback();if(shadowRecorder&&shadowRecorder.state!=='inactive')stopShadowRecording();if(shadowRecognition){try{shadowRecognition.abort();}catch(e){}shadowRecognition=null;}if(shadowUrl){URL.revokeObjectURL(shadowUrl);shadowUrl=null;shadowBlob=null;}speakToken++;if('speechSynthesis'in window)window.speechSynthesis.cancel();});setInterval(()=>{let t=fmt(secondsToday());$('timer').textContent=t;$('progressTimer').textContent=t;if($('toggleTimer'))$('toggleTimer').textContent=state.timer.active?'タイマー終了':'タイマー開始';if($('timerState'))$('timerState').textContent=state.timer.active?'学習時間を記録中':'学習時間を記録していません';},1000);
 function countPendingWrongAnswers(){return Object.keys(state.courseWrong||{}).length+(state.industryWrong||[]).filter(x=>!x.reviewed).length+(state.industryKnowledgeWrong||[]).filter(x=>!x.reviewed).length;}
 function stats(){let n=state.known.length,w=countPendingWrongAnswers(),p=Math.round(n/WORDS.length*100);if($('myWords'))$('myWords').textContent=WORDS.length;$('vocabTotal').textContent=WORDS.length;if($('myKnown'))$('myKnown').textContent=n;if($('myWrong'))$('myWrong').textContent=w;$('progressText').textContent=`已掌握 ${n} / ${WORDS.length} 条词汇（${p}%）；待复习 ${w} 条。`;$('progressBar').style.width=p+'%';renderCourseProgress();renderHomeResumeCard();}
 function renderCourseProgress(){const root=$('courseProgress');if(!root)return;const ids=Object.keys(state.courseResults||{});const wrong=Object.values(state.courseWrong||{});const exams=state.examSessions||[];if(!ids.length&&!wrong.length&&!exams.length){root.textContent='尚无课程练习记录。';return}root.innerHTML='';ids.sort((a,b)=>Number(a.slice(-2))-Number(b.slice(-2))).forEach(id=>{const r=state.courseResults[id]&&typeof state.courseResults[id]==='object'?state.courseResults[id]:{},l=LESSONS.find(x=>x.id===id),p=document.createElement('p'),score=Number.isFinite(r.score)?r.score:0,total=Number.isFinite(r.total)?r.total:0,percent=Number.isFinite(r.percentage)?r.percentage:Number.isFinite(r.percent)?r.percent:(total>0?Math.round(score/total*100):0);const levelBreakdown=r.levelBreakdown&&typeof r.levelBreakdown==='object'?Object.entries(r.levelBreakdown).map(([level,item])=>level+' '+item.correct+'/'+item.total+'题（'+item.percentage+'%）').join('；'):'';p.textContent=(l?l.title:id)+'：最近一次 '+score+'/'+total+' 题（'+percent+'%）'+(levelBreakdown?'｜分级：'+levelBreakdown:'');root.append(p)});if(exams.length){const h=document.createElement('b');h.textContent='N5 模拟考试记录';root.append(h);sortPracticeSessionsByCompletion(exams).slice(-5).reverse().forEach(r=>{const p=document.createElement('p');p.textContent=r.date+'：'+r.score+'/'+r.total+' 题（'+r.percent+'%）';root.append(p)})}const summary=document.createElement('p');summary.textContent='全部模块待复习错题：'+countPendingWrongAnswers()+' 道';root.append(summary);wrong.slice(-5).forEach(x=>{const p=document.createElement('p');p.textContent='错题：'+x.question+'｜正确答案：'+x.answer;root.append(p)})}

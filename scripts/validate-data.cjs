@@ -1185,17 +1185,17 @@ assert(listeningBank.every(q=>[q.audio,q.kana,q.zh,q.clue,q.why].every(x=>typeof
 const listeningGroups=listeningBank.reduce((out,q)=>(out[q.group]=(out[q.group]||0)+1,out),{});
 assert(listeningGroups.N5===10&&listeningGroups.N4===12&&listeningGroups['食品製造']===8,'Listening topic distribution must be N5 10 / N4 12 / food manufacturing 8');
 const shadowBank=extractArrayLiteral(html,'SHADOW_LINES');
-assert(shadowBank.length===20,'Shadowing practice must contain exactly 20 lines');
-assert(shadowBank.every(q=>[q.jp,q.kana,q.zh,q.accentWord].every(x=>typeof x==='string'&&x.trim())&&Number.isInteger(q.accent)&&q.accent>=0&&q.accent<=5),'Every shadowing line must include Japanese, kana, Chinese, accent word, and a 0-5 accent nucleus');
+assert(shadowBank.length===50,'Shadowing practice must contain exactly 50 lines');
+assert(shadowBank.every(q=>[q.jp,q.kana,q.zh,q.group].every(x=>typeof x==='string'&&x.trim())),'Every shadowing line must include Japanese, kana, Chinese, and group metadata');
 const shadowGroups=shadowBank.reduce((out,q)=>(out[q.group]=(out[q.group]||0)+1,out),{});
-assert(shadowGroups['寒暄与职场敬语']===6&&shadowGroups['N4核心口语']===7&&shadowGroups['食品制造现场']===7,'Shadowing group distribution must be greetings/workplace 6 / N4 speaking 7 / food manufacturing 7');
+assert(['基础问候','日常交流','购物与点餐','问路与交通','求助与确认'].every(group=>shadowGroups[group]===10)&&Object.keys(shadowGroups).length===5,'Shadowing practice must contain five fixed groups of ten sentences');
 const mockBank=extractArrayLiteral(html,'MOCK_EXAM_QUESTIONS');
 assert(mockBank.length===50,'Mock exam bank must contain exactly 50 questions');
 assert(mockBank.every(q=>[q.jp,q.kana,q.zh,q.why,q.distractors].every(x=>typeof x==='string'&&x.trim())),'Every mock exam question must include full answer sentence, kana, translation, detailed explanation, and distractor analysis');
 assert(mockBank.filter(q=>q.group==='助词').length===15&&mockBank.filter(q=>q.group==='词汇').length===15&&mockBank.filter(q=>q.group==='语法').length===10&&mockBank.filter(q=>q.group==='阅读').length===5&&mockBank.filter(q=>q.group==='听力').length===5,'Mock exam distribution must be particles 15 / vocabulary 15 / grammar 10 / reading 5 / listening 5');
 assert(mockBank.filter(q=>q.kind==='listening').every(q=>typeof q.audioText==='string'&&q.audioText.trim()),'Every mock listening question must have pre-answer audio text');
 assert(html.includes("startMockExam('random25')")&&html.includes("all50"),'Mock exam must expose random-25 and sequential-50 modes');
-console.log('Validated ' + checkedQuestions + ' questions across ' + questionBanks.length + ' question banks, plus 30 listening, 20 shadowing, and 50 mock-exam items.');
+console.log('Validated ' + checkedQuestions + ' questions across ' + questionBanks.length + ' question banks, plus 30 listening, 50 shadowing, and 50 mock-exam items.');
 console.log('Validated ' + vocabulary.length + ' vocabulary items, ' + verbs.length + ' verb conjugation sets, ' + adjectives.length + ' adjective sets, ' + vocabulary.filter(word => word.pos === '行业词汇').length + ' industry terms, ' + grammarIds.length + ' grammar points, and ' + curriculum.length + ' linked N5 lesson entries.');
 
 // Keep exported Blob URLs alive long enough for slower mobile browser download handoff.
@@ -1315,7 +1315,7 @@ for(const [module,retryFlag] of Object.entries(completionRetryFlags)){
 console.log('Validated atomic practice completion and failed-save rollback.');
 console.log('Validated manual study timer lifecycle and local-midnight session splitting.');
 const recordingUiSyncStart=html.indexOf('function syncShadowRecordingControls()');
-const recordingUiSyncEnd=html.indexOf('function renderShadowing()',recordingUiSyncStart);
+const recordingUiSyncEnd=html.indexOf('function updateShadowSentence()',recordingUiSyncStart);
 assert(recordingUiSyncStart>=0&&recordingUiSyncEnd>recordingUiSyncStart,'Recording controls must have a dedicated state synchronizer');
 const recordingUiSync=html.slice(recordingUiSyncStart,recordingUiSyncEnd);
 assert(recordingUiSync.includes("shadowRecorder&&shadowRecorder.state!=='inactive'"),'Recording UI must derive button state from the actual recorder state');
@@ -1323,27 +1323,27 @@ assert(recordingUiSync.includes("$('recordStart').disabled=recording")&&recordin
 assert(html.includes("else if(activePage==='shadowing'){syncShadowRecordingControls();}"),'Returning to the visible tab must resynchronize recording controls');
 assert(html.includes("if(!recording&&$('recordStatus').textContent.startsWith('正在录音'))"),'An interrupted recording must not leave a misleading active-recording status');
 console.log('Validated recording-control recovery after tab visibility interruptions.');
-const shadowNavigationStart=html.indexOf('function shadowRecordingActive()');
+const shadowNavigationStart=html.indexOf('function resetShadowRecognition(){');
 const shadowNavigationEnd=html.indexOf('async function startShadowRecording()',shadowNavigationStart);
 assert(shadowNavigationStart>=0&&shadowNavigationEnd>shadowNavigationStart,'Recording guards must be defined before recording startup');
 const shadowNavigation=html.slice(shadowNavigationStart,shadowNavigationEnd);
 assert(shadowNavigation.includes("if(shadowRecordingActive()){$('recordStatus').textContent='请先停止当前录音，再切换句子。';return false;}"),'Sentence navigation must be blocked while a recording is active');
-assert(shadowNavigation.includes("if(shadowRecordingActive()){$('recordStatus').textContent='录音进行中，请先停止录音再切换跟读模式。';return;}"),'Changing shadowing mode must be blocked while a recording is active');
+assert(shadowNavigation.includes("if(shadowRecordingActive()){$('recordStatus').textContent='请先停止录音，再切换练习顺序。';return;}"),'Changing the sentence order must be blocked while a recording is active');
 assert(shadowNavigation.includes('URL.revokeObjectURL(shadowUrl)')&&shadowNavigation.includes("$('playUserRecording').disabled=true"),'Changing sentences must discard the previous sentence recording to prevent mismatched playback');
 assert(html.includes("recorder.onerror=e=>{")&&html.includes("recordingFailed=true;console.warn('跟读录音发生错误'")&&html.includes("recordingStream.getTracks().forEach(t=>t.stop())"),'Recorder errors must release microphone tracks if recorder shutdown fails');
 console.log('Validated recorder error cleanup and sentence-to-recording association safeguards.');
 
  // Phase 4 runtime regression fixtures for sentence/recording association and mode locks.
-const shadowRuntimeStart=html.indexOf('function shadowRecordingActive(){');
+const shadowRuntimeStart=html.indexOf('function resetShadowRecognition(){');
 const shadowRuntimeEnd=html.indexOf('async function startShadowRecording()',shadowRuntimeStart);
 assert(shadowRuntimeStart>=0&&shadowRuntimeEnd>shadowRuntimeStart,'Shadowing runtime helpers are missing');
 const shadowRuntimeSource=html.slice(shadowRuntimeStart,shadowRuntimeEnd);
-const shadowElements={recordStatus:{textContent:''},playUserRecording:{disabled:false},shadowTranscript:{textContent:''}};
+const shadowElements={recordStatus:{textContent:''},playUserRecording:{disabled:false},shadowTranscript:{textContent:''},shadowSentenceLabel:{textContent:''},shadowJapanese:{textContent:''},shadowChinese:{textContent:''},shadowPronunciationMeta:{textContent:''}};
 const shadowRuntime={
-  shadowRecorder:{state:'recording'},shadowMode:'sentence',shadowIndex:1,
+  shadowRecorder:{state:'recording'},shadowMode:'sentence',shadowIndex:1,shadowSessionToken:1,shadowRecognition:null,shadowSpeechPassed:false,shadowOrderMode:'sequential',
   shadowUrl:'blob:previous-recording',shadowBlob:{size:123},shadowChunks:[{size:123}],
   shadowPlayback:{pause(){this.paused=true;},currentTime:0},
-  SHADOW_LINES:[{jp:'一つ目',zh:'第一句'},{jp:'二つ目',zh:'第二句'},{jp:'三つ目',zh:'第三句'}],
+  SHADOW_LINES:Array.from({length:10},(_,i)=>({jp:'第'+(i+1)+'句',kana:'だい'+(i+1)+'く',zh:'第'+(i+1)+'句'})),shadowOrder:Array.from({length:10},(_,i)=>i),shadowGroupIndex:0,currentShadowLine(){return shadowRuntime.SHADOW_LINES[shadowRuntime.shadowOrder[shadowRuntime.shadowIndex]??shadowRuntime.shadowIndex];},
   $:id=>shadowElements[id],
   URL:{revoked:[],revokeObjectURL(url){this.revoked.push(url);}},
   stopShadowPlayback(){this.playbackStopped=true;this.shadowPlayback=null;},
@@ -1355,8 +1355,8 @@ shadowRuntime.previousShadowSentence();
 assert(shadowRuntime.shadowIndex===1,'Previous sentence navigation must not change the active sentence while recording');
 assert(shadowRuntime.shadowMode==='sentence','Changing shadow mode must not take effect while recording');
 assert(shadowElements.recordStatus.textContent.includes('先停止当前录音'),'Active recording must explain why navigation is blocked');
-shadowRuntime.setShadowMode('shadow');
-assert(shadowRuntime.shadowMode==='sentence','Shadowing mode must remain unchanged during an active recording');
+shadowRuntime.toggleShadowOrder();
+assert(shadowRuntime.shadowOrderMode==='sequential','Changing sentence order must remain blocked during an active recording');
 shadowRuntime.shadowRecorder.state='inactive';
 shadowRuntime.previousShadowSentence();
 assert(shadowRuntime.shadowIndex===0,'Previous sentence navigation must work after recording stops');
@@ -1368,7 +1368,7 @@ shadowRuntime.shadowIndex=0;
 shadowRuntime.nextShadowSentence();
 assert(shadowRuntime.shadowIndex===1,'Next sentence navigation must work after recording stops');
 assert(shadowRuntime.shadowUrl===null&&shadowRuntime.shadowBlob===null,'Next sentence navigation must also clear the previous recording');
-shadowRuntime.shadowIndex=shadowRuntime.SHADOW_LINES.length-1;
+shadowRuntime.shadowIndex=9;
 shadowRuntime.nextShadowSentence();
 assert(shadowRuntime.shadowIndex===shadowRuntime.SHADOW_LINES.length-1,'Next sentence navigation must respect the final sentence boundary');
 console.log('Phase 4 runtime checks passed: recording locks, sentence navigation, and stale-audio cleanup.');
