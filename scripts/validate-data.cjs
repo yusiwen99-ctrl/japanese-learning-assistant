@@ -1224,7 +1224,7 @@ assert(audioJs.includes('function ensureAudio(){if(!state.audio){state.audio=new
 assert(appJs.includes('function chooseFlashcardJapaneseVoice(){if(!flashcardJapaneseVoiceCacheChecked)refreshFlashcardJapaneseVoiceCache();return flashcardJapaneseVoiceCache;}'),'Japanese voice selection must use its cached ja-JP result instead of rescanning voices per play');
 assert(sceneDialogueJs.includes('await praise();if(token!==state.session)return;'),'Dialogue progression must still wait for complete Shinnosuke praise playback');
 assert(sceneDialogueJs.includes('let stopRequested=false,tracksReleased=false')&&sceneDialogueJs.includes('if(stream&&!stopRequested&&!tracksReleased)'),'Scene recorder cleanup must release each microphone track exactly once after stop or fallback');
-assert(bootJs.includes('scene-dialogues.js?v=20261213-batch3-ios-response-v4'),'The Batch 3 module must load after the main application script with the current cache version');
+assert(bootJs.includes('scene-dialogues.js?v=20261213-batch3-ios-response-v6')&&bootJs.includes('app.js?v=20261213-ios-audio-response-v6'),'The Batch 3 module and app bundle must load with the current iOS response cache version');
 
 const mockBank=extractArrayLiteral(html,'MOCK_EXAM_QUESTIONS');
 assert(mockBank.length===50,'Mock exam bank must contain exactly 50 questions');
