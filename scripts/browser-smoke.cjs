@@ -2452,6 +2452,7 @@ async function visitPracticeSection(page, name) {
 })().catch(error => {
   const diagnostic = 'Browser smoke failure\\n' + (error && error.stack ? error.stack : String(error));
   if (process.env.GITHUB_STEP_SUMMARY) require('node:fs').appendFileSync(process.env.GITHUB_STEP_SUMMARY, diagnostic + '\\n');
+  fs.writeFileSync(path.join(root, 'browser-smoke-failure.txt'), diagnostic);
   console.error(diagnostic);
   process.exitCode = 1;
 });
