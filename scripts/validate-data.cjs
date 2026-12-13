@@ -1512,11 +1512,11 @@ assert(Array.isArray(n4Curriculum) && n4Curriculum.length === 5, 'N4 Batch 1 mus
 assert(JSON.stringify(n4Curriculum.map(item => item.id)) === JSON.stringify(['n4-l01','n4-l02','n4-l03','n4-l04','n4-l05']), 'N4 lesson IDs/order must be n4-l01 through n4-l05');
 const n4VocabIds = [], n4GrammarIds = [], n4QuestionIds = [];
 for (const lesson of n4Curriculum) {
-  assert(lesson.level === 'N4' && lesson.levelTag === 'N4', lesson.id + ': N4 level metadata missing');
+  assert(lesson.level === 'N4' && lesson.levelTag === 'N4' && lesson.overallLessonNumber === 25 + Number(lesson.id.slice(-2)), lesson.id + ': N4 level metadata missing');
   assert(Array.isArray(lesson.vocabulary) && lesson.vocabulary.length >= 12 && lesson.vocabulary.length <= 15, lesson.id + ': vocabulary must contain 12–15 entries');
   assert(lesson.vocabulary.every(word => word.id && word.word && word.reading && word.meaning && word.partOfSpeech && word.example && word.exampleZh), lesson.id + ': vocabulary entry incomplete');
   assert(Array.isArray(lesson.grammar) && lesson.grammar.length === 3, lesson.id + ': exactly three grammar points required');
-  assert(lesson.grammar.every(item => item.id && item.pattern && item.meaning && item.connection && item.n5Comparison && Array.isArray(item.examples) && item.examples.length >= 2), lesson.id + ': grammar point/comparison/examples incomplete');
+  assert(lesson.grammar.every(item => item.id && item.pattern && item.meaning && item.connection && item.commonMistake && item.n5Comparison && Array.isArray(item.examples) && item.examples.length >= 2), lesson.id + ': grammar point/comparison/examples incomplete');
   assert(Array.isArray(lesson.sections) && lesson.sections.length === 3 && lesson.sections.every(section => section.length >= 5), lesson.id + ': three-stage teaching sections require two examples each');
   assert(Array.isArray(lesson.examples) && lesson.examples.length >= 1 && lesson.examples.every(dialogue => dialogue.ja && dialogue.kana && dialogue.zh && (dialogue.ja.match(/\n/g) || []).length >= 9), lesson.id + ': five-round bilingual dialogue with kana required');
   assert(Array.isArray(lesson.questions) && lesson.questions.length >= 9 && lesson.questions.length <= 12, lesson.id + ': 9–12 multiple-choice questions required');
