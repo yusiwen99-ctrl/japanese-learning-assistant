@@ -158,7 +158,7 @@ async function visitPracticeSection(page, name) {
     assert(JSON.stringify(verbModuleChecks.classCounts) === JSON.stringify({一段:12,五段:24,サ変:2,カ変:2}), 'All 40 verbs must match the audited four-way class counts: ' + JSON.stringify(verbModuleChecks.classCounts));
     assert(verbModuleChecks['来るClass'] === 'カ変' && verbModuleChecks['compound来るClass'] === 'カ変' && verbModuleChecks.suruClass === 'サ変', '来る compounds must be カ変 and する compounds must be サ変');
     assert(verbModuleChecks.compound来るForms.masu === 'もってきます' && verbModuleChecks.compound来るForms.te === 'もってきて' && verbModuleChecks.compound来るForms.nai === 'もってこない', '持って来る must preserve カ変 conjugation');
-    assert(verbModuleChecks.returnClass === '一', '帰る must be protected as a false ichidan trap');
+    assert(verbModuleChecks.returnClass === '五段', '帰る must be protected as a false ichidan trap');
     assert(verbModuleChecks.ikuTe === '行って', '行く te-form exception must be 行って');
     assert(verbModuleChecks.suruMasu === '勉強します', 'する compounds must conjugate correctly');
     await page.locator('#home [data-open="vw-workbench"]').click();
