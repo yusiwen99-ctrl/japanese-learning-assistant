@@ -71,7 +71,7 @@ function go(page){
  const previousPage=activePage;
  const outgoing=document.getElementById(previousPage);
  const incoming=document.getElementById(page);
- if(previousPage==='shadowing'&&page!=='shadowing'){shadowSessionToken++;resetShadowRecognition();stopShadowPlayback();if(shadowRecorder&&shadowRecorder.state!=='inactive')stopShadowRecording();if(shadowRecognition){try{shadowRecognition.abort();}catch(e){}shadowRecognition=null;}speakToken++;if('speechSynthesis'in window)window.speechSynthesis.cancel();}
+ if(previousPage==='shadowing'&&page!=='shadowing'){shadowSessionToken++;resetShadowRecognition();stopShadowPlayback();if(shadowRecorder&&shadowRecorder.state!=='inactive')stopShadowRecording();if(shadowRecognition){try{shadowRecognition.abort();}catch(e){}shadowRecognition=null;}speakToken++;if('speechSynthesis'in window&&!flashcardEncouragementPlaying)window.speechSynthesis.cancel();}
  else if(activePage!==page&&'speechSynthesis'in window&&!flashcardEncouragementPlaying){speakToken++;window.speechSynthesis.cancel();}
  if(pageExitTimer!==null){window.clearTimeout(pageExitTimer);pageExitTimer=null;}
  const sections=[...document.querySelectorAll('main section')];
