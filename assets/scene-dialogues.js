@@ -63,7 +63,7 @@ const SCENES=[
 {role:'user',jp:'分かりました。振り込みについても相談できますか。',kana:'わかりました。ふりこみについてもそうだんできますか。',zh:'明白了。也可以咨询汇款业务吗？',keywords:['振り込み','相談']}
 ]}
 ];
-const state={mode:'short',scene:0,index:0,roleplay:false,session:0,recorder:null,stream:null,recognition:null,blob:null,playing:false,passed:false,recordingPending:false,playToken:0,playbackResolve:null,playbackButtonId:'scenePlay'};
+const state={mode:'short',scene:0,index:0,roleplay:false,session:0,recorder:null,stream:null,recognition:null,blob:null,playing:false,passed:false,recordingPending:false,playToken:0,playbackResolve:null,playbackButtonId:'scenePlay',courseButton:null,courseStatus:null};
 const $=id=>document.getElementById(id);
 const clean=s=>String(s||'').normalize('NFC').replace(/[\s。、！？!?.,，．・「」『』（）()]/g,'');
 const hira=s=>clean(s).replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
@@ -82,9 +82,9 @@ function stopSpeech(){
 function stopCapture(){
  const recognition=state.recognition,recorder=state.recorder,stream=state.stream;
  state.recognition=null;state.recorder=null;state.stream=null;state.recordingPending=false;
- const sceneButton=$('sceneRecord'),courseButton=$('courseShadowRecord');
+ const sceneButton=$('sceneRecord'),courseButton=state.courseButton;
  if(sceneButton){sceneButton.textContent='开始录音';sceneButton.disabled=false;sceneButton.setAttribute('aria-pressed','false');}
- if(courseButton){courseButton.textContent='开始录音';courseButton.disabled=false;courseButton.setAttribute('aria-pressed','false');}
+ if(courseButton){courseButton.textContent=courseButton.dataset.passed==='true'?'✅ 已通关':'🎤 跟读通关';courseButton.disabled=false;courseButton.setAttribute('aria-pressed','false');}
  Promise.resolve().then(()=>{
   if(recognition){try{recognition.abort();}catch(e){}}
   let stopRequested=false,tracksReleased=false;
@@ -143,24 +143,61 @@ function stopRecording(){
  if(!state.recognition&&!state.recorder&&!state.stream&&!state.recordingPending)return;
  state.session++;stopCapture();
  const sceneStatus=$('sceneStatus');if(sceneStatus)sceneStatus.textContent='录音已停止，麦克风正在释放…';
- const courseStatus=$('courseShadowPanel')?.querySelector('.scene-status');if(courseStatus)courseStatus.textContent='录音已停止，麦克风正在释放…';
+
 }
-function injectCourseButtons(root){if(!root)return;root.querySelectorAll('.example-audio').forEach(card=>{if(card.querySelector('.course-shadow-pass'))return;const p=card.querySelector('p');if(!p)return;const jp=(p.textContent||'').split('｜')[0].trim();if(!/[ぁ-んァ-ヶ一-龯]/.test(jp))return;const b=document.createElement('button');b.type='button';b.className='secondary course-shadow-pass';b.textContent='🎤 跟读通关';b.dataset.shadowText=jp;b.addEventListener('click',()=>openCoursePractice(jp));card.append(b);});root.querySelectorAll('.lesson .row > div > b').forEach(node=>{const row=node.closest('.row');if(!row||row.querySelector('.course-shadow-pass'))return;const jp=node.textContent.trim();if(!/[ぁ-んァ-ヶ一-龯]/.test(jp))return;const b=document.createElement('button');b.type='button';b.className='secondary course-shadow-pass';b.textContent='🎤 跟读通关';b.dataset.shadowText=jp;b.addEventListener('click',()=>openCoursePractice(jp));row.append(b);});}
-function openCoursePractice(jp){state.session++;stopCapture();stopSpeech();let panel=$('courseShadowPanel');if(!panel){panel=document.createElement('div');panel.id='courseShadowPanel';panel.className='card course-shadow-panel';$('modalContent').append(panel);}panel.innerHTML='<h3>课程核心例句 · 跟读通关</h3><p class="scene-japanese"></p><p class="scene-status" role="status">点击录音并朗读这条例句。</p><div class="scene-actions"><button type="button" class="btn" id="courseShadowPlay">听标准音</button><button type="button" class="btn" id="courseShadowRecord">开始录音</button><button type="button" class="secondary" id="courseShadowStop">停止录音</button></div>';panel.querySelector('.scene-japanese').textContent=jp;const target={jp,kana:jp,keywords:[]};$('courseShadowPlay').onclick=()=>{if(state.playing&&state.playbackButtonId==='courseShadowPlay')stopSpeech();else speak(jp,'courseShadowPlay');};$('courseShadowRecord').onclick=()=>state.recorder||state.recordingPending?stopRecording():recordCourse(target);$('courseShadowStop').onclick=()=>stopRecording();panel.scrollIntoView({behavior:'smooth',block:'nearest'});}
-async function recordCourse(target){
- if(typeof window.unlockFlashcardAudioFromGesture==='function')window.unlockFlashcardAudioFromGesture();if(typeof window.unlockFlashcardSpeechFromGesture==='function')window.unlockFlashcardSpeechFromGesture();
- if(state.recordingPending||state.recorder)return;stopCapture();const token=++state.session;state.passed=false;state.recordingPending=true;
- const button=$('courseShadowRecord'),status=$('courseShadowPanel').querySelector('.scene-status');button.disabled=true;button.textContent='正在启动…';button.setAttribute('aria-pressed','true');status.textContent='正在申请麦克风…';
- if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){state.recordingPending=false;button.disabled=false;button.textContent='开始录音';status.textContent='请在 HTTPS 页面并允许麦克风后使用。';return;}
+function injectCourseButtons(root){
+ if(!root)return;
+ const addButton=(card,jpOverride)=>{
+  if(card.querySelector('.course-shadow-pass'))return;
+  const p=card.querySelector('p');if(!p&&!jpOverride)return;
+  const jp=(jpOverride||((p.textContent||'').split('｜')[0])).trim();if(!/[ぁ-んァ-ヶ一-龯]/.test(jp))return;
+  const button=document.createElement('button');button.type='button';button.className='secondary course-shadow-pass';button.textContent='🎤 跟读通关';button.dataset.shadowText=jp;
+  const status=document.createElement('p');status.className='sub course-shadow-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');status.hidden=true;
+  button.addEventListener('click',()=>{if(state.courseButton===button&&(state.recorder||state.recordingPending)){stopCourseRecording();return;}recordCourse({jp,kana:jp,keywords:[]},button,status);});
+  card.append(button,status);
+ };
+ root.querySelectorAll('.example-audio').forEach(card=>addButton(card));
+ root.querySelectorAll('.lesson .row > div > b').forEach(node=>{const card=node.closest('.lesson');if(card)addButton(card,node.textContent.trim());});
+}
+function stopCourseRecording(){
+ const recognition=state.recognition,recorder=state.recorder;
+ if(state.recordingPending&&!recorder){state.session++;state.recordingPending=false;state.courseButton.disabled=false;state.courseButton.textContent='🎤 跟读通关';state.courseStatus.textContent='已取消录音启动。';return;}
+ if(recognition){try{recognition.stop();}catch(e){}}
+ if(recorder&&recorder.state!=='inactive'){try{recorder.stop();}catch(e){}}
+ state.recordingPending=false;
+ if(state.courseButton){state.courseButton.disabled=true;state.courseButton.textContent='正在判分…';}
+ if(state.courseStatus)state.courseStatus.textContent='正在结束录音并核对识别结果…';
+}
+async function recordCourse(target,button,status){
+ if(state.recordingPending||state.recorder)return;
+ if(typeof window.unlockFlashcardAudioFromGesture==='function')window.unlockFlashcardAudioFromGesture();
+ if(typeof window.unlockFlashcardSpeechFromGesture==='function')window.unlockFlashcardSpeechFromGesture();
+ stopCapture();stopSpeech();
+ const token=++state.session;state.passed=false;state.recordingPending=true;state.courseButton=button;state.courseStatus=status;
+ button.dataset.passed='false';button.classList.remove('is-passed');button.disabled=true;button.textContent='正在启动…';button.setAttribute('aria-pressed','true');
+ status.hidden=false;status.textContent='正在申请麦克风…';
+ if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){state.recordingPending=false;button.disabled=false;button.textContent='🎤 跟读通关';button.setAttribute('aria-pressed','false');status.textContent='当前浏览器无法录音，请确认使用 HTTPS、允许麦克风并更新 Safari。';return;}
  try{
   const stream=await navigator.mediaDevices.getUserMedia({audio:true});if(token!==state.session){stream.getTracks().forEach(t=>t.stop());return;}
-  state.recordingPending=false;state.stream=stream;const rec=new MediaRecorder(stream),chunks=[];state.recorder=rec;
-  rec.ondataavailable=e=>{if(e.data?.size)chunks.push(e.data);};rec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());if(state.stream===stream)state.stream=null;};rec.start();
-  const C=window.SpeechRecognition||window.webkitSpeechRecognition;if(!C){status.textContent='当前浏览器不支持日语语音识别。';stopCapture();return;}
-  const r=new C();state.recognition=r;r.lang='ja-JP';r.interimResults=false;r.continuous=false;r.maxAlternatives=5;
-  r.onresult=async e=>{if(token!==state.session||state.passed)return;const al=Array.from(e.results[e.results.length-1]||[]).map(x=>x.transcript||'');const good=al.find(x=>matches(x,target));if(!good){status.textContent='识别结果：'+(al[0]||'未识别')+'。请再试一次。';return;}state.passed=true;stopCapture();status.textContent='表达准确！正在播放新之助鼓励语音。';await praise();if(token===state.session&&status.isConnected)status.textContent='✓ 跟读通关！';};
-  r.onerror=()=>{if(token===state.session)status.textContent='识别未完成，请重新录音。';};r.start();button.disabled=false;button.textContent='停止录音';button.setAttribute('aria-pressed','true');status.textContent='正在录音并识别……';
- }catch(e){if(token!==state.session)return;state.recordingPending=false;button.disabled=false;button.textContent='开始录音';button.setAttribute('aria-pressed','false');status.textContent='麦克风不可用，请检查权限。'}
+  state.stream=stream;const recorder=new MediaRecorder(stream);state.recorder=recorder;
+  recorder.ondataavailable=()=>{};recorder.onstop=()=>{stream.getTracks().forEach(t=>t.stop());if(state.stream===stream)state.stream=null;if(state.recorder===recorder)state.recorder=null;};
+  recorder.start();state.recordingPending=false;
+  const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!Recognition){status.textContent='当前浏览器不支持日语语音识别；请使用支持 ja-JP 识别的 Safari。';stopCapture();return;}
+  const recognition=new Recognition();state.recognition=recognition;recognition.lang='ja-JP';recognition.interimResults=false;recognition.continuous=false;recognition.maxAlternatives=5;
+  recognition.onresult=async event=>{
+   if(token!==state.session||state.passed)return;
+   const alternatives=Array.from(event.results[event.results.length-1]||[]).map(item=>item.transcript||'');
+   const matched=alternatives.find(value=>matches(value,target));
+   if(!matched){status.textContent='识别结果：'+(alternatives[0]||'未识别')+'。请再次点击重练。';stopCapture();return;}
+   state.passed=true;stopCapture();button.disabled=true;button.textContent='通关确认中…';status.textContent='识别正确！正在播放新之助风格通关提示音与鼓励语音。';
+   await praise();
+   if(token===state.session&&status.isConnected){button.dataset.passed='true';button.classList.add('is-passed');button.disabled=false;button.textContent='✅ 已通关';button.setAttribute('aria-pressed','false');status.textContent='✓ 识别通过！可以再次点击重练。';}
+  };
+  recognition.onerror=event=>{if(token!==state.session||state.passed)return;const messages={'no-speech':'没有检测到清晰语音，请再次点击重练。','not-allowed':'麦克风或语音识别权限未开启。','network':'语音识别网络连接失败，请检查网络后重试。','audio-capture':'没有检测到麦克风。'};status.textContent=messages[event.error]||'语音识别未完成，请再次点击重练。';stopCapture();};
+  recognition.onend=()=>{if(state.recognition===recognition)state.recognition=null;if(token===state.session&&!state.passed&&button.isConnected){if(state.recorder||state.recordingPending)stopCapture();button.disabled=false;button.textContent='🎤 跟读通关';button.setAttribute('aria-pressed','false');if(status.textContent==='正在录音并识别……请清晰朗读这条例句。')status.textContent='识别已结束，未判定通过；请再次点击重练。';}};
+  button.disabled=false;button.textContent='⏹ 停止并判分';status.textContent='正在录音并识别……请清晰朗读这条例句。';recognition.start();
+ }catch(error){if(token!==state.session)return;state.recordingPending=false;stopCapture();button.disabled=false;button.textContent='🎤 跟读通关';button.setAttribute('aria-pressed','false');status.textContent='无法启动麦克风：请检查 iPhone 网站麦克风权限后重试。';}
 }
 function mount(){const page=$('shadowing');if(!page||$('shadowModeShort'))return;const bar=document.createElement('div');bar.className='shadow-mode-switch';bar.innerHTML='<button type="button" id="shadowModeShort" class="active">生存短句（50句）</button><button type="button" id="shadowModeScene">情景对话（6大场景）</button>';page.insertBefore(bar,page.children[2]||null);const scene=document.createElement('section');scene.id='scenePractice';scene.className='hide';scene.innerHTML='<div class="card scene-card"><div class="row scene-head"><div><h3 id="sceneTitle"></h3><p id="sceneSubtitle" class="sub"></p></div><span id="sceneProgress" class="pill"></span></div><div id="scenePicker" class="scene-picker"></div><div class="scene-dialogue"><span id="sceneRole" class="scene-role"></span><h2 id="sceneJapanese" class="scene-japanese"></h2><p id="sceneKana" class="sub"></p><p id="sceneChinese" class="scene-chinese"></p></div><p id="sceneStatus" class="scene-status" role="status" aria-live="polite"></p><div class="scene-actions"><button type="button" class="btn" id="scenePlay">听这一句</button><button type="button" class="btn" id="sceneRecord">开始录音</button></div><div class="scene-actions scene-nav"><button type="button" class="secondary" id="scenePrev">上一句</button><button type="button" class="secondary" id="sceneNext">下一句</button><button type="button" class="secondary" id="sceneRoleplay">角色接龙</button></div></div>';page.append(scene);$('shadowModeShort').onclick=showShortMode;$('shadowModeScene').onclick=showSceneMode;$('scenePlay').onclick=playCurrent;$('sceneRecord').onclick=()=>state.recorder||state.recordingPending?stopRecording():recordCurrent();$('scenePrev').onclick=()=>{state.session++;stopCapture();stopSpeech();state.index=Math.max(0,state.index-1);state.roleplay=false;renderScene();};$('sceneNext').onclick=()=>{state.session++;stopCapture();stopSpeech();state.index=Math.min(SCENES[state.scene].turns.length-1,state.index+1);state.roleplay=false;renderScene();};$('sceneRoleplay').onclick=playRoleplay;const modal=$('modalContent');if(modal)new MutationObserver(()=>injectCourseButtons(modal)).observe(modal,{childList:true,subtree:true});injectCourseButtons(modal);}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){state.session++;stopCapture();stopSpeech();state.roleplay=false;}});
