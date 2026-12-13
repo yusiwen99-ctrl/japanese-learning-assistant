@@ -854,16 +854,18 @@ async function visitPracticeSection(page, name) {
 
     await page.evaluate(() => openN5ComprehensiveReview());
     const reviewText = await page.locator('#modalContent').innerText();
-    assert(reviewText.includes('核心助词速查') && reviewText.includes('动词活用速查') && reviewText.includes('20道综合测试题'),
+    assert(reviewText.includes('核心助词速查') && reviewText.includes('动词活用速查') && reviewText.includes('35道综合测试题'),
       'N5 comprehensive review quick-reference module is incomplete');
     await page.locator('#modalContent button', { hasText: '开始综合测试' }).click();
-    for (let i = 0; i < 20; i++) {
+    const reviewQuestionCount = await page.evaluate(() => N5_COMPREHENSIVE_REVIEW.questions.length);
+    assert(reviewQuestionCount === 35, 'N5 comprehensive review must expose all 35 questions');
+    for (let i = 0; i < reviewQuestionCount; i++) {
       const answer = await page.evaluate(() => N5_COMPREHENSIVE_REVIEW.questions[n5ReviewIndex][2]);
       await page.locator('#modalContent button').nth(answer).click();
       await page.locator('#modalContent button').last().click();
     }
-    assert((await page.locator('#modalContent').innerText()).includes('答对 20 / 20 题（100%）'),
-      'N5 comprehensive review did not complete all twenty questions');
+    assert((await page.locator('#modalContent').innerText()).includes('答对 35 / 35 题（100%）'),
+      'N5 comprehensive review did not complete all thirty-five questions');
     
     // Older lesson results without levelBreakdown must remain readable beside newly tagged results.
     // Dismiss the lesson modal through its visible UI control before navigating to progress.
