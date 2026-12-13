@@ -204,6 +204,8 @@ async function visitPracticeSection(page, name) {
     assert(await page.locator('#vw-tips-list .vw-tip:not(.hide)').evaluate(node => node.open), 'Selecting a lesson filter must automatically expand that lesson card');
     assert(await page.locator('#vw-tips-list .vw-tip:not(.hide)').count() === 1, 'Lesson quick filter must isolate one tip card');
     assert(await page.locator('#vw-tips-list .vw-tip:not(.hide) [data-say]').count() === 2, 'Each tip must include two playable comparison examples');
+    assert(await page.locator('#vw-tips-list .vw-tip:not(.hide) .vw-example-label.wrong').innerText() === '错误示例' && await page.locator('#vw-tips-list .vw-tip:not(.hide) .vw-example-label.correct').innerText() === '正确示例', 'Each tip must distinguish incorrect and corrected examples');
+    assert((await page.locator('#vw-tips-list .vw-tip:not(.hide) .vw-example').first().innerText()).includes('（错误）') && (await page.locator('#vw-tips-list .vw-tip:not(.hide) .vw-example').nth(1).innerText()).includes('（正确）'), 'Both Japanese examples must include kana, Chinese explanations, and clear correctness notes');
     assert(await page.locator('#vw-tips [data-back]').innerText() === '← 返回首页', 'Home-origin module must show a home return label');
     await page.locator('#vw-tips [data-back]').click();
     await page.locator('#home').waitFor({ state: 'visible' });
