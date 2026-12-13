@@ -178,6 +178,15 @@ async function visitPracticeSection(page, name) {
     assert(await page.locator('#vw-tips-list .vw-tip:not(.hide) [data-say]').count() === 2, 'Each tip must include two playable comparison examples');
     await page.locator('#vw-tips [data-back]').click();
     await page.locator('#home').waitFor({ state: 'visible' });
+    await page.locator('.tabs button[data-page="courses"]').click();
+    await page.locator('#n4LevelTrigger').click();
+    await page.evaluate(() => window.scrollTo(0, 180));
+    await page.evaluate(() => document.querySelector('#courses [data-open="vw-workbench"]').click());
+    await page.locator('#vw-workbench').waitFor({ state: 'visible' });
+    await page.locator('#vw-workbench [data-back]').click();
+    await page.locator('#courses').waitFor({ state: 'visible' });
+    const courseReturnState = await page.evaluate(() => ({scrollY:window.scrollY,n4Expanded:!document.getElementById('n4LessonList').classList.contains('hide')}));
+    assert(Math.abs(courseReturnState.scrollY - 180) < 3 && courseReturnState.n4Expanded, 'Returning from the workbench must preserve course scroll and expanded level');
     await page.locator('.tabs button[data-page="home"]').click();
     await page.waitForFunction(() => Array.from(document.styleSheets).some(sheet => sheet.href && sheet.href.includes('/assets/app.css')));
     const stylesheetHealth = await page.evaluate(() => ({
