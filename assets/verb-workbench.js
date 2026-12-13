@@ -20,10 +20,11 @@ const tips=[
 ];
 let current=12,filter='全部',form='ます',sourcePage='home',sourceScroll=0,sourceExpandedLevels=['N5'],active=false,diagnosisStep=0;
 const $=id=>document.getElementById(id);
-function kind(v){if(v.type==='三')return '三';if(traps.includes(v.word))return '一';return v.word.endsWith('る')?'二':'一';}
+function kind(v){if(v.type==='三')return v.word.endsWith('来る')?'カ変':'サ変';if(traps.includes(v.word))return '五段';return v.word.endsWith('る')?'一段':'五段';}
+function filterKind(label){return label==='一类'?'五段':label==='二类'?'一段':label==='三类'?'特殊':'全部';}
 function forms(v){
  const t=kind(v),w=v.word,k=v.kana;
- if(t==='三'){
+ if(t==='カ変'||t==='サ変'){
   if(w==='来る')return {stem:'来',masu:'きます',nai:'こない',ta:'きた',te:'きて',note:'来る是特殊双雄：ます用「き」，ない用「こ」，て/た用「き」。'};
   if(w.endsWith('来る'))return {stem:w.slice(0,-2),masu:k.slice(0,-2)+'きます',nai:k.slice(0,-2)+'こない',ta:k.slice(0,-2)+'きた',te:k.slice(0,-2)+'きて',note:'带「来る」的组合沿用特殊变化。'};
   return {stem:w.slice(0,-2)+'し',masu:w.slice(0,-2)+'します',nai:w.slice(0,-2)+'しない',ta:w.slice(0,-2)+'した',te:w.slice(0,-2)+'して',note:'する以及勉強する等组合，统一把する换成します／しない／した／して。'};
@@ -66,11 +67,11 @@ function stepButton(key,label,step,enabled){
 }
 function renderVerb(){
  let v=verbs[current],t=kind(v),f=forms(v),out=form==='ます'?f.masu:form==='ない'?f.nai:form==='た'?f.ta:f.te;
- const isSpecial=t==='三',endsRu=v.word.endsWith('る'),canStep2=diagnosisStep>=1&&!isSpecial,canStep3=diagnosisStep>=2&&endsRu&&!isSpecial;
+ const isSpecial=t==='カ変'||t==='サ変',endsRu=v.word.endsWith('る'),canStep2=diagnosisStep>=1&&!isSpecial,canStep3=diagnosisStep>=2&&endsRu&&!isSpecial;
  const wordChars=[...v.word],wordBeforeRu=endsRu?wordChars[wordChars.length-2]:'',kanaStem=endsRu?v.kana.slice(0,-1):v.kana,wordUsesKana=/[ぁ-んァ-ン]/.test(wordBeforeRu),wordPrefix=wordUsesKana?v.word.slice(0,-2):v.word.slice(0,-1),wordHighlight=wordUsesKana?wordBeforeRu:v.word.slice(0,-1),kanaHighlight=wordUsesKana?kanaStem.slice(-1):kanaStem;
  const thirdStep=endsRu&&!isSpecial?'<p>第 3 步：看「る」前面那个音！</p><div class="vw-highlight"><span class="vw-highlight-word">'+wordPrefix+'<b>'+wordHighlight+'</b><i>る</i></span><span class="vw-highlight-kana">'+(wordUsesKana?kanaStem.slice(0,-1):'')+'<b>'+kanaHighlight+'</b><i>る</i></span></div><small>红色标出「る」前面的部分：例如「帰る」看「帰／かえ」，「食べる」看「べ」。</small><div class="vw-actions">'+stepButton('ie','i 段 / e 段',3,canStep3)+stepButton('auo','a 段 / u 段 / o 段',3,canStep3)+'</div>'+(!canStep3?'<p class="vw-step-lock">🔒 请先正确完成第 1、2 步，再判断「る」前面的音。</p>':''):'<p class="vw-step-lock vw-step-note">当前动词不涉及「る」前假名判断，无需执行第 3 步</p>';
  $('vw-verb-list').innerHTML=verbs.filter(x=>filter==='全部'||kind(x)===filter[0]).map(x=>'<button class="vw-pick '+(x.word===v.word?'active':'')+'" data-pick="'+verbs.indexOf(x)+'"><b>'+x.word+'</b><small>'+x.kana+' · '+x.meaning+'</small></button>').join('');
- $('vw-target').innerHTML='<div class="vw-target-main"><span class="vw-level">'+(t==='一'?'一类・规矩型':t==='二'?'二类・好拆型':'三类・特殊型')+'</span><strong>'+v.word+'</strong><span>'+v.kana+'　｜　'+v.meaning+'</span><button class="secondary" data-say="'+v.word+'">朗读这个词</button></div>'+
+ $('vw-target').innerHTML='<div class="vw-target-main"><span class="vw-level">'+(t==='五段'?'一类・规矩型':t==='一段'?'二类・好拆型':t==='カ変'?'カ変':'サ変')+'</span><strong>'+v.word+'</strong><span>'+v.kana+'　｜　'+v.meaning+'</span><button class="secondary" data-say="'+v.word+'">朗读这个词</button></div>'+
  '<div class="vw-diagnosis"><h3>三步拆开看</h3>'+
  '<p>第 1 步：是不是特殊双雄？</p><div class="vw-actions">'+stepButton('special-yes','是，する／来る',1,true)+stepButton('special-no','不是',1,true)+'</div>'+
  (isSpecial?'<p class="vw-step-lock">✓ 这是特殊双雄，分类已提前锁定为三类；第 2、3 步无需判断。</p>':'')+
@@ -92,7 +93,7 @@ function answer(key){
   diagnosisStep=0;delete diagnosisAnswers[2];delete diagnosisAnswers[3];delete diagnosisResults[2];delete diagnosisResults[3];
   ok=(t==='三')===(key==='special-yes');
   if(ok){diagnosisStep=1;diagnosisAnswers={1:key};diagnosisResults={1:true};}
-  else{diagnosisAnswers[1]=key;diagnosisResults[1]=false;msg=t==='三'?'这是特殊双雄之一，应该选择「是」。':'它不是する／来る，请选择「不是」。';}
+  else{diagnosisAnswers[1]=key;diagnosisResults[1]=false;msg=(t==='カ変'||t==='サ変')?'这是する／来る特殊动词，请选择「是」。':'它不是する／来る，请选择「不是」。';}
   if(ok)msg=t==='三'?'答对了！这是特殊双雄，直接归三类。':'答对！不是特殊双雄，继续看尾巴。';
  }else if(step===2){
   diagnosisStep=1;delete diagnosisAnswers[3];delete diagnosisResults[3];
