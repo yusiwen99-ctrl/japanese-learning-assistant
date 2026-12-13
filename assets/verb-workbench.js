@@ -67,9 +67,8 @@ function stepButton(key,label,step,enabled){
 function renderVerb(){
  let v=verbs[current],t=kind(v),f=forms(v),out=form==='ます'?f.masu:form==='ない'?f.nai:form==='た'?f.ta:f.te;
  const isSpecial=t==='三',endsRu=v.word.endsWith('る'),canStep2=diagnosisStep>=1&&!isSpecial,canStep3=diagnosisStep>=2&&endsRu&&!isSpecial;
- const wordChars=[...v.word],kanaChars=[...v.kana],wordBeforeRu=endsRu?wordChars[wordChars.length-2]:'',kanaStem=endsRu?v.kana.slice(0,-1):v.kana,wordUsesKana=/[ぁ-んァ-ン]/.test(wordBeforeRu),wordPrefix=wordUsesKana?v.word.slice(0,-2):v.word.slice(0,-1),wordHighlight=wordUsesKana?wordBeforeRu:v.word.slice(0,-1),kanaHighlight=wordUsesKana?kanaStem.slice(-1):kanaStem;
- const locked3=isSpecial||(!isSpecial&&diagnosisStep===3)||(!endsRu&&diagnosisStep>=1);
- const lock3Text=isSpecial?'第 1 步已提前锁定为三类（特殊双雄），无需看第 3 步。':!endsRu?'第 2 步已提前锁定为一类（不是「る」结尾），无需看第 3 步。':'';
+ const wordChars=[...v.word],wordBeforeRu=endsRu?wordChars[wordChars.length-2]:'',kanaStem=endsRu?v.kana.slice(0,-1):v.kana,wordUsesKana=/[ぁ-んァ-ン]/.test(wordBeforeRu),wordPrefix=wordUsesKana?v.word.slice(0,-2):v.word.slice(0,-1),wordHighlight=wordUsesKana?wordBeforeRu:v.word.slice(0,-1),kanaHighlight=wordUsesKana?kanaStem.slice(-1):kanaStem;
+ const thirdStep=endsRu&&!isSpecial?'<p>第 3 步：看「る」前面那个音！</p><div class="vw-highlight"><span class="vw-highlight-word">'+wordPrefix+'<b>'+wordHighlight+'</b><i>る</i></span><span class="vw-highlight-kana">'+(wordUsesKana?kanaStem.slice(0,-1):'')+'<b>'+kanaHighlight+'</b><i>る</i></span></div><small>红色标出「る」前面的部分：例如「帰る」看「帰／かえ」，「食べる」看「べ」。</small><div class="vw-actions">'+stepButton('ie','i 段 / e 段',3,canStep3)+stepButton('auo','a 段 / u 段 / o 段',3,canStep3)+'</div>'+(!canStep3?'<p class="vw-step-lock">🔒 请先正确完成第 1、2 步，再判断「る」前面的音。</p>':''):'<p class="vw-step-lock vw-step-note">当前动词不涉及「る」前假名判断，无需执行第 3 步</p>';
  $('vw-verb-list').innerHTML=verbs.filter(x=>filter==='全部'||kind(x)===filter[0]).map(x=>'<button class="vw-pick '+(x.word===v.word?'active':'')+'" data-pick="'+verbs.indexOf(x)+'"><b>'+x.word+'</b><small>'+x.kana+' · '+x.meaning+'</small></button>').join('');
  $('vw-target').innerHTML='<div class="vw-target-main"><span class="vw-level">'+(t==='一'?'一类・规矩型':t==='二'?'二类・好拆型':'三类・特殊型')+'</span><strong>'+v.word+'</strong><span>'+v.kana+'　｜　'+v.meaning+'</span><button class="secondary" data-say="'+v.word+'">朗读这个词</button></div>'+
  '<div class="vw-diagnosis"><h3>三步拆开看</h3>'+
@@ -77,9 +76,7 @@ function renderVerb(){
  (isSpecial?'<p class="vw-step-lock">✓ 这是特殊双雄，分类已提前锁定为三类；第 2、3 步无需判断。</p>':'')+
  '<p>第 2 步：尾巴是不是「る」？</p><div class="vw-actions">'+stepButton('ru-yes','是，最后是る',2,canStep2)+stepButton('ru-no','不是る结尾',2,canStep2)+'</div>'+
  (!canStep2&&!isSpecial?'<p class="vw-step-lock">🔒 请先正确完成第 1 步，再解锁这里。</p>':'')+
- '<p>第 3 步：看「る」前面那个音！</p><div class="vw-highlight"><span class="vw-highlight-word">'+wordPrefix+'<b>'+wordHighlight+'</b><i>る</i></span><span class="vw-highlight-kana">'+(wordUsesKana?kanaStem.slice(0,-1):'')+'<b>'+kanaHighlight+'</b><i>る</i></span></div><small>红色标出「る」前面的部分：例如「帰る」看「帰／かえ」，「食べる」看「べ」。</small>'+
- '<div class="vw-actions">'+stepButton('ie','i 段 / e 段',3,canStep3)+stepButton('auo','a 段 / u 段 / o 段',3,canStep3)+'</div>'+
- (locked3?'<p class="vw-step-lock">'+(lock3Text||'🔒 请先正确完成第 2 步，并确认动词以「る」结尾。')+'</p>':'')+
+ thirdStep+
  '<p id="vw-feedback" class="vw-feedback" aria-live="polite">按 1 → 2 → 3 的顺序点选。答错可以重新选择。</p></div>'+
  '<div class="vw-build"><h3>乐高拼装台</h3><div class="vw-tabs"><button data-form="ます" class="'+(form==='ます'?'active':'')+'">礼貌体</button><button data-form="ない" class="'+(form==='ない'?'active':'')+'">否定体</button><button data-form="た" class="'+(form==='た'?'active':'')+'">过去式</button><button data-form="て" class="'+(form==='て'?'active':'')+'">请求 / 连接</button></div><p class="vw-rule">'+f.note+'</p><div class="vw-bricks"><span class="vw-core">'+f.stem+'</span><span>＋</span><span class="vw-ending">'+out.slice(f.stem.length)+'</span></div><strong class="vw-result">'+out+'</strong><button class="btn" data-say="'+out+'">朗读变形结果</button></div>'+
  (traps.includes(v.word)?'<div class="vw-trap"><b>⚠️ 小心伪二类陷阱</b><p>它虽然是「る」结尾，前面也像 i/e 段，但它属于一类，不能一刀切。礼貌形是「'+f.masu+'」。</p></div>':'');
@@ -119,7 +116,7 @@ function showFeedback(message,good){
  el.textContent=message;el.className='vw-feedback '+(good?'good':'bad');
 }
 function renderTips(){
- $('vw-tips-list').innerHTML=tips.map((t,i)=>'<details class="vw-tip" '+(i===0?'open':'')+'><summary><span>第 '+(i+1)+' 课</span><b>'+t[0]+'</b><i class="vw-tip-arrow" aria-hidden="true"></i></summary><div class="vw-tip-body"><section><b>卡壳现场</b><p>'+t[1]+'</p></section><section><b>大白话破局</b><p>'+t[2]+'</p></section><section><b>一秒口诀</b><p class="vw-rule">'+t[3]+'</p></section><section><b>错误 vs 正确对比例句</b><div class="vw-example"><b class="vw-example-label wrong">错误示例</b><strong>'+t[4]+'</strong><small>'+t[5]+'</small><span>'+t[6]+'</span><button class="secondary" data-say="'+t[4]+'">朗读</button></div><div class="vw-example"><b class="vw-example-label correct">正确示例</b><strong>'+t[7]+'</strong><small>'+t[8]+'</small><span>'+t[9]+'</span><button class="secondary" data-say="'+t[7]+'">朗读</button></div></section></div></details>').join('');
+ $('vw-tips-list').innerHTML=tips.map((t,i)=>'<article class="vw-tip '+(i===0?'is-open':'')+'" data-tip-card><button type="button" class="vw-tip-heading" aria-expanded="'+(i===0?'true':'false')+'"><span>第 '+(i+1)+' 课</span><b>'+t[0]+'</b><i class="vw-tip-arrow" aria-hidden="true"></i></button><div class="vw-tip-body"><section><b>卡壳现场</b><p>'+t[1]+'</p></section><section><b>大白话破局</b><p>'+t[2]+'</p></section><section><b>一秒口诀</b><p class="vw-rule">'+t[3]+'</p></section><section><b>错误 vs 正确对比例句</b><div class="vw-example"><b class="vw-example-label wrong">错误示例</b><strong>'+t[4]+'</strong><small>'+t[5]+'</small><span>'+t[6]+'</span><button class="secondary" data-say="'+t[4]+'">朗读</button></div><div class="vw-example"><b class="vw-example-label correct">正确示例</b><strong>'+t[7]+'</strong><small>'+t[8]+'</small><span>'+t[9]+'</span><button class="secondary" data-say="'+t[7]+'">朗读</button></div></section></div></article>').join('');
 }
 function open(id){
  if(active)return;let visible=[...document.querySelectorAll('main section')].find(x=>!x.classList.contains('hide')&&!x.id.startsWith('vw-'));
@@ -145,7 +142,8 @@ document.addEventListener('click',e=>{
  x=e.target.closest('[data-form]');if(x){form=x.dataset.form;renderVerb();return;}
  x=e.target.closest('[data-say]');if(x){say(x.dataset.say,x);return;}
  if(e.target.closest('#vw-random')){let pool=verbs.map((v,i)=>i).filter(i=>filter==='全部'||kind(verbs[i])===filter[0]);current=pool[Math.floor(Math.random()*pool.length)];diagnosisStep=0;renderVerb();return;}
- x=e.target.closest('[data-tip-filter]');if(x){document.querySelectorAll('[data-tip-filter]').forEach(b=>b.classList.toggle('active',b===x));document.querySelectorAll('.vw-tip').forEach((d,i)=>{const show=x.dataset.tipFilter==='全部'||String(i+1)===x.dataset.tipFilter;d.classList.toggle('hide',!show);if(show&&x.dataset.tipFilter!=='全部')d.open=true;});}
+ x=e.target.closest('.vw-tip-heading');if(x){const card=x.closest('.vw-tip'),opened=!card.classList.contains('is-open');card.classList.toggle('is-open',opened);x.setAttribute('aria-expanded',String(opened));return;}
+ x=e.target.closest('[data-tip-filter]');if(x){document.querySelectorAll('[data-tip-filter]').forEach(b=>b.classList.toggle('active',b===x));document.querySelectorAll('.vw-tip').forEach((d,i)=>{const show=x.dataset.tipFilter==='全部'||String(i+1)===x.dataset.tipFilter;d.classList.toggle('hide',!show);if(show&&x.dataset.tipFilter!=='全部'){d.classList.add('is-open');d.querySelector('.vw-tip-heading').setAttribute('aria-expanded','true');}});}
 });
 document.addEventListener('change',e=>{if(e.target.id==='vw-filter'){filter=e.target.value;let pool=verbs.map((v,i)=>i).filter(i=>filter==='全部'||kind(verbs[i])===filter[0]);if(!pool.includes(current)){current=pool[0];diagnosisStep=0;}renderVerb();}});
 mount();window.KotonohaVerbWorkbench={verbs,tips,kind,forms};
