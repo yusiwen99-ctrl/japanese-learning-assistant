@@ -170,6 +170,9 @@ async function visitPracticeSection(page, name) {
     await page.locator('#home').waitFor({ state: 'visible' });
     await page.locator('#home [data-open="vw-tips"]').click();
     await page.locator('#vw-tips').waitFor({ state: 'visible' });
+    await page.setViewportSize({ width: 320, height: 844 });
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'Tip cards and lesson filters must not overflow at 320px');
+    await page.setViewportSize({ width: 390, height: 844 });
     assert(await page.locator('#vw-tips-list .vw-tip').count() === 10, 'Self-study tips must cover lessons 1–10 exactly once');
     await page.locator('#vw-tips [data-tip-filter="4"]').click();
     assert(await page.locator('#vw-tips-list .vw-tip:not(.hide)').count() === 1, 'Lesson quick filter must isolate one tip card');
