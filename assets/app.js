@@ -1271,7 +1271,6 @@ async function startShadowRecording(){
    if(shadowStream===recordingStream)shadowStream=null;
    if(shadowRecorder===recorder)shadowRecorder=null;
    if(sessionToken!==shadowSessionToken||activePage!=='shadowing')return;
-   if(shadowSpeechPassed){$('recordStart').disabled=false;$('recordStop').disabled=true;return;}
    if(recordingFailed){$('recordStart').disabled=false;$('recordStop').disabled=true;$('recordStatus').textContent='录音过程中发生错误，本次录音未保存。请检查麦克风权限或浏览器状态后重试。';return;}
    const recordedMime=recorder.mimeType||(recordingChunks.find(chunk=>chunk.type)?.type)||options.mimeType||'';
    shadowBlob=new Blob(recordingChunks,{type:recordedMime});
@@ -1279,7 +1278,7 @@ async function startShadowRecording(){
    if(shadowUrl)URL.revokeObjectURL(shadowUrl);
    shadowUrl=URL.createObjectURL(shadowBlob);
    $('playUserRecording').disabled=false;$('recordStart').disabled=false;$('recordStop').disabled=true;
-   $('recordStatus').textContent='录音完成，可以回放并与标准音对比。';
+   if(!shadowSpeechPassed)$('recordStatus').textContent='录音完成，可以回放并与标准音对比。';
   };
   recorder.start();$('recordStart').disabled=true;$('recordStop').disabled=false;$('recordStatus').textContent='正在录音……请清晰朗读当前短句。';startShadowRecognition(sessionToken,currentShadowLine());
  }catch(e){
