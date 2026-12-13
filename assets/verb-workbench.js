@@ -44,7 +44,7 @@ function playPositiveCue(){
  try{
   const AudioCtx=window.AudioContext||window.webkitAudioContext;
   if(!AudioCtx)return;
-  const ctx=new AudioCtx(),now=ctx.currentTime,gain=ctx.createGain();
+  const ctx=new AudioCtx();ctx.resume().catch(()=>{});const now=ctx.currentTime,gain=ctx.createGain();
   gain.gain.setValueAtTime(0.0001,now);
   gain.gain.exponentialRampToValueAtTime(0.11,now+0.025);
   gain.gain.exponentialRampToValueAtTime(0.0001,now+0.42);
