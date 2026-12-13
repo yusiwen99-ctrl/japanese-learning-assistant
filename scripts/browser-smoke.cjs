@@ -165,9 +165,7 @@ async function visitPracticeSection(page, name) {
     await page.locator('#vw-target [data-answer="special-no"]').click();
     await page.locator('#vw-target [data-answer="ru-yes"]').click();
     await page.locator('#vw-target [data-answer="ie"]').click();
-    assert((await page.locator('#vw-feedback').innerText()).includes('伪二类陷阱'), 'False ichidan diagnosis must explain the trap');
-    await page.locator('#vw-target [data-answer="auo"]').click();
-    assert((await page.locator('#vw-feedback').innerText()).includes('识破陷阱'), 'Correct false ichidan choice must provide positive feedback');
+    assert((await page.locator('#vw-feedback').innerText()).includes('伪二类例外') && (await page.locator('#vw-feedback').getAttribute('class')).includes('good'), 'False ichidan diagnosis must recognize the true i/e vowel and explain its one-class exception');
     await page.locator('#vw-workbench [data-back]').click();
     await page.locator('#home').waitFor({ state: 'visible' });
     await page.locator('#home [data-open="vw-tips"]').click();
