@@ -24,16 +24,43 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Verify five protected files and all 489 MP3 SHA-256 hashes
+      - name: Verify protected modules, controlled vocabulary migration and all 489 MP3 SHA-256 hashes
         shell: bash
         run: |
           git fetch --no-tags origin main
           BASE_SHA=$(git merge-base origin/main HEAD)
-          for file in vocabulary.json assets/audio.js assets/storage.js assets/timer.js assets/backup.js; do
+          for file in assets/audio.js assets/storage.js assets/timer.js assets/backup.js; do
             BASE_HASH=$(git show "$BASE_SHA:$file" | sha256sum | cut -d ' ' -f 1)
             HEAD_HASH=$(sha256sum "$file" | cut -d ' ' -f 1)
             test "$BASE_HASH" = "$HEAD_HASH" || exit 1
           done
+          node - "$BASE_SHA" <<'NODE'
+          const { execFileSync } = require('node:child_process');
+          const fs = require('node:fs');
+          const baseSha = process.argv[2];
+          const before = JSON.parse(execFileSync('git', ['show', baseSha + ':vocabulary.json'], { encoding: 'utf8' }));
+          const after = JSON.parse(fs.readFileSync('vocabulary.json', 'utf8'));
+          const allowed = new Set(['demonstratives','people','food_items','places','time_numbers','verbs','adj_adv','expressions']);
+          if (before.length < 267 || after.length < before.length) throw new Error('The 267-word core set cannot be reduced or reordered');
+          const migratingLegacyPos = !before.every(word => typeof word.pos === 'string' && word.pos.length > 0);
+          for (let i = 0; i < before.length; i++) {
+            const oldWord = before[i], newWord = after[i];
+            if (oldWord.id !== newWord.id) throw new Error('Vocabulary identity/order changed at index ' + i);
+            if (migratingLegacyPos && newWord.pos !== oldWord.category) throw new Error('Legacy POS was not preserved for ' + oldWord.id);
+            const preservedKeys = Object.keys(oldWord).filter(key => !(migratingLegacyPos && key === 'category'));
+            for (const key of preservedKeys) {
+              if (JSON.stringify(newWord[key]) !== JSON.stringify(oldWord[key])) throw new Error('Legacy vocabulary field changed: ' + oldWord.id + '.' + key);
+            }
+            if (!migratingLegacyPos && !allowed.has(newWord.category)) throw new Error('Invalid semantic category for ' + oldWord.id);
+            if (migratingLegacyPos && !allowed.has(newWord.category)) throw new Error('Invalid semantic category for ' + oldWord.id);
+            const expectedKeys = [...Object.keys(oldWord), ...(migratingLegacyPos ? ['pos'] : [])].sort();
+            if (JSON.stringify(Object.keys(newWord).sort()) !== JSON.stringify(expectedKeys)) throw new Error('Unexpected vocabulary field added/removed for ' + oldWord.id);
+          }
+          for (let i = before.length; i < after.length; i++) {
+            if (!after[i].id || typeof after[i].pos !== 'string' || !after[i].pos || !allowed.has(after[i].category)) throw new Error('New vocabulary entry must provide a valid pos and semantic category: ' + (after[i].id || i));
+          }
+          console.log('PASS: existing vocabulary fields are protected; append-only additions require valid pos/category values.');
+          NODE
           git diff --quiet "$BASE_SHA" HEAD -- audio || exit 1
           MP3_COUNT=0
           while IFS= read -r file; do

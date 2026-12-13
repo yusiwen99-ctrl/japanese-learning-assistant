@@ -217,7 +217,13 @@ async function main() {
 
 
 
-    await page.evaluate(id => window.KotonohaAudio.playEntry(id), samples[2][0]);
+    if (await page.locator('#modal').isVisible()) {
+      await page.locator('#modal button', { hasText: '关闭' }).click();
+      await page.locator('#modal').waitFor({ state: 'hidden' });
+    }
+    await page.locator('.tabs button[data-page="practice"]').click();
+    await page.locator('#listening .practice-switcher button[data-practice-page="vocab"]').click();
+    await page.locator('#wordList .word').first().locator('button').click();
     await page.locator('#audioSpeedControls.is-visible').waitFor({ state: 'visible' });
     await page.locator('#audioSpeedControls [data-audio-rate="1"]').click();
     let rate = await page.evaluate(() => window.KotonohaAudio.getRate());

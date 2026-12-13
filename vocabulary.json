@@ -5,7 +5,7 @@
     "kana": "わたし",
     "zh": "我",
     "lesson": "第1课",
-    "category": "名词",
+    "category": "people",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -14,7 +14,8 @@
     "status": "classified",
     "accent": "",
     "example": "私は学生です。",
-    "exampleZh": "我是学生。"
+    "exampleZh": "我是学生。",
+    "pos": "名词"
   },
   {
     "id": "v002",
@@ -22,7 +23,7 @@
     "kana": "あなた",
     "zh": "你",
     "lesson": "第1课",
-    "category": "名词",
+    "category": "people",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -31,7 +32,8 @@
     "status": "classified",
     "accent": "",
     "example": "これはあなたです。",
-    "exampleZh": "这是你。"
+    "exampleZh": "这是你。",
+    "pos": "名词"
   },
   {
     "id": "v003",
@@ -39,7 +41,7 @@
     "kana": "あのひと",
     "zh": "那个人",
     "lesson": "第1课",
-    "category": "名词",
+    "category": "people",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -48,7 +50,8 @@
     "status": "classified",
     "accent": "",
     "example": "これはあの人です。",
-    "exampleZh": "这是那个人。"
+    "exampleZh": "这是那个人。",
+    "pos": "名词"
   },
   {
     "id": "v004",
@@ -56,7 +59,7 @@
     "kana": "ひと",
     "zh": "人",
     "lesson": "第1课",
-    "category": "名词",
+    "category": "people",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -65,7 +68,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは人です。",
-    "exampleZh": "这是人。"
+    "exampleZh": "这是人。",
+    "pos": "名词"
   },
   {
     "id": "v005",
@@ -73,7 +77,7 @@
     "kana": "なまえ",
     "zh": "名字",
     "lesson": "第1课",
-    "category": "名词",
+    "category": "people",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -82,7 +86,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは名前です。",
-    "exampleZh": "这是名字。"
+    "exampleZh": "这是名字。",
+    "pos": "名词"
   },
   {
     "id": "v006",
@@ -90,7 +95,7 @@
     "kana": "なん／なに",
     "zh": "什么",
     "lesson": "第1课",
-    "category": "表达/指示词",
+    "category": "demonstratives",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -99,7 +104,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは何です。",
-    "exampleZh": "这是什么。"
+    "exampleZh": "这是什么。",
+    "pos": "表达/指示词"
   },
   {
     "id": "v007",
@@ -107,7 +113,7 @@
     "kana": "ちゅうごくじん",
     "zh": "中国人",
     "lesson": "第1课",
-    "category": "名词",
+    "category": "people",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -116,7 +122,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは中国人です。",
-    "exampleZh": "这是中国人。"
+    "exampleZh": "这是中国人。",
+    "pos": "名词"
   },
   {
     "id": "v008",
@@ -124,7 +131,7 @@
     "kana": "にほんじん",
     "zh": "日本人",
     "lesson": "第1课",
-    "category": "名词",
+    "category": "people",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -134,7 +141,8 @@
     "audioTest": true,
     "accent": "",
     "example": "これは日本人です。",
-    "exampleZh": "这是日本人。"
+    "exampleZh": "这是日本人。",
+    "pos": "名词"
   },
   {
     "id": "v009",
@@ -142,7 +150,7 @@
     "kana": "がくせい",
     "zh": "学生",
     "lesson": "第1课",
-    "category": "名词",
+    "category": "people",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -151,7 +159,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは学生です。",
-    "exampleZh": "这是学生。"
+    "exampleZh": "这是学生。",
+    "pos": "名词"
   },
   {
     "id": "v010",
@@ -159,7 +168,7 @@
     "kana": "せんせい",
     "zh": "老师；先生",
     "lesson": "第1课",
-    "category": "名词",
+    "category": "people",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -168,7 +177,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは先生です。",
-    "exampleZh": "这是老师；先生。"
+    "exampleZh": "这是老师；先生。",
+    "pos": "名词"
   },
   {
     "id": "v011",
@@ -176,7 +186,7 @@
     "kana": "かいしゃいん",
     "zh": "公司职员",
     "lesson": "第1课",
-    "category": "名词",
+    "category": "people",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -185,7 +195,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは会社員です。",
-    "exampleZh": "这是公司职员。"
+    "exampleZh": "这是公司职员。",
+    "pos": "名词"
   },
   {
     "id": "v012",
@@ -193,7 +204,7 @@
     "kana": "いしゃ",
     "zh": "医生",
     "lesson": "第1课",
-    "category": "名词",
+    "category": "people",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -202,7 +213,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは医者です。",
-    "exampleZh": "这是医生。"
+    "exampleZh": "这是医生。",
+    "pos": "名词"
   },
   {
     "id": "v013",
@@ -210,7 +222,7 @@
     "kana": "けんきゅうしゃ",
     "zh": "研究人员",
     "lesson": "第1课",
-    "category": "名词",
+    "category": "people",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -219,7 +231,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは研究者です。",
-    "exampleZh": "这是研究人员。"
+    "exampleZh": "这是研究人员。",
+    "pos": "名词"
   },
   {
     "id": "v014",
@@ -227,7 +240,7 @@
     "kana": "エンジニア",
     "zh": "工程师",
     "lesson": "第1课",
-    "category": "名词",
+    "category": "people",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -236,7 +249,8 @@
     "status": "classified",
     "accent": "",
     "example": "これはエンジニアです。",
-    "exampleZh": "这是工程师。"
+    "exampleZh": "这是工程师。",
+    "pos": "名词"
   },
   {
     "id": "v015",
@@ -244,7 +258,7 @@
     "kana": "りょうりにん",
     "zh": "厨师",
     "lesson": "第1课",
-    "category": "名词",
+    "category": "people",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -253,7 +267,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは料理人です。",
-    "exampleZh": "这是厨师。"
+    "exampleZh": "这是厨师。",
+    "pos": "名词"
   },
   {
     "id": "v016",
@@ -261,7 +276,7 @@
     "kana": "コック",
     "zh": "厨师",
     "lesson": "第1课",
-    "category": "名词",
+    "category": "people",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -270,7 +285,8 @@
     "status": "classified",
     "accent": "",
     "example": "これはコックです。",
-    "exampleZh": "这是厨师。"
+    "exampleZh": "这是厨师。",
+    "pos": "名词"
   },
   {
     "id": "v017",
@@ -278,7 +294,7 @@
     "kana": "にほん",
     "zh": "日本",
     "lesson": "第1课",
-    "category": "名词",
+    "category": "people",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -288,7 +304,8 @@
     "audioTest": true,
     "accent": "",
     "example": "これは日本です。",
-    "exampleZh": "这是日本。"
+    "exampleZh": "这是日本。",
+    "pos": "名词"
   },
   {
     "id": "v018",
@@ -296,7 +313,7 @@
     "kana": "ちゅうごく",
     "zh": "中国",
     "lesson": "第1课",
-    "category": "名词",
+    "category": "people",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -305,7 +322,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは中国です。",
-    "exampleZh": "这是中国。"
+    "exampleZh": "这是中国。",
+    "pos": "名词"
   },
   {
     "id": "v019",
@@ -313,7 +331,7 @@
     "kana": "これ",
     "zh": "这个（独立指物）",
     "lesson": "第2课",
-    "category": "表达/指示词",
+    "category": "demonstratives",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -322,7 +340,8 @@
     "status": "classified",
     "accent": "",
     "example": "これはこれです。",
-    "exampleZh": "这是这个（独立指物）。"
+    "exampleZh": "这是这个（独立指物）。",
+    "pos": "表达/指示词"
   },
   {
     "id": "v020",
@@ -330,7 +349,7 @@
     "kana": "それ",
     "zh": "那个（靠近听话人）",
     "lesson": "第2课",
-    "category": "表达/指示词",
+    "category": "demonstratives",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -339,7 +358,8 @@
     "status": "classified",
     "accent": "",
     "example": "これはそれです。",
-    "exampleZh": "这是那个（靠近听话人）。"
+    "exampleZh": "这是那个（靠近听话人）。",
+    "pos": "表达/指示词"
   },
   {
     "id": "v021",
@@ -347,7 +367,7 @@
     "kana": "あれ",
     "zh": "那个（离双方较远）",
     "lesson": "第2课",
-    "category": "表达/指示词",
+    "category": "demonstratives",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -356,7 +376,8 @@
     "status": "classified",
     "accent": "",
     "example": "これはあれです。",
-    "exampleZh": "这是那个（离双方较远）。"
+    "exampleZh": "这是那个（离双方较远）。",
+    "pos": "表达/指示词"
   },
   {
     "id": "v022",
@@ -364,7 +385,7 @@
     "kana": "この",
     "zh": "这个＋名词",
     "lesson": "第2课",
-    "category": "表达/指示词",
+    "category": "demonstratives",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -373,7 +394,8 @@
     "status": "classified",
     "accent": "",
     "example": "これはこのです。",
-    "exampleZh": "这是这个＋名词。"
+    "exampleZh": "这是这个＋名词。",
+    "pos": "表达/指示词"
   },
   {
     "id": "v023",
@@ -381,7 +403,7 @@
     "kana": "その",
     "zh": "那个＋名词（靠近听话人）",
     "lesson": "第2课",
-    "category": "表达/指示词",
+    "category": "demonstratives",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -390,7 +412,8 @@
     "status": "classified",
     "accent": "",
     "example": "これはそのです。",
-    "exampleZh": "这是那个＋名词（靠近听话人）。"
+    "exampleZh": "这是那个＋名词（靠近听话人）。",
+    "pos": "表达/指示词"
   },
   {
     "id": "v024",
@@ -398,7 +421,7 @@
     "kana": "あの",
     "zh": "那个＋名词（离双方较远）",
     "lesson": "第2课",
-    "category": "表达/指示词",
+    "category": "demonstratives",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -407,7 +430,8 @@
     "status": "classified",
     "accent": "",
     "example": "これはあのです。",
-    "exampleZh": "这是那个＋名词（离双方较远）。"
+    "exampleZh": "这是那个＋名词（离双方较远）。",
+    "pos": "表达/指示词"
   },
   {
     "id": "v025",
@@ -415,7 +439,7 @@
     "kana": "どれ",
     "zh": "哪一个",
     "lesson": "第2课",
-    "category": "表达/指示词",
+    "category": "demonstratives",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -424,7 +448,8 @@
     "status": "classified",
     "accent": "",
     "example": "これはどれです。",
-    "exampleZh": "这是哪一个。"
+    "exampleZh": "这是哪一个。",
+    "pos": "表达/指示词"
   },
   {
     "id": "v026",
@@ -432,7 +457,7 @@
     "kana": "どの",
     "zh": "哪个＋名词",
     "lesson": "第2课",
-    "category": "表达/指示词",
+    "category": "demonstratives",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -441,7 +466,8 @@
     "status": "classified",
     "accent": "",
     "example": "これはどのです。",
-    "exampleZh": "这是哪个＋名词。"
+    "exampleZh": "这是哪个＋名词。",
+    "pos": "表达/指示词"
   },
   {
     "id": "v027",
@@ -449,7 +475,7 @@
     "kana": "ほん",
     "zh": "书",
     "lesson": "第2课",
-    "category": "名词",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -458,7 +484,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは本です。",
-    "exampleZh": "这是书。"
+    "exampleZh": "这是书。",
+    "pos": "名词"
   },
   {
     "id": "v028",
@@ -466,7 +493,7 @@
     "kana": "じしょ",
     "zh": "词典",
     "lesson": "第2课",
-    "category": "名词",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -475,7 +502,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは辞書です。",
-    "exampleZh": "这是词典。"
+    "exampleZh": "这是词典。",
+    "pos": "名词"
   },
   {
     "id": "v029",
@@ -483,7 +511,7 @@
     "kana": "ざっし",
     "zh": "杂志",
     "lesson": "第2课",
-    "category": "名词",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -492,7 +520,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは雑誌です。",
-    "exampleZh": "这是杂志。"
+    "exampleZh": "这是杂志。",
+    "pos": "名词"
   },
   {
     "id": "v030",
@@ -500,7 +529,7 @@
     "kana": "しんぶん",
     "zh": "报纸",
     "lesson": "第2课",
-    "category": "名词",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -509,7 +538,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは新聞です。",
-    "exampleZh": "这是报纸。"
+    "exampleZh": "这是报纸。",
+    "pos": "名词"
   },
   {
     "id": "v031",
@@ -517,7 +547,7 @@
     "kana": "とけい",
     "zh": "钟表",
     "lesson": "第2课",
-    "category": "名词",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -526,7 +556,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは時計です。",
-    "exampleZh": "这是钟表。"
+    "exampleZh": "这是钟表。",
+    "pos": "名词"
   },
   {
     "id": "v032",
@@ -534,7 +565,7 @@
     "kana": "かさ",
     "zh": "雨伞",
     "lesson": "第2课",
-    "category": "名词",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -543,7 +574,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは傘です。",
-    "exampleZh": "这是雨伞。"
+    "exampleZh": "这是雨伞。",
+    "pos": "名词"
   },
   {
     "id": "v033",
@@ -551,7 +583,7 @@
     "kana": "かばん",
     "zh": "包；书包",
     "lesson": "第2课",
-    "category": "名词",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -560,7 +592,8 @@
     "status": "classified",
     "accent": "",
     "example": "これはかばんです。",
-    "exampleZh": "这是包；书包。"
+    "exampleZh": "这是包；书包。",
+    "pos": "名词"
   },
   {
     "id": "v034",
@@ -568,7 +601,7 @@
     "kana": "つくえ",
     "zh": "桌子",
     "lesson": "第2课",
-    "category": "名词",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -577,7 +610,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは机です。",
-    "exampleZh": "这是桌子。"
+    "exampleZh": "这是桌子。",
+    "pos": "名词"
   },
   {
     "id": "v035",
@@ -585,7 +619,7 @@
     "kana": "いす",
     "zh": "椅子",
     "lesson": "第2课",
-    "category": "名词",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -594,7 +628,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは椅子です。",
-    "exampleZh": "这是椅子。"
+    "exampleZh": "这是椅子。",
+    "pos": "名词"
   },
   {
     "id": "v036",
@@ -602,7 +637,7 @@
     "kana": "にほんご",
     "zh": "日语",
     "lesson": "第2课",
-    "category": "名词",
+    "category": "expressions",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -612,7 +647,8 @@
     "audioTest": true,
     "accent": "",
     "example": "これは日本語です。",
-    "exampleZh": "这是日语。"
+    "exampleZh": "这是日语。",
+    "pos": "名词"
   },
   {
     "id": "v037",
@@ -620,7 +656,7 @@
     "kana": "ここ",
     "zh": "这里",
     "lesson": "第3课",
-    "category": "表达/指示词",
+    "category": "demonstratives",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -629,7 +665,8 @@
     "status": "classified",
     "accent": "",
     "example": "これはここです。",
-    "exampleZh": "这是这里。"
+    "exampleZh": "这是这里。",
+    "pos": "表达/指示词"
   },
   {
     "id": "v038",
@@ -637,7 +674,7 @@
     "kana": "そこ",
     "zh": "那里（靠近听话人）",
     "lesson": "第3课",
-    "category": "表达/指示词",
+    "category": "demonstratives",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -646,7 +683,8 @@
     "status": "classified",
     "accent": "",
     "example": "これはそこです。",
-    "exampleZh": "这是那里（靠近听话人）。"
+    "exampleZh": "这是那里（靠近听话人）。",
+    "pos": "表达/指示词"
   },
   {
     "id": "v039",
@@ -654,7 +692,7 @@
     "kana": "あそこ",
     "zh": "那边（离双方较远）",
     "lesson": "第3课",
-    "category": "表达/指示词",
+    "category": "demonstratives",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -663,7 +701,8 @@
     "status": "classified",
     "accent": "",
     "example": "これはあそこです。",
-    "exampleZh": "这是那边（离双方较远）。"
+    "exampleZh": "这是那边（离双方较远）。",
+    "pos": "表达/指示词"
   },
   {
     "id": "v040",
@@ -671,7 +710,7 @@
     "kana": "どこ",
     "zh": "哪里",
     "lesson": "第3课",
-    "category": "表达/指示词",
+    "category": "demonstratives",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -680,7 +719,8 @@
     "status": "classified",
     "accent": "",
     "example": "これはどこです。",
-    "exampleZh": "这是哪里。"
+    "exampleZh": "这是哪里。",
+    "pos": "表达/指示词"
   },
   {
     "id": "v041",
@@ -688,7 +728,7 @@
     "kana": "えき",
     "zh": "车站",
     "lesson": "第3课",
-    "category": "名词",
+    "category": "places",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -697,7 +737,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは駅です。",
-    "exampleZh": "这是车站。"
+    "exampleZh": "这是车站。",
+    "pos": "名词"
   },
   {
     "id": "v042",
@@ -705,7 +746,7 @@
     "kana": "びょういん",
     "zh": "医院",
     "lesson": "第3课",
-    "category": "名词",
+    "category": "places",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -714,7 +755,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは病院です。",
-    "exampleZh": "这是医院。"
+    "exampleZh": "这是医院。",
+    "pos": "名词"
   },
   {
     "id": "v043",
@@ -722,7 +764,7 @@
     "kana": "としょかん",
     "zh": "图书馆",
     "lesson": "第3课",
-    "category": "名词",
+    "category": "places",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -731,7 +773,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは図書館です。",
-    "exampleZh": "这是图书馆。"
+    "exampleZh": "这是图书馆。",
+    "pos": "名词"
   },
   {
     "id": "v044",
@@ -739,7 +782,7 @@
     "kana": "かいしゃ",
     "zh": "公司",
     "lesson": "第3课",
-    "category": "名词",
+    "category": "places",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -748,7 +791,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは会社です。",
-    "exampleZh": "这是公司。"
+    "exampleZh": "这是公司。",
+    "pos": "名词"
   },
   {
     "id": "v045",
@@ -756,7 +800,7 @@
     "kana": "きょうしつ",
     "zh": "教室",
     "lesson": "第3课",
-    "category": "名词",
+    "category": "places",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -765,7 +809,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは教室です。",
-    "exampleZh": "这是教室。"
+    "exampleZh": "这是教室。",
+    "pos": "名词"
   },
   {
     "id": "v046",
@@ -773,7 +818,7 @@
     "kana": "がっこう",
     "zh": "学校",
     "lesson": "第3课",
-    "category": "名词",
+    "category": "places",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -782,7 +827,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは学校です。",
-    "exampleZh": "这是学校。"
+    "exampleZh": "这是学校。",
+    "pos": "名词"
   },
   {
     "id": "v047",
@@ -790,7 +836,7 @@
     "kana": "トイレ",
     "zh": "厕所",
     "lesson": "第3课",
-    "category": "名词",
+    "category": "places",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -799,7 +845,8 @@
     "status": "classified",
     "accent": "",
     "example": "これはトイレです。",
-    "exampleZh": "这是厕所。"
+    "exampleZh": "这是厕所。",
+    "pos": "名词"
   },
   {
     "id": "v048",
@@ -807,7 +854,7 @@
     "kana": "いえ／うち",
     "zh": "家",
     "lesson": "第3课",
-    "category": "名词",
+    "category": "places",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -816,7 +863,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは家です。",
-    "exampleZh": "这是家。"
+    "exampleZh": "这是家。",
+    "pos": "名词"
   },
   {
     "id": "v049",
@@ -824,7 +872,7 @@
     "kana": "スーパー",
     "zh": "超市",
     "lesson": "第3课",
-    "category": "名词",
+    "category": "places",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -833,7 +881,8 @@
     "status": "classified",
     "accent": "",
     "example": "これはスーパーです。",
-    "exampleZh": "这是超市。"
+    "exampleZh": "这是超市。",
+    "pos": "名词"
   },
   {
     "id": "v050",
@@ -841,7 +890,7 @@
     "kana": "うえ",
     "zh": "上面",
     "lesson": "第4课",
-    "category": "名词",
+    "category": "places",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -850,7 +899,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは上です。",
-    "exampleZh": "这是上面。"
+    "exampleZh": "这是上面。",
+    "pos": "名词"
   },
   {
     "id": "v051",
@@ -858,7 +908,7 @@
     "kana": "した",
     "zh": "下面",
     "lesson": "第4课",
-    "category": "名词",
+    "category": "places",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -867,7 +917,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは下です。",
-    "exampleZh": "这是下面。"
+    "exampleZh": "这是下面。",
+    "pos": "名词"
   },
   {
     "id": "v052",
@@ -875,7 +926,7 @@
     "kana": "なか",
     "zh": "里面；中间",
     "lesson": "第4课",
-    "category": "名词",
+    "category": "places",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -884,7 +935,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは中です。",
-    "exampleZh": "这是里面；中间。"
+    "exampleZh": "这是里面；中间。",
+    "pos": "名词"
   },
   {
     "id": "v053",
@@ -892,7 +944,7 @@
     "kana": "まえ",
     "zh": "前面",
     "lesson": "第4课",
-    "category": "名词",
+    "category": "places",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -901,7 +953,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは前です。",
-    "exampleZh": "这是前面。"
+    "exampleZh": "这是前面。",
+    "pos": "名词"
   },
   {
     "id": "v054",
@@ -909,7 +962,7 @@
     "kana": "うしろ",
     "zh": "后面",
     "lesson": "第4课",
-    "category": "名词",
+    "category": "places",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -918,7 +971,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは後ろです。",
-    "exampleZh": "这是后面。"
+    "exampleZh": "这是后面。",
+    "pos": "名词"
   },
   {
     "id": "v055",
@@ -926,7 +980,7 @@
     "kana": "となり",
     "zh": "旁边；隔壁",
     "lesson": "第4课",
-    "category": "名词",
+    "category": "places",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -935,7 +989,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは隣です。",
-    "exampleZh": "这是旁边；隔壁。"
+    "exampleZh": "这是旁边；隔壁。",
+    "pos": "名词"
   },
   {
     "id": "v056",
@@ -943,7 +998,7 @@
     "kana": "ねこ",
     "zh": "猫",
     "lesson": "第4课",
-    "category": "名词",
+    "category": "expressions",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -952,7 +1007,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは猫です。",
-    "exampleZh": "这是猫。"
+    "exampleZh": "这是猫。",
+    "pos": "名词"
   },
   {
     "id": "v057",
@@ -960,7 +1016,7 @@
     "kana": "いぬ",
     "zh": "狗",
     "lesson": "第4课",
-    "category": "名词",
+    "category": "expressions",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -969,7 +1025,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは犬です。",
-    "exampleZh": "这是狗。"
+    "exampleZh": "这是狗。",
+    "pos": "名词"
   },
   {
     "id": "v058",
@@ -977,7 +1034,7 @@
     "kana": "こうえん",
     "zh": "公园",
     "lesson": "第4课",
-    "category": "名词",
+    "category": "places",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -986,7 +1043,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは公園です。",
-    "exampleZh": "这是公园。"
+    "exampleZh": "这是公园。",
+    "pos": "名词"
   },
   {
     "id": "v059",
@@ -994,7 +1052,7 @@
     "kana": "へや",
     "zh": "房间",
     "lesson": "第4课",
-    "category": "名词",
+    "category": "places",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -1003,7 +1061,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは部屋です。",
-    "exampleZh": "这是房间。"
+    "exampleZh": "这是房间。",
+    "pos": "名词"
   },
   {
     "id": "v060",
@@ -1011,7 +1070,7 @@
     "kana": "あります",
     "zh": "有；存在（物品等）",
     "lesson": "第4课",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "五段",
     "dictionary": "ある",
     "masu": "あります",
@@ -1025,7 +1084,8 @@
     "verbClassDetail": "五段",
     "accent": "",
     "example": "毎日あります。",
-    "exampleZh": "每天有；存在（物品等）。"
+    "exampleZh": "每天有；存在（物品等）。",
+    "pos": "动词"
   },
   {
     "id": "v061",
@@ -1033,7 +1093,7 @@
     "kana": "います",
     "zh": "有；在（人或动物）",
     "lesson": "第4课",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "一段",
     "dictionary": "いる",
     "masu": "います",
@@ -1047,7 +1107,8 @@
     "verbClassDetail": "一段",
     "accent": "",
     "example": "毎日います。",
-    "exampleZh": "每天有；在（人或动物）。"
+    "exampleZh": "每天有；在（人或动物）。",
+    "pos": "动词"
   },
   {
     "id": "v062",
@@ -1055,7 +1116,7 @@
     "kana": "たべます",
     "zh": "吃",
     "lesson": "第5课",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "一段",
     "dictionary": "食べる",
     "masu": "食べます",
@@ -1069,7 +1130,8 @@
     "verbClassDetail": "一段",
     "accent": "",
     "example": "毎日食べます。",
-    "exampleZh": "每天吃。"
+    "exampleZh": "每天吃。",
+    "pos": "动词"
   },
   {
     "id": "v063",
@@ -1077,7 +1139,7 @@
     "kana": "のみます",
     "zh": "喝",
     "lesson": "第5课",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "五段",
     "dictionary": "飲む",
     "masu": "飲みます",
@@ -1091,7 +1153,8 @@
     "verbClassDetail": "五段",
     "accent": "",
     "example": "毎日飲みます。",
-    "exampleZh": "每天喝。"
+    "exampleZh": "每天喝。",
+    "pos": "动词"
   },
   {
     "id": "v064",
@@ -1099,7 +1162,7 @@
     "kana": "みます",
     "zh": "看",
     "lesson": "第5课",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "一段",
     "dictionary": "見る",
     "masu": "見ます",
@@ -1113,7 +1176,8 @@
     "verbClassDetail": "一段",
     "accent": "",
     "example": "毎日見ます。",
-    "exampleZh": "每天看。"
+    "exampleZh": "每天看。",
+    "pos": "动词"
   },
   {
     "id": "v065",
@@ -1121,7 +1185,7 @@
     "kana": "ききます",
     "zh": "听；询问",
     "lesson": "第5课",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "五段",
     "dictionary": "聞く",
     "masu": "聞きます",
@@ -1135,7 +1199,8 @@
     "verbClassDetail": "五段",
     "accent": "",
     "example": "毎日聞きます。",
-    "exampleZh": "每天听；询问。"
+    "exampleZh": "每天听；询问。",
+    "pos": "动词"
   },
   {
     "id": "v066",
@@ -1143,7 +1208,7 @@
     "kana": "よみます",
     "zh": "读",
     "lesson": "第5课",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "五段",
     "dictionary": "読む",
     "masu": "読みます",
@@ -1157,7 +1222,8 @@
     "verbClassDetail": "五段",
     "accent": "",
     "example": "毎日読みます。",
-    "exampleZh": "每天读。"
+    "exampleZh": "每天读。",
+    "pos": "动词"
   },
   {
     "id": "v067",
@@ -1165,7 +1231,7 @@
     "kana": "かきます",
     "zh": "写",
     "lesson": "第5课",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "五段",
     "dictionary": "書く",
     "masu": "書きます",
@@ -1179,7 +1245,8 @@
     "verbClassDetail": "五段",
     "accent": "",
     "example": "毎日書きます。",
-    "exampleZh": "每天写。"
+    "exampleZh": "每天写。",
+    "pos": "动词"
   },
   {
     "id": "v068",
@@ -1187,7 +1254,7 @@
     "kana": "かいます",
     "zh": "买",
     "lesson": "第5课",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "五段",
     "dictionary": "買う",
     "masu": "買います",
@@ -1201,7 +1268,8 @@
     "verbClassDetail": "五段",
     "accent": "",
     "example": "毎日買います。",
-    "exampleZh": "每天买。"
+    "exampleZh": "每天买。",
+    "pos": "动词"
   },
   {
     "id": "v069",
@@ -1209,7 +1277,7 @@
     "kana": "いきます",
     "zh": "去",
     "lesson": "第5课",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "五段",
     "dictionary": "行く",
     "masu": "行きます",
@@ -1223,7 +1291,8 @@
     "verbClassDetail": "五段（て形特殊）",
     "accent": "",
     "example": "毎日行きます。",
-    "exampleZh": "每天去。"
+    "exampleZh": "每天去。",
+    "pos": "动词"
   },
   {
     "id": "v070",
@@ -1231,7 +1300,7 @@
     "kana": "きます",
     "zh": "来",
     "lesson": "第5课",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "不规则",
     "dictionary": "来る",
     "masu": "来ます",
@@ -1245,7 +1314,8 @@
     "verbClassDetail": "不规则",
     "accent": "",
     "example": "毎日来ます。",
-    "exampleZh": "每天来。"
+    "exampleZh": "每天来。",
+    "pos": "动词"
   },
   {
     "id": "v071",
@@ -1253,7 +1323,7 @@
     "kana": "べんきょうします",
     "zh": "学习",
     "lesson": "第5课",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "不规则",
     "dictionary": "勉強する",
     "masu": "勉強します",
@@ -1268,7 +1338,8 @@
     "audioTest": true,
     "accent": "",
     "example": "毎日勉強します。",
-    "exampleZh": "每天学习。"
+    "exampleZh": "每天学习。",
+    "pos": "动词"
   },
   {
     "id": "v072",
@@ -1276,7 +1347,7 @@
     "kana": "します",
     "zh": "做",
     "lesson": "第5课",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "不规则",
     "dictionary": "する",
     "masu": "します",
@@ -1290,7 +1361,8 @@
     "verbClassDetail": "不规则",
     "accent": "",
     "example": "毎日します。",
-    "exampleZh": "每天做。"
+    "exampleZh": "每天做。",
+    "pos": "动词"
   },
   {
     "id": "v073",
@@ -1298,7 +1370,7 @@
     "kana": "ごはん",
     "zh": "米饭；饭",
     "lesson": "第6课",
-    "category": "名词",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -1307,7 +1379,8 @@
     "status": "classified",
     "accent": "",
     "example": "これはご飯です。",
-    "exampleZh": "这是米饭；饭。"
+    "exampleZh": "这是米饭；饭。",
+    "pos": "名词"
   },
   {
     "id": "v074",
@@ -1315,7 +1388,7 @@
     "kana": "みず",
     "zh": "水",
     "lesson": "第6课",
-    "category": "名词",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -1324,7 +1397,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは水です。",
-    "exampleZh": "这是水。"
+    "exampleZh": "这是水。",
+    "pos": "名词"
   },
   {
     "id": "v075",
@@ -1332,7 +1406,7 @@
     "kana": "テレビ",
     "zh": "电视",
     "lesson": "第6课",
-    "category": "名词",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -1341,7 +1415,8 @@
     "status": "classified",
     "accent": "",
     "example": "これはテレビです。",
-    "exampleZh": "这是电视。"
+    "exampleZh": "这是电视。",
+    "pos": "名词"
   },
   {
     "id": "v076",
@@ -1349,7 +1424,7 @@
     "kana": "きのう",
     "zh": "昨天",
     "lesson": "第6课",
-    "category": "名词",
+    "category": "time_numbers",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -1358,7 +1433,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは昨日です。",
-    "exampleZh": "这是昨天。"
+    "exampleZh": "这是昨天。",
+    "pos": "名词"
   },
   {
     "id": "v077",
@@ -1366,7 +1442,7 @@
     "kana": "きょう",
     "zh": "今天",
     "lesson": "第6课",
-    "category": "名词",
+    "category": "time_numbers",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -1375,7 +1451,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは今日です。",
-    "exampleZh": "这是今天。"
+    "exampleZh": "这是今天。",
+    "pos": "名词"
   },
   {
     "id": "v078",
@@ -1383,7 +1460,7 @@
     "kana": "あした",
     "zh": "明天",
     "lesson": "第6课",
-    "category": "名词",
+    "category": "time_numbers",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -1392,7 +1469,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは明日です。",
-    "exampleZh": "这是明天。"
+    "exampleZh": "这是明天。",
+    "pos": "名词"
   },
   {
     "id": "v079",
@@ -1400,7 +1478,7 @@
     "kana": "まいにち",
     "zh": "每天",
     "lesson": "第6课",
-    "category": "名词",
+    "category": "time_numbers",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -1409,7 +1487,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは毎日です。",
-    "exampleZh": "这是每天。"
+    "exampleZh": "这是每天。",
+    "pos": "名词"
   },
   {
     "id": "v080",
@@ -1417,7 +1496,7 @@
     "kana": "あさ",
     "zh": "早上",
     "lesson": "第6课",
-    "category": "名词",
+    "category": "time_numbers",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -1426,7 +1505,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは朝です。",
-    "exampleZh": "这是早上。"
+    "exampleZh": "这是早上。",
+    "pos": "名词"
   },
   {
     "id": "v081",
@@ -1434,7 +1514,7 @@
     "kana": "よる",
     "zh": "晚上；夜晚",
     "lesson": "第6课",
-    "category": "名词",
+    "category": "time_numbers",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -1443,7 +1523,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは夜です。",
-    "exampleZh": "这是晚上；夜晚。"
+    "exampleZh": "这是晚上；夜晚。",
+    "pos": "名词"
   },
   {
     "id": "v082",
@@ -1451,7 +1532,7 @@
     "kana": "えいが",
     "zh": "电影",
     "lesson": "第6课",
-    "category": "名词",
+    "category": "expressions",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -1460,7 +1541,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは映画です。",
-    "exampleZh": "这是电影。"
+    "exampleZh": "这是电影。",
+    "pos": "名词"
   },
   {
     "id": "v083",
@@ -1468,7 +1550,7 @@
     "kana": "かいもの",
     "zh": "购物；买东西",
     "lesson": "第6课",
-    "category": "名词",
+    "category": "expressions",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -1477,7 +1559,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは買い物です。",
-    "exampleZh": "这是购物；买东西。"
+    "exampleZh": "这是购物；买东西。",
+    "pos": "名词"
   },
   {
     "id": "v084",
@@ -1485,7 +1568,7 @@
     "kana": "むかえます",
     "zh": "迎接；去接",
     "lesson": "第6课",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "一段",
     "dictionary": "迎える",
     "masu": "迎えます",
@@ -1499,7 +1582,8 @@
     "verbClassDetail": "一段",
     "accent": "",
     "example": "毎日迎えます。",
-    "exampleZh": "每天迎接；去接。"
+    "exampleZh": "每天迎接；去接。",
+    "pos": "动词"
   },
   {
     "id": "v085",
@@ -1507,7 +1591,7 @@
     "kana": "しょくどう",
     "zh": "食堂",
     "lesson": "第7课",
-    "category": "名词",
+    "category": "places",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -1516,7 +1600,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは食堂です。",
-    "exampleZh": "这是食堂。"
+    "exampleZh": "这是食堂。",
+    "pos": "名词"
   },
   {
     "id": "v086",
@@ -1524,7 +1609,7 @@
     "kana": "はたらきます",
     "zh": "工作",
     "lesson": "第7课",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "五段",
     "dictionary": "働く",
     "masu": "働きます",
@@ -1538,7 +1623,8 @@
     "verbClassDetail": "五段",
     "accent": "",
     "example": "毎日働きます。",
-    "exampleZh": "每天工作。"
+    "exampleZh": "每天工作。",
+    "pos": "动词"
   },
   {
     "id": "v087",
@@ -1546,7 +1632,7 @@
     "kana": "あそびます",
     "zh": "玩；游玩",
     "lesson": "第7课",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "五段",
     "dictionary": "遊ぶ",
     "masu": "遊びます",
@@ -1560,7 +1646,8 @@
     "verbClassDetail": "五段",
     "accent": "",
     "example": "毎日遊びます。",
-    "exampleZh": "每天玩；游玩。"
+    "exampleZh": "每天玩；游玩。",
+    "pos": "动词"
   },
   {
     "id": "v088",
@@ -1568,7 +1655,7 @@
     "kana": "およぎます",
     "zh": "游泳",
     "lesson": "第7课",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "五段",
     "dictionary": "泳ぐ",
     "masu": "泳ぎます",
@@ -1582,7 +1669,8 @@
     "verbClassDetail": "五段",
     "accent": "",
     "example": "毎日泳ぎます。",
-    "exampleZh": "每天游泳。"
+    "exampleZh": "每天游泳。",
+    "pos": "动词"
   },
   {
     "id": "v089",
@@ -1590,7 +1678,7 @@
     "kana": "いそぎます",
     "zh": "赶快；着急",
     "lesson": "第7课",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "五段",
     "dictionary": "急ぐ",
     "masu": "急ぎます",
@@ -1604,7 +1692,8 @@
     "verbClassDetail": "五段",
     "accent": "",
     "example": "毎日急ぎます。",
-    "exampleZh": "每天赶快；着急。"
+    "exampleZh": "每天赶快；着急。",
+    "pos": "动词"
   },
   {
     "id": "v090",
@@ -1612,7 +1701,7 @@
     "kana": "はなします",
     "zh": "说话",
     "lesson": "第7课",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "五段",
     "dictionary": "話す",
     "masu": "話します",
@@ -1626,7 +1715,8 @@
     "verbClassDetail": "五段",
     "accent": "",
     "example": "毎日話します。",
-    "exampleZh": "每天说话。"
+    "exampleZh": "每天说话。",
+    "pos": "动词"
   },
   {
     "id": "v091",
@@ -1634,7 +1724,7 @@
     "kana": "けします",
     "zh": "关掉；擦掉",
     "lesson": "第7课",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "五段",
     "dictionary": "消す",
     "masu": "消します",
@@ -1648,7 +1738,8 @@
     "verbClassDetail": "五段",
     "accent": "",
     "example": "毎日消します。",
-    "exampleZh": "每天关掉；擦掉。"
+    "exampleZh": "每天关掉；擦掉。",
+    "pos": "动词"
   },
   {
     "id": "v092",
@@ -1656,7 +1747,7 @@
     "kana": "まちます",
     "zh": "等待",
     "lesson": "第7课",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "五段",
     "dictionary": "待つ",
     "masu": "待ちます",
@@ -1670,7 +1761,8 @@
     "verbClassDetail": "五段",
     "accent": "",
     "example": "毎日待ちます。",
-    "exampleZh": "每天等待。"
+    "exampleZh": "每天等待。",
+    "pos": "动词"
   },
   {
     "id": "v093",
@@ -1678,7 +1770,7 @@
     "kana": "かえります",
     "zh": "回去；回家",
     "lesson": "第7课",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "五段",
     "dictionary": "帰る",
     "masu": "帰ります",
@@ -1692,7 +1784,8 @@
     "verbClassDetail": "五段",
     "accent": "",
     "example": "毎日帰ります。",
-    "exampleZh": "每天回去；回家。"
+    "exampleZh": "每天回去；回家。",
+    "pos": "动词"
   },
   {
     "id": "v094",
@@ -1700,7 +1793,7 @@
     "kana": "おいしい",
     "zh": "好吃；美味",
     "lesson": "第8课",
-    "category": "い形容词",
+    "category": "adj_adv",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -1715,7 +1808,8 @@
     },
     "accent": "",
     "example": "とてもおいしいです。",
-    "exampleZh": "非常好吃；美味。"
+    "exampleZh": "非常好吃；美味。",
+    "pos": "い形容词"
   },
   {
     "id": "v095",
@@ -1723,7 +1817,7 @@
     "kana": "たかい",
     "zh": "高；贵",
     "lesson": "第8课",
-    "category": "い形容词",
+    "category": "adj_adv",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -1738,7 +1832,8 @@
     },
     "accent": "",
     "example": "とても高いです。",
-    "exampleZh": "非常高；贵。"
+    "exampleZh": "非常高；贵。",
+    "pos": "い形容词"
   },
   {
     "id": "v096",
@@ -1746,7 +1841,7 @@
     "kana": "やすい",
     "zh": "便宜",
     "lesson": "第8课",
-    "category": "い形容词",
+    "category": "adj_adv",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -1761,7 +1856,8 @@
     },
     "accent": "",
     "example": "とても安いです。",
-    "exampleZh": "非常便宜。"
+    "exampleZh": "非常便宜。",
+    "pos": "い形容词"
   },
   {
     "id": "v097",
@@ -1769,7 +1865,7 @@
     "kana": "おおきい",
     "zh": "大",
     "lesson": "第8课",
-    "category": "い形容词",
+    "category": "adj_adv",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -1784,7 +1880,8 @@
     },
     "accent": "",
     "example": "とても大きいです。",
-    "exampleZh": "非常大。"
+    "exampleZh": "非常大。",
+    "pos": "い形容词"
   },
   {
     "id": "v098",
@@ -1792,7 +1889,7 @@
     "kana": "ちいさい",
     "zh": "小",
     "lesson": "第8课",
-    "category": "い形容词",
+    "category": "adj_adv",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -1807,7 +1904,8 @@
     },
     "accent": "",
     "example": "とても小さいです。",
-    "exampleZh": "非常小。"
+    "exampleZh": "非常小。",
+    "pos": "い形容词"
   },
   {
     "id": "v099",
@@ -1815,7 +1913,7 @@
     "kana": "あたらしい",
     "zh": "新",
     "lesson": "第8课",
-    "category": "い形容词",
+    "category": "adj_adv",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -1830,7 +1928,8 @@
     },
     "accent": "",
     "example": "とても新しいです。",
-    "exampleZh": "非常新。"
+    "exampleZh": "非常新。",
+    "pos": "い形容词"
   },
   {
     "id": "v100",
@@ -1838,7 +1937,7 @@
     "kana": "ふるい",
     "zh": "旧；古老",
     "lesson": "第8课",
-    "category": "い形容词",
+    "category": "adj_adv",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -1853,7 +1952,8 @@
     },
     "accent": "",
     "example": "とても古いです。",
-    "exampleZh": "非常旧；古老。"
+    "exampleZh": "非常旧；古老。",
+    "pos": "い形容词"
   },
   {
     "id": "v101",
@@ -1861,7 +1961,7 @@
     "kana": "さむい",
     "zh": "寒冷",
     "lesson": "第8课",
-    "category": "い形容词",
+    "category": "adj_adv",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -1876,7 +1976,8 @@
     },
     "accent": "",
     "example": "とても寒いです。",
-    "exampleZh": "非常寒冷。"
+    "exampleZh": "非常寒冷。",
+    "pos": "い形容词"
   },
   {
     "id": "v102",
@@ -1884,7 +1985,7 @@
     "kana": "あつい",
     "zh": "炎热",
     "lesson": "第8课",
-    "category": "い形容词",
+    "category": "adj_adv",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -1899,7 +2000,8 @@
     },
     "accent": "",
     "example": "とても暑いです。",
-    "exampleZh": "非常炎热。"
+    "exampleZh": "非常炎热。",
+    "pos": "い形容词"
   },
   {
     "id": "v103",
@@ -1907,7 +2009,7 @@
     "kana": "しずか",
     "zh": "安静",
     "lesson": "第8课",
-    "category": "な形容词",
+    "category": "adj_adv",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -1922,7 +2024,8 @@
     },
     "accent": "",
     "example": "とても静かです。",
-    "exampleZh": "非常安静。"
+    "exampleZh": "非常安静。",
+    "pos": "な形容词"
   },
   {
     "id": "v104",
@@ -1930,7 +2033,7 @@
     "kana": "きれい",
     "zh": "漂亮；干净",
     "lesson": "第8课",
-    "category": "な形容词",
+    "category": "adj_adv",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -1946,7 +2049,8 @@
     "note": "易错提示：きれい虽然以「い」结尾，但属于な形容词；否定为「きれいではありません」，不能说「きれいくない」。",
     "accent": "",
     "example": "とてもきれいです。",
-    "exampleZh": "非常漂亮；干净。"
+    "exampleZh": "非常漂亮；干净。",
+    "pos": "な形容词"
   },
   {
     "id": "v105",
@@ -1954,7 +2058,7 @@
     "kana": "べんり",
     "zh": "方便",
     "lesson": "第8课",
-    "category": "な形容词",
+    "category": "adj_adv",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -1970,7 +2074,8 @@
     "audioTest": true,
     "accent": "",
     "example": "とても便利です。",
-    "exampleZh": "非常方便。"
+    "exampleZh": "非常方便。",
+    "pos": "な形容词"
   },
   {
     "id": "v106",
@@ -1978,7 +2083,7 @@
     "kana": "ゆうめい",
     "zh": "有名",
     "lesson": "第8课",
-    "category": "な形容词",
+    "category": "adj_adv",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -1993,7 +2098,8 @@
     },
     "accent": "",
     "example": "とても有名です。",
-    "exampleZh": "非常有名。"
+    "exampleZh": "非常有名。",
+    "pos": "な形容词"
   },
   {
     "id": "v107",
@@ -2001,7 +2107,7 @@
     "kana": "げんき",
     "zh": "精神；健康；有活力",
     "lesson": "第8课",
-    "category": "な形容词",
+    "category": "adj_adv",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -2016,7 +2122,8 @@
     },
     "accent": "",
     "example": "とても元気です。",
-    "exampleZh": "非常精神；健康；有活力。"
+    "exampleZh": "非常精神；健康；有活力。",
+    "pos": "な形容词"
   },
   {
     "id": "v108",
@@ -2024,7 +2131,7 @@
     "kana": "すき",
     "zh": "喜欢",
     "lesson": "第9课",
-    "category": "な形容词",
+    "category": "adj_adv",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -2039,7 +2146,8 @@
     },
     "accent": "",
     "example": "とても好きです。",
-    "exampleZh": "非常喜欢。"
+    "exampleZh": "非常喜欢。",
+    "pos": "な形容词"
   },
   {
     "id": "v109",
@@ -2047,7 +2155,7 @@
     "kana": "きらい",
     "zh": "讨厌；不喜欢",
     "lesson": "第9课",
-    "category": "な形容词",
+    "category": "adj_adv",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -2062,7 +2170,8 @@
     },
     "accent": "",
     "example": "とても嫌いです。",
-    "exampleZh": "非常讨厌；不喜欢。"
+    "exampleZh": "非常讨厌；不喜欢。",
+    "pos": "な形容词"
   },
   {
     "id": "v110",
@@ -2070,7 +2179,7 @@
     "kana": "だいすき",
     "zh": "非常喜欢",
     "lesson": "第9课",
-    "category": "な形容词",
+    "category": "adj_adv",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -2085,7 +2194,8 @@
     },
     "accent": "",
     "example": "とても大好きです。",
-    "exampleZh": "非常非常喜欢。"
+    "exampleZh": "非常非常喜欢。",
+    "pos": "な形容词"
   },
   {
     "id": "v111",
@@ -2093,7 +2203,7 @@
     "kana": "じょうず",
     "zh": "擅长；拿手",
     "lesson": "第9课",
-    "category": "な形容词",
+    "category": "adj_adv",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -2108,7 +2218,8 @@
     },
     "accent": "",
     "example": "とても上手です。",
-    "exampleZh": "非常擅长；拿手。"
+    "exampleZh": "非常擅长；拿手。",
+    "pos": "な形容词"
   },
   {
     "id": "v112",
@@ -2116,7 +2227,7 @@
     "kana": "へた",
     "zh": "不擅长；笨拙",
     "lesson": "第9课",
-    "category": "な形容词",
+    "category": "adj_adv",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -2131,7 +2242,8 @@
     },
     "accent": "",
     "example": "とても下手です。",
-    "exampleZh": "非常不擅长；笨拙。"
+    "exampleZh": "非常不擅长；笨拙。",
+    "pos": "な形容词"
   },
   {
     "id": "v113",
@@ -2139,7 +2251,7 @@
     "kana": "りょうり",
     "zh": "料理；烹饪",
     "lesson": "第9课",
-    "category": "名词",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -2148,7 +2260,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは料理です。",
-    "exampleZh": "这是料理；烹饪。"
+    "exampleZh": "这是料理；烹饪。",
+    "pos": "名词"
   },
   {
     "id": "v114",
@@ -2156,7 +2269,7 @@
     "kana": "さかな",
     "zh": "鱼",
     "lesson": "第9课",
-    "category": "名词",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -2165,7 +2278,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは魚です。",
-    "exampleZh": "这是鱼。"
+    "exampleZh": "这是鱼。",
+    "pos": "名词"
   },
   {
     "id": "v115",
@@ -2173,7 +2287,7 @@
     "kana": "なっとう",
     "zh": "纳豆",
     "lesson": "第9课",
-    "category": "名词",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -2182,7 +2296,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは納豆です。",
-    "exampleZh": "这是纳豆。"
+    "exampleZh": "这是纳豆。",
+    "pos": "名词"
   },
   {
     "id": "v116",
@@ -2190,7 +2305,7 @@
     "kana": "サーモン",
     "zh": "三文鱼",
     "lesson": "第9课",
-    "category": "名词",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -2199,7 +2314,8 @@
     "status": "classified",
     "accent": "",
     "example": "これはサーモンです。",
-    "exampleZh": "这是三文鱼。"
+    "exampleZh": "这是三文鱼。",
+    "pos": "名词"
   },
   {
     "id": "v117",
@@ -2207,7 +2323,7 @@
     "kana": "すし",
     "zh": "寿司",
     "lesson": "第9课",
-    "category": "名词",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -2216,7 +2332,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは寿司です。",
-    "exampleZh": "这是寿司。"
+    "exampleZh": "这是寿司。",
+    "pos": "名词"
   },
   {
     "id": "v118",
@@ -2224,7 +2341,7 @@
     "kana": "ラーメン",
     "zh": "拉面",
     "lesson": "第9课",
-    "category": "名词",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -2233,7 +2350,8 @@
     "status": "classified",
     "accent": "",
     "example": "これはラーメンです。",
-    "exampleZh": "这是拉面。"
+    "exampleZh": "这是拉面。",
+    "pos": "名词"
   },
   {
     "id": "v119",
@@ -2241,7 +2359,7 @@
     "kana": "カレーライス",
     "zh": "咖喱饭",
     "lesson": "第9课",
-    "category": "名词",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -2250,7 +2368,8 @@
     "status": "classified",
     "accent": "",
     "example": "これはカレーライスです。",
-    "exampleZh": "这是咖喱饭。"
+    "exampleZh": "这是咖喱饭。",
+    "pos": "名词"
   },
   {
     "id": "v120",
@@ -2258,7 +2377,7 @@
     "kana": "コーヒー",
     "zh": "咖啡",
     "lesson": "第9课",
-    "category": "名词",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -2267,7 +2386,8 @@
     "status": "classified",
     "accent": "",
     "example": "これはコーヒーです。",
-    "exampleZh": "这是咖啡。"
+    "exampleZh": "这是咖啡。",
+    "pos": "名词"
   },
   {
     "id": "v121",
@@ -2275,7 +2395,7 @@
     "kana": "えいご",
     "zh": "英语",
     "lesson": "第9课",
-    "category": "名词",
+    "category": "expressions",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -2284,7 +2404,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは英語です。",
-    "exampleZh": "这是英语。"
+    "exampleZh": "这是英语。",
+    "pos": "名词"
   },
   {
     "id": "v122",
@@ -2292,7 +2413,7 @@
     "kana": "じかん",
     "zh": "时间",
     "lesson": "第9课",
-    "category": "名词",
+    "category": "time_numbers",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -2301,7 +2422,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは時間です。",
-    "exampleZh": "这是时间。"
+    "exampleZh": "这是时间。",
+    "pos": "名词"
   },
   {
     "id": "v123",
@@ -2309,7 +2431,7 @@
     "kana": "おかね",
     "zh": "钱",
     "lesson": "第9课",
-    "category": "名词",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -2318,7 +2440,8 @@
     "status": "classified",
     "accent": "",
     "example": "これはお金です。",
-    "exampleZh": "这是钱。"
+    "exampleZh": "这是钱。",
+    "pos": "名词"
   },
   {
     "id": "v124",
@@ -2326,7 +2449,7 @@
     "kana": "わかります",
     "zh": "懂；明白",
     "lesson": "第9课",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "五段",
     "dictionary": "分かる",
     "masu": "分かります",
@@ -2340,7 +2463,8 @@
     "verbClassDetail": "五段",
     "accent": "",
     "example": "毎日分かります。",
-    "exampleZh": "每天懂；明白。"
+    "exampleZh": "每天懂；明白。",
+    "pos": "动词"
   },
   {
     "id": "v125",
@@ -2348,7 +2472,7 @@
     "kana": "すこし",
     "zh": "一点儿",
     "lesson": "第9课",
-    "category": "副词",
+    "category": "adj_adv",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -2357,7 +2481,8 @@
     "status": "classified",
     "accent": "",
     "example": "少し勉強します。",
-    "exampleZh": "好好地学习。"
+    "exampleZh": "好好地学习。",
+    "pos": "副词"
   },
   {
     "id": "v126",
@@ -2365,7 +2490,7 @@
     "kana": "あまり",
     "zh": "不太（常与否定搭配）",
     "lesson": "第9课",
-    "category": "副词",
+    "category": "adj_adv",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -2374,7 +2499,8 @@
     "status": "classified",
     "accent": "",
     "example": "あまり勉強します。",
-    "exampleZh": "好好地学习。"
+    "exampleZh": "好好地学习。",
+    "pos": "副词"
   },
   {
     "id": "v127",
@@ -2382,7 +2508,7 @@
     "kana": "とても",
     "zh": "非常",
     "lesson": "第9课",
-    "category": "副词",
+    "category": "adj_adv",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -2391,7 +2517,8 @@
     "status": "classified",
     "accent": "",
     "example": "とても勉強します。",
-    "exampleZh": "好好地学习。"
+    "exampleZh": "好好地学习。",
+    "pos": "副词"
   },
   {
     "id": "v128",
@@ -2399,7 +2526,7 @@
     "kana": "よく",
     "zh": "经常；很好（根据句子语境判断）",
     "lesson": "第9课",
-    "category": "副词",
+    "category": "adj_adv",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -2408,7 +2535,8 @@
     "status": "classified",
     "accent": "",
     "example": "よく勉強します。",
-    "exampleZh": "好好地学习。"
+    "exampleZh": "好好地学习。",
+    "pos": "副词"
   },
   {
     "id": "v129",
@@ -2416,7 +2544,7 @@
     "kana": "たくさん",
     "zh": "很多",
     "lesson": "第9课",
-    "category": "副词",
+    "category": "adj_adv",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -2425,7 +2553,8 @@
     "status": "classified",
     "accent": "",
     "example": "たくさん勉強します。",
-    "exampleZh": "好好地学习。"
+    "exampleZh": "好好地学习。",
+    "pos": "副词"
   },
   {
     "id": "v130",
@@ -2433,7 +2562,7 @@
     "kana": "どんな",
     "zh": "什么样的",
     "lesson": "第9课",
-    "category": "连体词",
+    "category": "demonstratives",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -2442,7 +2571,8 @@
     "status": "classified",
     "accent": "",
     "example": "これはどんなです。",
-    "exampleZh": "这是什么样的。"
+    "exampleZh": "这是什么样的。",
+    "pos": "连体词"
   },
   {
     "id": "v131",
@@ -2450,7 +2580,7 @@
     "kana": "でも",
     "zh": "但是",
     "lesson": "第9课",
-    "category": "接续词",
+    "category": "expressions",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -2459,7 +2589,8 @@
     "status": "classified",
     "accent": "",
     "example": "これはでもです。",
-    "exampleZh": "这是但是。"
+    "exampleZh": "这是但是。",
+    "pos": "接续词"
   },
   {
     "id": "v132",
@@ -2467,7 +2598,7 @@
     "kana": "にほんご",
     "zh": "日语",
     "lesson": "第9课",
-    "category": "名词",
+    "category": "expressions",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -2476,7 +2607,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは日本語です。",
-    "exampleZh": "这是日语。"
+    "exampleZh": "这是日语。",
+    "pos": "名词"
   },
   {
     "id": "v133",
@@ -2484,7 +2616,7 @@
     "kana": "みず",
     "zh": "水",
     "lesson": "第9课",
-    "category": "名词",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -2493,7 +2625,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは水です。",
-    "exampleZh": "这是水。"
+    "exampleZh": "这是水。",
+    "pos": "名词"
   },
   {
     "id": "v134",
@@ -2501,7 +2634,7 @@
     "kana": "おんがく",
     "zh": "音乐",
     "lesson": "第9课",
-    "category": "名词",
+    "category": "expressions",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -2510,7 +2643,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは音楽です。",
-    "exampleZh": "这是音乐。"
+    "exampleZh": "这是音乐。",
+    "pos": "名词"
   },
   {
     "id": "v135",
@@ -2518,7 +2652,7 @@
     "kana": "スポーツ",
     "zh": "体育运动；体育项目",
     "lesson": "第9课",
-    "category": "名词",
+    "category": "expressions",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -2527,7 +2661,8 @@
     "status": "classified",
     "accent": "",
     "example": "これはスポーツです。",
-    "exampleZh": "这是体育运动；体育项目。"
+    "exampleZh": "这是体育运动；体育项目。",
+    "pos": "名词"
   },
   {
     "id": "v136",
@@ -2535,7 +2670,7 @@
     "kana": "かく",
     "zh": "写",
     "lesson": "动词分类复习",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "五段",
     "dictionary": "書く",
     "masu": "書きます",
@@ -2549,7 +2684,8 @@
     "verbClassDetail": "五段",
     "accent": "",
     "example": "毎日書きます。",
-    "exampleZh": "每天写。"
+    "exampleZh": "每天写。",
+    "pos": "动词"
   },
   {
     "id": "v137",
@@ -2557,7 +2693,7 @@
     "kana": "つくる",
     "zh": "制作；做",
     "lesson": "动词分类复习",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "五段",
     "dictionary": "作る",
     "masu": "作ります",
@@ -2571,7 +2707,8 @@
     "verbClassDetail": "五段",
     "accent": "",
     "example": "毎日作ります。",
-    "exampleZh": "每天制作；做。"
+    "exampleZh": "每天制作；做。",
+    "pos": "动词"
   },
   {
     "id": "v138",
@@ -2579,7 +2716,7 @@
     "kana": "かえる",
     "zh": "回去；回家",
     "lesson": "动词分类复习",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "五段",
     "dictionary": "帰る",
     "masu": "帰ります",
@@ -2593,7 +2730,8 @@
     "verbClassDetail": "五段",
     "accent": "",
     "example": "毎日帰ります。",
-    "exampleZh": "每天回去；回家。"
+    "exampleZh": "每天回去；回家。",
+    "pos": "动词"
   },
   {
     "id": "v139",
@@ -2601,7 +2739,7 @@
     "kana": "はしる",
     "zh": "跑步",
     "lesson": "动词分类复习",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "五段",
     "dictionary": "走る",
     "masu": "走ります",
@@ -2615,7 +2753,8 @@
     "verbClassDetail": "五段",
     "accent": "",
     "example": "毎日走ります。",
-    "exampleZh": "每天跑步。"
+    "exampleZh": "每天跑步。",
+    "pos": "动词"
   },
   {
     "id": "v140",
@@ -2623,7 +2762,7 @@
     "kana": "のむ",
     "zh": "喝",
     "lesson": "动词分类复习",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "五段",
     "dictionary": "飲む",
     "masu": "飲みます",
@@ -2637,7 +2776,8 @@
     "verbClassDetail": "五段",
     "accent": "",
     "example": "毎日飲みます。",
-    "exampleZh": "每天喝。"
+    "exampleZh": "每天喝。",
+    "pos": "动词"
   },
   {
     "id": "v141",
@@ -2645,7 +2785,7 @@
     "kana": "まつ",
     "zh": "等待",
     "lesson": "动词分类复习",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "五段",
     "dictionary": "待つ",
     "masu": "待ちます",
@@ -2659,7 +2799,8 @@
     "verbClassDetail": "五段",
     "accent": "",
     "example": "毎日待ちます。",
-    "exampleZh": "每天等待。"
+    "exampleZh": "每天等待。",
+    "pos": "动词"
   },
   {
     "id": "v142",
@@ -2667,7 +2808,7 @@
     "kana": "はなす",
     "zh": "说话",
     "lesson": "动词分类复习",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "五段",
     "dictionary": "話す",
     "masu": "話します",
@@ -2681,7 +2822,8 @@
     "verbClassDetail": "五段",
     "accent": "",
     "example": "毎日話します。",
-    "exampleZh": "每天说话。"
+    "exampleZh": "每天说话。",
+    "pos": "动词"
   },
   {
     "id": "v143",
@@ -2689,7 +2831,7 @@
     "kana": "かう",
     "zh": "买",
     "lesson": "动词分类复习",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "五段",
     "dictionary": "買う",
     "masu": "買います",
@@ -2703,7 +2845,8 @@
     "verbClassDetail": "五段",
     "accent": "",
     "example": "毎日買います。",
-    "exampleZh": "每天买。"
+    "exampleZh": "每天买。",
+    "pos": "动词"
   },
   {
     "id": "v144",
@@ -2711,7 +2854,7 @@
     "kana": "およぐ",
     "zh": "游泳",
     "lesson": "动词分类复习",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "五段",
     "dictionary": "泳ぐ",
     "masu": "泳ぎます",
@@ -2725,7 +2868,8 @@
     "verbClassDetail": "五段",
     "accent": "",
     "example": "毎日泳ぎます。",
-    "exampleZh": "每天游泳。"
+    "exampleZh": "每天游泳。",
+    "pos": "动词"
   },
   {
     "id": "v145",
@@ -2733,7 +2877,7 @@
     "kana": "たべる",
     "zh": "吃",
     "lesson": "动词分类复习",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "一段",
     "dictionary": "食べる",
     "masu": "食べます",
@@ -2747,7 +2891,8 @@
     "verbClassDetail": "一段",
     "accent": "",
     "example": "毎日食べます。",
-    "exampleZh": "每天吃。"
+    "exampleZh": "每天吃。",
+    "pos": "动词"
   },
   {
     "id": "v146",
@@ -2755,7 +2900,7 @@
     "kana": "みる",
     "zh": "看",
     "lesson": "动词分类复习",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "一段",
     "dictionary": "見る",
     "masu": "見ます",
@@ -2769,7 +2914,8 @@
     "verbClassDetail": "一段",
     "accent": "",
     "example": "毎日見ます。",
-    "exampleZh": "每天看。"
+    "exampleZh": "每天看。",
+    "pos": "动词"
   },
   {
     "id": "v147",
@@ -2777,7 +2923,7 @@
     "kana": "おきる",
     "zh": "起床",
     "lesson": "动词分类复习",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "一段",
     "dictionary": "起きる",
     "masu": "起きます",
@@ -2791,7 +2937,8 @@
     "verbClassDetail": "一段",
     "accent": "",
     "example": "毎日起きます。",
-    "exampleZh": "每天起床。"
+    "exampleZh": "每天起床。",
+    "pos": "动词"
   },
   {
     "id": "v148",
@@ -2799,7 +2946,7 @@
     "kana": "する",
     "zh": "做",
     "lesson": "动词分类复习",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "不规则",
     "dictionary": "する",
     "masu": "します",
@@ -2813,7 +2960,8 @@
     "verbClassDetail": "不规则",
     "accent": "",
     "example": "毎日します。",
-    "exampleZh": "每天做。"
+    "exampleZh": "每天做。",
+    "pos": "动词"
   },
   {
     "id": "v149",
@@ -2821,7 +2969,7 @@
     "kana": "くる",
     "zh": "来",
     "lesson": "动词分类复习",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "不规则",
     "dictionary": "来る",
     "masu": "来ます",
@@ -2835,7 +2983,8 @@
     "verbClassDetail": "不规则",
     "accent": "",
     "example": "毎日来ます。",
-    "exampleZh": "每天来。"
+    "exampleZh": "每天来。",
+    "pos": "动词"
   },
   {
     "id": "v150",
@@ -2843,7 +2992,7 @@
     "kana": "あらう",
     "zh": "洗",
     "lesson": "动词分类复习",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "五段",
     "dictionary": "洗う",
     "masu": "洗います",
@@ -2857,7 +3006,8 @@
     "verbClassDetail": "五段",
     "accent": "",
     "example": "毎日洗います。",
-    "exampleZh": "每天洗。"
+    "exampleZh": "每天洗。",
+    "pos": "动词"
   },
   {
     "id": "v151",
@@ -2865,7 +3015,7 @@
     "kana": "きく",
     "zh": "听；询问",
     "lesson": "动词变形复习（第9课后）",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "五段",
     "dictionary": "聞く",
     "masu": "聞きます",
@@ -2879,7 +3029,8 @@
     "verbClassDetail": "五段",
     "accent": "",
     "example": "毎日聞きます。",
-    "exampleZh": "每天听；询问。"
+    "exampleZh": "每天听；询问。",
+    "pos": "动词"
   },
   {
     "id": "v152",
@@ -2887,7 +3038,7 @@
     "kana": "よむ",
     "zh": "读",
     "lesson": "动词变形复习（第9课后）",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "五段",
     "dictionary": "読む",
     "masu": "読みます",
@@ -2901,7 +3052,8 @@
     "verbClassDetail": "五段",
     "accent": "",
     "example": "毎日読みます。",
-    "exampleZh": "每天读。"
+    "exampleZh": "每天读。",
+    "pos": "动词"
   },
   {
     "id": "v153",
@@ -2909,7 +3061,7 @@
     "kana": "いく",
     "zh": "去",
     "lesson": "动词变形复习（第9课后）",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "五段",
     "dictionary": "行く",
     "masu": "行きます",
@@ -2923,7 +3075,8 @@
     "verbClassDetail": "五段（て形特殊）",
     "accent": "",
     "example": "毎日行きます。",
-    "exampleZh": "每天去。"
+    "exampleZh": "每天去。",
+    "pos": "动词"
   },
   {
     "id": "v154",
@@ -2931,7 +3084,7 @@
     "kana": "むかえる",
     "zh": "迎接；去接",
     "lesson": "动词变形复习（第9课后）",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "一段",
     "dictionary": "迎える",
     "masu": "迎えます",
@@ -2945,7 +3098,8 @@
     "verbClassDetail": "一段",
     "accent": "",
     "example": "毎日迎えます。",
-    "exampleZh": "每天迎接；去接。"
+    "exampleZh": "每天迎接；去接。",
+    "pos": "动词"
   },
   {
     "id": "v155",
@@ -2953,7 +3107,7 @@
     "kana": "はたらく",
     "zh": "工作",
     "lesson": "动词变形复习（第9课后）",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "五段",
     "dictionary": "働く",
     "masu": "働きます",
@@ -2967,7 +3121,8 @@
     "verbClassDetail": "五段",
     "accent": "",
     "example": "毎日働きます。",
-    "exampleZh": "每天工作。"
+    "exampleZh": "每天工作。",
+    "pos": "动词"
   },
   {
     "id": "v156",
@@ -2975,7 +3130,7 @@
     "kana": "あそぶ",
     "zh": "玩；游玩",
     "lesson": "动词变形复习（第9课后）",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "五段",
     "dictionary": "遊ぶ",
     "masu": "遊びます",
@@ -2989,7 +3144,8 @@
     "verbClassDetail": "五段",
     "accent": "",
     "example": "毎日遊びます。",
-    "exampleZh": "每天玩；游玩。"
+    "exampleZh": "每天玩；游玩。",
+    "pos": "动词"
   },
   {
     "id": "v157",
@@ -2997,7 +3153,7 @@
     "kana": "いそぐ",
     "zh": "赶快；着急",
     "lesson": "动词变形复习（第9课后）",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "五段",
     "dictionary": "急ぐ",
     "masu": "急ぎます",
@@ -3011,7 +3167,8 @@
     "verbClassDetail": "五段",
     "accent": "",
     "example": "毎日急ぎます。",
-    "exampleZh": "每天赶快；着急。"
+    "exampleZh": "每天赶快；着急。",
+    "pos": "动词"
   },
   {
     "id": "v158",
@@ -3019,7 +3176,7 @@
     "kana": "けす",
     "zh": "关掉；擦掉",
     "lesson": "动词变形复习（第9课后）",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "五段",
     "dictionary": "消す",
     "masu": "消します",
@@ -3033,7 +3190,8 @@
     "verbClassDetail": "五段",
     "accent": "",
     "example": "毎日消します。",
-    "exampleZh": "每天关掉；擦掉。"
+    "exampleZh": "每天关掉；擦掉。",
+    "pos": "动词"
   },
   {
     "id": "v159",
@@ -3041,7 +3199,7 @@
     "kana": "わかる",
     "zh": "懂；明白",
     "lesson": "动词变形复习（第9课后）",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "五段",
     "dictionary": "分かる",
     "masu": "分かります",
@@ -3055,7 +3213,8 @@
     "verbClassDetail": "五段",
     "accent": "",
     "example": "毎日分かります。",
-    "exampleZh": "每天懂；明白。"
+    "exampleZh": "每天懂；明白。",
+    "pos": "动词"
   },
   {
     "id": "v160",
@@ -3063,7 +3222,7 @@
     "kana": "べんきょうする",
     "zh": "学习",
     "lesson": "动词变形复习（第9课后）",
-    "category": "动词",
+    "category": "verbs",
     "verbClass": "不规则",
     "dictionary": "勉強する",
     "masu": "勉強します",
@@ -3078,7 +3237,8 @@
     "audioTest": true,
     "accent": "",
     "example": "毎日勉強します。",
-    "exampleZh": "每天学习。"
+    "exampleZh": "每天学习。",
+    "pos": "动词"
   },
   {
     "id": "v161",
@@ -3086,7 +3246,7 @@
     "kana": "しょくひんせいぞう",
     "zh": "食品制造",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3097,7 +3257,8 @@
     "industryGroup": "生产流程",
     "accent": "",
     "example": "これは食品製造です。",
-    "exampleZh": "这是食品制造。"
+    "exampleZh": "这是食品制造。",
+    "pos": "行业词汇"
   },
   {
     "id": "v162",
@@ -3105,7 +3266,7 @@
     "kana": "しょくひんのほうそうさぎょう",
     "zh": "食品包装作业",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3117,7 +3278,8 @@
     "industryGroup": "生产流程",
     "accent": "",
     "example": "食品の包装作業です。",
-    "exampleZh": "这是食品包装作业。"
+    "exampleZh": "这是食品包装作业。",
+    "pos": "行业词汇"
   },
   {
     "id": "v163",
@@ -3125,7 +3287,7 @@
     "kana": "えいせいかんり",
     "zh": "卫生管理",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3136,7 +3298,8 @@
     "industryGroup": "卫生与质量",
     "accent": "",
     "example": "これは衛生管理です。",
-    "exampleZh": "这是卫生管理。"
+    "exampleZh": "这是卫生管理。",
+    "pos": "行业词汇"
   },
   {
     "id": "v164",
@@ -3144,7 +3307,7 @@
     "kana": "せいそう",
     "zh": "清扫；清洁",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3155,7 +3318,8 @@
     "industryGroup": "卫生与质量",
     "accent": "",
     "example": "これは清掃です。",
-    "exampleZh": "这是清扫；清洁。"
+    "exampleZh": "这是清扫；清洁。",
+    "pos": "行业词汇"
   },
   {
     "id": "v165",
@@ -3163,7 +3327,7 @@
     "kana": "ほうそう",
     "zh": "包装",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3174,7 +3338,8 @@
     "industryGroup": "生产流程",
     "accent": "",
     "example": "これは包装です。",
-    "exampleZh": "这是包装。"
+    "exampleZh": "这是包装。",
+    "pos": "行业词汇"
   },
   {
     "id": "v166",
@@ -3182,7 +3347,7 @@
     "kana": "げんざいりょう",
     "zh": "原材料",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3193,7 +3358,8 @@
     "industryGroup": "生产流程",
     "accent": "",
     "example": "これは原材料です。",
-    "exampleZh": "这是原材料。"
+    "exampleZh": "这是原材料。",
+    "pos": "行业词汇"
   },
   {
     "id": "v167",
@@ -3201,7 +3367,7 @@
     "kana": "あんぜん",
     "zh": "安全",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3212,7 +3378,8 @@
     "industryGroup": "质量与安全",
     "accent": "",
     "example": "これは安全です。",
-    "exampleZh": "这是安全。"
+    "exampleZh": "这是安全。",
+    "pos": "行业词汇"
   },
   {
     "id": "v168",
@@ -3220,7 +3387,7 @@
     "kana": "さぎょう",
     "zh": "作业；工作",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3231,7 +3398,8 @@
     "industryGroup": "生产流程",
     "accent": "",
     "example": "これは作業です。",
-    "exampleZh": "这是作业；工作。"
+    "exampleZh": "这是作业；工作。",
+    "pos": "行业词汇"
   },
   {
     "id": "v169",
@@ -3239,7 +3407,7 @@
     "kana": "うけいれ",
     "zh": "接收；验收",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3249,7 +3417,8 @@
     "industryGroup": "生产流程",
     "accent": "",
     "example": "これは受入れです。",
-    "exampleZh": "这是接收；验收。"
+    "exampleZh": "这是接收；验收。",
+    "pos": "行业词汇"
   },
   {
     "id": "v170",
@@ -3257,7 +3426,7 @@
     "kana": "けんぴん",
     "zh": "检查货物；检品",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3267,7 +3436,8 @@
     "industryGroup": "生产流程",
     "accent": "",
     "example": "これは検品です。",
-    "exampleZh": "这是检查货物；检品。"
+    "exampleZh": "这是检查货物；检品。",
+    "pos": "行业词汇"
   },
   {
     "id": "v171",
@@ -3275,7 +3445,7 @@
     "kana": "せんじょう",
     "zh": "清洗",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3285,7 +3455,8 @@
     "industryGroup": "生产流程",
     "accent": "",
     "example": "これは洗浄です。",
-    "exampleZh": "这是清洗。"
+    "exampleZh": "这是清洗。",
+    "pos": "行业词汇"
   },
   {
     "id": "v172",
@@ -3293,7 +3464,7 @@
     "kana": "さっきん",
     "zh": "杀菌",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3303,7 +3474,8 @@
     "industryGroup": "生产流程",
     "accent": "",
     "example": "これは殺菌です。",
-    "exampleZh": "这是杀菌。"
+    "exampleZh": "这是杀菌。",
+    "pos": "行业词汇"
   },
   {
     "id": "v173",
@@ -3311,7 +3483,7 @@
     "kana": "かねつ",
     "zh": "加热",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3321,7 +3493,8 @@
     "industryGroup": "生产流程",
     "accent": "",
     "example": "これは加熱です。",
-    "exampleZh": "这是加热。"
+    "exampleZh": "这是加热。",
+    "pos": "行业词汇"
   },
   {
     "id": "v174",
@@ -3329,7 +3502,7 @@
     "kana": "れいきゃく",
     "zh": "冷却",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3339,7 +3512,8 @@
     "industryGroup": "生产流程",
     "accent": "",
     "example": "これは冷却です。",
-    "exampleZh": "这是冷却。"
+    "exampleZh": "这是冷却。",
+    "pos": "行业词汇"
   },
   {
     "id": "v175",
@@ -3347,7 +3521,7 @@
     "kana": "こんごう",
     "zh": "混合",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3357,7 +3531,8 @@
     "industryGroup": "生产流程",
     "accent": "",
     "example": "これは混合です。",
-    "exampleZh": "这是混合。"
+    "exampleZh": "这是混合。",
+    "pos": "行业词汇"
   },
   {
     "id": "v176",
@@ -3365,7 +3540,7 @@
     "kana": "けいりょう",
     "zh": "计量；称重",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3375,7 +3550,8 @@
     "industryGroup": "生产流程",
     "accent": "",
     "example": "これは計量です。",
-    "exampleZh": "这是计量；称重。"
+    "exampleZh": "这是计量；称重。",
+    "pos": "行业词汇"
   },
   {
     "id": "v177",
@@ -3383,7 +3559,7 @@
     "kana": "じゅうてん",
     "zh": "灌装；填充",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3393,7 +3569,8 @@
     "industryGroup": "生产流程",
     "accent": "",
     "example": "これは充填です。",
-    "exampleZh": "这是灌装；填充。"
+    "exampleZh": "这是灌装；填充。",
+    "pos": "行业词汇"
   },
   {
     "id": "v178",
@@ -3401,7 +3578,7 @@
     "kana": "みっぷう",
     "zh": "密封",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3411,7 +3588,8 @@
     "industryGroup": "生产流程",
     "accent": "",
     "example": "これは密封です。",
-    "exampleZh": "这是密封。"
+    "exampleZh": "这是密封。",
+    "pos": "行业词汇"
   },
   {
     "id": "v179",
@@ -3419,7 +3597,7 @@
     "kana": "いぶつこんにゅう",
     "zh": "异物混入",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3429,7 +3607,8 @@
     "industryGroup": "卫生与质量",
     "accent": "",
     "example": "これは異物混入です。",
-    "exampleZh": "这是异物混入。"
+    "exampleZh": "这是异物混入。",
+    "pos": "行业词汇"
   },
   {
     "id": "v180",
@@ -3437,7 +3616,7 @@
     "kana": "しょうみきげん",
     "zh": "最佳食用期限",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3447,7 +3626,8 @@
     "industryGroup": "卫生与质量",
     "accent": "",
     "example": "これは賞味期限です。",
-    "exampleZh": "这是最佳食用期限。"
+    "exampleZh": "这是最佳食用期限。",
+    "pos": "行业词汇"
   },
   {
     "id": "v181",
@@ -3455,7 +3635,7 @@
     "kana": "しょうひきげん",
     "zh": "食用期限；保质截止日期",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3465,7 +3645,8 @@
     "industryGroup": "卫生与质量",
     "accent": "",
     "example": "これは消費期限です。",
-    "exampleZh": "这是食用期限；保质截止日期。"
+    "exampleZh": "这是食用期限；保质截止日期。",
+    "pos": "行业词汇"
   },
   {
     "id": "v182",
@@ -3473,7 +3654,7 @@
     "kana": "おんどかんり",
     "zh": "温度管理",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3483,7 +3664,8 @@
     "industryGroup": "卫生与质量",
     "accent": "",
     "example": "これは温度管理です。",
-    "exampleZh": "这是温度管理。"
+    "exampleZh": "这是温度管理。",
+    "pos": "行业词汇"
   },
   {
     "id": "v183",
@@ -3491,7 +3673,7 @@
     "kana": "てあらい",
     "zh": "洗手",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3501,7 +3683,8 @@
     "industryGroup": "卫生与质量",
     "accent": "",
     "example": "これは手洗いです。",
-    "exampleZh": "这是洗手。"
+    "exampleZh": "这是洗手。",
+    "pos": "行业词汇"
   },
   {
     "id": "v184",
@@ -3509,7 +3692,7 @@
     "kana": "しょうどく",
     "zh": "消毒",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3519,7 +3702,8 @@
     "industryGroup": "卫生与质量",
     "accent": "",
     "example": "これは消毒です。",
-    "exampleZh": "这是消毒。"
+    "exampleZh": "这是消毒。",
+    "pos": "行业词汇"
   },
   {
     "id": "v185",
@@ -3527,7 +3711,7 @@
     "kana": "さぎょうぎ",
     "zh": "工作服",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3537,7 +3721,8 @@
     "industryGroup": "设备与防护",
     "accent": "",
     "example": "これは作業着です。",
-    "exampleZh": "这是工作服。"
+    "exampleZh": "这是工作服。",
+    "pos": "行业词汇"
   },
   {
     "id": "v186",
@@ -3545,7 +3730,7 @@
     "kana": "てぶくろ",
     "zh": "手套",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3555,7 +3740,8 @@
     "industryGroup": "设备与防护",
     "accent": "",
     "example": "これは手袋です。",
-    "exampleZh": "这是手套。"
+    "exampleZh": "这是手套。",
+    "pos": "行业词汇"
   },
   {
     "id": "v187",
@@ -3563,7 +3749,7 @@
     "kana": "ますく",
     "zh": "口罩",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3573,7 +3759,8 @@
     "industryGroup": "设备与防护",
     "accent": "",
     "example": "これはマスクです。",
-    "exampleZh": "这是口罩。"
+    "exampleZh": "这是口罩。",
+    "pos": "行业词汇"
   },
   {
     "id": "v188",
@@ -3581,7 +3768,7 @@
     "kana": "べるとこんべあ",
     "zh": "传送带",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3591,7 +3778,8 @@
     "industryGroup": "设备与防护",
     "accent": "",
     "example": "ベルトコンベアです。",
-    "exampleZh": "这是传送带。"
+    "exampleZh": "这是传送带。",
+    "pos": "行业词汇"
   },
   {
     "id": "v189",
@@ -3599,7 +3787,7 @@
     "kana": "きかい",
     "zh": "机器；设备",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3609,7 +3797,8 @@
     "industryGroup": "设备与防护",
     "accent": "",
     "example": "これは機械です。",
-    "exampleZh": "这是机器；设备。"
+    "exampleZh": "这是机器；设备。",
+    "pos": "行业词汇"
   },
   {
     "id": "v190",
@@ -3617,7 +3806,7 @@
     "kana": "てんけん",
     "zh": "检查；点检",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3627,7 +3816,8 @@
     "industryGroup": "设备与防护",
     "accent": "",
     "example": "これは点検です。",
-    "exampleZh": "这是检查；点检。"
+    "exampleZh": "这是检查；点检。",
+    "pos": "行业词汇"
   },
   {
     "id": "v191",
@@ -3635,7 +3825,7 @@
     "kana": "ふりょうひん",
     "zh": "不合格品",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3645,7 +3835,8 @@
     "industryGroup": "质量与安全",
     "accent": "",
     "example": "これは不良品です。",
-    "exampleZh": "这是不合格品。"
+    "exampleZh": "这是不合格品。",
+    "pos": "行业词汇"
   },
   {
     "id": "v192",
@@ -3653,7 +3844,7 @@
     "kana": "はいき",
     "zh": "废弃；报废处理",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3663,7 +3854,8 @@
     "industryGroup": "质量与安全",
     "accent": "",
     "example": "これは廃棄です。",
-    "exampleZh": "这是废弃；报废处理。"
+    "exampleZh": "这是废弃；报废处理。",
+    "pos": "行业词汇"
   },
   {
     "id": "v193",
@@ -3671,7 +3863,7 @@
     "kana": "きろく",
     "zh": "记录",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3681,7 +3873,8 @@
     "industryGroup": "质量与安全",
     "accent": "",
     "example": "これは記録です。",
-    "exampleZh": "这是记录。"
+    "exampleZh": "这是记录。",
+    "pos": "行业词汇"
   },
   {
     "id": "v194",
@@ -3689,7 +3882,7 @@
     "kana": "てじゅん",
     "zh": "步骤；操作程序",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3699,7 +3892,8 @@
     "industryGroup": "质量与安全",
     "accent": "",
     "example": "これは手順です。",
-    "exampleZh": "这是步骤；操作程序。"
+    "exampleZh": "这是步骤；操作程序。",
+    "pos": "行业词汇"
   },
   {
     "id": "v195",
@@ -3707,7 +3901,7 @@
     "kana": "せんざい",
     "zh": "清洁剂",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3717,7 +3911,8 @@
     "industryGroup": "卫生与质量",
     "accent": "",
     "example": "これは洗剤です。",
-    "exampleZh": "这是清洁剂。"
+    "exampleZh": "这是清洁剂。",
+    "pos": "行业词汇"
   },
   {
     "id": "v196",
@@ -3725,7 +3920,7 @@
     "kana": "しょうどくえき",
     "zh": "消毒液",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3735,7 +3930,8 @@
     "industryGroup": "卫生与质量",
     "accent": "",
     "example": "これは消毒液です。",
-    "exampleZh": "这是消毒液。"
+    "exampleZh": "这是消毒液。",
+    "pos": "行业词汇"
   },
   {
     "id": "v197",
@@ -3743,7 +3939,7 @@
     "kana": "こうさおせん",
     "zh": "交叉污染",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3753,7 +3949,8 @@
     "industryGroup": "卫生与质量",
     "accent": "",
     "example": "これは交差汚染です。",
-    "exampleZh": "这是交叉污染。"
+    "exampleZh": "这是交叉污染。",
+    "pos": "行业词汇"
   },
   {
     "id": "v198",
@@ -3761,7 +3958,7 @@
     "kana": "あれるげん",
     "zh": "过敏原",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3771,7 +3968,8 @@
     "industryGroup": "卫生与质量",
     "accent": "",
     "example": "これはアレルゲンです。",
-    "exampleZh": "这是过敏原。"
+    "exampleZh": "这是过敏原。",
+    "pos": "行业词汇"
   },
   {
     "id": "v199",
@@ -3779,7 +3977,7 @@
     "kana": "ほかん",
     "zh": "保管；储存",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3789,7 +3987,8 @@
     "industryGroup": "生产流程",
     "accent": "",
     "example": "これは保管です。",
-    "exampleZh": "这是保管；储存。"
+    "exampleZh": "这是保管；储存。",
+    "pos": "行业词汇"
   },
   {
     "id": "v200",
@@ -3797,7 +3996,7 @@
     "kana": "れいぞう",
     "zh": "冷藏",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3807,7 +4006,8 @@
     "industryGroup": "生产流程",
     "accent": "",
     "example": "これは冷蔵です。",
-    "exampleZh": "这是冷藏。"
+    "exampleZh": "这是冷藏。",
+    "pos": "行业词汇"
   },
   {
     "id": "v201",
@@ -3815,7 +4015,7 @@
     "kana": "れいとう",
     "zh": "冷冻",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3825,7 +4025,8 @@
     "industryGroup": "生产流程",
     "accent": "",
     "example": "これは冷凍です。",
-    "exampleZh": "这是冷冻。"
+    "exampleZh": "这是冷冻。",
+    "pos": "行业词汇"
   },
   {
     "id": "v202",
@@ -3833,7 +4034,7 @@
     "kana": "かいとう",
     "zh": "解冻",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3843,7 +4044,8 @@
     "industryGroup": "生产流程",
     "accent": "",
     "example": "これは解凍です。",
-    "exampleZh": "这是解冻。"
+    "exampleZh": "这是解冻。",
+    "pos": "行业词汇"
   },
   {
     "id": "v203",
@@ -3851,7 +4053,7 @@
     "kana": "かねつおんど",
     "zh": "加热温度",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3861,7 +4063,8 @@
     "industryGroup": "生产流程",
     "accent": "",
     "example": "これは加熱温度です。",
-    "exampleZh": "这是加热温度。"
+    "exampleZh": "这是加热温度。",
+    "pos": "行业词汇"
   },
   {
     "id": "v204",
@@ -3869,7 +4072,7 @@
     "kana": "ちゅうしんおんど",
     "zh": "中心温度",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3879,7 +4082,8 @@
     "industryGroup": "生产流程",
     "accent": "",
     "example": "これは中心温度です。",
-    "exampleZh": "这是中心温度。"
+    "exampleZh": "这是中心温度。",
+    "pos": "行业词汇"
   },
   {
     "id": "v205",
@@ -3887,7 +4091,7 @@
     "kana": "ろっとばんごう",
     "zh": "批次编号",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3897,7 +4101,8 @@
     "industryGroup": "质量与安全",
     "accent": "",
     "example": "これはロット番号です。",
-    "exampleZh": "这是批次编号。"
+    "exampleZh": "这是批次编号。",
+    "pos": "行业词汇"
   },
   {
     "id": "v206",
@@ -3905,7 +4110,7 @@
     "kana": "ついせき",
     "zh": "追踪；追溯",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3915,7 +4120,8 @@
     "industryGroup": "质量与安全",
     "accent": "",
     "example": "これは追跡です。",
-    "exampleZh": "这是追踪；追溯。"
+    "exampleZh": "这是追踪；追溯。",
+    "pos": "行业词汇"
   },
   {
     "id": "v207",
@@ -3923,7 +4129,7 @@
     "kana": "けんさ",
     "zh": "检查；检验",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3933,7 +4139,8 @@
     "industryGroup": "质量与安全",
     "accent": "",
     "example": "これは検査です。",
-    "exampleZh": "这是检查；检验。"
+    "exampleZh": "这是检查；检验。",
+    "pos": "行业词汇"
   },
   {
     "id": "v208",
@@ -3941,7 +4148,7 @@
     "kana": "こうたい",
     "zh": "交接；轮换",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3951,7 +4158,8 @@
     "industryGroup": "设备与防护",
     "accent": "",
     "example": "これは交替です。",
-    "exampleZh": "这是交接；轮换。"
+    "exampleZh": "这是交接；轮换。",
+    "pos": "行业词汇"
   },
   {
     "id": "v209",
@@ -3959,7 +4167,7 @@
     "kana": "いじょう",
     "zh": "异常",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3969,7 +4177,8 @@
     "industryGroup": "质量与安全",
     "accent": "",
     "example": "これは異常です。",
-    "exampleZh": "这是异常。"
+    "exampleZh": "这是异常。",
+    "pos": "行业词汇"
   },
   {
     "id": "v210",
@@ -3977,7 +4186,7 @@
     "kana": "ほうこく",
     "zh": "报告",
     "lesson": "食品工厂",
-    "category": "行业词汇",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -3987,7 +4196,8 @@
     "industryGroup": "质量与安全",
     "accent": "",
     "example": "これは報告です。",
-    "exampleZh": "这是报告。"
+    "exampleZh": "这是报告。",
+    "pos": "行业词汇"
   },
   {
     "id": "v211",
@@ -3995,7 +4205,7 @@
     "kana": "ひとつ",
     "zh": "一个；一件",
     "lesson": "第10课",
-    "category": "和语数量词",
+    "category": "time_numbers",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4004,7 +4214,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは一つです。",
-    "exampleZh": "这是一个；一件。"
+    "exampleZh": "这是一个；一件。",
+    "pos": "和语数量词"
   },
   {
     "id": "v212",
@@ -4012,7 +4223,7 @@
     "kana": "ふたつ",
     "zh": "两个；两件",
     "lesson": "第10课",
-    "category": "和语数量词",
+    "category": "time_numbers",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4021,7 +4232,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは二つです。",
-    "exampleZh": "这是两个；两件。"
+    "exampleZh": "这是两个；两件。",
+    "pos": "和语数量词"
   },
   {
     "id": "v213",
@@ -4029,7 +4241,7 @@
     "kana": "みっつ",
     "zh": "三个；三件",
     "lesson": "第10课",
-    "category": "和语数量词",
+    "category": "time_numbers",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4038,7 +4250,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは三つです。",
-    "exampleZh": "这是三个；三件。"
+    "exampleZh": "这是三个；三件。",
+    "pos": "和语数量词"
   },
   {
     "id": "v214",
@@ -4046,7 +4259,7 @@
     "kana": "よっつ",
     "zh": "四个；四件",
     "lesson": "第10课",
-    "category": "和语数量词",
+    "category": "time_numbers",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4055,7 +4268,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは四つです。",
-    "exampleZh": "这是四个；四件。"
+    "exampleZh": "这是四个；四件。",
+    "pos": "和语数量词"
   },
   {
     "id": "v215",
@@ -4063,7 +4277,7 @@
     "kana": "いつつ",
     "zh": "五个；五件",
     "lesson": "第10课",
-    "category": "和语数量词",
+    "category": "time_numbers",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4072,7 +4286,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは五つです。",
-    "exampleZh": "这是五个；五件。"
+    "exampleZh": "这是五个；五件。",
+    "pos": "和语数量词"
   },
   {
     "id": "v216",
@@ -4080,7 +4295,7 @@
     "kana": "むっつ",
     "zh": "六个；六件",
     "lesson": "第10课",
-    "category": "和语数量词",
+    "category": "time_numbers",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4089,7 +4304,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは六つです。",
-    "exampleZh": "这是六个；六件。"
+    "exampleZh": "这是六个；六件。",
+    "pos": "和语数量词"
   },
   {
     "id": "v217",
@@ -4097,7 +4313,7 @@
     "kana": "ななつ",
     "zh": "七个；七件",
     "lesson": "第10课",
-    "category": "和语数量词",
+    "category": "time_numbers",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4106,7 +4322,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは七つです。",
-    "exampleZh": "这是七个；七件。"
+    "exampleZh": "这是七个；七件。",
+    "pos": "和语数量词"
   },
   {
     "id": "v218",
@@ -4114,7 +4331,7 @@
     "kana": "やっつ",
     "zh": "八个；八件",
     "lesson": "第10课",
-    "category": "和语数量词",
+    "category": "time_numbers",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4123,7 +4340,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは八つです。",
-    "exampleZh": "这是八个；八件。"
+    "exampleZh": "这是八个；八件。",
+    "pos": "和语数量词"
   },
   {
     "id": "v219",
@@ -4131,7 +4349,7 @@
     "kana": "ここのつ",
     "zh": "九个；九件",
     "lesson": "第10课",
-    "category": "和语数量词",
+    "category": "time_numbers",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4140,7 +4358,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは九つです。",
-    "exampleZh": "这是九个；九件。"
+    "exampleZh": "这是九个；九件。",
+    "pos": "和语数量词"
   },
   {
     "id": "v220",
@@ -4148,7 +4367,7 @@
     "kana": "とお",
     "zh": "十个；十件（和语数法）",
     "lesson": "第10课",
-    "category": "和语数量词",
+    "category": "time_numbers",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4157,7 +4376,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは十です。",
-    "exampleZh": "这是十个；十件（和语数法）。"
+    "exampleZh": "这是十个；十件（和语数法）。",
+    "pos": "和语数量词"
   },
   {
     "id": "v221",
@@ -4165,7 +4385,7 @@
     "kana": "いくつ",
     "zh": "几个；多少个",
     "lesson": "第10课",
-    "category": "疑问词",
+    "category": "demonstratives",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4174,7 +4394,8 @@
     "status": "classified",
     "accent": "",
     "example": "これはいくつです。",
-    "exampleZh": "这是几个；多少个。"
+    "exampleZh": "这是几个；多少个。",
+    "pos": "疑问词"
   },
   {
     "id": "v222",
@@ -4182,7 +4403,7 @@
     "kana": "ひとり",
     "zh": "一个人",
     "lesson": "第10课",
-    "category": "人数表达",
+    "category": "time_numbers",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4191,7 +4412,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは一人です。",
-    "exampleZh": "这是一个人。"
+    "exampleZh": "这是一个人。",
+    "pos": "人数表达"
   },
   {
     "id": "v223",
@@ -4199,7 +4421,7 @@
     "kana": "ふたり",
     "zh": "两个人",
     "lesson": "第10课",
-    "category": "人数表达",
+    "category": "time_numbers",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4208,7 +4430,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは二人です。",
-    "exampleZh": "这是两个人。"
+    "exampleZh": "这是两个人。",
+    "pos": "人数表达"
   },
   {
     "id": "v224",
@@ -4216,7 +4439,7 @@
     "kana": "さんにん",
     "zh": "三个人",
     "lesson": "第10课",
-    "category": "人数表达",
+    "category": "time_numbers",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4225,7 +4448,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは三人です。",
-    "exampleZh": "这是三个人。"
+    "exampleZh": "这是三个人。",
+    "pos": "人数表达"
   },
   {
     "id": "v225",
@@ -4233,7 +4457,7 @@
     "kana": "なんにん",
     "zh": "几个人；多少人",
     "lesson": "第10课",
-    "category": "疑问词",
+    "category": "demonstratives",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4242,7 +4466,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは何人です。",
-    "exampleZh": "这是几个人；多少人。"
+    "exampleZh": "这是几个人；多少人。",
+    "pos": "疑问词"
   },
   {
     "id": "v226",
@@ -4250,7 +4475,7 @@
     "kana": "まい",
     "zh": "张；片（薄而扁平的物品）",
     "lesson": "第10课",
-    "category": "助数词",
+    "category": "time_numbers",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4259,7 +4484,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは枚です。",
-    "exampleZh": "这是张；片（薄而扁平的物品）。"
+    "exampleZh": "这是张；片（薄而扁平的物品）。",
+    "pos": "助数词"
   },
   {
     "id": "v227",
@@ -4267,7 +4493,7 @@
     "kana": "ほん",
     "zh": "根；支；瓶等细长物的量词",
     "lesson": "第10课",
-    "category": "助数词",
+    "category": "time_numbers",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4276,7 +4502,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは本です。",
-    "exampleZh": "这是根；支；瓶等细长物的量词。"
+    "exampleZh": "这是根；支；瓶等细长物的量词。",
+    "pos": "助数词"
   },
   {
     "id": "v228",
@@ -4284,7 +4511,7 @@
     "kana": "さつ",
     "zh": "册（书籍的量词）",
     "lesson": "第10课",
-    "category": "助数词",
+    "category": "time_numbers",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4293,7 +4520,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは冊です。",
-    "exampleZh": "这是册（书籍的量词）。"
+    "exampleZh": "这是册（书籍的量词）。",
+    "pos": "助数词"
   },
   {
     "id": "v229",
@@ -4301,7 +4529,7 @@
     "kana": "いちまい",
     "zh": "一张；一片",
     "lesson": "第10课",
-    "category": "助数词组合",
+    "category": "time_numbers",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4310,7 +4538,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは一枚です。",
-    "exampleZh": "这是一张；一片。"
+    "exampleZh": "这是一张；一片。",
+    "pos": "助数词组合"
   },
   {
     "id": "v230",
@@ -4318,7 +4547,7 @@
     "kana": "いっぽん",
     "zh": "一根；一支；一瓶",
     "lesson": "第10课",
-    "category": "助数词组合",
+    "category": "time_numbers",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4327,7 +4556,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは一本です。",
-    "exampleZh": "这是一根；一支；一瓶。"
+    "exampleZh": "这是一根；一支；一瓶。",
+    "pos": "助数词组合"
   },
   {
     "id": "v231",
@@ -4335,7 +4565,7 @@
     "kana": "いっさつ",
     "zh": "一册",
     "lesson": "第10课",
-    "category": "助数词组合",
+    "category": "time_numbers",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4344,7 +4574,8 @@
     "status": "classified",
     "accent": "",
     "example": "これは一冊です。",
-    "exampleZh": "这是一册。"
+    "exampleZh": "这是一册。",
+    "pos": "助数词组合"
   },
   {
     "id": "v232",
@@ -4352,7 +4583,7 @@
     "kana": "りょこう",
     "zh": "旅行",
     "lesson": "N4第1课",
-    "category": "名词",
+    "category": "expressions",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4363,7 +4594,8 @@
     "status": "classified",
     "accent": "",
     "example": "来年旅行します。",
-    "exampleZh": "明年去旅行。"
+    "exampleZh": "明年去旅行。",
+    "pos": "名词"
   },
   {
     "id": "v233",
@@ -4371,7 +4603,7 @@
     "kana": "かいがい",
     "zh": "海外",
     "lesson": "N4第1课",
-    "category": "名词",
+    "category": "places",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4382,7 +4614,8 @@
     "status": "classified",
     "accent": "",
     "example": "海外へ行きます。",
-    "exampleZh": "去海外。"
+    "exampleZh": "去海外。",
+    "pos": "名词"
   },
   {
     "id": "v234",
@@ -4390,7 +4623,7 @@
     "kana": "おんせん",
     "zh": "温泉",
     "lesson": "N4第1课",
-    "category": "名词",
+    "category": "places",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4401,7 +4634,8 @@
     "status": "classified",
     "accent": "",
     "example": "温泉に入りました。",
-    "exampleZh": "泡了温泉。"
+    "exampleZh": "泡了温泉。",
+    "pos": "名词"
   },
   {
     "id": "v235",
@@ -4409,7 +4643,7 @@
     "kana": "ひこうき",
     "zh": "飞机",
     "lesson": "N4第1课",
-    "category": "名词",
+    "category": "expressions",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4420,7 +4654,8 @@
     "status": "classified",
     "accent": "",
     "example": "飛行機で行きます。",
-    "exampleZh": "坐飞机去。"
+    "exampleZh": "坐飞机去。",
+    "pos": "名词"
   },
   {
     "id": "v236",
@@ -4428,7 +4663,7 @@
     "kana": "けしき",
     "zh": "景色",
     "lesson": "N4第1课",
-    "category": "名词",
+    "category": "expressions",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4439,7 +4674,8 @@
     "status": "classified",
     "accent": "",
     "example": "景色がきれいです。",
-    "exampleZh": "景色很美。"
+    "exampleZh": "景色很美。",
+    "pos": "名词"
   },
   {
     "id": "v237",
@@ -4447,7 +4683,7 @@
     "kana": "しゃしん",
     "zh": "照片",
     "lesson": "N4第1课",
-    "category": "名词",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4458,7 +4694,8 @@
     "status": "classified",
     "accent": "",
     "example": "写真を撮りました。",
-    "exampleZh": "拍了照片。"
+    "exampleZh": "拍了照片。",
+    "pos": "名词"
   },
   {
     "id": "v238",
@@ -4466,7 +4703,7 @@
     "kana": "いちど",
     "zh": "一次",
     "lesson": "N4第1课",
-    "category": "副词",
+    "category": "time_numbers",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4477,7 +4714,8 @@
     "status": "classified",
     "accent": "",
     "example": "一度行きました。",
-    "exampleZh": "去过一次。"
+    "exampleZh": "去过一次。",
+    "pos": "副词"
   },
   {
     "id": "v239",
@@ -4485,7 +4723,7 @@
     "kana": "なんど",
     "zh": "多少次；几次",
     "lesson": "N4第1课",
-    "category": "副词",
+    "category": "time_numbers",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4496,7 +4734,8 @@
     "status": "classified",
     "accent": "",
     "example": "何度も読みました。",
-    "exampleZh": "读了很多遍。"
+    "exampleZh": "读了很多遍。",
+    "pos": "副词"
   },
   {
     "id": "v240",
@@ -4504,7 +4743,7 @@
     "kana": "たいざい",
     "zh": "停留；逗留",
     "lesson": "N4第1课",
-    "category": "名词",
+    "category": "expressions",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4515,7 +4754,8 @@
     "status": "classified",
     "accent": "",
     "example": "京都に滞在します。",
-    "exampleZh": "在京都停留。"
+    "exampleZh": "在京都停留。",
+    "pos": "名词"
   },
   {
     "id": "v241",
@@ -4523,7 +4763,7 @@
     "kana": "かんこう",
     "zh": "观光",
     "lesson": "N4第1课",
-    "category": "名词",
+    "category": "expressions",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4534,7 +4774,8 @@
     "status": "classified",
     "accent": "",
     "example": "京都を観光します。",
-    "exampleZh": "在京都观光。"
+    "exampleZh": "在京都观光。",
+    "pos": "名词"
   },
   {
     "id": "v242",
@@ -4542,7 +4783,7 @@
     "kana": "りゅうがく",
     "zh": "留学",
     "lesson": "N4第1课",
-    "category": "名词",
+    "category": "expressions",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4553,7 +4794,8 @@
     "status": "classified",
     "accent": "",
     "example": "日本へ留学します。",
-    "exampleZh": "去日本留学。"
+    "exampleZh": "去日本留学。",
+    "pos": "名词"
   },
   {
     "id": "v243",
@@ -4561,7 +4803,7 @@
     "kana": "けいけん",
     "zh": "经验；经历",
     "lesson": "N4第1课",
-    "category": "名词",
+    "category": "expressions",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4572,7 +4814,8 @@
     "status": "classified",
     "accent": "",
     "example": "いい経験でした。",
-    "exampleZh": "是很好的经历。"
+    "exampleZh": "是很好的经历。",
+    "pos": "名词"
   },
   {
     "id": "v244",
@@ -4580,7 +4823,7 @@
     "kana": "じゅんび",
     "zh": "准备",
     "lesson": "N4第2课",
-    "category": "名词",
+    "category": "expressions",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4591,7 +4834,8 @@
     "status": "classified",
     "accent": "",
     "example": "準備は終わりました。",
-    "exampleZh": "准备已经结束了。"
+    "exampleZh": "准备已经结束了。",
+    "pos": "名词"
   },
   {
     "id": "v245",
@@ -4599,7 +4843,7 @@
     "kana": "よやく",
     "zh": "预约；预订",
     "lesson": "N4第2课",
-    "category": "名词",
+    "category": "expressions",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4610,7 +4854,8 @@
     "status": "classified",
     "accent": "",
     "example": "ホテルを予約します。",
-    "exampleZh": "预订酒店。"
+    "exampleZh": "预订酒店。",
+    "pos": "名词"
   },
   {
     "id": "v246",
@@ -4618,7 +4863,7 @@
     "kana": "れんらく",
     "zh": "联系",
     "lesson": "N4第2课",
-    "category": "名词",
+    "category": "expressions",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4629,7 +4874,8 @@
     "status": "classified",
     "accent": "",
     "example": "あとで連絡します。",
-    "exampleZh": "稍后联系。"
+    "exampleZh": "稍后联系。",
+    "pos": "名词"
   },
   {
     "id": "v247",
@@ -4637,7 +4883,7 @@
     "kana": "にもつ",
     "zh": "行李",
     "lesson": "N4第2课",
-    "category": "名词",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4648,7 +4894,8 @@
     "status": "classified",
     "accent": "",
     "example": "荷物を送りました。",
-    "exampleZh": "寄出了行李。"
+    "exampleZh": "寄出了行李。",
+    "pos": "名词"
   },
   {
     "id": "v248",
@@ -4656,7 +4903,7 @@
     "kana": "かくにん",
     "zh": "确认",
     "lesson": "N4第2课",
-    "category": "名词",
+    "category": "expressions",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4667,7 +4914,8 @@
     "status": "classified",
     "accent": "",
     "example": "予定を確認します。",
-    "exampleZh": "确认日程。"
+    "exampleZh": "确认日程。",
+    "pos": "名词"
   },
   {
     "id": "v249",
@@ -4675,7 +4923,7 @@
     "kana": "よてい",
     "zh": "计划；安排",
     "lesson": "N4第2课",
-    "category": "名词",
+    "category": "expressions",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4686,7 +4934,8 @@
     "status": "classified",
     "accent": "",
     "example": "予定を決めました。",
-    "exampleZh": "决定了安排。"
+    "exampleZh": "决定了安排。",
+    "pos": "名词"
   },
   {
     "id": "v250",
@@ -4694,7 +4943,7 @@
     "kana": "わすれもの",
     "zh": "遗忘物品",
     "lesson": "N4第2课",
-    "category": "名词",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4705,7 +4954,8 @@
     "status": "classified",
     "accent": "",
     "example": "忘れ物はありません。",
-    "exampleZh": "没有遗忘物品。"
+    "exampleZh": "没有遗忘物品。",
+    "pos": "名词"
   },
   {
     "id": "v251",
@@ -4713,7 +4963,7 @@
     "kana": "かたづけ",
     "zh": "整理；收拾",
     "lesson": "N4第2课",
-    "category": "名词",
+    "category": "expressions",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4724,7 +4974,8 @@
     "status": "classified",
     "accent": "",
     "example": "部屋を片付けます。",
-    "exampleZh": "收拾房间。"
+    "exampleZh": "收拾房间。",
+    "pos": "名词"
   },
   {
     "id": "v252",
@@ -4732,7 +4983,7 @@
     "kana": "もちもの",
     "zh": "携带物品",
     "lesson": "N4第2课",
-    "category": "名词",
+    "category": "food_items",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4743,7 +4994,8 @@
     "status": "classified",
     "accent": "",
     "example": "持ち物を見ます。",
-    "exampleZh": "检查携带物品。"
+    "exampleZh": "检查携带物品。",
+    "pos": "名词"
   },
   {
     "id": "v253",
@@ -4751,7 +5003,7 @@
     "kana": "ほうほう",
     "zh": "方法",
     "lesson": "N4第2课",
-    "category": "名词",
+    "category": "expressions",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4762,7 +5014,8 @@
     "status": "classified",
     "accent": "",
     "example": "方法を教えてください。",
-    "exampleZh": "请告诉我方法。"
+    "exampleZh": "请告诉我方法。",
+    "pos": "名词"
   },
   {
     "id": "v254",
@@ -4770,7 +5023,7 @@
     "kana": "つかいかた",
     "zh": "使用方法",
     "lesson": "N4第2课",
-    "category": "名词",
+    "category": "expressions",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4781,7 +5034,8 @@
     "status": "classified",
     "accent": "",
     "example": "使い方を調べます。",
-    "exampleZh": "查一下使用方法。"
+    "exampleZh": "查一下使用方法。",
+    "pos": "名词"
   },
   {
     "id": "v255",
@@ -4789,7 +5043,7 @@
     "kana": "せつめい",
     "zh": "说明；解释",
     "lesson": "N4第2课",
-    "category": "名词",
+    "category": "expressions",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4800,7 +5054,8 @@
     "status": "classified",
     "accent": "",
     "example": "説明を聞きました。",
-    "exampleZh": "听了说明。"
+    "exampleZh": "听了说明。",
+    "pos": "名词"
   },
   {
     "id": "v256",
@@ -4808,7 +5063,7 @@
     "kana": "しゅうかん",
     "zh": "习惯",
     "lesson": "N4第3课",
-    "category": "名词",
+    "category": "expressions",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4819,7 +5074,8 @@
     "status": "classified",
     "accent": "",
     "example": "いい習慣があります。",
-    "exampleZh": "有好习惯。"
+    "exampleZh": "有好习惯。",
+    "pos": "名词"
   },
   {
     "id": "v257",
@@ -4827,7 +5083,7 @@
     "kana": "まいあさ",
     "zh": "每天早上",
     "lesson": "N4第3课",
-    "category": "副词",
+    "category": "time_numbers",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4838,7 +5094,8 @@
     "status": "classified",
     "accent": "",
     "example": "毎朝歩いています。",
-    "exampleZh": "每天早上都散步。"
+    "exampleZh": "每天早上都散步。",
+    "pos": "副词"
   },
   {
     "id": "v258",
@@ -4846,7 +5103,7 @@
     "kana": "うんどう",
     "zh": "运动",
     "lesson": "N4第3课",
-    "category": "名词",
+    "category": "expressions",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4857,7 +5114,8 @@
     "status": "classified",
     "accent": "",
     "example": "毎日運動します。",
-    "exampleZh": "每天运动。"
+    "exampleZh": "每天运动。",
+    "pos": "名词"
   },
   {
     "id": "v259",
@@ -4865,7 +5123,7 @@
     "kana": "けんこう",
     "zh": "健康",
     "lesson": "N4第3课",
-    "category": "名词",
+    "category": "expressions",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4876,7 +5134,8 @@
     "status": "classified",
     "accent": "",
     "example": "健康が大切です。",
-    "exampleZh": "健康很重要。"
+    "exampleZh": "健康很重要。",
+    "pos": "名词"
   },
   {
     "id": "v260",
@@ -4884,7 +5143,7 @@
     "kana": "じょうたつ",
     "zh": "进步；提高",
     "lesson": "N4第3课",
-    "category": "名词",
+    "category": "expressions",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4895,7 +5154,8 @@
     "status": "classified",
     "accent": "",
     "example": "日本語が上達しました。",
-    "exampleZh": "日语进步了。"
+    "exampleZh": "日语进步了。",
+    "pos": "名词"
   },
   {
     "id": "v261",
@@ -4903,7 +5163,7 @@
     "kana": "はつおん",
     "zh": "发音",
     "lesson": "N4第3课",
-    "category": "名词",
+    "category": "expressions",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4914,7 +5174,8 @@
     "status": "classified",
     "accent": "",
     "example": "発音を練習します。",
-    "exampleZh": "练习发音。"
+    "exampleZh": "练习发音。",
+    "pos": "名词"
   },
   {
     "id": "v262",
@@ -4922,7 +5183,7 @@
     "kana": "かいわ",
     "zh": "会话",
     "lesson": "N4第3课",
-    "category": "名词",
+    "category": "expressions",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4933,7 +5194,8 @@
     "status": "classified",
     "accent": "",
     "example": "日本語で会話します。",
-    "exampleZh": "用日语对话。"
+    "exampleZh": "用日语对话。",
+    "pos": "名词"
   },
   {
     "id": "v263",
@@ -4941,7 +5203,7 @@
     "kana": "もくひょう",
     "zh": "目标",
     "lesson": "N4第3课",
-    "category": "名词",
+    "category": "expressions",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4952,7 +5214,8 @@
     "status": "classified",
     "accent": "",
     "example": "目標を決めました。",
-    "exampleZh": "决定了目标。"
+    "exampleZh": "决定了目标。",
+    "pos": "名词"
   },
   {
     "id": "v264",
@@ -4960,7 +5223,7 @@
     "kana": "どりょく",
     "zh": "努力",
     "lesson": "N4第3课",
-    "category": "名词",
+    "category": "expressions",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4971,7 +5234,8 @@
     "status": "classified",
     "accent": "",
     "example": "努力を続けます。",
-    "exampleZh": "继续努力。"
+    "exampleZh": "继续努力。",
+    "pos": "名词"
   },
   {
     "id": "v265",
@@ -4979,7 +5243,7 @@
     "kana": "せいかつ",
     "zh": "生活",
     "lesson": "N4第3课",
-    "category": "名词",
+    "category": "expressions",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -4990,7 +5254,8 @@
     "status": "classified",
     "accent": "",
     "example": "日本の生活に慣れました。",
-    "exampleZh": "习惯了日本的生活。"
+    "exampleZh": "习惯了日本的生活。",
+    "pos": "名词"
   },
   {
     "id": "v266",
@@ -4998,7 +5263,7 @@
     "kana": "しぜん",
     "zh": "自然；自然地",
     "lesson": "N4第3课",
-    "category": "名词",
+    "category": "expressions",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -5009,7 +5274,8 @@
     "status": "classified",
     "accent": "",
     "example": "自然に話せます。",
-    "exampleZh": "能够自然地说话。"
+    "exampleZh": "能够自然地说话。",
+    "pos": "名词"
   },
   {
     "id": "v267",
@@ -5017,7 +5283,7 @@
     "kana": "じかん",
     "zh": "时间",
     "lesson": "N4第3课",
-    "category": "名词",
+    "category": "time_numbers",
     "verbClass": "",
     "dictionary": "",
     "masu": "",
@@ -5028,6 +5294,7 @@
     "status": "classified",
     "accent": "",
     "example": "時間を大切にします。",
-    "exampleZh": "珍惜时间。"
+    "exampleZh": "珍惜时间。",
+    "pos": "名词"
   }
 ]

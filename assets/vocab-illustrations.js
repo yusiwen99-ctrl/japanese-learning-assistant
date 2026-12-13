@@ -79,14 +79,14 @@
     ['glove',['手袋','手套']],['mask',['マスク','口罩']],['cap',['帽','安全帽','作業着','工作服']],['handwash',['手洗い','洗手']],['clean',['清掃','清洁','掃除','洗浄','清洗','消毒','殺菌','洗剤','消毒液']],['thermometer',['温度','温度計','中心温度','加熱温度']],['scale',['計量','称重','秤']],['clipboard',['記録','作業表','点検','検査','確認','チェック','表格','检查']],['label',['ラベル','标签','ロット番号','賞味期限','消費期限','期限']],['factory',['食品製造','工場','工场','工厂','食品の包装','包装作業','作業','生産','製造','衛生管理']],['conveyor',['ベルトコンベア','传送带']],['machine',['機械','机器','設備','设备']],['shield',['安全','異物混入','交差汚染','アレルゲン','污染','卫生']],['bottle',['充填','密封','消毒液','水筒']],['box',['包装','原材料','受入れ','検品','保管','不良品','廃棄','荷物','持ち物']],['snowflake',['冷蔵','冷凍','冷却','解凍']],['ramen',['ラーメン','拉面']],['sushi',['寿司','すし','サーモン','三文鱼']],['curry',['カレー','咖喱']],['matcha',['抹茶','茶']],['coffee',['コーヒー','咖啡']],['fish',['魚','鱼','納豆']],['rice',['ご飯','米饭','食堂','食べ','吃饭','料理','烹饪']],['water',['水','飲み','喝']],['fruit',['果物','苹果','水果']],['book',['書','読む','読','読み','読書','辞書','雑誌','新聞','図書館']],['clock',['時計','時間','今日','昨日','明日','毎日','朝','夜','毎朝','一度','何度']],['calendar',['予定','日程','準備','予約']],['umbrella',['傘','雨']],['bag',['かばん','鞄','荷物','行李']],['desk',['机','椅子','桌','椅']],['station',['駅','電車','交通']],['home',['家','部屋','房间','帰','回家']],['school',['学生','先生','学校','教室','勉強','学习']],['hospital',['病院','医者','医生']],['camera',['写真','照片','映画','电影']],['airplane',['旅行','海外','観光','留学','滞在']],['hotSpring',['温泉']],['landscape',['自然','景色','公園','公园']],['cat',['猫']],['dog',['犬']],['speech',['日本語','英語','会話','話','聞','発音','説明','連絡','報告','言葉']],['music',['音楽','音楽']],['exercise',['運動','スポーツ','走','泳','遊','运动']],['heart',['好き','大好き','健康','元気']],['person',['私','あなた','人','名前','中国人','日本人','会社員','研究者','エンジニア','料理人','コック']],['location',['ここ','そこ','あそこ','どこ','上','下','中','前','後ろ','隣','場所']],['sparkle',['おいしい','高い','安い','大きい','小さい','新しい','古い','寒い','暑い','静か','きれい','便利','有名','上手','下手','とても','少し','たくさん','あまり','よく','努力','目標','上達']]
   ];
   function themeFor(word) {
-    if (word.jp === '本' && word.category === '名词') return 'book';
+    if (word.jp === '本' && word.pos === '名词') return 'book';
     const text = [word.jp, word.kana, word.zh].filter(Boolean).join(' ');
     for (const [theme, keys] of rules) if (keys.some(key => text.includes(key))) return theme;
-    if (word.category === '动词') return 'exercise';
-    if (word.category === 'い形容词' || word.category === 'な形容词') return 'sparkle';
-    if (word.category === '副词' || word.category === '接续词' || word.category === '连体词') return 'speech';
-    if (word.category === '疑问词' || word.category === '表达/指示词') return 'location';
-    if (word.category && (word.category.includes('数量') || word.category.includes('人数') || word.category.includes('助数词'))) return 'calendar';
+    if (word.pos === '动词' || word.pos === 'verb') return 'exercise';
+    if (word.pos === 'い形容词' || word.pos === 'な形容词') return 'sparkle';
+    if (word.pos === '副词' || word.pos === '接续词' || word.pos === '连体词') return 'speech';
+    if (word.pos === '疑问词' || word.pos === '表达/指示词') return 'location';
+    if (word.pos && (word.pos.includes('数量') || word.pos.includes('人数') || word.pos.includes('助数词'))) return 'calendar';
     return 'person';
   }
   function render(word, variant) {

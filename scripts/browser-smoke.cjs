@@ -335,16 +335,15 @@ async function visitPracticeSection(page, name) {
     await page.locator('#modal').waitFor({ state: 'visible' });
     assert(await page.locator('#modalTitle').isHidden(), 'Category menu must not show the redundant 学習メニュー title');
     assert(await page.locator('#modal .modal-sheet>.row button').count() === 1 && await page.locator('#modal .modal-sheet>.row button').innerText() === '关闭', 'Category modal header must contain only the close control');
-    assert(await page.locator('#modal .home-category-option').count() === 3, 'World drawer must contain intro, short-reading, and grammar entries');
-    assert(await page.locator('#modal .home-category-option .menu-icon svg').count() === 3, 'All World drawer entries must use their custom SVG icons');
+    assert(await page.locator('#modal .home-category-option').count() === 2, 'World drawer must contain only intro and short-reading entries');
+    assert(await page.locator('#modal .home-category-option .menu-icon svg').count() === 2, 'All World drawer entries must use their custom SVG icons');
     const menuOrder = await page.locator('#modal .home-category-option').evaluateAll(nodes => nodes.map(node => node.dataset.categoryPage));
-    assert(JSON.stringify(menuOrder) === JSON.stringify(['about','shortReading','grammar']), 'World drawer must permanently order intro first and short reading second: ' + JSON.stringify(menuOrder));
+    assert(JSON.stringify(menuOrder) === JSON.stringify(['about','shortReading']) && await page.locator('#modal .home-category-option[data-category-page="grammar"]').count()===0, 'World drawer must contain only intro and short-reading; grammar belongs in Practice: ' + JSON.stringify(menuOrder));
     const menuText = await page.locator('#modal .home-category-menu').innerText();
     assert(!['基礎学習','復習','食品製造業','マイページ'].some(label => menuText.includes(label)), 'The four redundant drawer destinations must be removed');
     assert((await page.locator('#modal .home-category-option[data-category-page="shortReading"] span:last-child').innerText()) === '分主题日语短文与跟读训练',
       'Short-reading menu subtitle must use the updated description');
     assert(await page.locator('#modal .home-category-option[data-category-page="shortReading"] svg[aria-label="東京タワー"]').count() === 1, 'Short-reading entry must use its terracotta Tokyo Tower icon');
-    assert(await page.locator('#modal .home-category-option[data-category-page="grammar"] svg[aria-label="文法辞典"]').count() === 1, 'Grammar dictionary entry must use its sage dictionary icon');
     assert(await page.locator('#modal .home-category-option[data-category-page="about"] svg[aria-label="新芽"]').count() === 1, 'Japanese intro entry must use the sage sprout SVG');
     assert(await page.locator('#modal .menu-modal, #modal.menu-modal').count() === 1, 'Category modal must use the clean header style');
     await page.locator('#modal .home-category-option[data-category-page="about"]').click();
@@ -398,6 +397,9 @@ async function visitPracticeSection(page, name) {
     await page.locator('#readingDetail').waitFor({state:'visible'});
     assert(await page.locator('#readingSentenceList .reading-sentence-card').count() === 5, 'Story 01 must show four sentences and the fifth interactive choice card');
     assert(await page.locator('.reading-choice-options .reading-choice-button').count() === 2, 'Story 01 must expose two Japanese answer choices');
+    await page.locator('.reading-interaction-question-card .reading-play-button').click();
+    await page.waitForFunction(() => { const d=window.KotonohaAudio.getDiagnostics(); return d.lastEntryId==='ch1_01_q' && ['playing','ended'].includes(d.lastPlaybackEvent); }, null, {timeout:8000});
+    assert((await page.evaluate(() => window.KotonohaAudio.getDiagnostics())).lastEntryId==='ch1_01_q', 'JFT Chapter 1 question 05 audio button must play its own ch1_01_q entry');
     await page.locator('.reading-choice-options .reading-choice-button').first().click();
     assert((await page.locator('.reading-choice-feedback').innerText()).includes('礼貌'), 'Answer A must show concise feedback');
     await page.locator('.reading-back').click();
@@ -436,7 +438,7 @@ async function visitPracticeSection(page, name) {
     await page.locator('#readingList .reading-story-card').first().click();
     await page.locator('#readingDetail').waitFor({state:'visible'});
     const readingTypeScale = await page.evaluate(() => ({title:getComputedStyle(document.querySelector('#readingArticle>.section')).fontSize,japanese:getComputedStyle(document.querySelector('.reading-japanese p')).fontSize,glassRadius:getComputedStyle(document.querySelector('.tabs')).borderRadius,glassLeft:document.querySelector('.tabs').getBoundingClientRect().left,glassRight:document.querySelector('.tabs').getBoundingClientRect().right,buttonWhiteSpace:getComputedStyle(document.querySelector('#home .home-brand-card button')).whiteSpace}));
-    assert(readingTypeScale.title === '22px' && parseFloat(readingTypeScale.japanese) >= 20 && readingTypeScale.glassRadius === '22px 22px 0px 0px' && Math.abs(readingTypeScale.glassLeft) < 0.5 && Math.abs(readingTypeScale.glassRight - 390) < 0.5 && readingTypeScale.buttonWhiteSpace === 'nowrap', 'Mobile reading typography, floating glass geometry, or single-line action button failed: ' + JSON.stringify(readingTypeScale));
+    assert(readingTypeScale.title === '22px' && parseFloat(readingTypeScale.japanese) >= 17 && parseFloat(readingTypeScale.japanese) <= 19 && readingTypeScale.glassRadius === '22px 22px 0px 0px' && Math.abs(readingTypeScale.glassLeft) < 0.5 && Math.abs(readingTypeScale.glassRight - 390) < 0.5 && readingTypeScale.buttonWhiteSpace === 'nowrap', 'Mobile reading typography must stay within the requested 17–19px Japanese text range without overflowing the compact bottom navigation: ' + JSON.stringify(readingTypeScale));
     assert(await page.locator('#readingSentenceList .reading-sentence-card').count() === 5, 'JR Tokyo article must contain five sentence cards');
     assert(await page.locator('#readingSentenceList .reading-japanese').count() === 5 && await page.locator('#readingSentenceList .reading-chinese').count() === 5, 'Japanese and Chinese dimensions must be visible by default');
     assert(await page.locator('#readingSentenceList .reading-kana').count() === 0 && await page.locator('#readingSentenceList .reading-romaji').count() === 0, 'Hiragana and romaji dimensions must be folded by default');
@@ -612,6 +614,8 @@ async function visitPracticeSection(page, name) {
     await visitSection(page, 'vocab');
     const vocabularyArtAudit = await page.evaluate(() => ({
       wordCount: window.KOTONOHA_WORDS.length,
+      visibleWordCount: document.querySelectorAll('#wordList .word').length,
+      expectedVisiblePitchCount: Array.from(document.querySelectorAll('#wordList .word')).filter(row => { const word=window.KOTONOHA_WORDS.find(item=>item.id===row.dataset.vocabId); return word&&Number.isInteger(window.KOTONOHA_PITCH_ACCENTS.get(word.jp+'\u0000'+word.kana)); }).length,
       mappedCount: window.KOTONOHA_WORDS.filter(word => window.KOTONOHA_VOCAB_ART.render(word).includes('<svg')).length,
       visibleListCount: document.querySelectorAll('#wordList .vocab-illustration[data-vocab-theme] svg').length,
       flashcardIllustrationCount: document.querySelectorAll('#flashcardIllustration svg').length,
@@ -622,18 +626,33 @@ async function visitPracticeSection(page, name) {
       themeCount: window.KOTONOHA_VOCAB_ART.themes.length,
       literalNewline: formatQuestionHtml('第一行\\n第二行')
     }));
-    assert(vocabularyArtAudit.wordCount === 267 && vocabularyArtAudit.mappedCount === 267,
+    assert(vocabularyArtAudit.wordCount >= 267 && vocabularyArtAudit.mappedCount === vocabularyArtAudit.wordCount,
       'Every vocabulary entry must resolve to a vector illustration: ' + JSON.stringify(vocabularyArtAudit));
     assert(vocabularyArtAudit.visibleListCount === 0 && vocabularyArtAudit.flashcardIllustrationCount === 0 && vocabularyArtAudit.themeCount >= 40,
       'Vocabulary list and interactive flashcard must not render illustrations: ' + JSON.stringify(vocabularyArtAudit));
-    assert(vocabularyArtAudit.expectedPitchCount === 180 && vocabularyArtAudit.listPitchBadgeCount === 180 && vocabularyArtAudit.pitchMismatchCount === 0,
+    assert(vocabularyArtAudit.expectedPitchCount >= 180 && vocabularyArtAudit.visibleWordCount === 30 && vocabularyArtAudit.listPitchBadgeCount === vocabularyArtAudit.expectedVisiblePitchCount && vocabularyArtAudit.pitchMismatchCount === 0,
       'Every uniquely matched Kanjium vocabulary entry must show its exact pitch circle, with no badge on unmatched entries: ' + JSON.stringify(vocabularyArtAudit));
+    assert(await page.locator('#vocabCategoryTabs .vocab-category-chip').count()===9,'Vocabulary browser must expose All plus eight topic chips');
+    await page.locator('#vocabCategoryTabs .vocab-category-chip').nth(1).click();
+    assert(await page.locator('#wordList .word').count()>=16,'The demonstratives/question-word category must retain all core mapped entries');
+    assert((await page.locator('#flashcardMeta').textContent()).includes('指示词与疑问词'),'Flashcard queue must follow the selected topic category');
+    await page.locator('#vocabCategoryTabs .vocab-category-chip').nth(0).click();
+    await page.locator('#vocabStatusTabs [data-vocab-status="unknown"]').click();
+    assert(await page.locator('#wordList .word').count()===30,'Unknown filter must retain the first 30 unmastered entries');
+    await page.locator('#vocabStatusTabs [data-vocab-status="known"]').click();
+    assert(await page.locator('#wordList .word').count()===0,'Known filter must return an empty list when no vocabulary is marked known');
+    await page.locator('#vocabStatusTabs [data-vocab-status="all"]').click();
+    assert(await page.locator('#wordList .word').count()===30,'All filter must restore the default 30-item vocabulary page');
+    await page.locator('#wordList .vocab-load-more').click();
+    assert(await page.locator('#wordList .word').count()===60,'Load more must append the next 30 vocabulary entries');
     assert(vocabularyArtAudit.literalNewline === '第一行<br>第二行',
       'Literal backslash-n question stems must become HTML line breaks: ' + vocabularyArtAudit.literalNewline);
     await page.locator('#wordList .word .vocab-word-layout').first().click();
     await page.locator('#modal').waitFor({ state: 'visible' });
-    assert(await page.locator('#modalContent .vocab-illustration--detail svg').count() === 1,
-      'Vocabulary detail modal must render its thematic SVG illustration');
+    assert(await page.locator('#modalContent .vocab-illustration--detail svg').count() === 0,
+      'Vocabulary detail modal must remain compact without a generic top illustration');
+    assert(!(await page.locator('#modalContent').innerText()).includes('这是非动词词条，不适用动词活用'),
+      'Non-verb detail modal must not show an irrelevant conjugation placeholder');
     await page.locator('#modal button', { hasText: '关闭' }).click();
     await page.locator('#modal').waitFor({ state: 'hidden' });
     await assertSpeakerSvgButtons(page, '#wordList .word button', 'Vocabulary playback buttons');
@@ -858,10 +877,17 @@ async function visitPracticeSection(page, name) {
     const courseProgressText = await page.locator('#courseProgress').innerText();
     assert(courseProgressText.includes('4/5 题（80%）'),
       'Legacy course result without levelBreakdown was not displayed');
-    assert(courseProgressText.includes('N5 7/7题（100%）') && courseProgressText.includes('N4 0/3题（0%）'),
-      'New N5/N4 breakdown was not retained in course progress');
+    const expectedCourseBreakdown = Object.entries(lesson25Result.levelBreakdown || {}).map(([level, item]) => level + ' ' + item.correct + '/' + item.total + '题（' + item.percentage + '%）').join('；');
+    assert(expectedCourseBreakdown && courseProgressText.includes(expectedCourseBreakdown),
+      'New N5/N4 breakdown was not retained in course progress: ' + expectedCourseBreakdown);
     await page.locator('.tabs button[data-page="courses"]').click();
     await visitSection(page, 'listening');
+    const shuffleControl = page.locator('#listenShuffleToggle');
+    assert(await shuffleControl.textContent() === '随机打乱' && await shuffleControl.getAttribute('aria-pressed') === 'false', 'Listening must start in original question order');
+    await shuffleControl.click();
+    assert(await shuffleControl.textContent() === '恢复顺序' && await shuffleControl.getAttribute('aria-pressed') === 'true', 'Listening shuffle toggle did not activate');
+    await shuffleControl.click();
+    assert(await shuffleControl.textContent() === '随机打乱' && await shuffleControl.getAttribute('aria-pressed') === 'false', 'Listening shuffle toggle did not restore original order');
     await page.locator('#listenArea button', { hasText: '开始听力练习' }).click();
     assert(await page.locator('#listenArea button').count() >= 2, 'Listening exercise did not render its answer choices');
     const listeningCheckpointBeforeReload = await page.evaluate(() => JSON.parse(localStorage.getItem('jpStudyApp_v1'))?.activePractice || null);
@@ -925,11 +951,10 @@ async function visitPracticeSection(page, name) {
     await page.locator('.tabs button[data-page="progress"]').click();
     await page.locator('#courseProgress').waitFor({ state: 'visible' });
 
-    // Complete a real random 25-question mock exam, alternating correct and incorrect answers.
-    await page.locator('.tabs button[data-page="progress"]').click();
-    await page.locator('#courseProgress').waitFor({ state: 'visible' });
+    // Complete a real random 25-question mock exam through Practice (not the removed My Page duplicate).
+    await visitSection(page, 'exam');
     page.once('dialog', dialog => dialog.accept());
-    await page.locator('#progress button', { hasText: '随机抽题 25 题模拟考' }).click();
+    await page.locator('#exam button', { hasText: '随机抽题 25 题模拟考' }).click();
     await page.locator('#exam').waitFor({ state: 'visible' });
     const chooseAndAnswer = async question => {
       await page.locator('#examChoices button').first().waitFor({ state: 'visible' });
