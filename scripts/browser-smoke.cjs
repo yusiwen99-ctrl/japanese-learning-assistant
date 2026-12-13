@@ -1694,6 +1694,14 @@ async function visitPracticeSection(page, name) {
     mediaPage.on('pageerror', error => pageErrors.push(error.message));
     await mediaPage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
     await visitSection(mediaPage, 'shadowing');
+    assert(await mediaPage.locator('#shadowModeShort').count()===1&&await mediaPage.locator('#shadowModeScene').count()===1,'Shadowing must expose exactly the two internal practice modes');
+    await mediaPage.locator('#shadowModeScene').click();
+    assert(await mediaPage.locator('#scenePicker .scene-chip').count()===6,'Scene practice must render all six scenario choices');
+    assert((await mediaPage.locator('#sceneRole').textContent()).includes('店员'),'Scene dialogue must start with the staff turn');
+    await mediaPage.locator('#sceneNext').click();
+    assert((await mediaPage.locator('#sceneRole').textContent()).includes('我 / 顾客'),'Scene dialogue turns must alternate to the learner');
+    await mediaPage.locator('#shadowModeShort').click();
+    assert(await mediaPage.locator('#shadowJapanese').isVisible(),'Switching back must restore the original 50-sentence practice');
     await mediaPage.locator('#recordStart').click();
     await mediaPage.waitForFunction(() => document.querySelector('#recordStatus').textContent.startsWith('正在录音'));
     await mediaPage.locator('button', { hasText: '下一句' }).click();
