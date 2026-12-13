@@ -6,6 +6,8 @@ const path = require('node:path');
 const { chromium } = require('playwright');
 
 const root = path.resolve(__dirname, '..');
+const n4Curriculum = JSON.parse(fs.readFileSync(path.join(root, 'curriculum_n4.json'), 'utf8'));
+assert(n4Curriculum.length === 5 && n4Curriculum.every(lesson => lesson.questions?.length >= 9 && lesson.grammar?.every(item => item.n5Comparison)), 'N4 Batch 1 smoke fixture is incomplete');
 const mimeTypes = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
@@ -138,6 +140,20 @@ async function visitPracticeSection(page, name) {
   try {
     await page.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
     await page.locator('#home').waitFor({ state: 'visible' });
+    // N4 Batch 1: verify all five data-driven lessons render and the four-choice feedback works.
+    await page.locator('.tabs button[data-page="courses"]').click();
+    await page.locator('#n4LevelTrigger').click();
+    await page.locator('#n4LessonList [data-lesson-id="n4-l01"]').click();
+    await page.locator('.n4-lesson-detail').waitFor({ state: 'visible' });
+    const n4Ui = await page.evaluate(() => ({ title: document.querySelector('.n4-lesson-detail h2')?.textContent || '', questionCount: document.querySelectorAll('.n4-question').length, comparisonCount: document.querySelectorAll('.n4-grammar-card .notice').length }));
+    assert(n4Ui.title.includes('N4 第1课') && n4Ui.questionCount === 9 && n4Ui.comparisonCount === 3, 'N4 lesson detail, questions, or N5 comparisons failed to render: ' + JSON.stringify(n4Ui));
+    const firstN4Question = page.locator('.n4-question').first();
+    await firstN4Question.locator('input[type="radio"]').nth(0).check();
+    await firstN4Question.locator('button').click();
+    await firstN4Question.locator('.n4-question-feedback:not([hidden])').waitFor({ state: 'visible' });
+    assert(await firstN4Question.locator('input[type="radio"]:disabled').count() === 4, 'N4 quiz answer submission must lock the answered options');
+    await page.evaluate(() => { if (typeof hideModal === 'function') hideModal(); });
+    await page.locator('.tabs button[data-page="home"]').click();
     await page.waitForFunction(() => Array.from(document.styleSheets).some(sheet => sheet.href && sheet.href.includes('/assets/app.css')));
     const stylesheetHealth = await page.evaluate(() => ({
       count: document.styleSheets.length,
