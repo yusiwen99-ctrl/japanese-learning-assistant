@@ -1206,7 +1206,7 @@ for(const block of sceneBlocks){
  assert(block.indexOf("role:'staff'")<block.indexOf("role:'user'"),'Every scene must begin with the staff member');
 }
 assert(sceneDialogueJs.includes('shadowModeShort')&&sceneDialogueJs.includes('shadowModeScene')&&sceneDialogueJs.includes('生存短句（50句）')&&sceneDialogueJs.includes('情景对话（6大场景）'),'The in-module two-mode switch is missing');
-const sceneOperationStart=sceneDialogueJs.indexOf('<div class="scene-actions">');
+const sceneOperationStart=sceneDialogueJs.indexOf('<div class="scene-actions"><button type="button" class="btn" id="scenePlay">');
 const sceneOperationEnd=sceneDialogueJs.indexOf('</div>',sceneOperationStart);
 const sceneOperationRow=sceneDialogueJs.slice(sceneOperationStart,sceneOperationEnd);
 assert(sceneOperationStart>=0&&sceneOperationEnd>sceneOperationStart&&sceneOperationRow.split('<button').length-1===2,'Scene operation row must contain exactly the listen and primary recording buttons');
