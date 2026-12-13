@@ -64,9 +64,9 @@ function answer(key){
  } else {
   if(diagnosisStep<2){msg='先完成前两步，再来判断「る」前面的音。';}
   else {
-   const expected=traps.includes(v.word)||!ie?'auo':'ie';
+   const expected=ie?'ie':'auo';
    ok=key===expected;
-   msg=traps.includes(v.word)?(ok?'识破陷阱！它看起来像二类，其实是一类。':'这就是伪二类陷阱：它虽然像 i/e 段，仍然是一类。'):ok?(key==='ie'?'漂亮！这是 i/e 段，常规情况归二类。':'正确！这是 a/u/o 段，归一类。'):'看清红色假名前面的那一拍，再选一次。';
+   msg=traps.includes(v.word)?(ok?'音段判断正确！但它是伪二类例外：'+v.word+'仍然属于一类。':'先按红色假名判断实际音段；记住它是伪二类例外，仍归一类。'):ok?(key==='ie'?'漂亮！这是 i/e 段，常规情况归二类。':'正确！这是 a/u/o 段，归一类。'):'看清红色假名前面的那一拍，再选一次。';
    if(ok)diagnosisStep=3;
   }
  }
@@ -101,6 +101,6 @@ document.addEventListener('click',e=>{
  if(e.target.closest('#vw-random')){let pool=verbs.map((v,i)=>i).filter(i=>filter==='全部'||kind(verbs[i])===filter[0]);current=pool[Math.floor(Math.random()*pool.length)];diagnosisStep=0;renderVerb();return;}
  x=e.target.closest('[data-tip-filter]');if(x){document.querySelectorAll('[data-tip-filter]').forEach(b=>b.classList.toggle('active',b===x));document.querySelectorAll('.vw-tip').forEach((d,i)=>d.classList.toggle('hide',x.dataset.tipFilter!=='全部'&&String(i+1)!==x.dataset.tipFilter));}
 });
-document.addEventListener('change',e=>{if(e.target.id==='vw-filter'){filter=e.target.value;let pool=verbs.map((v,i)=>i).filter(i=>filter==='全部'||kind(verbs[i])===filter[0]);if(!pool.includes(current))current=pool[0];renderVerb();}});
+document.addEventListener('change',e=>{if(e.target.id==='vw-filter'){filter=e.target.value;let pool=verbs.map((v,i)=>i).filter(i=>filter==='全部'||kind(verbs[i])===filter[0]);if(!pool.includes(current)){current=pool[0];diagnosisStep=0;}renderVerb();}});
 mount();window.KotonohaVerbWorkbench={verbs,tips,kind,forms};
 })();
