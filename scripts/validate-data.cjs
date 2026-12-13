@@ -1541,6 +1541,28 @@ console.log('Validated N4 Batch 1: five lessons, vocabulary/grammar/question ID 
 // Verb workbench and self-study tips: content integrity, safe loading, and core conjugation rules.
 const verbWorkbenchJs = fs.readFileSync('assets/verb-workbench.js', 'utf8');
 const verbWorkbenchCss = fs.readFileSync('assets/verb-workbench.css', 'utf8');
+
+const verbWorkbenchRuntime = { window: {}, document: { getElementById: () => null, querySelector: () => null, querySelectorAll: () => [], addEventListener: () => {} }, console, Math };
+vm.runInNewContext(verbWorkbenchJs, verbWorkbenchRuntime, { filename: 'assets/verb-workbench.js' });
+const workbenchApi = verbWorkbenchRuntime.window.KotonohaVerbWorkbench;
+assert(workbenchApi && workbenchApi.verbs.length === 40, 'Verb workbench must expose exactly 40 auditable verbs');
+const expectedVerbAudit = [
+['食べる','一段','食べます','食べて','食べない'],['見る','一段','見ます','見て','見ない'],['起きる','一段','起きます','起きて','起きない'],['寝る','一段','寝ます','寝て','寝ない'],['開ける','一段','開けます','開けて','開けない'],['閉める','一段','閉めます','閉めて','閉めない'],['教える','一段','教えます','教えて','教えない'],['借りる','一段','借ります','借りて','借りない'],['浴びる','一段','浴びます','浴びて','浴びない'],['降りる','一段','降ります','降りて','降りない'],['いる','一段','います','いて','いない'],['できる','一段','できます','できて','できない'],
+['行く','五段','行きます','行って','行かない'],['飲む','五段','飲みます','飲んで','飲まない'],['読む','五段','読みます','読んで','読まない'],['書く','五段','書きます','書いて','書かない'],['聞く','五段','聞きます','聞いて','聞かない'],['話す','五段','話します','話して','話さない'],['買う','五段','買います','買って','買わない'],['待つ','五段','待ちます','待って','待たない'],['帰る','五段','帰ります','帰って','帰らない'],['走る','五段','走ります','走って','走らない'],['切る','五段','切ります','切って','切らない'],['入る','五段','入ります','入って','入らない'],['知る','五段','知ります','知って','知らない'],['作る','五段','作ります','作って','作らない'],['使う','五段','使います','使って','使わない'],['会う','五段','会います','会って','会わない'],['泳ぐ','五段','泳ぎます','泳いで','泳がない'],['遊ぶ','五段','遊びます','遊んで','遊ばない'],['死ぬ','五段','死にます','死んで','死なない'],['取る','五段','取ります','取って','取らない'],['働く','五段','働きます','働いて','働かない'],['住む','五段','住みます','住んで','住まない'],['乗る','五段','乗ります','乗って','乗らない'],['洗う','五段','洗います','洗って','洗わない'],
+['する','サ変','します','して','しない'],['勉強する','サ変','勉強します','勉強して','勉強しない'],['来る','カ変','きます','きて','こない'],['持って来る','カ変','もってきます','もってきて','もってこない']
+];
+const auditCounts = { 五段: 0, 一段: 0, サ変: 0, カ変: 0 };
+for (let i = 0; i < expectedVerbAudit.length; i++) {
+  const [word, expectedClass, masu, te, nai] = expectedVerbAudit[i];
+  const verb = workbenchApi.verbs[i], actualClass = workbenchApi.kind(verb), actualForms = workbenchApi.forms(verb);
+  assert(verb.word === word, 'Verb bank order/content mismatch at index ' + i + ': expected ' + word + ', got ' + verb.word);
+  assert(actualClass === expectedClass, 'Incorrect four-way verb class for ' + word + ': expected ' + expectedClass + ', got ' + actualClass);
+  assert(actualForms.masu === masu && actualForms.te === te && actualForms.nai === nai, 'Incorrect conjugation for ' + word + ': ' + JSON.stringify(actualForms));
+  auditCounts[actualClass]++;
+}
+assert(auditCounts.五段 === 24 && auditCounts.一段 === 12 && auditCounts.サ変 === 2 && auditCounts.カ変 === 2, 'Four-way classification counts mismatch: ' + JSON.stringify(auditCounts));
+assert(workbenchApi.kind({word:'持って来る',kana:'もってくる',type:'三'}) === 'カ変', 'All compounds ending in 来る must classify as カ変');
+
 new vm.Script(verbWorkbenchJs, { filename: 'assets/verb-workbench.js' });
 assert(bootJs.includes('verb-workbench.js') && bootJs.includes('verb-workbench.css'), 'Verb workbench script and mobile stylesheet must both load');
 assert(verbWorkbenchJs.includes("const verbs = [") && (verbWorkbenchJs.match(/\['[^']+','[^']+','[^']+','[一二三]'\]/g) || []).length >= 35, 'Verb bank must contain at least 35 annotated N5–N4 verbs');
