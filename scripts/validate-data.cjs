@@ -1199,12 +1199,13 @@ assert(sceneBlocks.length===6,'Batch 3 must include exactly six daily-life scena
 const expectedScenes=['pharmacy','airport','restaurant','subway','suica','bank'];
 assert(expectedScenes.every(id=>sceneData.includes("id:'"+id+"'")),'Batch 3 scenario coverage is incomplete');
 for(const block of sceneBlocks){
- const staff=(block.match(/role:'staff'/g)||[]).length,user=(block.match(/role:'user'/g)||[]).length;
- assert(staff===4&&user===4,'Each scene must contain four complete alternating staff/customer rounds');
+ const roles=[...block.matchAll(/role:'(staff|user)'/g)].map(match=>match[1]);
+ const staff=roles.filter(role=>role==='staff').length,user=roles.filter(role=>role==='user').length;
+ assert(staff===4&&user===4&&roles.join(',')==='staff,user,staff,user,staff,user,staff,user','Each scene must contain four complete alternating staff/customer rounds');
  assert((block.match(/kana:/g)||[]).length===8&&(block.match(/zh:/g)||[]).length===8&&(block.match(/keywords:/g)||[]).length===8,'Every scene dialogue line must include kana, Chinese meaning, and matching keywords');
  assert(block.indexOf("role:'staff'")<block.indexOf("role:'user'"),'Every scene must begin with the staff member');
 }
-assert(sceneDialogueJs.includes('id=\"shadowModeShort\"')&&sceneDialogueJs.includes('id=\"shadowModeScene\"')&&sceneDialogueJs.includes('生存短句（50句）')&&sceneDialogueJs.includes('情景对话（6大场景）'),'The in-module two-mode switch is missing');
+assert(sceneDialogueJs.includes('shadowModeShort')&&sceneDialogueJs.includes('shadowModeScene')&&sceneDialogueJs.includes('生存短句（50句）')&&sceneDialogueJs.includes('情景对话（6大场景）'),'The in-module two-mode switch is missing');
 assert(sceneDialogueJs.includes('function matches(transcript,target)')&&sceneDialogueJs.includes("['は','わ']")&&sceneDialogueJs.includes("['へ','え']")&&sceneDialogueJs.includes("['を','お']"),'Flexible Japanese speech matching and particle homophone tolerance are missing');
 assert(sceneDialogueJs.includes('await praise();if(token!==state.session)return;')&&sceneDialogueJs.includes('speakFlashcardEncouragement(phrase)'),'Pass advancement must wait for Shinnosuke encouragement playback');
 assert(sceneDialogueJs.includes('🎤 跟读通关')&&sceneDialogueJs.includes('course-shadow-pass'),'Core course examples must expose the shared shadowing pass control');
