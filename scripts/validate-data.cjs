@@ -1217,7 +1217,7 @@ assert(sceneDialogueJs.includes('function matches(transcript,target)')&&sceneDia
 assert(sceneDialogueJs.includes('await praise();if(token!==state.session)return;')&&sceneDialogueJs.includes('speakFlashcardEncouragement(phrase)'),'Pass advancement must wait for Shinnosuke encouragement playback');
 assert(sceneDialogueJs.includes('🎤 跟读通关')&&sceneDialogueJs.includes('course-shadow-pass'),'Core course examples must expose the shared shadowing pass control');
 assert(!sceneDialogueJs.includes('shortReading')&&!sceneDialogueJs.includes('worldShort'),'Batch 3 must not add shadowing controls to World Short Reading');
-assert(bootJs.includes('scene-dialogues.js?v=20261213-batch3-ios-response-v2'),'The Batch 3 module must load after the main application script with the current cache version');
+assert(bootJs.includes('scene-dialogues.js?v=20261213-batch3-ios-response-v3'),'The Batch 3 module must load after the main application script with the current cache version');
 
 const mockBank=extractArrayLiteral(html,'MOCK_EXAM_QUESTIONS');
 assert(mockBank.length===50,'Mock exam bank must contain exactly 50 questions');
