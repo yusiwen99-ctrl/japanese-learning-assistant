@@ -1701,6 +1701,15 @@ async function visitPracticeSection(page, name) {
     assert((await mediaPage.locator('#sceneRole').textContent()).includes('店员'),'Scene dialogue must start with the staff turn');
     await mediaPage.locator('#sceneNext').click();
     assert((await mediaPage.locator('#sceneRole').textContent()).includes('我 / 顾客'),'Scene dialogue turns must alternate to the learner');
+    assert(await mediaPage.locator('#scenePractice .scene-actions').first().locator('button').count()===2,'Scene operation row must contain exactly the listen and primary recording buttons');
+    assert(await mediaPage.locator('#sceneStop').count()===0,'Scene practice must not render a duplicate standalone stop-recording button');
+    await mediaPage.locator('#sceneRecord').click();
+    await mediaPage.waitForFunction(() => document.querySelector('#sceneStatus').textContent.startsWith('正在录音'));
+    assert(await mediaPage.locator('#sceneRecord').textContent()==='停止录音','The primary scene recording button must switch to stop state while recording');
+    assert(await mediaPage.locator('#scenePractice .scene-actions').first().locator('button', {hasText:'停止录音'}).count()===1,'Only one stop-recording control may be visible in the scene operation row');
+    await mediaPage.locator('#sceneRecord').click();
+    await mediaPage.waitForFunction(() => document.querySelector('#sceneRecord').textContent==='开始录音');
+    await mediaPage.waitForFunction(() => window.__trackStops===1);
     await mediaPage.locator('#shadowModeShort').click();
     assert(await mediaPage.locator('#shadowJapanese').isVisible(),'Switching back must restore the original 50-sentence practice');
     await mediaPage.locator('#recordStart').click();
