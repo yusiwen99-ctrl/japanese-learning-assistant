@@ -181,7 +181,8 @@ async function visitPracticeSection(page, name) {
     await page.locator('#home').waitFor({ state: 'visible' });
     await page.locator('.tabs button[data-page="courses"]').click();
     await page.locator('#n4LevelTrigger').click();
-    await page.evaluate(() => window.scrollTo(0, 180));
+    await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo(0, 180); });
+    await page.waitForFunction(() => Math.abs(window.scrollY - 180) < 1);
     await page.evaluate(() => document.querySelector('#courses [data-open="vw-workbench"]').click());
     await page.locator('#vw-workbench').waitFor({ state: 'visible' });
     await page.locator('#vw-workbench [data-back]').click();
