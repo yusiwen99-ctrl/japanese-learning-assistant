@@ -7227,7 +7227,13 @@
     "accent": "",
     "example": "若いです。",
     "exampleZh": "田中先生非常年轻。",
-    "pos": "い形容词"
+    "pos": "い形容词",
+    "adjectiveForms": {
+      "negative": "若くない",
+      "past": "若かった",
+      "pastNegative": "若くなかった",
+      "adverb": "若く"
+    }
   },
   {
     "id": "v352",
@@ -7388,7 +7394,13 @@
     "accent": "",
     "example": "大切です。",
     "exampleZh": "这是非常珍贵的照片。",
-    "pos": "な形容词"
+    "pos": "な形容词",
+    "adjectiveForms": {
+      "negative": "大切ではありません",
+      "past": "大切でした",
+      "pastNegative": "大切ではありませんでした",
+      "adverb": "大切に"
+    }
   },
   {
     "id": "v359",
@@ -7411,7 +7423,13 @@
     "accent": "",
     "example": "大丈夫です。",
     "exampleZh": "有点发烧，但没关系。",
-    "pos": "な形容词"
+    "pos": "な形容词",
+    "adjectiveForms": {
+      "negative": "大丈夫ではありません",
+      "past": "大丈夫でした",
+      "pastNegative": "大丈夫ではありませんでした",
+      "adverb": "大丈夫で"
+    }
   },
   {
     "id": "v360",
@@ -7434,7 +7452,13 @@
     "accent": "",
     "example": "危ないです。",
     "exampleZh": "晚上很黑，很危险。",
-    "pos": "い形容词"
+    "pos": "い形容词",
+    "adjectiveForms": {
+      "negative": "危なくない",
+      "past": "危なかった",
+      "pastNegative": "危なくなかった",
+      "adverb": "危なく"
+    }
   },
   {
     "id": "v361",
@@ -7940,7 +7964,13 @@
     "accent": "",
     "example": "眠いです。",
     "exampleZh": "昨晚没睡好，非常困。",
-    "pos": "い形容词"
+    "pos": "い形容词",
+    "adjectiveForms": {
+      "negative": "眠くない",
+      "past": "眠かった",
+      "pastNegative": "眠くなかった",
+      "adverb": "眠く"
+    }
   },
   {
     "id": "v383",
@@ -7963,7 +7993,13 @@
     "accent": "",
     "example": "今日は風が強いです。",
     "exampleZh": "今天风很大。",
-    "pos": "い形容词"
+    "pos": "い形容词",
+    "adjectiveForms": {
+      "negative": "強くない",
+      "past": "強かった",
+      "pastNegative": "強くなかった",
+      "adverb": "強く"
+    }
   },
   {
     "id": "v384",
@@ -7986,7 +8022,13 @@
     "accent": "",
     "example": "私はお酒に弱いです。",
     "exampleZh": "我酒量不好。",
-    "pos": "い形容词"
+    "pos": "い形容词",
+    "adjectiveForms": {
+      "negative": "弱くない",
+      "past": "弱かった",
+      "pastNegative": "弱くなかった",
+      "adverb": "弱く"
+    }
   },
   {
     "id": "v385",
@@ -8262,7 +8304,13 @@
     "accent": "",
     "example": "無駄です。",
     "exampleZh": "请不要浪费时间。",
-    "pos": "な形容词"
+    "pos": "な形容词",
+    "adjectiveForms": {
+      "negative": "無駄ではありません",
+      "past": "無駄でした",
+      "pastNegative": "無駄ではありませんでした",
+      "adverb": "無駄に"
+    }
   },
   {
     "id": "v397",
@@ -8285,7 +8333,13 @@
     "accent": "",
     "example": "不便です。",
     "exampleZh": "这里交通有点不方便。",
-    "pos": "な形容词"
+    "pos": "な形容词",
+    "adjectiveForms": {
+      "negative": "不便ではありません",
+      "past": "不便でした",
+      "pastNegative": "不便ではありませんでした",
+      "adverb": "不便に"
+    }
   },
   {
     "id": "v398",
