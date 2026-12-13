@@ -1712,6 +1712,7 @@ async function visitPracticeSection(page, name) {
     await mediaPage.waitForFunction(() => window.__trackStops===1);
     await mediaPage.locator('#shadowModeShort').click();
     assert(await mediaPage.locator('#shadowJapanese').isVisible(),'Switching back must restore the original 50-sentence practice');
+    await mediaPage.evaluate(() => { window.__trackStops = 0; });
     await mediaPage.locator('#recordStart').click();
     await mediaPage.waitForFunction(() => document.querySelector('#recordStatus').textContent.startsWith('正在录音'));
     await mediaPage.locator('#shadowing .shadow-sentence-navigation button', { hasText: '下一句' }).click();
