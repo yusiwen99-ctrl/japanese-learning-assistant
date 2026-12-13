@@ -49,7 +49,7 @@ function renderVerb(){
  (traps.includes(v.word)?'<div class="vw-trap"><b>⚠️ 小心伪二类陷阱</b><p>它虽然是「る」结尾，前面也像 i/e 段，但它属于一类，不能一刀切。礼貌形是「'+f.masu+'」。</p></div>':'');
 }
 function answer(key){
- let v=verbs[current],t=kind(v),ie=/[きぎしじちぢにひびぴみりけげせぜてでねへべぺめれ]/.test([...v.kana].slice(-2,-1)[0]||''),ok=false,msg='';
+ let v=verbs[current],t=kind(v),ie=/[いえきぎしじちぢにひびぴみりけげせぜてでねへべぺめれ]/.test([...v.kana].slice(-2,-1)[0]||''),ok=false,msg='';
  if(key==='special-yes'||key==='special-no'){
   ok=(t==='三')===(key==='special-yes');
   if(ok)diagnosisStep=1;
