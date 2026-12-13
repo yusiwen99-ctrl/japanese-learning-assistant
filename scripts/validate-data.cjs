@@ -1338,12 +1338,12 @@ const shadowRuntimeStart=html.indexOf('function resetShadowRecognition(){');
 const shadowRuntimeEnd=html.indexOf('async function startShadowRecording()',shadowRuntimeStart);
 assert(shadowRuntimeStart>=0&&shadowRuntimeEnd>shadowRuntimeStart,'Shadowing runtime helpers are missing');
 const shadowRuntimeSource=html.slice(shadowRuntimeStart,shadowRuntimeEnd);
-const shadowElements={recordStatus:{textContent:''},playUserRecording:{disabled:false},shadowTranscript:{textContent:''}};
+const shadowElements={recordStatus:{textContent:''},playUserRecording:{disabled:false},shadowTranscript:{textContent:''},shadowSentenceLabel:{textContent:''},shadowJapanese:{textContent:''},shadowChinese:{textContent:''},shadowPronunciationMeta:{textContent:''}};
 const shadowRuntime={
   shadowRecorder:{state:'recording'},shadowMode:'sentence',shadowIndex:1,shadowRecognition:null,shadowSpeechPassed:false,shadowOrderMode:'sequential',
   shadowUrl:'blob:previous-recording',shadowBlob:{size:123},shadowChunks:[{size:123}],
   shadowPlayback:{pause(){this.paused=true;},currentTime:0},
-  SHADOW_LINES:Array.from({length:10},(_,i)=>({jp:'第'+(i+1)+'句',zh:'第'+(i+1)+'句'})),shadowOrder:Array.from({length:10},(_,i)=>i),shadowGroupIndex:0,
+  SHADOW_LINES:Array.from({length:10},(_,i)=>({jp:'第'+(i+1)+'句',kana:'だい'+(i+1)+'く',zh:'第'+(i+1)+'句'})),shadowOrder:Array.from({length:10},(_,i)=>i),shadowGroupIndex:0,currentShadowLine(){return this.SHADOW_LINES[this.shadowOrder[this.shadowIndex]??this.shadowIndex];},
   $:id=>shadowElements[id],
   URL:{revoked:[],revokeObjectURL(url){this.revoked.push(url);}},
   stopShadowPlayback(){this.playbackStopped=true;this.shadowPlayback=null;},
