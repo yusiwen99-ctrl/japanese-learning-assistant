@@ -141,11 +141,18 @@ async function visitPracticeSection(page, name) {
     await page.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
     await page.locator('#home').waitFor({ state: 'visible' });
     await page.waitForFunction(() => !!window.KotonohaVerbWorkbench && !!document.querySelector('.vw-entry-grid'));
-    assert(document.querySelectorAll('#home .vw-entry-grid .vw-entry').length === 2, 'Homepage must expose both pinned learning modules');
-    assert(window.KotonohaVerbWorkbench.verbs.length >= 35, 'Verb workbench must include at least 35 N5-N4 core verbs');
-    assert(window.KotonohaVerbWorkbench.kind({word:'帰る',kana:'かえる',type:'二'}) === '一', '帰る must be protected as a false ichidan trap');
-    assert(window.KotonohaVerbWorkbench.forms({word:'行く',kana:'いく',type:'一'}).te === '行って', '行く te-form exception must be 行って');
-    assert(window.KotonohaVerbWorkbench.forms({word:'勉強する',kana:'べんきょうする',type:'三'}).masu === '勉強します', 'する compounds must conjugate correctly');
+    const verbModuleChecks = await page.evaluate(() => ({
+      entries: document.querySelectorAll('#home .vw-entry-grid .vw-entry').length,
+      verbCount: window.KotonohaVerbWorkbench.verbs.length,
+      returnClass: window.KotonohaVerbWorkbench.kind({word:'帰る',kana:'かえる',type:'二'}),
+      ikuTe: window.KotonohaVerbWorkbench.forms({word:'行く',kana:'いく',type:'一'}).te,
+      suruMasu: window.KotonohaVerbWorkbench.forms({word:'勉強する',kana:'べんきょうする',type:'三'}).masu
+    }));
+    assert(verbModuleChecks.entries === 2, 'Homepage must expose both pinned learning modules');
+    assert(verbModuleChecks.verbCount >= 35, 'Verb workbench must include at least 35 N5-N4 core verbs');
+    assert(verbModuleChecks.returnClass === '一', '帰る must be protected as a false ichidan trap');
+    assert(verbModuleChecks.ikuTe === '行って', '行く te-form exception must be 行って');
+    assert(verbModuleChecks.suruMasu === '勉強します', 'する compounds must conjugate correctly');
     await page.locator('#home [data-open="vw-workbench"]').click();
     await page.locator('#vw-workbench').waitFor({ state: 'visible' });
     await page.waitForFunction(() => Array.from(document.styleSheets).some(sheet => sheet.href && sheet.href.includes('verb-workbench.css')));
@@ -154,6 +161,13 @@ async function visitPracticeSection(page, name) {
     await page.locator('#vw-filter').selectOption('二类');
     assert(await page.locator('#vw-verb-list .vw-pick').count() >= 8, 'Verb category filter must work');
     await page.locator('#vw-filter').selectOption('全部');
+    await page.locator('#vw-verb-list .vw-pick').filter({hasText:'帰る'}).click();
+    await page.locator('#vw-target [data-answer="special-no"]').click();
+    await page.locator('#vw-target [data-answer="ru-yes"]').click();
+    await page.locator('#vw-target [data-answer="ie"]').click();
+    assert((await page.locator('#vw-feedback').innerText()).includes('伪二类陷阱'), 'False ichidan diagnosis must explain the trap');
+    await page.locator('#vw-target [data-answer="auo"]').click();
+    assert((await page.locator('#vw-feedback').innerText()).includes('识破陷阱'), 'Correct false ichidan choice must provide positive feedback');
     await page.locator('#vw-workbench [data-back]').click();
     await page.locator('#home').waitFor({ state: 'visible' });
     await page.locator('#home [data-open="vw-tips"]').click();
