@@ -435,7 +435,7 @@ const grammarEnd = html.indexOf('\n];', grammarStart);
 assert(grammarEnd >= 0, 'N5 grammar library is not closed');
 const grammarSource = html.slice(grammarStart, grammarEnd);
 const grammarIds = [...grammarSource.matchAll(/\{\s*"?id"?\s*:\s*['"](g\d+)['"]\s*,\s*"?lessonId"?\s*:\s*['"](n[45]-l\d+)['"]/g)];
-assert(grammarIds.length === 77, 'N5 grammar library must contain exactly 77 grammar points (g01-g77)');
+assert(grammarIds.length === 68, 'Static grammar library must retain the 68 canonical N5 grammar points (g01-g23 and g33-g77)');
 const grammarLevelTags = [...grammarSource.matchAll(/\{\s*"?id"?\s*:\s*['"](g\d+)['"]\s*,\s*"?lessonId"?\s*:\s*['"](n[45]-l\d+)['"]\s*,\s*"?lesson"?\s*:\s*['"]第\d+课['"]\s*,\s*"?levelTag"?\s*:\s*['"]([^'"]+)['"]/g)];
 assert(grammarLevelTags.length === grammarIds.length, 'Every grammar point must declare an individual levelTag');
 for (const match of grammarLevelTags) {
@@ -1230,7 +1230,11 @@ assert(audioJs.includes('function ensureAudio(){if(!state.audio){state.audio=new
 assert(appJs.includes('function chooseFlashcardJapaneseVoice(){if(!flashcardJapaneseVoiceCacheChecked)refreshFlashcardJapaneseVoiceCache();return flashcardJapaneseVoiceCache;}'),'Japanese voice selection must use its cached ja-JP result instead of rescanning voices per play');
 assert(sceneDialogueJs.includes('await praise();if(token!==state.session)return;'),'Dialogue progression must still wait for complete Shinnosuke praise playback');
 assert(sceneDialogueJs.includes('let stopRequested=false,tracksReleased=false')&&sceneDialogueJs.includes('if(stream&&!stopRequested&&!tracksReleased)'),'Scene recorder cleanup must release each microphone track exactly once after stop or fallback');
-assert(bootJs.includes('scene-dialogues.js?v=20261213-batch3-ios-response-v6')&&bootJs.includes('app.js?v=20261213-ios-audio-response-v6'),'The Batch 3 module and app bundle must load with the current iOS response cache version');
+assert(bootJs.includes('scene-dialogues.js?v=20261214-n4-inline-shadow-v2')&&bootJs.includes('app.js?v=20261214-n4-dialogue-turns-v2'),'The Batch 3 module and app bundle must load with the current iOS response cache version');
+assert(sceneDialogueJs.includes('function injectCourseButtons(root)')&&sceneDialogueJs.includes('⏹ 停止并判分')&&sceneDialogueJs.includes('✅ 已通关')&&!sceneDialogueJs.includes('courseShadowPanel')&&!sceneDialogueJs.includes('scrollIntoView'),'Course-example shadowing must remain in-card with no shared bottom panel or automatic scrolling');
+assert(sceneDialogueJs.includes('await praise();if(token!==state.session)return;'),'Course-example pass state must wait for the Shinnosuke encouragement audio to finish');
+assert(appJs.includes("String(section[0]||'').replace(/^[一二三四五六七八九十]+、/,String(index+1)+'. ')"),'N4 teaching subsection headings must use Arabic-numbered hierarchy');
+assert(appJs.includes('function splitN4DialogueLines(value)')&&appJs.includes('function renderN4Dialogue(example,exampleIndex)')&&appJs.includes('n4-dialogue-turn')&&appJs.includes('onclick="speak(this.dataset.audioText)"'),'N4 scene dialogue must be split into individual A/B bilingual turn cards with per-line audio controls');
 
 const mockBank=extractArrayLiteral(html,'MOCK_EXAM_QUESTIONS');
 assert(mockBank.length===50,'Mock exam bank must contain exactly 50 questions');
@@ -1505,3 +1509,30 @@ timerRuntime.endTimer();
 assert(timerState.timer.active===false&&timerState.timer.startedAt===null&&timerElements.timerState.textContent==='本次学习已结束'&&timerSaveCount===2,'Manually ending the timer must clear the active start and persist the ended state');
 assert(timerState.sessions.length===3&&timerState.sessions[2].seconds===6,'Manual timer completion must persist the full elapsed session exactly once without disturbing earlier sessions');
 console.log('Validated timer service runtime behavior: midnight splitting, idempotent intervals, manual start/end, session persistence, and formatting.');
+
+// N4 Batch 1: Single Source of Truth, lesson completeness, and unique curriculum IDs.
+const n4Curriculum = JSON.parse(fs.readFileSync('curriculum_n4.json', 'utf8'));
+assert(Array.isArray(n4Curriculum) && n4Curriculum.length === 5, 'N4 Batch 1 must contain exactly five lessons');
+assert(JSON.stringify(n4Curriculum.map(item => item.id)) === JSON.stringify(['n4-l01','n4-l02','n4-l03','n4-l04','n4-l05']), 'N4 lesson IDs/order must be n4-l01 through n4-l05');
+const n4VocabIds = [], n4GrammarIds = [], n4QuestionIds = [];
+for (const lesson of n4Curriculum) {
+  assert(lesson.level === 'N4' && lesson.levelTag === 'N4' && lesson.overallLessonNumber === 25 + Number(lesson.id.slice(-2)), lesson.id + ': N4 level metadata missing');
+  assert(Array.isArray(lesson.vocabulary) && lesson.vocabulary.length >= 12 && lesson.vocabulary.length <= 15, lesson.id + ': vocabulary must contain 12–15 entries');
+  assert(lesson.vocabulary.every(word => word.id && word.word && word.reading && word.meaning && word.partOfSpeech && word.example && word.exampleZh), lesson.id + ': vocabulary entry incomplete');
+  assert(Array.isArray(lesson.grammar) && lesson.grammar.length === 3, lesson.id + ': exactly three grammar points required');
+  assert(lesson.grammar.every(item => item.id && item.pattern && item.meaning && item.connection && item.commonMistake && item.n5Comparison && Array.isArray(item.examples) && item.examples.length >= 2), lesson.id + ': grammar point/comparison/examples incomplete');
+  assert(Array.isArray(lesson.sections) && lesson.sections.length === 3 && lesson.sections.every(section => section.length >= 5), lesson.id + ': three-stage teaching sections require two examples each');
+  assert(Array.isArray(lesson.examples) && lesson.examples.length >= 1 && lesson.examples.every(dialogue => dialogue.ja && dialogue.kana && dialogue.zh && (dialogue.ja.match(/\n/g) || []).length >= 9), lesson.id + ': five-round bilingual dialogue with kana required');
+  assert(Array.isArray(lesson.questions) && lesson.questions.length >= 9 && lesson.questions.length <= 12, lesson.id + ': 9–12 multiple-choice questions required');
+  assert(lesson.questions.every(question => question.id && question.question && Array.isArray(question.options) && question.options.length === 4 && Number.isInteger(question.answer) && question.answer >= 0 && question.answer < 4 && question.explanation), lesson.id + ': question/options/answer/explanation invalid');
+  assert(Array.isArray(lesson.teacherScript) && lesson.teacherScript.length >= 7 && lesson.teacherScript.some(item => item.lang === 'zh-CN') && lesson.teacherScript.some(item => item.lang === 'ja-JP') && lesson.teacherScript.every(item => item.text && lesson.grammar.some(grammar => grammar.id === item.focusTarget)), lesson.id + ': bilingual teacherScript or grammar focusTarget invalid');
+  n4VocabIds.push(...lesson.vocabulary.map(item => item.id)); n4GrammarIds.push(...lesson.grammar.map(item => item.id)); n4QuestionIds.push(...lesson.questions.map(item => item.id));
+}
+for (const [name, ids] of [['vocabulary', n4VocabIds], ['grammar', n4GrammarIds], ['questions', n4QuestionIds]]) assert(new Set(ids).size === ids.length, 'N4 ' + name + ' IDs must be unique');
+assert(appJs.includes('N4_CURRICULUM.forEach(lesson=>{const target=LESSONS.find(item=>item.id===lesson.id);const metadata='), 'N4 lesson index must be generated from curriculum_n4.json');
+assert(!appJs.includes("{id:'g24',lessonId:'n4-l01'") && !appJs.includes("'n4-l01':{"), 'Legacy hardcoded N4 lesson/grammar content must be removed from app.js');
+assert(bootJs.includes("n4Curriculum.length!==5") && appJs.includes('checkN4Question') && appJs.includes('n5Comparison'), 'N4 five-lesson loader, quiz interaction, or N5 comparison renderer is missing');
+assert(n4Curriculum.reduce((sum, lesson) => sum + lesson.grammar.length, 0) === 15 && appJs.includes('let n4GrammarLibraryId=78;') && appJs.includes('N4_CURRICULUM.forEach(lesson=>(lesson.grammar||[]).forEach(item=>GRAMMAR_ITEMS.push('), 'N4 grammar reference library must be generated from the 15 canonical curriculum grammar points');
+const n5Directory = curriculum.filter(item => /^n5-l(1[5-9]|2[0-5])$/.test(item.id));
+assert(n5Directory.length === 11 && n5Directory.every(item => item.title && Array.isArray(item.topics) && item.topics.length >= 2), 'N5 lessons 15–25 directory metadata must remain complete');
+console.log('Validated N4 Batch 1: five lessons, vocabulary/grammar/question ID uniqueness, golden lesson template, bilingual teacher scripts, N5 comparison modules, and single-source runtime loading.');

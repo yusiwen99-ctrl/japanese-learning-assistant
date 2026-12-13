@@ -1114,3 +1114,24 @@ ruby rt{font-size:12px;line-height:1.2}
 
 /* Batch 3: compact, thumb-friendly dialogue and course shadowing controls. */
 .shadow-mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px;padding:5px;border:1px solid var(--line,#e4e7df);border-radius:16px;background:var(--surface,#fff)}.shadow-mode-switch button{min-height:46px;padding:10px 8px;border:0;border-radius:12px;background:transparent;color:var(--ink);font-size:14px;font-weight:700;line-height:1.35}.shadow-mode-switch button.active{background:#596D5C;color:#fff}.scene-card{padding:18px}.scene-head{align-items:flex-start;gap:10px}.scene-head h3{margin:0;font-size:20px}.scene-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:14px 0}.scene-chip{min-height:44px;padding:8px 5px;border:1px solid var(--line,#e4e7df);border-radius:12px;background:var(--surface,#fff);font-size:13px;font-weight:650;line-height:1.35}.scene-chip.active{background:#E8EDE6;border-color:#596D5C;color:#405642}.scene-dialogue{padding:16px 14px;border:1px solid var(--line,#e4e7df);border-radius:16px;background:var(--surface,#fff)}.scene-role{display:inline-flex;min-height:30px;align-items:center;padding:5px 10px;border-radius:999px;background:#E8EDE6;color:#405642;font-size:13px;font-weight:700}.scene-role.user{background:#F7E9DF;color:#8B5038}.scene-japanese{margin:14px 0 8px;font-size:clamp(24px,6vw,32px);line-height:1.55;overflow-wrap:anywhere}.scene-chinese{font-size:16px;line-height:1.65}.scene-status{min-height:44px;margin:12px 2px;color:var(--ink);font-size:14px;line-height:1.6}.scene-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.scene-actions button{min-height:48px;min-width:0;padding:10px 8px;font-size:14px}.scene-nav{grid-template-columns:repeat(3,minmax(0,1fr))}.course-shadow-panel{margin-top:18px;padding:16px;border:1px solid var(--line,#e4e7df)}.course-shadow-panel .scene-japanese{font-size:24px}.course-shadow-pass{min-height:44px;margin-top:8px;font-size:14px}@media(max-width:390px){.scene-picker{grid-template-columns:repeat(2,minmax(0,1fr))}.scene-nav{grid-template-columns:1fr 1fr}.scene-nav button:last-child{grid-column:1/-1}.shadow-mode-switch button{font-size:13px}}
+
+/* N4 mobile multiple-choice options: one full-width, easy-to-tap row per answer. */
+.n4-question-options{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;margin:12px 0 14px;width:100%;}
+.n4-question-options label{display:flex;align-items:center;gap:10px;box-sizing:border-box;width:100%;min-height:48px;margin:0;padding:11px 13px;border:1px solid var(--line,#e4e0d7);border-radius:12px;background:var(--color-surface,#fffefb);line-height:1.5;cursor:pointer;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent;}
+.n4-question-options label:has(input:checked){border-color:var(--color-brand-strong,#596d5c);background:var(--color-brand-soft,#e8ede6);}
+.n4-question-options input[type=radio]{flex:0 0 auto;width:18px;height:18px;margin:0;accent-color:var(--color-brand-strong,#596d5c);}
+
+/* N4 scene dialogue: one complete bilingual turn per independent card. */
+.n4-dialogue-group{margin:12px 0 18px;}
+.n4-dialogue-group>h4{margin:12px 2px;font-size:15px;line-height:1.5;color:var(--color-ink,#3d463f);}
+.n4-dialogue-turn{margin:9px 0;padding:14px;}
+.n4-dialogue-turn .n4-dialogue-row{display:flex;align-items:flex-start;gap:10px;}
+.n4-dialogue-content{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;}
+.n4-dialogue-content>b{display:block;font-family:var(--font-japanese);font-size:18px;line-height:1.7;white-space:normal;}
+.n4-dialogue-role{display:inline-flex;align-items:center;justify-content:center;min-width:24px;margin:0 0 7px;padding:2px 8px;border-radius:999px;background:var(--color-surface-soft,#f1f1eb);color:var(--color-muted,#62675f);font-size:12px;font-weight:700;}
+.n4-dialogue-turn .kana{margin:7px 0 3px;line-height:1.65;overflow-wrap:anywhere;}
+.n4-dialogue-turn .sub{margin:4px 0 0;line-height:1.65;overflow-wrap:anywhere;}
+.n4-dialogue-turn .n4-dialogue-row>button{flex:0 0 auto;min-width:56px;min-height:42px;white-space:nowrap;}
+.n4-dialogue-turn>.course-shadow-pass{width:100%;min-height:44px;margin-top:10px;}
+.n4-dialogue-turn>.course-shadow-status{margin:7px 2px 0;line-height:1.5;}
+@media(max-width:420px){.n4-dialogue-turn{padding:12px;}.n4-dialogue-content>b{font-size:17px;}.n4-dialogue-turn .n4-dialogue-row>button{padding:8px 10px;}}
