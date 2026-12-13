@@ -18,7 +18,7 @@ const tips=[
 ['「から」到底是“因为”还是“从”？','同一个から，怎么一会儿说原因，一会儿又说起点？','「から」的核心感觉是“从这里开始”。接地点/时间是起点；接完整原因句时是“因为”。','地点时间表起点，理由表原因。','九時から働きます。','くじから はたらきます。','从九点开始工作。','雨ですから、行きません。','あめですから、いきません。','因为下雨，所以不去。'],
 ['数量词为什么要放在动词前？','三个苹果、两个人、五本书，数字后面的词总不一样。','日语数东西时先说数量；不同东西用不同计数小标签，像中文的个、只、本。','数量先说，量词跟物品走。','りんごを三つ買いました。','りんごを みっつ かいました。','买了三个苹果。','学生が二人います。','がくせいが ふたりいます。','有两名学生。']
 ];
-let current=12,filter='全部',form='ます',sourcePage='home',sourceScroll=0,active=false,diagnosisStep=0;
+let current=12,filter='全部',form='ます',sourcePage='home',sourceScroll=0,sourceExpandedLevel='N5',active=false,diagnosisStep=0;
 const $=id=>document.getElementById(id);
 function kind(v){if(v.type==='三')return '三';if(traps.includes(v.word))return '一';return v.word.endsWith('る')?'二':'一';}
 function forms(v){
@@ -77,12 +77,12 @@ function renderTips(){
 }
 function open(id){
  if(active)return;let visible=[...document.querySelectorAll('main section')].find(x=>!x.classList.contains('hide')&&!x.id.startsWith('vw-'));
- sourcePage=visible?visible.id:'home';sourceScroll=window.scrollY;
+ sourcePage=visible?visible.id:'home';sourceScroll=window.scrollY;sourceExpandedLevel=['N5','N4','N3'].find(level=>{let list=$(level==='N5'?'n5LessonList':level.toLowerCase()+'LessonList');return list&&!list.classList.contains('hide');})||'N5';
  if(typeof window.go==='function')window.go('home');
  document.querySelectorAll('main section').forEach(x=>x.classList.add('hide'));
  $(id).classList.remove('hide');active=true;document.querySelector('.tabs').classList.add('vw-nav-hidden');window.scrollTo(0,0);
 }
-function back(){if(!active)return;active=false;document.querySelector('.tabs').classList.remove('vw-nav-hidden');if(typeof window.go==='function')window.go(sourcePage);window.scrollTo(0,sourceScroll);}
+function back(){if(!active)return;active=false;document.querySelector('.tabs').classList.remove('vw-nav-hidden');if(typeof window.go==='function')window.go(sourcePage);if(sourcePage==='courses'){['N5','N4','N3'].forEach(level=>{let list=$(level==='N5'?'n5LessonList':level.toLowerCase()+'LessonList'),trigger=$(level.toLowerCase()+'LevelTrigger');if(list){let open=level===sourceExpandedLevel;list.classList.toggle('hide',!open);if(trigger)trigger.setAttribute('aria-expanded',String(open));}});}window.scrollTo(0,sourceScroll);}
 function mount(){
  let home=$('home'),courses=$('courses'),main=document.querySelector('main');if(!home||!courses||!main)return;
  function entries(){let e=document.createElement('div');e.className='vw-entry-grid';e.innerHTML='<button class="vw-entry vw-entry-tool" data-open="vw-workbench"><span>🔧 动词拆解工作台</span><small>告别死记硬背，像拼乐高一样秒判一二三类动词并当场变形</small></button><button class="vw-entry vw-entry-tips" data-open="vw-tips"><span>💡 自学防懵锦囊（第 1–10 课）</span><small>全是人话！专治零基础自学前十课最容易卡壳的死角</small></button>';return e;}
