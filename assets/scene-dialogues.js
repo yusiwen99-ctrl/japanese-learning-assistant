@@ -77,7 +77,7 @@ function stopSpeech(){
  if(state.playbackResolve){const resolve=state.playbackResolve;state.playbackResolve=null;resolve();}
  const button=$(state.playbackButtonId||'scenePlay');if(button){button.textContent=button.id==='courseShadowPlay'?'听标准音':'听这一句';button.setAttribute('aria-pressed','false');button.classList.remove('is-playing');}
  state.playbackButtonId='scenePlay';
- window.setTimeout(()=>{if(token!==state.playToken)return;if(typeof flashcardEncouragementPlaying!=='undefined'&&flashcardEncouragementPlaying)return;try{if(window.KotonohaAudio)window.KotonohaAudio.stop();}catch(e){}try{if('speechSynthesis'in window)window.speechSynthesis.cancel();}catch(e){}},0);
+ Promise.resolve().then(()=>{if(token!==state.playToken)return;if(typeof flashcardEncouragementPlaying!=='undefined'&&flashcardEncouragementPlaying)return;try{if(window.KotonohaAudio)window.KotonohaAudio.stop();}catch(e){}try{if('speechSynthesis'in window)window.speechSynthesis.cancel();}catch(e){}});
 }
 function stopCapture(){
  const recognition=state.recognition,recorder=state.recorder,stream=state.stream;
@@ -85,7 +85,7 @@ function stopCapture(){
  const sceneButton=$('sceneRecord'),courseButton=$('courseShadowRecord');
  if(sceneButton){sceneButton.textContent='开始录音';sceneButton.disabled=false;sceneButton.setAttribute('aria-pressed','false');}
  if(courseButton){courseButton.textContent='开始录音';courseButton.disabled=false;courseButton.setAttribute('aria-pressed','false');}
- window.setTimeout(()=>{
+ Promise.resolve().then(()=>{
   if(recognition){try{recognition.abort();}catch(e){}}
   let stopRequested=false,tracksReleased=false;
   if(recorder&&recorder.state!=='inactive'){
@@ -142,8 +142,8 @@ async function recordCurrent(){
 function stopRecording(){
  if(!state.recognition&&!state.recorder&&!state.stream&&!state.recordingPending)return;
  state.session++;stopCapture();
- const sceneStatus=$('sceneStatus');if(sceneStatus)sceneStatus.textContent='录音已停止，麦克风正在释放。';
- const courseStatus=$('courseShadowPanel')?.querySelector('.scene-status');if(courseStatus)courseStatus.textContent='录音已停止，麦克风正在释放。';
+ const sceneStatus=$('sceneStatus');if(sceneStatus)sceneStatus.textContent='录音已停止，麦克风正在释放…';
+ const courseStatus=$('courseShadowPanel')?.querySelector('.scene-status');if(courseStatus)courseStatus.textContent='录音已停止，麦克风正在释放…';
 }
 function injectCourseButtons(root){if(!root)return;root.querySelectorAll('.example-audio').forEach(card=>{if(card.querySelector('.course-shadow-pass'))return;const p=card.querySelector('p');if(!p)return;const jp=(p.textContent||'').split('｜')[0].trim();if(!/[ぁ-んァ-ヶ一-龯]/.test(jp))return;const b=document.createElement('button');b.type='button';b.className='secondary course-shadow-pass';b.textContent='🎤 跟读通关';b.dataset.shadowText=jp;b.addEventListener('click',()=>openCoursePractice(jp));card.append(b);});root.querySelectorAll('.lesson .row > div > b').forEach(node=>{const row=node.closest('.row');if(!row||row.querySelector('.course-shadow-pass'))return;const jp=node.textContent.trim();if(!/[ぁ-んァ-ヶ一-龯]/.test(jp))return;const b=document.createElement('button');b.type='button';b.className='secondary course-shadow-pass';b.textContent='🎤 跟读通关';b.dataset.shadowText=jp;b.addEventListener('click',()=>openCoursePractice(jp));row.append(b);});}
 function openCoursePractice(jp){state.session++;stopCapture();stopSpeech();let panel=$('courseShadowPanel');if(!panel){panel=document.createElement('div');panel.id='courseShadowPanel';panel.className='card course-shadow-panel';$('modalContent').append(panel);}panel.innerHTML='<h3>课程核心例句 · 跟读通关</h3><p class="scene-japanese"></p><p class="scene-status" role="status">点击录音并朗读这条例句。</p><div class="scene-actions"><button type="button" class="btn" id="courseShadowPlay">听标准音</button><button type="button" class="btn" id="courseShadowRecord">开始录音</button><button type="button" class="secondary" id="courseShadowStop">停止录音</button></div>';panel.querySelector('.scene-japanese').textContent=jp;const target={jp,kana:jp,keywords:[]};$('courseShadowPlay').onclick=()=>{if(state.playing&&state.playbackButtonId==='courseShadowPlay')stopSpeech();else speak(jp,'courseShadowPlay');};$('courseShadowRecord').onclick=()=>state.recorder||state.recordingPending?stopRecording():recordCourse(target);$('courseShadowStop').onclick=()=>stopRecording();panel.scrollIntoView({behavior:'smooth',block:'nearest'});}
