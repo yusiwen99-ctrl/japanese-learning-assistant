@@ -36,3 +36,17 @@
 .vw-example .vw-example-label.wrong{color:#a94e42}
 .vw-example .vw-example-label.correct{color:#39764a}
 .vw-example button{grid-row:2/5}
+
+
+/* iOS-safe, explicit disclosure layout for self-study tips */
+.vw-tip-heading{position:relative;display:flex;width:100%;gap:10px;align-items:center;min-height:62px;padding:15px 48px 15px 15px;border:0;border-radius:15px;background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer;touch-action:manipulation}
+.vw-tip-heading span{flex:0 0 auto;color:#596d5c;font-size:12px;font-weight:800}
+.vw-tip-heading b{font-size:14px;line-height:1.5}
+.vw-tip-heading .vw-tip-arrow{position:absolute;right:16px;top:50%;width:11px;height:11px;border-right:2px solid #596d5c;border-bottom:2px solid #596d5c;transform:translateY(-70%) rotate(45deg);transition:transform .18s ease}
+.vw-tip.is-open>.vw-tip-heading .vw-tip-arrow{transform:translateY(-25%) rotate(225deg)}
+.vw-tip:not(.is-open)>.vw-tip-body{display:none!important}
+.vw-tip.is-open>.vw-tip-body{display:block!important;visibility:visible!important;height:auto!important;min-height:1px;max-height:none!important;overflow:visible!important;position:static!important;opacity:1!important;clip:auto!important;content-visibility:visible!important;padding:0 14px 14px}
+.vw-tip-heading:focus-visible{outline:3px solid #8aa58d;outline-offset:-3px}
+.vw-tip.is-open{border-color:#c9d5c8;box-shadow:0 4px 16px #343b360b}
+.vw-step-note{color:var(--muted)!important;background:#f4f2ed;border:1px solid #e8e4db;border-radius:10px;padding:10px 12px;line-height:1.65}
+@media(max-width:420px){.vw-tip-heading{min-height:64px;padding:14px 44px 14px 14px;align-items:flex-start}}
