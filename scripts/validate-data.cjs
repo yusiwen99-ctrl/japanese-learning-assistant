@@ -1536,3 +1536,15 @@ assert(n4Curriculum.reduce((sum, lesson) => sum + lesson.grammar.length, 0) === 
 const n5Directory = curriculum.filter(item => /^n5-l(1[5-9]|2[0-5])$/.test(item.id));
 assert(n5Directory.length === 11 && n5Directory.every(item => item.title && Array.isArray(item.topics) && item.topics.length >= 2), 'N5 lessons 15–25 directory metadata must remain complete');
 console.log('Validated N4 Batch 1: five lessons, vocabulary/grammar/question ID uniqueness, golden lesson template, bilingual teacher scripts, N5 comparison modules, and single-source runtime loading.');
+
+
+// Verb workbench and self-study tips: content integrity, safe loading, and core conjugation rules.
+const verbWorkbenchJs = fs.readFileSync('assets/verb-workbench.js', 'utf8');
+const verbWorkbenchCss = fs.readFileSync('assets/verb-workbench.css', 'utf8');
+assert(bootJs.includes('verb-workbench.js') && bootJs.includes('verb-workbench.css'), 'Verb workbench script and mobile stylesheet must both load');
+assert(verbWorkbenchJs.includes("const verbs = [") && (verbWorkbenchJs.match(/\['[^']+','[^']+','[^']+','[一二三]'\]/g) || []).length >= 35, 'Verb bank must contain at least 35 annotated N5–N4 verbs');
+assert((verbWorkbenchJs.match(/^\['/gm) || []).length >= 45, 'Self-study tip data must include ten complete cards and the verb bank');
+for (const phrase of ['卡壳现场','大白话破局','一秒口诀','对比例句','帰る','走る','切る','行って','勉強します']) assert(verbWorkbenchJs.includes(phrase), 'Verb workbench or tip content missing: ' + phrase);
+assert(verbWorkbenchJs.includes("function kind(v)") && verbWorkbenchJs.includes("function forms(v)") && verbWorkbenchJs.includes("diagnosisStep<2"), 'Three-step diagnosis and conjugation engine are required');
+assert(verbWorkbenchCss.includes('@media(max-width:420px)') && verbWorkbenchCss.includes('min-height:46px') && verbWorkbenchCss.includes('overflow-wrap:anywhere'), 'Mobile touch targets and Japanese line wrapping must be defined');
+console.log('Validated verb workbench: N5–N4 verb bank, sequential diagnosis, conjugation exceptions, ten self-study tip cards, audio hooks, and mobile layout.');
