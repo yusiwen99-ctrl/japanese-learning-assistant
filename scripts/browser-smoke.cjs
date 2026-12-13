@@ -1698,8 +1698,8 @@ async function visitPracticeSection(page, name) {
     await mediaPage.waitForFunction(() => document.querySelector('#recordStatus').textContent.startsWith('正在录音'));
     await mediaPage.locator('button', { hasText: '下一句' }).click();
     assert((await mediaPage.locator('#recordStatus').textContent()).includes('请先停止当前录音'), 'Sentence switching was not blocked while recording');
-    await mediaPage.locator('#modeShadow').click();
-    assert((await mediaPage.locator('#recordStatus').textContent()).includes('请先停止录音'), 'Mode switching was not blocked while recording');
+    await mediaPage.locator('#shadowOrderToggle').click();
+    assert((await mediaPage.locator('#recordStatus').textContent()).includes('请先停止录音'), 'Order switching was not blocked while recording');
     await mediaPage.locator('#recordStop').click();
     await mediaPage.waitForFunction(() => document.querySelector('#recordStatus').textContent.includes('录音完成'));
     assert(await mediaPage.locator('#playUserRecording').isEnabled(), 'Completed recording was not made available for playback');
