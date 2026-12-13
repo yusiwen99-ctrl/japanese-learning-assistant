@@ -1315,7 +1315,7 @@ for(const [module,retryFlag] of Object.entries(completionRetryFlags)){
 console.log('Validated atomic practice completion and failed-save rollback.');
 console.log('Validated manual study timer lifecycle and local-midnight session splitting.');
 const recordingUiSyncStart=html.indexOf('function syncShadowRecordingControls()');
-const recordingUiSyncEnd=html.indexOf('function renderShadowing()',recordingUiSyncStart);
+const recordingUiSyncEnd=html.indexOf('function updateShadowSentence()',recordingUiSyncStart);
 assert(recordingUiSyncStart>=0&&recordingUiSyncEnd>recordingUiSyncStart,'Recording controls must have a dedicated state synchronizer');
 const recordingUiSync=html.slice(recordingUiSyncStart,recordingUiSyncEnd);
 assert(recordingUiSync.includes("shadowRecorder&&shadowRecorder.state!=='inactive'"),'Recording UI must derive button state from the actual recorder state');
