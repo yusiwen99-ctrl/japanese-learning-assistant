@@ -1211,13 +1211,13 @@ const sceneOperationEnd=sceneDialogueJs.indexOf('</div>',sceneOperationStart);
 const sceneOperationRow=sceneDialogueJs.slice(sceneOperationStart,sceneOperationEnd);
 assert(sceneOperationStart>=0&&sceneOperationEnd>sceneOperationStart&&sceneOperationRow.split('<button').length-1===2,'Scene operation row must contain exactly the listen and primary recording buttons');
 assert(!sceneDialogueJs.includes('id="sceneStop"')&&!sceneDialogueJs.includes("$('sceneStop')"),'Scene practice must not include a duplicate standalone stop-recording control');
-assert(sceneDialogueJs.includes("$('sceneRecord').onclick=()=>state.recorder?stopRecording():recordCurrent();")&&sceneDialogueJs.includes("$('sceneRecord').textContent='停止录音'")&&sceneDialogueJs.includes("$('sceneRecord').textContent='开始录音'"),'The primary scene recording button must toggle between start and stop states');
+assert(sceneDialogueJs.includes("$('sceneRecord').onclick=()=>state.recorder||state.recordingPending?stopRecording():recordCurrent();")&&sceneDialogueJs.includes("button.textContent='停止录音'")&&sceneDialogueJs.includes("button.textContent='开始录音'"),'The primary scene recording button must toggle immediately between start and stop states, including pending microphone acquisition');
 console.log('Validated single-button scene recording start/stop interaction and absence of duplicate stop control.');
 assert(sceneDialogueJs.includes('function matches(transcript,target)')&&sceneDialogueJs.includes("['は','わ']")&&sceneDialogueJs.includes("['へ','え']")&&sceneDialogueJs.includes("['を','お']"),'Flexible Japanese speech matching and particle homophone tolerance are missing');
 assert(sceneDialogueJs.includes('await praise();if(token!==state.session)return;')&&sceneDialogueJs.includes('speakFlashcardEncouragement(phrase)'),'Pass advancement must wait for Shinnosuke encouragement playback');
 assert(sceneDialogueJs.includes('🎤 跟读通关')&&sceneDialogueJs.includes('course-shadow-pass'),'Core course examples must expose the shared shadowing pass control');
 assert(!sceneDialogueJs.includes('shortReading')&&!sceneDialogueJs.includes('worldShort'),'Batch 3 must not add shadowing controls to World Short Reading');
-assert(bootJs.includes('scene-dialogues.js?v=20261213-batch3-v1'),'The Batch 3 module must load after the main application script');
+assert(bootJs.includes('scene-dialogues.js?v=20261213-batch3-ios-response-v2'),'The Batch 3 module must load after the main application script with the current cache version');
 
 const mockBank=extractArrayLiteral(html,'MOCK_EXAM_QUESTIONS');
 assert(mockBank.length===50,'Mock exam bank must contain exactly 50 questions');
