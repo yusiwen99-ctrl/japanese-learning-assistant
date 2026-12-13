@@ -1120,3 +1120,18 @@ ruby rt{font-size:12px;line-height:1.2}
 .n4-question-options label{display:flex;align-items:center;gap:10px;box-sizing:border-box;width:100%;min-height:48px;margin:0;padding:11px 13px;border:1px solid var(--line,#e4e0d7);border-radius:12px;background:var(--color-surface,#fffefb);line-height:1.5;cursor:pointer;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent;}
 .n4-question-options label:has(input:checked){border-color:var(--color-brand-strong,#596d5c);background:var(--color-brand-soft,#e8ede6);}
 .n4-question-options input[type=radio]{flex:0 0 auto;width:18px;height:18px;margin:0;accent-color:var(--color-brand-strong,#596d5c);}
+
+/* N4 scene dialogue: one complete bilingual turn per independent card. */
+.n4-dialogue-group{margin:12px 0 18px;}
+.n4-dialogue-group>h4{margin:12px 2px;font-size:15px;line-height:1.5;color:var(--color-ink,#3d463f);}
+.n4-dialogue-turn{margin:9px 0;padding:14px;}
+.n4-dialogue-turn .n4-dialogue-row{display:flex;align-items:flex-start;gap:10px;}
+.n4-dialogue-content{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;}
+.n4-dialogue-content>b{display:block;font-family:var(--font-japanese);font-size:18px;line-height:1.7;white-space:normal;}
+.n4-dialogue-role{display:inline-flex;align-items:center;justify-content:center;min-width:24px;margin:0 0 7px;padding:2px 8px;border-radius:999px;background:var(--color-surface-soft,#f1f1eb);color:var(--color-muted,#62675f);font-size:12px;font-weight:700;}
+.n4-dialogue-turn .kana{margin:7px 0 3px;line-height:1.65;overflow-wrap:anywhere;}
+.n4-dialogue-turn .sub{margin:4px 0 0;line-height:1.65;overflow-wrap:anywhere;}
+.n4-dialogue-turn .n4-dialogue-row>button{flex:0 0 auto;min-width:56px;min-height:42px;white-space:nowrap;}
+.n4-dialogue-turn>.course-shadow-pass{width:100%;min-height:44px;margin-top:10px;}
+.n4-dialogue-turn>.course-shadow-status{margin:7px 2px 0;line-height:1.5;}
+@media(max-width:420px){.n4-dialogue-turn{padding:12px;}.n4-dialogue-content>b{font-size:17px;}.n4-dialogue-turn .n4-dialogue-row>button{padding:8px 10px;}}

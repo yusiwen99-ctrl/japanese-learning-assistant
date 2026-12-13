@@ -502,6 +502,20 @@ async function visitPracticeSection(page, name) {
     });
     assert(n4UiChecks.heading.startsWith('1. 理解核心表达') && n4UiChecks.optionLayout === 'grid' && n4UiChecks.optionRows && n4UiChecks.optionTargets && n4UiChecks.inlinePassButtons >= 6 && !n4UiChecks.bottomPanel,
       'N4 mobile quiz layout, Arabic subsection numbering, and in-card shadowing mismatch: ' + JSON.stringify(n4UiChecks));
+    const n4DialogueChecks = await page.evaluate(() => {
+      const turns = [...document.querySelectorAll('#modalContent .n4-dialogue-turn')];
+      return {
+        count: turns.length,
+        everyTurnHasJapanese: turns.every(card => !!card.querySelector('.n4-dialogue-content > b')?.textContent.trim()),
+        everyTurnHasKana: turns.every(card => !!card.querySelector('.n4-dialogue-content .kana')?.textContent.trim()),
+        everyTurnHasChinese: turns.every(card => !!card.querySelector('.n4-dialogue-content .sub')?.textContent.trim()),
+        everyTurnHasRead: turns.every(card => !!card.querySelector('.n4-dialogue-row > button[onclick^="speak("]')),
+        everyTurnHasShadow: turns.every(card => !!card.querySelector('.course-shadow-pass')),
+        roles: turns.map(card => card.querySelector('.n4-dialogue-role')?.textContent || '')
+      };
+    });
+    assert(n4DialogueChecks.count === 10 && n4DialogueChecks.everyTurnHasJapanese && n4DialogueChecks.everyTurnHasKana && n4DialogueChecks.everyTurnHasChinese && n4DialogueChecks.everyTurnHasRead && n4DialogueChecks.everyTurnHasShadow && n4DialogueChecks.roles.join('') === 'ABABABABAB',
+      'N4 dialogue must render each A/B turn as a complete bilingual card with independent read and shadow controls: ' + JSON.stringify(n4DialogueChecks));
     const firstN4Question = page.locator('#modalContent .n4-question').first();
     await firstN4Question.locator('input[type="radio"]').nth(0).check();
     await firstN4Question.locator('button').click();
