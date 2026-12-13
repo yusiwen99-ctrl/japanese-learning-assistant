@@ -1209,7 +1209,7 @@ assert(sceneDialogueJs.includes('shadowModeShort')&&sceneDialogueJs.includes('sh
 const sceneOperationStart=sceneDialogueJs.indexOf('<div class="scene-actions">');
 const sceneOperationEnd=sceneDialogueJs.indexOf('</div>',sceneOperationStart);
 const sceneOperationRow=sceneDialogueJs.slice(sceneOperationStart,sceneOperationEnd);
-assert(sceneOperationStart>=0&&sceneOperationEnd>sceneOperationStart&&[...sceneOperationRow.matchAll(/<button\\b/g)].length===2,'Scene operation row must contain exactly the listen and primary recording buttons');
+assert(sceneOperationStart>=0&&sceneOperationEnd>sceneOperationStart&&sceneOperationRow.split('<button').length-1===2,'Scene operation row must contain exactly the listen and primary recording buttons');
 assert(!sceneDialogueJs.includes('id="sceneStop"')&&!sceneDialogueJs.includes("$('sceneStop')"),'Scene practice must not include a duplicate standalone stop-recording control');
 assert(sceneDialogueJs.includes("$('sceneRecord').onclick=()=>state.recorder?stopRecording():recordCurrent();")&&sceneDialogueJs.includes("$('sceneRecord').textContent='停止录音'")&&sceneDialogueJs.includes("$('sceneRecord').textContent='开始录音'"),'The primary scene recording button must toggle between start and stop states');
 console.log('Validated single-button scene recording start/stop interaction and absence of duplicate stop control.');
