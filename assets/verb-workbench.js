@@ -29,7 +29,7 @@ function forms(v){
   if(w.endsWith('来る'))return {stem:w.slice(0,-2),masu:k.slice(0,-2)+'きます',nai:k.slice(0,-2)+'こない',ta:k.slice(0,-2)+'きた',te:k.slice(0,-2)+'きて',note:'带「来る」的组合沿用特殊变化。'};
   return {stem:w.slice(0,-2)+'し',masu:w.slice(0,-2)+'します',nai:w.slice(0,-2)+'しない',ta:w.slice(0,-2)+'した',te:w.slice(0,-2)+'して',note:'する以及勉強する等组合，统一把する换成します／しない／した／して。'};
  }
- if(t==='二'){let s=w.slice(0,-1);return {stem:s,masu:s+'ます',nai:s+'ない',ta:s+'た',te:s+'て',note:'把最后的「る」拿掉，再接上需要的尾巴。'};}
+ if(t==='一段'){let s=w.slice(0,-1);return {stem:s,masu:s+'ます',nai:s+'ない',ta:s+'た',te:s+'て',note:'把最后的「る」拿掉，再接上需要的尾巴。'};}
  let last=[...k].pop(),s=w.slice(0,-1),row={う:['い','わ'],く:['き','か'],ぐ:['ぎ','が'],す:['し','さ'],つ:['ち','た'],ぬ:['に','な'],ぶ:['び','ば'],む:['み','ま'],る:['り','ら']}[last];
  let te,ta,note='按最后一个假名换队：うつる→って/った；むぶぬ→んで/んだ；く→いて/いた；ぐ→いで/いだ；す→して/した。';
  if(w==='行く'){te=s+'って';ta=s+'った';note='「行く」是小例外：て/た不是「いて/いた」，而是「って/った」。';}
@@ -70,7 +70,7 @@ function renderVerb(){
  const isSpecial=t==='カ変'||t==='サ変',endsRu=v.word.endsWith('る'),canStep2=diagnosisStep>=1&&!isSpecial,canStep3=diagnosisStep>=2&&endsRu&&!isSpecial;
  const wordChars=[...v.word],wordBeforeRu=endsRu?wordChars[wordChars.length-2]:'',kanaStem=endsRu?v.kana.slice(0,-1):v.kana,wordUsesKana=/[ぁ-んァ-ン]/.test(wordBeforeRu),wordPrefix=wordUsesKana?v.word.slice(0,-2):v.word.slice(0,-1),wordHighlight=wordUsesKana?wordBeforeRu:v.word.slice(0,-1),kanaHighlight=wordUsesKana?kanaStem.slice(-1):kanaStem;
  const thirdStep=endsRu&&!isSpecial?'<p>第 3 步：看「る」前面那个音！</p><div class="vw-highlight"><span class="vw-highlight-word">'+wordPrefix+'<b>'+wordHighlight+'</b><i>る</i></span><span class="vw-highlight-kana">'+(wordUsesKana?kanaStem.slice(0,-1):'')+'<b>'+kanaHighlight+'</b><i>る</i></span></div><small>红色标出「る」前面的部分：例如「帰る」看「帰／かえ」，「食べる」看「べ」。</small><div class="vw-actions">'+stepButton('ie','i 段 / e 段',3,canStep3)+stepButton('auo','a 段 / u 段 / o 段',3,canStep3)+'</div>'+(!canStep3?'<p class="vw-step-lock">🔒 请先正确完成第 1、2 步，再判断「る」前面的音。</p>':''):'<p class="vw-step-lock vw-step-note">当前动词不涉及「る」前假名判断，无需执行第 3 步</p>';
- $('vw-verb-list').innerHTML=verbs.filter(x=>filter==='全部'||kind(x)===filter[0]).map(x=>'<button class="vw-pick '+(x.word===v.word?'active':'')+'" data-pick="'+verbs.indexOf(x)+'"><b>'+x.word+'</b><small>'+x.kana+' · '+x.meaning+'</small></button>').join('');
+ $('vw-verb-list').innerHTML=verbs.filter(x=>filter==='全部'||(filterKind(filter)==='特殊'?(kind(x)==='カ変'||kind(x)==='サ変'):kind(x)===filterKind(filter))).map(x=>'<button class="vw-pick '+(x.word===v.word?'active':'')+'" data-pick="'+verbs.indexOf(x)+'"><b>'+x.word+'</b><small>'+x.kana+' · '+x.meaning+'</small></button>').join('');
  $('vw-target').innerHTML='<div class="vw-target-main"><span class="vw-level">'+(t==='五段'?'一类・规矩型':t==='一段'?'二类・好拆型':t==='カ変'?'カ変':'サ変')+'</span><strong>'+v.word+'</strong><span>'+v.kana+'　｜　'+v.meaning+'</span><button class="secondary" data-say="'+v.word+'">朗读这个词</button></div>'+
  '<div class="vw-diagnosis"><h3>三步拆开看</h3>'+
  '<p>第 1 步：是不是特殊双雄？</p><div class="vw-actions">'+stepButton('special-yes','是，する／来る',1,true)+stepButton('special-no','不是',1,true)+'</div>'+
@@ -142,7 +142,7 @@ document.addEventListener('click',e=>{
  x=e.target.closest('[data-answer]');if(x){answer(x.dataset.answer);return;}
  x=e.target.closest('[data-form]');if(x){form=x.dataset.form;renderVerb();return;}
  x=e.target.closest('[data-say]');if(x){say(x.dataset.say,x);return;}
- if(e.target.closest('#vw-random')){let pool=verbs.map((v,i)=>i).filter(i=>filter==='全部'||kind(verbs[i])===filter[0]);current=pool[Math.floor(Math.random()*pool.length)];diagnosisStep=0;renderVerb();return;}
+ if(e.target.closest('#vw-random')){let pool=verbs.map((v,i)=>i).filter(i=>filter==='全部'||(filterKind(filter)==='特殊'?(kind(verbs[i])==='カ変'||kind(verbs[i])==='サ変'):kind(verbs[i])===filterKind(filter)));current=pool[Math.floor(Math.random()*pool.length)];diagnosisStep=0;renderVerb();return;}
  x=e.target.closest('.vw-tip-heading');if(x){const card=x.closest('.vw-tip'),opened=!card.classList.contains('is-open');card.classList.toggle('is-open',opened);card.querySelector('.vw-tip-body').style.display=opened?'block':'none';x.setAttribute('aria-expanded',String(opened));return;}
  x=e.target.closest('[data-tip-filter]');if(x){document.querySelectorAll('[data-tip-filter]').forEach(b=>b.classList.toggle('active',b===x));document.querySelectorAll('.vw-tip').forEach((d,i)=>{const show=x.dataset.tipFilter==='全部'||String(i+1)===x.dataset.tipFilter;d.classList.toggle('hide',!show);if(show&&x.dataset.tipFilter!=='全部'){d.classList.add('is-open');d.querySelector('.vw-tip-body').style.display='block';d.querySelector('.vw-tip-heading').setAttribute('aria-expanded','true');}});}
 });
