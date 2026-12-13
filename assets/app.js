@@ -863,13 +863,18 @@ function playFlashcardPassTone(){
   playBellNote(1046.5,start+0.09);
  }catch(error){}
 }
-function chooseFlashcardJapaneseVoice(){
+let flashcardJapaneseVoiceCache=null,flashcardJapaneseVoiceCacheChecked=false;
+function refreshFlashcardJapaneseVoiceCache(){
  if(!('speechSynthesis' in window))return null;
  const voices=window.speechSynthesis.getVoices()||[];
+ flashcardJapaneseVoiceCacheChecked=true;
  const japanese=voices.filter(voice=>/^ja[-_]/i.test(voice.lang||''));
  const preferred=japanese.find(voice=>/kyoko|o-ren|oren|google.*日本語|japanese.*female|female/i.test(voice.name||''));
- return preferred||japanese[0]||null;
+ flashcardJapaneseVoiceCache=preferred||japanese[0]||null;
+ return flashcardJapaneseVoiceCache;
 }
+if('speechSynthesis' in window&&typeof window.speechSynthesis.addEventListener==='function')window.speechSynthesis.addEventListener('voiceschanged',()=>{flashcardJapaneseVoiceCacheChecked=false;refreshFlashcardJapaneseVoiceCache();});
+function chooseFlashcardJapaneseVoice(){if(!flashcardJapaneseVoiceCacheChecked)refreshFlashcardJapaneseVoiceCache();return flashcardJapaneseVoiceCache;}
 function chooseFlashcardEncouragementPhrase(){
  const phrases=['おぉー！すごいゾ！','さすがだゾー！','バッチリだゾ！','ほほーい！完璧だゾ！','やるじゃんー！','その調子だゾ！'];
  let phrase=phrases[Math.floor(Math.random()*phrases.length)];
@@ -1213,7 +1218,7 @@ const SHADOW_LINES=[
 {jp:"病院へ行きたいです。",kana:"びょういんへいきたいです。",group:"求助与确认",zh:"我想去医院。"},
 {jp:"ゆっくりお願いします。",kana:"ゆっくりおねがいします。",group:"求助与确认",zh:"请慢一点。"}
 ];
-let shadowIndex=0,shadowGroupIndex=0,shadowMode='sentence',shadowOrderMode='sequential',shadowOrder=[],shadowRecorder=null,shadowChunks=[],shadowBlob=null,shadowUrl=null,shadowStream=null,shadowRecognition=null,shadowSessionToken=0,shadowPlayback=null,shadowSpeechPassed=false,shadowLastEncouragement='';
+let shadowIndex=0,shadowGroupIndex=0,shadowMode='sentence',shadowOrderMode='sequential',shadowOrder=[],shadowRecorder=null,shadowChunks=[],shadowBlob=null,shadowUrl=null,shadowStream=null,shadowRecognition=null,shadowSessionToken=0,shadowPlayback=null,shadowSpeechPassed=false,shadowLastEncouragement='',shadowStopPending=false;
 function syncShadowRecordingControls(){
  const recording=Boolean(shadowRecorder&&shadowRecorder.state!=='inactive');
  $('recordStart').disabled=recording;
@@ -1248,7 +1253,7 @@ async function startShadowRecording(){
  const bubble=$('shadowEncouragementBubble');if(bubble)bubble.hidden=true;
  const sessionToken=++shadowSessionToken;
  if(!window.isSecureContext){$('recordStatus').textContent='录音需要安全连接。请通过 https:// 打开网站，不要使用本地文件地址。';return;}if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){$('recordStatus').textContent='当前浏览器不支持网页录音。请更新 Safari 或 Chrome，并确认使用 HTTPS。';return;}
- $('recordStart').disabled=true;
+ $('recordStart').disabled=true;$('recordStop').disabled=true;$('recordStatus').textContent='正在申请麦克风…';shadowStopPending=false;
  let acquiredStream=null,createdRecorder=null;
  try{
   acquiredStream=await navigator.mediaDevices.getUserMedia({audio:true});
@@ -1272,6 +1277,7 @@ async function startShadowRecording(){
    recordingStream.getTracks().forEach(t=>t.stop());
    if(shadowStream===recordingStream)shadowStream=null;
    if(shadowRecorder===recorder)shadowRecorder=null;
+   shadowStopPending=false;
    if(sessionToken!==shadowSessionToken||activePage!=='shadowing')return;
    if(recordingFailed){$('recordStart').disabled=false;$('recordStop').disabled=true;$('recordStatus').textContent='录音过程中发生错误，本次录音未保存。请检查麦克风权限或浏览器状态后重试。';return;}
    const recordedMime=recorder.mimeType||(recordingChunks.find(chunk=>chunk.type)?.type)||options.mimeType||'';
@@ -1290,7 +1296,18 @@ async function startShadowRecording(){
   if(sessionToken===shadowSessionToken&&activePage==='shadowing'){$('recordStart').disabled=false;$('recordStop').disabled=true;const reasons={NotAllowedError:'麦克风权限被拒绝。请在 iPhone 设置中允许当前浏览器使用麦克风，并检查网站权限。',PermissionDeniedError:'麦克风权限被拒绝。请在浏览器的网站设置中允许麦克风。',NotFoundError:'没有检测到可用麦克风，请检查设备输入设备。',NotReadableError:'麦克风可能正被其他应用占用，请关闭其他录音或通话应用后重试。',SecurityError:'浏览器安全策略阻止了麦克风访问，请使用 HTTPS 并检查网站权限。',OverconstrainedError:'当前设备无法满足录音设置，请检查麦克风设备后重试。',AbortError:'麦克风启动被中断，请重新点击开始录音。'};$('recordStatus').textContent='无法启用麦克风：'+(reasons[e.name]||e.message||'请检查设备、麦克风权限和浏览器设置。');}
  }
 }
-function stopShadowRecording(){if(!shadowRecorder||shadowRecorder.state==='inactive')return;$('recordStart').disabled=true;$('recordStop').disabled=true;if(shadowRecognition){try{shadowRecognition.stop();}catch(e){}}try{shadowRecorder.stop();}catch(e){if(shadowStream){shadowStream.getTracks().forEach(t=>t.stop());shadowStream=null;}shadowRecorder=null;shadowChunks=[];$('recordStart').disabled=false;$('recordStop').disabled=true;$('recordStatus').textContent='录音未能正常结束，麦克风已释放。请重新尝试。';}}
+function stopShadowRecording(){
+ if(shadowStopPending||!shadowRecorder||shadowRecorder.state==='inactive')return;
+ shadowStopPending=true;
+ const recorder=shadowRecorder,recognition=shadowRecognition,stream=shadowStream;
+ $('recordStart').disabled=true;$('recordStop').disabled=true;$('recordStatus').textContent='正在结束录音…';
+ shadowRecognition=null;
+ window.setTimeout(()=>{
+  if(recognition){try{recognition.stop();}catch(e){}}
+  try{if(recorder.state!=='inactive')recorder.stop();}
+  catch(e){if(stream)stream.getTracks().forEach(t=>t.stop());if(shadowStream===stream)shadowStream=null;if(shadowRecorder===recorder)shadowRecorder=null;shadowChunks=[];shadowStopPending=false;$('recordStart').disabled=false;$('recordStop').disabled=true;$('recordStatus').textContent='录音未能正常结束，麦克风已释放。请重新尝试。';}
+ },0);
+}
 function stopShadowPlayback(){if(shadowPlayback){shadowPlayback.pause();shadowPlayback.currentTime=0;shadowPlayback=null;}}
 function playShadowRecording(){if(!shadowUrl){$('recordStatus').textContent='请先完成一次录音。';return;}stopShadowPlayback();const audio=new Audio(shadowUrl);shadowPlayback=audio;audio.onended=()=>{if(shadowPlayback===audio)shadowPlayback=null;};audio.onerror=()=>{$('recordStatus').textContent='录音无法播放，请重试或检查浏览器音频权限。';if(shadowPlayback===audio)shadowPlayback=null;};audio.play().catch(()=>{$('recordStatus').textContent='录音无法播放，请重试或检查浏览器音频权限。';if(shadowPlayback===audio)shadowPlayback=null;});}
 
