@@ -91,13 +91,13 @@ function answer(key){
  let ok=false,msg='';
  if(step===1){
   diagnosisStep=0;delete diagnosisAnswers[2];delete diagnosisAnswers[3];delete diagnosisResults[2];delete diagnosisResults[3];
-  ok=(t==='三')===(key==='special-yes');
+  ok=((t==='カ変'||t==='サ変'))===(key==='special-yes');
   if(ok){diagnosisStep=1;diagnosisAnswers={1:key};diagnosisResults={1:true};}
   else{diagnosisAnswers[1]=key;diagnosisResults[1]=false;msg=(t==='カ変'||t==='サ変')?'这是する／来る特殊动词，请选择「是」。':'它不是する／来る，请选择「不是」。';}
-  if(ok)msg=t==='三'?'答对了！这是特殊双雄，直接归三类。':'答对！不是特殊双雄，继续看尾巴。';
+  if(ok)msg=(t==='カ変'||t==='サ変')?'答对了！这是「'+t+'」动词，直接归三类。':'答对！不是特殊动词，继续看尾巴。';
  }else if(step===2){
   diagnosisStep=1;delete diagnosisAnswers[3];delete diagnosisResults[3];
-  ok=(v.word.endsWith('る'))===(key==='ru-yes')&&t!=='三';
+  ok=(v.word.endsWith('る'))===(key==='ru-yes')&&t!=='カ変'&&t!=='サ変';
   diagnosisAnswers[2]=key;diagnosisResults[2]=ok;
   if(ok){diagnosisStep=key==='ru-yes'?2:3;diagnosisAnswers[3]=undefined;diagnosisResults[3]=undefined;}
   msg=ok?(key==='ru-yes'?'对，最后是る，再看前面那个音。':'答对！不是る结尾，直接锁定一类。'):'再看词尾：最后一个假名是不是「る」？';
@@ -146,6 +146,6 @@ document.addEventListener('click',e=>{
  x=e.target.closest('.vw-tip-heading');if(x){const card=x.closest('.vw-tip'),opened=!card.classList.contains('is-open');card.classList.toggle('is-open',opened);card.querySelector('.vw-tip-body').style.display=opened?'block':'none';x.setAttribute('aria-expanded',String(opened));return;}
  x=e.target.closest('[data-tip-filter]');if(x){document.querySelectorAll('[data-tip-filter]').forEach(b=>b.classList.toggle('active',b===x));document.querySelectorAll('.vw-tip').forEach((d,i)=>{const show=x.dataset.tipFilter==='全部'||String(i+1)===x.dataset.tipFilter;d.classList.toggle('hide',!show);if(show&&x.dataset.tipFilter!=='全部'){d.classList.add('is-open');d.querySelector('.vw-tip-body').style.display='block';d.querySelector('.vw-tip-heading').setAttribute('aria-expanded','true');}});}
 });
-document.addEventListener('change',e=>{if(e.target.id==='vw-filter'){filter=e.target.value;let pool=verbs.map((v,i)=>i).filter(i=>filter==='全部'||kind(verbs[i])===filter[0]);if(!pool.includes(current)){current=pool[0];diagnosisStep=0;}renderVerb();}});
+document.addEventListener('change',e=>{if(e.target.id==='vw-filter'){filter=e.target.value;let pool=verbs.map((v,i)=>i).filter(i=>filter==='全部'||(filterKind(filter)==='特殊'?(kind(verbs[i])==='カ変'||kind(verbs[i])==='サ変'):kind(verbs[i])===filterKind(filter)));if(!pool.includes(current)){current=pool[0];diagnosisStep=0;}renderVerb();}});
 mount();window.KotonohaVerbWorkbench={verbs,tips,kind,forms};
 })();
