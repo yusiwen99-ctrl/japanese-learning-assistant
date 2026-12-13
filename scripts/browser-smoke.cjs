@@ -167,6 +167,8 @@ async function visitPracticeSection(page, name) {
     await page.locator('#vw-target [data-answer="ru-no"]').click();
     assert(await page.locator('#vw-target [data-answer="ie"]').isDisabled() && (await page.locator('#vw-target').innerText()).includes('无需看第 3 步'), 'Non-る verbs must lock and explain the skipped third step');
     await page.locator('#vw-verb-list .vw-pick').filter({hasText:'食べる'}).click();
+    await page.locator('#vw-target [data-answer="special-yes"]').click();
+    assert((await page.locator('#vw-target [data-answer="special-yes"]').getAttribute('class')).includes('is-wrong'), 'Wrong diagnosis choice must receive visible coral error feedback');
     await page.locator('#vw-target [data-answer="special-no"]').click();
     assert((await page.locator('#vw-target [data-answer="special-no"]').getAttribute('class')).includes('is-correct'), 'Correct diagnosis choice must receive visible green selection feedback');
     await page.locator('#vw-target [data-answer="ru-yes"]').click();
