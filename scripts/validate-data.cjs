@@ -200,7 +200,10 @@ function expectedForms(word) {
   const naiRow = { 'う': 'わ', 'く': 'か', 'ぐ': 'が', 'す': 'さ', 'つ': 'た', 'ぬ': 'な', 'ぶ': 'ば', 'む': 'ま', 'る': 'ら' };
   const teEnding = { 'う': 'って', 'つ': 'って', 'る': 'って', 'む': 'んで', 'ぶ': 'んで', 'ぬ': 'んで', 'く': 'いて', 'ぐ': 'いで', 'す': 'して' };
   const taEnding = { 'う': 'った', 'つ': 'った', 'る': 'った', 'む': 'んだ', 'ぶ': 'んだ', 'ぬ': 'んだ', 'く': 'いた', 'ぐ': 'いだ', 'す': 'した' };
-  if (dictionary === '行く') return { masu: '行きます', nai: '行かない', te: '行って', ta: '行った' };
+  if (dictionary === '行く' || dictionary.endsWith('行く')) {
+    const prefix = dictionary.slice(0, -2);
+    return { masu: prefix + '行きます', nai: prefix + '行かない', te: prefix + '行って', ta: prefix + '行った' };
+  }
   assert(masuRow[ending] && naiRow[ending] && teEnding[ending] && taEnding[ending], 'Unsupported verb ending for ' + word.id + ': ' + dictionary);
   return {
     masu: stem + masuRow[ending] + 'ます',
