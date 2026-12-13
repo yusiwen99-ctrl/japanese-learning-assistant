@@ -1219,7 +1219,8 @@ assert(sceneDialogueJs.includes('🎤 跟读通关')&&sceneDialogueJs.includes('
 assert(!sceneDialogueJs.includes('shortReading')&&!sceneDialogueJs.includes('worldShort'),'Batch 3 must not add shadowing controls to World Short Reading');
 assert(appJs.includes('flashcardJapaneseVoiceCache')&&appJs.includes("addEventListener('voiceschanged'")&&appJs.includes("button.textContent='停止播放'"),'Japanese TTS voice selection must be cached and short-sentence playback must expose an immediate stop state');
 assert(sceneDialogueJs.includes('state.recordingPending')&&sceneDialogueJs.includes('state.playbackResolve')&&sceneDialogueJs.includes("document.addEventListener('visibilitychange'")&&sceneDialogueJs.includes("window.addEventListener('pagehide'"),'Scene dialogue controls must update optimistically and release microphone capture on background/pagehide');
-assert(bootJs.includes('scene-dialogues.js?v=20261213-batch3-ios-response-v3'),'The Batch 3 module must load after the main application script with the current cache version');
+assert(sceneDialogueJs.includes('let stopRequested=false,tracksReleased=false')&&sceneDialogueJs.includes('if(stream&&!stopRequested&&!tracksReleased)'),'Scene recorder cleanup must release each microphone track exactly once after stop or fallback');
+assert(bootJs.includes('scene-dialogues.js?v=20261213-batch3-ios-response-v4'),'The Batch 3 module must load after the main application script with the current cache version');
 
 const mockBank=extractArrayLiteral(html,'MOCK_EXAM_QUESTIONS');
 assert(mockBank.length===50,'Mock exam bank must contain exactly 50 questions');
