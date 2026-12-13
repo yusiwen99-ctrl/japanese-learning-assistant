@@ -18,6 +18,7 @@ const audioJs = fs.readFileSync('assets/audio.js', 'utf8');
 const bootJs = fs.readFileSync('assets/boot.js', 'utf8');
 const kanaJs = fs.readFileSync('assets/kana.js', 'utf8');
 const readingJs = fs.readFileSync('assets/short-reading.js', 'utf8');
+const sceneDialogueJs = fs.readFileSync('assets/scene-dialogues.js', 'utf8');
 const grammarDictionaryJs = fs.readFileSync('assets/grammar-dictionary.js', 'utf8');
 const readingCss = fs.readFileSync('assets/short-reading.css', 'utf8');
 const chapter1Data = JSON.parse(fs.readFileSync('data/chapter1_prep.json', 'utf8'));
@@ -31,7 +32,7 @@ const progressJs = fs.readFileSync('assets/progress.js', 'utf8');
 const timerJs = fs.readFileSync('assets/timer.js', 'utf8');
 const appCss = fs.readFileSync('assets/app.css', 'utf8');
 const illustrationJs = fs.readFileSync('assets/vocab-illustrations.js', 'utf8');
-const html = markup + '\n' + storageJs + '\n' + backupJs + '\n' + progressJs + '\n' + timerJs + '\n' + audioJs + '\n' + bootJs + '\n' + appJs + '\n' + readingJs + '\n' + appCss + '\n' + readingCss;
+const html = markup + '\n' + storageJs + '\n' + backupJs + '\n' + progressJs + '\n' + timerJs + '\n' + audioJs + '\n' + bootJs + '\n' + appJs + '\n' + readingJs + '\n' + sceneDialogueJs + '\n' + appCss + '\n' + readingCss;
 
 const navStart = markup.indexOf('<nav class="tabs"');
 const navEnd = markup.indexOf('</nav>', navStart);
@@ -1189,6 +1190,27 @@ assert(shadowBank.length===50,'Shadowing practice must contain exactly 50 lines'
 assert(shadowBank.every(q=>[q.jp,q.kana,q.zh,q.group].every(x=>typeof x==='string'&&x.trim())),'Every shadowing line must include Japanese, kana, Chinese, and group metadata');
 const shadowGroups=shadowBank.reduce((out,q)=>(out[q.group]=(out[q.group]||0)+1,out),{});
 assert(['基础问候','日常交流','购物与点餐','问路与交通','求助与确认'].every(group=>shadowGroups[group]===10)&&Object.keys(shadowGroups).length===5,'Shadowing practice must contain five fixed groups of ten sentences');
+
+const sceneDataStart=sceneDialogueJs.indexOf('const SCENES=['),sceneDataEnd=sceneDialogueJs.indexOf('];\nconst state=',sceneDataStart);
+assert(sceneDataStart>=0&&sceneDataEnd>sceneDataStart,'Batch 3 scene dialogue data block is missing');
+const sceneData=sceneDialogueJs.slice(sceneDataStart,sceneDataEnd);
+const sceneBlocks=sceneData.split(/\n\{id:'/).slice(1);
+assert(sceneBlocks.length===6,'Batch 3 must include exactly six daily-life scenarios');
+const expectedScenes=['pharmacy','airport','restaurant','subway','suica','bank'];
+assert(expectedScenes.every(id=>sceneData.includes("id:'"+id+"'")),'Batch 3 scenario coverage is incomplete');
+for(const block of sceneBlocks){
+ const staff=(block.match(/role:'staff'/g)||[]).length,user=(block.match(/role:'user'/g)||[]).length;
+ assert(staff===4&&user===4,'Each scene must contain four complete alternating staff/customer rounds');
+ assert((block.match(/kana:/g)||[]).length===8&&(block.match(/zh:/g)||[]).length===8&&(block.match(/keywords:/g)||[]).length===8,'Every scene dialogue line must include kana, Chinese meaning, and matching keywords');
+ assert(block.indexOf("role:'staff'")<block.indexOf("role:'user'"),'Every scene must begin with the staff member');
+}
+assert(sceneDialogueJs.includes("id:'shadowModeShort'")&&sceneDialogueJs.includes("id:'shadowModeScene'")&&sceneDialogueJs.includes('生存短句（50句）')&&sceneDialogueJs.includes('情景对话（6大场景）'),'The in-module two-mode switch is missing');
+assert(sceneDialogueJs.includes('function matches(transcript,target)')&&sceneDialogueJs.includes("['は','わ']")&&sceneDialogueJs.includes("['へ','え']")&&sceneDialogueJs.includes("['を','お']"),'Flexible Japanese speech matching and particle homophone tolerance are missing');
+assert(sceneDialogueJs.includes('await praise();if(token!==state.session)return;')&&sceneDialogueJs.includes('speakFlashcardEncouragement(phrase)'),'Pass advancement must wait for Shinnosuke encouragement playback');
+assert(sceneDialogueJs.includes('🎤 跟读通关')&&sceneDialogueJs.includes('course-shadow-pass'),'Core course examples must expose the shared shadowing pass control');
+assert(!sceneDialogueJs.includes('shortReading')&&!sceneDialogueJs.includes('worldShort'),'Batch 3 must not add shadowing controls to World Short Reading');
+assert(bootJs.includes('scene-dialogues.js?v=20261213-batch3-v1'),'The Batch 3 module must load after the main application script');
+
 const mockBank=extractArrayLiteral(html,'MOCK_EXAM_QUESTIONS');
 assert(mockBank.length===50,'Mock exam bank must contain exactly 50 questions');
 assert(mockBank.every(q=>[q.jp,q.kana,q.zh,q.why,q.distractors].every(x=>typeof x==='string'&&x.trim())),'Every mock exam question must include full answer sentence, kana, translation, detailed explanation, and distractor analysis');
