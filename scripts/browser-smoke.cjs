@@ -140,19 +140,6 @@ async function visitPracticeSection(page, name) {
   try {
     await page.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
     await page.locator('#home').waitFor({ state: 'visible' });
-    // N4 Batch 1: verify all five data-driven lessons render and the four-choice feedback works.
-    await page.locator('.tabs button[data-page="courses"]').click();
-    await page.locator('#n4LevelTrigger').click();
-    await page.locator('#n4LessonList [data-lesson-id="n4-l01"]').click();
-    await page.locator('.n4-lesson-detail').waitFor({ state: 'visible' });
-    const n4Ui = await page.evaluate(() => ({ title: document.querySelector('.n4-lesson-detail h2')?.textContent || '', questionCount: document.querySelectorAll('.n4-question').length, comparisonCount: document.querySelectorAll('.n4-grammar-card .notice').length }));
-    assert(n4Ui.title.includes('N4 第1课') && n4Ui.questionCount === 9 && n4Ui.comparisonCount === 3, 'N4 lesson detail, questions, or N5 comparisons failed to render: ' + JSON.stringify(n4Ui));
-    const firstN4Question = page.locator('.n4-question').first();
-    await firstN4Question.locator('input[type="radio"]').nth(0).check();
-    await firstN4Question.locator('button').click();
-    await firstN4Question.locator('.n4-question-feedback:not([hidden])').waitFor({ state: 'visible' });
-    assert(await firstN4Question.locator('input[type="radio"]:disabled').count() === 4, 'N4 quiz answer submission must lock the answered options');
-    await page.evaluate(() => { if (typeof hideModal === 'function') hideModal(); });
     await page.locator('.tabs button[data-page="home"]').click();
     await page.waitForFunction(() => Array.from(document.styleSheets).some(sheet => sheet.href && sheet.href.includes('/assets/app.css')));
     const stylesheetHealth = await page.evaluate(() => ({
@@ -482,28 +469,45 @@ async function visitPracticeSection(page, name) {
     assert(await page.locator('#n5LessonList').isVisible(), 'N5 section should be expanded by default');
     await page.locator('#n4LevelTrigger').click();
     await page.locator('#n4LessonList').waitFor({ state: 'visible' });
-    assert(await page.locator('#n4LessonList .lesson').count() === 2, 'N4 must expose exactly the two published curriculum lessons');
+    assert(await page.locator('#n4LessonList .lesson').count() === 5, 'N4 must expose all five batch 1 curriculum lessons');
     await page.locator('#n4LessonList [data-lesson-id="n4-l01"]').click();
     await page.locator('#modal').waitFor({ state: 'visible' });
     const n4FirstLesson = await page.locator('#modalContent').innerText();
     const n4VocabularyCount = await page.locator('#modalContent .word').count();
     const n4RenderChecks = {
-      title: n4FirstLesson.includes('N4 第1课：说明原因与解释情况'),
-      example: n4FirstLesson.includes('今日は少し具合が悪いんです。'),
+      title: n4FirstLesson.includes('N4 第1课：说明情况、询问原因与柔和理由'),
+      example: n4FirstLesson.includes('実は、昨日から熱があるんです。'),
       vocabularyCount: n4VocabularyCount,
-      excerpt: n4FirstLesson.slice(0, 700)
+      grammarCount: await page.locator('#modalContent .n4-grammar-card').count(),
+      questionCount: await page.locator('#modalContent .n4-question').count(),
+      kanaExampleCount: await page.locator('#modalContent .n4-lesson-detail .lesson .kana').count()
     };
-    assert(n4RenderChecks.title && n4RenderChecks.example && n4VocabularyCount === 14,
-      'N4 first lesson render mismatch: ' + JSON.stringify(n4RenderChecks));
+    assert(n4RenderChecks.title && n4RenderChecks.example && n4VocabularyCount === 13 && n4RenderChecks.grammarCount === 3 && n4RenderChecks.questionCount === 9 && n4RenderChecks.kanaExampleCount >= 6,
+      'N4 first lesson golden-template render mismatch: ' + JSON.stringify(n4RenderChecks));
+    const firstN4Question = page.locator('#modalContent .n4-question').first();
+    await firstN4Question.locator('input[type="radio"]').nth(0).check();
+    await firstN4Question.locator('button').click();
+    await firstN4Question.locator('.n4-question-feedback:not([hidden])').waitFor({ state: 'visible' });
+    assert((await firstN4Question.locator('.n4-question-feedback').innerText()).includes('回答正确') && await firstN4Question.locator('input[type="radio"]:disabled').count() === 4,
+      'N4 four-choice quiz must display feedback and lock submitted options');
     await page.locator('#modal button', { hasText: '关闭' }).click();
     await page.locator('#modal').waitFor({ state: 'hidden' });
     await page.locator('#n4LessonList [data-lesson-id="n4-l02"]').click();
     await page.locator('#modal').waitFor({ state: 'visible' });
     const n4SecondLesson = await page.locator('#modalContent').innerText();
-    assert(n4SecondLesson.includes('N4 第2课：尝试、样态与程度') && n4SecondLesson.includes('この料理を一度食べてみたいです。') && await page.locator('#modalContent .word').count() === 14,
-      'N4 second lesson did not render its curriculum title, grammar example, and 14 vocabulary items');
+    assert(n4SecondLesson.includes('N4 第2课：尝试、样态判断与程度过度') && n4SecondLesson.includes('この新しい料理を食べてみます。') && await page.locator('#modalContent .word').count() === 13,
+      'N4 second lesson did not render its curriculum title, grammar example, and 13 vocabulary items');
     await page.locator('#modal button', { hasText: '关闭' }).click();
     await page.locator('#modal').waitFor({ state: 'hidden' });
+    for (const [lessonId, title] of [['n4-l03','N4 第3课：同时进行、事前准备与意外结果'],['n4-l04','N4 第4课：能力变化、习惯养成与个人决定'],['n4-l05','N4 第5课：外部安排、个人打算与既定计划']]) {
+      await page.locator('#n4LessonList [data-lesson-id="' + lessonId + '"]').click();
+      await page.locator('#modal').waitFor({ state: 'visible' });
+      const detail = await page.locator('#modalContent').innerText();
+      assert(detail.includes(title) && await page.locator('#modalContent .word').count() === 13 && await page.locator('#modalContent .n4-grammar-card').count() === 3 && await page.locator('#modalContent .n4-question').count() === 9,
+        lessonId + ' did not render its complete N4 lesson template');
+      await page.locator('#modal button', { hasText: '关闭' }).click();
+      await page.locator('#modal').waitFor({ state: 'hidden' });
+    }
     await page.locator('#n3LevelTrigger').click();
     await page.locator('#modal').waitFor({ state: 'visible' });
     assert((await page.locator('#modalTitle').innerText()).includes('N3'), 'N3 placeholder did not show a friendly preparing notice');
