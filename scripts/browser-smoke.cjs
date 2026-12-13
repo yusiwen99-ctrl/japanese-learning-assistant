@@ -7,7 +7,7 @@ const { chromium } = require('playwright');
 
 const root = path.resolve(__dirname, '..');
 const n4Curriculum = JSON.parse(fs.readFileSync(path.join(root, 'curriculum_n4.json'), 'utf8'));
-assert(n4Curriculum.length === 5 && n4Curriculum.every(lesson => lesson.questions?.length >= 9 && lesson.grammar?.every(item => item.n5Comparison)), 'N4 Batch 1 smoke fixture is incomplete');
+assert(n4Curriculum.length === 5 && n4Curriculum.every(lesson => lesson.overallLessonNumber === 25 + Number(lesson.id.slice(-2)) && lesson.questions?.length >= 9 && lesson.examples?.[0]?.ja?.split('\\n').length >= 10 && lesson.sections?.every(section => section.slice(3).length >= 2 && section.slice(3).every(example => example.includes('かな：'))) && lesson.grammar?.every(item => item.n5Comparison && item.commonMistake)), 'N4 Batch 1 smoke fixture is incomplete');
 const mimeTypes = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
@@ -477,12 +477,13 @@ async function visitPracticeSection(page, name) {
     const n4RenderChecks = {
       title: n4FirstLesson.includes('N4 第1课：说明情况、询问原因与柔和理由'),
       example: n4FirstLesson.includes('実は、昨日から熱があるんです。'),
+      grammarPitfalls: n4FirstLesson.includes('易混点：'),
       vocabularyCount: n4VocabularyCount,
       grammarCount: await page.locator('#modalContent .n4-grammar-card').count(),
       questionCount: await page.locator('#modalContent .n4-question').count(),
       kanaExampleCount: await page.locator('#modalContent .n4-lesson-detail .lesson .kana').count()
     };
-    assert(n4RenderChecks.title && n4RenderChecks.example && n4VocabularyCount === 13 && n4RenderChecks.grammarCount === 3 && n4RenderChecks.questionCount === 9 && n4RenderChecks.kanaExampleCount >= 6,
+    assert(n4RenderChecks.title && n4RenderChecks.example && n4RenderChecks.grammarPitfalls && n4VocabularyCount === 13 && n4RenderChecks.grammarCount === 3 && n4RenderChecks.questionCount === 9 && n4RenderChecks.kanaExampleCount >= 6,
       'N4 first lesson golden-template render mismatch: ' + JSON.stringify(n4RenderChecks));
     const firstN4Question = page.locator('#modalContent .n4-question').first();
     await firstN4Question.locator('input[type="radio"]').nth(0).check();
