@@ -1694,6 +1694,7 @@ async function visitPracticeSection(page, name) {
     mediaPage.on('pageerror', error => pageErrors.push(error.message));
     await mediaPage.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
     await visitSection(mediaPage, 'shadowing');
+    await mediaPage.locator('#shadowModeScene').waitFor({state:'visible'});
     assert(await mediaPage.locator('#shadowModeShort').count()===1&&await mediaPage.locator('#shadowModeScene').count()===1,'Shadowing must expose exactly the two internal practice modes');
     await mediaPage.locator('#shadowModeScene').click();
     assert(await mediaPage.locator('#scenePicker .scene-chip').count()===6,'Scene practice must render all six scenario choices');
