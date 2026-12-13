@@ -6,14 +6,27 @@
  function markError(button){if(!button)return;button.classList.remove('is-loading','is-playing');button.classList.add('is-audio-error');button.setAttribute('aria-pressed','false');global.setTimeout(()=>button.classList.remove('is-audio-error'),650);}
  function hideControls(){const wrap=controls();if(wrap)wrap.classList.remove('is-visible');}
  function showControls(){const wrap=controls();if(wrap)wrap.classList.add('is-visible');}
- function ensureAudio(){if(!state.audio){state.audio=new global.Audio();state.audio.preload='none';}return state.audio;}
+ function ensureAudio(){if(!state.audio){state.audio=new global.Audio();state.audio.preload='auto';}return state.audio;}
  function clearAudioTimeout(){if(state.audioTimeout!==null){global.clearTimeout(state.audioTimeout);state.audioTimeout=null;}}
  function resetAudioElement(){clearAudioTimeout();const audio=state.audio;if(!audio)return;audio.onplaying=null;audio.onended=null;audio.onerror=null;try{audio.pause();}catch(error){}try{audio.currentTime=0;}catch(error){}try{audio.removeAttribute('src');audio.load();}catch(error){}}
- function stop(){state.playToken++;if(state.audioController){try{state.audioController.abort();}catch(error){}state.audioController=null;}resetAudioElement();const previousBuffer=state.bufferSource;state.bufferSource=null;try{if(previousBuffer)previousBuffer.stop(0);}catch(error){}try{if(global.speechSynthesis)global.speechSynthesis.cancel();}catch(error){}state.utterance=null;if(state.playingButton){clearButton(state.playingButton);state.playingButton=null;}hideControls();}
+ function stop(){
+  const token=++state.playToken;
+  const controller=state.audioController;state.audioController=null;
+  const previousBuffer=state.bufferSource;state.bufferSource=null;state.utterance=null;
+  if(state.playingButton){clearButton(state.playingButton);state.playingButton=null;}
+  hideControls();
+  global.setTimeout(()=>{
+   if(state.playToken!==token)return;
+   if(controller){try{controller.abort();}catch(error){}}
+   resetAudioElement();
+   try{if(previousBuffer)previousBuffer.stop(0);}catch(error){}
+   try{if(global.speechSynthesis)global.speechSynthesis.cancel();}catch(error){}
+  },0);
+ }
  function setRate(rate){state.rate=rate===0.8?0.8:rate===0.75?0.75:1;if(state.audio)state.audio.playbackRate=state.rate;if(state.bufferSource)state.bufferSource.playbackRate.value=state.rate;if(state.utterance)state.utterance.rate=state.rate;document.querySelectorAll('[data-audio-rate]').forEach(button=>{const active=Number(button.dataset.audioRate)===state.rate;button.setAttribute('aria-pressed',String(active));button.classList.toggle('active',active);});return state.rate;}
  function status(message){state.lastStatus=message;}
  function normalizeText(value){return String(value??'').normalize('NFKC').replace(/[\s\u3000]+/g,' ').trim();}
- function configure(manifest){state.manifest=manifest||null;state.baseUrl=new URL(manifest&&manifest.basePath||'./',document.baseURI);state.normalizedTextToEntry={};if(state.manifest&&state.manifest.entries){Object.entries(state.manifest.entries).forEach(([id,entry])=>{if(entry&&entry.text){const key=normalizeText(entry.text);if(key&&!state.normalizedTextToEntry[key])state.normalizedTextToEntry[key]=id;}});}Object.entries(state.manifest&&state.manifest.textToEntry||{}).forEach(([text,id])=>{const key=normalizeText(text);if(key)state.normalizedTextToEntry[key]=id;});mountControls();}
+ function configure(manifest){state.manifest=manifest||null;state.baseUrl=new URL(manifest&&manifest.basePath||'./',document.baseURI);state.normalizedTextToEntry={};if(state.manifest&&state.manifest.entries){Object.entries(state.manifest.entries).forEach(([id,entry])=>{if(entry&&entry.text){const key=normalizeText(entry.text);if(key&&!state.normalizedTextToEntry[key])state.normalizedTextToEntry[key]=id;}});}Object.entries(state.manifest&&state.manifest.textToEntry||{}).forEach(([text,id])=>{const key=normalizeText(text);if(key)state.normalizedTextToEntry[key]=id;});mountControls();ensureAudio();}
  function mountControls(){if(!document.body||document.getElementById('audioSpeedControls'))return;const wrap=document.createElement('div');wrap.id='audioSpeedControls';wrap.className='audio-speed-controls';wrap.setAttribute('aria-label','音频播放速度');wrap.innerHTML='<button type="button" data-audio-rate="1" aria-pressed="true">1.0x</button><button type="button" data-audio-rate="0.8" aria-pressed="false">0.8x</button><button type="button" data-audio-rate="0.75" aria-pressed="false">0.75x</button>';wrap.addEventListener('click',event=>{const button=event.target.closest('[data-audio-rate]');if(button)setRate(Number(button.dataset.audioRate));});document.body.append(wrap);setRate(state.rate);}
  function clickedButton(){const active=document.activeElement&&document.activeElement.closest?document.activeElement.closest('button'):null;return state.pendingButton||active||null;}
  function primeSpeechSynthesis(){if(state.speechUnlocked)return;const synth=global.speechSynthesis;if(!synth||typeof global.SpeechSynthesisUtterance!=='function')return;try{synth.getVoices();const unlock=new global.SpeechSynthesisUtterance('あ');unlock.lang='ja-JP';unlock.volume=0;unlock.rate=1;unlock.onstart=()=>{state.speechUnlocked=true;};unlock.onerror=()=>{state.speechUnlocked=false;};synth.speak(unlock);}catch(error){state.speechUnlocked=false;}}
