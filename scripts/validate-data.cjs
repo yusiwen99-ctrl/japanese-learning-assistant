@@ -434,9 +434,9 @@ assert(grammarStart >= 0, 'N5 grammar library is missing');
 const grammarEnd = html.indexOf('\n];', grammarStart);
 assert(grammarEnd >= 0, 'N5 grammar library is not closed');
 const grammarSource = html.slice(grammarStart, grammarEnd);
-const grammarIds = [...grammarSource.matchAll(/\{id:['"](g\d+)['"],lessonId:['"](n[45]-l\d+)['"']/g)];
+const grammarIds = [...grammarSource.matchAll(/\{\s*"?id"?\s*:\s*['"](g\d+)['"]\s*,\s*"?lessonId"?\s*:\s*['"](n[45]-l\d+)['"]/g)];
 assert(grammarIds.length === 77, 'N5 grammar library must contain exactly 77 grammar points (g01-g77)');
-const grammarLevelTags = [...grammarSource.matchAll(/\{id:['"](g\d+)['"],lessonId:['"](n[45]-l\d+)['"],lesson:['"]第\d+课['"],levelTag:['"]([^'"]+)['"]/g)];
+const grammarLevelTags = [...grammarSource.matchAll(/\{\s*"?id"?\s*:\s*['"](g\d+)['"]\s*,\s*"?lessonId"?\s*:\s*['"](n[45]-l\d+)['"]\s*,\s*"?lesson"?\s*:\s*['"]第\d+课['"]\s*,\s*"?levelTag"?\s*:\s*['"]([^'"]+)['"]/g)];
 assert(grammarLevelTags.length === grammarIds.length, 'Every grammar point must declare an individual levelTag');
 for (const match of grammarLevelTags) {
   assert(['N5', 'N4', 'N5_N4', 'review'].includes(match[3]), 'Invalid levelTag for grammar point ' + match[1] + ': ' + match[3]);
