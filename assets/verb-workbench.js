@@ -40,66 +40,112 @@ function forms(v){
  return {stem:s,masu:s+row[0]+'ます',nai:s+(last==='う'?'わ':row[1])+'ない',te,ta,note};
 }
 function say(t,b){if(typeof window.speak==='function')window.speak(t,b);else if(window.KotonohaAudio)window.KotonohaAudio.playText(t,null,b);}
+function playPositiveCue(){
+ try{
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx)return;
+  const ctx=new AudioCtx(),now=ctx.currentTime,gain=ctx.createGain();
+  gain.gain.setValueAtTime(0.0001,now);
+  gain.gain.exponentialRampToValueAtTime(0.11,now+0.025);
+  gain.gain.exponentialRampToValueAtTime(0.0001,now+0.42);
+  gain.connect(ctx.destination);
+  [659.25,880].forEach((hz,i)=>{
+   const osc=ctx.createOscillator(),at=now+i*0.105;
+   osc.type='sine';osc.frequency.setValueAtTime(hz,at);
+   osc.connect(gain);osc.start(at);osc.stop(at+0.19);
+  });
+  setTimeout(()=>ctx.close().catch(()=>{}),650);
+ }catch(_){}
+}
+let diagnosisAnswers={},diagnosisResults={};
+function stepButton(key,label,step,enabled){
+ const chosen=diagnosisAnswers[step]===key;
+ const result=diagnosisResults[step];
+ const stateClass=chosen?(result?'is-correct':'is-wrong'):'';
+ return '<button type="button" data-answer="'+key+'" data-step="'+step+'" class="'+stateClass+'" '+(!enabled?'disabled aria-disabled="true"':'')+'>'+label+(chosen?(result?' ✓':' ✕'):'')+'</button>';
+}
 function renderVerb(){
- let v=verbs[current],t=kind(v),f=forms(v),out=form==='ます'?f.masu:form==='ない'?f.nai:form==='た'?f.ta:f.te,core=t==='三'?(v.word.endsWith('する')?v.word.slice(0,-2):'特殊变化'):f.stem,ending=t==='三'?(v.word.endsWith('する')?out.slice(core.length):out):out.slice(f.stem.length);
+ let v=verbs[current],t=kind(v),f=forms(v),out=form==='ます'?f.masu:form==='ない'?f.nai:form==='た'?f.ta:f.te;
+ const isSpecial=t==='三',endsRu=v.word.endsWith('る'),canStep2=diagnosisStep>=1&&!isSpecial,canStep3=diagnosisStep>=2&&endsRu&&!isSpecial;
+ const wordStem=endsRu?v.word.slice(0,-1):v.word,kanaStem=endsRu?v.kana.slice(0,-1):v.kana;
+ const locked3=isSpecial||(!isSpecial&&diagnosisStep===3)||(!endsRu&&diagnosisStep>=1);
+ const lock3Text=isSpecial?'第 1 步已提前锁定为三类（特殊双雄），无需看第 3 步。':!endsRu?'第 2 步已提前锁定为一类（不是「る」结尾），无需看第 3 步。':'';
  $('vw-verb-list').innerHTML=verbs.filter(x=>filter==='全部'||kind(x)===filter[0]).map(x=>'<button class="vw-pick '+(x.word===v.word?'active':'')+'" data-pick="'+verbs.indexOf(x)+'"><b>'+x.word+'</b><small>'+x.kana+' · '+x.meaning+'</small></button>').join('');
  $('vw-target').innerHTML='<div class="vw-target-main"><span class="vw-level">'+(t==='一'?'一类・规矩型':t==='二'?'二类・好拆型':'三类・特殊型')+'</span><strong>'+v.word+'</strong><span>'+v.kana+'　｜　'+v.meaning+'</span><button class="secondary" data-say="'+v.word+'">朗读这个词</button></div>'+
- '<div class="vw-diagnosis"><h3>三步拆开看</h3><p>第 1 步：是不是特殊双雄？</p><div class="vw-actions"><button data-answer="special-yes">是，する／来る</button><button data-answer="special-no">不是</button></div><p>第 2 步：尾巴是不是「る」？</p><div class="vw-actions"><button data-answer="ru-yes">是，最后是る</button><button data-answer="ru-no">不是る结尾</button></div><p>第 3 步：看「る」前面那个音！</p><div class="vw-highlight">'+v.kana.slice(0,-2)+'<b>'+[...v.kana].slice(-2,-1)[0]+'</b><i>る</i></div><small>红色标出「る」前面的假名。它是 i/e 段，还是 a/u/o 段？</small><div class="vw-actions"><button data-answer="ie">i段 / e段</button><button data-answer="auo">a段 / u段 / o段</button></div><p id="vw-feedback" class="vw-feedback" aria-live="polite">点选答案，看看自己判断得对不对。</p></div>'+
+ '<div class="vw-diagnosis"><h3>三步拆开看</h3>'+
+ '<p>第 1 步：是不是特殊双雄？</p><div class="vw-actions">'+stepButton('special-yes','是，する／来る',1,true)+stepButton('special-no','不是',1,true)+'</div>'+
+ (isSpecial?'<p class="vw-step-lock">✓ 这是特殊双雄，分类已提前锁定为三类；第 2、3 步无需判断。</p>':'')+
+ '<p>第 2 步：尾巴是不是「る」？</p><div class="vw-actions">'+stepButton('ru-yes','是，最后是る',2,canStep2)+stepButton('ru-no','不是る结尾',2,canStep2)+'</div>'+
+ (!canStep2&&!isSpecial?'<p class="vw-step-lock">🔒 请先正确完成第 1 步，再解锁这里。</p>':'')+
+ '<p>第 3 步：看「る」前面那个音！</p><div class="vw-highlight"><span class="vw-highlight-word"><b>'+wordStem+'</b><i>る</i></span><span class="vw-highlight-kana"><b>'+kanaStem+'</b><i>る</i></span></div><small>红色标出「る」前面的部分：例如「帰る」看「帰／かえ」，「食べる」看「べ」。</small>'+
+ '<div class="vw-actions">'+stepButton('ie','i 段 / e 段',3,canStep3)+stepButton('auo','a 段 / u 段 / o 段',3,canStep3)+'</div>'+
+ (locked3?'<p class="vw-step-lock">'+(lock3Text||'🔒 请先正确完成第 2 步，并确认动词以「る」结尾。')+'</p>':'')+
+ '<p id="vw-feedback" class="vw-feedback" aria-live="polite">按 1 → 2 → 3 的顺序点选。答错可以重新选择。</p></div>'+
  '<div class="vw-build"><h3>乐高拼装台</h3><div class="vw-tabs"><button data-form="ます" class="'+(form==='ます'?'active':'')+'">礼貌体</button><button data-form="ない" class="'+(form==='ない'?'active':'')+'">否定体</button><button data-form="た" class="'+(form==='た'?'active':'')+'">过去式</button><button data-form="て" class="'+(form==='て'?'active':'')+'">请求 / 连接</button></div><p class="vw-rule">'+f.note+'</p><div class="vw-bricks"><span class="vw-core">'+f.stem+'</span><span>＋</span><span class="vw-ending">'+out.slice(f.stem.length)+'</span></div><strong class="vw-result">'+out+'</strong><button class="btn" data-say="'+out+'">朗读变形结果</button></div>'+
  (traps.includes(v.word)?'<div class="vw-trap"><b>⚠️ 小心伪二类陷阱</b><p>它虽然是「る」结尾，前面也像 i/e 段，但它属于一类，不能一刀切。礼貌形是「'+f.masu+'」。</p></div>':'');
 }
 function answer(key){
- let v=verbs[current],t=kind(v),ie=/[いえきぎしじちぢにひびぴみりけげせぜてでねへべぺめれ]/.test([...v.kana].slice(-2,-1)[0]||''),ok=false,msg='';
- if(key==='special-yes'||key==='special-no'){
+ const step=key.startsWith('special-')?1:key.startsWith('ru-')?2:3;
+ if(step===2&&diagnosisStep<1){showFeedback('先正确完成第 1 步：排除する／来る。',false);return;}
+ if(step===3&&(diagnosisStep<2||!verbs[current].word.endsWith('る'))){showFeedback('第 3 步尚未解锁：先完成前两步，并确认动词以「る」结尾。',false);return;}
+ const v=verbs[current],t=kind(v),before=[...v.kana].slice(-2,-1)[0]||'';
+ const ie=/[いえきぎしじちぢにひびぴみりけげせぜてでねへべぺめれ]/.test(before);
+ let ok=false,msg='';
+ if(step===1){
+  diagnosisStep=0;delete diagnosisAnswers[2];delete diagnosisAnswers[3];delete diagnosisResults[2];delete diagnosisResults[3];
   ok=(t==='三')===(key==='special-yes');
-  if(ok)diagnosisStep=1;
-  msg=ok?(t==='三'?'答对了！这是特殊双雄，直接归三类。':'答对！不是特殊双雄，继续看尾巴。'):(t==='三'?'它就是特殊双雄之一，别漏掉。':'它不是する/来る，选“不是”继续。');
- } else if(key==='ru-yes'||key==='ru-no'){
-  if(diagnosisStep<1){msg='先完成第 1 步：排除する／来る。';}
-  else {
-   ok=(v.word.endsWith('る'))===(key==='ru-yes')&&t!=='三';
-   if(ok)diagnosisStep=key==='ru-yes'?2:3;
-   msg=ok?(key==='ru-yes'?'对，最后是る，再看前面那个音。':'答对！不是る结尾，直接一类。'):'看清最后一个假名是不是「る」。';
-  }
- } else {
-  if(diagnosisStep<2){msg='先完成前两步，再来判断「る」前面的音。';}
-  else {
-   const expected=ie?'ie':'auo';
-   ok=key===expected;
-   msg=traps.includes(v.word)?(ok?'音段判断正确！但它是伪二类例外：'+v.word+'仍然属于一类。':'先按红色假名判断实际音段；记住它是伪二类例外，仍归一类。'):ok?(key==='ie'?'漂亮！这是 i/e 段，常规情况归二类。':'正确！这是 a/u/o 段，归一类。'):'看清红色假名前面的那一拍，再选一次。';
-   if(ok)diagnosisStep=3;
-  }
+  if(ok){diagnosisStep=1;diagnosisAnswers={1:key};diagnosisResults={1:true};}
+  else{diagnosisAnswers[1]=key;diagnosisResults[1]=false;msg=t==='三'?'这是特殊双雄之一，应该选择「是」。':'它不是する／来る，请选择「不是」。';}
+  if(ok)msg=t==='三'?'答对了！这是特殊双雄，直接归三类。':'答对！不是特殊双雄，继续看尾巴。';
+ }else if(step===2){
+  diagnosisStep=1;delete diagnosisAnswers[3];delete diagnosisResults[3];
+  ok=(v.word.endsWith('る'))===(key==='ru-yes')&&t!=='三';
+  diagnosisAnswers[2]=key;diagnosisResults[2]=ok;
+  if(ok){diagnosisStep=key==='ru-yes'?2:3;diagnosisAnswers[3]=undefined;diagnosisResults[3]=undefined;}
+  msg=ok?(key==='ru-yes'?'对，最后是る，再看前面那个音。':'答对！不是る结尾，直接锁定一类。'):'再看词尾：最后一个假名是不是「る」？';
+ }else{
+  const expected=ie?'ie':'auo';ok=key===expected;
+  diagnosisAnswers[3]=key;diagnosisResults[3]=ok;
+  if(ok)diagnosisStep=4;
+  msg=traps.includes(v.word)?(ok?'音段判断正确！但「'+v.word+'」是伪二类例外，最终仍属于一类。':'看清红色假名对应的音段，再选一次。记住它是伪二类例外。'):ok?(key==='ie'?'漂亮！这是 i/e 段，常规情况归二类。':'正确！这是 a/u/o 段，归一类。'):'看清「る」前面的假名，再选一次。';
  }
- let el=$('vw-feedback');el.textContent=(ok?'✓ ':'再想想：')+msg;el.className='vw-feedback '+(ok?'good':'bad');
+ if(ok)playPositiveCue();
+ if(diagnosisStep===4)msg+=' 三步诊断完成！';
+ renderVerb();
+ showFeedback((ok?'✓ ':'再想想：')+msg,ok);
+}
+function showFeedback(message,good){
+ const el=$('vw-feedback');if(!el)return;
+ el.textContent=message;el.className='vw-feedback '+(good?'good':'bad');
 }
 function renderTips(){
- $('vw-tips-list').innerHTML=tips.map((t,i)=>'<details class="vw-tip" '+(i===0?'open':'')+'><summary><span>第 '+(i+1)+' 课</span><b>'+t[0]+'</b></summary><div class="vw-tip-body"><section><b>卡壳现场</b><p>'+t[1]+'</p></section><section><b>大白话破局</b><p>'+t[2]+'</p></section><section><b>一秒口诀</b><p class="vw-rule">'+t[3]+'</p></section><section><b>对比例句</b><div class="vw-example"><strong>'+t[4]+'</strong><small>'+t[5]+'</small><span>'+t[6]+'</span><button class="secondary" data-say="'+t[4]+'">朗读</button></div><div class="vw-example"><strong>'+t[7]+'</strong><small>'+t[8]+'</small><span>'+t[9]+'</span><button class="secondary" data-say="'+t[7]+'">朗读</button></div></section></div></details>').join('');
+ $('vw-tips-list').innerHTML=tips.map((t,i)=>'<details class="vw-tip" '+(i===0?'open':'')+'><summary><span>第 '+(i+1)+' 课</span><b>'+t[0]+'</b><i class="vw-tip-arrow" aria-hidden="true"></i></summary><div class="vw-tip-body"><section><b>卡壳现场</b><p>'+t[1]+'</p></section><section><b>大白话破局</b><p>'+t[2]+'</p></section><section><b>一秒口诀</b><p class="vw-rule">'+t[3]+'</p></section><section><b>错误 vs 正确对比例句</b><div class="vw-example"><strong>'+t[4]+'</strong><small>'+t[5]+'</small><span>'+t[6]+'</span><button class="secondary" data-say="'+t[4]+'">朗读</button></div><div class="vw-example"><strong>'+t[7]+'</strong><small>'+t[8]+'</small><span>'+t[9]+'</span><button class="secondary" data-say="'+t[7]+'">朗读</button></div></section></div></details>').join('');
 }
 function open(id){
  if(active)return;let visible=[...document.querySelectorAll('main section')].find(x=>!x.classList.contains('hide')&&!x.id.startsWith('vw-'));
  sourcePage=visible?visible.id:'home';sourceScroll=window.scrollY;sourceExpandedLevels=['N5','N4','N3'].filter(level=>{let list=$(level==='N5'?'n5LessonList':level.toLowerCase()+'LessonList');return list&&!list.classList.contains('hide');});
  if(typeof window.go==='function')window.go('home');
  document.querySelectorAll('main section').forEach(x=>x.classList.add('hide'));
- $(id).classList.remove('hide');active=true;document.querySelector('.tabs').classList.add('vw-nav-hidden');window.scrollTo(0,0);
+ $(id).classList.remove('hide');active=true;document.querySelector('.tabs').classList.add('vw-nav-hidden');document.querySelectorAll('.vw-back').forEach(button=>button.textContent=sourcePage==='home'?'← 返回首页':'← 返回课程');window.scrollTo(0,0);
 }
 function back(){if(!active)return;active=false;document.querySelector('.tabs').classList.remove('vw-nav-hidden');if(typeof window.go==='function')window.go(sourcePage);if(sourcePage==='courses'){['N5','N4','N3'].forEach(level=>{let list=$(level==='N5'?'n5LessonList':level.toLowerCase()+'LessonList'),trigger=$(level.toLowerCase()+'LevelTrigger');if(list){let open=sourceExpandedLevels.includes(level);list.classList.toggle('hide',!open);if(trigger)trigger.setAttribute('aria-expanded',String(open));}});}window.scrollTo(0,sourceScroll);}
 function mount(){
  let home=$('home'),courses=$('courses'),main=document.querySelector('main');if(!home||!courses||!main)return;
- function entries(){let e=document.createElement('div');e.className='vw-entry-grid';e.innerHTML='<button class="vw-entry vw-entry-tool" data-open="vw-workbench"><span>🔧 动词拆解工作台</span><small>告别死记硬背，像拼乐高一样秒判一二三类动词并当场变形</small></button><button class="vw-entry vw-entry-tips" data-open="vw-tips"><span>💡 自学防懵锦囊（第 1–10 课）</span><small>全是人话！专治零基础自学前十课最容易卡壳的死角</small></button>';return e;}
+ function entries(){let e=document.createElement('div');e.className='vw-entry-grid';e.innerHTML='<button class="vw-entry vw-entry-tool" data-open="vw-workbench"><span>🔧 动词拆解工作台</span><small>三步判断动词类别，顺手掌握常用变形</small></button><button class="vw-entry vw-entry-tips" data-open="vw-tips"><span>💡 自学防懵锦囊</span><small>前十课常见难点，用大白话一次讲清</small></button>';return e;}
  home.insertBefore(entries(),home.firstChild);courses.insertBefore(entries(),courses.firstChild);
- let work=document.createElement('section');work.id='vw-workbench';work.className='page hide';work.innerHTML='<button class="secondary vw-back" data-back>← 返回课程</button><h2 class="section">🔧 动词拆解工作台</h2><p class="sub">跟着三步走，再把词尾像积木一样换掉。</p><div class="vw-panel"><div class="vw-toolbar"><select id="vw-filter" class="field"><option>全部</option><option>一类</option><option>二类</option><option>三类</option></select><button class="btn" id="vw-random">随机换一个</button></div><div id="vw-verb-list" class="vw-verb-list"></div></div><div id="vw-target"></div>';
- let tip=document.createElement('section');tip.id='vw-tips';tip.className='page hide';tip.innerHTML='<button class="secondary vw-back" data-back>← 返回课程</button><h2 class="section">💡 自学防懵锦囊（第 1–10 课）</h2><p class="sub">每课一个最容易卡住的点。打开卡片就能看懂。</p><div class="vw-tip-filter"><button class="active" data-tip-filter="全部">全部</button>'+tips.map((x,i)=>'<button data-tip-filter="'+(i+1)+'">第'+(i+1)+'课</button>').join('')+'</div><div id="vw-tips-list"></div>';
+ let work=document.createElement('section');work.id='vw-workbench';work.className='page hide';work.innerHTML='<button class="secondary vw-back" data-back>← 返回首页</button><h2 class="section">🔧 动词拆解工作台</h2><p class="sub">跟着三步走，再把词尾像积木一样换掉。</p><div class="vw-panel"><div class="vw-toolbar"><select id="vw-filter" class="field"><option>全部</option><option>一类</option><option>二类</option><option>三类</option></select><button class="btn" id="vw-random">随机换一个</button></div><div id="vw-verb-list" class="vw-verb-list"></div></div><div id="vw-target"></div>';
+ let tip=document.createElement('section');tip.id='vw-tips';tip.className='page hide';tip.innerHTML='<button class="secondary vw-back" data-back>← 返回首页</button><h2 class="section">💡 自学防懵锦囊</h2><p class="sub">每课一个最容易卡住的点。打开卡片就能看懂。</p><div class="vw-tip-filter"><button class="active" data-tip-filter="全部">全部</button>'+tips.map((x,i)=>'<button data-tip-filter="'+(i+1)+'">第'+(i+1)+'课</button>').join('')+'</div><div id="vw-tips-list"></div>';
  main.append(work,tip);renderVerb();renderTips();
 }
 document.addEventListener('click',e=>{
  let x=e.target.closest('[data-open]');if(x){open(x.dataset.open);return;}
  if(e.target.closest('[data-back]')){back();return;}
- x=e.target.closest('[data-pick]');if(x){current=Number(x.dataset.pick);diagnosisStep=0;renderVerb();return;}
+ x=e.target.closest('[data-pick]');if(x){current=Number(x.dataset.pick);diagnosisStep=0;diagnosisAnswers={};diagnosisResults={};renderVerb();return;}
  x=e.target.closest('[data-answer]');if(x){answer(x.dataset.answer);return;}
  x=e.target.closest('[data-form]');if(x){form=x.dataset.form;renderVerb();return;}
  x=e.target.closest('[data-say]');if(x){say(x.dataset.say,x);return;}
  if(e.target.closest('#vw-random')){let pool=verbs.map((v,i)=>i).filter(i=>filter==='全部'||kind(verbs[i])===filter[0]);current=pool[Math.floor(Math.random()*pool.length)];diagnosisStep=0;renderVerb();return;}
- x=e.target.closest('[data-tip-filter]');if(x){document.querySelectorAll('[data-tip-filter]').forEach(b=>b.classList.toggle('active',b===x));document.querySelectorAll('.vw-tip').forEach((d,i)=>d.classList.toggle('hide',x.dataset.tipFilter!=='全部'&&String(i+1)!==x.dataset.tipFilter));}
+ x=e.target.closest('[data-tip-filter]');if(x){document.querySelectorAll('[data-tip-filter]').forEach(b=>b.classList.toggle('active',b===x));document.querySelectorAll('.vw-tip').forEach((d,i)=>{const show=x.dataset.tipFilter==='全部'||String(i+1)===x.dataset.tipFilter;d.classList.toggle('hide',!show);if(show&&x.dataset.tipFilter!=='全部')d.open=true;});}
 });
 document.addEventListener('change',e=>{if(e.target.id==='vw-filter'){filter=e.target.value;let pool=verbs.map((v,i)=>i).filter(i=>filter==='全部'||kind(verbs[i])===filter[0]);if(!pool.includes(current)){current=pool[0];diagnosisStep=0;}renderVerb();}});
 mount();window.KotonohaVerbWorkbench={verbs,tips,kind,forms};
