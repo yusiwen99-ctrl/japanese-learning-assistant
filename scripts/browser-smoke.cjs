@@ -144,12 +144,20 @@ async function visitPracticeSection(page, name) {
     const verbModuleChecks = await page.evaluate(() => ({
       entries: document.querySelectorAll('#home .vw-entry-grid .vw-entry').length,
       verbCount: window.KotonohaVerbWorkbench.verbs.length,
-      returnClass: window.KotonohaVerbWorkbench.kind({word:'帰る',kana:'かえる',type:'二'}),
+      classCounts: window.KotonohaVerbWorkbench.verbs.reduce((counts, verb) => { const kind = window.KotonohaVerbWorkbench.kind(verb); counts[kind] = (counts[kind] || 0) + 1; return counts; }, {}),
+      returnClass: window.KotonohaVerbWorkbench.kind({word:'帰る',kana:'かえる',type:'一'}),
+      来るClass: window.KotonohaVerbWorkbench.kind({word:'来る',kana:'くる',type:'三'}),
+      compound来るClass: window.KotonohaVerbWorkbench.kind({word:'持って来る',kana:'もってくる',type:'三'}),
+      suruClass: window.KotonohaVerbWorkbench.kind({word:'勉強する',kana:'べんきょうする',type:'三'}),
       ikuTe: window.KotonohaVerbWorkbench.forms({word:'行く',kana:'いく',type:'一'}).te,
-      suruMasu: window.KotonohaVerbWorkbench.forms({word:'勉強する',kana:'べんきょうする',type:'三'}).masu
+      suruMasu: window.KotonohaVerbWorkbench.forms({word:'勉強する',kana:'べんきょうする',type:'三'}).masu,
+      compound来るForms: window.KotonohaVerbWorkbench.forms({word:'持って来る',kana:'もってくる',type:'三'})
     }));
     assert(verbModuleChecks.entries === 2, 'Homepage must expose both pinned learning modules');
-    assert(verbModuleChecks.verbCount >= 35, 'Verb workbench must include at least 35 N5-N4 core verbs');
+    assert(verbModuleChecks.verbCount === 40, 'Verb workbench must include exactly 40 N5-N4 core verbs');
+    assert(JSON.stringify(verbModuleChecks.classCounts) === JSON.stringify({一段:12,五段:24,サ変:2,カ変:2}), 'All 40 verbs must match the audited four-way class counts: ' + JSON.stringify(verbModuleChecks.classCounts));
+    assert(verbModuleChecks['来るClass'] === 'カ変' && verbModuleChecks['compound来るClass'] === 'カ変' && verbModuleChecks.suruClass === 'サ変', '来る compounds must be カ変 and する compounds must be サ変');
+    assert(verbModuleChecks.compound来るForms.masu === 'もってきます' && verbModuleChecks.compound来るForms.te === 'もってきて' && verbModuleChecks.compound来るForms.nai === 'もってこない', '持って来る must preserve カ変 conjugation');
     assert(verbModuleChecks.returnClass === '一', '帰る must be protected as a false ichidan trap');
     assert(verbModuleChecks.ikuTe === '行って', '行く te-form exception must be 行って');
     assert(verbModuleChecks.suruMasu === '勉強します', 'する compounds must conjugate correctly');
