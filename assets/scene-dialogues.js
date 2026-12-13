@@ -87,8 +87,12 @@ function stopCapture(){
  if(courseButton){courseButton.textContent='开始录音';courseButton.disabled=false;courseButton.setAttribute('aria-pressed','false');}
  window.setTimeout(()=>{
   if(recognition){try{recognition.abort();}catch(e){}}
-  if(recorder&&recorder.state!=='inactive'){try{recorder.stop();}catch(e){}}
-  if(stream)stream.getTracks().forEach(t=>t.stop());
+  let stopRequested=false,tracksReleased=false;
+  if(recorder&&recorder.state!=='inactive'){
+   try{recorder.stop();stopRequested=true;}
+   catch(e){if(stream){stream.getTracks().forEach(t=>t.stop());tracksReleased=true;}}
+  }
+  if(stream&&!stopRequested&&!tracksReleased)stream.getTracks().forEach(t=>t.stop());
  },0);
 }
 function speak(text,buttonId='scenePlay'){
