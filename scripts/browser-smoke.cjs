@@ -7,7 +7,7 @@ const { chromium } = require('playwright');
 
 const root = path.resolve(__dirname, '..');
 const n4Curriculum = JSON.parse(fs.readFileSync(path.join(root, 'curriculum_n4.json'), 'utf8'));
-assert(n4Curriculum.length === 5 && n4Curriculum.every(lesson => lesson.overallLessonNumber === 25 + Number(lesson.id.slice(-2)) && lesson.questions?.length >= 9 && lesson.examples?.[0]?.ja?.split('\\n').length >= 10 && lesson.sections?.every(section => section.slice(3).length >= 2 && section.slice(3).every(example => example.includes('かな：'))) && lesson.grammar?.every(item => item.n5Comparison && item.commonMistake)), 'N4 Batch 1 smoke fixture is incomplete');
+assert(n4Curriculum.length === 5 && n4Curriculum.every(lesson => lesson.overallLessonNumber === 25 + Number(lesson.id.slice(-2)) && lesson.questions?.length >= 9 && lesson.examples?.[0]?.ja?.split('\n').length >= 10 && lesson.sections?.every(section => section.slice(3).length >= 2 && section.slice(3).every(example => example.includes('かな：'))) && lesson.grammar?.every(item => item.n5Comparison && item.commonMistake)), 'N4 Batch 1 smoke fixture is incomplete');
 const mimeTypes = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
