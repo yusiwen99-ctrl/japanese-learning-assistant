@@ -2450,6 +2450,8 @@ async function visitPracticeSection(page, name) {
     await new Promise(resolve => server.close(resolve));
   }
 })().catch(error => {
-  console.error(error);
+  const diagnostic = 'Browser smoke failure\\n' + (error && error.stack ? error.stack : String(error));
+  if (process.env.GITHUB_STEP_SUMMARY) require('node:fs').appendFileSync(process.env.GITHUB_STEP_SUMMARY, diagnostic + '\\n');
+  console.error(diagnostic);
   process.exitCode = 1;
 });
