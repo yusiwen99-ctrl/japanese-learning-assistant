@@ -1713,7 +1713,7 @@ async function visitPracticeSection(page, name) {
     await mediaPage.waitForFunction(() => document.querySelector('#recordStatus').textContent.includes('录音完成'));
     assert(await mediaPage.locator('#playUserRecording').isEnabled(), 'Completed recording was not made available for playback');
     assert(await mediaPage.evaluate(() => window.__trackStops) === 1, 'Microphone track was not released after a normal recording stop');
-    await mediaPage.locator('button', { hasText: '下一句' }).click();
+    await mediaPage.locator('#shadowing .shadow-sentence-navigation button', { hasText: '下一句' }).click();
     assert(await mediaPage.locator('#playUserRecording').isDisabled(), 'Previous sentence recording remained available after changing sentences');
     assert(await mediaPage.evaluate(() => window.__revokedUrls.length) >= 1, 'Previous sentence object URL was not revoked');
 
