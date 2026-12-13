@@ -31,3 +31,8 @@
 .vw-tip[open]{border-color:#c9d5c8;box-shadow:0 4px 16px #343b360b}
 .vw-entry-tips span{white-space:normal}
 @media(max-width:420px){.vw-tip summary{min-height:64px;padding-right:44px}.vw-highlight-word,.vw-highlight-kana{font-size:24px}}
+
+.vw-example .vw-example-label{grid-column:1/-1;font-size:12px;font-weight:800;line-height:1.4}
+.vw-example .vw-example-label.wrong{color:#a94e42}
+.vw-example .vw-example-label.correct{color:#39764a}
+.vw-example button{grid-row:2/5}
