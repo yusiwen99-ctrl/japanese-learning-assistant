@@ -5,7 +5,7 @@ const verbs = [
 ['行く','いく','去','一'],['飲む','のむ','喝','一'],['読む','よむ','读','一'],['書く','かく','写','一'],['聞く','きく','听；问','一'],['話す','はなす','说话','一'],['買う','かう','买','一'],['待つ','まつ','等待','一'],['帰る','かえる','回家','一'],['走る','はしる','跑','一'],['切る','きる','切；剪','一'],['入る','はいる','进入','一'],['知る','しる','知道','一'],['作る','つくる','制作','一'],['使う','つかう','使用','一'],['会う','あう','见面','一'],['泳ぐ','およぐ','游泳','一'],['遊ぶ','あそぶ','玩','一'],['死ぬ','しぬ','死亡','一'],['取る','とる','拿；取','一'],['働く','はたらく','工作','一'],['住む','すむ','居住','一'],['乗る','のる','乘坐','一'],['洗う','あらう','洗','一'],
 ['する','する','做','三'],['勉強する','べんきょうする','学习','三'],['来る','くる','来','三'],['持って来る','もってくる','带来','三']
 ].map(x=>({word:x[0],kana:x[1],meaning:x[2],type:x[3]}));
-const traps=['帰る','走る','切る','入る','知る'];
+const traps=['帰る','走る','切る','入る','知る','取る','乗る','作る','要る','減る','滑る','握る','焦る','喋る','参る','限る','蹴る','散る'];
 const tips=[
 ['为什么「は」写 ha，却读 wa？','明明看到「は」，为什么句子里听到的却是 wa？','它在句子里当“主题提示牌”时，读音会特别读成 wa。普通单词里的「は」仍读 ha。','助词读 wa，单词里读 ha。','私は学生です。','わたしは がくせいです。','我是学生。','はなは きれいです。','はなは きれいです。','花很漂亮。'],
 ['「は」和「が」是不是都表示“是”？','两个都常出现在句子里，究竟什么时候用哪个？','「は」像把话题放到桌面上；「が」像手指着“就是这个”。先介绍、对比常用 は；回答谁/什么时常用 が。','は摆话题，が指出主角。','私は学生です。','わたしは がくせいです。','我是学生。','だれが来ますか。田中さんが来ます。','だれが きますか。たなかさんが きます。','谁来？田中来。'],
@@ -18,14 +18,14 @@ const tips=[
 ['「から」到底是“因为”还是“从”？','同一个から，怎么一会儿说原因，一会儿又说起点？','「から」的核心感觉是“从这里开始”。接地点/时间是起点；接完整原因句时是“因为”。','地点时间从这里，理由因为前句。','九時から働きます。','くじから はたらきます。','从九点开始工作。','雨ですから、行きません。','あめですから、いきません。','因为下雨，所以不去。'],
 ['数量词为什么要放在动词前？','三个苹果、两个人、五本书，数字后面的词总不一样。','日语数东西时先说数量；不同东西用不同计数小标签，像中文的个、只、本。','数量先说，量词跟着东西走。','りんごを三つ買いました。','りんごを みっつ かいました。','买了三个苹果。','学生が二人います。','がくせいが ふたりいます。','有两名学生。']
 ];
-let current=12,filter='全部',form='ます',sourcePage='home',sourceScroll=0,active=false;
+let current=12,filter='全部',form='ます',sourcePage='home',sourceScroll=0,active=false,diagnosisStep=0;
 const $=id=>document.getElementById(id);
 function kind(v){if(v.type==='三')return '三';if(traps.includes(v.word))return '一';return v.word.endsWith('る')?'二':'一';}
 function forms(v){
  const t=kind(v),w=v.word,k=v.kana;
  if(t==='三'){
   if(w==='来る')return {stem:'来',masu:'きます',nai:'こない',ta:'きた',te:'きて',note:'来る是特殊双雄：ます用「き」，ない用「こ」，て/た用「き」。'};
-  if(w.endsWith('来る'))return {stem:w.slice(0,-1),masu:k.slice(0,-1)+'きます',nai:k.slice(0,-1)+'こない',ta:k.slice(0,-1)+'きた',te:k.slice(0,-1)+'きて',note:'带「来る」的组合沿用特殊变化。'};
+  if(w.endsWith('来る'))return {stem:w.slice(0,-2),masu:k.slice(0,-2)+'きます',nai:k.slice(0,-2)+'こない',ta:k.slice(0,-2)+'きた',te:k.slice(0,-2)+'きて',note:'带「来る」的组合沿用特殊变化。'};
   return {stem:w.slice(0,-2)+'し',masu:w.slice(0,-2)+'します',nai:w.slice(0,-2)+'しない',ta:w.slice(0,-2)+'した',te:w.slice(0,-2)+'して',note:'する以及勉強する等组合，统一把する换成します／しない／した／して。'};
  }
  if(t==='二'){let s=w.slice(0,-1);return {stem:s,masu:s+'ます',nai:s+'ない',ta:s+'た',te:s+'て',note:'把最后的「る」拿掉，再接上需要的尾巴。'};}
@@ -50,9 +50,26 @@ function renderVerb(){
 }
 function answer(key){
  let v=verbs[current],t=kind(v),ie=/[きぎしじちぢにひびぴみりけげせぜてでねへべぺめれ]/.test([...v.kana].slice(-2,-1)[0]||''),ok=false,msg='';
- if(key==='special-yes'||key==='special-no'){ok=(t==='三')===(key==='special-yes');msg=ok?(t==='三'?'答对了！这是特殊双雄，直接归三类。':'答对！不是特殊双雄，继续看尾巴。'):(t==='三'?'它就是特殊双雄之一，别漏掉。':'它不是する/来る，选“不是”继续。');}
- else if(key==='ru-yes'||key==='ru-no'){ok=(v.word.endsWith('る'))===(key==='ru-yes')&&t!=='三';msg=ok?(key==='ru-yes'?'对，最后是る，再看前面那个音。':'答对！不是る结尾，直接一类。'):'先排除特殊双雄，再看最后一个假名是不是る。';}
- else {ok=(key==='ie')===ie&&!traps.includes(v.word);msg=traps.includes(v.word)?'这就是伪二类陷阱！虽然前面像 i/e 段，但它属于一类。':ok?'漂亮！这是 i/e 段，常规情况归二类。':'看清红色假名前面的那一拍，再选一次。';}
+ if(key==='special-yes'||key==='special-no'){
+  ok=(t==='三')===(key==='special-yes');
+  if(ok)diagnosisStep=1;
+  msg=ok?(t==='三'?'答对了！这是特殊双雄，直接归三类。':'答对！不是特殊双雄，继续看尾巴。'):(t==='三'?'它就是特殊双雄之一，别漏掉。':'它不是する/来る，选“不是”继续。');
+ } else if(key==='ru-yes'||key==='ru-no'){
+  if(diagnosisStep<1){msg='先完成第 1 步：排除する／来る。';}
+  else {
+   ok=(v.word.endsWith('る'))===(key==='ru-yes')&&t!=='三';
+   if(ok)diagnosisStep=key==='ru-yes'?2:3;
+   msg=ok?(key==='ru-yes'?'对，最后是る，再看前面那个音。':'答对！不是る结尾，直接一类。'):'看清最后一个假名是不是「る」。';
+  }
+ } else {
+  if(diagnosisStep<2){msg='先完成前两步，再来判断「る」前面的音。';}
+  else {
+   const expected=traps.includes(v.word)||!ie?'auo':'ie';
+   ok=key===expected;
+   msg=traps.includes(v.word)?(ok?'识破陷阱！它看起来像二类，其实是一类。':'这就是伪二类陷阱：它虽然像 i/e 段，仍然是一类。'):ok?(key==='ie'?'漂亮！这是 i/e 段，常规情况归二类。':'正确！这是 a/u/o 段，归一类。'):'看清红色假名前面的那一拍，再选一次。';
+   if(ok)diagnosisStep=3;
+  }
+ }
  let el=$('vw-feedback');el.textContent=(ok?'✓ ':'再想想：')+msg;el.className='vw-feedback '+(ok?'good':'bad');
 }
 function renderTips(){
@@ -77,11 +94,11 @@ function mount(){
 document.addEventListener('click',e=>{
  let x=e.target.closest('[data-open]');if(x){open(x.dataset.open);return;}
  if(e.target.closest('[data-back]')){back();return;}
- x=e.target.closest('[data-pick]');if(x){current=Number(x.dataset.pick);renderVerb();return;}
+ x=e.target.closest('[data-pick]');if(x){current=Number(x.dataset.pick);diagnosisStep=0;renderVerb();return;}
  x=e.target.closest('[data-answer]');if(x){answer(x.dataset.answer);return;}
  x=e.target.closest('[data-form]');if(x){form=x.dataset.form;renderVerb();return;}
  x=e.target.closest('[data-say]');if(x){say(x.dataset.say,x);return;}
- if(e.target.closest('#vw-random')){let pool=verbs.map((v,i)=>i).filter(i=>filter==='全部'||kind(verbs[i])===filter[0]);current=pool[Math.floor(Math.random()*pool.length)];renderVerb();return;}
+ if(e.target.closest('#vw-random')){let pool=verbs.map((v,i)=>i).filter(i=>filter==='全部'||kind(verbs[i])===filter[0]);current=pool[Math.floor(Math.random()*pool.length)];diagnosisStep=0;renderVerb();return;}
  x=e.target.closest('[data-tip-filter]');if(x){document.querySelectorAll('[data-tip-filter]').forEach(b=>b.classList.toggle('active',b===x));document.querySelectorAll('.vw-tip').forEach((d,i)=>d.classList.toggle('hide',x.dataset.tipFilter!=='全部'&&String(i+1)!==x.dataset.tipFilter));}
 });
 document.addEventListener('change',e=>{if(e.target.id==='vw-filter'){filter=e.target.value;let pool=verbs.map((v,i)=>i).filter(i=>filter==='全部'||kind(verbs[i])===filter[0]);if(!pool.includes(current))current=pool[0];renderVerb();}});
