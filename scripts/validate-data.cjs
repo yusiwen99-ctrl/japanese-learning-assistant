@@ -1185,17 +1185,17 @@ assert(listeningBank.every(q=>[q.audio,q.kana,q.zh,q.clue,q.why].every(x=>typeof
 const listeningGroups=listeningBank.reduce((out,q)=>(out[q.group]=(out[q.group]||0)+1,out),{});
 assert(listeningGroups.N5===10&&listeningGroups.N4===12&&listeningGroups['食品製造']===8,'Listening topic distribution must be N5 10 / N4 12 / food manufacturing 8');
 const shadowBank=extractArrayLiteral(html,'SHADOW_LINES');
-assert(shadowBank.length===20,'Shadowing practice must contain exactly 20 lines');
-assert(shadowBank.every(q=>[q.jp,q.kana,q.zh,q.accentWord].every(x=>typeof x==='string'&&x.trim())&&Number.isInteger(q.accent)&&q.accent>=0&&q.accent<=5),'Every shadowing line must include Japanese, kana, Chinese, accent word, and a 0-5 accent nucleus');
+assert(shadowBank.length===50,'Shadowing practice must contain exactly 50 lines');
+assert(shadowBank.every(q=>[q.jp,q.kana,q.zh,q.group].every(x=>typeof x==='string'&&x.trim())),'Every shadowing line must include Japanese, kana, Chinese, and group metadata');
 const shadowGroups=shadowBank.reduce((out,q)=>(out[q.group]=(out[q.group]||0)+1,out),{});
-assert(shadowGroups['寒暄与职场敬语']===6&&shadowGroups['N4核心口语']===7&&shadowGroups['食品制造现场']===7,'Shadowing group distribution must be greetings/workplace 6 / N4 speaking 7 / food manufacturing 7');
+assert(['基础问候','日常交流','购物与点餐','问路与交通','求助与确认'].every(group=>shadowGroups[group]===10)&&Object.keys(shadowGroups).length===5,'Shadowing practice must contain five fixed groups of ten sentences');
 const mockBank=extractArrayLiteral(html,'MOCK_EXAM_QUESTIONS');
 assert(mockBank.length===50,'Mock exam bank must contain exactly 50 questions');
 assert(mockBank.every(q=>[q.jp,q.kana,q.zh,q.why,q.distractors].every(x=>typeof x==='string'&&x.trim())),'Every mock exam question must include full answer sentence, kana, translation, detailed explanation, and distractor analysis');
 assert(mockBank.filter(q=>q.group==='助词').length===15&&mockBank.filter(q=>q.group==='词汇').length===15&&mockBank.filter(q=>q.group==='语法').length===10&&mockBank.filter(q=>q.group==='阅读').length===5&&mockBank.filter(q=>q.group==='听力').length===5,'Mock exam distribution must be particles 15 / vocabulary 15 / grammar 10 / reading 5 / listening 5');
 assert(mockBank.filter(q=>q.kind==='listening').every(q=>typeof q.audioText==='string'&&q.audioText.trim()),'Every mock listening question must have pre-answer audio text');
 assert(html.includes("startMockExam('random25')")&&html.includes("all50"),'Mock exam must expose random-25 and sequential-50 modes');
-console.log('Validated ' + checkedQuestions + ' questions across ' + questionBanks.length + ' question banks, plus 30 listening, 20 shadowing, and 50 mock-exam items.');
+console.log('Validated ' + checkedQuestions + ' questions across ' + questionBanks.length + ' question banks, plus 30 listening, 50 shadowing, and 50 mock-exam items.');
 console.log('Validated ' + vocabulary.length + ' vocabulary items, ' + verbs.length + ' verb conjugation sets, ' + adjectives.length + ' adjective sets, ' + vocabulary.filter(word => word.pos === '行业词汇').length + ' industry terms, ' + grammarIds.length + ' grammar points, and ' + curriculum.length + ' linked N5 lesson entries.');
 
 // Keep exported Blob URLs alive long enough for slower mobile browser download handoff.
