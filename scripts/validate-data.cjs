@@ -189,7 +189,10 @@ function expectedForms(word) {
     const prefix = dictionary.slice(0, -2);
     return { masu: prefix + 'します', nai: prefix + 'しない', te: prefix + 'して', ta: prefix + 'した' };
   }
-  if (dictionary === '来る') return { masu: '来ます', nai: '来ない', te: '来て', ta: '来た' };
+  if (dictionary === '来る' || dictionary.endsWith('来る')) {
+    const prefix = dictionary.slice(0, -2);
+    return { masu: prefix + '来ます', nai: prefix + '来ない', te: prefix + '来て', ta: prefix + '来た' };
+  }
   if (type === '一段') {
     const stem = dictionary.slice(0, -1);
     return { masu: stem + 'ます', nai: stem + 'ない', te: stem + 'て', ta: stem + 'た' };
