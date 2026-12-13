@@ -77,7 +77,7 @@ function renderVerb(){
  (isSpecial?'<p class="vw-step-lock">✓ 这是特殊双雄，分类已提前锁定为三类；第 2、3 步无需判断。</p>':'')+
  '<p>第 2 步：尾巴是不是「る」？</p><div class="vw-actions">'+stepButton('ru-yes','是，最后是る',2,canStep2)+stepButton('ru-no','不是る结尾',2,canStep2)+'</div>'+
  (!canStep2&&!isSpecial?'<p class="vw-step-lock">🔒 请先正确完成第 1 步，再解锁这里。</p>':'')+
- '<p>第 3 步：看「る」前面那个音！</p><div class="vw-highlight"><span class="vw-highlight-word"><b>'+wordStem+'</b><i>る</i></span><span class="vw-highlight-kana"><b>'+kanaStem+'</b><i>る</i></span></div><small>红色标出「る」前面的部分：例如「帰る」看「帰／かえ」，「食べる」看「べ」。</small>'+
+ '<p>第 3 步：看「る」前面那个音！</p><div class="vw-highlight"><span class="vw-highlight-word">'+wordPrefix+'<b>'+wordHighlight+'</b><i>る</i></span><span class="vw-highlight-kana">'+(wordUsesKana?kanaStem.slice(0,-1):'')+'<b>'+kanaHighlight+'</b><i>る</i></span></div><small>红色标出「る」前面的部分：例如「帰る」看「帰／かえ」，「食べる」看「べ」。</small>'+
  '<div class="vw-actions">'+stepButton('ie','i 段 / e 段',3,canStep3)+stepButton('auo','a 段 / u 段 / o 段',3,canStep3)+'</div>'+
  (locked3?'<p class="vw-step-lock">'+(lock3Text||'🔒 请先正确完成第 2 步，并确认动词以「る」结尾。')+'</p>':'')+
  '<p id="vw-feedback" class="vw-feedback" aria-live="polite">按 1 → 2 → 3 的顺序点选。答错可以重新选择。</p></div>'+
