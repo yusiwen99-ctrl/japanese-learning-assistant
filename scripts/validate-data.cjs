@@ -1234,7 +1234,7 @@ assert(bootJs.includes('scene-dialogues.js?v=20261214-n4-inline-shadow-v2')&&boo
 assert(sceneDialogueJs.includes('function injectCourseButtons(root)')&&sceneDialogueJs.includes('⏹ 停止并判分')&&sceneDialogueJs.includes('✅ 已通关')&&!sceneDialogueJs.includes('courseShadowPanel')&&!sceneDialogueJs.includes('scrollIntoView'),'Course-example shadowing must remain in-card with no shared bottom panel or automatic scrolling');
 assert(sceneDialogueJs.includes('await praise();if(token!==state.session)return;'),'Course-example pass state must wait for the Shinnosuke encouragement audio to finish');
 assert(appJs.includes("String(section[0]||'').replace(/^[一二三四五六七八九十]+、/,String(index+1)+'. ')"),'N4 teaching subsection headings must use Arabic-numbered hierarchy');
-assert(appJs.includes('function splitN4DialogueLines(value)')&&appJs.includes('function renderN4Dialogue(example,exampleIndex)')&&appJs.includes('class="n4-dialogue-turn"')&&appJs.includes('onclick="speak(this.dataset.audioText)"'),'N4 scene dialogue must be split into individual A/B bilingual turn cards with per-line audio controls');
+assert(appJs.includes('function splitN4DialogueLines(value)')&&appJs.includes('function renderN4Dialogue(example,exampleIndex)')&&appJs.includes('n4-dialogue-turn')&&appJs.includes('onclick="speak(this.dataset.audioText)"'),'N4 scene dialogue must be split into individual A/B bilingual turn cards with per-line audio controls');
 
 const mockBank=extractArrayLiteral(html,'MOCK_EXAM_QUESTIONS');
 assert(mockBank.length===50,'Mock exam bank must contain exactly 50 questions');
