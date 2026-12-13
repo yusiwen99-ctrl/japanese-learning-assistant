@@ -1328,7 +1328,7 @@ const shadowNavigationEnd=html.indexOf('async function startShadowRecording()',s
 assert(shadowNavigationStart>=0&&shadowNavigationEnd>shadowNavigationStart,'Recording guards must be defined before recording startup');
 const shadowNavigation=html.slice(shadowNavigationStart,shadowNavigationEnd);
 assert(shadowNavigation.includes("if(shadowRecordingActive()){$('recordStatus').textContent='请先停止当前录音，再切换句子。';return false;}"),'Sentence navigation must be blocked while a recording is active');
-assert(shadowNavigation.includes("if(shadowRecordingActive()){$('recordStatus').textContent='录音进行中，请先停止录音再切换跟读模式。';return;}"),'Changing shadowing mode must be blocked while a recording is active');
+assert(shadowNavigation.includes("if(shadowRecordingActive()){$('recordStatus').textContent='请先停止录音，再切换练习顺序。';return;}"),'Changing the sentence order must be blocked while a recording is active');
 assert(shadowNavigation.includes('URL.revokeObjectURL(shadowUrl)')&&shadowNavigation.includes("$('playUserRecording').disabled=true"),'Changing sentences must discard the previous sentence recording to prevent mismatched playback');
 assert(html.includes("recorder.onerror=e=>{")&&html.includes("recordingFailed=true;console.warn('跟读录音发生错误'")&&html.includes("recordingStream.getTracks().forEach(t=>t.stop())"),'Recorder errors must release microphone tracks if recorder shutdown fails');
 console.log('Validated recorder error cleanup and sentence-to-recording association safeguards.');
@@ -1340,10 +1340,10 @@ assert(shadowRuntimeStart>=0&&shadowRuntimeEnd>shadowRuntimeStart,'Shadowing run
 const shadowRuntimeSource=html.slice(shadowRuntimeStart,shadowRuntimeEnd);
 const shadowElements={recordStatus:{textContent:''},playUserRecording:{disabled:false},shadowTranscript:{textContent:''}};
 const shadowRuntime={
-  shadowRecorder:{state:'recording'},shadowMode:'sentence',shadowIndex:1,
+  shadowRecorder:{state:'recording'},shadowMode:'sentence',shadowIndex:1,shadowRecognition:null,shadowSpeechPassed:false,shadowOrderMode:'sequential',
   shadowUrl:'blob:previous-recording',shadowBlob:{size:123},shadowChunks:[{size:123}],
   shadowPlayback:{pause(){this.paused=true;},currentTime:0},
-  SHADOW_LINES:[{jp:'一つ目',zh:'第一句'},{jp:'二つ目',zh:'第二句'},{jp:'三つ目',zh:'第三句'}],
+  SHADOW_LINES:Array.from({length:10},(_,i)=>({jp:'第'+(i+1)+'句',zh:'第'+(i+1)+'句'})),shadowOrder:Array.from({length:10},(_,i)=>i),shadowGroupIndex:0,
   $:id=>shadowElements[id],
   URL:{revoked:[],revokeObjectURL(url){this.revoked.push(url);}},
   stopShadowPlayback(){this.playbackStopped=true;this.shadowPlayback=null;},
@@ -1355,8 +1355,8 @@ shadowRuntime.previousShadowSentence();
 assert(shadowRuntime.shadowIndex===1,'Previous sentence navigation must not change the active sentence while recording');
 assert(shadowRuntime.shadowMode==='sentence','Changing shadow mode must not take effect while recording');
 assert(shadowElements.recordStatus.textContent.includes('先停止当前录音'),'Active recording must explain why navigation is blocked');
-shadowRuntime.setShadowMode('shadow');
-assert(shadowRuntime.shadowMode==='sentence','Shadowing mode must remain unchanged during an active recording');
+shadowRuntime.toggleShadowOrder();
+assert(shadowRuntime.shadowOrderMode==='sequential','Changing sentence order must remain blocked during an active recording');
 shadowRuntime.shadowRecorder.state='inactive';
 shadowRuntime.previousShadowSentence();
 assert(shadowRuntime.shadowIndex===0,'Previous sentence navigation must work after recording stops');
@@ -1368,7 +1368,7 @@ shadowRuntime.shadowIndex=0;
 shadowRuntime.nextShadowSentence();
 assert(shadowRuntime.shadowIndex===1,'Next sentence navigation must work after recording stops');
 assert(shadowRuntime.shadowUrl===null&&shadowRuntime.shadowBlob===null,'Next sentence navigation must also clear the previous recording');
-shadowRuntime.shadowIndex=shadowRuntime.SHADOW_LINES.length-1;
+shadowRuntime.shadowIndex=9;
 shadowRuntime.nextShadowSentence();
 assert(shadowRuntime.shadowIndex===shadowRuntime.SHADOW_LINES.length-1,'Next sentence navigation must respect the final sentence boundary');
 console.log('Phase 4 runtime checks passed: recording locks, sentence navigation, and stale-audio cleanup.');
