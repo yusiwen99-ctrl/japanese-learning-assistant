@@ -1323,7 +1323,7 @@ assert(recordingUiSync.includes("$('recordStart').disabled=recording")&&recordin
 assert(html.includes("else if(activePage==='shadowing'){syncShadowRecordingControls();}"),'Returning to the visible tab must resynchronize recording controls');
 assert(html.includes("if(!recording&&$('recordStatus').textContent.startsWith('正在录音'))"),'An interrupted recording must not leave a misleading active-recording status');
 console.log('Validated recording-control recovery after tab visibility interruptions.');
-const shadowNavigationStart=html.indexOf('function shadowRecordingActive()');
+const shadowNavigationStart=html.indexOf('function toggleShadowOrder(){');
 const shadowNavigationEnd=html.indexOf('async function startShadowRecording()',shadowNavigationStart);
 assert(shadowNavigationStart>=0&&shadowNavigationEnd>shadowNavigationStart,'Recording guards must be defined before recording startup');
 const shadowNavigation=html.slice(shadowNavigationStart,shadowNavigationEnd);
@@ -1334,7 +1334,7 @@ assert(html.includes("recorder.onerror=e=>{")&&html.includes("recordingFailed=tr
 console.log('Validated recorder error cleanup and sentence-to-recording association safeguards.');
 
  // Phase 4 runtime regression fixtures for sentence/recording association and mode locks.
-const shadowRuntimeStart=html.indexOf('function shadowRecordingActive(){');
+const shadowRuntimeStart=html.indexOf('function toggleShadowOrder(){');
 const shadowRuntimeEnd=html.indexOf('async function startShadowRecording()',shadowRuntimeStart);
 assert(shadowRuntimeStart>=0&&shadowRuntimeEnd>shadowRuntimeStart,'Shadowing runtime helpers are missing');
 const shadowRuntimeSource=html.slice(shadowRuntimeStart,shadowRuntimeEnd);
