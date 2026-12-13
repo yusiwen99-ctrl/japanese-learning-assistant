@@ -66,12 +66,13 @@ assert(Object.keys(audioManifest.entries).filter(id=>/^ch1_0[1-3]_(?:s[1-4]|q|a|
 assert(readingJs.includes("PREF_KEY='kotonoha.shortReading.display.v1'") && readingJs.includes('jp:true,zh:true,kana:false,romaji:false'), 'Short-reading display preferences or defaults are missing');
 assert(audioJs.includes('rate===0.8?0.8') && audioJs.includes('data-audio-rate="0.8"'), 'Shared audio engine must support 0.8x playback');
 assert(!/[\p{Extended_Pictographic}]/u.test(markup+appJs), 'Emoji glyphs must not appear in homepage or application interface source');
-assert(vocabulary.length === 267, 'The core vocabulary set must contain 267 entries including the first three N4 lessons');
+assert(vocabulary.length === 446, 'The complete vocabulary set must contain exactly 446 entries (v001-v446)');
+assert(vocabulary.every((word, index) => word.id === 'v' + String(index + 1).padStart(3, '0')), 'Vocabulary IDs must be continuous and unique from v001 through v446');
 const illustrationContext = { window: {} };
 vm.runInNewContext(illustrationJs, illustrationContext);
 const illustrationApi = illustrationContext.window.KOTONOHA_VOCAB_ART;
 assert(illustrationApi && typeof illustrationApi.themeFor === 'function' && typeof illustrationApi.render === 'function', 'Wafu vocabulary SVG illustration API is missing');
-assert(vocabulary.every(word => illustrationApi.themes.includes(illustrationApi.themeFor(word)) && illustrationApi.render(word).includes('<svg')), 'Every one of the 267 vocabulary entries must resolve to a dedicated lightweight inline SVG theme');
+assert(vocabulary.every(word => illustrationApi.themes.includes(illustrationApi.themeFor(word)) && illustrationApi.render(word).includes('<svg')), 'Every one of the 446 vocabulary entries must resolve to a dedicated lightweight inline SVG theme');
 assert(illustrationApi.themes.length >= 40, 'The illustration library must include a broad set of distinct semantic SVG themes');
 assert(!illustrationJs.includes('<img') && !illustrationJs.includes('http://') && !illustrationJs.includes('https://'), 'Vocabulary illustrations must not load raster images or external resources');
 assert(markup.includes('vocab-illustrations.js') && markup.includes('id="flashcardIllustration"') && appJs.includes('vocabIllustrationHtml'), 'Vocabulary illustration asset must be loaded and rendered in flashcards, lists, and detail modal');
@@ -79,7 +80,18 @@ assert(appJs.includes('.slice(0,300).forEach(w=>'), 'The vocabulary list must ex
 assert(appCss.includes('.vocab-illustration--list') && appCss.includes('.vocab-illustration--flashcard') && appCss.includes('.vocab-illustration--detail'), 'Vocabulary illustration microcard styles are incomplete');
 assert(appJs.includes('function formatQuestionHtml(value)') && appJs.includes("replace(/\\\\n/g,'<br>')") && appJs.includes('formatQuestionHtml(q.question)'), 'Literal \\n question-stem normalization is missing');
 
-assert(vocabulary.every(word => typeof word.accent === 'string' && typeof word.example === 'string' && typeof word.exampleZh === 'string'), 'All 231 vocabulary entries must carry explicit accent/example fields');
+assert(vocabulary.every(word => typeof word.accent === 'string' && typeof word.example === 'string' && typeof word.exampleZh === 'string'), 'All 446 vocabulary entries must carry explicit accent/example fields');
+const extendedN5Lessons = curriculum.filter(lesson => /^n5-l(1[1-9]|2[0-5])$/.test(lesson.id));
+assert(extendedN5Lessons.length === 15, 'N5 lessons 11-25 must all be present for vocabulary linkage');
+const linkedExtendedVocabulary = [];
+for (const lesson of extendedN5Lessons) {
+  const lessonNumber = Number(lesson.id.slice(4));
+  const expectedLessonIds = vocabulary.filter(word => word.lesson === '第' + lessonNumber + '课').map(word => word.id);
+  assert(Array.isArray(lesson.vocabularyIds) && JSON.stringify(lesson.vocabularyIds) === JSON.stringify(expectedLessonIds), lesson.id + ' vocabularyIds must exactly match its lesson vocabulary');
+  linkedExtendedVocabulary.push(...lesson.vocabularyIds);
+}
+const expectedExtendedVocabulary = Array.from({length: 179}, (_, index) => 'v' + String(index + 268).padStart(3, '0'));
+assert(JSON.stringify(linkedExtendedVocabulary) === JSON.stringify(expectedExtendedVocabulary), 'N5 lessons 11-25 must link every vocabulary ID from v268 through v446 exactly once');
 assert(vocabulary.every(word => !word.accent || ['⓪','①','②','③'].includes(word.accent)), 'Only verified Tokyo accent nucleus markers ⓪①②③ may be stored');
 assert(vocabulary.every(word => word.example.length >= 5 && word.example.length <= 12), 'Every vocabulary example must stay within 5–12 Japanese characters');
 const industryWords = vocabulary.filter(word => word.category === '行业词汇');
@@ -384,7 +396,7 @@ assert(appJs.includes('日本語の文字') && appJs.includes('日本語の構�
 assert((appJs.match(/class=\\?\"home-intro-module\\?\"/g)||[]).length===2, 'Intro must contain exactly two modules and no legacy sections');
 assert(appJs.includes('inline-flex') && appJs.includes('home-intro-word') && appJs.includes('home-intro-particle'), 'Intro sentence blocks must use aligned inline-flex word capsules and particles');
 assert(appJs.includes('n5-review-shortcut') && appJs.includes('N5_COMPREHENSIVE_REVIEW'), 'N5 comprehensive review shortcut or data is missing');
-assert(foundationDataContext.__n5Review && foundationDataContext.__n5Review.questions.length >= 20, 'N5 comprehensive review must contain at least twenty test questions');
+assert(foundationDataContext.__n5Review && foundationDataContext.__n5Review.questions.length === 35, 'N5 comprehensive review must contain exactly 35 test questions');
 assert(foundationDataContext.__n5Review.quickReferences.some(group => group.title.includes('助词')) && foundationDataContext.__n5Review.quickReferences.some(group => group.title.includes('动词活用')), 'N5 review quick references are incomplete');
 for (const question of foundationDataContext.__n5Review.questions) {
  assert(Array.isArray(question) && question.length === 4 && Array.isArray(question[1]) && question[1].length === 4, 'N5 review question schema must be four elements with four options');
@@ -405,7 +417,8 @@ const grammarEnd = html.indexOf('\n];', grammarStart);
 assert(grammarEnd >= 0, 'N5 grammar library is not closed');
 const grammarSource = html.slice(grammarStart, grammarEnd);
 const grammarIds = [...grammarSource.matchAll(/\{id:['"](g\d+)['"],lessonId:['"](n[45]-l\d+)['"']/g)];
-assert(grammarIds.length >= 20, 'N5 grammar library has fewer than 20 grammar points');
+assert(grammarIds.length === 77, 'N5 grammar library must contain exactly 77 grammar points (g01-g77)');
+assert(grammarIds.every((entry, index) => entry[1] === 'g' + String(index + 1).padStart(2, '0')), 'Grammar IDs must be continuous and unique from g01 through g77');
 const grammarLevelTags = [...grammarSource.matchAll(/\{id:['"](g\d+)['"],lessonId:['"](n[45]-l\d+)['"],lesson:['"]第\d+课['"],levelTag:['"]([^'"]+)['"]/g)];
 assert(grammarLevelTags.length === grammarIds.length, 'Every grammar point must declare an individual levelTag');
 for (const match of grammarLevelTags) {
