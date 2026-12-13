@@ -148,11 +148,12 @@ async function visitPracticeSection(page, name) {
     assert(window.KotonohaVerbWorkbench.forms({word:'勉強する',kana:'べんきょうする',type:'三'}).masu === '勉強します', 'する compounds must conjugate correctly');
     await page.locator('#home [data-open="vw-workbench"]').click();
     await page.locator('#vw-workbench').waitFor({ state: 'visible' });
+    await page.waitForFunction(() => Array.from(document.styleSheets).some(sheet => sheet.href && sheet.href.includes('verb-workbench.css')));
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'Verb workbench must not create horizontal page overflow');
     assert(await page.locator('#vw-verb-list .vw-pick').count() >= 35, 'Verb picker must render the full core verb bank');
     await page.locator('#vw-filter').selectOption('二类');
     assert(await page.locator('#vw-verb-list .vw-pick').count() >= 8, 'Verb category filter must work');
     await page.locator('#vw-filter').selectOption('全部');
-    await page.locator('#vw-back').count().catch(() => 0);
     await page.locator('#vw-workbench [data-back]').click();
     await page.locator('#home').waitFor({ state: 'visible' });
     await page.locator('#home [data-open="vw-tips"]').click();
