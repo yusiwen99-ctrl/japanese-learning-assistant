@@ -140,6 +140,29 @@ async function visitPracticeSection(page, name) {
   try {
     await page.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
     await page.locator('#home').waitFor({ state: 'visible' });
+    await page.waitForFunction(() => !!window.KotonohaVerbWorkbench && !!document.querySelector('.vw-entry-grid'));
+    assert(document.querySelectorAll('#home .vw-entry-grid .vw-entry').length === 2, 'Homepage must expose both pinned learning modules');
+    assert(window.KotonohaVerbWorkbench.verbs.length >= 35, 'Verb workbench must include at least 35 N5-N4 core verbs');
+    assert(window.KotonohaVerbWorkbench.kind({word:'帰る',kana:'かえる',type:'二'}) === '一', '帰る must be protected as a false ichidan trap');
+    assert(window.KotonohaVerbWorkbench.forms({word:'行く',kana:'いく',type:'一'}).te === '行って', '行く te-form exception must be 行って');
+    assert(window.KotonohaVerbWorkbench.forms({word:'勉強する',kana:'べんきょうする',type:'三'}).masu === '勉強します', 'する compounds must conjugate correctly');
+    await page.locator('#home [data-open="vw-workbench"]').click();
+    await page.locator('#vw-workbench').waitFor({ state: 'visible' });
+    assert(await page.locator('#vw-verb-list .vw-pick').count() >= 35, 'Verb picker must render the full core verb bank');
+    await page.locator('#vw-filter').selectOption('二类');
+    assert(await page.locator('#vw-verb-list .vw-pick').count() >= 8, 'Verb category filter must work');
+    await page.locator('#vw-filter').selectOption('全部');
+    await page.locator('#vw-back').count().catch(() => 0);
+    await page.locator('#vw-workbench [data-back]').click();
+    await page.locator('#home').waitFor({ state: 'visible' });
+    await page.locator('#home [data-open="vw-tips"]').click();
+    await page.locator('#vw-tips').waitFor({ state: 'visible' });
+    assert(await page.locator('#vw-tips-list .vw-tip').count() === 10, 'Self-study tips must cover lessons 1–10 exactly once');
+    await page.locator('#vw-tips [data-tip-filter="4"]').click();
+    assert(await page.locator('#vw-tips-list .vw-tip:not(.hide)').count() === 1, 'Lesson quick filter must isolate one tip card');
+    assert(await page.locator('#vw-tips-list .vw-tip:not(.hide) [data-say]').count() === 2, 'Each tip must include two playable comparison examples');
+    await page.locator('#vw-tips [data-back]').click();
+    await page.locator('#home').waitFor({ state: 'visible' });
     await page.locator('.tabs button[data-page="home"]').click();
     await page.waitForFunction(() => Array.from(document.styleSheets).some(sheet => sheet.href && sheet.href.includes('/assets/app.css')));
     const stylesheetHealth = await page.evaluate(() => ({
