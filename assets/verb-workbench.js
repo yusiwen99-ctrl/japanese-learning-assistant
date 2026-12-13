@@ -67,7 +67,7 @@ function stepButton(key,label,step,enabled){
 function renderVerb(){
  let v=verbs[current],t=kind(v),f=forms(v),out=form==='ます'?f.masu:form==='ない'?f.nai:form==='た'?f.ta:f.te;
  const isSpecial=t==='三',endsRu=v.word.endsWith('る'),canStep2=diagnosisStep>=1&&!isSpecial,canStep3=diagnosisStep>=2&&endsRu&&!isSpecial;
- const wordStem=endsRu?v.word.slice(0,-1):v.word,kanaStem=endsRu?v.kana.slice(0,-1):v.kana;
+ const wordChars=[...v.word],kanaChars=[...v.kana],wordBeforeRu=endsRu?wordChars[wordChars.length-2]:'',kanaStem=endsRu?v.kana.slice(0,-1):v.kana,wordUsesKana=/[ぁ-んァ-ン]/.test(wordBeforeRu),wordPrefix=wordUsesKana?v.word.slice(0,-2):v.word.slice(0,-1),wordHighlight=wordUsesKana?wordBeforeRu:v.word.slice(0,-1),kanaHighlight=wordUsesKana?kanaStem.slice(-1):kanaStem;
  const locked3=isSpecial||(!isSpecial&&diagnosisStep===3)||(!endsRu&&diagnosisStep>=1);
  const lock3Text=isSpecial?'第 1 步已提前锁定为三类（特殊双雄），无需看第 3 步。':!endsRu?'第 2 步已提前锁定为一类（不是「る」结尾），无需看第 3 步。':'';
  $('vw-verb-list').innerHTML=verbs.filter(x=>filter==='全部'||kind(x)===filter[0]).map(x=>'<button class="vw-pick '+(x.word===v.word?'active':'')+'" data-pick="'+verbs.indexOf(x)+'"><b>'+x.word+'</b><small>'+x.kana+' · '+x.meaning+'</small></button>').join('');
