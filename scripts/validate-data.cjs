@@ -435,7 +435,7 @@ const grammarEnd = html.indexOf('\n];', grammarStart);
 assert(grammarEnd >= 0, 'N5 grammar library is not closed');
 const grammarSource = html.slice(grammarStart, grammarEnd);
 const grammarIds = [...grammarSource.matchAll(/\{\s*"?id"?\s*:\s*['"](g\d+)['"]\s*,\s*"?lessonId"?\s*:\s*['"](n[45]-l\d+)['"]/g)];
-assert(grammarIds.length === 77, 'N5 grammar library must contain exactly 77 grammar points (g01-g77)');
+assert(grammarIds.length === 68, 'Static grammar library must retain the 68 canonical N5 grammar points (g01-g23 and g33-g77)');
 const grammarLevelTags = [...grammarSource.matchAll(/\{\s*"?id"?\s*:\s*['"](g\d+)['"]\s*,\s*"?lessonId"?\s*:\s*['"](n[45]-l\d+)['"]\s*,\s*"?lesson"?\s*:\s*['"]第\d+课['"]\s*,\s*"?levelTag"?\s*:\s*['"]([^'"]+)['"]/g)];
 assert(grammarLevelTags.length === grammarIds.length, 'Every grammar point must declare an individual levelTag');
 for (const match of grammarLevelTags) {
@@ -1528,6 +1528,7 @@ for (const [name, ids] of [['vocabulary', n4VocabIds], ['grammar', n4GrammarIds]
 assert(appJs.includes('N4_CURRICULUM.forEach(lesson=>{const target=LESSONS.find(item=>item.id===lesson.id);const metadata='), 'N4 lesson index must be generated from curriculum_n4.json');
 assert(!appJs.includes("{id:'g24',lessonId:'n4-l01'") && !appJs.includes("'n4-l01':{"), 'Legacy hardcoded N4 lesson/grammar content must be removed from app.js');
 assert(bootJs.includes("n4Curriculum.length!==5") && appJs.includes('checkN4Question') && appJs.includes('n5Comparison'), 'N4 five-lesson loader, quiz interaction, or N5 comparison renderer is missing');
+assert(n4Curriculum.reduce((sum, lesson) => sum + lesson.grammar.length, 0) === 15 && appJs.includes('let n4GrammarLibraryId=78;') && appJs.includes('N4_CURRICULUM.forEach(lesson=>(lesson.grammar||[]).forEach(item=>GRAMMAR_ITEMS.push('), 'N4 grammar reference library must be generated from the 15 canonical curriculum grammar points');
 const n5Directory = curriculum.filter(item => /^n5-l(1[5-9]|2[0-5])$/.test(item.id));
 assert(n5Directory.length === 11 && n5Directory.every(item => item.title && Array.isArray(item.topics) && item.topics.length >= 2), 'N5 lessons 15–25 directory metadata must remain complete');
 console.log('Validated N4 Batch 1: five lessons, vocabulary/grammar/question ID uniqueness, golden lesson template, bilingual teacher scripts, N5 comparison modules, and single-source runtime loading.');
