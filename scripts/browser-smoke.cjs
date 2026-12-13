@@ -162,10 +162,16 @@ async function visitPracticeSection(page, name) {
     assert(await page.locator('#vw-verb-list .vw-pick').count() >= 8, 'Verb category filter must work');
     await page.locator('#vw-filter').selectOption('全部');
     await page.locator('#vw-verb-list .vw-pick').filter({hasText:'行く'}).click();
-    assert(await page.locator('#vw-target [data-answer="ie"]').isDisabled(), 'Third diagnosis step must start locked');
+    assert(await page.locator('#vw-target [data-step="3"]').count() === 0 && await page.locator('#vw-target .vw-highlight').count() === 0, 'Non-る verbs must not render third-step options or highlight markup');
+    assert(!(await page.locator('#vw-target').innerText()).includes('いくる') && !(await page.locator('#vw-target').innerText()).includes('行行る'), '行く must never be displayed as the fabricated words いくる or 行行る');
+    assert((await page.locator('#vw-target .vw-step-note').innerText()).trim() === '当前动词不涉及「る」前假名判断，无需执行第 3 步', 'Non-る verbs must show only the explicit gray third-step skip note');
     await page.locator('#vw-target [data-answer="special-no"]').click();
     await page.locator('#vw-target [data-answer="ru-no"]').click();
-    assert(await page.locator('#vw-target [data-answer="ie"]').isDisabled() && (await page.locator('#vw-target').innerText()).includes('无需看第 3 步'), 'Non-る verbs must lock and explain the skipped third step');
+    assert(await page.locator('#vw-target [data-step="3"]').count() === 0 && !(await page.locator('#vw-target').innerText()).includes('行行る'), 'After diagnosis, 行く must still contain no fabricated third-step material');
+    for (const word of ['飲む','買う']) {
+      await page.locator('#vw-verb-list .vw-pick').filter({hasText:word}).click();
+      assert(await page.locator('#vw-target [data-step="3"]').count() === 0 && await page.locator('#vw-target .vw-step-note').isVisible(), word+' must skip the third-step highlight and options');
+    }
     await page.locator('#vw-verb-list .vw-pick').filter({hasText:'食べる'}).click();
     await page.locator('#vw-target [data-answer="special-yes"]').click();
     assert((await page.locator('#vw-target [data-answer="special-yes"]').getAttribute('class')).includes('is-wrong'), 'Wrong diagnosis choice must receive visible coral error feedback');
@@ -175,7 +181,7 @@ async function visitPracticeSection(page, name) {
     assert(await page.locator('#vw-target .vw-highlight-word b').innerText() === 'べ' && await page.locator('#vw-target .vw-highlight-kana b').innerText() === 'べ', '食べる must highlight only the pre-る kana べ');
     await page.locator('#vw-verb-list .vw-pick').filter({hasText:'する'}).first().click();
     await page.locator('#vw-target [data-answer="special-yes"]').click();
-    assert(await page.locator('#vw-target [data-answer="ru-yes"]').isDisabled() && (await page.locator('#vw-target').innerText()).includes('无需看第 3 步'), 'する must lock later diagnosis steps after special classification');
+    assert(await page.locator('#vw-target [data-step="3"]').count() === 0 && await page.locator('#vw-target .vw-highlight').count() === 0 && await page.locator('#vw-target .vw-step-note').isVisible(), 'する must render only the gray third-step skip note after special classification');
     await page.locator('#vw-verb-list .vw-pick').filter({hasText:'帰る'}).click();
     await page.locator('#vw-target [data-answer="special-no"]').click();
     await page.locator('#vw-target [data-answer="ru-yes"]').click();
@@ -194,14 +200,20 @@ async function visitPracticeSection(page, name) {
     await page.setViewportSize({ width: 390, height: 844 });
     assert(await page.locator('#vw-tips-list .vw-tip').count() === 10, 'Self-study tips must cover lessons 1–10 exactly once');
     assert(await page.locator('#vw-tips h2').innerText() === '💡 自学防懵锦囊', 'Tips module title must be concise and consistent');
-    assert(await page.locator('#vw-tips-list .vw-tip').first().evaluate(node => node.open), 'First tip card must be expanded by default');
-    await page.locator('#vw-tips-list .vw-tip').first().locator('summary').click();
-    assert(!(await page.locator('#vw-tips-list .vw-tip').first().evaluate(node => node.open)), 'Tapping a tip title must collapse its card');
-    await page.locator('#vw-tips-list .vw-tip').first().locator('summary').click();
-    assert(await page.locator('#vw-tips-list .vw-tip').first().evaluate(node => node.open), 'Tapping a tip title again must expand its card');
-    assert(await page.locator('#vw-tips-list .vw-tip summary .vw-tip-arrow').count() === 10, 'Every tip title must show a disclosure arrow');
+    assert(await page.locator('#vw-tips-list .vw-tip').first().evaluate(node => node.classList.contains('is-open') && node.querySelector('.vw-tip-heading').getAttribute('aria-expanded') === 'true'), 'First tip card must be expanded by default');
+    const initialTipBody = await page.locator('#vw-tips-list .vw-tip').first().locator('.vw-tip-body').evaluate(node => ({height:node.offsetHeight,display:getComputedStyle(node).display,visibility:getComputedStyle(node).visibility,text:node.innerText}));
+    assert(initialTipBody.height > 50 && initialTipBody.display !== 'none' && initialTipBody.visibility === 'visible' && initialTipBody.text.includes('卡壳现场') && initialTipBody.text.includes('大白话破局') && initialTipBody.text.includes('一秒口诀') && initialTipBody.text.includes('错误示例') && initialTipBody.text.includes('正确示例'), 'Default-expanded tip body must render visible content with offsetHeight > 50: '+JSON.stringify(initialTipBody));
+    await page.locator('#vw-tips-list .vw-tip').first().locator('.vw-tip-heading').click();
+    const collapsedTipBody = await page.locator('#vw-tips-list .vw-tip').first().locator('.vw-tip-body').evaluate(node => ({height:node.offsetHeight,expanded:node.previousElementSibling.getAttribute('aria-expanded')}));
+    assert(collapsedTipBody.height === 0 && collapsedTipBody.expanded === 'false', 'Tapping a tip title must collapse its content area');
+    await page.locator('#vw-tips-list .vw-tip').first().locator('.vw-tip-heading').click();
+    const expandedTipBody = await page.locator('#vw-tips-list .vw-tip').first().locator('.vw-tip-body').evaluate(node => ({height:node.offsetHeight,rect:node.getBoundingClientRect().height,display:getComputedStyle(node).display,visibility:getComputedStyle(node).visibility,text:node.innerText}));
+    assert(expandedTipBody.height > 50 && expandedTipBody.rect > 50 && expandedTipBody.display === 'block' && expandedTipBody.visibility === 'visible' && expandedTipBody.text.includes('朗读'), 'Tapping a tip title must visibly expand the real content area above 50px: '+JSON.stringify(expandedTipBody));
+    assert(await page.locator('#vw-tips-list .vw-tip .vw-tip-heading .vw-tip-arrow').count() === 10, 'Every tip title must show a disclosure arrow');
     await page.locator('#vw-tips [data-tip-filter="4"]').click();
-    assert(await page.locator('#vw-tips-list .vw-tip:not(.hide)').evaluate(node => node.open), 'Selecting a lesson filter must automatically expand that lesson card');
+    assert(await page.locator('#vw-tips-list .vw-tip:not(.hide)').evaluate(node => node.classList.contains('is-open') && node.querySelector('.vw-tip-heading').getAttribute('aria-expanded') === 'true'), 'Selecting a lesson filter must automatically expand that lesson card');
+    const filteredTipBody = await page.locator('#vw-tips-list .vw-tip:not(.hide) .vw-tip-body').evaluate(node => ({height:node.offsetHeight,display:getComputedStyle(node).display,text:node.innerText}));
+    assert(filteredTipBody.height > 50 && filteredTipBody.display === 'block' && filteredTipBody.text.includes('卡壳现场') && filteredTipBody.text.includes('朗读'), 'Filtered lesson tip must show a real visible detail panel: '+JSON.stringify(filteredTipBody));
     assert(await page.locator('#vw-tips-list .vw-tip:not(.hide)').count() === 1, 'Lesson quick filter must isolate one tip card');
     assert(await page.locator('#vw-tips-list .vw-tip:not(.hide) [data-say]').count() === 2, 'Each tip must include two playable comparison examples');
     assert(await page.locator('#vw-tips-list .vw-tip:not(.hide) .vw-example-label.wrong').innerText() === '错误示例' && await page.locator('#vw-tips-list .vw-tip:not(.hide) .vw-example-label.correct').innerText() === '正确示例', 'Each tip must distinguish incorrect and corrected examples');
