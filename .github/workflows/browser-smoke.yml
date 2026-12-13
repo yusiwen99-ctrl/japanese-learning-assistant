@@ -29,7 +29,7 @@ jobs:
         run: |
           git fetch --no-tags origin main
           BASE_SHA=$(git merge-base origin/main HEAD)
-          for file in assets/audio.js assets/storage.js assets/timer.js assets/backup.js; do
+          for file in assets/audio.js assets/storage.js assets/timer.js assets/backup.js audio-manifest.json; do
             BASE_HASH=$(git show "$BASE_SHA:$file" | sha256sum | cut -d ' ' -f 1)
             HEAD_HASH=$(sha256sum "$file" | cut -d ' ' -f 1)
             test "$BASE_HASH" = "$HEAD_HASH" || exit 1
@@ -85,6 +85,7 @@ jobs:
           node --check assets/short-reading.js
           node --check assets/app.js
           node --check assets/boot.js
+          node --check assets/scene-dialogues.js
           node --check assets/audio.js
           node --check assets/sfx.js
           node --check assets/grammar-dictionary.js

@@ -18,6 +18,7 @@ const audioJs = fs.readFileSync('assets/audio.js', 'utf8');
 const bootJs = fs.readFileSync('assets/boot.js', 'utf8');
 const kanaJs = fs.readFileSync('assets/kana.js', 'utf8');
 const readingJs = fs.readFileSync('assets/short-reading.js', 'utf8');
+const sceneDialogueJs = fs.readFileSync('assets/scene-dialogues.js', 'utf8');
 const grammarDictionaryJs = fs.readFileSync('assets/grammar-dictionary.js', 'utf8');
 const readingCss = fs.readFileSync('assets/short-reading.css', 'utf8');
 const chapter1Data = JSON.parse(fs.readFileSync('data/chapter1_prep.json', 'utf8'));
@@ -31,7 +32,7 @@ const progressJs = fs.readFileSync('assets/progress.js', 'utf8');
 const timerJs = fs.readFileSync('assets/timer.js', 'utf8');
 const appCss = fs.readFileSync('assets/app.css', 'utf8');
 const illustrationJs = fs.readFileSync('assets/vocab-illustrations.js', 'utf8');
-const html = markup + '\n' + storageJs + '\n' + backupJs + '\n' + progressJs + '\n' + timerJs + '\n' + audioJs + '\n' + bootJs + '\n' + appJs + '\n' + readingJs + '\n' + appCss + '\n' + readingCss;
+const html = markup + '\n' + storageJs + '\n' + backupJs + '\n' + progressJs + '\n' + timerJs + '\n' + audioJs + '\n' + bootJs + '\n' + appJs + '\n' + readingJs + '\n' + sceneDialogueJs + '\n' + appCss + '\n' + readingCss;
 
 const navStart = markup.indexOf('<nav class="tabs"');
 const navEnd = markup.indexOf('</nav>', navStart);
@@ -1189,6 +1190,42 @@ assert(shadowBank.length===50,'Shadowing practice must contain exactly 50 lines'
 assert(shadowBank.every(q=>[q.jp,q.kana,q.zh,q.group].every(x=>typeof x==='string'&&x.trim())),'Every shadowing line must include Japanese, kana, Chinese, and group metadata');
 const shadowGroups=shadowBank.reduce((out,q)=>(out[q.group]=(out[q.group]||0)+1,out),{});
 assert(['基础问候','日常交流','购物与点餐','问路与交通','求助与确认'].every(group=>shadowGroups[group]===10)&&Object.keys(shadowGroups).length===5,'Shadowing practice must contain five fixed groups of ten sentences');
+
+const sceneDataStart=sceneDialogueJs.indexOf('const SCENES=['),sceneDataEnd=sceneDialogueJs.indexOf('];\nconst state=',sceneDataStart);
+assert(sceneDataStart>=0&&sceneDataEnd>sceneDataStart,'Batch 3 scene dialogue data block is missing');
+const sceneData=sceneDialogueJs.slice(sceneDataStart,sceneDataEnd);
+const sceneBlocks=sceneData.split(/\n\{id:'/).slice(1);
+assert(sceneBlocks.length===6,'Batch 3 must include exactly six daily-life scenarios');
+const expectedScenes=['pharmacy','airport','restaurant','subway','suica','bank'];
+assert(expectedScenes.every(id=>sceneData.includes("id:'"+id+"'")),'Batch 3 scenario coverage is incomplete');
+for(const block of sceneBlocks){
+ const roles=[...block.matchAll(/role:'(staff|user)'/g)].map(match=>match[1]);
+ const staff=roles.filter(role=>role==='staff').length,user=roles.filter(role=>role==='user').length;
+ assert(staff===4&&user===4&&roles.join(',')==='staff,user,staff,user,staff,user,staff,user','Each scene must contain four complete alternating staff/customer rounds');
+ assert((block.match(/kana:/g)||[]).length===8&&(block.match(/zh:/g)||[]).length===8&&(block.match(/keywords:/g)||[]).length===8,'Every scene dialogue line must include kana, Chinese meaning, and matching keywords');
+ assert(block.indexOf("role:'staff'")<block.indexOf("role:'user'"),'Every scene must begin with the staff member');
+}
+assert(sceneDialogueJs.includes('shadowModeShort')&&sceneDialogueJs.includes('shadowModeScene')&&sceneDialogueJs.includes('生存短句（50句）')&&sceneDialogueJs.includes('情景对话（6大场景）'),'The in-module two-mode switch is missing');
+const sceneOperationStart=sceneDialogueJs.indexOf('<div class="scene-actions"><button type="button" class="btn" id="scenePlay">');
+const sceneOperationEnd=sceneDialogueJs.indexOf('</div>',sceneOperationStart);
+const sceneOperationRow=sceneDialogueJs.slice(sceneOperationStart,sceneOperationEnd);
+assert(sceneOperationStart>=0&&sceneOperationEnd>sceneOperationStart&&sceneOperationRow.split('<button').length-1===2,'Scene operation row must contain exactly the listen and primary recording buttons');
+assert(!sceneDialogueJs.includes('id="sceneStop"')&&!sceneDialogueJs.includes("$('sceneStop')"),'Scene practice must not include a duplicate standalone stop-recording control');
+assert(sceneDialogueJs.includes("$('sceneRecord').onclick=()=>state.recorder||state.recordingPending?stopRecording():recordCurrent();")&&sceneDialogueJs.includes("button.textContent='停止录音'")&&sceneDialogueJs.includes("button.textContent='开始录音'"),'The primary scene recording button must toggle immediately between start and stop states, including pending microphone acquisition');
+console.log('Validated single-button scene recording start/stop interaction and absence of duplicate stop control.');
+assert(sceneDialogueJs.includes('function matches(transcript,target)')&&sceneDialogueJs.includes("['は','わ']")&&sceneDialogueJs.includes("['へ','え']")&&sceneDialogueJs.includes("['を','お']"),'Flexible Japanese speech matching and particle homophone tolerance are missing');
+assert(sceneDialogueJs.includes('await praise();if(token!==state.session)return;')&&sceneDialogueJs.includes('speakFlashcardEncouragement(phrase)'),'Pass advancement must wait for Shinnosuke encouragement playback');
+assert(sceneDialogueJs.includes('🎤 跟读通关')&&sceneDialogueJs.includes('course-shadow-pass'),'Core course examples must expose the shared shadowing pass control');
+assert(!sceneDialogueJs.includes('shortReading')&&!sceneDialogueJs.includes('worldShort'),'Batch 3 must not add shadowing controls to World Short Reading');
+assert(appJs.includes('flashcardJapaneseVoiceCache')&&appJs.includes("addEventListener('voiceschanged'")&&appJs.includes("button.textContent='停止播放'"),'Japanese TTS voice selection must be cached and short-sentence playback must expose an immediate stop state');
+assert(sceneDialogueJs.includes('Promise.resolve().then(()=>{')&&sceneDialogueJs.includes("sceneButton.textContent='开始录音';sceneButton.disabled=false")&&sceneDialogueJs.includes("courseButton.textContent='开始录音';courseButton.disabled=false"),'Scene and course recording controls must restore immediately before microtask device cleanup');
+assert(appJs.includes("$('recordStart').disabled=false;$('recordStop').disabled=true;$('recordStatus').textContent='录音已停止，麦克风正在释放…';")&&appJs.includes('Promise.resolve().then(()=>{'),'Survival-sentence stop must update controls immediately and defer recorder cleanup to a microtask');
+assert(audioJs.includes('function ensureAudio(){if(!state.audio){state.audio=new global.Audio();')&&audioJs.includes('return state.audio;}'),'Common audio playback must reuse the singleton audio element');
+assert(appJs.includes('function chooseFlashcardJapaneseVoice(){if(!flashcardJapaneseVoiceCacheChecked)refreshFlashcardJapaneseVoiceCache();return flashcardJapaneseVoiceCache;}'),'Japanese voice selection must use its cached ja-JP result instead of rescanning voices per play');
+assert(sceneDialogueJs.includes('await praise();if(token!==state.session)return;'),'Dialogue progression must still wait for complete Shinnosuke praise playback');
+assert(sceneDialogueJs.includes('let stopRequested=false,tracksReleased=false')&&sceneDialogueJs.includes('if(stream&&!stopRequested&&!tracksReleased)'),'Scene recorder cleanup must release each microphone track exactly once after stop or fallback');
+assert(bootJs.includes('scene-dialogues.js?v=20261213-batch3-ios-response-v6')&&bootJs.includes('app.js?v=20261213-ios-audio-response-v6'),'The Batch 3 module and app bundle must load with the current iOS response cache version');
+
 const mockBank=extractArrayLiteral(html,'MOCK_EXAM_QUESTIONS');
 assert(mockBank.length===50,'Mock exam bank must contain exactly 50 questions');
 assert(mockBank.every(q=>[q.jp,q.kana,q.zh,q.why,q.distractors].every(x=>typeof x==='string'&&x.trim())),'Every mock exam question must include full answer sentence, kana, translation, detailed explanation, and distractor analysis');
@@ -1200,13 +1237,13 @@ console.log('Validated ' + vocabulary.length + ' vocabulary items, ' + verbs.len
 
 // Keep exported Blob URLs alive long enough for slower mobile browser download handoff.
 assert(html.includes('setTimeout(()=>URL.revokeObjectURL(url),60000)'), 'Backup export must not revoke its object URL too early on mobile browsers');
-assert(html.includes("else if(activePage!==page&&'speechSynthesis'in window&&!flashcardEncouragementPlaying){speakToken++;window.speechSynthesis.cancel();}"), 'Changing sections must cancel pending and active speech playback');
-assert(html.includes("document.addEventListener('visibilitychange',()=>{if(document.hidden){") && html.includes("speakToken++;if('speechSynthesis'in window)window.speechSynthesis.cancel();"), 'Backgrounding the browser must stop speech playback from every section');
-assert(html.includes("speakToken++;if('speechSynthesis'in window)window.speechSynthesis.cancel();});setInterval"), 'Leaving the page must cancel pending speech playback');
+assert(html.includes("else if(activePage!==page&&'speechSynthesis'in window&&!flashcardEncouragementPlaying){speakToken++;Promise.resolve().then(()=>{if(!flashcardEncouragementPlaying)window.speechSynthesis.cancel();});}"), 'Changing sections must defer speech cancellation until after immediate UI updates');
+assert(html.includes("document.addEventListener('visibilitychange',()=>{if(document.hidden){") && html.includes("speakToken++;if('speechSynthesis'in window&&!flashcardEncouragementPlaying)Promise.resolve().then(()=>{if(!flashcardEncouragementPlaying)window.speechSynthesis.cancel();});"), 'Backgrounding the browser must defer speech cleanup while preserving completed praise playback');
+assert(html.includes("speakToken++;if('speechSynthesis'in window)Promise.resolve().then(()=>window.speechSynthesis.cancel());});setInterval"), 'Leaving the page must defer speech cleanup without blocking the page transition');
 assert(html.includes('if(!shadowBlob.size){shadowBlob=null;') && html.includes('没有采集到有效音频'), 'Empty microphone recordings must not be exposed as playable recordings');
 assert(html.includes('let acquiredStream=null,createdRecorder=null;') && html.includes('if(createdRecorder&&shadowRecorder===createdRecorder)shadowRecorder=null;'), 'Recorder startup failures must clear stale recorder references');
-assert(html.includes('try{shadowRecorder.stop();}catch(e){') && html.includes('麦克风已释放'), 'Recorder stop exceptions must release microphone tracks and restore controls');
-assert(html.includes("$('recordStart').disabled=true;\n let acquiredStream=null,createdRecorder=null;"), 'The record-start control must disable immediately to prevent overlapping permission requests');
+assert(html.includes('try{if(recorder.state!==\'inactive\')recorder.stop();}') && html.includes('if(stream)stream.getTracks().forEach(t=>t.stop())') && html.includes('麦克风已释放'), 'Deferred recorder stop exceptions must release microphone tracks and restore controls');
+assert(html.includes("$('recordStart').disabled=true;$('recordStop').disabled=true;$('recordStatus').textContent='正在申请麦克风…';shadowStopPending=false;"), 'The record-start control must update immediately to prevent overlapping permission requests');
 assert(html.includes('let backupImportInProgress=false;'), 'Backup import must prevent overlapping FileReader operations');
 assert(html.includes('if(backupImportInProgress)return;'), 'Repeated import clicks must be ignored while a file is being read');
 assert(html.includes('importButton.disabled=true;') && html.includes('importButton.disabled=false;'), 'Import button must be disabled during asynchronous file reading and restored afterwards');
