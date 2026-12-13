@@ -485,6 +485,23 @@ async function visitPracticeSection(page, name) {
     };
     assert(n4RenderChecks.title && n4RenderChecks.example && n4RenderChecks.grammarPitfalls && n4VocabularyCount === 13 && n4RenderChecks.grammarCount === 3 && n4RenderChecks.questionCount === 9 && n4RenderChecks.kanaExampleCount >= 6,
       'N4 first lesson golden-template render mismatch: ' + JSON.stringify(n4RenderChecks));
+    await page.locator('#modalContent .course-shadow-pass').first().waitFor({ state: 'visible' });
+    const n4UiChecks = await page.evaluate(() => {
+      const heading = document.querySelector('#modalContent .n4-lesson-detail section h3')?.textContent || '';
+      const options = document.querySelector('#modalContent .n4-question-options');
+      const labels = [...(options?.querySelectorAll('label') || [])];
+      const rects = labels.map(label => label.getBoundingClientRect());
+      return {
+        heading,
+        optionLayout: options ? getComputedStyle(options).display : '',
+        optionRows: rects.length === 4 && rects.every((rect, index) => index === 0 || rect.top > rects[index - 1].top),
+        optionTargets: rects.every(rect => rect.height >= 44),
+        inlinePassButtons: document.querySelectorAll('#modalContent .course-shadow-pass').length,
+        bottomPanel: !!document.querySelector('#courseShadowPanel')
+      };
+    });
+    assert(n4UiChecks.heading.startsWith('1. 理解核心表达') && n4UiChecks.optionLayout === 'grid' && n4UiChecks.optionRows && n4UiChecks.optionTargets && n4UiChecks.inlinePassButtons >= 6 && !n4UiChecks.bottomPanel,
+      'N4 mobile quiz layout, Arabic subsection numbering, and in-card shadowing mismatch: ' + JSON.stringify(n4UiChecks));
     const firstN4Question = page.locator('#modalContent .n4-question').first();
     await firstN4Question.locator('input[type="radio"]').nth(0).check();
     await firstN4Question.locator('button').click();

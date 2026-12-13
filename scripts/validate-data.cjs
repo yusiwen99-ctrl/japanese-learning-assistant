@@ -1230,7 +1230,10 @@ assert(audioJs.includes('function ensureAudio(){if(!state.audio){state.audio=new
 assert(appJs.includes('function chooseFlashcardJapaneseVoice(){if(!flashcardJapaneseVoiceCacheChecked)refreshFlashcardJapaneseVoiceCache();return flashcardJapaneseVoiceCache;}'),'Japanese voice selection must use its cached ja-JP result instead of rescanning voices per play');
 assert(sceneDialogueJs.includes('await praise();if(token!==state.session)return;'),'Dialogue progression must still wait for complete Shinnosuke praise playback');
 assert(sceneDialogueJs.includes('let stopRequested=false,tracksReleased=false')&&sceneDialogueJs.includes('if(stream&&!stopRequested&&!tracksReleased)'),'Scene recorder cleanup must release each microphone track exactly once after stop or fallback');
-assert(bootJs.includes('scene-dialogues.js?v=20261213-batch3-ios-response-v6')&&bootJs.includes('app.js?v=20261214-n4-batch1-v1'),'The Batch 3 module and app bundle must load with the current iOS response cache version');
+assert(bootJs.includes('scene-dialogues.js?v=20261214-n4-inline-shadow-v2')&&bootJs.includes('app.js?v=20261214-n4-inline-shadow-v2'),'The Batch 3 module and app bundle must load with the current iOS response cache version');
+assert(sceneDialogueJs.includes('function injectCourseButtons(root)')&&sceneDialogueJs.includes('⏹ 停止并判分')&&sceneDialogueJs.includes('✅ 已通关')&&!sceneDialogueJs.includes('courseShadowPanel')&&!sceneDialogueJs.includes('scrollIntoView'),'Course-example shadowing must remain in-card with no shared bottom panel or automatic scrolling');
+assert(sceneDialogueJs.includes('await praise();if(token!==state.session)return;'),'Course-example pass state must wait for the Shinnosuke encouragement audio to finish');
+assert(appJs.includes("String(section[0]||'').replace(/^[一二三四五六七八九十]+、/,String(index+1)+'. ')"),'N4 teaching subsection headings must use Arabic-numbered hierarchy');
 
 const mockBank=extractArrayLiteral(html,'MOCK_EXAM_QUESTIONS');
 assert(mockBank.length===50,'Mock exam bank must contain exactly 50 questions');
