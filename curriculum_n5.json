@@ -341,8 +341,25 @@
       "日程安排与时间询问"
     ],
     "status": "locked",
-    "vocabularyIds": [],
-    "grammarIds": [],
+    "vocabularyIds": [
+      "v268",
+      "v269",
+      "v270",
+      "v271",
+      "v272",
+      "v273",
+      "v274",
+      "v275",
+      "v276",
+      "v277",
+      "v278",
+      "v279"
+    ],
+    "grammarIds": [
+      "g33",
+      "g34",
+      "g35"
+    ],
     "levelTag": "N5"
   },
   {
@@ -355,8 +372,25 @@
       "每周次数等频率表达"
     ],
     "status": "locked",
-    "vocabularyIds": [],
-    "grammarIds": [],
+    "vocabularyIds": [
+      "v280",
+      "v281",
+      "v282",
+      "v283",
+      "v284",
+      "v285",
+      "v286",
+      "v287",
+      "v288",
+      "v289",
+      "v290",
+      "v291"
+    ],
+    "grammarIds": [
+      "g36",
+      "g37",
+      "g38"
+    ],
     "levelTag": "N5_N4"
   },
   {
@@ -369,8 +403,25 @@
       "近く／向かい与存在句"
     ],
     "status": "locked",
-    "vocabularyIds": [],
-    "grammarIds": [],
+    "vocabularyIds": [
+      "v292",
+      "v293",
+      "v294",
+      "v295",
+      "v296",
+      "v297",
+      "v298",
+      "v299",
+      "v300",
+      "v301",
+      "v302",
+      "v303"
+    ],
+    "grammarIds": [
+      "g39",
+      "g40",
+      "g41"
+    ],
     "levelTag": "N5_N4"
   },
   {
@@ -384,8 +435,25 @@
       "乗ります／降ります／乗り換えます"
     ],
     "status": "locked",
-    "vocabularyIds": [],
-    "grammarIds": [],
+    "vocabularyIds": [
+      "v304",
+      "v305",
+      "v306",
+      "v307",
+      "v308",
+      "v309",
+      "v310",
+      "v311",
+      "v312",
+      "v313",
+      "v314",
+      "v315"
+    ],
+    "grammarIds": [
+      "g42",
+      "g43",
+      "g44"
+    ],
     "levelTag": "N5_N4"
   },
   {
@@ -398,8 +466,25 @@
       "进行中与结果状态初步辨析"
     ],
     "status": "locked",
-    "vocabularyIds": [],
-    "grammarIds": [],
+    "vocabularyIds": [
+      "v316",
+      "v317",
+      "v318",
+      "v319",
+      "v320",
+      "v321",
+      "v322",
+      "v323",
+      "v324",
+      "v325",
+      "v326",
+      "v327"
+    ],
+    "grammarIds": [
+      "g45",
+      "g46",
+      "g47"
+    ],
     "levelTag": "N5"
   },
   {
@@ -412,8 +497,25 @@
       "持っています／知っています"
     ],
     "status": "locked",
-    "vocabularyIds": [],
-    "grammarIds": [],
+    "vocabularyIds": [
+      "v328",
+      "v329",
+      "v330",
+      "v331",
+      "v332",
+      "v333",
+      "v334",
+      "v335",
+      "v336",
+      "v337",
+      "v338",
+      "v339"
+    ],
+    "grammarIds": [
+      "g48",
+      "g49",
+      "g50"
+    ],
     "levelTag": "N5"
   },
   {
@@ -426,8 +528,25 @@
       "た形＋あとで"
     ],
     "status": "locked",
-    "vocabularyIds": [],
-    "grammarIds": [],
+    "vocabularyIds": [
+      "v340",
+      "v341",
+      "v342",
+      "v343",
+      "v344",
+      "v345",
+      "v346",
+      "v347",
+      "v348",
+      "v349",
+      "v350",
+      "v351"
+    ],
+    "grammarIds": [
+      "g51",
+      "g52",
+      "g53"
+    ],
     "levelTag": "N5"
   },
   {
@@ -440,8 +559,25 @@
       "たり～たりします"
     ],
     "status": "locked",
-    "vocabularyIds": [],
-    "grammarIds": [],
+    "vocabularyIds": [
+      "v352",
+      "v353",
+      "v354",
+      "v355",
+      "v356",
+      "v357",
+      "v358",
+      "v359",
+      "v360",
+      "v361",
+      "v362",
+      "v363"
+    ],
+    "grammarIds": [
+      "g54",
+      "g55",
+      "g56"
+    ],
     "levelTag": "N5"
   },
   {
@@ -454,8 +590,25 @@
       "ます形去ます＋ませんか"
     ],
     "status": "locked",
-    "vocabularyIds": [],
-    "grammarIds": [],
+    "vocabularyIds": [
+      "v364",
+      "v365",
+      "v366",
+      "v367",
+      "v368",
+      "v369",
+      "v370",
+      "v371",
+      "v372",
+      "v373",
+      "v374",
+      "v375"
+    ],
+    "grammarIds": [
+      "g57",
+      "g58",
+      "g59"
+    ],
     "levelTag": "N5_N4"
   },
   {
@@ -468,8 +621,25 @@
       "て形＋はいけません"
     ],
     "status": "locked",
-    "vocabularyIds": [],
-    "grammarIds": [],
+    "vocabularyIds": [
+      "v376",
+      "v377",
+      "v378",
+      "v379",
+      "v380",
+      "v381",
+      "v382",
+      "v383",
+      "v384",
+      "v385",
+      "v386",
+      "v387"
+    ],
+    "grammarIds": [
+      "g60",
+      "g61",
+      "g62"
+    ],
     "levelTag": "N5_N4"
   },
   {
@@ -482,8 +652,25 @@
       "义务与免除的场景判断"
     ],
     "status": "locked",
-    "vocabularyIds": [],
-    "grammarIds": [],
+    "vocabularyIds": [
+      "v388",
+      "v389",
+      "v390",
+      "v391",
+      "v392",
+      "v393",
+      "v394",
+      "v395",
+      "v396",
+      "v397",
+      "v398",
+      "v399"
+    ],
+    "grammarIds": [
+      "g63",
+      "g64",
+      "g65"
+    ],
     "levelTag": "N5"
   },
   {
@@ -496,8 +683,25 @@
       "趣味は＋辞书形＋ことです"
     ],
     "status": "locked",
-    "vocabularyIds": [],
-    "grammarIds": [],
+    "vocabularyIds": [
+      "v400",
+      "v401",
+      "v402",
+      "v403",
+      "v404",
+      "v405",
+      "v406",
+      "v407",
+      "v408",
+      "v409",
+      "v410",
+      "v411"
+    ],
+    "grammarIds": [
+      "g66",
+      "g67",
+      "g68"
+    ],
     "levelTag": "N5"
   },
   {
@@ -510,8 +714,25 @@
       "た形＋り～たりします（动作列举）"
     ],
     "status": "locked",
-    "vocabularyIds": [],
-    "grammarIds": [],
+    "vocabularyIds": [
+      "v412",
+      "v413",
+      "v414",
+      "v415",
+      "v416",
+      "v417",
+      "v418",
+      "v419",
+      "v420",
+      "v421",
+      "v422",
+      "v423"
+    ],
+    "grammarIds": [
+      "g69",
+      "g70",
+      "g71"
+    ],
     "levelTag": "N5"
   },
   {
@@ -524,8 +745,25 @@
       "くれます（别人给我或我方）"
     ],
     "status": "locked",
-    "vocabularyIds": [],
-    "grammarIds": [],
+    "vocabularyIds": [
+      "v424",
+      "v425",
+      "v426",
+      "v427",
+      "v428",
+      "v429",
+      "v430",
+      "v431",
+      "v432",
+      "v433",
+      "v434",
+      "v435"
+    ],
+    "grammarIds": [
+      "g72",
+      "g73",
+      "g74"
+    ],
     "levelTag": "N5"
   },
   {
@@ -538,8 +776,24 @@
       "形容词与名词的让步表达"
     ],
     "status": "locked",
-    "vocabularyIds": [],
-    "grammarIds": [],
+    "vocabularyIds": [
+      "v436",
+      "v437",
+      "v438",
+      "v439",
+      "v440",
+      "v441",
+      "v442",
+      "v443",
+      "v444",
+      "v445",
+      "v446"
+    ],
+    "grammarIds": [
+      "g75",
+      "g76",
+      "g77"
+    ],
     "levelTag": "N5"
   },
   {

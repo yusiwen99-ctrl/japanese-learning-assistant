@@ -81,7 +81,7 @@ assert(Object.keys(audioManifest.entries).filter(id=>/^ch1_0[1-3]_(?:s[1-4]|q|a|
 assert(readingJs.includes("PREF_KEY='kotonoha.shortReading.display.v1'") && readingJs.includes('jp:true,zh:true,kana:false,romaji:false'), 'Short-reading display preferences or defaults are missing');
 assert(audioJs.includes('rate===0.8?0.8') && audioJs.includes('data-audio-rate="0.8"'), 'Shared audio engine must support 0.8x playback');
 assert(!/[\p{Extended_Pictographic}]/u.test(markup+appJs), 'Emoji glyphs must not appear in homepage or application interface source');
-assert(vocabulary.length >= 267, 'The core vocabulary set must contain at least 267 entries including the first three N4 lessons');
+assert(vocabulary.length === 446, 'The complete vocabulary set must contain exactly 446 entries (v001-v446)');
 const illustrationContext = { window: {} };
 vm.runInNewContext(illustrationJs, illustrationContext);
 const illustrationApi = illustrationContext.window.KOTONOHA_VOCAB_ART;
@@ -408,7 +408,7 @@ assert(appJs.includes('日本語の文字') && appJs.includes('日本語の構�
 assert((appJs.match(/class=\\?\"home-intro-module\\?\"/g)||[]).length===2, 'Intro must contain exactly two modules and no legacy sections');
 assert(appJs.includes('inline-flex') && appJs.includes('home-intro-word') && appJs.includes('home-intro-particle'), 'Intro sentence blocks must use aligned inline-flex word capsules and particles');
 assert(appJs.includes('n5-review-shortcut') && appJs.includes('N5_COMPREHENSIVE_REVIEW'), 'N5 comprehensive review shortcut or data is missing');
-assert(foundationDataContext.__n5Review && foundationDataContext.__n5Review.questions.length >= 20, 'N5 comprehensive review must contain at least twenty test questions');
+assert(foundationDataContext.__n5Review && foundationDataContext.__n5Review.questions.length === 35, 'N5 comprehensive review must contain exactly 35 test questions');
 assert(foundationDataContext.__n5Review.quickReferences.some(group => group.title.includes('助词')) && foundationDataContext.__n5Review.quickReferences.some(group => group.title.includes('动词活用')), 'N5 review quick references are incomplete');
 for (const question of foundationDataContext.__n5Review.questions) {
  assert(Array.isArray(question) && question.length === 4 && Array.isArray(question[1]) && question[1].length === 4, 'N5 review question schema must be four elements with four options');
@@ -429,7 +429,7 @@ const grammarEnd = html.indexOf('\n];', grammarStart);
 assert(grammarEnd >= 0, 'N5 grammar library is not closed');
 const grammarSource = html.slice(grammarStart, grammarEnd);
 const grammarIds = [...grammarSource.matchAll(/\{id:['"](g\d+)['"],lessonId:['"](n[45]-l\d+)['"']/g)];
-assert(grammarIds.length >= 20, 'N5 grammar library has fewer than 20 grammar points');
+assert(grammarIds.length === 77, 'N5 grammar library must contain exactly 77 grammar points (g01-g77)');
 const grammarLevelTags = [...grammarSource.matchAll(/\{id:['"](g\d+)['"],lessonId:['"](n[45]-l\d+)['"],lesson:['"]第\d+课['"],levelTag:['"]([^'"]+)['"]/g)];
 assert(grammarLevelTags.length === grammarIds.length, 'Every grammar point must declare an individual levelTag');
 for (const match of grammarLevelTags) {
