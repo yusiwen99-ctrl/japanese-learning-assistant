@@ -1204,7 +1204,7 @@ for(const block of sceneBlocks){
  assert((block.match(/kana:/g)||[]).length===8&&(block.match(/zh:/g)||[]).length===8&&(block.match(/keywords:/g)||[]).length===8,'Every scene dialogue line must include kana, Chinese meaning, and matching keywords');
  assert(block.indexOf("role:'staff'")<block.indexOf("role:'user'"),'Every scene must begin with the staff member');
 }
-assert(sceneDialogueJs.includes("id:'shadowModeShort'")&&sceneDialogueJs.includes("id:'shadowModeScene'")&&sceneDialogueJs.includes('生存短句（50句）')&&sceneDialogueJs.includes('情景对话（6大场景）'),'The in-module two-mode switch is missing');
+assert(sceneDialogueJs.includes('id=\"shadowModeShort\"')&&sceneDialogueJs.includes('id=\"shadowModeScene\"')&&sceneDialogueJs.includes('生存短句（50句）')&&sceneDialogueJs.includes('情景对话（6大场景）'),'The in-module two-mode switch is missing');
 assert(sceneDialogueJs.includes('function matches(transcript,target)')&&sceneDialogueJs.includes("['は','わ']")&&sceneDialogueJs.includes("['へ','え']")&&sceneDialogueJs.includes("['を','お']"),'Flexible Japanese speech matching and particle homophone tolerance are missing');
 assert(sceneDialogueJs.includes('await praise();if(token!==state.session)return;')&&sceneDialogueJs.includes('speakFlashcardEncouragement(phrase)'),'Pass advancement must wait for Shinnosuke encouragement playback');
 assert(sceneDialogueJs.includes('🎤 跟读通关')&&sceneDialogueJs.includes('course-shadow-pass'),'Core course examples must expose the shared shadowing pass control');
