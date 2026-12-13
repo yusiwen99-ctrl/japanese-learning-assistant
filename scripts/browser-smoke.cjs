@@ -182,6 +182,9 @@ async function visitPracticeSection(page, name) {
     await page.locator('#vw-verb-list .vw-pick').filter({hasText:'する'}).first().click();
     await page.locator('#vw-target [data-answer="special-yes"]').click();
     assert(await page.locator('#vw-target [data-step="3"]').count() === 0 && await page.locator('#vw-target .vw-highlight').count() === 0 && await page.locator('#vw-target .vw-step-note').isVisible(), 'する must render only the gray third-step skip note after special classification');
+    await page.locator('#vw-verb-list .vw-pick').filter({hasText:'来る'}).first().click();
+    await page.locator('#vw-target [data-answer="special-yes"]').click();
+    assert(await page.locator('#vw-target [data-step="3"]').count() === 0 && await page.locator('#vw-target .vw-highlight').count() === 0 && await page.locator('#vw-target .vw-step-note').isVisible(), '来る must render only the gray third-step skip note after special classification');
     await page.locator('#vw-verb-list .vw-pick').filter({hasText:'帰る'}).click();
     await page.locator('#vw-target [data-answer="special-no"]').click();
     await page.locator('#vw-target [data-answer="ru-yes"]').click();
