@@ -304,7 +304,7 @@ let n5ReviewIndex=0,n5ReviewScore=0,n5ReviewAnswered=false;
 function openN5ComprehensiveReview(){
  const host=document.createElement('div');host.className='detail n5-comprehensive-review';const h=document.createElement('h2');h.textContent=N5_COMPREHENSIVE_REVIEW.title;host.append(h);
  N5_COMPREHENSIVE_REVIEW.quickReferences.forEach(group=>{const card=document.createElement('div');card.className='lesson';const title=document.createElement('h3');title.textContent=group.title;card.append(title);group.items.forEach(item=>{const row=document.createElement('p');row.innerHTML='<b>'+item[0]+'</b>　'+item[1];card.append(row);});host.append(card);});
- const note=document.createElement('p');note.className='sub';note.textContent='先查助词与动词活用，再完成20道综合测试题。每题提交后显示正确答案和解析。';host.append(note);
+ const note=document.createElement('p');note.className='sub';note.textContent='先查助词与动词活用，再完成35道综合测试题。每题提交后显示正确答案和解析。';host.append(note);
  const start=document.createElement('button');start.className='btn';start.textContent='开始综合测试';start.addEventListener('click',startN5ReviewTest);host.append(start);
  $('modalTitle').textContent='';$('modalContent').replaceChildren(host);showModal();$('modal').classList.add('menu-modal');
 }
