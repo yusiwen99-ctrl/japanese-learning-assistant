@@ -85,6 +85,7 @@ jobs:
           node --check assets/short-reading.js
           node --check assets/app.js
           node --check assets/boot.js
+          node --check assets/scene-dialogues.js
           node --check assets/audio.js
           node --check assets/sfx.js
           node --check assets/grammar-dictionary.js
