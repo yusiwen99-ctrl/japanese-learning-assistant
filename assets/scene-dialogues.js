@@ -84,7 +84,7 @@ function stopCapture(){
  state.recognition=null;state.recorder=null;state.stream=null;state.recordingPending=false;
  const sceneButton=$('sceneRecord'),courseButton=state.courseButton;
  if(sceneButton){sceneButton.textContent='开始录音';sceneButton.disabled=false;sceneButton.setAttribute('aria-pressed','false');}
- if(courseButton){courseButton.textContent=courseButton.dataset.passed==='true'?'✅ 已通关':'🎤 跟读通关';courseButton.disabled=false;courseButton.setAttribute('aria-pressed','false');}
+ if(courseButton){courseButton.textContent='开始录音';courseButton.disabled=false;courseButton.setAttribute('aria-pressed','false');courseButton.textContent=courseButton.dataset.passed==='true'?'✅ 已通关':'🎤 跟读通关';}
  Promise.resolve().then(()=>{
   if(recognition){try{recognition.abort();}catch(e){}}
   let stopRequested=false,tracksReleased=false;
@@ -191,8 +191,8 @@ async function recordCourse(target,button,status){
    const matched=alternatives.find(value=>matches(value,target));
    if(!matched){status.textContent='识别结果：'+(alternatives[0]||'未识别')+'。请再次点击重练。';stopCapture();return;}
    state.passed=true;stopCapture();button.disabled=true;button.textContent='通关确认中…';status.textContent='识别正确！正在播放新之助风格通关提示音与鼓励语音。';
-   await praise();
-   if(token===state.session&&status.isConnected){button.dataset.passed='true';button.classList.add('is-passed');button.disabled=false;button.textContent='✅ 已通关';button.setAttribute('aria-pressed','false');status.textContent='✓ 识别通过！可以再次点击重练。';}
+   await praise();if(token!==state.session)return;
+   if(status.isConnected){button.dataset.passed='true';button.classList.add('is-passed');button.disabled=false;button.textContent='✅ 已通关';button.setAttribute('aria-pressed','false');status.textContent='✓ 识别通过！可以再次点击重练。';}
   };
   recognition.onerror=event=>{if(token!==state.session||state.passed)return;const messages={'no-speech':'没有检测到清晰语音，请再次点击重练。','not-allowed':'麦克风或语音识别权限未开启。','network':'语音识别网络连接失败，请检查网络后重试。','audio-capture':'没有检测到麦克风。'};status.textContent=messages[event.error]||'语音识别未完成，请再次点击重练。';stopCapture();};
   recognition.onend=()=>{if(state.recognition===recognition)state.recognition=null;if(token===state.session&&!state.passed&&button.isConnected){if(state.recorder||state.recordingPending)stopCapture();button.disabled=false;button.textContent='🎤 跟读通关';button.setAttribute('aria-pressed','false');if(status.textContent==='正在录音并识别……请清晰朗读这条例句。')status.textContent='识别已结束，未判定通过；请再次点击重练。';}};
