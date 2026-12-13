@@ -13,3 +13,21 @@
 .vw-trap{border-color:#e8c8b6;background:#fff8f2}.vw-trap p{margin-bottom:0;line-height:1.7} .vw-tip-filter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:3px 0 12px}.vw-tip-filter button{min-width:0;min-height:42px;padding:8px 4px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:12px;white-space:normal}.vw-tip-filter button.active{background:#596d5c;color:white;border-color:#596d5c}@media(min-width:620px){.vw-tip-filter{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .vw-tip{margin:10px 0;border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden}.vw-tip summary{display:flex;gap:10px;align-items:center;padding:15px;min-height:62px;cursor:pointer;list-style:none}.vw-tip summary::-webkit-details-marker{display:none}.vw-tip summary span{flex:0 0 auto;color:#596d5c;font-size:12px;font-weight:800}.vw-tip summary b{font-size:14px;line-height:1.5}.vw-tip-body{padding:0 14px 14px}.vw-tip-body section{padding:12px 0;border-top:1px solid #eeeae2}.vw-tip-body section>b{color:#596d5c}.vw-tip-body p{margin:7px 0 0;font-size:14px;line-height:1.75;overflow-wrap:anywhere}.vw-example{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 8px;padding:12px;margin:9px 0;border:1px solid #e7e3da;border-radius:12px;background:#fffefa}.vw-example strong{font-family:var(--font-japanese);font-size:18px;line-height:1.55;overflow-wrap:anywhere}.vw-example small,.vw-example span{grid-column:1;line-height:1.55;color:var(--muted)}.vw-example button{grid-column:2;grid-row:1/4;align-self:center;min-height:44px}.vw-nav-hidden{display:none!important}
 @media(max-width:420px){.vw-entry-grid{grid-template-columns:1fr}.vw-entry{min-height:94px}.vw-toolbar{grid-template-columns:1fr}.vw-verb-list{grid-template-columns:repeat(2,minmax(0,1fr))}.vw-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.vw-tip summary{align-items:flex-start}.vw-example strong{font-size:17px}}
+
+
+/* Sequential verb diagnosis: explicit selection, correctness, and lock states. */
+.vw-actions button.is-correct{background:#dff1e3!important;border:2px solid #36764a!important;color:#205a34!important;font-weight:800;box-shadow:inset 0 0 0 1px #ffffff80}
+.vw-actions button.is-wrong{background:#fbe5df!important;border:2px solid #c66a58!important;color:#873f35!important;font-weight:800}
+.vw-actions button:disabled{background:#f0efec!important;border-color:#dedbd4!important;color:#99958d!important;opacity:.72;cursor:not-allowed}
+.vw-step-lock{padding:9px 11px;border-radius:10px;background:#f0efec;color:#77736c;font-size:13px;line-height:1.6}
+.vw-highlight{display:flex;flex-direction:column;gap:2px;padding:7px 0}
+.vw-highlight-word,.vw-highlight-kana{display:block;font-family:var(--font-japanese);font-size:25px;line-height:1.55}
+.vw-highlight-word b,.vw-highlight-kana b{color:#bd5147;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.vw-highlight-word i,.vw-highlight-kana i{font-style:normal;color:var(--ink)}
+.vw-tip summary{position:relative;padding-right:48px;touch-action:manipulation}
+.vw-tip summary .vw-tip-arrow{position:absolute;right:16px;top:50%;width:11px;height:11px;border-right:2px solid #596d5c;border-bottom:2px solid #596d5c;transform:translateY(-70%) rotate(45deg);transition:transform .18s ease}
+.vw-tip[open] summary .vw-tip-arrow{transform:translateY(-25%) rotate(225deg)}
+.vw-tip summary:focus-visible{outline:3px solid #8aa58d;outline-offset:-3px}
+.vw-tip[open]{border-color:#c9d5c8;box-shadow:0 4px 16px #343b360b}
+.vw-entry-tips span{white-space:normal}
+@media(max-width:420px){.vw-tip summary{min-height:64px;padding-right:44px}.vw-highlight-word,.vw-highlight-kana{font-size:24px}}
