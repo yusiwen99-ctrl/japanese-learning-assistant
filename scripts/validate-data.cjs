@@ -1206,8 +1206,10 @@ for(const block of sceneBlocks){
  assert(block.indexOf("role:'staff'")<block.indexOf("role:'user'"),'Every scene must begin with the staff member');
 }
 assert(sceneDialogueJs.includes('shadowModeShort')&&sceneDialogueJs.includes('shadowModeScene')&&sceneDialogueJs.includes('生存短句（50句）')&&sceneDialogueJs.includes('情景对话（6大场景）'),'The in-module two-mode switch is missing');
-const sceneOperationRow=sceneDialogueJs.match(/<div class="scene-actions">([\\s\\S]*?)<\\/div>/);
-assert(sceneOperationRow&&[...sceneOperationRow[1].matchAll(/<button\\b/g)].length===2,'Scene operation row must contain exactly the listen and primary recording buttons');
+const sceneOperationStart=sceneDialogueJs.indexOf('<div class="scene-actions">');
+const sceneOperationEnd=sceneDialogueJs.indexOf('</div>',sceneOperationStart);
+const sceneOperationRow=sceneDialogueJs.slice(sceneOperationStart,sceneOperationEnd);
+assert(sceneOperationStart>=0&&sceneOperationEnd>sceneOperationStart&&[...sceneOperationRow.matchAll(/<button\\b/g)].length===2,'Scene operation row must contain exactly the listen and primary recording buttons');
 assert(!sceneDialogueJs.includes('id="sceneStop"')&&!sceneDialogueJs.includes("$('sceneStop')"),'Scene practice must not include a duplicate standalone stop-recording control');
 assert(sceneDialogueJs.includes("$('sceneRecord').onclick=()=>state.recorder?stopRecording():recordCurrent();")&&sceneDialogueJs.includes("$('sceneRecord').textContent='停止录音'")&&sceneDialogueJs.includes("$('sceneRecord').textContent='开始录音'"),'The primary scene recording button must toggle between start and stop states');
 console.log('Validated single-button scene recording start/stop interaction and absence of duplicate stop control.');
