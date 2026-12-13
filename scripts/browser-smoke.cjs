@@ -1705,7 +1705,7 @@ async function visitPracticeSection(page, name) {
     assert(await mediaPage.locator('#shadowJapanese').isVisible(),'Switching back must restore the original 50-sentence practice');
     await mediaPage.locator('#recordStart').click();
     await mediaPage.waitForFunction(() => document.querySelector('#recordStatus').textContent.startsWith('正在录音'));
-    await mediaPage.locator('button', { hasText: '下一句' }).click();
+    await mediaPage.locator('#shadowing .shadow-sentence-navigation button', { hasText: '下一句' }).click();
     assert((await mediaPage.locator('#recordStatus').textContent()).includes('请先停止当前录音'), 'Sentence switching was not blocked while recording');
     await mediaPage.locator('#shadowOrderToggle').click();
     assert((await mediaPage.locator('#recordStatus').textContent()).includes('请先停止录音'), 'Order switching was not blocked while recording');
