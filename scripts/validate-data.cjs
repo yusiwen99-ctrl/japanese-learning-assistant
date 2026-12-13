@@ -1543,7 +1543,7 @@ const verbWorkbenchJs = fs.readFileSync('assets/verb-workbench.js', 'utf8');
 const verbWorkbenchCss = fs.readFileSync('assets/verb-workbench.css', 'utf8');
 assert(bootJs.includes('verb-workbench.js') && bootJs.includes('verb-workbench.css'), 'Verb workbench script and mobile stylesheet must both load');
 assert(verbWorkbenchJs.includes("const verbs = [") && (verbWorkbenchJs.match(/\['[^']+','[^']+','[^']+','[一二三]'\]/g) || []).length >= 35, 'Verb bank must contain at least 35 annotated N5–N4 verbs');
-assert((verbWorkbenchJs.match(/^\['/gm) || []).length >= 45, 'Self-study tip data must include ten complete cards and the verb bank');
+const tipDataStart = verbWorkbenchJs.indexOf('const tips=['); const tipDataEnd = verbWorkbenchJs.indexOf('\\n];', tipDataStart); const tipDataSource = verbWorkbenchJs.slice(tipDataStart, tipDataEnd); assert((tipDataSource.match(/^\\['/gm) || []).length === 10, 'Self-study tips must contain exactly ten lesson cards');
 for (const phrase of ['卡壳现场','大白话破局','一秒口诀','对比例句','帰る','走る','切る','行って','勉強します']) assert(verbWorkbenchJs.includes(phrase), 'Verb workbench or tip content missing: ' + phrase);
 assert(verbWorkbenchJs.includes("function kind(v)") && verbWorkbenchJs.includes("function forms(v)") && verbWorkbenchJs.includes("diagnosisStep<2"), 'Three-step diagnosis and conjugation engine are required');
 assert(verbWorkbenchCss.includes('@media(max-width:420px)') && verbWorkbenchCss.includes('min-height:46px') && verbWorkbenchCss.includes('overflow-wrap:anywhere'), 'Mobile touch targets and Japanese line wrapping must be defined');
