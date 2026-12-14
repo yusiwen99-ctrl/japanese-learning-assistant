@@ -6,6 +6,7 @@ on:
       - codex/upgrade-japanese-learning-assistant-2026-12-08
       - fix/m1-audio-key-align
       - feat/home-intro-reading-chapters-2-3
+      - feat/speaking-token-breakdown
   pull_request:
     branches:
       - main
@@ -24,6 +25,8 @@ jobs:
           node --check assets/audio.js
           node --check assets/boot.js
           node --check assets/scene-dialogues.js
+          node --check assets/speaking-token-breakdown.js
+          node --check scripts/validate-speaking-token-breakdown.cjs
           node --check assets/kana.js
           node --check scripts/audio-key-align-smoke.cjs
       - name: Validate vocabulary, curriculum, and question banks

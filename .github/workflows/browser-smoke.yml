@@ -85,8 +85,8 @@ jobs:
                 ;;
             esac
           done < <(git ls-tree -r --name-only "$BASE_SHA" -- audio)
-          test "$MP3_COUNT" -eq 484 || { echo "Expected 484 unchanged MP3 files after excluding eight pinned announcement tracks, found $MP3_COUNT"; exit 1; }
-          echo "PASS: protected files and all 484 retained MP3 SHA-256 hashes match main; only eight pinned announcement tracks are excluded."
+          test "$MP3_COUNT" -eq 520 || { echo "Expected 520 unchanged MP3 files after excluding eight pinned announcement tracks, found $MP3_COUNT"; exit 1; }
+          echo "PASS: protected files and all 520 retained MP3 SHA-256 hashes match main; only eight pinned announcement tracks are excluded."
       - name: Install Playwright
         run: npm install --no-save playwright
       - name: Install Chromium
