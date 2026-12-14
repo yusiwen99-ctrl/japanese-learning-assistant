@@ -19,6 +19,7 @@ on:
       - 'assets/speaking-token-breakdown.js'
       - 'scripts/validate-speaking-token-breakdown.cjs'
       - 'scripts/browser-smoke.cjs'
+      - 'scripts/verify-cloudflare-preview.cjs'
       - 'audio/reading/**'
       - '.github/workflows/browser-smoke.yml'
   pull_request:
@@ -130,3 +131,8 @@ jobs:
       - name: Run exhaustive lesson 8-10 audio key alignment browser test
         if: always()
         run: node scripts/audio-key-align-smoke.cjs
+      - name: Verify the actual Cloudflare Pages preview responds HTTP 200
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/verify-cloudflare-preview.cjs
