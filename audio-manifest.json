@@ -3983,13 +3983,6 @@
       "reading": "しんかんせん、とうかいどうせん、よこすかせん、そうぶかいそくせん、けいようせん、ちかてつまるのうちせんはおのりかえです。",
       "lesson": "短文読解",
       "category": "読解文"
-    },
-    "reading03_4": {
-      "src": "audio/reading/jr_tokyo_04.mp3",
-      "text": "The next station is Tokyo, JY1. The doors on the left side will open.",
-      "reading": "ザ・ネクスト・ステーション・イズ・トーキョー、ジェーワイ・ワン。ザ・ドアーズ・オン・ザ・レフト・サイド・ウィル・オープン。",
-      "lesson": "短文読解",
-      "category": "読解文"
     }
   },
   "textToEntry": {
