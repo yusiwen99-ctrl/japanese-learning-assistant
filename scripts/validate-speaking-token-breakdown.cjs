@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const app=fs.readFileSync('assets/app.js','utf8'),scene=fs.readFileSync('assets/scene-dialogues.js','utf8');
-const short=[...app.matchAll(/\{jp:"([^"]*)",kana:"([^"]*)",group:"([^"]*)",zh:"([^"]*)",tokens:(\[[^\]]*\])/g)].map(m=>({jp:m[1],tokens:JSON.parse(m[4])}));
+const short=[...app.matchAll(/\{jp:"([^"]*)",kana:"([^"]*)",group:"([^"]*)",zh:"([^"]*)",tokens:(\[[^\]]*\])/g)].map(m=>({jp:m[1],tokens:JSON.parse(m[5])}));
 const turns=[...scene.matchAll(/\{role:'(?:staff|user)',jp:"([^"]*)",kana:"([^"]*)",tokens:(\[[^\]]*\])/g)].map(m=>({jp:m[1],tokens:JSON.parse(m[3])}));
 assert.equal(short.length,50);assert.equal(turns.length,48);
 for(const [i,line] of [...short,...turns].entries()){
