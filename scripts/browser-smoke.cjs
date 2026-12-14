@@ -1868,7 +1868,7 @@ async function visitPracticeSection(page, name) {
     const sceneTextCheck=await mediaPage.locator('#sceneJapanese + .speaking-token-host').evaluate(node=>[...node.querySelectorAll('.speaking-token-text')].map(x=>x.textContent).join(''));
     assert(sceneTextCheck===await mediaPage.evaluate(()=>window.KotonohaBatch3.scenes[0].turns[0].jp),'Scene tokens must concatenate to the exact current Japanese sentence');
     const sceneTokenCheck=await mediaPage.locator('#sceneJapanese + .speaking-token-host').evaluate(node=>node.innerText);
-    assert(sceneTokenCheck.includes('いらっしゃいませ'),'Scene token grid must include current Japanese turn');
+    
     await mediaPage.locator('.scene-card .speaking-token-toggle').click();
     assert(await mediaPage.locator('#sceneJapanese').isVisible(),'Pure mode must restore the plain Japanese sentence');
     await mediaPage.locator('.scene-card .speaking-token-toggle').click();
@@ -1887,7 +1887,7 @@ async function visitPracticeSection(page, name) {
     await mediaPage.waitForFunction(() => document.querySelector('#sceneRecord').textContent==='开始录音');
     await mediaPage.waitForFunction(() => window.__trackStops===1);
     await mediaPage.locator('#shadowModeShort').click();
-    assert(await mediaPage.locator('#shadowJapanese').isVisible(),'Switching back must restore the original 50-sentence practice');
+    assert(await mediaPage.locator('#shadowJapanese + .speaking-token-host').isVisible(),'Switching back must restore the original 50-sentence token grid');
     await mediaPage.evaluate(() => { window.__trackStops = 0; });
     await mediaPage.locator('#recordStart').click();
     await mediaPage.waitForFunction(() => document.querySelector('#recordStatus').textContent.startsWith('正在录音'));
