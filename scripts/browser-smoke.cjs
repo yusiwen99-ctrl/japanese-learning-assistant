@@ -1857,6 +1857,9 @@ async function visitPracticeSection(page, name) {
     assert(await mediaPage.locator('.shadowing-sentence-card .speaking-token-toggle').textContent()==='词块拆解','Survival practice must default to token breakdown');
     const shortTokenCheck=await mediaPage.locator('#shadowJapanese + .speaking-token-host').evaluate(node=>({text:[...node.querySelectorAll('.speaking-token-text')].map(x=>x.textContent).join(''),visible:!node.hidden}));
     assert(shortTokenCheck.visible&&shortTokenCheck.text===await mediaPage.evaluate(()=>window.KOTONOHA_SHADOW_LINES[0].jp),'Survival tokens must render the exact current sentence');
+    const allShortData=await mediaPage.evaluate(()=>window.KOTONOHA_SHADOW_LINES);
+    assert(allShortData.length===50,'Survival practice must contain exactly 50 tokenized sentences');
+    assert(allShortData.every(line=>Array.isArray(line.tokens)&&line.tokens.length>0&&line.tokens.map(token=>token.text).join('')===line.jp&&line.tokens.every(token=>['text','ruby','role','label'].every(key=>Object.hasOwn(token,key))&&(!/[一-龯々]/.test(token.text)||token.ruby))),'All 50 survival token arrays must preserve exact Japanese text and required ruby/role/label fields');
     await mediaPage.locator('.shadowing-sentence-card .speaking-token-toggle').click();
     assert(await mediaPage.locator('#shadowJapanese').isVisible(),'Survival pure mode must show the original sentence');
     await mediaPage.locator('.shadowing-sentence-card .speaking-token-toggle').click();
@@ -1867,8 +1870,9 @@ async function visitPracticeSection(page, name) {
     assert(await mediaPage.locator('#sceneJapanese + .speaking-token-host .speaking-token').count()>0,'Scene token grid must render token columns');
     const sceneTextCheck=await mediaPage.locator('#sceneJapanese + .speaking-token-host').evaluate(node=>[...node.querySelectorAll('.speaking-token-text')].map(x=>x.textContent).join(''));
     assert(sceneTextCheck===await mediaPage.evaluate(()=>window.KotonohaBatch3.scenes[0].turns[0].jp),'Scene tokens must concatenate to the exact current Japanese sentence');
-    const sceneTokenCheck=await mediaPage.locator('#sceneJapanese + .speaking-token-host').evaluate(node=>node.innerText);
-    
+    const allSceneData=await mediaPage.evaluate(()=>window.KotonohaBatch3.scenes.flatMap(scene=>scene.turns));
+    assert(allSceneData.length===48,'Scene practice must contain exactly 48 tokenized dialogue turns');
+    assert(allSceneData.every(turn=>Array.isArray(turn.tokens)&&turn.tokens.length>0&&turn.tokens.map(token=>token.text).join('')===turn.jp&&turn.tokens.every(token=>['text','ruby','role','label'].every(key=>Object.hasOwn(token,key))&&(!/[一-龯々]/.test(token.text)||token.ruby))),'All 48 scene token arrays must preserve exact Japanese text and required ruby/role/label fields');
     await mediaPage.locator('.scene-card .speaking-token-toggle').click();
     assert(await mediaPage.locator('#sceneJapanese').isVisible(),'Pure mode must restore the plain Japanese sentence');
     await mediaPage.locator('.scene-card .speaking-token-toggle').click();
