@@ -1562,6 +1562,8 @@ for (let i = 0; i < expectedVerbAudit.length; i++) {
 }
 assert(auditCounts.五段 === 24 && auditCounts.一段 === 12 && auditCounts.サ変 === 2 && auditCounts.カ変 === 2, 'Four-way classification counts mismatch: ' + JSON.stringify(auditCounts));
 assert(workbenchApi.kind({word:'持って来る',kana:'もってくる',type:'三'}) === 'カ変', 'All compounds ending in 来る must classify as カ変');
+assert(workbenchApi.kind({word:'来る',kana:'くる',type:'一'}) === 'カ変' && workbenchApi.kind({word:'持って来る',kana:'もってくる'}) === 'カ変', 'カ変 classification must be determined by the 来る／くる suffix, not the legacy type annotation.');
+assert(workbenchApi.kind({word:'する',kana:'する',type:'一'}) === 'サ変' && workbenchApi.kind({word:'勉強する',kana:'べんきょうする'}) === 'サ変', 'サ変 classification must be determined by the する suffix, not the legacy type annotation.');
 
 new vm.Script(verbWorkbenchJs, { filename: 'assets/verb-workbench.js' });
 assert(bootJs.includes('verb-workbench.js') && bootJs.includes('verb-workbench.css'), 'Verb workbench script and mobile stylesheet must both load');
