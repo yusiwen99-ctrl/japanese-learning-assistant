@@ -8,6 +8,7 @@
       "id": "string",
       "jp": "string",
       "kana": "string",
+      "ttsText": "string|null (optional, explicit TTS reading override)",
       "zh": "string",
       "lesson": "string",
       "category": "string",
