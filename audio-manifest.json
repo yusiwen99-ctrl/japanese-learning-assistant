@@ -2910,41 +2910,6 @@
       "lesson": "食品製造業",
       "category": "行业词汇"
     },
-    "reading01_1": {
-      "src": "audio/reading/jr_tokyo_01.mp3",
-      "text": "まもなく、東京、東京です。",
-      "reading": "まもなく、とうきょう、とうきょうです。",
-      "lesson": "短文読解",
-      "category": "読解文"
-    },
-    "reading01_2": {
-      "src": "audio/reading/jr_tokyo_02.mp3",
-      "text": "お出口は右側です。開くドアにご注意ください。",
-      "reading": "おでぐちはみぎがわです。ひらくどあにごちゅういください。",
-      "lesson": "短文読解",
-      "category": "読解文"
-    },
-    "reading01_3": {
-      "src": "audio/reading/jr_tokyo_03.mp3",
-      "text": "新幹線、京浜東北線、中央線と、地下鉄丸ノ内線はお乗り換えです。",
-      "reading": "しんかんせん、けいひんとうほくせん、ちゅうおうせんと、ちかてつまるのうちせんはおのりかえです。",
-      "lesson": "短文読解",
-      "category": "読解文"
-    },
-    "reading01_4": {
-      "src": "audio/reading/jr_tokyo_04.mp3",
-      "text": "電車とホームの間が広く空いているところがありますので、足元にご注意ください。",
-      "reading": "でんしゃとほーむのあいだがひろくあいているところがありますので、あしもとにごちゅういください。",
-      "lesson": "短文読解",
-      "category": "読解文"
-    },
-    "reading01_5": {
-      "src": "audio/reading/jr_tokyo_05.mp3",
-      "text": "本日も、JR東日本をご利用くださいまして、ありがとうございました。",
-      "reading": "ほんじつも、じぇいあーるひがしにほんをごりようくださいまして、ありがとうございました。",
-      "lesson": "短文読解",
-      "category": "読解文"
-    },
     "ch1_01_s1": {
       "src": "audio/ch1/01_01.mp3",
       "text": "受付スタッフ：「おはようございます。パスポートと受験票を見せていただけますか。」",
@@ -3962,6 +3927,69 @@
       "text": "雨が降ったら、どうしますか。\n家で本を読みます。\n雨が降っても、出かけますか。\nはい、友達と映画を見ます。\n忙しくても、楽しみましょう。",
       "lesson": "N5 第25课｜条件与假设",
       "category": "场景对话"
+    },
+    "reading02_1": {
+      "src": "audio/reading/jr_osaka_01.mp3",
+      "text": "ご乗車、ありがとうございました。",
+      "reading": "ごじょうしゃ、ありがとうございました。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading02_2": {
+      "src": "audio/reading/jr_osaka_02.mp3",
+      "text": "まもなく、大阪、大阪です。",
+      "reading": "まもなく、おおさか、おおさかです。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading02_3": {
+      "src": "audio/reading/jr_osaka_03.mp3",
+      "text": "お出口は右側です。",
+      "reading": "おでぐちはみぎがわです。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading02_4": {
+      "src": "audio/reading/jr_osaka_04.mp3",
+      "text": "大阪環状線、阪急線、阪神線、地下鉄線はお乗り換えです。",
+      "reading": "おおさかかんじょうせん、はんきゅうせん、はんしんせん、ちかてつせんはおのりかえです。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading02_5": {
+      "src": "audio/reading/jr_osaka_05.mp3",
+      "text": "今日も、JR西日本をご利用くださいまして、ありがとうございました。",
+      "reading": "きょうも、じぇいあーるにしにほんをごりようくださいまして、ありがとうございました。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading03_1": {
+      "src": "audio/reading/jr_tokyo_01.mp3",
+      "text": "次は、東京、東京。",
+      "reading": "つぎは、とうきょう、とうきょう。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading03_2": {
+      "src": "audio/reading/jr_tokyo_02.mp3",
+      "text": "お出口は左側です。",
+      "reading": "おでぐちはひだりがわです。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading03_3": {
+      "src": "audio/reading/jr_tokyo_03.mp3",
+      "text": "新幹線、東海道線、横須賀線、総武快速線、京葉線、地下鉄丸ノ内線はお乗り換えです。",
+      "reading": "しんかんせん、とうかいどうせん、よこすかせん、そうぶかいそくせん、けいようせん、ちかてつまるのうちせんはおのりかえです。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading03_4": {
+      "src": "audio/reading/jr_tokyo_04.mp3",
+      "text": "The next station is Tokyo, JY1. The doors on the left side will open.",
+      "reading": "ザ・ネクスト・ステーション・イズ・トーキョー、ジェーワイ・ワン。ザ・ドアーズ・オン・ザ・レフト・サイド・ウィル・オープン。",
+      "lesson": "短文読解",
+      "category": "読解文"
     }
   },
   "textToEntry": {

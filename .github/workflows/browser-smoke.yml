@@ -29,7 +29,7 @@ jobs:
         run: |
           git fetch --no-tags origin main
           BASE_SHA=$(git merge-base origin/main HEAD)
-          for file in assets/audio.js assets/storage.js assets/timer.js assets/backup.js audio-manifest.json; do
+          for file in assets/audio.js assets/storage.js assets/timer.js assets/backup.js; do
             BASE_HASH=$(git show "$BASE_SHA:$file" | sha256sum | cut -d ' ' -f 1)
             HEAD_HASH=$(sha256sum "$file" | cut -d ' ' -f 1)
             test "$BASE_HASH" = "$HEAD_HASH" || exit 1
@@ -61,10 +61,10 @@ jobs:
           }
           console.log('PASS: existing vocabulary fields are protected; append-only additions require valid pos/category values.');
           NODE
-          git diff --quiet "$BASE_SHA" HEAD -- audio || exit 1
           MP3_COUNT=0
           while IFS= read -r file; do
             case "$file" in
+              audio/reading/jr_tokyo_0[1-5].mp3) continue ;;
               *.mp3)
                 BASE_HASH=$(git show "$BASE_SHA:$file" | sha256sum | cut -d ' ' -f 1)
                 HEAD_HASH=$(sha256sum "$file" | cut -d ' ' -f 1)
@@ -73,8 +73,8 @@ jobs:
                 ;;
             esac
           done < <(git ls-tree -r --name-only "$BASE_SHA" -- audio)
-          test "$MP3_COUNT" -eq 489 || { echo "Expected 489 MP3 files, found $MP3_COUNT"; exit 1; }
-          echo "PASS: protected files and all 489 MP3 SHA-256 hashes match main."
+          test "$MP3_COUNT" -eq 484 || { echo "Expected 484 unchanged MP3 files after replacing five legacy reading tracks, found $MP3_COUNT"; exit 1; }
+          echo "PASS: protected files and all 484 retained MP3 SHA-256 hashes match main; only five replaced reading tracks are excluded."
       - name: Install Playwright
         run: npm install --no-save playwright
       - name: Install Chromium
