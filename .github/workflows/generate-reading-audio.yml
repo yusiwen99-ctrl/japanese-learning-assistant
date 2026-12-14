@@ -104,7 +104,7 @@ jobs:
           find audio/reading -type f -name '*.mp3' -size +1000c
           node -e "const m=require('./audio-manifest.json'); for(const id of ['reading02_1','reading02_2','reading02_3','reading02_4','reading02_5','reading03_1','reading03_2','reading03_3','reading03_4']) if(!m.entries[id]) process.exit(1);"
 
-      - name: Commit and push only the 24 Chapter 2/3 reading MP3 files
+      - name: Commit and push only the nine Osaka/Tokyo reading MP3 files
         run: |
           git add audio/reading
           count="$(git diff --cached --name-only | awk 'END {print NR}')"

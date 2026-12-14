@@ -9,6 +9,9 @@ on:
       - feat/step1-open-progression-grammar-audio
       - feat/home-intro-reading-chapters-2-3
       - fix/modal-cleanup-and-layout-jitter
+      - feat/free-culture-train-announcements
+    paths:
+      - 'audio/reading/**'
   pull_request:
     branches:
       - main
