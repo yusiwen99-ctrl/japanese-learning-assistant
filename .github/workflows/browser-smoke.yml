@@ -110,7 +110,7 @@ jobs:
       - name: Verify Step 1 progression, dictionary, and answer audio
         if: always()
         run: node scripts/step1-feature-smoke.cjs
-      - name: Verify all 528 audio paths and representative playback
+      - name: Verify all 528 audio paths including 44 free-culture tracks
         if: always()
         env:
           REQUIRE_READING_AUDIO: '1'
