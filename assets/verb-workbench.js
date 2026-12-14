@@ -20,7 +20,7 @@ const tips=[
 ];
 let current=12,filter='全部',form='ます',sourcePage='home',sourceScroll=0,sourceExpandedLevels=['N5'],active=false,diagnosisStep=0;
 const $=id=>document.getElementById(id);
-function kind(v){if(v.type==='三')return v.word.endsWith('来る')?'カ変':'サ変';if(traps.includes(v.word))return '五段';return v.word.endsWith('る')?'一段':'五段';}
+function kind(v){if(v.word.endsWith('来る'))return 'カ変';if(v.word.endsWith('する'))return 'サ変';if(traps.includes(v.word))return '五段';return v.word.endsWith('る')?'一段':'五段';}
 function filterKind(label){return label==='一类'?'五段':label==='二类'?'一段':label==='三类'?'特殊':'全部';}
 function forms(v){
  const t=kind(v),w=v.word,k=v.kana;
