@@ -73,7 +73,7 @@ async function main() {
   assert(new Set(pendingN5LessonEntries.map(([, entry]) => entry.src)).size === 105, 'N5 lesson 11-25 pending audio paths must be unique');
   assert(chapter1Entries.length === 21, 'Expected 21 Chapter 1 multi-role audio entries');
   assert(chapter23Entries.length === 24, 'Expected all 24 Chapter 2/3 independent reading audio entries');
-  assert(readingEntries.length === 8, 'Expected nine Osaka/Tokyo reading audio manifest entries');
+  assert(readingEntries.length === 8, 'Expected eight Osaka/Tokyo reading audio manifest entries');
   assert(kanaEntries.length === 104, 'Expected all 104 basic kana manifest entries, found ' + kanaEntries.length);
   const allowedAudioPath = src => {
     if (typeof src !== 'string' || !src.startsWith('audio/') || !src.endsWith('.mp3') || src.includes('..')) return false;
@@ -192,7 +192,7 @@ async function main() {
       }, '/' + entry.src);
       assert(result.loaded && result.duration > 0 && result.rate === 0.8 && result.playing, 'JR Tokyo reading VOICEVOX playback failed for ' + id + ': ' + JSON.stringify(result));
     }
-    if (includeReadingAudio) console.log('READING AUDIO CHECK PASSED: all nine Osaka/Tokyo VOICEVOX clips decoded and played at 0.8x.');
+    if (includeReadingAudio) console.log('READING AUDIO CHECK PASSED: all eight Osaka/Tokyo VOICEVOX clips decoded and played at 0.8x.');
     if (includeChapter23Audio) for (const [id, entry] of chapter23Entries) {
       const result = await page.evaluate(async src => { const audio = new Audio(src); audio.preload='auto'; const loaded = await new Promise((resolve,reject)=>{ const timeout=setTimeout(()=>reject(new Error('Chapter 2/3 audio load timeout: '+src)),10000); audio.addEventListener('loadedmetadata',()=>{clearTimeout(timeout);resolve(true)},{once:true}); audio.addEventListener('error',()=>{clearTimeout(timeout);reject(new Error('Chapter 2/3 audio decode error: '+src))},{once:true}); audio.load(); }); audio.playbackRate=0.8; await audio.play(); await new Promise(resolve=>setTimeout(resolve,120)); const result={loaded,duration:audio.duration,rate:audio.playbackRate,playing:!audio.paused&&!audio.error}; audio.pause(); audio.removeAttribute('src'); audio.load(); return result; }, '/' + entry.src);
       assert(result.loaded&&result.duration>0&&result.rate===0.8&&result.playing,'Chapter 2/3 VOICEVOX playback failed for '+id+': '+JSON.stringify(result));

@@ -109,7 +109,7 @@ jobs:
           git add audio/reading
           count="$(git diff --cached --name-only | awk 'END {print NR}')"
           if [ "$count" -eq 0 ]; then
-            test "$(find audio/reading -type f -name '*.mp3' | wc -l | tr -d ' ')" = "9"
+            test "$(find audio/reading -type f -name '*.mp3' | wc -l | tr -d ' ')" = "8"
             echo "All eight Osaka/Tokyo reading tracks are already committed."
             exit 0
           fi
