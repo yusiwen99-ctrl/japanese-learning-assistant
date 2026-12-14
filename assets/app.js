@@ -1211,7 +1211,7 @@ function closeModal(){
 }
 function markKnown(id){if(!state.known.includes(id))state.known.push(id);save();closeModal()}
 let speakToken=0;function speakFallback(){if(window.KotonohaAudio)window.KotonohaAudio.stop();}
-function speakEntry(id,t,button){if(window.KotonohaAudio)return window.KotonohaAudio.playEntry(String(id),null,button,String(t||''));return false;}
+function speakEntry(id,t,button){const word=Array.isArray(WORDS)?WORDS.find(item=>String(item.id)===String(id)):null;const text=word?.ttsText||word?.kana||t;if(window.KotonohaAudio)return window.KotonohaAudio.playEntry(String(id),null,button,String(text||''));return false;}
 function speak(t,button){if(window.KotonohaAudio)return window.KotonohaAudio.playText(String(t),null,button);return false;}
 function playVerbDictionaryAudio(text,button){if(window.KotonohaAudio)return window.KotonohaAudio.playDictionary(String(text),null,button);return false;}
 
