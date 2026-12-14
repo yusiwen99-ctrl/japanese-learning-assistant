@@ -1518,7 +1518,7 @@ function armShadowInteractionWatchdog(token,kind){
   if(token!==shadowInteractionToken)return;
   const pending=kind==='play'?shadowInteractionState==='playing-starting':shadowInteractionState==='recording-starting';
   if(!pending)return;
-  shadowInteractionToken++;clearShadowInteractionWatchdog();shadowInteractionState='idle';
+  shadowInteractionToken++;clearShadowInteractionWatchdog();shadowInteractionState='idle';if(kind==='play')clearPitchAccentTimer();
   if(kind==='record'){try{shadowRecognition?.abort();}catch(e){}shadowRecognition=null;try{if(shadowRecorder&&shadowRecorder.state!=='inactive')shadowRecorder.stop();}catch(e){}shadowStream?.getTracks().forEach(t=>{try{t.stop();}catch(e){}});shadowStream=null;shadowRecorder=null;shadowStopPending=false;}
   else stopShadowAllAudio();
   if($('recordStatus'))$('recordStatus').textContent=kind==='record'?'麦克风启动超时，已自动解锁。请重新点击开始录音。':'音频启动超时，已自动解锁。请重新点击播放。';
