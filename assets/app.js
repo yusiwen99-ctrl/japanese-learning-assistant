@@ -822,7 +822,7 @@ function renderWords(){
   d.dataset.vocabId=w.id;d.querySelector('.jp').innerHTML=escapeAudioHtml(w.jp)+pitchBadgeHtml(w);d.querySelector('.kana').textContent=w.kana;
   d.querySelector('.meaning').textContent=w.zh;d.querySelector('.pill').textContent=w.pos||'词性待核验';
   d.querySelector('button').type='button';d.querySelector('button').setAttribute('aria-label','播放 '+w.jp);
-  d.querySelector('button').onclick=()=>speakEntry(w.id,w.kana||w.jp);d.querySelector('.vocab-word-layout').onclick=()=>detail(w);el.append(d);
+  d.querySelector('button').onclick=()=>speakEntry(w.id,w.ttsText||w.kana||w.jp);d.querySelector('.vocab-word-layout').onclick=()=>detail(w);el.append(d);
  });
  if(list.length>vocabVisibleLimit){const more=document.createElement('button');more.type='button';more.className='secondary vocab-load-more';more.textContent='加载更多（'+Math.min(30,list.length-vocabVisibleLimit)+' 条）';more.onclick=()=>{vocabVisibleLimit+=30;renderWords();};el.append(more);}
 }
@@ -871,7 +871,7 @@ function setFlashcardFeedbackMode(mode){
 function normalizeJapaneseSpeech(value){
  let text=String(value??'').normalize('NFC').replace(/[ァ-ヶ]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0x60));
  [['何人','なんにん'],['雑誌','ざっし'],['私','わたし'],['本','ほん'],['何','なん']].forEach(([kanji,kana])=>{text=text.replaceAll(kanji,kana);});
- (Array.isArray(WORDS)?[...WORDS]:[]).filter(word=>word&&word.jp&&word.kana&&!/[／/]/.test(word.kana)&&/[\\u4e00-\\u9fff]/.test(word.jp)).sort((a,b)=>b.jp.length-a.jp.length).forEach(word=>{text=text.replaceAll(word.jp,word.kana);});
+ (Array.isArray(WORDS)?[...WORDS]:[]).filter(word=>word&&word.jp&&word.kana&&!/[／/]/.test(word.kana)&&/[\u4e00-\u9fff]/.test(word.jp)).sort((a,b)=>b.jp.length-a.jp.length).forEach(word=>{text=text.replaceAll(word.jp,word.kana);});
  return text;
 }
 function cleanFlashcardSpeechText(value){return normalizeJapaneseSpeech(value).replace(/[\s。、！？!?.,，．]/g,'');}
