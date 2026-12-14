@@ -10,6 +10,7 @@ on:
       - feat/home-intro-reading-chapters-2-3
       - fix/modal-cleanup-and-layout-jitter
       - feat/free-culture-train-announcements
+      - feat/free-culture-food-stories
     paths:
       - 'audio/reading/**'
       - '.github/workflows/browser-smoke.yml'
@@ -28,7 +29,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Verify protected modules, controlled vocabulary migration and all 492 shipped audio paths
+      - name: Verify protected modules, controlled vocabulary migration and all 528 shipped audio paths
         shell: bash
         run: |
           git fetch --no-tags origin main
@@ -109,7 +110,7 @@ jobs:
       - name: Verify Step 1 progression, dictionary, and answer audio
         if: always()
         run: node scripts/step1-feature-smoke.cjs
-      - name: Verify all 492 audio paths and representative playback
+      - name: Verify all 528 audio paths and representative playback
         if: always()
         env:
           REQUIRE_READING_AUDIO: '1'
