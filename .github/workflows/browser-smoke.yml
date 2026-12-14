@@ -99,6 +99,8 @@ jobs:
           node --check assets/scene-dialogues.js
           node --check assets/speaking-token-breakdown.js
           node --check scripts/validate-speaking-token-breakdown.cjs
+          node --check assets/speaking-token-breakdown.js
+          node --check scripts/validate-speaking-token-breakdown.cjs
           node --check assets/audio.js
           node --check assets/sfx.js
           node --check assets/grammar-dictionary.js
@@ -106,6 +108,7 @@ jobs:
           node --check scripts/validate-data.cjs
           node --check scripts/audio-smoke.cjs
           node scripts/validate-data.cjs
+          node scripts/validate-speaking-token-breakdown.cjs
           node scripts/validate-speaking-token-breakdown.cjs
       - name: Run browser smoke test
         run: node scripts/browser-smoke.cjs

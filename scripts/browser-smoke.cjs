@@ -1854,6 +1854,15 @@ async function visitPracticeSection(page, name) {
     await mediaPage.locator('#shadowModeScene').waitFor({state:'visible'});
     assert(await mediaPage.locator('#shadowModeShort').count()===1&&await mediaPage.locator('#shadowModeScene').count()===1,'Shadowing must expose exactly the two internal practice modes');
     await mediaPage.locator('#shadowModeScene').click();
+    await mediaPage.locator('#sceneJapanese + .speaking-token-host').waitFor({state:'visible'});
+    assert(await mediaPage.locator('.scene-card .speaking-token-toggle').textContent()==='词块拆解','Scene mode must default to token breakdown');
+    assert(await mediaPage.locator('#sceneJapanese + .speaking-token-host .speaking-token').count()>0,'Scene token grid must render token columns');
+    const sceneTokenCheck=await mediaPage.locator('#sceneJapanese + .speaking-token-host').evaluate(node=>node.innerText);
+    assert(sceneTokenCheck.includes('いらっしゃいませ'),'Scene token grid must include current Japanese turn');
+    await mediaPage.locator('.scene-card .speaking-token-toggle').click();
+    assert(await mediaPage.locator('#sceneJapanese').isVisible(),'Pure mode must restore the plain Japanese sentence');
+    await mediaPage.locator('.scene-card .speaking-token-toggle').click();
+    assert(await mediaPage.locator('#sceneJapanese + .speaking-token-host').isVisible(),'Token mode must be restorable');
     assert(await mediaPage.locator('#scenePicker .scene-chip').count()===6,'Scene practice must render all six scenario choices');
     assert((await mediaPage.locator('#sceneRole').textContent()).includes('店员'),'Scene dialogue must start with the staff turn');
     await mediaPage.locator('#sceneNext').click();
