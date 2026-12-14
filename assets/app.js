@@ -1017,7 +1017,7 @@ function startFlashcardSpeechCheck(isRetry=false){
  if(status){status.textContent='正在启动麦克风…';status.classList.remove('is-success','is-error');}
  recognition.onstart=()=>{if(token!==flashcardRecognitionToken||flashcardDeck[flashcardIndex]?.id!==wordId)return;flashcardRecognitionListening=true;if(button){button.classList.add('is-listening');button.textContent='録音中…';}if(status)status.textContent='正在聆听，请说话';};
  flashcardSpeechTimeoutTimer=window.setTimeout(()=>{
-  if(token!==flashcardRecognitionToken||!flashcardRecognitionListening||flashcardSpeechPassed)return;
+  if(token!==flashcardRecognitionToken||flashcardSpeechPassed)return;
   flashcardRecognitionToken++;clearFlashcardSpeechTimeout();flashcardRecognitionListening=false;
   const active=flashcardRecognition;flashcardRecognition=null;
   if(active){try{active.abort();}catch(error){}}
