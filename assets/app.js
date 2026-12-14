@@ -1134,7 +1134,7 @@ async function startFlashcardSpeechCheck(isRetry=false){
   if(scoreLatestTranscript())return;
   flashcardSpeechError=latestTranscript?'已收到语音，正在完成识别':'未检测到声音，请点击重试';
   try{recognition.stop();}catch(error){}
-  window.setTimeout(()=>{if(token===flashcardRecognitionToken&&!flashcardSpeechPassed&&!flashcardRecognitionListening)finishFlashcardSpeechFailure(token);},650);
+  window.setTimeout(()=>{if(token===flashcardRecognitionToken&&!flashcardSpeechPassed&&flashcardRecognition===recognition){flashcardRecognitionListening=false;finishFlashcardSpeechFailure(token);}},650);
  },2800);
  recognition.onresult=event=>{
   if(token!==flashcardRecognitionToken||flashcardDeck[flashcardIndex]?.id!==wordId||flashcardSpeechPassed)return;
