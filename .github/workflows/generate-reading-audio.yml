@@ -24,7 +24,7 @@ permissions:
 
 concurrency:
   group: kotonoha-reading-audio-${{ github.head_ref || github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   generate-reading:
@@ -82,14 +82,14 @@ jobs:
           echo "VOICEVOX did not become ready."
           exit 1
 
-      - name: Generate nine Osaka and Tokyo VOICEVOX reading audio files
+      - name: Generate eight Osaka and Tokyo VOICEVOX reading audio files
         env:
           VOICEVOX_URL: http://127.0.0.1:50021
           VOICEVOX_PRIMARY_ID: "16"
           VOICEVOX_FALLBACK_ID: "2"
           SKIP_EXISTING_AUDIO: '1'
-          TARGET_AUDIO_IDS: "reading02_1,reading02_2,reading02_3,reading02_4,reading02_5,reading03_1,reading03_2,reading03_3,reading03_4"
-          EXPECTED_AUDIO_COUNT: "9"
+          TARGET_AUDIO_IDS: "reading02_1,reading02_2,reading02_3,reading02_4,reading02_5,reading03_1,reading03_2,reading03_3"
+          EXPECTED_AUDIO_COUNT: "8"
         run: node scripts/generate-lesson-audio.cjs
 
       - name: Run full-site audio integrity and playback smoke test
@@ -100,24 +100,24 @@ jobs:
 
       - name: Validate generated audio assets
         run: |
-          test "$(find audio/reading -type f -name '*.mp3' | wc -l | tr -d ' ')" = "9"
+          test "$(find audio/reading -type f -name '*.mp3' | wc -l | tr -d ' ')" = "8"
           find audio/reading -type f -name '*.mp3' -size +1000c
-          node -e "const m=require('./audio-manifest.json'); for(const id of ['reading02_1','reading02_2','reading02_3','reading02_4','reading02_5','reading03_1','reading03_2','reading03_3','reading03_4']) if(!m.entries[id]) process.exit(1);"
+          node -e "const m=require('./audio-manifest.json'); for(const id of ['reading02_1','reading02_2','reading02_3','reading02_4','reading02_5','reading03_1','reading03_2','reading03_3']) if(!m.entries[id]) process.exit(1);"
 
-      - name: Commit and push only the nine Osaka/Tokyo reading MP3 files
+      - name: Commit and push only the eight Osaka/Tokyo reading MP3 files
         run: |
           git add audio/reading
           count="$(git diff --cached --name-only | awk 'END {print NR}')"
           if [ "$count" -eq 0 ]; then
             test "$(find audio/reading -type f -name '*.mp3' | wc -l | tr -d ' ')" = "9"
-            echo "All nine Osaka/Tokyo reading tracks are already committed."
+            echo "All eight Osaka/Tokyo reading tracks are already committed."
             exit 0
           fi
-          test "$count" = "9"
+          test "$count" = "8"
           git diff --cached --quiet -- assets/timer.js assets/storage.js assets/backup.js
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+users.noreply.github.com'
-          git commit -m 'audio(reading): add nine Osaka and Tokyo VOICEVOX tracks'
+          git commit -m 'audio(reading): add eight Osaka and Tokyo VOICEVOX tracks'
           BRANCH='${{ github.head_ref || github.ref_name }}'
           git fetch origin "$BRANCH"
           git rebase "origin/$BRANCH"
