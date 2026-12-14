@@ -11,7 +11,13 @@ on:
       - fix/modal-cleanup-and-layout-jitter
       - feat/free-culture-train-announcements
       - feat/free-culture-food-stories
+      - feat/speaking-token-breakdown
     paths:
+      - 'assets/app.js'
+      - 'assets/scene-dialogues.js'
+      - 'assets/boot.js'
+      - 'assets/speaking-token-breakdown.js'
+      - 'scripts/validate-speaking-token-breakdown.cjs'
       - 'audio/reading/**'
       - '.github/workflows/browser-smoke.yml'
   pull_request:
@@ -91,6 +97,8 @@ jobs:
           node --check assets/app.js
           node --check assets/boot.js
           node --check assets/scene-dialogues.js
+          node --check assets/speaking-token-breakdown.js
+          node --check scripts/validate-speaking-token-breakdown.cjs
           node --check assets/audio.js
           node --check assets/sfx.js
           node --check assets/grammar-dictionary.js
@@ -98,6 +106,7 @@ jobs:
           node --check scripts/validate-data.cjs
           node --check scripts/audio-smoke.cjs
           node scripts/validate-data.cjs
+          node scripts/validate-speaking-token-breakdown.cjs
       - name: Run browser smoke test
         run: node scripts/browser-smoke.cjs
       - name: Upload browser smoke failure diagnostics
