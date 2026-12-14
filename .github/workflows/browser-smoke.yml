@@ -11,7 +11,15 @@ on:
       - fix/modal-cleanup-and-layout-jitter
       - feat/free-culture-train-announcements
       - feat/free-culture-food-stories
+      - feat/speaking-token-breakdown
     paths:
+      - 'assets/app.js'
+      - 'assets/scene-dialogues.js'
+      - 'assets/boot.js'
+      - 'assets/speaking-token-breakdown.js'
+      - 'scripts/validate-speaking-token-breakdown.cjs'
+      - 'scripts/browser-smoke.cjs'
+      - 'scripts/verify-cloudflare-preview.cjs'
       - 'audio/reading/**'
       - '.github/workflows/browser-smoke.yml'
   pull_request:
@@ -78,8 +86,8 @@ jobs:
                 ;;
             esac
           done < <(git ls-tree -r --name-only "$BASE_SHA" -- audio)
-          test "$MP3_COUNT" -eq 484 || { echo "Expected 484 unchanged MP3 files after excluding eight pinned announcement tracks, found $MP3_COUNT"; exit 1; }
-          echo "PASS: protected files and all 484 retained MP3 SHA-256 hashes match main; only eight pinned announcement tracks are excluded."
+          test "$MP3_COUNT" -eq 520 || { echo "Expected 520 unchanged MP3 files after excluding eight pinned announcement tracks, found $MP3_COUNT"; exit 1; }
+          echo "PASS: protected files and all 520 retained MP3 SHA-256 hashes match main; only eight pinned announcement tracks are excluded."
       - name: Install Playwright
         run: npm install --no-save playwright
       - name: Install Chromium
@@ -91,6 +99,8 @@ jobs:
           node --check assets/app.js
           node --check assets/boot.js
           node --check assets/scene-dialogues.js
+          node --check assets/speaking-token-breakdown.js
+          node --check scripts/validate-speaking-token-breakdown.cjs
           node --check assets/audio.js
           node --check assets/sfx.js
           node --check assets/grammar-dictionary.js
@@ -98,6 +108,7 @@ jobs:
           node --check scripts/validate-data.cjs
           node --check scripts/audio-smoke.cjs
           node scripts/validate-data.cjs
+          node scripts/validate-speaking-token-breakdown.cjs
       - name: Run browser smoke test
         run: node scripts/browser-smoke.cjs
       - name: Upload browser smoke failure diagnostics
@@ -120,3 +131,8 @@ jobs:
       - name: Run exhaustive lesson 8-10 audio key alignment browser test
         if: always()
         run: node scripts/audio-key-align-smoke.cjs
+      - name: Verify the actual Cloudflare Pages preview responds HTTP 200
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/verify-cloudflare-preview.cjs
