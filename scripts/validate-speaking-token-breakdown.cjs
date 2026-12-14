@@ -16,6 +16,9 @@ for(const [i,line] of [...short,...turns].entries()){
   if(line.jp.includes(suffix))assert.ok(line.tokens.some(token=>token.text===suffix),'split polite suffix '+suffix+' in '+line.jp);
  }
 }
+for(const [i,line] of [...short,...turns].entries()){
+ for(const token of line.tokens){assert.notEqual(token.label,'动词词干','legacy label in sentence '+(i+1)+': '+token.text);if(token.text.includes('ください'))assert.equal(token.label,'请求表达','request label in sentence '+(i+1)+': '+token.text);}
+}
 for(const [i,line] of turns.entries()){
  for(const token of line.tokens){
   assert.notEqual(token.label,'动词词干','legacy label in scene line '+(i+1)+': '+token.text);
