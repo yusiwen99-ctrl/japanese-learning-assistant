@@ -1536,3 +1536,53 @@ assert(n4Curriculum.reduce((sum, lesson) => sum + lesson.grammar.length, 0) === 
 const n5Directory = curriculum.filter(item => /^n5-l(1[5-9]|2[0-5])$/.test(item.id));
 assert(n5Directory.length === 11 && n5Directory.every(item => item.title && Array.isArray(item.topics) && item.topics.length >= 2), 'N5 lessons 15–25 directory metadata must remain complete');
 console.log('Validated N4 Batch 1: five lessons, vocabulary/grammar/question ID uniqueness, golden lesson template, bilingual teacher scripts, N5 comparison modules, and single-source runtime loading.');
+
+
+// Verb workbench and self-study tips: content integrity, safe loading, and core conjugation rules.
+const verbWorkbenchJs = fs.readFileSync('assets/verb-workbench.js', 'utf8');
+const verbWorkbenchCss = fs.readFileSync('assets/verb-workbench.css', 'utf8');
+
+const verbWorkbenchRuntime = { window: {}, document: { getElementById: () => null, querySelector: () => null, querySelectorAll: () => [], addEventListener: () => {} }, console, Math };
+vm.runInNewContext(verbWorkbenchJs, verbWorkbenchRuntime, { filename: 'assets/verb-workbench.js' });
+const workbenchApi = verbWorkbenchRuntime.window.KotonohaVerbWorkbench;
+assert(workbenchApi && workbenchApi.verbs.length === 40, 'Verb workbench must expose exactly 40 auditable verbs');
+const expectedVerbAudit = [
+['食べる','一段','食べます','食べて','食べた','食べない'],['見る','一段','見ます','見て','見た','見ない'],['起きる','一段','起きます','起きて','起きた','起きない'],['寝る','一段','寝ます','寝て','寝た','寝ない'],['開ける','一段','開けます','開けて','開けた','開けない'],['閉める','一段','閉めます','閉めて','閉めた','閉めない'],['教える','一段','教えます','教えて','教えた','教えない'],['借りる','一段','借ります','借りて','借りた','借りない'],['浴びる','一段','浴びます','浴びて','浴びた','浴びない'],['降りる','一段','降ります','降りて','降りた','降りない'],['いる','一段','います','いて','いた','いない'],['できる','一段','できます','できて','できた','できない'],
+['行く','五段','行きます','行って','行った','行かない'],['飲む','五段','飲みます','飲んで','飲んだ','飲まない'],['読む','五段','読みます','読んで','読んだ','読まない'],['書く','五段','書きます','書いて','書いた','書かない'],['聞く','五段','聞きます','聞いて','聞いた','聞かない'],['話す','五段','話します','話して','話した','話さない'],['買う','五段','買います','買って','買った','買わない'],['待つ','五段','待ちます','待って','待った','待たない'],['帰る','五段','帰ります','帰って','帰った','帰らない'],['走る','五段','走ります','走って','走った','走らない'],['切る','五段','切ります','切って','切った','切らない'],['入る','五段','入ります','入って','入った','入らない'],['知る','五段','知ります','知って','知った','知らない'],['作る','五段','作ります','作って','作った','作らない'],['使う','五段','使います','使って','使った','使わない'],['会う','五段','会います','会って','会った','会わない'],['泳ぐ','五段','泳ぎます','泳いで','泳いだ','泳がない'],['遊ぶ','五段','遊びます','遊んで','遊んだ','遊ばない'],['死ぬ','五段','死にます','死んで','死んだ','死なない'],['取る','五段','取ります','取って','取った','取らない'],['働く','五段','働きます','働いて','働いた','働かない'],['住む','五段','住みます','住んで','住んだ','住まない'],['乗る','五段','乗ります','乗って','乗った','乗らない'],['洗う','五段','洗います','洗って','洗った','洗わない'],
+['する','サ変','します','して','した','しない'],['勉強する','サ変','勉強します','勉強して','勉強した','勉強しない'],['来る','カ変','きます','きて','きた','こない'],['持って来る','カ変','もってきます','もってきて','もってきた','もってこない']
+];
+const auditCounts = { 五段: 0, 一段: 0, サ変: 0, カ変: 0 };
+for (let i = 0; i < expectedVerbAudit.length; i++) {
+  const [word, expectedClass, masu, te, ta, nai] = expectedVerbAudit[i];
+  const verb = workbenchApi.verbs[i], actualClass = workbenchApi.kind(verb), actualForms = workbenchApi.forms(verb);
+  assert(verb.word === word, 'Verb bank order/content mismatch at index ' + i + ': expected ' + word + ', got ' + verb.word);
+  assert(actualClass === expectedClass, 'Incorrect four-way verb class for ' + word + ': expected ' + expectedClass + ', got ' + actualClass);
+  assert(actualForms.masu === masu && actualForms.te === te && actualForms.ta === ta && actualForms.nai === nai, 'Incorrect conjugation for ' + word + ': ' + JSON.stringify(actualForms));
+  auditCounts[actualClass]++;
+}
+assert(auditCounts.五段 === 24 && auditCounts.一段 === 12 && auditCounts.サ変 === 2 && auditCounts.カ変 === 2, 'Four-way classification counts mismatch: ' + JSON.stringify(auditCounts));
+assert(workbenchApi.kind({word:'持って来る',kana:'もってくる',type:'三'}) === 'カ変', 'All compounds ending in 来る must classify as カ変');
+assert(workbenchApi.kind({word:'来る',kana:'くる',type:'一'}) === 'カ変' && workbenchApi.kind({word:'持って来る',kana:'もってくる'}) === 'カ変', 'カ変 classification must be determined by the 来る／くる suffix, not the legacy type annotation.');
+assert(workbenchApi.kind({word:'する',kana:'する',type:'一'}) === 'サ変' && workbenchApi.kind({word:'勉強する',kana:'べんきょうする'}) === 'サ変', 'サ変 classification must be determined by the する suffix, not the legacy type annotation.');
+
+new vm.Script(verbWorkbenchJs, { filename: 'assets/verb-workbench.js' });
+assert(bootJs.includes('verb-workbench.js') && bootJs.includes('verb-workbench.css'), 'Verb workbench script and mobile stylesheet must both load');
+assert(verbWorkbenchJs.includes("const verbs = [") && (verbWorkbenchJs.match(/\['[^']+','[^']+','[^']+','[一二三]'\]/g) || []).length >= 35, 'Verb bank must contain at least 35 annotated N5–N4 verbs');
+const tipDataStart = verbWorkbenchJs.indexOf('const tips=['); const tipDataEnd = verbWorkbenchJs.indexOf('\n];', tipDataStart); const tipDataSource = verbWorkbenchJs.slice(tipDataStart, tipDataEnd); assert((tipDataSource.match(/^\['/gm) || []).length === 10, 'Self-study tips must contain exactly ten lesson cards');
+for (const phrase of ['卡壳现场','大白话破局','一秒口诀','对比例句','帰る','走る','切る','って','勉強します']) assert(verbWorkbenchJs.includes(phrase), 'Verb workbench or tip content missing: ' + phrase);
+assert(verbWorkbenchJs.includes("function kind(v)") && verbWorkbenchJs.includes("function forms(v)") && verbWorkbenchJs.includes("function playPositiveCue()") && verbWorkbenchJs.includes("AudioContext"), 'Three-step diagnosis, conjugation engine, and synthesized positive feedback are required');
+assert(verbWorkbenchJs.includes("data-step") && verbWorkbenchJs.includes("is-correct") && verbWorkbenchJs.includes("is-wrong") && verbWorkbenchJs.includes("disabled aria-disabled"), 'Diagnosis answers must expose selected correctness and sequential disabled states');
+assert(verbWorkbenchJs.includes("wordHighlight=wordUsesKana?wordBeforeRu") && verbWorkbenchJs.includes("kanaHighlight=wordUsesKana?kanaStem.slice(-1):kanaStem"), 'The highlighted pre-る character and kana must follow the selected verb');
+assert(verbWorkbenchJs.includes("当前动词不涉及「る」前假名判断，无需执行第 3 步") && verbWorkbenchJs.includes("const thirdStep=endsRu&&!isSpecial?") && verbWorkbenchJs.includes("diagnosisStep<1"), 'Non-る and special verbs must omit third-step markup and show the explicit skip note');
+assert(verbWorkbenchJs.includes('class="vw-tip-heading"') && verbWorkbenchJs.includes("card.classList.toggle('is-open',opened)"), 'Self-study tips must use an explicit accessible disclosure control');
+assert(verbWorkbenchJs.includes("document.querySelectorAll('main > section')"), 'Opening a module must hide only top-level pages and preserve nested content sections');
+assert(verbWorkbenchJs.includes('class="vw-tip-section"') && !verbWorkbenchJs.includes('<section><b>卡壳现场</b>'), 'Tip detail groups must not use nested section tags hidden by the global page switcher');
+assert(verbWorkbenchJs.includes("style=\"display:'+(i===0?'block':'none')+'\"") && verbWorkbenchJs.includes(".style.display=opened?'block':'none'"), 'Tip panels must explicitly show and hide their real content area');
+assert(verbWorkbenchCss.includes('.vw-tip.is-open>.vw-tip-body{display:block!important') && verbWorkbenchCss.includes('.vw-tip:not(.is-open)>.vw-tip-body{display:none!important') && verbWorkbenchCss.includes('.vw-step-note'), 'Tip panel visibility and non-ru explanatory note must have explicit styles');
+assert(verbWorkbenchJs.includes("💡 自学防懵锦囊</span>") && !verbWorkbenchJs.includes("自学防懵锦囊（第 1–10 课）"), 'Tips entry and detail title must use the concise reusable name');
+assert(verbWorkbenchJs.includes("vw-tip-arrow") && verbWorkbenchJs.includes("sourcePage==='home'?'← 返回首页':'← 返回课程'"), 'Tip disclosure arrows and source-aware return labels are required');
+assert(verbWorkbenchJs.includes('错误示例') && verbWorkbenchJs.includes('正确示例') && verbWorkbenchJs.includes('昨日コーヒーを飲みます。') && verbWorkbenchJs.includes('りんごを三人買いました。'), 'Ten tip cards must contain explicit incorrect and corrected Japanese examples');
+assert(verbWorkbenchJs.includes('（错误）') && verbWorkbenchJs.includes('（正确）') && verbWorkbenchCss.includes('.vw-example-label.wrong') && verbWorkbenchCss.includes('.vw-example-label.correct'), 'Each contrast example must include a Chinese explanation and distinct visual label');
+assert(verbWorkbenchCss.includes(".vw-actions button.is-correct") && verbWorkbenchCss.includes(".vw-actions button.is-wrong") && verbWorkbenchCss.includes(".vw-tip.is-open>.vw-tip-heading .vw-tip-arrow"), 'Correct/wrong selection and open-card visual states must be styled');
+assert(verbWorkbenchCss.includes('@media(max-width:420px)') && verbWorkbenchCss.includes('min-height:46px') && verbWorkbenchCss.includes('overflow-wrap:anywhere') && verbWorkbenchCss.includes('.vw-tip-filter{display:grid') && !verbWorkbenchCss.includes('.vw-tip-filter{display:flex'), 'Mobile touch targets, wrapped lesson filters, and Japanese line wrapping must be defined');
+console.log('Validated verb workbench: N5–N4 verb bank, sequential diagnosis, conjugation exceptions, ten self-study tip cards, audio hooks, and mobile layout.');

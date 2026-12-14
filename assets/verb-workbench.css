@@ -1,0 +1,52 @@
+
+.vw-entry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.vw-entry{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:9px;min-width:0;min-height:112px;padding:17px 15px;border:1px solid #d9dfd5;border-radius:18px;background:linear-gradient(135deg,#f4f7f0,#e8ede6);color:#344238;text-align:left;box-shadow:0 5px 18px #343b360a}
+.vw-entry span{font-size:17px;font-weight:800;line-height:1.4}.vw-entry small{font-size:12px;line-height:1.6;color:#657166}.vw-entry-tips{background:linear-gradient(135deg,#fbf5ed,#f3e9df);border-color:#e8d9cc}
+.vw-back{min-height:46px;margin:0 0 14px;padding:10px 18px}.vw-panel,.vw-build,.vw-diagnosis,.vw-target-main,.vw-trap{margin:12px 0;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:var(--shadow)}
+.vw-toolbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,.8fr);gap:8px;align-items:center}.vw-toolbar .field{margin:0;min-width:0}.vw-verb-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;max-height:260px;overflow:auto}
+.vw-pick{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;min-height:64px;padding:10px;border:1px solid var(--line);border-radius:12px;background:#fff;text-align:left}.vw-pick.active{border-color:#596d5c;background:#e8ede6}.vw-pick small{color:var(--muted);line-height:1.45}
+.vw-target-main{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.vw-target-main>strong{font-family:var(--font-japanese);font-size:34px;line-height:1.35;overflow-wrap:anywhere}.vw-level{display:inline-block;padding:5px 9px;border-radius:99px;background:#e8ede6;color:#405642;font-size:12px;font-weight:800}
+.vw-diagnosis h3,.vw-build h3{margin:0 0 12px}.vw-diagnosis>p{margin:14px 0 7px;font-weight:700}.vw-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.vw-actions button,.vw-tabs button{min-height:46px;padding:10px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);line-height:1.4}
+.vw-highlight{font-family:var(--font-japanese);font-size:25px;line-height:1.8;overflow-wrap:anywhere}.vw-highlight b{color:#bd5147;font-size:1.2em;text-decoration:underline;text-decoration-thickness:3px}.vw-diagnosis>small{display:block;color:var(--muted);line-height:1.6}.vw-feedback{padding:10px;border-radius:10px;background:#f2eee6;font-size:14px;line-height:1.6}.vw-feedback.good{background:#e8ede6;color:#405642}.vw-feedback.bad{background:#f7e9df;color:#8b5038}
+.vw-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.vw-tabs button{font-size:13px}.vw-tabs button.active{background:#e8ede6;border-color:#596d5c;color:#405642;font-weight:800}.vw-rule{padding:10px 12px;border-radius:12px;background:#f5f2eb;line-height:1.7}
+.vw-bricks{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0}.vw-core,.vw-ending{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 16px;border-radius:13px;font-family:var(--font-japanese);font-size:23px;font-weight:800;overflow-wrap:anywhere}.vw-core{background:#e3eee2;color:#3f6546}.vw-ending{background:#f5e5dc;color:#8b5038}.vw-result{display:block;margin:10px 0;text-align:center;font-family:var(--font-japanese);font-size:30px;line-height:1.5;overflow-wrap:anywhere}
+.vw-trap{border-color:#e8c8b6;background:#fff8f2}.vw-trap p{margin-bottom:0;line-height:1.7} .vw-tip-filter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:3px 0 12px}.vw-tip-filter button{min-width:0;min-height:42px;padding:8px 4px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:12px;white-space:normal}.vw-tip-filter button.active{background:#596d5c;color:white;border-color:#596d5c}@media(min-width:620px){.vw-tip-filter{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.vw-tip{margin:10px 0;border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden}.vw-tip summary{display:flex;gap:10px;align-items:center;padding:15px;min-height:62px;cursor:pointer;list-style:none}.vw-tip summary::-webkit-details-marker{display:none}.vw-tip summary span{flex:0 0 auto;color:#596d5c;font-size:12px;font-weight:800}.vw-tip summary b{font-size:14px;line-height:1.5}.vw-tip-body{padding:0 14px 14px}.vw-tip-body .vw-tip-section{padding:12px 0;border-top:1px solid #eeeae2}.vw-tip-body .vw-tip-section>b{color:#596d5c}.vw-tip-body p{margin:7px 0 0;font-size:14px;line-height:1.75;overflow-wrap:anywhere}.vw-example{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 8px;padding:12px;margin:9px 0;border:1px solid #e7e3da;border-radius:12px;background:#fffefa}.vw-example strong{font-family:var(--font-japanese);font-size:18px;line-height:1.55;overflow-wrap:anywhere}.vw-example small,.vw-example span{grid-column:1;line-height:1.55;color:var(--muted)}.vw-example button{grid-column:2;grid-row:1/4;align-self:center;min-height:44px}.vw-nav-hidden{display:none!important}
+@media(max-width:420px){.vw-entry-grid{grid-template-columns:1fr}.vw-entry{min-height:94px}.vw-toolbar{grid-template-columns:1fr}.vw-verb-list{grid-template-columns:repeat(2,minmax(0,1fr))}.vw-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.vw-tip summary{align-items:flex-start}.vw-example strong{font-size:17px}}
+
+
+/* Sequential verb diagnosis: explicit selection, correctness, and lock states. */
+.vw-actions button.is-correct{background:#dff1e3!important;border:2px solid #36764a!important;color:#205a34!important;font-weight:800;box-shadow:inset 0 0 0 1px #ffffff80}
+.vw-actions button.is-wrong{background:#fbe5df!important;border:2px solid #c66a58!important;color:#873f35!important;font-weight:800}
+.vw-actions button:disabled{background:#f0efec!important;border-color:#dedbd4!important;color:#99958d!important;opacity:.72;cursor:not-allowed}
+.vw-step-lock{padding:9px 11px;border-radius:10px;background:#f0efec;color:#77736c;font-size:13px;line-height:1.6}
+.vw-highlight{display:flex;flex-direction:column;gap:2px;padding:7px 0}
+.vw-highlight-word,.vw-highlight-kana{display:block;font-family:var(--font-japanese);font-size:25px;line-height:1.55}
+.vw-highlight-word b,.vw-highlight-kana b{color:#bd5147;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.vw-highlight-word i,.vw-highlight-kana i{font-style:normal;color:var(--ink)}
+.vw-tip summary{position:relative;padding-right:48px;touch-action:manipulation}
+.vw-tip summary .vw-tip-arrow{position:absolute;right:16px;top:50%;width:11px;height:11px;border-right:2px solid #596d5c;border-bottom:2px solid #596d5c;transform:translateY(-70%) rotate(45deg);transition:transform .18s ease}
+.vw-tip[open] summary .vw-tip-arrow{transform:translateY(-25%) rotate(225deg)}
+.vw-tip summary:focus-visible{outline:3px solid #8aa58d;outline-offset:-3px}
+.vw-tip[open]{border-color:#c9d5c8;box-shadow:0 4px 16px #343b360b}
+.vw-entry-tips span{white-space:normal}
+@media(max-width:420px){.vw-tip summary{min-height:64px;padding-right:44px}.vw-highlight-word,.vw-highlight-kana{font-size:24px}}
+
+.vw-example .vw-example-label{grid-column:1/-1;font-size:12px;font-weight:800;line-height:1.4}
+.vw-example .vw-example-label.wrong{color:#a94e42}
+.vw-example .vw-example-label.correct{color:#39764a}
+.vw-example button{grid-row:2/5}
+
+
+/* iOS-safe, explicit disclosure layout for self-study tips */
+.vw-tip-heading{position:relative;display:flex;width:100%;gap:10px;align-items:center;min-height:62px;padding:15px 48px 15px 15px;border:0;border-radius:15px;background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer;touch-action:manipulation}
+.vw-tip-heading span{flex:0 0 auto;color:#596d5c;font-size:12px;font-weight:800}
+.vw-tip-heading b{font-size:14px;line-height:1.5}
+.vw-tip-heading .vw-tip-arrow{position:absolute;right:16px;top:50%;width:11px;height:11px;border-right:2px solid #596d5c;border-bottom:2px solid #596d5c;transform:translateY(-70%) rotate(45deg);transition:transform .18s ease}
+.vw-tip.is-open>.vw-tip-heading .vw-tip-arrow{transform:translateY(-25%) rotate(225deg)}
+.vw-tip:not(.is-open)>.vw-tip-body{display:none!important}
+.vw-tip.is-open>.vw-tip-body{display:block!important;visibility:visible!important;height:auto!important;min-height:1px;max-height:none!important;overflow:visible!important;position:static!important;opacity:1!important;clip:auto!important;content-visibility:visible!important;padding:0 14px 14px}
+.vw-tip-heading:focus-visible{outline:3px solid #8aa58d;outline-offset:-3px}
+.vw-tip.is-open{border-color:#c9d5c8;box-shadow:0 4px 16px #343b360b}
+.vw-step-note{color:var(--muted)!important;background:#f4f2ed;border:1px solid #e8e4db;border-radius:10px;padding:10px 12px;line-height:1.65}
+@media(max-width:420px){.vw-tip-heading{min-height:64px;padding:14px 44px 14px 14px;align-items:flex-start}}

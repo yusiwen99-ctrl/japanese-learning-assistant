@@ -140,6 +140,109 @@ async function visitPracticeSection(page, name) {
   try {
     await page.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
     await page.locator('#home').waitFor({ state: 'visible' });
+    await page.waitForFunction(() => !!window.KotonohaVerbWorkbench && !!document.querySelector('.vw-entry-grid'));
+    const verbModuleChecks = await page.evaluate(() => ({
+      entries: document.querySelectorAll('#home .vw-entry-grid .vw-entry').length,
+      verbCount: window.KotonohaVerbWorkbench.verbs.length,
+      classCounts: window.KotonohaVerbWorkbench.verbs.reduce((counts, verb) => { const kind = window.KotonohaVerbWorkbench.kind(verb); counts[kind] = (counts[kind] || 0) + 1; return counts; }, {}),
+      returnClass: window.KotonohaVerbWorkbench.kind({word:'帰る',kana:'かえる',type:'一'}),
+      来るClass: window.KotonohaVerbWorkbench.kind({word:'来る',kana:'くる',type:'三'}),
+      compound来るClass: window.KotonohaVerbWorkbench.kind({word:'持って来る',kana:'もってくる',type:'三'}),
+      suruClass: window.KotonohaVerbWorkbench.kind({word:'勉強する',kana:'べんきょうする',type:'三'}),
+      ikuTe: window.KotonohaVerbWorkbench.forms({word:'行く',kana:'いく',type:'一'}).te,
+      suruMasu: window.KotonohaVerbWorkbench.forms({word:'勉強する',kana:'べんきょうする',type:'三'}).masu,
+      compound来るForms: window.KotonohaVerbWorkbench.forms({word:'持って来る',kana:'もってくる',type:'三'})
+    }));
+    assert(verbModuleChecks.entries === 2, 'Homepage must expose both pinned learning modules');
+    assert(verbModuleChecks.verbCount === 40, 'Verb workbench must include exactly 40 N5-N4 core verbs');
+    assert(JSON.stringify(verbModuleChecks.classCounts) === JSON.stringify({一段:12,五段:24,サ変:2,カ変:2}), 'All 40 verbs must match the audited four-way class counts: ' + JSON.stringify(verbModuleChecks.classCounts));
+    assert(verbModuleChecks['来るClass'] === 'カ変' && verbModuleChecks['compound来るClass'] === 'カ変' && verbModuleChecks.suruClass === 'サ変', '来る compounds must be カ変 and する compounds must be サ変');
+    assert(verbModuleChecks.compound来るForms.masu === 'もってきます' && verbModuleChecks.compound来るForms.te === 'もってきて' && verbModuleChecks.compound来るForms.nai === 'もってこない', '持って来る must preserve カ変 conjugation');
+    assert(verbModuleChecks.returnClass === '五段', '帰る must be protected as a false ichidan trap');
+    assert(verbModuleChecks.ikuTe === '行って', '行く te-form exception must be 行って');
+    assert(verbModuleChecks.suruMasu === '勉強します', 'する compounds must conjugate correctly');
+    await page.locator('#home [data-open="vw-workbench"]').click();
+    await page.locator('#vw-workbench').waitFor({ state: 'visible' });
+    await page.waitForFunction(() => Array.from(document.styleSheets).some(sheet => sheet.href && sheet.href.includes('verb-workbench.css')));
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'Verb workbench must not create horizontal page overflow');
+    assert(await page.locator('#vw-verb-list .vw-pick').count() >= 35, 'Verb picker must render the full core verb bank');
+    await page.locator('#vw-filter').selectOption('二类');
+    assert(await page.locator('#vw-verb-list .vw-pick').count() >= 8, 'Verb category filter must work');
+    await page.locator('#vw-filter').selectOption('全部');
+    await page.locator('#vw-verb-list .vw-pick').filter({hasText:'行く'}).click();
+    assert(await page.locator('#vw-target [data-step="3"]').count() === 0 && await page.locator('#vw-target .vw-highlight').count() === 0, 'Non-る verbs must not render third-step options or highlight markup');
+    assert(!(await page.locator('#vw-target').innerText()).includes('いくる') && !(await page.locator('#vw-target').innerText()).includes('行行る'), '行く must never be displayed as the fabricated words いくる or 行行る');
+    assert((await page.locator('#vw-target .vw-step-note').innerText()).trim() === '当前动词不涉及「る」前假名判断，无需执行第 3 步', 'Non-る verbs must show only the explicit gray third-step skip note');
+    await page.locator('#vw-target [data-answer="special-no"]').click();
+    await page.locator('#vw-target [data-answer="ru-no"]').click();
+    assert(await page.locator('#vw-target [data-step="3"]').count() === 0 && !(await page.locator('#vw-target').innerText()).includes('行行る'), 'After diagnosis, 行く must still contain no fabricated third-step material');
+    for (const word of ['飲む','買う']) {
+      await page.locator('#vw-verb-list .vw-pick').filter({hasText:word}).click();
+      assert(await page.locator('#vw-target [data-step="3"]').count() === 0 && await page.locator('#vw-target .vw-step-note').isVisible(), word+' must skip the third-step highlight and options');
+    }
+    await page.locator('#vw-verb-list .vw-pick').filter({hasText:'食べる'}).click();
+    await page.locator('#vw-target [data-answer="special-yes"]').click();
+    assert((await page.locator('#vw-target [data-answer="special-yes"]').getAttribute('class')).includes('is-wrong'), 'Wrong diagnosis choice must receive visible coral error feedback');
+    await page.locator('#vw-target [data-answer="special-no"]').click();
+    assert((await page.locator('#vw-target [data-answer="special-no"]').getAttribute('class')).includes('is-correct'), 'Correct diagnosis choice must receive visible green selection feedback');
+    await page.locator('#vw-target [data-answer="ru-yes"]').click();
+    assert(await page.locator('#vw-target .vw-highlight-word b').innerText() === 'べ' && await page.locator('#vw-target .vw-highlight-kana b').innerText() === 'べ', '食べる must highlight only the pre-る kana べ');
+    await page.locator('#vw-verb-list .vw-pick').filter({hasText:'する'}).first().click();
+    await page.locator('#vw-target [data-answer="special-yes"]').click();
+    assert(await page.locator('#vw-target [data-step="3"]').count() === 0 && await page.locator('#vw-target .vw-highlight').count() === 0 && await page.locator('#vw-target .vw-step-note').isVisible(), 'する must render only the gray third-step skip note after special classification');
+    await page.locator('#vw-verb-list .vw-pick').filter({hasText:'来る'}).first().click();
+    await page.locator('#vw-target [data-answer="special-yes"]').click();
+    assert(await page.locator('#vw-target [data-step="3"]').count() === 0 && await page.locator('#vw-target .vw-highlight').count() === 0 && await page.locator('#vw-target .vw-step-note').isVisible(), '来る must render only the gray third-step skip note after special classification');
+    await page.locator('#vw-verb-list .vw-pick').filter({hasText:'帰る'}).click();
+    await page.locator('#vw-target [data-answer="special-no"]').click();
+    await page.locator('#vw-target [data-answer="ru-yes"]').click();
+    assert(await page.locator('#vw-target .vw-highlight-word b').innerText() === '帰' && await page.locator('#vw-target .vw-highlight-kana b').innerText() === 'かえ', '帰る must highlight 帰 and its kana reading かえ');
+    await page.locator('#vw-target [data-answer="ie"]').click();
+    await page.locator('#vw-target [data-answer="special-no"]').click();
+    await page.locator('#vw-target [data-answer="ru-yes"]').click();
+    await page.locator('#vw-target [data-answer="ie"]').click();
+    assert((await page.locator('#vw-feedback').innerText()).includes('伪二类例外') && (await page.locator('#vw-feedback').getAttribute('class')).includes('good'), 'False ichidan diagnosis must recognize the true i/e vowel and explain its one-class exception');
+    await page.locator('#vw-workbench [data-back]').click();
+    await page.locator('#home').waitFor({ state: 'visible' });
+    await page.locator('#home [data-open="vw-tips"]').click();
+    await page.locator('#vw-tips').waitFor({ state: 'visible' });
+    await page.setViewportSize({ width: 320, height: 844 });
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'Tip cards and lesson filters must not overflow at 320px');
+    await page.setViewportSize({ width: 390, height: 844 });
+    assert(await page.locator('#vw-tips-list .vw-tip').count() === 10, 'Self-study tips must cover lessons 1–10 exactly once');
+    assert(await page.locator('#vw-tips h2').innerText() === '💡 自学防懵锦囊', 'Tips module title must be concise and consistent');
+    assert(await page.locator('#vw-tips-list .vw-tip').first().evaluate(node => node.classList.contains('is-open') && node.querySelector('.vw-tip-heading').getAttribute('aria-expanded') === 'true'), 'First tip card must be expanded by default');
+    const initialTipBody = await page.locator('#vw-tips-list .vw-tip').first().locator('.vw-tip-body').evaluate(node => ({height:node.offsetHeight,display:getComputedStyle(node).display,visibility:getComputedStyle(node).visibility,text:node.innerText}));
+    assert(initialTipBody.height > 50 && initialTipBody.display !== 'none' && initialTipBody.visibility === 'visible' && initialTipBody.text.includes('卡壳现场') && initialTipBody.text.includes('大白话破局') && initialTipBody.text.includes('一秒口诀') && initialTipBody.text.includes('错误示例') && initialTipBody.text.includes('正确示例'), 'Default-expanded tip body must render visible content with offsetHeight > 50: '+JSON.stringify(initialTipBody));
+    await page.locator('#vw-tips-list .vw-tip').first().locator('.vw-tip-heading').click();
+    const collapsedTipBody = await page.locator('#vw-tips-list .vw-tip').first().locator('.vw-tip-body').evaluate(node => ({height:node.offsetHeight,expanded:node.previousElementSibling.getAttribute('aria-expanded')}));
+    assert(collapsedTipBody.height === 0 && collapsedTipBody.expanded === 'false', 'Tapping a tip title must collapse its content area');
+    await page.locator('#vw-tips-list .vw-tip').first().locator('.vw-tip-heading').click();
+    const expandedTipBody = await page.locator('#vw-tips-list .vw-tip').first().locator('.vw-tip-body').evaluate(node => ({height:node.offsetHeight,rect:node.getBoundingClientRect().height,display:getComputedStyle(node).display,visibility:getComputedStyle(node).visibility,text:node.innerText}));
+    assert(expandedTipBody.height > 50 && expandedTipBody.rect > 50 && expandedTipBody.display === 'block' && expandedTipBody.visibility === 'visible' && expandedTipBody.text.includes('朗读'), 'Tapping a tip title must visibly expand the real content area above 50px: '+JSON.stringify(expandedTipBody));
+    assert(await page.locator('#vw-tips-list .vw-tip .vw-tip-heading .vw-tip-arrow').count() === 10, 'Every tip title must show a disclosure arrow');
+    await page.locator('#vw-tips [data-tip-filter="4"]').click();
+    assert(await page.locator('#vw-tips-list .vw-tip:not(.hide)').evaluate(node => node.classList.contains('is-open') && node.querySelector('.vw-tip-heading').getAttribute('aria-expanded') === 'true'), 'Selecting a lesson filter must automatically expand that lesson card');
+    const filteredTipBody = await page.locator('#vw-tips-list .vw-tip:not(.hide) .vw-tip-body').evaluate(node => ({height:node.offsetHeight,display:getComputedStyle(node).display,text:node.innerText}));
+    assert(filteredTipBody.height > 50 && filteredTipBody.display === 'block' && filteredTipBody.text.includes('卡壳现场') && filteredTipBody.text.includes('朗读'), 'Filtered lesson tip must show a real visible detail panel: '+JSON.stringify(filteredTipBody));
+    assert(await page.locator('#vw-tips-list .vw-tip:not(.hide)').count() === 1, 'Lesson quick filter must isolate one tip card');
+    assert(await page.locator('#vw-tips-list .vw-tip:not(.hide) [data-say]').count() === 2, 'Each tip must include two playable comparison examples');
+    assert(await page.locator('#vw-tips-list .vw-tip:not(.hide) .vw-example-label.wrong').innerText() === '错误示例' && await page.locator('#vw-tips-list .vw-tip:not(.hide) .vw-example-label.correct').innerText() === '正确示例', 'Each tip must distinguish incorrect and corrected examples');
+    assert((await page.locator('#vw-tips-list .vw-tip:not(.hide) .vw-example').first().innerText()).includes('（错误）') && (await page.locator('#vw-tips-list .vw-tip:not(.hide) .vw-example').nth(1).innerText()).includes('（正确）'), 'Both Japanese examples must include kana, Chinese explanations, and clear correctness notes');
+    assert(await page.locator('#vw-tips [data-back]').innerText() === '← 返回首页', 'Home-origin module must show a home return label');
+    await page.locator('#vw-tips [data-back]').click();
+    await page.locator('#home').waitFor({ state: 'visible' });
+    await page.locator('.tabs button[data-page="courses"]').click();
+    await page.locator('#n4LevelTrigger').click();
+    await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo(0, 180); });
+    await page.waitForFunction(() => Math.abs(window.scrollY - 180) < 1);
+    await page.evaluate(() => document.querySelector('#courses [data-open="vw-workbench"]').click());
+    await page.locator('#vw-workbench').waitFor({ state: 'visible' });
+    assert(await page.locator('#vw-workbench [data-back]').innerText() === '← 返回课程', 'Course-origin module must show a course return label');
+    await page.locator('#vw-workbench [data-back]').click();
+    await page.locator('#courses').waitFor({ state: 'visible' });
+    const courseReturnState = await page.evaluate(() => ({scrollY:window.scrollY,n4Expanded:!document.getElementById('n4LessonList').classList.contains('hide')}));
+    assert(Math.abs(courseReturnState.scrollY - 180) < 3 && courseReturnState.n4Expanded, 'Returning from the workbench must preserve course scroll and expanded level');
     await page.locator('.tabs button[data-page="home"]').click();
     await page.waitForFunction(() => Array.from(document.styleSheets).some(sheet => sheet.href && sheet.href.includes('/assets/app.css')));
     const stylesheetHealth = await page.evaluate(() => ({
@@ -2358,6 +2461,9 @@ async function visitPracticeSection(page, name) {
     await new Promise(resolve => server.close(resolve));
   }
 })().catch(error => {
-  console.error(error);
+  const diagnostic = 'Browser smoke failure\\n' + (error && error.stack ? error.stack : String(error));
+  if (process.env.GITHUB_STEP_SUMMARY) require('node:fs').appendFileSync(process.env.GITHUB_STEP_SUMMARY, diagnostic + '\\n');
+  fs.writeFileSync(path.join(root, 'browser-smoke-failure.txt'), diagnostic);
+  console.error(diagnostic);
   process.exitCode = 1;
 });
