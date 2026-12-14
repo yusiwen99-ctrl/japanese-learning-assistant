@@ -83,7 +83,7 @@ function renderIndustryProgress(){
 
 let pageExitTimer=null;
 function go(page){
- if(page==='practice')page='listening';
+ if(page==='practice')page='shadowing';
  if(activePage==='vocab'&&page!=='vocab')cancelFlashcardSpeechCheck(true);
  if(window.KotonohaAudio){const audioEngine=window.KotonohaAudio;Promise.resolve().then(()=>{if(!flashcardEncouragementPlaying)audioEngine.stop();});}
  const previousPage=activePage;
@@ -1435,7 +1435,60 @@ function syncShadowRecordingControls(){
  if(!recording&&$('recordStatus').textContent.startsWith('正在录音'))$('recordStatus').textContent='录音状态已中断。请确认麦克风已释放后重新开始。';
 }
 const SHADOW_GROUPS=['基础问候','日常交流','购物与点餐','问路与交通','求助与确认'];
-function currentShadowLine(){return SHADOW_LINES[shadowOrder[shadowIndex]??shadowGroupIndex*10+shadowIndex];}
+
+const PITCH_ACCENT_GROUPS=[
+ {name:'特殊音拍防吞拍',items:[
+  {title:'おばさん vs おばあさん',variants:[
+   {jp:'おばさん',kana:'おばさん',zh:'阿姨 · ⓪型（4拍）',mora:['お','ば','さ','ん'],levels:[0,1,1,1],special:[3],advice:'短音「ば」后直接进入「さ」；长短一变，意思也变。'},
+   {jp:'おばあさん',kana:'おばあさん',zh:'奶奶 · ②型（5拍）',mora:['お','ば','あ','さ','ん'],levels:[0,1,0,0,0],special:[2,4],advice:'「あ」必须占满一拍，不能把「ばあ」挤成一拍。'}
+  ]},
+  {title:'きて vs きって',variants:[
+   {jp:'きて',kana:'きて',zh:'来 · ①型（2拍）',mora:['き','て'],levels:[1,0],special:[],advice:'「きて」只有两拍，直接从「き」过渡到「て」。'},
+   {jp:'きって',kana:'きって',zh:'邮票 · ⓪型（3拍）',mora:['き','っ','て'],levels:[0,1,1],special:[1],advice:'促音「っ」不是停顿装饰，而是必须占满的一拍。'}
+  ]},
+  {title:'ざっし［が］',variants:[{jp:'ざっしが',kana:'ざっしが',zh:'杂志 · ①型（3拍＋助词）',mora:['ざ','っ','し','が'],levels:[1,0,0,0],special:[1],particles:[3],advice:'促音「っ」要留足一拍；助词「が」跟在低音段。'}]},
+  {title:'にほんご［が］',variants:[{jp:'にほんごが',kana:'にほんごが',zh:'日语 · ⓪型（4拍＋助词）',mora:['に','ほ','ん','ご','が'],levels:[0,1,1,1,1],special:[2],particles:[4],advice:'拨音「ん」独立占一拍，不要把「ほん」压缩成一拍。'}
+  ]}
+ ]},
+ {name:'高低音调对比',items:[
+  {title:'あめ［が］（雨）',variants:[{jp:'あめが',kana:'あめが',zh:'雨 · ①型',mora:['あ','め','が'],levels:[1,0,0],particles:[2],advice:'「あ」高起，「め」下降；助词「が」继续保持低音。'}]},
+  {title:'あめ［が］（飴）',variants:[{jp:'あめが',kana:'あめが',zh:'糖果 · ⓪型',mora:['あ','め','が'],levels:[0,1,1],particles:[2],advice:'⓪型先低后高，后面的助词「が」也保持高音。'}]},
+  {title:'はな［が］（花）',variants:[{jp:'はなが',kana:'はなが',zh:'花 · ②型',mora:['は','な','が'],levels:[0,1,0],particles:[2],advice:'「は」低、「な」高，第二拍后下楼，助词「が」回到低音。'}]},
+  {title:'はな［が］（鼻）',variants:[{jp:'はなが',kana:'はなが',zh:'鼻子 · ⓪型',mora:['は','な','が'],levels:[0,1,1],particles:[2],advice:'⓪型从低音起步，后面一路保持高音，助词不下降。'}]}
+ ]},
+ {name:'短句防唱高下楼梯',items:[
+  {title:'日本語が｜少し｜分かります',variants:[{jp:'日本語が少し分かります',kana:'にほんごがすこしわかります',zh:'我懂一点日语。',mora:['に','ほ','ん','ご','が','す','こ','し','わ','か','り','ま','す'],levels:[0,1,1,1,0,0,1,1,0,0.75,0.75,0.75,0.75],particles:[4],breaks:[4,7],advice:'低起调不要抢高；助词「が」处轻轻归零换气，后半段高音略矮半格。'}]},
+  {title:'昨日｜友達と｜映画を見ました',variants:[{jp:'昨日、友達と映画を見ました',kana:'きのうともだちとえいがをみました',zh:'昨天和朋友看了电影。',mora:['き','の','う','と','も','だ','ち','と','え','い','が','を','み','ま','し','た'],levels:[0,1,1,0,1,1,1,0,0,1,1,0,0,1,1,0],particles:[7,11],breaks:[2,7,11],advice:'每个词组先稳住节奏；词组边界轻微收束，不要把整句唱成一条高音。'}]},
+  {title:'朝起きて｜顔を洗って｜ご飯を食べます',variants:[{jp:'朝起きて、顔を洗って、ご飯を食べます',kana:'あさおきてかおをあらってごはんをたべます',zh:'早上起床、洗脸，然后吃饭。',mora:['あ','さ','お','き','て','か','お','を','あ','ら','っ','て','ご','は','ん','を','た','べ','ま','す'],levels:[0,1,0,1,1,0,1,0,0,1,1,1,0,1,1,0,0,1,1,0],particles:[7,15],special:[10,14],breaks:[4,7,11,15],advice:'「っ」「ん」各占一拍；动作之间自然下楼，别把每个词都顶到同一高度。'}]},
+  {title:'駅まで｜歩いて｜十分くらいです',variants:[{jp:'駅まで歩いて、十分くらいです',kana:'えきまであるいてじゅっぷんくらいです',zh:'走到车站大约十分钟。',mora:['え','き','ま','で','あ','る','い','て','じゅ','っ','ぷ','ん','く','ら','い','で','す'],levels:[0,1,1,0,0,1,1,0,0,1,1,1,0,1,1,0,0],particles:[3],special:[9,11],breaks:[3,7,11],advice:'「まで」后先收低，再带出「歩いて」；「っ」「ん」都要完整计拍。'}]}
+ ]}
+];
+let pitchAccentMode=false,pitchAccentGroup=0,pitchAccentIndex=0,pitchAccentVariant=0,pitchAccentTimer=null,pitchAccentTimerToken=0,pitchAccentMoraIndex=-1;
+function currentPitchAccentItem(){return PITCH_ACCENT_GROUPS[pitchAccentGroup]?.items[pitchAccentIndex]||PITCH_ACCENT_GROUPS[0].items[0];}
+function currentPitchAccentVariant(){const item=currentPitchAccentItem();return item.variants[Math.min(pitchAccentVariant,item.variants.length-1)]||item.variants[0];}
+function clearPitchAccentTimer(){pitchAccentTimerToken++;if(pitchAccentTimer!==null){clearTimeout(pitchAccentTimer);pitchAccentTimer=null;}pitchAccentMoraIndex=-1;document.querySelectorAll('#pitchAccentVisual .mora-block').forEach(node=>node.classList.remove('is-active'));}
+function currentShadowLine(){if(pitchAccentMode){const v=currentPitchAccentVariant();return {jp:v.jp,kana:v.kana,zh:v.zh};}return SHADOW_LINES[shadowOrder[shadowIndex]??shadowGroupIndex*10+shadowIndex];}
+function pitchAccentSetMode(enabled){if(pitchAccentMode===enabled)return;if(!prepareShadowSentenceChange())return;pitchAccentMode=enabled;clearPitchAccentTimer();const sentence=document.querySelector('.shadowing-sentence-card'),panel=$('pitchAccentPanel');if(sentence)sentence.hidden=enabled;if(panel)panel.hidden=!enabled;document.querySelectorAll('[data-practice-mode]').forEach(button=>{const active=button.dataset.practiceMode===(enabled?'pitch':'shadow');button.classList.toggle('is-active',active);button.setAttribute('aria-pressed',String(active));});if(enabled)renderPitchAccent();else updateShadowSentence();}
+function renderPitchAccent(){
+ const groupRoot=$('pitchAccentGroupTabs'),itemRoot=$('pitchAccentItemTabs'),variantRoot=$('pitchAccentVariantTabs');if(!groupRoot||!itemRoot)return;
+ groupRoot.replaceChildren();PITCH_ACCENT_GROUPS.forEach((group,index)=>{const b=document.createElement('button');b.type='button';b.className='secondary pitch-chip'+(index===pitchAccentGroup?' is-active':'');b.textContent=group.name;b.setAttribute('aria-pressed',String(index===pitchAccentGroup));b.onclick=()=>selectPitchAccentGroup(index);groupRoot.append(b);});
+ const items=PITCH_ACCENT_GROUPS[pitchAccentGroup].items;itemRoot.replaceChildren();items.forEach((item,index)=>{const b=document.createElement('button');b.type='button';b.className='secondary pitch-chip'+(index===pitchAccentIndex?' is-active':'');b.textContent=item.title;b.setAttribute('aria-pressed',String(index===pitchAccentIndex));b.onclick=()=>selectPitchAccentItem(index);itemRoot.append(b);});
+ const item=currentPitchAccentItem();variantRoot.replaceChildren();if(item.variants.length>1)item.variants.forEach((variant,index)=>{const b=document.createElement('button');b.type='button';b.className='secondary pitch-variant'+(index===pitchAccentVariant?' is-active':'');b.textContent=variant.zh.split(' · ')[0];b.setAttribute('aria-pressed',String(index===pitchAccentVariant));b.onclick=()=>selectPitchAccentVariant(index);variantRoot.append(b);});
+ const v=currentPitchAccentVariant();$('pitchAccentTitle').textContent=v.jp;$('pitchAccentMeaning').textContent=v.zh;$('pitchAccentAdvice').textContent=v.advice;$('pitchAccentAccentType').textContent=v.zh.match(/[⓪①②③④⑤⑥⑦⑧⑨]/)?.[0]||'音调走势';
+ const visual=$('pitchAccentVisual');visual.replaceChildren();const width=Math.max(220,v.mora.length*48+20),height=86,points=[];
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 '+width+' '+height);svg.setAttribute('role','img');svg.setAttribute('aria-label','日语音调高低折线图');
+ v.mora.forEach((mora,index)=>{const x=25+index*48,y= v.levels[index]>=0.9?15:v.levels[index]>=0.5?25:39;points.push(x+','+y);});
+ const line=document.createElementNS('http://www.w3.org/2000/svg','polyline');line.setAttribute('points',points.join(' '));line.setAttribute('fill','none');line.setAttribute('stroke','#426b4c');line.setAttribute('stroke-width','3');line.setAttribute('stroke-linecap','round');line.setAttribute('stroke-linejoin','round');svg.append(line);
+ v.mora.forEach((mora,index)=>{const x=25+index*48,y=v.levels[index]>=0.9?15:v.levels[index]>=0.5?25:39;const circle=document.createElementNS('http://www.w3.org/2000/svg','circle');circle.setAttribute('cx',x);circle.setAttribute('cy',y);circle.setAttribute('r','5');circle.setAttribute('fill','#426b4c');svg.append(circle);});
+ visual.append(svg);const blocks=document.createElement('div');blocks.className='mora-blocks';v.mora.forEach((mora,index)=>{const block=document.createElement('div');block.className='mora-block'+((v.special||[]).includes(index)?' is-special':'')+((v.particles||[]).includes(index)?' is-particle':'');block.dataset.moraIndex=String(index);const level=document.createElement('small');level.textContent=v.levels[index]>=0.9?'高':v.levels[index]>=0.5?'中':'低';const glyph=document.createElement('b');glyph.textContent=mora;block.append(level,glyph);blocks.append(block);if((v.breaks||[]).includes(index)){const marker=document.createElement('span');marker.className='mora-break';marker.textContent='｜';blocks.append(marker);}});visual.append(blocks);
+ $('pitchAccentMeta').textContent='共 '+v.mora.length+' 拍 · '+(v.special||[]).length+' 个特殊音拍'+((v.particles||[]).length?' · 灰色为助词':'');
+}
+function selectPitchAccentGroup(index){if(index===pitchAccentGroup||!prepareShadowSentenceChange())return;pitchAccentGroup=index;pitchAccentIndex=0;pitchAccentVariant=0;renderPitchAccent();}
+function selectPitchAccentItem(index){if(index===pitchAccentIndex||!prepareShadowSentenceChange())return;pitchAccentIndex=index;pitchAccentVariant=0;renderPitchAccent();}
+function selectPitchAccentVariant(index){if(index===pitchAccentVariant||!prepareShadowSentenceChange())return;pitchAccentVariant=index;renderPitchAccent();}
+function playPitchAccentDemo(rate){if(!pitchAccentMode)return;if(shadowInteractionState==='playing'||shadowInteractionState==='playing-starting'){resetShadowStandardPlayback(true);syncShadowInteractionButtons();return;}const v=currentPitchAccentVariant();if(window.KotonohaAudio)window.KotonohaAudio.setRate(rate);const button=document.getElementById(rate===0.75?'pitchAccentPlaySlow':'pitchAccentPlayNormal');if(button)button.dataset.idleLabel=rate===0.75?'0.75x 慢速拆拍':'1.0x 逐拍演示';playShadowStandard(button);startPitchAccentHighlight(v,rate);}
+function startPitchAccentHighlight(variant,rate){clearPitchAccentTimer();const token=pitchAccentTimerToken,step=Math.max(120,Math.round(235/rate));let index=0;const tick=()=>{if(token!==pitchAccentTimerToken||!pitchAccentMode)return;document.querySelectorAll('#pitchAccentVisual .mora-block').forEach((node,i)=>node.classList.toggle('is-active',i===index));pitchAccentMoraIndex=index;index++;if(index<variant.mora.length)pitchAccentTimer=window.setTimeout(tick,step);else pitchAccentTimer=null;};tick();}
+
 function resetShadowRecognition(){const recognition=shadowRecognition;shadowRecognition=null;shadowSpeechPassed=false;if(recognition)Promise.resolve().then(()=>{try{recognition.abort();}catch(e){}});}
 function resetShadowOrder(){const first=shadowGroupIndex*10;shadowOrder=Array.from({length:10},(_,i)=>first+i);if(shadowOrderMode==='random'){for(let i=shadowOrder.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shadowOrder[i],shadowOrder[j]]=[shadowOrder[j],shadowOrder[i]];}}shadowIndex=0;}
 function renderShadowGroupTabs(){const root=$('shadowGroupTabs');if(!root)return;root.replaceChildren();SHADOW_GROUPS.forEach((name,index)=>{const button=document.createElement('button');button.type='button';button.className='secondary shadow-group-tab'+(index===shadowGroupIndex?' is-active':'');button.textContent='第'+(index+1)+'组';button.setAttribute('aria-pressed',String(index===shadowGroupIndex));button.onclick=()=>setShadowGroup(index);root.append(button);});}
@@ -1455,7 +1508,7 @@ function syncShadowInteractionButtons(){
  const start=$('recordStart'),stop=$('recordStop');
  if(start)start.disabled=shadowInteractionState==='recording'||shadowInteractionState==='recording-starting';
  if(stop)stop.disabled=shadowInteractionState!=='recording';
- if(shadowStandardButton){const active=shadowInteractionState==='playing'||shadowInteractionState==='playing-starting';shadowStandardButton.disabled=false;shadowStandardButton.textContent=active?'停止播放':'听一句 · 标准朗读';shadowStandardButton.setAttribute('aria-pressed',String(active));shadowStandardButton.classList.toggle('is-playing',active);}
+ if(shadowStandardButton){const active=shadowInteractionState==='playing'||shadowInteractionState==='playing-starting';shadowStandardButton.disabled=false;shadowStandardButton.textContent=active?'停止播放':(shadowStandardButton.dataset.idleLabel||'听一句 · 标准朗读');shadowStandardButton.setAttribute('aria-pressed',String(active));shadowStandardButton.classList.toggle('is-playing',active);}
 }
 function clearShadowInteractionWatchdog(){if(shadowInteractionWatchdog!==null){clearTimeout(shadowInteractionWatchdog);shadowInteractionWatchdog=null;}}
 function stopShadowAllAudio(){try{if(shadowPlayback){shadowPlayback.pause();shadowPlayback.currentTime=0;}}catch(e){}try{window.KotonohaAudio?.stop();}catch(e){}try{window.speechSynthesis?.cancel();}catch(e){}}
@@ -1482,13 +1535,13 @@ function forceStopShadowRecording(){
  shadowInteractionState='idle';clearShadowInteractionWatchdog();syncShadowInteractionButtons();
 }
 function resetShadowStandardPlayback(stopEngine){
- const button=shadowStandardButton;shadowStandardButton=null;shadowStandardPlaybackToken++;clearShadowInteractionWatchdog();
+ clearPitchAccentTimer();const button=shadowStandardButton;shadowStandardButton=null;shadowStandardPlaybackToken++;clearShadowInteractionWatchdog();
  if(shadowInteractionState==='playing'||shadowInteractionState==='playing-starting')shadowInteractionState='idle';
  if(button){button.disabled=false;button.textContent='听一句 · 标准朗读';button.setAttribute('aria-pressed','false');button.classList.remove('is-playing','is-loading');}
  if(stopEngine)stopShadowAllAudio();
 }
-function playShadowStandard(){
- const button=document.querySelector('.shadow-standard-button');
+function playShadowStandard(buttonOverride){
+ const button=buttonOverride||document.querySelector('.shadow-standard-button');
  if(shadowInteractionState==='playing'||shadowInteractionState==='playing-starting'){resetShadowStandardPlayback(true);syncShadowInteractionButtons();return;}
  // A play tap unconditionally aborts recording before playback starts.
  forceStopShadowRecording();stopShadowAllAudio();clearShadowInteractionWatchdog();
