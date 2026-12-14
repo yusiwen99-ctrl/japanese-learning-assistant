@@ -12,6 +12,7 @@ on:
       - feat/free-culture-train-announcements
     paths:
       - 'audio/reading/**'
+      - '.github/workflows/browser-smoke.yml'
   pull_request:
     branches:
       - main
