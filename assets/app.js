@@ -1,7 +1,8 @@
 
 /* A page reload must never inherit a stale modal or scroll-lock state. */
 (function(){const modal=document.getElementById('modal');if(!modal)return;modal.classList.remove('is-open','is-closing','menu-modal');modal.classList.add('hide');modal.setAttribute('aria-hidden','true');modal.inert=true;document.documentElement.classList.remove('modal-open');document.body.classList.remove('modal-open');document.documentElement.style.overflow='';document.body.style.overflow='';})();
-const WORDS=window.KOTONOHA_WORDS;const N4_CURRICULUM=Array.isArray(window.KOTONOHA_N4_CURRICULUM)?window.KOTONOHA_N4_CURRICULUM:[];const LESSONS=[{"id":"n5-l01","level":"N5","title":"第1课：名词判断句","topics":["AはBです","ではありません","ですか"],"status":"completed","levelTag":"N5"},{"id":"n5-l02","level":"N5","title":"第2课：疑问词与助词","topics":["何","も","の"],"status":"completed","levelTag":"N5"},{"id":"n5-l03","level":"N5","title":"第3课：物品指示词","topics":["これ／それ／あれ／どれ","この／その／あの／どの"],"status":"completed","levelTag":"N5"},{"id":"n5-l04","level":"N5","title":"第4课：地点指示词","topics":["ここ／そこ／あそこ／どこ"],"status":"completed","levelTag":"N5"},{"id":"n5-l05","level":"N5","title":"第5课：存在表达","topics":["あります／います","に"],"status":"completed","levelTag":"N5"},{"id":"n5-l06","level":"N5","title":"第6课：日常动作与ます形","topics":["ます／ません／ました／ませんでした","を"],"status":"completed","levelTag":"N5"},{"id":"n5-l07","level":"N5","title":"第7课：助词与て形","topics":["に／で／へ","て形"],"status":"completed","levelTag":"N5"},{"id":"n5-l08","level":"N5","title":"第8课：い形容词与な形容词","topics":["形容词肯定、否定、过去","形容词连接"],"status":"review","levelTag":"N5"},{"id":"n5-l09","level":"N5","title":"第9课：喜欢、程度副词与から","topics":["好き／嫌い／上手／下手","よく／たくさん／少し／とても／あまり","から（原因、理由）"],"status":"in_progress","levelTag":"N5"},{"id":"n5-l10","level":"N5","title":"第10课：数量词","topics":["一般物品数量：一つ／二つ／三つ","人数与常用量词：一人／二人、枚・本・冊","数量疑问：いくつ／何人"],"status":"locked","levelTag":"N5"},{"id":"n5-l11","level":"N5","title":"第11课：时间、日期与日程","topics":["日期与星期表达","时刻与时间点に","日程安排与时间询问"],"status":"locked","levelTag":"N5"},{"id":"n5-l12","level":"N5","title":"第12课：频率与日常习惯","topics":["いつも／よく／ときどき","あまり／ぜんぜん＋否定","每周次数等频率表达"],"status":"locked","levelTag":"N5_N4"},{"id":"n5-l13","level":"N5","title":"第13课：位置与方位","topics":["上／下／前／後ろ","右／左／隣／間","近く／向かい与存在句"],"status":"locked","levelTag":"N5_N4"},{"id":"n5-l14","level":"N5","title":"第14课：交通方式与移动路线","topics":["交通工具＋で","地点から＋地点まで","に／へ／で的区别","乗ります／降ります／乗り換えます"],"status":"locked","levelTag":"N5_N4"},{"id":"n5-l15","level":"N5","title":"第15课：移动目的","topics":["ます形去ます＋に行きます／来ます","移动目的与目的地表达"],"status":"locked","levelTag":"N5"},{"id":"n5-l16","level":"N5","title":"第16课：ている","topics":["て形＋います","正在进行的动作","动作后的持续状态基础辨析"],"status":"locked","levelTag":"N5"},{"id":"n5-l17","level":"N5","title":"第17课：てから","topics":["て形＋から","先做某事，再做另一件事","动作先后顺序表达"],"status":"locked","levelTag":"N5"},{"id":"n5-l18","level":"N5","title":"第18课：た形","topics":["五段动词た形","一段动词た形","不规则动词た形","た形在句子中的基本使用"],"status":"locked","levelTag":"N5"},{"id":"n5-l19","level":"N5","title":"第19课：经历与动作列举","topics":["た形＋ことがあります","たり～たりします","经历与代表性动作列举"],"status":"locked","levelTag":"N5_N4"},{"id":"n5-l20","level":"N5","title":"第20课：许可与禁止","topics":["てもいいです／てもいいですか","てはいけません","许可与禁止的场景表达"],"status":"locked","levelTag":"N5_N4"},{"id":"n5-l21","level":"N5","title":"第21课：义务与不必","topics":["ない形＋なければなりません（必须）","ない形去い＋なくてもいいです（不必）","义务与免除的场景判断"],"status":"locked","levelTag":"N5"},{"id":"n5-l22","level":"N5","title":"第22课：辞书形与能力","topics":["五段／一段／不规则动词辞书形","辞书形＋ことができます（能力）","趣味は＋辞书形＋ことです"],"status":"locked","levelTag":"N5"},{"id":"n5-l23","level":"N5","title":"第23课：过去经验与动作列举","topics":["た形＋ことがあります（过去经验）","た形＋ことがありません（否定经验）","た形＋り～たりします（动作列举）"],"status":"locked","levelTag":"N5"},{"id":"n5-l24","level":"N5","title":"第24课：给予与接受","topics":["あげます（我给别人）","もらいます（我从别人处得到）","くれます（别人给我或我方）"],"status":"locked","levelTag":"N5"},{"id":"n5-l25","level":"N5","title":"第25课：条件与假设","topics":["た形＋ら（条件与假设）","て形＋も（即使……也……）","形容词与名词的让步表达"],"status":"locked","levelTag":"N5"}];const $=id=>document.getElementById(id);N4_CURRICULUM.forEach(lesson=>{const target=LESSONS.find(item=>item.id===lesson.id);const metadata={id:lesson.id,level:'N4',title:'N4 '+lesson.title,topics:Array.isArray(lesson.topics)?lesson.topics:[],status:'available',levelTag:'N4',curriculum:lesson};if(target)Object.assign(target,metadata);else LESSONS.push(metadata);});const TEST_MODE=new URLSearchParams(window.location.search).get('mode')==='test';const KEY=TEST_MODE?'jpStudyApp_test_v1':'jpStudyApp_v1';let storageReadError=null;let state={known:[],wrong:{},sessions:[],lessonStatus:{},lessonStatusUpdatedAt:{},courseResults:{},courseWrong:{},courseWrongTombstones:{},activePractice:null,timer:{active:false,startedAt:null,lastActivity:0}};
+const WORDS=window.KOTONOHA_WORDS;
+if(Array.isArray(WORDS))WORDS.forEach(word=>{if(word&&!word.ttsText&&word.kana&&!/[／/]/.test(word.kana)&&/[\u4e00-\u9fff]/.test(word.jp||''))word.ttsText=word.kana;});const N4_CURRICULUM=Array.isArray(window.KOTONOHA_N4_CURRICULUM)?window.KOTONOHA_N4_CURRICULUM:[];const LESSONS=[{"id":"n5-l01","level":"N5","title":"第1课：名词判断句","topics":["AはBです","ではありません","ですか"],"status":"completed","levelTag":"N5"},{"id":"n5-l02","level":"N5","title":"第2课：疑问词与助词","topics":["何","も","の"],"status":"completed","levelTag":"N5"},{"id":"n5-l03","level":"N5","title":"第3课：物品指示词","topics":["これ／それ／あれ／どれ","この／その／あの／どの"],"status":"completed","levelTag":"N5"},{"id":"n5-l04","level":"N5","title":"第4课：地点指示词","topics":["ここ／そこ／あそこ／どこ"],"status":"completed","levelTag":"N5"},{"id":"n5-l05","level":"N5","title":"第5课：存在表达","topics":["あります／います","に"],"status":"completed","levelTag":"N5"},{"id":"n5-l06","level":"N5","title":"第6课：日常动作与ます形","topics":["ます／ません／ました／ませんでした","を"],"status":"completed","levelTag":"N5"},{"id":"n5-l07","level":"N5","title":"第7课：助词与て形","topics":["に／で／へ","て形"],"status":"completed","levelTag":"N5"},{"id":"n5-l08","level":"N5","title":"第8课：い形容词与な形容词","topics":["形容词肯定、否定、过去","形容词连接"],"status":"review","levelTag":"N5"},{"id":"n5-l09","level":"N5","title":"第9课：喜欢、程度副词与から","topics":["好き／嫌い／上手／下手","よく／たくさん／少し／とても／あまり","から（原因、理由）"],"status":"in_progress","levelTag":"N5"},{"id":"n5-l10","level":"N5","title":"第10课：数量词","topics":["一般物品数量：一つ／二つ／三つ","人数与常用量词：一人／二人、枚・本・冊","数量疑问：いくつ／何人"],"status":"locked","levelTag":"N5"},{"id":"n5-l11","level":"N5","title":"第11课：时间、日期与日程","topics":["日期与星期表达","时刻与时间点に","日程安排与时间询问"],"status":"locked","levelTag":"N5"},{"id":"n5-l12","level":"N5","title":"第12课：频率与日常习惯","topics":["いつも／よく／ときどき","あまり／ぜんぜん＋否定","每周次数等频率表达"],"status":"locked","levelTag":"N5_N4"},{"id":"n5-l13","level":"N5","title":"第13课：位置与方位","topics":["上／下／前／後ろ","右／左／隣／間","近く／向かい与存在句"],"status":"locked","levelTag":"N5_N4"},{"id":"n5-l14","level":"N5","title":"第14课：交通方式与移动路线","topics":["交通工具＋で","地点から＋地点まで","に／へ／で的区别","乗ります／降ります／乗り換えます"],"status":"locked","levelTag":"N5_N4"},{"id":"n5-l15","level":"N5","title":"第15课：移动目的","topics":["ます形去ます＋に行きます／来ます","移动目的与目的地表达"],"status":"locked","levelTag":"N5"},{"id":"n5-l16","level":"N5","title":"第16课：ている","topics":["て形＋います","正在进行的动作","动作后的持续状态基础辨析"],"status":"locked","levelTag":"N5"},{"id":"n5-l17","level":"N5","title":"第17课：てから","topics":["て形＋から","先做某事，再做另一件事","动作先后顺序表达"],"status":"locked","levelTag":"N5"},{"id":"n5-l18","level":"N5","title":"第18课：た形","topics":["五段动词た形","一段动词た形","不规则动词た形","た形在句子中的基本使用"],"status":"locked","levelTag":"N5"},{"id":"n5-l19","level":"N5","title":"第19课：经历与动作列举","topics":["た形＋ことがあります","たり～たりします","经历与代表性动作列举"],"status":"locked","levelTag":"N5_N4"},{"id":"n5-l20","level":"N5","title":"第20课：许可与禁止","topics":["てもいいです／てもいいですか","てはいけません","许可与禁止的场景表达"],"status":"locked","levelTag":"N5_N4"},{"id":"n5-l21","level":"N5","title":"第21课：义务与不必","topics":["ない形＋なければなりません（必须）","ない形去い＋なくてもいいです（不必）","义务与免除的场景判断"],"status":"locked","levelTag":"N5"},{"id":"n5-l22","level":"N5","title":"第22课：辞书形与能力","topics":["五段／一段／不规则动词辞书形","辞书形＋ことができます（能力）","趣味は＋辞书形＋ことです"],"status":"locked","levelTag":"N5"},{"id":"n5-l23","level":"N5","title":"第23课：过去经验与动作列举","topics":["た形＋ことがあります（过去经验）","た形＋ことがありません（否定经验）","た形＋り～たりします（动作列举）"],"status":"locked","levelTag":"N5"},{"id":"n5-l24","level":"N5","title":"第24课：给予与接受","topics":["あげます（我给别人）","もらいます（我从别人处得到）","くれます（别人给我或我方）"],"status":"locked","levelTag":"N5"},{"id":"n5-l25","level":"N5","title":"第25课：条件与假设","topics":["た形＋ら（条件与假设）","て形＋も（即使……也……）","形容词与名词的让步表达"],"status":"locked","levelTag":"N5"}];const $=id=>document.getElementById(id);N4_CURRICULUM.forEach(lesson=>{const target=LESSONS.find(item=>item.id===lesson.id);const metadata={id:lesson.id,level:'N4',title:'N4 '+lesson.title,topics:Array.isArray(lesson.topics)?lesson.topics:[],status:'available',levelTag:'N4',curriculum:lesson};if(target)Object.assign(target,metadata);else LESSONS.push(metadata);});const TEST_MODE=new URLSearchParams(window.location.search).get('mode')==='test';const KEY=TEST_MODE?'jpStudyApp_test_v1':'jpStudyApp_v1';let storageReadError=null;let state={known:[],wrong:{},sessions:[],lessonStatus:{},lessonStatusUpdatedAt:{},courseResults:{},courseWrong:{},courseWrongTombstones:{},activePractice:null,timer:{active:false,startedAt:null,lastActivity:0}};
 try{const rawSaved=KotonohaStorage.getItem(KEY);const saved=rawSaved===null?null:JSON.parse(rawSaved);if(rawSaved!==null&&(!saved||typeof saved!=='object'||Array.isArray(saved)))throw Error('本机学习记录结构不正确');if(saved){
 const arrayKeys=['known','sessions','listeningSessions','examSessions','industryWrong','industryKnowledgeSessions','industryKnowledgeWrong','industryLanguageSessions','industryRoleplaySessions','industryExamSessions','industrySafetySessions','industryQuizSessions','industryListeningSessions'];
 const objectKeys=['wrong','lessonStatus','lessonStatusUpdatedAt','courseResults','courseWrong','courseWrongTombstones','timer'];
@@ -822,12 +823,12 @@ function renderWords(){
   d.dataset.vocabId=w.id;d.querySelector('.jp').innerHTML=escapeAudioHtml(w.jp)+pitchBadgeHtml(w);d.querySelector('.kana').textContent=w.kana;
   d.querySelector('.meaning').textContent=w.zh;d.querySelector('.pill').textContent=w.pos||'词性待核验';
   d.querySelector('button').type='button';d.querySelector('button').setAttribute('aria-label','播放 '+w.jp);
-  d.querySelector('button').onclick=()=>speakEntry(w.id,w.kana||w.jp);d.querySelector('.vocab-word-layout').onclick=()=>detail(w);el.append(d);
+  d.querySelector('button').onclick=()=>speak(w.ttsText||w.kana||w.jp);d.querySelector('.vocab-word-layout').onclick=()=>detail(w);el.append(d);
  });
  if(list.length>vocabVisibleLimit){const more=document.createElement('button');more.type='button';more.className='secondary vocab-load-more';more.textContent='加载更多（'+Math.min(30,list.length-vocabVisibleLimit)+' 条）';more.onclick=()=>{vocabVisibleLimit+=30;renderWords();};el.append(more);}
 }
 let flashcardDeck=[],flashcardIndex=0,flashcardFlipped=false,flashcardFilterKey='';
-let flashcardRecognition=null,flashcardRecognitionListening=false,flashcardRecognitionToken=0,flashcardRecognitionAdvanceTimer=null,flashcardSpeechTimeoutTimer=null,flashcardSpeechPassed=false,flashcardSpeechLastTranscript='',flashcardSpeechError='',flashcardAudioContext=null,flashcardFeedbackMode='combo',flashcardLastEncouragement='',flashcardEncouragementTimer=null,flashcardEncouragementPlaying=false;
+let flashcardRecognition=null,flashcardRecognitionListening=false,flashcardRecognitionToken=0,flashcardAutoRetryUsed=false,flashcardRecognitionAdvanceTimer=null,flashcardSpeechTimeoutTimer=null,flashcardSpeechPassed=false,flashcardSpeechLastTranscript='',flashcardSpeechError='',flashcardAudioContext=null,flashcardFeedbackMode='combo',flashcardLastEncouragement='',flashcardEncouragementTimer=null,flashcardEncouragementPlaying=false;
 function flashcardSpeechSupported(){return typeof window!=='undefined'&&!!(window.SpeechRecognition||window.webkitSpeechRecognition);}
 function flashcardSpeechButtonMarkup(){return '<svg class="flashcard-speech-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8"/></svg><span>録音</span>';}
 function syncFlashcardSpeechAvailability(){const button=$('flashcardSpeech'),supported=flashcardSpeechSupported();if(button)button.hidden=!supported;const wrap=button?.closest('.flashcard-speech-wrap');if(wrap)wrap.hidden=!supported;}
@@ -868,7 +869,13 @@ function setFlashcardFeedbackMode(mode){
   button.setAttribute('aria-pressed',selected?'true':'false');
  });
 }
-function cleanFlashcardSpeechText(value){return String(value??'').normalize('NFC').replace(/[\s。、！？!?.,，．]/g,'');}
+function normalizeJapaneseSpeech(value){
+ let text=String(value??'').normalize('NFC').replace(/[ァ-ヶ]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0x60));
+ [['何人','なんにん'],['雑誌','ざっし'],['私','わたし'],['本','ほん'],['何','なん']].forEach(([kanji,kana])=>{text=text.replaceAll(kanji,kana);});
+ (Array.isArray(WORDS)?[...WORDS]:[]).filter(word=>word&&word.jp&&word.kana&&!/[／/]/.test(word.kana)&&/[\u4e00-\u9fff]/.test(word.jp)).sort((a,b)=>b.jp.length-a.jp.length).forEach(word=>{text=text.replaceAll(word.jp,word.kana);});
+ return text;
+}
+function cleanFlashcardSpeechText(value){return normalizeJapaneseSpeech(value).replace(/[\s。、！？!?.,，．]/g,'');}
 function cleanFlashcardReading(value){
  return String(value??'').normalize('NFC').replace(/[（(][^）)]*[）)]/g,'').replace(/[0-9０-９⓪①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳]/g,'').replace(/[\s。、！？!?.,，．]/g,'');
 }
@@ -953,6 +960,11 @@ function speakFlashcardEncouragement(phrase){
   }catch(error){finish();}
  });
 }
+function flashcardSpeechFuzzyMatch(reading,expectedReadings){
+ const variants=new Set([reading]);
+ for(const [from,to] of [['こ','っか'],['っか','こ'],['なん','なに'],['なに','なん']])if(reading.includes(from))variants.add(reading.replaceAll(from,to));
+ return expectedReadings.some(form=>variants.has(form)||[...variants].some(candidate=>candidate.includes(form)));
+}
 function finishFlashcardSpeechPass(recognition,token,wordId,word){
  if(token!==flashcardRecognitionToken||flashcardSpeechPassed||flashcardDeck[flashcardIndex]?.id!==wordId)return;
  flashcardSpeechPassed=true;flashcardRecognitionListening=false;clearFlashcardSpeechTimeout();
@@ -988,21 +1000,24 @@ function finishFlashcardSpeechFailure(token){
  }
  if(flashcardRecognition)flashcardRecognition=null;
 }
-function startFlashcardSpeechCheck(){
+function startFlashcardSpeechCheck(isRetry=false){
  const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition,w=flashcardDeck[flashcardIndex];
  if(!Recognition||!w||flashcardRecognitionListening||flashcardSpeechPassed)return;
  cancelFlashcardSpeechCheck(true);
+ if(!isRetry)flashcardAutoRetryUsed=false;
+ try{window.speechSynthesis?.cancel();}catch(error){}
  // Keep both audio unlocks in the trusted, synchronous click event on iOS Safari.
  unlockFlashcardAudioFromGesture();
  unlockFlashcardSpeechFromGesture();
  const token=flashcardRecognitionToken,wordId=w.id,recognition=new Recognition();
- flashcardRecognition=recognition;recognition.lang='ja-JP';recognition.interimResults=true;recognition.continuous=false;recognition.maxAlternatives=3;
+ flashcardRecognition=recognition;recognition.lang='ja-JP';recognition.interimResults=true;recognition.continuous=false;recognition.maxAlternatives=5;
  const button=$('flashcardSpeech'),status=$('flashcardSpeechStatus');
- flashcardSpeechLastTranscript='';flashcardSpeechError='';flashcardRecognitionListening=true;
- if(button){button.disabled=true;button.classList.add('is-listening');button.textContent='録音中…';}
- if(status){status.textContent='请清晰朗读日语单词';status.classList.remove('is-success','is-error');}
+ flashcardSpeechLastTranscript='';flashcardSpeechError='';flashcardRecognitionListening=false;
+ if(button){button.disabled=true;button.classList.remove('is-listening');button.textContent='録音準備中…';}
+ if(status){status.textContent='正在启动麦克风…';status.classList.remove('is-success','is-error');}
+ recognition.onstart=()=>{if(token!==flashcardRecognitionToken||flashcardDeck[flashcardIndex]?.id!==wordId)return;flashcardRecognitionListening=true;if(button){button.classList.add('is-listening');button.textContent='録音中…';}if(status)status.textContent='正在聆听，请说话';};
  flashcardSpeechTimeoutTimer=window.setTimeout(()=>{
-  if(token!==flashcardRecognitionToken||!flashcardRecognitionListening||flashcardSpeechPassed)return;
+  if(token!==flashcardRecognitionToken||flashcardSpeechPassed)return;
   flashcardRecognitionToken++;clearFlashcardSpeechTimeout();flashcardRecognitionListening=false;
   const active=flashcardRecognition;flashcardRecognition=null;
   if(active){try{active.abort();}catch(error){}}
@@ -1027,7 +1042,7 @@ function startFlashcardSpeechCheck(){
   const expectedWord=cleanFlashcardSpeechText(w.jp),expectedReadings=String(w.kana??'').split(/[／/]/).map(cleanFlashcardReading).filter(Boolean);
   const passed=allAlternatives.some(item=>{
    const candidate=cleanFlashcardSpeechText(item.transcript),reading=cleanFlashcardReading(item.transcript);
-   return candidate===expectedWord||expectedReadings.includes(reading);
+   return candidate===expectedWord||expectedReadings.includes(reading)||candidate.includes(expectedWord)||expectedReadings.some(form=>reading.includes(form))||flashcardSpeechFuzzyMatch(reading,expectedReadings);
   });
   if(passed)finishFlashcardSpeechPass(recognition,token,wordId,w);
  };
@@ -1038,6 +1053,20 @@ function startFlashcardSpeechCheck(){
  };
  recognition.onend=()=>{
   if(token!==flashcardRecognitionToken||flashcardSpeechPassed)return;
+  if(flashcardSpeechLastTranscript){
+   const heard=flashcardSpeechLastTranscript.split(' / ');
+   const expectedReadings=String(w.kana??'').split(/[／/]/).map(cleanFlashcardReading).filter(Boolean);
+   const matched=heard.find(value=>{
+    const candidate=cleanFlashcardSpeechText(value),reading=cleanFlashcardReading(value);
+    return candidate===cleanFlashcardSpeechText(w.jp)||expectedReadings.includes(reading)||candidate.includes(cleanFlashcardSpeechText(w.jp))||expectedReadings.some(form=>reading.includes(form))||flashcardSpeechFuzzyMatch(reading,expectedReadings);
+   });
+   if(matched){finishFlashcardSpeechPass(recognition,token,wordId,w);return;}
+  }
+  if(!flashcardSpeechLastTranscript&&flashcardSpeechError==='未检测到声音，请点击重试'&&!flashcardAutoRetryUsed){
+   flashcardAutoRetryUsed=true;flashcardRecognition=null;flashcardRecognitionListening=false;clearFlashcardSpeechTimeout();
+   window.setTimeout(()=>{if(token===flashcardRecognitionToken&&flashcardDeck[flashcardIndex]?.id===wordId&&!flashcardSpeechPassed)startFlashcardSpeechCheck(true);},1500);
+   return;
+  }
   finishFlashcardSpeechFailure(token);
  };
  try{recognition.start();}catch(error){
@@ -1086,7 +1115,7 @@ function flipFlashcard(){if(!flashcardDeck.length)return;flashcardFlipped=!flash
 function nextFlashcard(){if(!flashcardDeck.length)return;cancelFlashcardSpeechCheck(true);if(!flashcardDeck.length)return;flashcardIndex=(flashcardIndex+1)%flashcardDeck.length;flashcardFlipped=false;renderFlashcard();}
 function previousFlashcard(){if(!flashcardDeck.length)return;cancelFlashcardSpeechCheck(true);flashcardIndex=(flashcardIndex-1+flashcardDeck.length)%flashcardDeck.length;flashcardFlipped=false;renderFlashcard();}
 function shuffleFlashcards(){cancelFlashcardSpeechCheck(true);syncFlashcardDeck();for(let i=flashcardDeck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[flashcardDeck[i],flashcardDeck[j]]=[flashcardDeck[j],flashcardDeck[i]];}flashcardIndex=0;flashcardFlipped=false;renderFlashcard();}
-function playFlashcardAudio(){const w=flashcardDeck[flashcardIndex];if(!w)return;try{if('speechSynthesis'in window)window.speechSynthesis.cancel();}catch(error){}speakEntry(w.id,w.kana||w.jp);}
+function playFlashcardAudio(){const w=flashcardDeck[flashcardIndex];if(!w)return;try{if('speechSynthesis'in window)window.speechSynthesis.cancel();}catch(error){}speak(w.ttsText||w.kana||w.jp);}
 function markFlashcardKnown(){const w=flashcardDeck[flashcardIndex];if(!w)return;const saved=commitState(s=>{const index=s.known.indexOf(w.id);if(index>=0)s.known.splice(index,1);else s.known.push(w.id);});if(saved)renderFlashcard();}
 function detail(w){
  let rows=[['所属课程',w.lesson],['词性',w.pos||'待核验'],['主题分类',vocabCategoryLabel(w.category)]];
@@ -1303,10 +1332,10 @@ function playShadowStandard(){
 }
 function previousShadowSentence(){if(shadowIndex===0||!prepareShadowSentenceChange())return;shadowIndex--;updateShadowSentence();}
 function nextShadowSentence(){if(shadowIndex===9||!prepareShadowSentenceChange())return;shadowIndex++;updateShadowSentence();}
-function normalizeShadowKana(value){return cleanFlashcardReading(value).replace(/[ァ-ヶ]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0x60));}
-function shadowSpeechCandidates(value){const base=normalizeShadowKana(value),set=new Set([base]);for(const [from,to] of [['は','わ'],['へ','え'],['を','お']]){if(base.includes(from))set.add(base.replaceAll(from,to));if(base.includes(to))set.add(base.replaceAll(to,from));}return set;}
-function shadowSpeechMatches(transcript,line){const spoken=cleanFlashcardSpeechText(transcript),kana=normalizeShadowKana(transcript),expected=cleanFlashcardSpeechText(line.jp),reading=normalizeShadowKana(line.kana);if(spoken===expected||kana===reading)return true;const expectedForms=shadowSpeechCandidates(reading);for(const candidate of shadowSpeechCandidates(kana))if(expectedForms.has(candidate))return true;return false;}
-function startShadowRecognition(token,line){const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;if(!Recognition){$('shadowTranscript').textContent='当前浏览器不支持日语语音识别；录音仍可回放，但无法自动判题。';return;}resetShadowRecognition();const recognition=new Recognition();shadowRecognition=recognition;recognition.lang='ja-JP';recognition.interimResults=false;recognition.continuous=false;recognition.maxAlternatives=3;$('shadowTranscript').textContent='正在听取朗读……';recognition.onresult=event=>{if(token!==shadowSessionToken||currentShadowLine()!==line||shadowSpeechPassed)return;const alternatives=event.results?.[event.results.length-1]||[];const heard=Array.from(alternatives).map(x=>String(x.transcript||'')).filter(Boolean);const matched=heard.find(x=>shadowSpeechMatches(x,line));if(matched)finishShadowSpeechPass(recognition,token,line,matched);else $('shadowTranscript').textContent='识别结果：'+(heard[0]||'未识别')+'。请对照假名再试一次。';};recognition.onerror=event=>{if(token!==shadowSessionToken||shadowSpeechPassed)return;const messages={'no-speech':'没有检测到清晰语音，请重新录制。','not-allowed':'麦克风或语音识别权限未开启。','network':'语音识别网络连接失败，请检查网络。','audio-capture':'没有检测到麦克风。','language-not-supported':'当前设备不支持日语语音识别，请使用支持 ja-JP 的浏览器。'};$('shadowTranscript').textContent=messages[event.error]||'语音识别未完成，请重新录制。';};recognition.onend=()=>{if(shadowRecognition===recognition)shadowRecognition=null;};try{recognition.start();}catch(e){shadowRecognition=null;$('shadowTranscript').textContent='无法启动语音识别，请重新点击录音。';}}
+function normalizeShadowKana(value){return normalizeJapaneseSpeech(cleanFlashcardReading(value));}
+function shadowSpeechCandidates(value){const base=normalizeShadowKana(value),set=new Set([base]);for(const [from,to] of [['は','わ'],['へ','え'],['を','お'],['なん','なに'],['なに','なん'],['こ','っか'],['っか','こ']]){if(base.includes(from))set.add(base.replaceAll(from,to));if(base.includes(to))set.add(base.replaceAll(to,from));}return set;}
+function shadowSpeechMatches(transcript,line){const spoken=cleanFlashcardSpeechText(transcript),kana=normalizeShadowKana(transcript),expected=cleanFlashcardSpeechText(line.jp),reading=normalizeShadowKana(line.kana);if(spoken===expected||kana===reading||spoken.includes(expected)||kana.includes(reading))return true;const expectedForms=shadowSpeechCandidates(reading);for(const candidate of shadowSpeechCandidates(kana))if(expectedForms.has(candidate))return true;return false;}
+function startShadowRecognition(token,line){const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;if(!Recognition){$('shadowTranscript').textContent='当前浏览器不支持日语语音识别；录音仍可回放，但无法自动判题。';return;}resetShadowRecognition();const recognition=new Recognition();shadowRecognition=recognition;recognition.lang='ja-JP';recognition.interimResults=true;recognition.continuous=false;recognition.maxAlternatives=5;$('shadowTranscript').textContent='正在听取朗读……';recognition.onresult=event=>{if(token!==shadowSessionToken||currentShadowLine()!==line||shadowSpeechPassed)return;const alternatives=event.results?.[event.results.length-1]||[];const heard=Array.from(alternatives).map(x=>String(x.transcript||'')).filter(Boolean);const matched=heard.find(x=>shadowSpeechMatches(x,line));if(matched)finishShadowSpeechPass(recognition,token,line,matched);else $('shadowTranscript').textContent='识别结果：'+(heard[0]||'未识别')+'。请对照假名再试一次。';};recognition.onerror=event=>{if(token!==shadowSessionToken||shadowSpeechPassed)return;const messages={'no-speech':'没有检测到清晰语音，请重新录制。','not-allowed':'麦克风或语音识别权限未开启。','network':'语音识别网络连接失败，请检查网络。','audio-capture':'没有检测到麦克风。','language-not-supported':'当前设备不支持日语语音识别，请使用支持 ja-JP 的浏览器。'};$('shadowTranscript').textContent=messages[event.error]||'语音识别未完成，请重新录制。';};recognition.onend=()=>{if(shadowRecognition===recognition)shadowRecognition=null;};try{recognition.start();}catch(e){shadowRecognition=null;$('shadowTranscript').textContent='无法启动语音识别，请重新点击录音。';}}
 async function finishShadowSpeechPass(recognition,token,line,transcript){if(shadowSpeechPassed||token!==shadowSessionToken)return;shadowSpeechPassed=true;if(shadowRecognition===recognition)shadowRecognition=null;window.setTimeout(()=>{try{recognition.stop();}catch(e){}},0);if(shadowRecorder&&shadowRecorder.state!=='inactive')stopShadowRecording();$('shadowTranscript').textContent='✓ 识别正确：'+transcript;$('recordStatus').textContent='读准了！正在播放新之助的鼓励语音。';const phrase=chooseFlashcardEncouragementPhrase();const bubble=$('shadowEncouragementBubble');bubble.textContent=phrase;bubble.hidden=false;playFlashcardPassTone();await speakFlashcardEncouragement(phrase);if(token!==shadowSessionToken||currentShadowLine()!==line)return;if(shadowIndex<9){if(shadowUrl){URL.revokeObjectURL(shadowUrl);shadowUrl=null;}shadowBlob=null;shadowChunks=[];$('playUserRecording').disabled=true;shadowIndex++;updateShadowSentence();$('recordStatus').textContent='下一句已就绪，请继续录音。';}else $('recordStatus').textContent='本组10句已完成！可以切换下一组继续练习。';}
 async function startShadowRecording(){
  unlockFlashcardAudioFromGesture();unlockFlashcardSpeechFromGesture();
