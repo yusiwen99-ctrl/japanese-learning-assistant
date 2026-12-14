@@ -827,7 +827,7 @@ function renderWords(){
  if(list.length>vocabVisibleLimit){const more=document.createElement('button');more.type='button';more.className='secondary vocab-load-more';more.textContent='加载更多（'+Math.min(30,list.length-vocabVisibleLimit)+' 条）';more.onclick=()=>{vocabVisibleLimit+=30;renderWords();};el.append(more);}
 }
 let flashcardDeck=[],flashcardIndex=0,flashcardFlipped=false,flashcardFilterKey='';
-let flashcardRecognition=null,flashcardRecognitionListening=false,flashcardRecognitionToken=0,flashcardRecognitionAdvanceTimer=null,flashcardSpeechTimeoutTimer=null,flashcardSpeechPassed=false,flashcardSpeechLastTranscript='',flashcardSpeechError='',flashcardAudioContext=null,flashcardFeedbackMode='combo',flashcardLastEncouragement='',flashcardEncouragementTimer=null,flashcardEncouragementPlaying=false;
+let flashcardRecognition=null,flashcardRecognitionListening=false,flashcardRecognitionToken=0,flashcardAutoRetryUsed=false,flashcardRecognitionAdvanceTimer=null,flashcardSpeechTimeoutTimer=null,flashcardSpeechPassed=false,flashcardSpeechLastTranscript='',flashcardSpeechError='',flashcardAudioContext=null,flashcardFeedbackMode='combo',flashcardLastEncouragement='',flashcardEncouragementTimer=null,flashcardEncouragementPlaying=false;
 function flashcardSpeechSupported(){return typeof window!=='undefined'&&!!(window.SpeechRecognition||window.webkitSpeechRecognition);}
 function flashcardSpeechButtonMarkup(){return '<svg class="flashcard-speech-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8"/></svg><span>録音</span>';}
 function syncFlashcardSpeechAvailability(){const button=$('flashcardSpeech'),supported=flashcardSpeechSupported();if(button)button.hidden=!supported;const wrap=button?.closest('.flashcard-speech-wrap');if(wrap)wrap.hidden=!supported;}
@@ -868,7 +868,12 @@ function setFlashcardFeedbackMode(mode){
   button.setAttribute('aria-pressed',selected?'true':'false');
  });
 }
-function cleanFlashcardSpeechText(value){return String(value??'').normalize('NFC').replace(/[\s。、！？!?.,，．]/g,'');}
+function normalizeJapaneseSpeech(value){
+ let text=String(value??'').normalize('NFC').replace(/[ァ-ヶ]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0x60));
+ [['何人','なんにん'],['雑誌','ざっし'],['私','わたし'],['本','ほん'],['何','なん']].forEach(([kanji,kana])=>{text=text.replaceAll(kanji,kana);});
+ return text;
+}
+function cleanFlashcardSpeechText(value){return normalizeJapaneseSpeech(value).replace(/[\s。、！？!?.,，．]/g,'');}
 function cleanFlashcardReading(value){
  return String(value??'').normalize('NFC').replace(/[（(][^）)]*[）)]/g,'').replace(/[0-9０-９⓪①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳]/g,'').replace(/[\s。、！？!?.,，．]/g,'');
 }
@@ -988,19 +993,22 @@ function finishFlashcardSpeechFailure(token){
  }
  if(flashcardRecognition)flashcardRecognition=null;
 }
-function startFlashcardSpeechCheck(){
+function startFlashcardSpeechCheck(isRetry=false){
  const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition,w=flashcardDeck[flashcardIndex];
  if(!Recognition||!w||flashcardRecognitionListening||flashcardSpeechPassed)return;
  cancelFlashcardSpeechCheck(true);
+ if(!isRetry)flashcardAutoRetryUsed=false;
+ try{window.speechSynthesis?.cancel();}catch(error){}
  // Keep both audio unlocks in the trusted, synchronous click event on iOS Safari.
  unlockFlashcardAudioFromGesture();
  unlockFlashcardSpeechFromGesture();
  const token=flashcardRecognitionToken,wordId=w.id,recognition=new Recognition();
- flashcardRecognition=recognition;recognition.lang='ja-JP';recognition.interimResults=true;recognition.continuous=false;recognition.maxAlternatives=3;
+ flashcardRecognition=recognition;recognition.lang='ja-JP';recognition.interimResults=true;recognition.continuous=false;recognition.maxAlternatives=5;
  const button=$('flashcardSpeech'),status=$('flashcardSpeechStatus');
- flashcardSpeechLastTranscript='';flashcardSpeechError='';flashcardRecognitionListening=true;
- if(button){button.disabled=true;button.classList.add('is-listening');button.textContent='録音中…';}
- if(status){status.textContent='请清晰朗读日语单词';status.classList.remove('is-success','is-error');}
+ flashcardSpeechLastTranscript='';flashcardSpeechError='';flashcardRecognitionListening=false;
+ if(button){button.disabled=true;button.classList.remove('is-listening');button.textContent='録音準備中…';}
+ if(status){status.textContent='正在启动麦克风…';status.classList.remove('is-success','is-error');}
+ recognition.onstart=()=>{if(token!==flashcardRecognitionToken||flashcardDeck[flashcardIndex]?.id!==wordId)return;flashcardRecognitionListening=true;if(button){button.classList.add('is-listening');button.textContent='録音中…';}if(status)status.textContent='正在聆听，请说话';};
  flashcardSpeechTimeoutTimer=window.setTimeout(()=>{
   if(token!==flashcardRecognitionToken||!flashcardRecognitionListening||flashcardSpeechPassed)return;
   flashcardRecognitionToken++;clearFlashcardSpeechTimeout();flashcardRecognitionListening=false;
@@ -1027,7 +1035,7 @@ function startFlashcardSpeechCheck(){
   const expectedWord=cleanFlashcardSpeechText(w.jp),expectedReadings=String(w.kana??'').split(/[／/]/).map(cleanFlashcardReading).filter(Boolean);
   const passed=allAlternatives.some(item=>{
    const candidate=cleanFlashcardSpeechText(item.transcript),reading=cleanFlashcardReading(item.transcript);
-   return candidate===expectedWord||expectedReadings.includes(reading);
+   return candidate===expectedWord||expectedReadings.includes(reading)||candidate.includes(expectedWord)||expectedReadings.some(form=>reading.includes(form))||flashcardSpeechFuzzyMatch(reading,expectedReadings);
   });
   if(passed)finishFlashcardSpeechPass(recognition,token,wordId,w);
  };
@@ -1086,7 +1094,7 @@ function flipFlashcard(){if(!flashcardDeck.length)return;flashcardFlipped=!flash
 function nextFlashcard(){if(!flashcardDeck.length)return;cancelFlashcardSpeechCheck(true);if(!flashcardDeck.length)return;flashcardIndex=(flashcardIndex+1)%flashcardDeck.length;flashcardFlipped=false;renderFlashcard();}
 function previousFlashcard(){if(!flashcardDeck.length)return;cancelFlashcardSpeechCheck(true);flashcardIndex=(flashcardIndex-1+flashcardDeck.length)%flashcardDeck.length;flashcardFlipped=false;renderFlashcard();}
 function shuffleFlashcards(){cancelFlashcardSpeechCheck(true);syncFlashcardDeck();for(let i=flashcardDeck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[flashcardDeck[i],flashcardDeck[j]]=[flashcardDeck[j],flashcardDeck[i]];}flashcardIndex=0;flashcardFlipped=false;renderFlashcard();}
-function playFlashcardAudio(){const w=flashcardDeck[flashcardIndex];if(!w)return;try{if('speechSynthesis'in window)window.speechSynthesis.cancel();}catch(error){}speakEntry(w.id,w.kana||w.jp);}
+function playFlashcardAudio(){const w=flashcardDeck[flashcardIndex];if(!w)return;try{if('speechSynthesis'in window)window.speechSynthesis.cancel();}catch(error){}speakEntry(w.id,w.ttsText||w.kana||w.jp);}
 function markFlashcardKnown(){const w=flashcardDeck[flashcardIndex];if(!w)return;const saved=commitState(s=>{const index=s.known.indexOf(w.id);if(index>=0)s.known.splice(index,1);else s.known.push(w.id);});if(saved)renderFlashcard();}
 function detail(w){
  let rows=[['所属课程',w.lesson],['词性',w.pos||'待核验'],['主题分类',vocabCategoryLabel(w.category)]];
@@ -1303,10 +1311,10 @@ function playShadowStandard(){
 }
 function previousShadowSentence(){if(shadowIndex===0||!prepareShadowSentenceChange())return;shadowIndex--;updateShadowSentence();}
 function nextShadowSentence(){if(shadowIndex===9||!prepareShadowSentenceChange())return;shadowIndex++;updateShadowSentence();}
-function normalizeShadowKana(value){return cleanFlashcardReading(value).replace(/[ァ-ヶ]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0x60));}
-function shadowSpeechCandidates(value){const base=normalizeShadowKana(value),set=new Set([base]);for(const [from,to] of [['は','わ'],['へ','え'],['を','お']]){if(base.includes(from))set.add(base.replaceAll(from,to));if(base.includes(to))set.add(base.replaceAll(to,from));}return set;}
-function shadowSpeechMatches(transcript,line){const spoken=cleanFlashcardSpeechText(transcript),kana=normalizeShadowKana(transcript),expected=cleanFlashcardSpeechText(line.jp),reading=normalizeShadowKana(line.kana);if(spoken===expected||kana===reading)return true;const expectedForms=shadowSpeechCandidates(reading);for(const candidate of shadowSpeechCandidates(kana))if(expectedForms.has(candidate))return true;return false;}
-function startShadowRecognition(token,line){const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;if(!Recognition){$('shadowTranscript').textContent='当前浏览器不支持日语语音识别；录音仍可回放，但无法自动判题。';return;}resetShadowRecognition();const recognition=new Recognition();shadowRecognition=recognition;recognition.lang='ja-JP';recognition.interimResults=false;recognition.continuous=false;recognition.maxAlternatives=3;$('shadowTranscript').textContent='正在听取朗读……';recognition.onresult=event=>{if(token!==shadowSessionToken||currentShadowLine()!==line||shadowSpeechPassed)return;const alternatives=event.results?.[event.results.length-1]||[];const heard=Array.from(alternatives).map(x=>String(x.transcript||'')).filter(Boolean);const matched=heard.find(x=>shadowSpeechMatches(x,line));if(matched)finishShadowSpeechPass(recognition,token,line,matched);else $('shadowTranscript').textContent='识别结果：'+(heard[0]||'未识别')+'。请对照假名再试一次。';};recognition.onerror=event=>{if(token!==shadowSessionToken||shadowSpeechPassed)return;const messages={'no-speech':'没有检测到清晰语音，请重新录制。','not-allowed':'麦克风或语音识别权限未开启。','network':'语音识别网络连接失败，请检查网络。','audio-capture':'没有检测到麦克风。','language-not-supported':'当前设备不支持日语语音识别，请使用支持 ja-JP 的浏览器。'};$('shadowTranscript').textContent=messages[event.error]||'语音识别未完成，请重新录制。';};recognition.onend=()=>{if(shadowRecognition===recognition)shadowRecognition=null;};try{recognition.start();}catch(e){shadowRecognition=null;$('shadowTranscript').textContent='无法启动语音识别，请重新点击录音。';}}
+function normalizeShadowKana(value){return normalizeJapaneseSpeech(cleanFlashcardReading(value));}
+function shadowSpeechCandidates(value){const base=normalizeShadowKana(value),set=new Set([base]);for(const [from,to] of [['は','わ'],['へ','え'],['を','お'],['なん','なに'],['なに','なん'],['こ','っか'],['っか','こ']]){if(base.includes(from))set.add(base.replaceAll(from,to));if(base.includes(to))set.add(base.replaceAll(to,from));}return set;}
+function shadowSpeechMatches(transcript,line){const spoken=cleanFlashcardSpeechText(transcript),kana=normalizeShadowKana(transcript),expected=cleanFlashcardSpeechText(line.jp),reading=normalizeShadowKana(line.kana);if(spoken===expected||kana===reading||spoken.includes(expected)||kana.includes(reading))return true;const expectedForms=shadowSpeechCandidates(reading);for(const candidate of shadowSpeechCandidates(kana))if(expectedForms.has(candidate))return true;return false;}
+function startShadowRecognition(token,line){const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;if(!Recognition){$('shadowTranscript').textContent='当前浏览器不支持日语语音识别；录音仍可回放，但无法自动判题。';return;}resetShadowRecognition();const recognition=new Recognition();shadowRecognition=recognition;recognition.lang='ja-JP';recognition.interimResults=true;recognition.continuous=false;recognition.maxAlternatives=5;$('shadowTranscript').textContent='正在听取朗读……';recognition.onresult=event=>{if(token!==shadowSessionToken||currentShadowLine()!==line||shadowSpeechPassed)return;const alternatives=event.results?.[event.results.length-1]||[];const heard=Array.from(alternatives).map(x=>String(x.transcript||'')).filter(Boolean);const matched=heard.find(x=>shadowSpeechMatches(x,line));if(matched)finishShadowSpeechPass(recognition,token,line,matched);else $('shadowTranscript').textContent='识别结果：'+(heard[0]||'未识别')+'。请对照假名再试一次。';};recognition.onerror=event=>{if(token!==shadowSessionToken||shadowSpeechPassed)return;const messages={'no-speech':'没有检测到清晰语音，请重新录制。','not-allowed':'麦克风或语音识别权限未开启。','network':'语音识别网络连接失败，请检查网络。','audio-capture':'没有检测到麦克风。','language-not-supported':'当前设备不支持日语语音识别，请使用支持 ja-JP 的浏览器。'};$('shadowTranscript').textContent=messages[event.error]||'语音识别未完成，请重新录制。';};recognition.onend=()=>{if(shadowRecognition===recognition)shadowRecognition=null;};try{recognition.start();}catch(e){shadowRecognition=null;$('shadowTranscript').textContent='无法启动语音识别，请重新点击录音。';}}
 async function finishShadowSpeechPass(recognition,token,line,transcript){if(shadowSpeechPassed||token!==shadowSessionToken)return;shadowSpeechPassed=true;if(shadowRecognition===recognition)shadowRecognition=null;window.setTimeout(()=>{try{recognition.stop();}catch(e){}},0);if(shadowRecorder&&shadowRecorder.state!=='inactive')stopShadowRecording();$('shadowTranscript').textContent='✓ 识别正确：'+transcript;$('recordStatus').textContent='读准了！正在播放新之助的鼓励语音。';const phrase=chooseFlashcardEncouragementPhrase();const bubble=$('shadowEncouragementBubble');bubble.textContent=phrase;bubble.hidden=false;playFlashcardPassTone();await speakFlashcardEncouragement(phrase);if(token!==shadowSessionToken||currentShadowLine()!==line)return;if(shadowIndex<9){if(shadowUrl){URL.revokeObjectURL(shadowUrl);shadowUrl=null;}shadowBlob=null;shadowChunks=[];$('playUserRecording').disabled=true;shadowIndex++;updateShadowSentence();$('recordStatus').textContent='下一句已就绪，请继续录音。';}else $('recordStatus').textContent='本组10句已完成！可以切换下一组继续练习。';}
 async function startShadowRecording(){
  unlockFlashcardAudioFromGesture();unlockFlashcardSpeechFromGesture();
