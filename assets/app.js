@@ -1549,7 +1549,7 @@ async function startShadowRecording(){
   if(acquiredStream)acquiredStream.getTracks().forEach(t=>t.stop());if(shadowStream===acquiredStream)shadowStream=null;if(createdRecorder&&shadowRecorder===createdRecorder)shadowRecorder=null;
   if(interactionToken===shadowInteractionToken){clearShadowInteractionWatchdog();shadowInteractionState='idle';const reasons={NotAllowedError:'麦克风权限被拒绝。请在 iPhone 设置中允许当前浏览器使用麦克风，并检查网站权限。',PermissionDeniedError:'麦克风权限被拒绝。请在浏览器的网站设置中允许麦克风。',NotFoundError:'没有检测到可用麦克风，请检查设备输入设备。',NotReadableError:'麦克风可能正被其他应用占用，请关闭其他录音或通话应用后重试。',SecurityError:'浏览器安全策略阻止了麦克风访问，请使用 HTTPS 并检查网站权限。',OverconstrainedError:'当前设备无法满足录音设置，请检查麦克风设备后重试。',AbortError:'麦克风启动被中断，请重新点击开始录音。'};$('recordStatus').textContent='无法启用麦克风：'+(reasons[e.name]||e.message||'请检查设备、麦克风权限和浏览器设置。');}
  }finally{
-  if(!started&&interactionToken===shadowInteractionToken&&shadowInteractionState==='recording-starting'){clearShadowInteractionWatchdog();shadowInteractionState='idle';}
+  // Keep the startup lock until MediaRecorder.onstart or the 1.5s watchdog resolves it.
   syncShadowInteractionButtons();
  }
 }
