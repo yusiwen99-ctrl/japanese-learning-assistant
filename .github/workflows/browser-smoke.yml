@@ -10,6 +10,7 @@ on:
       - feat/home-intro-reading-chapters-2-3
       - fix/modal-cleanup-and-layout-jitter
       - feat/free-culture-train-announcements
+      - feat/free-culture-food-stories
     paths:
       - 'audio/reading/**'
       - '.github/workflows/browser-smoke.yml'
@@ -28,7 +29,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Verify protected modules, controlled vocabulary migration and all 492 shipped audio paths
+      - name: Verify protected modules, controlled vocabulary migration and all 528 shipped audio paths
         shell: bash
         run: |
           git fetch --no-tags origin main
@@ -68,7 +69,7 @@ jobs:
           MP3_COUNT=0
           while IFS= read -r file; do
             case "$file" in
-              audio/reading/jr_tokyo_0[1-5].mp3) continue ;;
+              audio/reading/jr_osaka_0[1-5].mp3|audio/reading/jr_tokyo_0[1-3].mp3) continue ;;
               *.mp3)
                 BASE_HASH=$(git show "$BASE_SHA:$file" | sha256sum | cut -d ' ' -f 1)
                 HEAD_HASH=$(sha256sum "$file" | cut -d ' ' -f 1)
@@ -77,8 +78,8 @@ jobs:
                 ;;
             esac
           done < <(git ls-tree -r --name-only "$BASE_SHA" -- audio)
-          test "$MP3_COUNT" -eq 484 || { echo "Expected 484 unchanged MP3 files after replacing five legacy reading tracks, found $MP3_COUNT"; exit 1; }
-          echo "PASS: protected files and all 484 retained MP3 SHA-256 hashes match main; only five replaced reading tracks are excluded."
+          test "$MP3_COUNT" -eq 484 || { echo "Expected 484 unchanged MP3 files after excluding eight pinned announcement tracks, found $MP3_COUNT"; exit 1; }
+          echo "PASS: protected files and all 484 retained MP3 SHA-256 hashes match main; only eight pinned announcement tracks are excluded."
       - name: Install Playwright
         run: npm install --no-save playwright
       - name: Install Chromium
@@ -109,7 +110,7 @@ jobs:
       - name: Verify Step 1 progression, dictionary, and answer audio
         if: always()
         run: node scripts/step1-feature-smoke.cjs
-      - name: Verify all 492 audio paths and representative playback
+      - name: Verify all 528 audio paths including 44 free-culture tracks
         if: always()
         env:
           REQUIRE_READING_AUDIO: '1'

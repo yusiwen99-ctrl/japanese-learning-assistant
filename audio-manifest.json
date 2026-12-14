@@ -3983,6 +3983,258 @@
       "reading": "しんかんせん、とうかいどうせん、よこすかせん、そうぶかいそくせん、けいようせん、ちかてつまるのうちせんはおのりかえです。",
       "lesson": "短文読解",
       "category": "読解文"
+    },
+    "reading04_1": {
+      "src": "audio/reading/free_03_01.mp3",
+      "text": "仕事の帰りに、駅前のコンビニへ入ります。",
+      "reading": "しごとのかえりに、えきまえのこんびにへはいります。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading04_2": {
+      "src": "audio/reading/free_03_02.mp3",
+      "text": "お弁当とホットコーヒーを持って、レジへ行きます。",
+      "reading": "おべんとうとほっとこーひーをもって、れじへいきます。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading04_3": {
+      "src": "audio/reading/free_03_03.mp3",
+      "text": "店員さんが「お弁当は温めますか」と聞きます。",
+      "reading": "てんいんさんが「おべんとうはあたためますか」とききます。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading04_4": {
+      "src": "audio/reading/free_03_04.mp3",
+      "text": "私は「はい、お願いします」と答えます。",
+      "reading": "わたしは「はい、おねがいします」とこたえます。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading04_5": {
+      "src": "audio/reading/free_03_05.mp3",
+      "text": "次に「レジ袋はご入用ですか」と聞かれます。",
+      "reading": "つぎに「れじぶくろはごにゅうようですか」ときかれます。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading04_6": {
+      "src": "audio/reading/free_03_06.mp3",
+      "text": "「いいえ、大丈夫です」と言って、自分のバッグに入れます。",
+      "reading": "「いいえ、だいじょうぶです」といって、じぶんのばっぐにいれます。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading05_1": {
+      "src": "audio/reading/free_04_01.mp3",
+      "text": "週末に友達と浅草の商店街を歩きます。",
+      "reading": "しゅうまつにともだちとあさくさのしょうてんがいをあるきます。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading05_2": {
+      "src": "audio/reading/free_04_02.mp3",
+      "text": "雷門の前で写真を撮ってから、仲見世通りを見ます。",
+      "reading": "かみなりもんのまえでしゃしんをとってから、なかみせどおりをみます。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading05_3": {
+      "src": "audio/reading/free_04_03.mp3",
+      "text": "焼きたての人形焼と濃い抹茶アイスクリームを買います。",
+      "reading": "やきたてのにんぎょうやきとこいまっちゃあいすくりーむをかいます。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading05_4": {
+      "src": "audio/reading/free_04_04.mp3",
+      "text": "日本では歩きながら食べないマナーがあります。",
+      "reading": "にほんではあるきながらたべないまなーがあります。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading05_5": {
+      "src": "audio/reading/free_04_05.mp3",
+      "text": "だから、お店の横のベンチに座ってゆっくり食べます。",
+      "reading": "だから、おみせのよこのべんちにすわってゆっくりたべます。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading05_6": {
+      "src": "audio/reading/free_04_06.mp3",
+      "text": "食べ終わったら、近くのゴミ箱にゴミを捨てます。",
+      "reading": "たべおわったら、ちかくのごみばこにごみをすてます。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading06_1": {
+      "src": "audio/reading/free_05_01.mp3",
+      "text": "お昼ご飯に、人気のラーメン屋へ行きます。",
+      "reading": "おひるごはんに、にんきのらーめんやへいきます。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading06_2": {
+      "src": "audio/reading/free_05_02.mp3",
+      "text": "まず、入り口の食券機でお金を入れて、ボタンを押します。",
+      "reading": "まず、いりぐちのしょっけんきでおかねをいれて、ぼたんをおします。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading06_3": {
+      "src": "audio/reading/free_05_03.mp3",
+      "text": "カウンター席に座って、店員さんに食券を渡します。",
+      "reading": "かうんたーせきにすわって、てんいんさんにしょっけんをわたします。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading06_4": {
+      "src": "audio/reading/free_05_04.mp3",
+      "text": "店員さんが「麺の硬さはどうしますか」と聞きます。",
+      "reading": "てんいんさんが「めんのかたさはどうしますか」とききます。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading06_5": {
+      "src": "audio/reading/free_05_05.mp3",
+      "text": "私は「硬めでお願いします」と元気に答えます。",
+      "reading": "わたしは「かためでおねがいします」とげんきにこたえます。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading06_6": {
+      "src": "audio/reading/free_05_06.mp3",
+      "text": "熱いスープを飲んで、とても幸せな気持ちになります。",
+      "reading": "あついすーぷをのんで、とてもしあわせなきもちになります。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading07_1": {
+      "src": "audio/reading/free_06_01.mp3",
+      "text": "旅行の夜に、旅館の大きな温泉に入ります。",
+      "reading": "りょこうのよるに、りょかんのおおきなおんせんにはいります。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading07_2": {
+      "src": "audio/reading/free_06_02.mp3",
+      "text": "まず脱衣所で服を脱いで、小さなタオルだけ持ちます。",
+      "reading": "まずだついじょでふくをぬいで、ちいさなたおるだけもちます。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading07_3": {
+      "src": "audio/reading/free_06_03.mp3",
+      "text": "浴場に入ったら、最初にお湯を体にかけてよく洗います。",
+      "reading": "よくじょうにはいったら、さいしょにおゆをからだにかけてよくあらいます。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading07_4": {
+      "src": "audio/reading/free_06_04.mp3",
+      "text": "体をきれいにしてから、ゆっくり湯船に入ります。",
+      "reading": "からだをきれいにしてから、ゆっくりゆぶねにはいります。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading07_5": {
+      "src": "audio/reading/free_06_05.mp3",
+      "text": "タオルはお湯の中に入れないで、頭の上に乗せます。",
+      "reading": "たおるはおゆのなかにいれないで、あたまのうえにのせます。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading07_6": {
+      "src": "audio/reading/free_06_06.mp3",
+      "text": "温かいお湯に浸かって、一日の疲れがすっかり取れます。",
+      "reading": "あたたかいおゆにつかって、いちにちのつかれがすっかりとれます。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading08_1": {
+      "src": "audio/reading/free_07_01.mp3",
+      "text": "金曜日の夜、仕事が終わってから同僚と居酒屋へ入ります。",
+      "reading": "きんようびのよる、しごとがおわってからどうりょうといざかやへはいります。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading08_2": {
+      "src": "audio/reading/free_07_02.mp3",
+      "text": "席に着いたら、まず「とりあえず生ビールを二つ」と頼みます。",
+      "reading": "せきについたら、まず「とりあえずなまびーるをふたつ」とたのみます。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading08_3": {
+      "src": "audio/reading/free_07_03.mp3",
+      "text": "店員さんが冷たいビールと小さなお通しを持ってきます。",
+      "reading": "てんいんさんがつめたいびーるとちいさなおとおしをもってきます。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading08_4": {
+      "src": "audio/reading/free_07_04.mp3",
+      "text": "みんなで乾杯をして、美味しい焼き鳥を注文します。",
+      "reading": "みんなでかんぱいをして、おいしいやきとりをちゅうもんします。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading08_5": {
+      "src": "audio/reading/free_07_05.mp3",
+      "text": "塩味とタレ味を両方食べて、たくさん話して笑います。",
+      "reading": "しおあじとたれあじをりょうほうたべて、たくさんはなしてわらいます。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading08_6": {
+      "src": "audio/reading/free_07_06.mp3",
+      "text": "一週間の疲れを忘れて、とても楽しい夜になります。",
+      "reading": "いっしゅうかんのつかれをわすれて、とてもたのしいよるになります。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading09_1": {
+      "src": "audio/reading/free_08_01.mp3",
+      "text": "夕方、街を歩いていてお腹が空きます。",
+      "reading": "ゆうがた、まちをあるいていておなかがすきます。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading09_2": {
+      "src": "audio/reading/free_08_02.mp3",
+      "text": "昔ながらの小さな洋食屋を見つけて、一人で入ります。",
+      "reading": "むかしながらのちいさなようしょくやをみつけて、ひとりではいります。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading09_3": {
+      "src": "audio/reading/free_08_03.mp3",
+      "text": "メニューを見て、人気のカツカレーに決めます。",
+      "reading": "めにゅーをみて、にんきのかつかれーにきめます。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading09_4": {
+      "src": "audio/reading/free_08_04.mp3",
+      "text": "キッチンからカツを揚げるいい音が聞こえてきます。",
+      "reading": "きっちんからかつをあげるいいおとがきこえてきます。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading09_5": {
+      "src": "audio/reading/free_08_05.mp3",
+      "text": "揚げたてのサクサクなカツと濃いカレーが運ばれてきます。",
+      "reading": "あげたてのさくさくなかつとこいかれーがはこばれてきます。",
+      "lesson": "短文読解",
+      "category": "読解文"
+    },
+    "reading09_6": {
+      "src": "audio/reading/free_08_06.mp3",
+      "text": "スプーンで大きく食べて、お腹がいっぱいになります。",
+      "reading": "すぷーんでおおきくたべて、おなかがいっぱいになります。",
+      "lesson": "短文読解",
+      "category": "読解文"
     }
   },
   "textToEntry": {

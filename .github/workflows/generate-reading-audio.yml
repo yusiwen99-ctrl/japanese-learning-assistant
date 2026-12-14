@@ -6,6 +6,7 @@ on:
       - feat/phase3-reading-menu-cleanup
       - feat/home-intro-reading-chapters-2-3
       - feat/free-culture-train-announcements
+      - feat/free-culture-food-stories
     paths:
       - 'audio-manifest.json'
       - 'scripts/generate-lesson-audio.cjs'
@@ -82,14 +83,14 @@ jobs:
           echo "VOICEVOX did not become ready."
           exit 1
 
-      - name: Generate eight Osaka and Tokyo VOICEVOX reading audio files
+      - name: Generate 36 free-culture VOICEVOX reading audio files
         env:
           VOICEVOX_URL: http://127.0.0.1:50021
           VOICEVOX_PRIMARY_ID: "16"
           VOICEVOX_FALLBACK_ID: "2"
           SKIP_EXISTING_AUDIO: '1'
-          TARGET_AUDIO_IDS: "reading02_1,reading02_2,reading02_3,reading02_4,reading02_5,reading03_1,reading03_2,reading03_3"
-          EXPECTED_AUDIO_COUNT: "8"
+          TARGET_AUDIO_IDS: "reading04_1,reading04_2,reading04_3,reading04_4,reading04_5,reading04_6,reading05_1,reading05_2,reading05_3,reading05_4,reading05_5,reading05_6,reading06_1,reading06_2,reading06_3,reading06_4,reading06_5,reading06_6,reading07_1,reading07_2,reading07_3,reading07_4,reading07_5,reading07_6,reading08_1,reading08_2,reading08_3,reading08_4,reading08_5,reading08_6,reading09_1,reading09_2,reading09_3,reading09_4,reading09_5,reading09_6"
+          EXPECTED_AUDIO_COUNT: "36"
         run: node scripts/generate-lesson-audio.cjs
 
       - name: Run full-site audio integrity and playback smoke test
@@ -100,24 +101,24 @@ jobs:
 
       - name: Validate generated audio assets
         run: |
-          test "$(find audio/reading -type f -name '*.mp3' | wc -l | tr -d ' ')" = "8"
+          test "$(find audio/reading -type f -name '*.mp3' | wc -l | tr -d ' ')" = "44"
           find audio/reading -type f -name '*.mp3' -size +1000c
-          node -e "const m=require('./audio-manifest.json'); for(const id of ['reading02_1','reading02_2','reading02_3','reading02_4','reading02_5','reading03_1','reading03_2','reading03_3']) if(!m.entries[id]) process.exit(1);"
+          node -e "const m=require('./audio-manifest.json'); for(const id of ['reading02_1','reading02_2','reading02_3','reading02_4','reading02_5','reading03_1','reading03_2','reading03_3','reading04_1','reading04_2','reading04_3','reading04_4','reading04_5','reading04_6','reading05_1','reading05_2','reading05_3','reading05_4','reading05_5','reading05_6','reading06_1','reading06_2','reading06_3','reading06_4','reading06_5','reading06_6','reading07_1','reading07_2','reading07_3','reading07_4','reading07_5','reading07_6','reading08_1','reading08_2','reading08_3','reading08_4','reading08_5','reading08_6','reading09_1','reading09_2','reading09_3','reading09_4','reading09_5','reading09_6']) if(!m.entries[id]) process.exit(1);"
 
-      - name: Commit and push only the eight Osaka/Tokyo reading MP3 files
+      - name: Commit and push only the 36 new free-culture reading MP3 files
         run: |
           git add audio/reading
           count="$(git diff --cached --name-only | awk 'END {print NR}')"
           if [ "$count" -eq 0 ]; then
-            test "$(find audio/reading -type f -name '*.mp3' | wc -l | tr -d ' ')" = "8"
-            echo "All eight Osaka/Tokyo reading tracks are already committed."
+            test "$(find audio/reading -type f -name '*.mp3' | wc -l | tr -d ' ')" = "44"
+            echo "All 44 free-culture reading tracks are already committed."
             exit 0
           fi
-          test "$count" = "8"
+          test "$count" = "36"
           git diff --cached --quiet -- assets/timer.js assets/storage.js assets/backup.js
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+users.noreply.github.com'
-          git commit -m 'audio(reading): add eight Osaka and Tokyo VOICEVOX tracks'
+          git commit -m 'audio(reading): add 36 free-culture VOICEVOX tracks'
           BRANCH='${{ github.head_ref || github.ref_name }}'
           git fetch origin "$BRANCH"
           git rebase "origin/$BRANCH"

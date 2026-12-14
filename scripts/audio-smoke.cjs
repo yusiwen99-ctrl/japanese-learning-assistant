@@ -61,19 +61,19 @@ function createServer() {
 
 async function main() {
   const requireReadingAudio = process.env.REQUIRE_READING_AUDIO === '1';
-  const readingEntries = entries.filter(([id]) => /^(?:reading02_[1-5]|reading03_[1-3])$/.test(id));
+  const readingEntries = entries.filter(([id]) => /^reading(?:02_[1-5]|03_[1-3]|0[4-9]_[1-6])$/.test(id));
   const includeReadingAudio = requireReadingAudio || fs.existsSync(path.join(root, 'audio/reading/jr_osaka_01.mp3'));
   const includeChapter1Audio = process.env.REQUIRE_CHAPTER1_AUDIO === '1' || fs.existsSync(path.join(root, 'audio/ch1/01_01.mp3'));
   const chapter23Entries = entries.filter(([id]) => /^ch[23]_0[1-3]_s[1-4]$/.test(id));
   const includeChapter23Audio = process.env.REQUIRE_CHAPTER23_AUDIO === '1' || fs.existsSync(path.join(root, 'audio/ch2/01_01.mp3'));
   const chapter1Entries = entries.filter(([id]) => /^ch1_0[1-3]_(?:s[1-4]|q|a|b)$/.test(id));
-  const expectedPhysicalCount = 439 + (includeReadingAudio ? 8 : 0) + (includeChapter1Audio ? 21 : 0) + (includeChapter23Audio ? 24 : 0);
-  assert(shippedEntries.length === 492 && pendingN5LessonEntries.length === 105, 'Expected 492 shipped manifest entries plus 105 registered N5 lesson 11-25 mappings; found ' + shippedEntries.length + ' shipped and ' + pendingN5LessonEntries.length + ' pending');
+  const expectedPhysicalCount = 439 + (includeReadingAudio ? 44 : 0) + (includeChapter1Audio ? 21 : 0) + (includeChapter23Audio ? 24 : 0);
+  assert(shippedEntries.length === 528 && pendingN5LessonEntries.length === 105, 'Expected 528 shipped manifest entries plus 105 registered N5 lesson 11-25 mappings; found ' + shippedEntries.length + ' shipped and ' + pendingN5LessonEntries.length + ' pending');
   assert(pendingN5LessonEntries.every(([id, entry]) => entry && entry.src && entry.text && /^audio\/lesson(1[1-9]|2[0-5])\//.test(entry.src)), 'N5 lesson 11-25 pending manifest mappings must include text and lesson-specific audio paths');
   assert(new Set(pendingN5LessonEntries.map(([, entry]) => entry.src)).size === 105, 'N5 lesson 11-25 pending audio paths must be unique');
   assert(chapter1Entries.length === 21, 'Expected 21 Chapter 1 multi-role audio entries');
   assert(chapter23Entries.length === 24, 'Expected all 24 Chapter 2/3 independent reading audio entries');
-  assert(readingEntries.length === 8, 'Expected eight Osaka/Tokyo reading audio manifest entries');
+  assert(readingEntries.length === 44, 'Expected 44 free-culture reading audio manifest entries');
   assert(kanaEntries.length === 104, 'Expected all 104 basic kana manifest entries, found ' + kanaEntries.length);
   const allowedAudioPath = src => {
     if (typeof src !== 'string' || !src.startsWith('audio/') || !src.endsWith('.mp3') || src.includes('..')) return false;
@@ -86,7 +86,7 @@ async function main() {
   assert(industryEntries.every(([id, entry]) => /^v(?:16[1-9]|1[7-9][0-9]|20[0-9]|210)$/.test(id) && entry.src === 'audio/industry/word_' + id + '.mp3'),
     'Food-manufacturing audio IDs and paths must match one-to-one');
 
-  assert(new Set(expected).size === 492, 'Expected 492 unique shipped audio src paths across the full manifest');
+  assert(new Set(expected).size === 528, 'Expected 528 unique shipped audio src paths across the full manifest');
   const shippedExpected = expected.filter(src => (includeReadingAudio || !src.startsWith('audio/reading/')) && (includeChapter1Audio || !src.startsWith('audio/ch1/')) && (includeChapter23Audio || (!src.startsWith('audio/ch2/') && !src.startsWith('audio/ch3/'))));
   for (const src of shippedExpected) {
     const file = path.join(root, src);
@@ -190,9 +190,9 @@ async function main() {
         const result = {loaded,duration:audio.duration,rate:audio.playbackRate,playing:!audio.paused&&!audio.error};
         audio.pause();audio.removeAttribute('src');audio.load();return result;
       }, '/' + entry.src);
-      assert(result.loaded && result.duration > 0 && result.rate === 0.8 && result.playing, 'JR Tokyo reading VOICEVOX playback failed for ' + id + ': ' + JSON.stringify(result));
+      assert(result.loaded && result.duration > 0 && result.rate === 0.8 && result.playing, 'Free-culture reading VOICEVOX playback failed for ' + id + ': ' + JSON.stringify(result));
     }
-    if (includeReadingAudio) console.log('READING AUDIO CHECK PASSED: all eight Osaka/Tokyo VOICEVOX clips decoded and played at 0.8x.');
+    if (includeReadingAudio) console.log('READING AUDIO CHECK PASSED: all 44 free-culture VOICEVOX clips decoded and played at 0.8x.');
     if (includeChapter23Audio) for (const [id, entry] of chapter23Entries) {
       const result = await page.evaluate(async src => { const audio = new Audio(src); audio.preload='auto'; const loaded = await new Promise((resolve,reject)=>{ const timeout=setTimeout(()=>reject(new Error('Chapter 2/3 audio load timeout: '+src)),10000); audio.addEventListener('loadedmetadata',()=>{clearTimeout(timeout);resolve(true)},{once:true}); audio.addEventListener('error',()=>{clearTimeout(timeout);reject(new Error('Chapter 2/3 audio decode error: '+src))},{once:true}); audio.load(); }); audio.playbackRate=0.8; await audio.play(); await new Promise(resolve=>setTimeout(resolve,120)); const result={loaded,duration:audio.duration,rate:audio.playbackRate,playing:!audio.paused&&!audio.error}; audio.pause(); audio.removeAttribute('src'); audio.load(); return result; }, '/' + entry.src);
       assert(result.loaded&&result.duration>0&&result.rate===0.8&&result.playing,'Chapter 2/3 VOICEVOX playback failed for '+id+': '+JSON.stringify(result));
