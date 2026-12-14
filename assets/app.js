@@ -822,7 +822,7 @@ function renderWords(){
   d.dataset.vocabId=w.id;d.querySelector('.jp').innerHTML=escapeAudioHtml(w.jp)+pitchBadgeHtml(w);d.querySelector('.kana').textContent=w.kana;
   d.querySelector('.meaning').textContent=w.zh;d.querySelector('.pill').textContent=w.pos||'词性待核验';
   d.querySelector('button').type='button';d.querySelector('button').setAttribute('aria-label','播放 '+w.jp);
-  d.querySelector('button').onclick=()=>speakEntry(w.id,w.ttsText||w.kana||w.jp);d.querySelector('.vocab-word-layout').onclick=()=>detail(w);el.append(d);
+  d.querySelector('button').onclick=()=>speak(w.ttsText||w.kana||w.jp);d.querySelector('.vocab-word-layout').onclick=()=>detail(w);el.append(d);
  });
  if(list.length>vocabVisibleLimit){const more=document.createElement('button');more.type='button';more.className='secondary vocab-load-more';more.textContent='加载更多（'+Math.min(30,list.length-vocabVisibleLimit)+' 条）';more.onclick=()=>{vocabVisibleLimit+=30;renderWords();};el.append(more);}
 }
@@ -1114,7 +1114,7 @@ function flipFlashcard(){if(!flashcardDeck.length)return;flashcardFlipped=!flash
 function nextFlashcard(){if(!flashcardDeck.length)return;cancelFlashcardSpeechCheck(true);if(!flashcardDeck.length)return;flashcardIndex=(flashcardIndex+1)%flashcardDeck.length;flashcardFlipped=false;renderFlashcard();}
 function previousFlashcard(){if(!flashcardDeck.length)return;cancelFlashcardSpeechCheck(true);flashcardIndex=(flashcardIndex-1+flashcardDeck.length)%flashcardDeck.length;flashcardFlipped=false;renderFlashcard();}
 function shuffleFlashcards(){cancelFlashcardSpeechCheck(true);syncFlashcardDeck();for(let i=flashcardDeck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[flashcardDeck[i],flashcardDeck[j]]=[flashcardDeck[j],flashcardDeck[i]];}flashcardIndex=0;flashcardFlipped=false;renderFlashcard();}
-function playFlashcardAudio(){const w=flashcardDeck[flashcardIndex];if(!w)return;try{if('speechSynthesis'in window)window.speechSynthesis.cancel();}catch(error){}speakEntry(w.id,w.ttsText||w.kana||w.jp);}
+function playFlashcardAudio(){const w=flashcardDeck[flashcardIndex];if(!w)return;try{if('speechSynthesis'in window)window.speechSynthesis.cancel();}catch(error){}speak(w.ttsText||w.kana||w.jp);}
 function markFlashcardKnown(){const w=flashcardDeck[flashcardIndex];if(!w)return;const saved=commitState(s=>{const index=s.known.indexOf(w.id);if(index>=0)s.known.splice(index,1);else s.known.push(w.id);});if(saved)renderFlashcard();}
 function detail(w){
  let rows=[['所属课程',w.lesson],['词性',w.pos||'待核验'],['主题分类',vocabCategoryLabel(w.category)]];
