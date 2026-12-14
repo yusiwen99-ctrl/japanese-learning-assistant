@@ -59,6 +59,7 @@ function playPositiveCue(){
  }catch(_){}
 }
 let diagnosisAnswers={},diagnosisResults={};
+function resetDiagnosis(){diagnosisStep=0;diagnosisAnswers={};diagnosisResults={};}
 function stepButton(key,label,step,enabled){
  const chosen=diagnosisAnswers[step]===key;
  const result=diagnosisResults[step];
@@ -120,7 +121,8 @@ function renderTips(){
  $('vw-tips-list').innerHTML=tips.map((t,i)=>'<article class="vw-tip '+(i===0?'is-open':'')+'" data-tip-card><button type="button" class="vw-tip-heading" aria-expanded="'+(i===0?'true':'false')+'"><span>第 '+(i+1)+' 课</span><b>'+t[0]+'</b><i class="vw-tip-arrow" aria-hidden="true"></i></button><div class="vw-tip-body" style="display:'+(i===0?'block':'none')+'"><div class="vw-tip-section"><b>卡壳现场</b><p>'+t[1]+'</p></div><div class="vw-tip-section"><b>大白话破局</b><p>'+t[2]+'</p></div><div class="vw-tip-section"><b>一秒口诀</b><p class="vw-rule">'+t[3]+'</p></div><div class="vw-tip-section"><b>错误 vs 正确对比例句</b><div class="vw-example"><b class="vw-example-label wrong">错误示例</b><strong>'+t[4]+'</strong><small>'+t[5]+'</small><span>'+t[6]+'</span><button class="secondary" data-say="'+t[4]+'">朗读</button></div><div class="vw-example"><b class="vw-example-label correct">正确示例</b><strong>'+t[7]+'</strong><small>'+t[8]+'</small><span>'+t[9]+'</span><button class="secondary" data-say="'+t[7]+'">朗读</button></div></div></div></article>').join('');
 }
 function open(id){
- if(active)return;let visible=[...document.querySelectorAll('main > section')].find(x=>!x.classList.contains('hide')&&!x.id.startsWith('vw-'));
+ if(active)return;
+ if(id==='vw-workbench'){resetDiagnosis();renderVerb();}let visible=[...document.querySelectorAll('main > section')].find(x=>!x.classList.contains('hide')&&!x.id.startsWith('vw-'));
  sourcePage=visible?visible.id:'home';sourceScroll=window.scrollY;sourceExpandedLevels=['N5','N4','N3'].filter(level=>{let list=$(level==='N5'?'n5LessonList':level.toLowerCase()+'LessonList');return list&&!list.classList.contains('hide');});
  if(typeof window.go==='function')window.go('home');
  document.querySelectorAll('main > section').forEach(x=>x.classList.add('hide'));
@@ -138,14 +140,14 @@ function mount(){
 document.addEventListener('click',e=>{
  let x=e.target.closest('[data-open]');if(x){open(x.dataset.open);return;}
  if(e.target.closest('[data-back]')){back();return;}
- x=e.target.closest('[data-pick]');if(x){current=Number(x.dataset.pick);diagnosisStep=0;diagnosisAnswers={};diagnosisResults={};renderVerb();return;}
+ x=e.target.closest('[data-pick]');if(x){current=Number(x.dataset.pick);resetDiagnosis();renderVerb();return;}
  x=e.target.closest('[data-answer]');if(x){answer(x.dataset.answer);return;}
  x=e.target.closest('[data-form]');if(x){form=x.dataset.form;renderVerb();return;}
  x=e.target.closest('[data-say]');if(x){say(x.dataset.say,x);return;}
- if(e.target.closest('#vw-random')){let pool=verbs.map((v,i)=>i).filter(i=>filter==='全部'||(filterKind(filter)==='特殊'?(kind(verbs[i])==='カ変'||kind(verbs[i])==='サ変'):kind(verbs[i])===filterKind(filter)));current=pool[Math.floor(Math.random()*pool.length)];diagnosisStep=0;renderVerb();return;}
+ if(e.target.closest('#vw-random')){let pool=verbs.map((v,i)=>i).filter(i=>filter==='全部'||(filterKind(filter)==='特殊'?(kind(verbs[i])==='カ変'||kind(verbs[i])==='サ変'):kind(verbs[i])===filterKind(filter)));current=pool[Math.floor(Math.random()*pool.length)];resetDiagnosis();renderVerb();return;}
  x=e.target.closest('.vw-tip-heading');if(x){const card=x.closest('.vw-tip'),opened=!card.classList.contains('is-open');card.classList.toggle('is-open',opened);card.querySelector('.vw-tip-body').style.display=opened?'block':'none';x.setAttribute('aria-expanded',String(opened));return;}
  x=e.target.closest('[data-tip-filter]');if(x){document.querySelectorAll('[data-tip-filter]').forEach(b=>b.classList.toggle('active',b===x));document.querySelectorAll('.vw-tip').forEach((d,i)=>{const show=x.dataset.tipFilter==='全部'||String(i+1)===x.dataset.tipFilter;d.classList.toggle('hide',!show);if(show&&x.dataset.tipFilter!=='全部'){d.classList.add('is-open');d.querySelector('.vw-tip-body').style.display='block';d.querySelector('.vw-tip-heading').setAttribute('aria-expanded','true');}});}
 });
-document.addEventListener('change',e=>{if(e.target.id==='vw-filter'){filter=e.target.value;let pool=verbs.map((v,i)=>i).filter(i=>filter==='全部'||(filterKind(filter)==='特殊'?(kind(verbs[i])==='カ変'||kind(verbs[i])==='サ変'):kind(verbs[i])===filterKind(filter)));if(!pool.includes(current)){current=pool[0];diagnosisStep=0;}renderVerb();}});
+document.addEventListener('change',e=>{if(e.target.id==='vw-filter'){filter=e.target.value;let pool=verbs.map((v,i)=>i).filter(i=>filter==='全部'||(filterKind(filter)==='特殊'?(kind(verbs[i])==='カ変'||kind(verbs[i])==='サ変'):kind(verbs[i])===filterKind(filter)));if(!pool.includes(current)){current=pool[0];resetDiagnosis();}renderVerb();}});
 mount();window.KotonohaVerbWorkbench={verbs,tips,kind,forms};
 })();
