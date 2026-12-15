@@ -1408,6 +1408,7 @@ const shadowRuntime={
   shadowPlayback:{pause(){this.paused=true;},currentTime:0},
   SHADOW_LINES:Array.from({length:10},(_,i)=>({jp:'第'+(i+1)+'句',kana:'だい'+(i+1)+'く',zh:'第'+(i+1)+'句'})),shadowOrder:Array.from({length:10},(_,i)=>i),shadowGroupIndex:0,currentShadowLine(){return shadowRuntime.SHADOW_LINES[shadowRuntime.shadowOrder[shadowRuntime.shadowIndex]??shadowRuntime.shadowIndex];},
   $:id=>shadowElements[id],
+  clearPitchAccentTimer(){},
   URL:{revoked:[],revokeObjectURL(url){this.revoked.push(url);}},
   stopShadowPlayback(){this.playbackStopped=true;this.shadowPlayback=null;},
   updateShadowMode(){this.modeUpdated=true;},
