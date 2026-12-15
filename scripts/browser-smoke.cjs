@@ -823,8 +823,11 @@ async function visitPracticeSection(page, name) {
       window.__kotonohaDeviceSpeechCalls = 0;
       const original = synth.speak;
       synth.speak = function () { window.__kotonohaDeviceSpeechCalls += 1; };
-      window.speak('unmapped smoke-test phrase');
-      synth.speak = original;
+      try {
+        await window.speak('unmapped smoke-test phrase');
+      } finally {
+        synth.speak = original;
+      }
     });
     const deviceSpeechCalls = await page.evaluate(() => window.__kotonohaDeviceSpeechCalls || 0);
     assert(deviceSpeechCalls === 1, 'Missing standard audio did not invoke the Japanese TTS fallback');
