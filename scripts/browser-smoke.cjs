@@ -518,7 +518,7 @@ async function visitPracticeSection(page, name) {
     const ch2FallbackBefore = await page.evaluate(() => window.KotonohaAudio.getDiagnostics().fallbackCount);
     const ch2FirstSentence = page.locator('#readingSentenceList .reading-sentence-card').first();
     await ch2FirstSentence.locator('.reading-play-button').click();
-    await page.waitForFunction(() => ['playing','ended'].includes(window.KotonohaAudio.getDiagnostics().lastPlaybackEvent), null, {timeout:6000});
+    await page.waitForFunction(() => { const d=window.KotonohaAudio.getDiagnostics(); return d.lastEntryId==='ch2_01_s1' && ['playing','ended'].includes(d.lastPlaybackEvent); }, null, {timeout:6000});
     await ch2FirstSentence.locator('.reading-char.is-read').first().waitFor({state:'visible',timeout:6000});
     const ch2Playback = await page.evaluate(() => window.KotonohaAudio.getDiagnostics());
     assert(ch2Playback.lastEntryId === 'ch2_01_s1' && ch2Playback.lastSrc.endsWith('/audio/ch2/01_01.mp3') && ['playing','ended'].includes(ch2Playback.lastPlaybackEvent) && ch2Playback.fallbackCount === ch2FallbackBefore, 'Chapter 2 must use its registered MP3 without TTS fallback and synchronize character highlighting: ' + JSON.stringify(ch2Playback));
@@ -533,7 +533,7 @@ async function visitPracticeSection(page, name) {
     const ch3FallbackBefore = await page.evaluate(() => window.KotonohaAudio.getDiagnostics().fallbackCount);
     const ch3FirstSentence = page.locator('#readingSentenceList .reading-sentence-card').first();
     await ch3FirstSentence.locator('.reading-play-button').click();
-    await page.waitForFunction(() => ['playing','ended'].includes(window.KotonohaAudio.getDiagnostics().lastPlaybackEvent), null, {timeout:6000});
+    await page.waitForFunction(() => { const d=window.KotonohaAudio.getDiagnostics(); return d.lastEntryId==='ch3_01_s1' && ['playing','ended'].includes(d.lastPlaybackEvent); }, null, {timeout:6000});
     await ch3FirstSentence.locator('.reading-char.is-read').first().waitFor({state:'visible',timeout:6000});
     const ch3Playback = await page.evaluate(() => window.KotonohaAudio.getDiagnostics());
     assert(ch3Playback.lastEntryId === 'ch3_01_s1' && ch3Playback.lastSrc.endsWith('/audio/ch3/01_01.mp3') && ['playing','ended'].includes(ch3Playback.lastPlaybackEvent) && ch3Playback.fallbackCount === ch3FallbackBefore, 'Chapter 3 must use its registered MP3 without TTS fallback and synchronize character highlighting: ' + JSON.stringify(ch3Playback));
@@ -702,8 +702,9 @@ async function visitPracticeSection(page, name) {
     await firstKana.scrollIntoViewIfNeeded();
     await page.waitForTimeout(80);
     const beforeKanaTap = await firstKana.evaluate(node => {const rect=node.getBoundingClientRect(),grid=node.closest('.kana-grid').getBoundingClientRect();return {scrollY:window.scrollY,cardTop:rect.top,cardOffsetTop:rect.top-grid.top,documentHeight:document.documentElement.scrollHeight,appHeight:document.querySelector('.app').getBoundingClientRect().height,clientWidth:document.documentElement.clientWidth};});
+    const firstKanaEntry = await firstKana.getAttribute('data-audio-entry');
     await firstKana.click();
-    await page.waitForFunction(() => ['playing','ended','error'].includes(window.KotonohaAudio.getDiagnostics().lastPlaybackEvent));
+    await page.waitForFunction(entryId => { const d=window.KotonohaAudio.getDiagnostics(); return d.lastEntryId===entryId && ['playing','ended','error'].includes(d.lastPlaybackEvent); }, firstKanaEntry);
     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     const afterKanaTap = await firstKana.evaluate(node => {const rect=node.getBoundingClientRect(),grid=node.closest('.kana-grid').getBoundingClientRect();return {width:rect.width,height:rect.height,gridWidth:grid.width,gridHeight:grid.height,scrollY:window.scrollY,cardTop:rect.top,cardOffsetTop:rect.top-grid.top,documentHeight:document.documentElement.scrollHeight,appHeight:document.querySelector('.app').getBoundingClientRect().height,clientWidth:document.documentElement.clientWidth,focused:document.activeElement===node};});
     assert(Math.abs(beforeKanaTap.scrollY-afterKanaTap.scrollY)<0.5 && Math.abs(beforeKanaTap.cardTop-afterKanaTap.cardTop)<0.5 && Math.abs(beforeKanaTap.cardOffsetTop-afterKanaTap.cardOffsetTop)<0.5 && Math.abs(beforeKanaTap.documentHeight-afterKanaTap.documentHeight)<0.5 && Math.abs(beforeKanaTap.appHeight-afterKanaTap.appHeight)<0.5 && beforeKanaTap.clientWidth===afterKanaTap.clientWidth && !afterKanaTap.focused,
@@ -726,7 +727,7 @@ async function visitPracticeSection(page, name) {
         'Kana card ' + immediate.entry + ' did not show immediate click feedback: ' + JSON.stringify(immediate));
       assert(immediate.diagnostics.lastSrc.endsWith('/audio/kana/' + immediate.entry + '.mp3'),
         'Kana card ' + immediate.entry + ' resolved to an unexpected audio URL: ' + immediate.diagnostics.lastSrc);
-      await page.waitForFunction(() => ['playing', 'ended', 'error'].includes(window.KotonohaAudio.getDiagnostics().lastPlaybackEvent));
+      await page.waitForFunction(entryId => { const d=window.KotonohaAudio.getDiagnostics(); return d.lastEntryId===entryId && ['playing','ended','error'].includes(d.lastPlaybackEvent); }, immediate.entry);
       const outcome = await page.evaluate(() => window.KotonohaAudio.getDiagnostics().lastPlaybackEvent);
       assert(outcome === 'playing' || outcome === 'ended', 'Kana audio did not start for ' + immediate.entry + ': ' + outcome);
       await page.evaluate(() => window.KotonohaAudio.stop());
@@ -764,7 +765,7 @@ async function visitPracticeSection(page, name) {
     // A trusted pointer tap on the word row exercises the same one-instance MP3 player.
     await page.locator('#industryWordList .word').first().click();
 
-    await page.waitForFunction(() => ['playing','ended'].includes(window.KotonohaAudio.getDiagnostics().lastPlaybackEvent));
+    await page.waitForFunction(entryId => { const d=window.KotonohaAudio.getDiagnostics(); return d.lastEntryId===entryId && ['playing','ended'].includes(d.lastPlaybackEvent); }, 'v161');
     const industryPlayback=await page.evaluate(() => window.KotonohaAudio.getDiagnostics());
     assert(industryPlayback.lastEntryId === 'v161' && industryPlayback.lastSrc.includes('/audio/industry/word_v161.mp3') && industryPlayback.fallbackCount === industryFallbackBaseline,
       'Food-industry vocabulary must play its own manifest MP3: ' + JSON.stringify(industryPlayback));
