@@ -157,7 +157,7 @@ assert(!html.includes('<title>日语学习助手</title>'), 'Legacy generic docu
 
 // iOS Safari/Chrome recording compatibility: type detection must be optional and Blob MIME must reflect the actual recording.
 assert(html.includes("typeof MediaRecorder.isTypeSupported==='function'"), 'MediaRecorder type support detection must tolerate browsers without isTypeSupported');
-assert(html.includes("recordingChunks.find(chunk=>chunk.type)?.type"), 'Recording Blob MIME must fall back to the actual chunk type');
+assert(/(?:recordingChunks|chunks)\.find\(\s*(?:chunk|c)\s*=>\s*(?:chunk|c)\.type\)\?\.type/.test(appJs), 'Recording Blob MIME must fall back to the actual chunk type');
 assert(html.includes("if(document.hidden)") && html.includes("window.addEventListener('pagehide'"), 'Background and page-exit recording cleanup hooks are missing');
 
 
