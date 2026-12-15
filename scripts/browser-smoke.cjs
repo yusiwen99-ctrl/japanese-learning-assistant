@@ -817,7 +817,7 @@ async function visitPracticeSection(page, name) {
     await assertSpeakerSvgButtons(page, '#wordList .word button', 'Vocabulary playback buttons');
     await visitPracticeSection(page, 'grammar');
     await assertSpeakerSvgButtons(page, '#grammarList .lesson .row button[aria-label="播放日语例句"]', 'Grammar example playback buttons');
-    await page.evaluate(() => {
+    await page.evaluate(async () => {
       const synth = window.speechSynthesis;
       if (!synth) return;
       window.__kotonohaDeviceSpeechCalls = 0;
