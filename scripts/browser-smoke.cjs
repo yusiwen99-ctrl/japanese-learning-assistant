@@ -878,16 +878,31 @@ async function visitPracticeSection(page, name) {
 
     await page.locator('#search').fill('日本語');
     assert(await page.locator('#wordList .word').count() > 0, 'Vocabulary search returned no matching entries');
-    const alwaysVisibleMeaning = await page.evaluate(() => ({
-      meaning: document.querySelector('#flashcardMeaning')?.textContent?.trim() || '',
-      meaningVisible: !!document.querySelector('#flashcardMeaning') && getComputedStyle(document.querySelector('#flashcardMeaning')).display !== 'none' && document.querySelector('#flashcardMeaning').getBoundingClientRect().height > 0,
-      metadataVisible: !!document.querySelector('#flashcardMeta') && document.querySelector('#flashcardMeta').getBoundingClientRect().height > 0,
-      flipButtonPresent: !!document.querySelector('#flashcardFlip'),
-      obsoleteHintPresent: document.querySelector('#flashcardCard')?.textContent.includes('先读出日语，再翻开词卡检查中文意思。') || false
-    }));
-    assert(alwaysVisibleMeaning.meaning && alwaysVisibleMeaning.meaningVisible && alwaysVisibleMeaning.metadataVisible &&
+    const alwaysVisibleMeaning = await page.evaluate(() => {
+      const ids = ['flashcardJapanese','flashcardKana','flashcardMeaning','flashcardMeta','flashcardExtra'];
+      const nodes = ids.map(id => document.getElementById(id));
+      const visible = node => {
+        if (!node || node.hidden || node.classList.contains('hide')) return false;
+        const style = getComputedStyle(node), rect = node.getBoundingClientRect();
+        return style.display !== 'none' && style.visibility === 'visible' && Number(style.opacity) > 0 && rect.width > 0 && rect.height > 0;
+      };
+      const card = document.querySelector('#flashcardCard'), front = document.querySelector('#flashcardFront'), stage = document.querySelector('.flashcard-stage');
+      return {
+        fields: ids.map((id,index) => ({id,text:nodes[index]?.textContent?.trim()||'',visible:visible(nodes[index])})),
+        hierarchy: [card,stage,front].map(node => ({id:node?.id||node?.className||'',visible:visible(node),top:node?.getBoundingClientRect().top||0,height:node?.getBoundingClientRect().height||0})),
+        meaning: document.querySelector('#flashcardMeaning')?.textContent?.trim() || '',
+        meaningVisible: visible(document.querySelector('#flashcardMeaning')),
+        metadataVisible: visible(document.querySelector('#flashcardMeta')),
+        flipButtonPresent: !!document.querySelector('#flashcardFlip'),
+        obsoleteHintPresent: card?.textContent.includes('先读出日语，再翻开词卡检查中文意思。') || false,
+        feedbackStatusInsideSpeechWrap: document.querySelector('#flashcardSpeechStatus')?.closest('.flashcard-speech-wrap') === document.querySelector('.flashcard-speech-wrap')
+      };
+    });
+    assert(alwaysVisibleMeaning.fields.every(field => field.text && field.visible) &&
+      alwaysVisibleMeaning.meaningVisible && alwaysVisibleMeaning.metadataVisible &&
+      alwaysVisibleMeaning.hierarchy.every(node => node.visible) && alwaysVisibleMeaning.feedbackStatusInsideSpeechWrap &&
       !alwaysVisibleMeaning.flipButtonPresent && !alwaysVisibleMeaning.obsoleteHintPresent,
-      'Flashcard meaning and metadata must be permanently visible without a reveal control or obsolete hint: ' + JSON.stringify(alwaysVisibleMeaning));
+      'Flashcard content hierarchy and feedback must remain visible and compact: ' + JSON.stringify(alwaysVisibleMeaning));
 
     await visitSection(page, 'grammar');
     assert(await page.locator('#grammarList .lesson').count() > 0, 'Grammar knowledge list did not render');
