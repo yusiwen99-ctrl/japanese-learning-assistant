@@ -71,7 +71,7 @@ jobs:
         run: node scripts/generate-lesson-audio.cjs
       - name: Validate lesson 10 peak headroom
         run: node scripts/audio-peak-audit.cjs --lesson=10
-      - name: Verify all 96 manifest audio files and HTTP delivery
+      - name: Verify all 528 manifest audio files and browser playback
         run: node scripts/audio-smoke.cjs
       - name: Verify lesson 9 and 10 titles, translations, and MP3 playback
         run: node scripts/audio-title-quality-smoke.cjs

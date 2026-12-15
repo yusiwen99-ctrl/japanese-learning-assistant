@@ -157,7 +157,7 @@ assert(!html.includes('<title>日语学习助手</title>'), 'Legacy generic docu
 
 // iOS Safari/Chrome recording compatibility: type detection must be optional and Blob MIME must reflect the actual recording.
 assert(html.includes("typeof MediaRecorder.isTypeSupported==='function'"), 'MediaRecorder type support detection must tolerate browsers without isTypeSupported');
-assert(html.includes("recordingChunks.find(chunk=>chunk.type)?.type"), 'Recording Blob MIME must fall back to the actual chunk type');
+assert(/(?:recordingChunks|chunks)\.find\(\s*(?:chunk|c)\s*=>\s*(?:chunk|c)\.type\)\?\.type/.test(appJs), 'Recording Blob MIME must fall back to the actual chunk type');
 assert(html.includes("if(document.hidden)") && html.includes("window.addEventListener('pagehide'"), 'Background and page-exit recording cleanup hooks are missing');
 
 
@@ -483,11 +483,12 @@ for (const match of grammarIds) {
 assert(html.includes('id="grammarSearch"') && html.includes('id="grammarList"'), 'Grammar search interface is incomplete');
 assert(html.includes('function renderGrammar('), 'Grammar renderer is missing');
 
-for (const id of ['flashcardCard', 'flashcardFront', 'flashcardBack', 'flashcardProgress', 'flashcardJapanese', 'flashcardKana', 'flashcardMeaning', 'flashcardMeta', 'flashcardExtra', 'flashcardFlip', 'flashcardKnown', 'flashcardAudio', 'flashcardPrevious', 'flashcardNext', 'flashcardShuffle']) {
+for (const id of ['flashcardCard', 'flashcardFront', 'flashcardProgress', 'flashcardJapanese', 'flashcardKana', 'flashcardMeaning', 'flashcardMeta', 'flashcardExtra', 'flashcardKnown', 'flashcardAudio', 'flashcardSpeech', 'flashcardSpeechStatus', 'flashcardPrevious', 'flashcardNext', 'flashcardShuffle']) {
   assert(html.includes('id="' + id + '"'), 'Missing interactive flashcard element ' + id);
 }
-for (const name of ['renderFlashcard', 'flipFlashcard', 'nextFlashcard', 'previousFlashcard', 'shuffleFlashcards', 'playFlashcardAudio', 'markFlashcardKnown']) {
-  assert(html.includes('function ' + name + '('), 'Missing interactive flashcard function ' + name);
+assert(!html.includes('id="flashcardBack"') && !html.includes('id="flashcardFlip"') && !appJs.includes('function flipFlashcard('), 'Legacy flashcard flip/back elements must stay removed');
+for (const name of ['renderFlashcard', 'nextFlashcard', 'previousFlashcard', 'shuffleFlashcards', 'playFlashcardAudio', 'markFlashcardKnown']) {
+  assert(appJs.includes('function ' + name + '('), 'Missing interactive flashcard function ' + name);
 }
 
 for (const name of ['ADJ_QUESTIONS', 'KARA_QUESTIONS']) {
@@ -616,8 +617,8 @@ for (const marker of [
 }
 
 // MediaRecorder runtime-error regression checks: always release tracks and avoid saving a failed recording.
-for (const marker of ["let recordingFailed=false","recorder.onerror=e=>{","if(recordingFailed){","本次录音未保存。请检查麦克风权限或浏览器状态后重试。","recordingStream.getTracks().forEach(t=>t.stop())"]) {
-  assert(html.includes(marker), 'Missing recording failure safeguard: ' + marker);
+for (const marker of ["let failed=false","recorder.onerror=e=>{","if(failed){","本次录音未保存。请检查麦克风权限或浏览器状态后重试。","stream.getTracks().forEach(t=>t.stop())"]) {
+  assert(appJs.includes(marker), 'Missing recording failure safeguard: ' + marker);
 }
 
 // Responsive and mobile accessibility regression checks.
@@ -1231,9 +1232,9 @@ assert(sceneDialogueJs.includes('function matches(transcript,target)')&&sceneDia
 assert(sceneDialogueJs.includes('await praise();if(token!==state.session)return;')&&sceneDialogueJs.includes('speakFlashcardEncouragement(phrase)'),'Pass advancement must wait for Shinnosuke encouragement playback');
 assert(sceneDialogueJs.includes('🎤 跟读通关')&&sceneDialogueJs.includes('course-shadow-pass'),'Core course examples must expose the shared shadowing pass control');
 assert(!sceneDialogueJs.includes('shortReading')&&!sceneDialogueJs.includes('worldShort'),'Batch 3 must not add shadowing controls to World Short Reading');
-assert(appJs.includes('flashcardJapaneseVoiceCache')&&appJs.includes("addEventListener('voiceschanged'")&&appJs.includes("button.textContent='停止播放'"),'Japanese TTS voice selection must be cached and short-sentence playback must expose an immediate stop state');
+assert(appJs.includes('flashcardJapaneseVoiceCache')&&appJs.includes("addEventListener('voiceschanged'")&&sceneDialogueJs.includes("button.textContent='停止播放'"),'Japanese TTS voice selection must be cached and short-sentence playback must expose an immediate stop state');
 assert(sceneDialogueJs.includes('Promise.resolve().then(()=>{')&&sceneDialogueJs.includes("sceneButton.textContent='开始录音';sceneButton.disabled=false")&&sceneDialogueJs.includes("courseButton.textContent='开始录音';courseButton.disabled=false"),'Scene and course recording controls must restore immediately before microtask device cleanup');
-assert(appJs.includes("$('recordStart').disabled=false;$('recordStop').disabled=true;$('recordStatus').textContent='录音已停止，麦克风正在释放…';")&&appJs.includes('Promise.resolve().then(()=>{'),'Survival-sentence stop must update controls immediately and defer recorder cleanup to a microtask');
+assert(appJs.includes("function stopShadowRecording(){")&&appJs.includes("shadowInteractionState='idle';shadowRecognition=null;shadowStopPending=false;")&&appJs.includes("recorder.stop();")&&appJs.includes("if(stream)stream.getTracks().forEach(t=>t.stop())"),'Shadowing stop must immediately reset interaction state, stop the recorder, and release microphone tracks on shutdown failure');
 assert(audioJs.includes('function ensureAudio(){if(!state.audio){state.audio=new global.Audio();')&&audioJs.includes('return state.audio;}'),'Common audio playback must reuse the singleton audio element');
 assert(appJs.includes('function chooseFlashcardJapaneseVoice(){if(!flashcardJapaneseVoiceCacheChecked)refreshFlashcardJapaneseVoiceCache();return flashcardJapaneseVoiceCache;}'),'Japanese voice selection must use its cached ja-JP result instead of rescanning voices per play');
 assert(sceneDialogueJs.includes('await praise();if(token!==state.session)return;'),'Dialogue progression must still wait for complete Shinnosuke praise playback');
@@ -1259,9 +1260,16 @@ assert(html.includes("else if(activePage!==page&&'speechSynthesis'in window&&!fl
 assert(html.includes("document.addEventListener('visibilitychange',()=>{if(document.hidden){") && html.includes("speakToken++;if('speechSynthesis'in window&&!flashcardEncouragementPlaying)Promise.resolve().then(()=>{if(!flashcardEncouragementPlaying)window.speechSynthesis.cancel();});"), 'Backgrounding the browser must defer speech cleanup while preserving completed praise playback');
 assert(html.includes("speakToken++;if('speechSynthesis'in window)Promise.resolve().then(()=>window.speechSynthesis.cancel());});setInterval"), 'Leaving the page must defer speech cleanup without blocking the page transition');
 assert(html.includes('if(!shadowBlob.size){shadowBlob=null;') && html.includes('没有采集到有效音频'), 'Empty microphone recordings must not be exposed as playable recordings');
-assert(html.includes('let acquiredStream=null,createdRecorder=null;') && html.includes('if(createdRecorder&&shadowRecorder===createdRecorder)shadowRecorder=null;'), 'Recorder startup failures must clear stale recorder references');
+assert(appJs.includes('let acquiredStream=null,createdRecorder=null,started=false;') && appJs.includes('if(createdRecorder&&shadowRecorder===createdRecorder)shadowRecorder=null;'), 'Recorder startup failures must clear stale recorder references');
 assert(html.includes('try{if(recorder.state!==\'inactive\')recorder.stop();}') && html.includes('if(stream)stream.getTracks().forEach(t=>t.stop())') && html.includes('麦克风已释放'), 'Deferred recorder stop exceptions must release microphone tracks and restore controls');
-assert(html.includes("$('recordStart').disabled=true;$('recordStop').disabled=true;$('recordStatus').textContent='正在申请麦克风…';shadowStopPending=false;"), 'The record-start control must update immediately to prevent overlapping permission requests');
+const startShadowRecordingStart=appJs.indexOf('async function startShadowRecording(){');
+const startShadowRecordingEnd=appJs.indexOf('\nfunction stopShadowRecording',startShadowRecordingStart);
+const startShadowRecordingSource=appJs.slice(startShadowRecordingStart,startShadowRecordingEnd);
+const startupLockPosition=startShadowRecordingSource.indexOf("shadowInteractionState='recording-starting';");
+const startupSyncPosition=startShadowRecordingSource.indexOf('syncShadowInteractionButtons();',startupLockPosition);
+const startupWatchdogPosition=startShadowRecordingSource.indexOf("armShadowInteractionWatchdog(interactionToken,'record');",startupSyncPosition);
+const microphoneRequestPosition=startShadowRecordingSource.indexOf('navigator.mediaDevices.getUserMedia({audio:true})');
+assert(startShadowRecordingStart>=0&&startShadowRecordingEnd>startShadowRecordingStart&&startupLockPosition>=0&&startupSyncPosition>startupLockPosition&&startupWatchdogPosition>startupSyncPosition&&microphoneRequestPosition>startupWatchdogPosition&&appJs.includes("if(start)start.disabled=shadowInteractionState==='recording'||shadowInteractionState==='recording-starting';"), 'The record-start control must lock immediately, disable duplicate requests, and arm its watchdog before requesting microphone access');
 assert(html.includes('let backupImportInProgress=false;'), 'Backup import must prevent overlapping FileReader operations');
 assert(html.includes('if(backupImportInProgress)return;'), 'Repeated import clicks must be ignored while a file is being read');
 assert(html.includes('importButton.disabled=true;') && html.includes('importButton.disabled=false;'), 'Import button must be disabled during asynchronous file reading and restored afterwards');
@@ -1385,7 +1393,7 @@ const shadowNavigation=html.slice(shadowNavigationStart,shadowNavigationEnd);
 assert(shadowNavigation.includes("if(shadowRecordingActive()){$('recordStatus').textContent='请先停止当前录音，再切换句子。';return false;}"),'Sentence navigation must be blocked while a recording is active');
 assert(shadowNavigation.includes("if(shadowRecordingActive()){$('recordStatus').textContent='请先停止录音，再切换练习顺序。';return;}"),'Changing the sentence order must be blocked while a recording is active');
 assert(shadowNavigation.includes('URL.revokeObjectURL(shadowUrl)')&&shadowNavigation.includes("$('playUserRecording').disabled=true"),'Changing sentences must discard the previous sentence recording to prevent mismatched playback');
-assert(html.includes("recorder.onerror=e=>{")&&html.includes("recordingFailed=true;console.warn('跟读录音发生错误'")&&html.includes("recordingStream.getTracks().forEach(t=>t.stop())"),'Recorder errors must release microphone tracks if recorder shutdown fails');
+assert(appJs.includes("recorder.onerror=e=>{")&&appJs.includes("failed=true;console.warn('跟读录音发生错误'")&&appJs.includes("stream.getTracks().forEach(t=>t.stop())"),'Recorder errors must release microphone tracks if recorder shutdown fails');
 console.log('Validated recorder error cleanup and sentence-to-recording association safeguards.');
 
  // Phase 4 runtime regression fixtures for sentence/recording association and mode locks.
@@ -1400,6 +1408,7 @@ const shadowRuntime={
   shadowPlayback:{pause(){this.paused=true;},currentTime:0},
   SHADOW_LINES:Array.from({length:10},(_,i)=>({jp:'第'+(i+1)+'句',kana:'だい'+(i+1)+'く',zh:'第'+(i+1)+'句'})),shadowOrder:Array.from({length:10},(_,i)=>i),shadowGroupIndex:0,currentShadowLine(){return shadowRuntime.SHADOW_LINES[shadowRuntime.shadowOrder[shadowRuntime.shadowIndex]??shadowRuntime.shadowIndex];},
   $:id=>shadowElements[id],
+  clearPitchAccentTimer(){},
   URL:{revoked:[],revokeObjectURL(url){this.revoked.push(url);}},
   stopShadowPlayback(){this.playbackStopped=true;this.shadowPlayback=null;},
   updateShadowMode(){this.modeUpdated=true;},

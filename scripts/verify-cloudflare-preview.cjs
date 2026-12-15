@@ -1,6 +1,6 @@
 'use strict';
 const repo=process.env.GITHUB_REPOSITORY;
-const sha=process.env.GITHUB_SHA;
+const sha=process.env.PREVIEW_CHECK_SHA||process.env.GITHUB_SHA;
 const token=process.env.GITHUB_TOKEN;
 if(!repo||!sha||!token)throw new Error('Missing GitHub Actions repository, SHA, or token context.');
 const api='https://api.github.com/repos/'+repo+'/commits/'+sha+'/check-runs?per_page=100';

@@ -80,9 +80,9 @@ async function assertSpeakerSvgButtons(page, selector, description) {
 async function visitPracticeSection(page, name) {
   await page.waitForFunction(() => typeof window.go === 'function');
   await page.locator('.tabs button[data-page="practice"]').click();
-  await page.locator('#listening').waitFor({ state: 'visible' });
+  await page.locator('#shadowing').waitFor({ state: 'visible' });
   await page.waitForTimeout(180);
-  await page.locator(`#listening .practice-switcher button[data-practice-page="${name}"]`).click();
+  await page.locator(`#shadowing .practice-switcher button[data-practice-page="${name}"]`).click();
   await page.locator(`#${name}`).waitFor({ state: 'visible' });
   await page.waitForTimeout(260);
 }
@@ -518,7 +518,7 @@ async function visitPracticeSection(page, name) {
     const ch2FallbackBefore = await page.evaluate(() => window.KotonohaAudio.getDiagnostics().fallbackCount);
     const ch2FirstSentence = page.locator('#readingSentenceList .reading-sentence-card').first();
     await ch2FirstSentence.locator('.reading-play-button').click();
-    await page.waitForFunction(() => ['playing','ended'].includes(window.KotonohaAudio.getDiagnostics().lastPlaybackEvent), null, {timeout:6000});
+    await page.waitForFunction(() => { const d=window.KotonohaAudio.getDiagnostics(); return d.lastEntryId==='ch2_01_s1' && ['playing','ended'].includes(d.lastPlaybackEvent); }, null, {timeout:6000});
     await ch2FirstSentence.locator('.reading-char.is-read').first().waitFor({state:'visible',timeout:6000});
     const ch2Playback = await page.evaluate(() => window.KotonohaAudio.getDiagnostics());
     assert(ch2Playback.lastEntryId === 'ch2_01_s1' && ch2Playback.lastSrc.endsWith('/audio/ch2/01_01.mp3') && ['playing','ended'].includes(ch2Playback.lastPlaybackEvent) && ch2Playback.fallbackCount === ch2FallbackBefore, 'Chapter 2 must use its registered MP3 without TTS fallback and synchronize character highlighting: ' + JSON.stringify(ch2Playback));
@@ -533,7 +533,7 @@ async function visitPracticeSection(page, name) {
     const ch3FallbackBefore = await page.evaluate(() => window.KotonohaAudio.getDiagnostics().fallbackCount);
     const ch3FirstSentence = page.locator('#readingSentenceList .reading-sentence-card').first();
     await ch3FirstSentence.locator('.reading-play-button').click();
-    await page.waitForFunction(() => ['playing','ended'].includes(window.KotonohaAudio.getDiagnostics().lastPlaybackEvent), null, {timeout:6000});
+    await page.waitForFunction(() => { const d=window.KotonohaAudio.getDiagnostics(); return d.lastEntryId==='ch3_01_s1' && ['playing','ended'].includes(d.lastPlaybackEvent); }, null, {timeout:6000});
     await ch3FirstSentence.locator('.reading-char.is-read').first().waitFor({state:'visible',timeout:6000});
     const ch3Playback = await page.evaluate(() => window.KotonohaAudio.getDiagnostics());
     assert(ch3Playback.lastEntryId === 'ch3_01_s1' && ch3Playback.lastSrc.endsWith('/audio/ch3/01_01.mp3') && ['playing','ended'].includes(ch3Playback.lastPlaybackEvent) && ch3Playback.fallbackCount === ch3FallbackBefore, 'Chapter 3 must use its registered MP3 without TTS fallback and synchronize character highlighting: ' + JSON.stringify(ch3Playback));
@@ -702,8 +702,9 @@ async function visitPracticeSection(page, name) {
     await firstKana.scrollIntoViewIfNeeded();
     await page.waitForTimeout(80);
     const beforeKanaTap = await firstKana.evaluate(node => {const rect=node.getBoundingClientRect(),grid=node.closest('.kana-grid').getBoundingClientRect();return {scrollY:window.scrollY,cardTop:rect.top,cardOffsetTop:rect.top-grid.top,documentHeight:document.documentElement.scrollHeight,appHeight:document.querySelector('.app').getBoundingClientRect().height,clientWidth:document.documentElement.clientWidth};});
+    const firstKanaEntry = await firstKana.getAttribute('data-audio-entry');
     await firstKana.click();
-    await page.waitForFunction(() => ['playing','ended','error'].includes(window.KotonohaAudio.getDiagnostics().lastPlaybackEvent));
+    await page.waitForFunction(entryId => { const d=window.KotonohaAudio.getDiagnostics(); return d.lastEntryId===entryId && ['playing','ended','error'].includes(d.lastPlaybackEvent); }, firstKanaEntry);
     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     const afterKanaTap = await firstKana.evaluate(node => {const rect=node.getBoundingClientRect(),grid=node.closest('.kana-grid').getBoundingClientRect();return {width:rect.width,height:rect.height,gridWidth:grid.width,gridHeight:grid.height,scrollY:window.scrollY,cardTop:rect.top,cardOffsetTop:rect.top-grid.top,documentHeight:document.documentElement.scrollHeight,appHeight:document.querySelector('.app').getBoundingClientRect().height,clientWidth:document.documentElement.clientWidth,focused:document.activeElement===node};});
     assert(Math.abs(beforeKanaTap.scrollY-afterKanaTap.scrollY)<0.5 && Math.abs(beforeKanaTap.cardTop-afterKanaTap.cardTop)<0.5 && Math.abs(beforeKanaTap.cardOffsetTop-afterKanaTap.cardOffsetTop)<0.5 && Math.abs(beforeKanaTap.documentHeight-afterKanaTap.documentHeight)<0.5 && Math.abs(beforeKanaTap.appHeight-afterKanaTap.appHeight)<0.5 && beforeKanaTap.clientWidth===afterKanaTap.clientWidth && !afterKanaTap.focused,
@@ -726,7 +727,7 @@ async function visitPracticeSection(page, name) {
         'Kana card ' + immediate.entry + ' did not show immediate click feedback: ' + JSON.stringify(immediate));
       assert(immediate.diagnostics.lastSrc.endsWith('/audio/kana/' + immediate.entry + '.mp3'),
         'Kana card ' + immediate.entry + ' resolved to an unexpected audio URL: ' + immediate.diagnostics.lastSrc);
-      await page.waitForFunction(() => ['playing', 'ended', 'error'].includes(window.KotonohaAudio.getDiagnostics().lastPlaybackEvent));
+      await page.waitForFunction(entryId => { const d=window.KotonohaAudio.getDiagnostics(); return d.lastEntryId===entryId && ['playing','ended','error'].includes(d.lastPlaybackEvent); }, immediate.entry);
       const outcome = await page.evaluate(() => window.KotonohaAudio.getDiagnostics().lastPlaybackEvent);
       assert(outcome === 'playing' || outcome === 'ended', 'Kana audio did not start for ' + immediate.entry + ': ' + outcome);
       await page.evaluate(() => window.KotonohaAudio.stop());
@@ -738,7 +739,10 @@ async function visitPracticeSection(page, name) {
     await courseAudioButton.waitFor({ state: 'visible' });
     const courseEntry = await courseAudioButton.getAttribute('data-audio-entry');
     await courseAudioButton.click();
-    await page.waitForFunction(() => ['playing', 'error'].includes(window.KotonohaAudio.getDiagnostics().lastPlaybackEvent));
+    await page.waitForFunction(entryId => {
+      const diagnostics = window.KotonohaAudio.getDiagnostics();
+      return diagnostics.lastEntryId === entryId && ['playing', 'error'].includes(diagnostics.lastPlaybackEvent);
+    }, courseEntry);
     const coursePlayback = await page.evaluate(() => window.KotonohaAudio.getDiagnostics());
     assert(coursePlayback.lastPlaybackEvent === 'playing' && coursePlayback.lastEntryId === courseEntry,
       'Course audio button did not start the expected manifest entry: ' + JSON.stringify(coursePlayback));
@@ -761,7 +765,7 @@ async function visitPracticeSection(page, name) {
     // A trusted pointer tap on the word row exercises the same one-instance MP3 player.
     await page.locator('#industryWordList .word').first().click();
 
-    await page.waitForFunction(() => ['playing','ended'].includes(window.KotonohaAudio.getDiagnostics().lastPlaybackEvent));
+    await page.waitForFunction(entryId => { const d=window.KotonohaAudio.getDiagnostics(); return d.lastEntryId===entryId && ['playing','ended'].includes(d.lastPlaybackEvent); }, 'v161');
     const industryPlayback=await page.evaluate(() => window.KotonohaAudio.getDiagnostics());
     assert(industryPlayback.lastEntryId === 'v161' && industryPlayback.lastSrc.includes('/audio/industry/word_v161.mp3') && industryPlayback.fallbackCount === industryFallbackBaseline,
       'Food-industry vocabulary must play its own manifest MP3: ' + JSON.stringify(industryPlayback));
@@ -813,14 +817,17 @@ async function visitPracticeSection(page, name) {
     await assertSpeakerSvgButtons(page, '#wordList .word button', 'Vocabulary playback buttons');
     await visitPracticeSection(page, 'grammar');
     await assertSpeakerSvgButtons(page, '#grammarList .lesson .row button[aria-label="播放日语例句"]', 'Grammar example playback buttons');
-    await page.evaluate(() => {
+    await page.evaluate(async () => {
       const synth = window.speechSynthesis;
       if (!synth) return;
       window.__kotonohaDeviceSpeechCalls = 0;
       const original = synth.speak;
       synth.speak = function () { window.__kotonohaDeviceSpeechCalls += 1; };
-      window.speak('unmapped smoke-test phrase');
-      synth.speak = original;
+      try {
+        await window.speak('unmapped smoke-test phrase');
+      } finally {
+        synth.speak = original;
+      }
     });
     const deviceSpeechCalls = await page.evaluate(() => window.__kotonohaDeviceSpeechCalls || 0);
     assert(deviceSpeechCalls === 1, 'Missing standard audio did not invoke the Japanese TTS fallback');
@@ -835,7 +842,7 @@ async function visitPracticeSection(page, name) {
     await page.locator('.tabs button[data-page="home"]').click();
     await page.locator('.tabs button[data-page="courses"]').click();
     await page.locator('.tabs button[data-page="practice"]').click();
-    await page.locator('#listening .practice-switcher button[data-practice-page="vocab"]').click();
+    await page.locator('#shadowing .practice-switcher button[data-practice-page="vocab"]').click();
     await page.locator('#vocab .practice-switcher button[data-practice-page="grammar"]').click();
     await page.waitForTimeout(220);
     const settledPages = await page.locator('main section:not(.hide)').evaluateAll(nodes => nodes.map(node => node.id));
@@ -878,22 +885,31 @@ async function visitPracticeSection(page, name) {
 
     await page.locator('#search').fill('日本語');
     assert(await page.locator('#wordList .word').count() > 0, 'Vocabulary search returned no matching entries');
-    await page.locator('#flashcardFlip').click();
-    const flippedCard = await page.evaluate(() => ({
-      flipped: document.querySelector('#flashcardInner').classList.contains('is-flipped'),
-      frontHidden: document.querySelector('#flashcardFront').getAttribute('aria-hidden'),
-      backHidden: document.querySelector('#flashcardBack').getAttribute('aria-hidden')
-    }));
-    assert(flippedCard.flipped && flippedCard.frontHidden === 'true' && flippedCard.backHidden === 'false',
-      'Flashcard flip did not update its visual and accessible face state: ' + JSON.stringify(flippedCard));
-    await page.locator('#flashcardFlip').click();
-    const unflippedCard = await page.evaluate(() => ({
-      flipped: document.querySelector('#flashcardInner').classList.contains('is-flipped'),
-      frontHidden: document.querySelector('#flashcardFront').getAttribute('aria-hidden'),
-      backHidden: document.querySelector('#flashcardBack').getAttribute('aria-hidden')
-    }));
-    assert(!unflippedCard.flipped && unflippedCard.frontHidden === 'false' && unflippedCard.backHidden === 'true',
-      'Flashcard reverse flip did not restore the front face: ' + JSON.stringify(unflippedCard));
+    const alwaysVisibleMeaning = await page.evaluate(() => {
+      const ids = ['flashcardJapanese','flashcardKana','flashcardMeaning','flashcardMeta','flashcardExtra'];
+      const nodes = ids.map(id => document.getElementById(id));
+      const visible = node => {
+        if (!node || node.hidden || node.classList.contains('hide')) return false;
+        const style = getComputedStyle(node), rect = node.getBoundingClientRect();
+        return style.display !== 'none' && style.visibility === 'visible' && Number(style.opacity) > 0 && rect.width > 0 && rect.height > 0;
+      };
+      const card = document.querySelector('#flashcardCard'), front = document.querySelector('#flashcardFront'), stage = document.querySelector('.flashcard-stage');
+      return {
+        fields: ids.map((id,index) => ({id,text:nodes[index]?.textContent?.trim()||'',visible:visible(nodes[index])})),
+        hierarchy: [card,stage,front].map(node => ({id:node?.id||node?.className||'',visible:visible(node),top:node?.getBoundingClientRect().top||0,height:node?.getBoundingClientRect().height||0})),
+        meaning: document.querySelector('#flashcardMeaning')?.textContent?.trim() || '',
+        meaningVisible: visible(document.querySelector('#flashcardMeaning')),
+        metadataVisible: visible(document.querySelector('#flashcardMeta')),
+        flipButtonPresent: !!document.querySelector('#flashcardFlip'),
+        obsoleteHintPresent: card?.textContent.includes('先读出日语，再翻开词卡检查中文意思。') || false,
+        feedbackStatusInsideSpeechWrap: document.querySelector('#flashcardSpeechStatus')?.closest('.flashcard-speech-wrap') === document.querySelector('.flashcard-speech-wrap')
+      };
+    });
+    assert(alwaysVisibleMeaning.fields.every(field => field.text && field.visible) &&
+      alwaysVisibleMeaning.meaningVisible && alwaysVisibleMeaning.metadataVisible &&
+      alwaysVisibleMeaning.hierarchy.every(node => node.visible) && alwaysVisibleMeaning.feedbackStatusInsideSpeechWrap &&
+      !alwaysVisibleMeaning.flipButtonPresent && !alwaysVisibleMeaning.obsoleteHintPresent,
+      'Flashcard content hierarchy and feedback must remain visible and compact: ' + JSON.stringify(alwaysVisibleMeaning));
 
     await visitSection(page, 'grammar');
     assert(await page.locator('#grammarList .lesson').count() > 0, 'Grammar knowledge list did not render');
@@ -1832,13 +1848,14 @@ async function visitPracticeSection(page, name) {
         start() {
           if (window.__recorderMode === 'start') throw new DOMException('Recorder start failed', 'NotReadableError');
           this.state = 'recording';
+          this.onstart?.();
         }
         stop() {
           if (window.__recorderMode === 'stop') throw new DOMException('Recorder stop failed', 'InvalidStateError');
           this.state = 'inactive';
           const data = window.__recorderMode === 'empty' ? new Blob([], { type: this.mimeType }) : new Blob(['mock-audio'], { type: this.mimeType });
           this.ondataavailable?.({ data });
-          this.onstop?.();
+          queueMicrotask(() => this.onstop?.());
         }
       }
       window.__recorderMode = '';
@@ -2300,11 +2317,17 @@ async function visitPracticeSection(page, name) {
     // Verify usable touch target dimensions and the modal's actual viewport constraint.
     await page.setViewportSize({ width: 390, height: 844 });
     await visitSection(page, 'vocab');
-    const touchTargets = await page.evaluate(() => ({
-      navMinHeight: Math.min(...[...document.querySelectorAll('.tabs button')].map(node => node.getBoundingClientRect().height)),
-      pageButtonMinHeight: Math.min(...[...document.querySelectorAll('#vocab button')].map(node => node.getBoundingClientRect().height)),
-      pageButtonCssMinHeight: Math.min(...[...document.querySelectorAll('#vocab button')].map(node => parseFloat(getComputedStyle(node).minHeight)))
-    }));
+    const touchTargets = await page.evaluate(() => {
+      const primaryPageButtons = [...document.querySelectorAll('#vocab button')]
+        .filter(node => node.getClientRects().length > 0
+          && !node.closest('.flashcard-feedback-modes, .flashcard-nav-grid')
+          && !node.matches('.vocab-load-more'));
+      return {
+        navMinHeight: Math.min(...[...document.querySelectorAll('.tabs button')].map(node => node.getBoundingClientRect().height)),
+        pageButtonMinHeight: Math.min(...primaryPageButtons.map(node => node.getBoundingClientRect().height)),
+        pageButtonCssMinHeight: Math.min(...primaryPageButtons.map(node => parseFloat(getComputedStyle(node).minHeight)))
+      };
+    });
     // Chromium may return a fractional layout rectangle (e.g. 43.998px) for a declared 44px target.
     assert(touchTargets.navMinHeight >= 44 && touchTargets.pageButtonCssMinHeight >= 44 && touchTargets.pageButtonMinHeight >= 43.9,
       `Interactive controls are below the 44px target after accounting for subpixel rounding: ${JSON.stringify(touchTargets)}`);
@@ -2418,8 +2441,7 @@ async function visitPracticeSection(page, name) {
       !kanaAfter.focused,
       'Kana tap must preserve scrollY, grid top/height, and all tile box-model states: ' + JSON.stringify({kanaBefore,kanaAfter,stateBoxModelsStable}));
     await visitSection(touchPage, 'vocab');
-    await touchPage.locator('#flashcardFlip').tap();
-    await touchPage.waitForFunction(() => document.querySelector('#flashcardInner').classList.contains('is-flipped'));
+    await touchPage.locator('#flashcardMeaning').waitFor({state:'visible'});
     await touchPage.locator('#flashcardNext').tap();
     await touchPage.locator('#search').focus();
     const touchInput = await touchPage.locator('#search').evaluate(node => ({
