@@ -738,7 +738,10 @@ async function visitPracticeSection(page, name) {
     await courseAudioButton.waitFor({ state: 'visible' });
     const courseEntry = await courseAudioButton.getAttribute('data-audio-entry');
     await courseAudioButton.click();
-    await page.waitForFunction(() => ['playing', 'error'].includes(window.KotonohaAudio.getDiagnostics().lastPlaybackEvent));
+    await page.waitForFunction(entryId => {
+      const diagnostics = window.KotonohaAudio.getDiagnostics();
+      return diagnostics.lastEntryId === entryId && ['playing', 'error'].includes(diagnostics.lastPlaybackEvent);
+    }, courseEntry);
     const coursePlayback = await page.evaluate(() => window.KotonohaAudio.getDiagnostics());
     assert(coursePlayback.lastPlaybackEvent === 'playing' && coursePlayback.lastEntryId === courseEntry,
       'Course audio button did not start the expected manifest entry: ' + JSON.stringify(coursePlayback));
