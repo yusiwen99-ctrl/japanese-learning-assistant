@@ -1210,29 +1210,55 @@ function getFilteredFlashcardWords(){return getFilteredVocabulary();}
 function syncFlashcardDeck(){const list=getFilteredFlashcardWords(),key=list.map(w=>w.id).join('|');if(key!==flashcardFilterKey){cancelFlashcardSpeechCheck(true);flashcardDeck=list;flashcardFilterKey=key;flashcardIndex=0;}}
 function renderFlashcard(){
  const root=$('flashcardCard');if(!root)return;
- syncFlashcardSpeechAvailability();
- syncFlashcardDeck();
+ const reveal=node=>{
+  if(!node)return;
+  node.hidden=false;
+  node.classList.remove('hide');
+  node.setAttribute('aria-hidden','false');
+ };
+ const stage=root.querySelector('.flashcard-stage'),inner=$('flashcardInner'),front=$('flashcardFront');
+ [stage,inner,front,$('flashcardJapanese'),$('flashcardKana'),$('flashcardMeaning'),$('flashcardMeta'),$('flashcardExtra')].forEach(reveal);
+ try{syncFlashcardSpeechAvailability();}catch(error){}
+ try{syncFlashcardDeck();}catch(error){}
+ const write=(id,value)=>{
+  const node=$(id);if(!node)return;
+  reveal(node);
+  node.textContent=String(value??'');
+ };
  const w=flashcardDeck[flashcardIndex],empty=!w;
- if(empty)delete root.dataset.wordId;else root.dataset.wordId=w.id;
  if(empty){
-  $('flashcardProgress').textContent='没有匹配词汇';
-  $('flashcardIllustration').innerHTML='';
-  $('flashcardJapanese').textContent='请调整搜索或分类';
-  ['flashcardKnown','flashcardAudio','flashcardPrevious','flashcardNext','flashcardShuffle','flashcardSpeech'].forEach(id=>{if($(id))$(id).disabled=true;});
-  if($('flashcardSpeechStatus'))$('flashcardSpeechStatus').textContent='';
+  delete root.dataset.wordId;
+  write('flashcardProgress','没有匹配词汇');
+  write('flashcardJapanese','请调整搜索或分类');
+  ['flashcardKana','flashcardMeaning','flashcardMeta','flashcardExtra'].forEach(id=>write(id,''));
+  const illustration=$('flashcardIllustration');if(illustration)illustration.replaceChildren();
+  ['flashcardKnown','flashcardAudio','flashcardPrevious','flashcardNext','flashcardShuffle','flashcardSpeech'].forEach(id=>{const node=$(id);if(node)node.disabled=true;});
+  write('flashcardSpeechStatus','');
+  const bubble=$('flashcardEncouragementBubble');if(bubble)bubble.hidden=true;
   return;
  }
- $('flashcardProgress').textContent=(flashcardIndex+1)+' / '+flashcardDeck.length;
- $('flashcardJapanese').innerHTML=escapeAudioHtml(w.jp)+pitchBadgeHtml(w);
- $('flashcardKana').textContent=w.kana;
- $('flashcardMeaning').textContent=w.zh;
- $('flashcardMeta').textContent=(w.pos||'词性待核验')+' · '+vocabCategoryLabel(w.category)+' · '+w.lesson;
- const extra=(w.pos==='动词'||w.pos==='verb')?'动词分类：'+(w.verbType||w.verbClass||'待核验')+' · 辞书形：'+(w.dictionary||w.jp):(w.pos==='い形容词'||w.pos==='な形容词')?'形容词分类：'+w.pos:'主题：'+vocabCategoryLabel(w.category)+'。记住读音、词义和使用场景。';
- $('flashcardExtra').textContent=extra;
- ['flashcardAudio','flashcardPrevious','flashcardNext','flashcardShuffle'].forEach(id=>$(id).disabled=false);
- const known=state.known.includes(w.id);
- $('flashcardKnown').disabled=false;
- $('flashcardKnown').textContent=known?'取消已掌握':'已掌握';
+ root.dataset.wordId=w.id;
+ write('flashcardProgress',(flashcardIndex+1)+' / '+flashcardDeck.length);
+ const japanese=$('flashcardJapanese');
+ if(japanese){
+  try{japanese.innerHTML=escapeAudioHtml(w.jp)+pitchBadgeHtml(w);}
+  catch(error){japanese.textContent=String(w.jp??'');}
+ }
+ write('flashcardKana',w.kana);
+ write('flashcardMeaning',w.zh);
+ let meta='';
+ try{meta=(w.pos||'词性待核验')+' · '+vocabCategoryLabel(w.category)+' · '+(w.lesson??'');}
+ catch(error){meta=[w.pos,w.category,w.lesson].filter(Boolean).join(' · ');}
+ write('flashcardMeta',meta);
+ let extra='';
+ try{
+  extra=(w.pos==='动词'||w.pos==='verb')?'动词分类：'+(w.verbType||w.verbClass||'待核验')+' · 辞书形：'+(w.dictionary||w.jp):(w.pos==='い形容词'||w.pos==='な形容词')?'形容词分类：'+w.pos:'主题：'+vocabCategoryLabel(w.category)+'。记住读音、词义和使用场景。';
+ }catch(error){extra='主题：'+String(w.category??'')+'。';}
+ write('flashcardExtra',extra);
+ ['flashcardAudio','flashcardPrevious','flashcardNext','flashcardShuffle','flashcardKnown'].forEach(id=>{const node=$(id);if(node)node.disabled=false;});
+ const known=Array.isArray(state.known)&&state.known.includes(w.id);
+ const knownButton=$('flashcardKnown');
+ if(knownButton)knownButton.textContent=known?'取消已掌握':'已掌握';
 }
 function nextFlashcard(){if(!flashcardDeck.length)return;cancelFlashcardSpeechCheck(true);if(!flashcardDeck.length)return;flashcardIndex=(flashcardIndex+1)%flashcardDeck.length;renderFlashcard();}
 function previousFlashcard(){if(!flashcardDeck.length)return;cancelFlashcardSpeechCheck(true);flashcardIndex=(flashcardIndex-1+flashcardDeck.length)%flashcardDeck.length;renderFlashcard();}
