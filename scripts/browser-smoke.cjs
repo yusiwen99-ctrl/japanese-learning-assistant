@@ -1848,6 +1848,7 @@ async function visitPracticeSection(page, name) {
         start() {
           if (window.__recorderMode === 'start') throw new DOMException('Recorder start failed', 'NotReadableError');
           this.state = 'recording';
+          this.onstart?.();
         }
         stop() {
           if (window.__recorderMode === 'stop') throw new DOMException('Recorder stop failed', 'InvalidStateError');
