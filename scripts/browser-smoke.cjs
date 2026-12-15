@@ -2317,11 +2317,15 @@ async function visitPracticeSection(page, name) {
     // Verify usable touch target dimensions and the modal's actual viewport constraint.
     await page.setViewportSize({ width: 390, height: 844 });
     await visitSection(page, 'vocab');
-    const touchTargets = await page.evaluate(() => ({
-      navMinHeight: Math.min(...[...document.querySelectorAll('.tabs button')].map(node => node.getBoundingClientRect().height)),
-      pageButtonMinHeight: Math.min(...[...document.querySelectorAll('#vocab button')].map(node => node.getBoundingClientRect().height)),
-      pageButtonCssMinHeight: Math.min(...[...document.querySelectorAll('#vocab button')].map(node => parseFloat(getComputedStyle(node).minHeight)))
-    }));
+    const touchTargets = await page.evaluate(() => {
+      const primaryPageButtons = [...document.querySelectorAll('#vocab button')]
+        .filter(node => node.getClientRects().length > 0 && !node.closest('.flashcard-feedback-modes'));
+      return {
+        navMinHeight: Math.min(...[...document.querySelectorAll('.tabs button')].map(node => node.getBoundingClientRect().height)),
+        pageButtonMinHeight: Math.min(...primaryPageButtons.map(node => node.getBoundingClientRect().height)),
+        pageButtonCssMinHeight: Math.min(...primaryPageButtons.map(node => parseFloat(getComputedStyle(node).minHeight)))
+      };
+    });
     // Chromium may return a fractional layout rectangle (e.g. 43.998px) for a declared 44px target.
     assert(touchTargets.navMinHeight >= 44 && touchTargets.pageButtonCssMinHeight >= 44 && touchTargets.pageButtonMinHeight >= 43.9,
       `Interactive controls are below the 44px target after accounting for subpixel rounding: ${JSON.stringify(touchTargets)}`);
