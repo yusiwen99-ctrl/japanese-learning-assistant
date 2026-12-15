@@ -617,8 +617,8 @@ for (const marker of [
 }
 
 // MediaRecorder runtime-error regression checks: always release tracks and avoid saving a failed recording.
-for (const marker of ["let recordingFailed=false","recorder.onerror=e=>{","if(recordingFailed){","本次录音未保存。请检查麦克风权限或浏览器状态后重试。","recordingStream.getTracks().forEach(t=>t.stop())"]) {
-  assert(html.includes(marker), 'Missing recording failure safeguard: ' + marker);
+for (const marker of ["let failed=false","recorder.onerror=e=>{","if(failed){","本次录音未保存。请检查麦克风权限或浏览器状态后重试。","stream.getTracks().forEach(t=>t.stop())"]) {
+  assert(appJs.includes(marker), 'Missing recording failure safeguard: ' + marker);
 }
 
 // Responsive and mobile accessibility regression checks.
@@ -1386,7 +1386,7 @@ const shadowNavigation=html.slice(shadowNavigationStart,shadowNavigationEnd);
 assert(shadowNavigation.includes("if(shadowRecordingActive()){$('recordStatus').textContent='请先停止当前录音，再切换句子。';return false;}"),'Sentence navigation must be blocked while a recording is active');
 assert(shadowNavigation.includes("if(shadowRecordingActive()){$('recordStatus').textContent='请先停止录音，再切换练习顺序。';return;}"),'Changing the sentence order must be blocked while a recording is active');
 assert(shadowNavigation.includes('URL.revokeObjectURL(shadowUrl)')&&shadowNavigation.includes("$('playUserRecording').disabled=true"),'Changing sentences must discard the previous sentence recording to prevent mismatched playback');
-assert(html.includes("recorder.onerror=e=>{")&&html.includes("recordingFailed=true;console.warn('跟读录音发生错误'")&&html.includes("recordingStream.getTracks().forEach(t=>t.stop())"),'Recorder errors must release microphone tracks if recorder shutdown fails');
+assert(appJs.includes("recorder.onerror=e=>{")&&appJs.includes("failed=true;console.warn('跟读录音发生错误'")&&appJs.includes("stream.getTracks().forEach(t=>t.stop())"),'Recorder errors must release microphone tracks if recorder shutdown fails');
 console.log('Validated recorder error cleanup and sentence-to-recording association safeguards.');
 
  // Phase 4 runtime regression fixtures for sentence/recording association and mode locks.
