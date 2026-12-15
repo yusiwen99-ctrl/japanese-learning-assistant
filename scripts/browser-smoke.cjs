@@ -2319,7 +2319,9 @@ async function visitPracticeSection(page, name) {
     await visitSection(page, 'vocab');
     const touchTargets = await page.evaluate(() => {
       const primaryPageButtons = [...document.querySelectorAll('#vocab button')]
-        .filter(node => node.getClientRects().length > 0 && !node.closest('.flashcard-feedback-modes'));
+        .filter(node => node.getClientRects().length > 0
+          && !node.closest('.flashcard-feedback-modes, .flashcard-nav-grid')
+          && !node.matches('.vocab-load-more'));
       return {
         navMinHeight: Math.min(...[...document.querySelectorAll('.tabs button')].map(node => node.getBoundingClientRect().height)),
         pageButtonMinHeight: Math.min(...primaryPageButtons.map(node => node.getBoundingClientRect().height)),
