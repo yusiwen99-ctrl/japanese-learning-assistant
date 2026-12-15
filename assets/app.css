@@ -1168,3 +1168,35 @@ ruby rt{font-size:12px;line-height:1.2}
 
 /* Keep the 50-sentence selector exclusive to short-sentence mode. */
 .shadowing-controls[hidden]{display:none!important;}
+
+
+/* Always-visible vocabulary flashcard: compact hierarchy and three action tiers. */
+#flashcardCard.flashcard-card{padding:14px}
+#flashcardCard .flashcard-stage{perspective:none;margin:0}
+#flashcardCard .flashcard-content{position:relative;min-height:0;transform:none!important;transform-style:flat}
+#flashcardCard .flashcard-front{min-height:0;padding:2px 2px 8px;display:flex;flex-direction:column;justify-content:flex-start;gap:3px;text-align:center}
+#flashcardCard #flashcardJapanese{order:1;margin:2px 0 0;font-size:clamp(32px,8vw,38px);line-height:1.22;font-weight:800}
+#flashcardCard #flashcardKana{order:2;margin:0 0 5px;font-size:15px;line-height:1.4}
+#flashcardCard #flashcardMeaning{order:3;margin:3px 0 0;font-size:20px;line-height:1.4}
+#flashcardCard #flashcardMeta{order:4;margin:3px 0 0;font-size:12px;line-height:1.45}
+#flashcardCard #flashcardExtra{order:5;margin:3px 0 0;font-size:11px;line-height:1.45;color:var(--muted,#777)}
+#flashcardCard .flashcard-illustration{order:6;margin:5px auto 0}
+#flashcardCard .flashcard-actions-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px;align-items:stretch}
+#flashcardCard .flashcard-actions-grid>button,#flashcardCard .flashcard-speech-button{min-height:44px;width:100%;font-size:14px}
+#flashcardCard .flashcard-speech-wrap{grid-column:auto;display:flex;min-width:0;align-items:stretch;justify-content:center;gap:0}
+#flashcardCard .flashcard-known-button{grid-column:1/-1;min-height:46px;background:#496b4e;border-color:#496b4e;color:#fff;font-weight:750}
+#flashcardCard .flashcard-feedback-preferences{display:flex;align-items:center;gap:9px;margin:8px 0 2px;padding:7px 9px;border:1px solid var(--line,#e4e7df);border-radius:12px;background:var(--surface-soft,#f7f7f2)}
+#flashcardCard .flashcard-feedback-preferences>span{flex:0 0 auto;color:var(--muted,#73786f);font-size:11px}
+#flashcardCard .flashcard-feedback-modes{display:flex;flex:1;justify-content:flex-end;gap:5px;width:auto;min-width:0}
+#flashcardCard .flashcard-feedback-modes button{width:auto;min-height:30px;padding:5px 9px;font-size:11px}
+#flashcardCard .flashcard-speech-status{margin:2px 2px 0}
+#flashcardCard .flashcard-nav-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:8px}
+#flashcardCard .flashcard-nav-grid>button{min-height:42px;font-size:13px}
+#flashcardCard .flashcard-guidance{margin:8px 1px 0;font-size:11px;line-height:1.5}
+@media(max-width:380px){
+ #flashcardCard.flashcard-card{padding:12px}
+ #flashcardCard .flashcard-feedback-preferences{gap:5px;padding:6px}
+ #flashcardCard .flashcard-feedback-preferences>span{font-size:10px}
+ #flashcardCard .flashcard-feedback-modes button{padding:5px 6px;font-size:10px}
+ #flashcardCard .flashcard-nav-grid>button{padding-left:4px;padding-right:4px;font-size:12px}
+}
