@@ -483,11 +483,12 @@ for (const match of grammarIds) {
 assert(html.includes('id="grammarSearch"') && html.includes('id="grammarList"'), 'Grammar search interface is incomplete');
 assert(html.includes('function renderGrammar('), 'Grammar renderer is missing');
 
-for (const id of ['flashcardCard', 'flashcardFront', 'flashcardBack', 'flashcardProgress', 'flashcardJapanese', 'flashcardKana', 'flashcardMeaning', 'flashcardMeta', 'flashcardExtra', 'flashcardFlip', 'flashcardKnown', 'flashcardAudio', 'flashcardPrevious', 'flashcardNext', 'flashcardShuffle']) {
+for (const id of ['flashcardCard', 'flashcardFront', 'flashcardProgress', 'flashcardJapanese', 'flashcardKana', 'flashcardMeaning', 'flashcardMeta', 'flashcardExtra', 'flashcardKnown', 'flashcardAudio', 'flashcardSpeech', 'flashcardSpeechStatus', 'flashcardPrevious', 'flashcardNext', 'flashcardShuffle']) {
   assert(html.includes('id="' + id + '"'), 'Missing interactive flashcard element ' + id);
 }
-for (const name of ['renderFlashcard', 'flipFlashcard', 'nextFlashcard', 'previousFlashcard', 'shuffleFlashcards', 'playFlashcardAudio', 'markFlashcardKnown']) {
-  assert(html.includes('function ' + name + '('), 'Missing interactive flashcard function ' + name);
+assert(!html.includes('id="flashcardBack"') && !html.includes('id="flashcardFlip"') && !appJs.includes('function flipFlashcard('), 'Legacy flashcard flip/back elements must stay removed');
+for (const name of ['renderFlashcard', 'nextFlashcard', 'previousFlashcard', 'shuffleFlashcards', 'playFlashcardAudio', 'markFlashcardKnown']) {
+  assert(appJs.includes('function ' + name + '('), 'Missing interactive flashcard function ' + name);
 }
 
 for (const name of ['ADJ_QUESTIONS', 'KARA_QUESTIONS']) {
