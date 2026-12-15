@@ -1855,7 +1855,7 @@ async function visitPracticeSection(page, name) {
           this.state = 'inactive';
           const data = window.__recorderMode === 'empty' ? new Blob([], { type: this.mimeType }) : new Blob(['mock-audio'], { type: this.mimeType });
           this.ondataavailable?.({ data });
-          this.onstop?.();
+          queueMicrotask(() => this.onstop?.());
         }
       }
       window.__recorderMode = '';
