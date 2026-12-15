@@ -878,22 +878,16 @@ async function visitPracticeSection(page, name) {
 
     await page.locator('#search').fill('日本語');
     assert(await page.locator('#wordList .word').count() > 0, 'Vocabulary search returned no matching entries');
-    await page.locator('#flashcardFlip').click();
-    const flippedCard = await page.evaluate(() => ({
-      flipped: document.querySelector('#flashcardInner').classList.contains('is-flipped'),
-      frontHidden: document.querySelector('#flashcardFront').getAttribute('aria-hidden'),
-      backHidden: document.querySelector('#flashcardBack').getAttribute('aria-hidden')
+    const alwaysVisibleMeaning = await page.evaluate(() => ({
+      meaning: document.querySelector('#flashcardMeaning')?.textContent?.trim() || '',
+      meaningVisible: !!document.querySelector('#flashcardMeaning') && getComputedStyle(document.querySelector('#flashcardMeaning')).display !== 'none' && document.querySelector('#flashcardMeaning').getBoundingClientRect().height > 0,
+      metadataVisible: !!document.querySelector('#flashcardMeta') && document.querySelector('#flashcardMeta').getBoundingClientRect().height > 0,
+      flipButtonPresent: !!document.querySelector('#flashcardFlip'),
+      obsoleteHintPresent: document.querySelector('#flashcardCard')?.textContent.includes('先读出日语，再翻开词卡检查中文意思。') || false
     }));
-    assert(flippedCard.flipped && flippedCard.frontHidden === 'true' && flippedCard.backHidden === 'false',
-      'Flashcard flip did not update its visual and accessible face state: ' + JSON.stringify(flippedCard));
-    await page.locator('#flashcardFlip').click();
-    const unflippedCard = await page.evaluate(() => ({
-      flipped: document.querySelector('#flashcardInner').classList.contains('is-flipped'),
-      frontHidden: document.querySelector('#flashcardFront').getAttribute('aria-hidden'),
-      backHidden: document.querySelector('#flashcardBack').getAttribute('aria-hidden')
-    }));
-    assert(!unflippedCard.flipped && unflippedCard.frontHidden === 'false' && unflippedCard.backHidden === 'true',
-      'Flashcard reverse flip did not restore the front face: ' + JSON.stringify(unflippedCard));
+    assert(alwaysVisibleMeaning.meaning && alwaysVisibleMeaning.meaningVisible && alwaysVisibleMeaning.metadataVisible &&
+      !alwaysVisibleMeaning.flipButtonPresent && !alwaysVisibleMeaning.obsoleteHintPresent,
+      'Flashcard meaning and metadata must be permanently visible without a reveal control or obsolete hint: ' + JSON.stringify(alwaysVisibleMeaning));
 
     await visitSection(page, 'grammar');
     assert(await page.locator('#grammarList .lesson').count() > 0, 'Grammar knowledge list did not render');
@@ -2418,8 +2412,7 @@ async function visitPracticeSection(page, name) {
       !kanaAfter.focused,
       'Kana tap must preserve scrollY, grid top/height, and all tile box-model states: ' + JSON.stringify({kanaBefore,kanaAfter,stateBoxModelsStable}));
     await visitSection(touchPage, 'vocab');
-    await touchPage.locator('#flashcardFlip').tap();
-    await touchPage.waitForFunction(() => document.querySelector('#flashcardInner').classList.contains('is-flipped'));
+    await touchPage.locator('#flashcardMeaning').waitFor({state:'visible'});
     await touchPage.locator('#flashcardNext').tap();
     await touchPage.locator('#search').focus();
     const touchInput = await touchPage.locator('#search').evaluate(node => ({
