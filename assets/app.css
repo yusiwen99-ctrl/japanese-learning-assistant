@@ -1236,3 +1236,73 @@ ruby rt{font-size:12px;line-height:1.2}
  position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
  align-items:stretch;margin-top:8px;
 }
+
+
+/* iPhone flashcard overlap fix: isolate the content stack from legacy face/flip layout rules. */
+#flashcardCard .flashcard-stage,
+#flashcardCard #flashcardInner{
+  display:block!important;
+  position:relative!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+  transform:none!important;
+  perspective:none!important;
+}
+#flashcardCard #flashcardFront.flashcard-front{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-auto-flow:row!important;
+  align-content:start!important;
+  justify-items:stretch!important;
+  gap:3px!important;
+  position:relative!important;
+  inset:auto!important;
+  float:none!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:4px 2px 8px!important;
+  overflow:visible!important;
+  transform:none!important;
+}
+#flashcardCard #flashcardFront > #flashcardJapanese,
+#flashcardCard #flashcardFront > #flashcardKana,
+#flashcardCard #flashcardFront > #flashcardMeaning,
+#flashcardCard #flashcardFront > #flashcardMeta,
+#flashcardCard #flashcardFront > #flashcardExtra,
+#flashcardCard #flashcardFront > #flashcardIllustration{
+  position:static!important;
+  inset:auto!important;
+  float:none!important;
+  clear:both!important;
+  grid-column:1!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  margin-left:0!important;
+  margin-right:0!important;
+  transform:none!important;
+  align-self:stretch!important;
+  justify-self:stretch!important;
+  box-sizing:border-box!important;
+}
+#flashcardCard #flashcardJapanese{grid-row:1!important}
+#flashcardCard #flashcardKana{grid-row:2!important}
+#flashcardCard #flashcardMeaning{grid-row:3!important}
+#flashcardCard #flashcardMeta{grid-row:4!important}
+#flashcardCard #flashcardExtra{grid-row:5!important}
+#flashcardCard #flashcardIllustration{grid-row:6!important}
+#flashcardCard .flashcard-actions-grid,
+#flashcardCard .flashcard-feedback-preferences,
+#flashcardCard .flashcard-nav-grid{
+  position:relative!important;
+  clear:both!important;
+  float:none!important;
+  transform:none!important;
+  box-sizing:border-box!important;
+}
