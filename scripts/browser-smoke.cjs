@@ -80,9 +80,9 @@ async function assertSpeakerSvgButtons(page, selector, description) {
 async function visitPracticeSection(page, name) {
   await page.waitForFunction(() => typeof window.go === 'function');
   await page.locator('.tabs button[data-page="practice"]').click();
-  await page.locator('#listening').waitFor({ state: 'visible' });
+  await page.locator('#shadowing').waitFor({ state: 'visible' });
   await page.waitForTimeout(180);
-  await page.locator(`#listening .practice-switcher button[data-practice-page="${name}"]`).click();
+  await page.locator(`#shadowing .practice-switcher button[data-practice-page="${name}"]`).click();
   await page.locator(`#${name}`).waitFor({ state: 'visible' });
   await page.waitForTimeout(260);
 }
@@ -835,7 +835,7 @@ async function visitPracticeSection(page, name) {
     await page.locator('.tabs button[data-page="home"]').click();
     await page.locator('.tabs button[data-page="courses"]').click();
     await page.locator('.tabs button[data-page="practice"]').click();
-    await page.locator('#listening .practice-switcher button[data-practice-page="vocab"]').click();
+    await page.locator('#shadowing .practice-switcher button[data-practice-page="vocab"]').click();
     await page.locator('#vocab .practice-switcher button[data-practice-page="grammar"]').click();
     await page.waitForTimeout(220);
     const settledPages = await page.locator('main section:not(.hide)').evaluateAll(nodes => nodes.map(node => node.id));

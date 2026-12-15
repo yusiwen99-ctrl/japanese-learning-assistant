@@ -25,7 +25,7 @@ function assert(ok,message){if(!ok)throw new Error(message);}
  await page.locator('#modal button', {hasText:'关闭'}).click();
  await page.locator('#modal').waitFor({state:'hidden'});
  await page.locator('.tabs button[data-page="practice"]').click();
- await page.locator('#listening .practice-switcher button[data-practice-page="grammar"]').click();
+ await page.locator('#shadowing .practice-switcher button[data-practice-page="grammar"]').click();
  await page.locator('#openGrammarDictionary').click();
  await page.locator('#grammarDictionaryPanel').waitFor({state:'visible'});
  await page.locator('.grammar-dictionary-tab').nth(0).waitFor();

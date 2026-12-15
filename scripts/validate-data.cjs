@@ -1262,7 +1262,14 @@ assert(html.includes("speakToken++;if('speechSynthesis'in window)Promise.resolve
 assert(html.includes('if(!shadowBlob.size){shadowBlob=null;') && html.includes('没有采集到有效音频'), 'Empty microphone recordings must not be exposed as playable recordings');
 assert(appJs.includes('let acquiredStream=null,createdRecorder=null,started=false;') && appJs.includes('if(createdRecorder&&shadowRecorder===createdRecorder)shadowRecorder=null;'), 'Recorder startup failures must clear stale recorder references');
 assert(html.includes('try{if(recorder.state!==\'inactive\')recorder.stop();}') && html.includes('if(stream)stream.getTracks().forEach(t=>t.stop())') && html.includes('麦克风已释放'), 'Deferred recorder stop exceptions must release microphone tracks and restore controls');
-assert(html.includes("$('recordStart').disabled=true;$('recordStop').disabled=true;$('recordStatus').textContent='正在申请麦克风…';shadowStopPending=false;"), 'The record-start control must update immediately to prevent overlapping permission requests');
+const startShadowRecordingStart=appJs.indexOf('async function startShadowRecording(){');
+const startShadowRecordingEnd=appJs.indexOf('\nfunction stopShadowRecording',startShadowRecordingStart);
+const startShadowRecordingSource=appJs.slice(startShadowRecordingStart,startShadowRecordingEnd);
+const startupLockPosition=startShadowRecordingSource.indexOf("shadowInteractionState='recording-starting';");
+const startupSyncPosition=startShadowRecordingSource.indexOf('syncShadowInteractionButtons();',startupLockPosition);
+const startupWatchdogPosition=startShadowRecordingSource.indexOf("armShadowInteractionWatchdog(interactionToken,'record');",startupSyncPosition);
+const microphoneRequestPosition=startShadowRecordingSource.indexOf('navigator.mediaDevices.getUserMedia({audio:true})');
+assert(startShadowRecordingStart>=0&&startShadowRecordingEnd>startShadowRecordingStart&&startupLockPosition>=0&&startupSyncPosition>startupLockPosition&&startupWatchdogPosition>startupSyncPosition&&microphoneRequestPosition>startupWatchdogPosition&&appJs.includes("if(start)start.disabled=shadowInteractionState==='recording'||shadowInteractionState==='recording-starting';"), 'The record-start control must lock immediately, disable duplicate requests, and arm its watchdog before requesting microphone access');
 assert(html.includes('let backupImportInProgress=false;'), 'Backup import must prevent overlapping FileReader operations');
 assert(html.includes('if(backupImportInProgress)return;'), 'Repeated import clicks must be ignored while a file is being read');
 assert(html.includes('importButton.disabled=true;') && html.includes('importButton.disabled=false;'), 'Import button must be disabled during asynchronous file reading and restored afterwards');

@@ -135,4 +135,5 @@ jobs:
         if: always()
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PREVIEW_CHECK_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: node scripts/verify-cloudflare-preview.cjs
