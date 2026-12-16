@@ -16,42 +16,7 @@ function expected(r){
  return {dimension,distance,usage};
 }
 function current(){return findRecord(selectedId);}
-let sentenceRequestId=0,sentencePlaybackToken=null;
-function stopSentenceSpeech(){
- sentenceRequestId++;
- const token=sentencePlaybackToken;
- sentencePlaybackToken=null;
- const audio=window.KotonohaAudio;
- if(Number.isInteger(token)&&audio&&typeof audio.stopIfCurrent==='function'){
-  try{audio.stopIfCurrent(token);}catch(error){}
- }
-}
-function speakSentence(text,button){
- const phrase=String(text||'').trim();
- if(!phrase||!button)return;
- stopSentenceSpeech();
- const requestId=sentenceRequestId;
- delete button.dataset.kotonohaPlayToken;
- let result=false;
- try{
-  const workbench=window.KotonohaVerbWorkbench;
-  const audio=window.KotonohaAudio;
-  if(workbench&&typeof workbench.say==='function')result=workbench.say(phrase,button,true);
-  else if(audio&&typeof audio.playText==='function')result=audio.playText(phrase,null,button);
-  else if(typeof window.speak==='function')result=window.speak(phrase,button);
- }catch(error){result=false;}
- Promise.resolve(result).then(started=>{
-  const token=Number(button.dataset.kotonohaPlayToken);
-  const hasToken=Number.isInteger(token)&&token>0;
-  if(requestId!==sentenceRequestId){
-   if(hasToken&&window.KotonohaAudio&&typeof window.KotonohaAudio.stopIfCurrent==='function')window.KotonohaAudio.stopIfCurrent(token);
-   return;
-  }
-  if(hasToken)sentencePlaybackToken=token;
-  else if(started===false)button.setAttribute('aria-label','日语音频未能启动，请重试');
- }).catch(()=>{});
-}
-function reset(){stopSentenceSpeech();step=0;answers={};feedback='';quizAnswers={};}
+function reset(){step=0;answers={};feedback='';quizAnswers={};}
 function setRecord(id){const record=findRecord(id);moduleIndex=record.module;selectedId=record.item.id;reset();render();}
 function optionsFor(r){
  const e=expected(r);
@@ -92,7 +57,7 @@ function renderPreview(preview,item,module,completed){
   const mistake=trap&&trap.mistake?trap.mistake:'（暂无误用示例）',fix=trap&&trap.fix?trap.fix:'（暂无正确表达）',note=trap&&trap.note?trap.note:'';
   return '<article class="dw-preview-trap-item"><small>易错提醒 '+(i+1)+'</small><p class="dw-preview-mistake"><b>常见误用：</b>'+esc(mistake)+'</p><p class="dw-preview-fix"><b>正确表达：</b>'+esc(fix)+'</p>'+(note?'<p class="dw-preview-note">'+esc(note)+'</p>':'')+'</article>';
  }).join(''):'<p class="dw-preview-note">当前模块暂无额外误用示例。</p>';
- preview.innerHTML='<div class="dw-preview-card"><div class="dw-preview-tag">✓ 三步全部正确 · 句子拼装完成</div><section class="dw-lego-area"><b class="dw-lego-title">🧱 乐高拼装台</b><div class="dw-lego-track">'+sentenceBlocks(item)+'</div></section><div class="dw-preview-jp-row"><div class="dw-preview-jp">'+esc(item.exampleJp||'例句暂缺')+'</div><button type="button" class="dw-speak-button" data-dw-speak data-audio-text="'+esc(item.exampleJp||'')+'" aria-label="播放日文例句语音" title="播放日文例句语音"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4z"/><path d="M16 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"/></svg><span>播放</span></button></div><div class="dw-preview-kana"><b>假名：</b>'+esc(item.exampleKana||'假名暂缺')+'</div><div class="dw-preview-zh"><b>中文：</b>'+esc(item.exampleZh||'翻译暂缺')+'</div><div class="dw-preview-rule"><b>使用规则：</b>'+esc(item.rule||'规则暂缺')+'</div><section class="dw-preview-trap"><b>常见误用及正确表达</b>'+trapHtml+'</section></div>';
+ preview.innerHTML='<div class="dw-preview-card"><div class="dw-preview-tag">✓ 三步全部正确 · 句子拼装完成</div><section class="dw-lego-area"><b class="dw-lego-title">🧱 乐高拼装台</b><div class="dw-lego-track">'+sentenceBlocks(item)+'</div></section><div class="dw-preview-jp-row"><div class="dw-preview-jp">'+esc(item.exampleJp||'例句暂缺')+'</div></div><div class="dw-preview-kana"><b>假名：</b>'+esc(item.exampleKana||'假名暂缺')+'</div><div class="dw-preview-zh"><b>中文：</b>'+esc(item.exampleZh||'翻译暂缺')+'</div><div class="dw-preview-rule"><b>使用规则：</b>'+esc(item.rule||'规则暂缺')+'</div><section class="dw-preview-trap"><b>常见误用及正确表达</b>'+trapHtml+'</section></div>';
 }
 function render(){
  const module=data.modules[moduleIndex],r=current(),item=r.item,e=expected(r),opts=optionsFor(r);
@@ -128,7 +93,7 @@ function answerStep(key,value){
  if(step>=3){const preview=$('dw-preview');if(preview)preview.scrollIntoView({behavior:'smooth',block:'nearest'});}
 }
 function open(){
- if(active)return;stopSentenceSpeech();
+ if(active)return;
  const visible=[...document.querySelectorAll('main > section')].find(x=>!x.classList.contains('hide')&&!x.id.startsWith('vw-')&&!x.id.startsWith('dw-'));
  sourcePage=visible?visible.id:'home';sourceScroll=window.scrollY;
  sourceExpandedLevels=['N5','N4','N3'].filter(level=>{const list=$(level==='N5'?'n5LessonList':level.toLowerCase()+'LessonList');return list&&!list.classList.contains('hide');});
@@ -142,7 +107,7 @@ function open(){
  window.scrollTo(0,0);
 }
 function back(){
- if(!active)return;stopSentenceSpeech();active=false;
+ if(!active)return;active=false;
  document.body.classList.remove('dw-workbench-active');
  document.querySelectorAll('.dw-suspended-layer').forEach(layer=>layer.classList.remove('dw-suspended-layer'));
  const tabs=document.querySelector('.tabs');if(tabs)tabs.classList.remove('dw-nav-hidden');
@@ -167,7 +132,6 @@ document.addEventListener('click',event=>{
  const choice=event.target.closest('[data-dw-step]');if(choice){answerStep(choice.dataset.dwStep,choice.dataset.dwValue);return;}
  const option=event.target.closest('[data-dw-answer]');if(option){const q=data.modules[moduleIndex].quizzes.find(x=>x.id===option.dataset.dwQid);if(!q||Object.prototype.hasOwnProperty.call(quizAnswers,q.id))return;quizAnswers[q.id]=Number(option.dataset.dwAnswer);render();return;}
  if(event.target.closest('#dw-random')){const pool=records.filter(r=>r.module===moduleIndex&&r.item.id!==selectedId);const next=pool[Math.floor(Math.random()*pool.length)]||records[Math.floor(Math.random()*records.length)];moduleIndex=next.module;setRecord(next.item.id);return;}
- if(event.target.closest('[data-dw-speak]')){speakSentence(current().item.exampleJp||'',event.target.closest('[data-dw-speak]'));return;}
  if(event.target.closest('#dw-reset')){reset();render();return;}
  if(event.target.closest('#dw-next')){const pool=records.filter(r=>r.module===moduleIndex);const index=pool.findIndex(r=>r.item.id===selectedId);const next=pool[(index+1)%pool.length];if(next)setRecord(next.item.id);return;}
 });
