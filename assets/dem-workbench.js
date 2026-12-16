@@ -77,12 +77,13 @@ function buttonChoices(key,opts,enabled){
  return '<div class="dw-step-options">'+opts.map(o=>'<button type="button" class="dw-choice '+(chosen===o[0]?(chosen===expected(current())[key]?'is-correct':'is-wrong'):'')+'" data-dw-step="'+key+'" data-dw-value="'+o[0]+'" '+(!enabled?'disabled':'')+'>'+esc(o[1])+(chosen===o[0]?(chosen===expected(current())[key]?' ✓':' ✕'):'')+'</button>').join('')+'</div>';
 }
 function sentenceBlocks(item){
- const sentence=String(item.exampleJp||'').trim(),target=String(item.term||'').split(/[＋+]/)[0],termMarker='\\uE000',predicateMarker='\\uE001';
+ const sentence=String(item.exampleJp||'').trim(),target=String(item.term||'').split(/[＋+]/)[0];
+ const termMarker=String.fromCharCode(0xE000),predicateMarker=String.fromCharCode(0xE001);
  let masked=sentence,predicate='';
  if(target&&masked.includes(target))masked=masked.replace(target,termMarker);
  const predicateMatch=masked.match(/(ですか|でした|でしょう|ません|ました|ますか|です|ます|ください|あります|います|だ)[。？！!?]?$/);
  if(predicateMatch){predicate=predicateMatch[0];masked=masked.slice(0,-predicate.length)+predicateMarker;}
- const splitPattern=/(\\uE000|\\uE001|から|まで|より|けれども|けれど|そして|しかし|は|が|を|に|で|へ|と|の|も|ね|よ|か)/;
+ const splitPattern=new RegExp('('+termMarker+'|'+predicateMarker+'|から|まで|より|けれども|けれど|そして|しかし|は|が|を|に|で|へ|と|の|も|ね|よ|か)');
  const particles=new Set(['から','まで','より','は','が','を','に','で','へ','と','の','も','ね','よ','か']);
  const pieces=masked.split(splitPattern).filter(Boolean);
  return pieces.map(part=>{
