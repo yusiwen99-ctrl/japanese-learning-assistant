@@ -158,3 +158,14 @@ body.dw-workbench-active{overflow-x:hidden;}
 #dw-workbench #dw-preview .dw-speak-button:active{transform:translateY(1px);box-shadow:0 1px 0 #d3dfd4;}
 #dw-workbench #dw-preview .dw-speech-status{min-height:18px;}
 @media(max-width:380px){#dw-workbench #dw-preview .dw-speak-button{min-width:76px;padding:0 10px;}#dw-workbench #dw-preview .dw-lego-piece{min-width:42px;padding-left:7px;padding-right:7px;}}
+
+
+/* v12: refined stud-and-socket feel, compact labels and wrap-safe LEGO connectors. */
+#dw-workbench #dw-preview .dw-lego-track{align-items:stretch;column-gap:12px;row-gap:10px;overflow:visible;}
+#dw-workbench #dw-preview .dw-lego-piece{min-width:0;max-width:100%;padding:14px 11px 8px;border:1px solid currentColor;border-radius:9px;box-shadow:0 4px 0 rgba(49,70,54,.22),inset 0 1px 0 rgba(255,255,255,.95);overflow:visible;white-space:normal;overflow-wrap:anywhere;word-break:normal;}
+#dw-workbench #dw-preview .dw-lego-stud{top:-7px;width:19px;height:8px;border:1px solid currentColor;border-bottom:0;border-radius:6px 6px 0 0;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(218,230,218,.9));box-shadow:inset 0 1px 1px rgba(255,255,255,.9),0 -1px 0 rgba(255,255,255,.5);opacity:1;}
+#dw-workbench #dw-preview .dw-lego-piece:not(:last-child)::after{content:"";position:absolute;right:-8px;top:50%;width:8px;height:13px;transform:translateY(-50%);border:1px solid currentColor;border-left:0;border-radius:0 5px 5px 0;background:inherit;box-shadow:2px 1px 0 rgba(49,70,54,.10);}
+#dw-workbench #dw-preview .dw-lego-piece small{font-size:9px;font-weight:800;letter-spacing:.01em;line-height:1.25;}
+#dw-workbench #dw-preview .dw-lego-piece b{font-size:16px;line-height:1.45;white-space:normal;overflow-wrap:anywhere;word-break:normal;}
+#dw-workbench #dw-preview .dw-lego-plus{display:none!important;}
+@media(max-width:380px){#dw-workbench #dw-preview .dw-lego-track{column-gap:10px;row-gap:10px;}#dw-workbench #dw-preview .dw-lego-piece{padding-left:8px;padding-right:8px;}}
