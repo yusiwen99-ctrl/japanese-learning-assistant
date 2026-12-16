@@ -16,7 +16,7 @@ function expected(r){
  return {dimension,distance,usage};
 }
 function current(){return findRecord(selectedId);}
-function reset(){step=0;answers={};feedback='按顺序判断三步。答错后可以重新选择，不会跳过当前步骤。';}
+function reset(){step=0;answers={};feedback='';}
 function setRecord(id){selectedId=id;reset();render();}
 function optionsFor(r){
  const e=expected(r);
@@ -33,7 +33,7 @@ function buttonChoices(key,opts,enabled){
 function render(){
  const module=data.modules[moduleIndex],r=current(),item=r.item,e=expected(r),opts=optionsFor(r);
  $('dw-module-tabs').innerHTML=data.modules.map((m,i)=>'<button type="button" class="dw-module-tab '+(i===moduleIndex?'active':'')+'" data-dw-module="'+i+'" aria-pressed="'+(i===moduleIndex)+'">'+esc(m.label)+'</button>').join('');
- $('dw-module-description').textContent=module.description;
+ $('dw-module-description').textContent='';
  const moduleRecords=records.filter(x=>x.module===moduleIndex);
  $('dw-scene-select').innerHTML='<option value="">选择一个使用场景</option>'+moduleRecords.map(x=>'<option value="'+esc(x.item.id)+'" '+(x.item.id===selectedId?'selected':'')+'>'+esc(sceneLabels[x.item.id]||x.item.term)+'</option>').join('');
  $('dw-item-select').innerHTML=module.groups.map(g=>'<optgroup label="'+esc(g.typeLabel)+'">'+g.items.map(x=>'<option value="'+esc(x.id)+'" '+(x.id===selectedId?'selected':'')+'>'+esc(x.term)+'　'+esc(x.meaning)+'</option>').join('')+'</optgroup>').join('');
@@ -41,13 +41,13 @@ function render(){
  $('dw-selected-meta').textContent=item.reading+'　｜　'+item.meaning+'　｜　'+item.distance;
  $('dw-selected-rule').textContent=item.rule;
  const completed=step>=3;
- $('dw-step1').innerHTML='<h3>第 1 步｜先判断维度</h3><p>你现在指的是物品，还是地点／方向？</p>'+buttonChoices('dimension',opts.dimension,step===0);
- $('dw-step2').innerHTML='<h3>第 2 步｜再判断距离／语境</h3><p>参照说话人与听话人的位置，或判断是否在提问。</p>'+buttonChoices('distance',opts.distance,step===1);
- $('dw-step3').innerHTML='<h3>第 3 步｜最后判断用法</h3><p>它是单独代词、名词前的连体修饰，还是场所／礼貌方向表达？</p>'+buttonChoices('usage',opts.usage,step===2);
+ $('dw-step1').innerHTML='<h3>① 指代维度</h3>'+buttonChoices('dimension',opts.dimension,step===0);
+ $('dw-step2').innerHTML='<h3>② 距离／语境</h3>'+buttonChoices('distance',opts.distance,step===1);
+ $('dw-step3').innerHTML='<h3>③ 词语用法</h3>'+buttonChoices('usage',opts.usage,step===2);
  $('dw-progress').textContent='已完成 '+step+' / 3 步';
  $('dw-feedback').textContent=feedback;
  $('dw-feedback').className='dw-feedback '+(completed?'good':'');
- $('dw-preview').innerHTML=completed?'<div class="dw-preview-card"><div class="dw-preview-tag">组合拼装完成</div><div class="dw-preview-jp">'+esc(item.exampleJp)+'</div><div class="dw-preview-kana">假名：'+esc(item.exampleKana)+'</div><div class="dw-preview-zh">中文：'+esc(item.exampleZh)+'</div><div class="dw-preview-rule">拼装规则：'+esc(item.rule)+'</div><div class="dw-preview-trap"><b>常见误用提醒</b><p>'+esc(module.traps[0]?module.traps[0].note:'注意结合说话人与听话人的位置判断。')+'</p></div></div>':'<div class="dw-preview-empty">完成上面三步后，这里会展示对应日文例句、假名、中文和常见误用提示。</div>';
+ $('dw-preview').innerHTML=completed?'<div class="dw-preview-card"><div class="dw-preview-tag">乐高拼装完成</div><div class="dw-preview-jp">'+esc(item.exampleJp)+'</div><div class="dw-preview-kana">假名：'+esc(item.exampleKana)+'</div><div class="dw-preview-zh">中文：'+esc(item.exampleZh)+'</div><div class="dw-preview-rule">'+esc(item.rule)+'</div><div class="dw-preview-trap"><b>常见误用提醒</b><p>'+esc(module.traps[0]?module.traps[0].note:'注意结合说话人与听话人的位置判断。')+'</p></div></div>':'<div class="dw-preview-empty">完成三步判析后显示例句。</div>';
  $('dw-traps').innerHTML=module.traps.map((trap,i)=>'<article class="dw-trap"><div class="dw-trap-label">易错提醒 '+(i+1)+'</div><p class="dw-mistake">'+esc(trap.mistake)+'</p><p class="dw-fix">'+esc(trap.fix)+'</p><p class="dw-trap-note">'+esc(trap.note)+'</p></article>').join('');
  $('dw-quizzes').innerHTML=module.quizzes.map((q,i)=>{const selected=quizAnswers[q.id],done=Number.isInteger(selected),correct=done&&selected===q.answer;return '<article class="dw-question"><h3>练习 '+(i+1)+'</h3><p>'+esc(q.prompt)+'</p><div class="dw-options">'+q.options.map((v,j)=>'<button type="button" data-dw-answer="'+j+'" data-dw-qid="'+esc(q.id)+'" '+(done?'disabled':'')+' class="'+(done&&j===selected?(correct?'is-correct':'is-wrong'):'')+'">'+esc(v)+'</button>').join('')+'</div><p class="dw-feedback">'+(done?(correct?'回答正确！':'正确答案：'+esc(q.options[q.answer])+'。')+esc(q.explanation):'请选择一个答案。')+'</p></article>';}).join('');
 }
@@ -81,11 +81,11 @@ function back(){
 }
 function mount(){
  const home=$('home'),courses=$('courses'),main=document.querySelector('main');if(!home||!courses||!main||$('dw-workbench'))return;
- const entry=()=>{const wrap=document.createElement('div');wrap.className='dw-entry-grid';wrap.innerHTML='<button type="button" class="dw-entry" data-dem-open><span>🧭 指示词工作台</span><small>指示词对比、分步拆解与句子拼装</small></button>';return wrap;};
+ const entry=()=>{const wrap=document.createElement('div');wrap.className='dw-entry-grid';wrap.innerHTML='<button type="button" class="dw-entry" data-dem-open><span>🧭 指示词拆解工作台</span><small>指示词对比、分步拆解与句子拼装</small></button>';return wrap;};
  if(!home.querySelector('[data-dem-open]'))home.insertBefore(entry(),home.firstChild);
  if(!courses.querySelector('[data-dem-open]'))courses.insertBefore(entry(),courses.firstChild);
  const page=document.createElement('section');page.id='dw-workbench';page.className='page hide';
- page.innerHTML='<button type="button" class="secondary dw-back" data-dem-back>← 返回首页</button><h2 class="section">🧭 指示词拆解工作台</h2><p class="sub">像动词拆解一样逐步判断：先选词／场景，再判断维度、距离和用法，最后拼装例句。</p><div class="dw-panel"><div class="dw-module-tabs" id="dw-module-tabs"></div><p id="dw-module-description" class="dw-module-description"></p><div class="dw-selector-grid"><label>场景选择<select id="dw-scene-select" class="field"></select></label><label>词项选择<select id="dw-item-select" class="field"></select></label><button type="button" class="btn dw-random" id="dw-random">随机换一个</button></div><div class="dw-selected-card"><div><small>当前指示词</small><strong id="dw-selected-term"></strong><p id="dw-selected-meta"></p></div><p id="dw-selected-rule"></p></div><div class="dw-diagnosis"><div class="dw-progress-row"><b>三步拆解判断</b><span id="dw-progress">已完成 0 / 3 步</span></div><div id="dw-step1" class="dw-step"></div><div id="dw-step2" class="dw-step"></div><div id="dw-step3" class="dw-step"></div><p id="dw-feedback" class="dw-feedback" aria-live="polite"></p><button type="button" class="secondary dw-reset" id="dw-reset">重新判断</button></div><section class="dw-build"><h3>句子组合拼装预览</h3><div id="dw-preview"></div></section></div><section class="dw-section"><h3>⚠️ 易错提示</h3><div id="dw-traps"></div></section><section class="dw-section"><h3>✍️ 小测验</h3><div id="dw-quizzes"></div><button type="button" class="secondary dw-reset" data-dw-quiz-reset>重新练习本模块</button></section>';
+ page.innerHTML='<button type="button" class="secondary dw-back" data-dem-back>← 返回首页</button><h2 class="section">🧭 指示词拆解工作台</h2><p class="sub">选词 → 三步判析 → 例句拼装</p><div class="dw-panel"><div class="dw-module-tabs" id="dw-module-tabs"></div><p id="dw-module-description" class="dw-module-description"></p><div class="dw-selector-grid"><label>场景选择<select id="dw-scene-select" class="field"></select></label><label>词项选择<select id="dw-item-select" class="field"></select></label><button type="button" class="btn dw-random" id="dw-random">随机换一个</button></div><div class="dw-selected-card"><div><small>当前指示词</small><strong id="dw-selected-term"></strong><p id="dw-selected-meta"></p></div><p id="dw-selected-rule"></p></div><div class="dw-diagnosis"><div class="dw-progress-row"><b>三步拆解判断</b><span id="dw-progress">已完成 0 / 3 步</span></div><div id="dw-step1" class="dw-step"></div><div id="dw-step2" class="dw-step"></div><div id="dw-step3" class="dw-step"></div><p id="dw-feedback" class="dw-feedback" aria-live="polite"></p><div class="dw-action-row"><button type="button" class="secondary dw-reset" id="dw-reset">重新判析</button><button type="button" class="btn dw-next" id="dw-next">下一词</button></div></div><section class="dw-build"><h3>乐高拼装台</h3><div id="dw-preview"></div></section></div><section class="dw-section"><h3>⚠️ 易错提示</h3><div id="dw-traps"></div></section><section class="dw-section"><h3>✍️ 小测验</h3><div id="dw-quizzes"></div></section>';
  main.append(page);
  selectedId=records[0].item.id;render();
 }
@@ -97,7 +97,7 @@ document.addEventListener('click',event=>{
  const option=event.target.closest('[data-dw-answer]');if(option){const q=data.modules[moduleIndex].quizzes.find(x=>x.id===option.dataset.dwQid);if(!q||Object.prototype.hasOwnProperty.call(quizAnswers,q.id))return;quizAnswers[q.id]=Number(option.dataset.dwAnswer);render();return;}
  if(event.target.closest('#dw-random')){const pool=records.filter(r=>r.module===moduleIndex&&r.item.id!==selectedId);const next=pool[Math.floor(Math.random()*pool.length)]||records[Math.floor(Math.random()*records.length)];moduleIndex=next.module;setRecord(next.item.id);return;}
  if(event.target.closest('#dw-reset')){reset();render();return;}
- if(event.target.closest('[data-dw-quiz-reset]')){data.modules[moduleIndex].quizzes.forEach(q=>delete quizAnswers[q.id]);render();}
+ if(event.target.closest('#dw-next')){const pool=records.filter(r=>r.module===moduleIndex);const index=pool.findIndex(r=>r.item.id===selectedId);const next=pool[(index+1)%pool.length];if(next)setRecord(next.item.id);return;}
 });
 document.addEventListener('change',event=>{
  if(event.target.id==='dw-scene-select'||event.target.id==='dw-item-select'){if(event.target.value)setRecord(event.target.value);}
