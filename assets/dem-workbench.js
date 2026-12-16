@@ -16,7 +16,25 @@ function expected(r){
  return {dimension,distance,usage};
 }
 function current(){return findRecord(selectedId);}
-function reset(){step=0;answers={};feedback='';quizAnswers={};}
+let speechUtterance=null,speechActive=false,speechStatus='';
+function stopSentenceSpeech(){
+ if(window.speechSynthesis&&typeof window.speechSynthesis.cancel==='function'){try{window.speechSynthesis.cancel();}catch(error){}}
+ speechUtterance=null;speechActive=false;speechStatus='';
+}
+function speakSentence(text){
+ stopSentenceSpeech();
+ if(!('speechSynthesis' in window)||typeof window.SpeechSynthesisUtterance!=='function'){speechStatus='当前浏览器不支持日语语音朗读。';render();return;}
+ try{
+  const utterance=new SpeechSynthesisUtterance(text);utterance.lang='ja-JP';utterance.rate=0.9;
+  const voices=window.speechSynthesis.getVoices?window.speechSynthesis.getVoices():[];
+  const voice=voices.find(v=>/^ja(-|_)?JP$/i.test(v.lang))||voices.find(v=>/^ja/i.test(v.lang));if(voice)utterance.voice=voice;
+  speechUtterance=utterance;speechActive=true;speechStatus='正在朗读日文例句…';
+  utterance.onend=()=>{if(speechUtterance!==utterance)return;speechUtterance=null;speechActive=false;speechStatus='朗读完成。';render();};
+  utterance.onerror=event=>{if(speechUtterance!==utterance)return;speechUtterance=null;speechActive=false;speechStatus=event&&event.error==='canceled'?'朗读已停止。':'语音播放失败，请检查设备静音状态或日语语音设置。';render();};
+  window.speechSynthesis.speak(utterance);render();
+ }catch(error){speechUtterance=null;speechActive=false;speechStatus='无法启动语音朗读，请稍后重试。';render();}
+}
+function reset(){stopSentenceSpeech();step=0;answers={};feedback='';quizAnswers={};}
 function setRecord(id){const record=findRecord(id);moduleIndex=record.module;selectedId=record.item.id;reset();render();}
 function optionsFor(r){
  const e=expected(r);
@@ -30,23 +48,27 @@ function buttonChoices(key,opts,enabled){
  const chosen=answers[key];
  return '<div class="dw-step-options">'+opts.map(o=>'<button type="button" class="dw-choice '+(chosen===o[0]?(chosen===expected(current())[key]?'is-correct':'is-wrong'):'')+'" data-dw-step="'+key+'" data-dw-value="'+o[0]+'" '+(!enabled?'disabled':'')+'>'+esc(o[1])+(chosen===o[0]?(chosen===expected(current())[key]?' ✓':' ✕'):'')+'</button>').join('')+'</div>';
 }
+function sentenceBlocks(item){
+ const sentence=String(item.exampleJp||'').trim(),target=String(item.term||'').split(/[＋+]/)[0],marker='\uE000';
+ let masked=sentence;if(target&&masked.includes(target))masked=masked.replace(target,marker);
+ const pieces=masked.split(/(から|まで|は|が|を|に|で|へ|と|の|も)/).filter(Boolean),particles=new Set(['から','まで','は','が','を','に','で','へ','と','の','も']);
+ return pieces.map((part,index)=>{
+  const value=part.replace(marker,target);
+  const kind=part===marker?'词语':particles.has(part)?'助词':index===pieces.length-1&&/(です|ます|ください|あります|います|でした|ません|でしょう|だ)(か)?[。？！!?]?$/.test(value)?'谓语':'词块';
+  return '<span class="dw-lego-piece dw-lego-'+(kind==='词语'?'term':kind==='助词'?'particle':kind==='谓语'?'predicate':'phrase')+'"><small>'+kind+'</small><b>'+esc(value)+'</b></span>';
+ }).join('<span class="dw-lego-plus" aria-hidden="true">＋</span>');
+}
 function renderPreview(preview,item,module,completed){
  if(!preview||!preview.isConnected)return;
- preview.dataset.complete=String(completed);
- preview.setAttribute('aria-live','polite');
+ preview.dataset.complete=String(completed);preview.setAttribute('aria-live','polite');
  preview.setAttribute('aria-label',completed?'完整句子拼装预览':'等待完成三步判析');
- if(!completed){
-  preview.innerHTML='<div class="dw-preview-empty">完成三步判析后显示完整句子拼装、假名、中文、使用规则与误用提醒。</div>';
-  return;
- }
+ if(!completed){preview.innerHTML='<div class="dw-preview-empty">完成三步判析后显示乐高拼装、日文例句、假名、中文、使用规则与误用提醒。</div>';return;}
  const traps=Array.isArray(module.traps)?module.traps:[];
  const trapHtml=traps.length?traps.map((trap,i)=>{
-  const mistake=trap&&trap.mistake?trap.mistake:'（暂无误用示例）';
-  const fix=trap&&trap.fix?trap.fix:'（暂无正确表达）';
-  const note=trap&&trap.note?trap.note:'';
+  const mistake=trap&&trap.mistake?trap.mistake:'（暂无误用示例）',fix=trap&&trap.fix?trap.fix:'（暂无正确表达）',note=trap&&trap.note?trap.note:'';
   return '<article class="dw-preview-trap-item"><small>易错提醒 '+(i+1)+'</small><p class="dw-preview-mistake"><b>常见误用：</b>'+esc(mistake)+'</p><p class="dw-preview-fix"><b>正确表达：</b>'+esc(fix)+'</p>'+(note?'<p class="dw-preview-note">'+esc(note)+'</p>':'')+'</article>';
  }).join(''):'<p class="dw-preview-note">当前模块暂无额外误用示例。</p>';
- preview.innerHTML='<div class="dw-preview-card"><div class="dw-preview-tag">✓ 三步全部正确 · 句子拼装完成</div><div class="dw-preview-jp">'+esc(item.exampleJp||'例句暂缺')+'</div><div class="dw-preview-kana"><b>假名：</b>'+esc(item.exampleKana||'假名暂缺')+'</div><div class="dw-preview-zh"><b>中文：</b>'+esc(item.exampleZh||'翻译暂缺')+'</div><div class="dw-preview-rule"><b>使用规则：</b>'+esc(item.rule||'规则暂缺')+'</div><section class="dw-preview-trap"><b>常见误用及正确表达</b>'+trapHtml+'</section></div>';
+ preview.innerHTML='<div class="dw-preview-card"><div class="dw-preview-tag">✓ 三步全部正确 · 句子拼装完成</div><section class="dw-lego-area"><b class="dw-lego-title">🧱 乐高拼装台</b><div class="dw-lego-track">'+sentenceBlocks(item)+'</div></section><div class="dw-preview-jp-row"><div class="dw-preview-jp">'+esc(item.exampleJp||'例句暂缺')+'</div><button type="button" class="dw-speak-button" data-dw-speak aria-label="播放日文例句语音" title="播放日文例句语音">'+(speechActive?'⏸':'🔊')+'</button></div><p class="dw-speech-status" role="status">'+esc(speechStatus)+'</p><div class="dw-preview-kana"><b>假名：</b>'+esc(item.exampleKana||'假名暂缺')+'</div><div class="dw-preview-zh"><b>中文：</b>'+esc(item.exampleZh||'翻译暂缺')+'</div><div class="dw-preview-rule"><b>使用规则：</b>'+esc(item.rule||'规则暂缺')+'</div><section class="dw-preview-trap"><b>常见误用及正确表达</b>'+trapHtml+'</section></div>';
 }
 function render(){
  const module=data.modules[moduleIndex],r=current(),item=r.item,e=expected(r),opts=optionsFor(r);
@@ -95,7 +117,7 @@ function open(){
  window.scrollTo(0,0);
 }
 function back(){
- if(!active)return;active=false;
+ if(!active)return;stopSentenceSpeech();active=false;
  document.body.classList.remove('dw-workbench-active');
  document.querySelectorAll('.dw-suspended-layer').forEach(layer=>layer.classList.remove('dw-suspended-layer'));
  const tabs=document.querySelector('.tabs');if(tabs)tabs.classList.remove('dw-nav-hidden');
@@ -120,6 +142,7 @@ document.addEventListener('click',event=>{
  const choice=event.target.closest('[data-dw-step]');if(choice){answerStep(choice.dataset.dwStep,choice.dataset.dwValue);return;}
  const option=event.target.closest('[data-dw-answer]');if(option){const q=data.modules[moduleIndex].quizzes.find(x=>x.id===option.dataset.dwQid);if(!q||Object.prototype.hasOwnProperty.call(quizAnswers,q.id))return;quizAnswers[q.id]=Number(option.dataset.dwAnswer);render();return;}
  if(event.target.closest('#dw-random')){const pool=records.filter(r=>r.module===moduleIndex&&r.item.id!==selectedId);const next=pool[Math.floor(Math.random()*pool.length)]||records[Math.floor(Math.random()*records.length)];moduleIndex=next.module;setRecord(next.item.id);return;}
+ if(event.target.closest('[data-dw-speak]')){speakSentence(current().item.exampleJp||'');return;}
  if(event.target.closest('#dw-reset')){reset();render();return;}
  if(event.target.closest('#dw-next')){const pool=records.filter(r=>r.module===moduleIndex);const index=pool.findIndex(r=>r.item.id===selectedId);const next=pool[(index+1)%pool.length];if(next)setRecord(next.item.id);return;}
 });

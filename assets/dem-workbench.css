@@ -119,3 +119,22 @@ body.dw-workbench-active .dw-suspended-layer{display:none!important;visibility:h
 #dw-workbench .dw-action-row{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;}
 #dw-workbench .dw-action-row button{position:relative;z-index:1;min-height:44px;margin:0;white-space:normal;}
 @media(max-width:360px){#dw-workbench .dw-action-row{gap:6px;}}
+
+/* Sentence assembly blocks and Japanese speech control (v8). */
+#dw-workbench #dw-preview .dw-lego-area{margin:10px 0 12px;padding:11px;border:1px solid #cbd9cf;border-radius:12px;background:#f1f6f1;}
+#dw-workbench #dw-preview .dw-lego-title{display:block;margin-bottom:9px;font-size:12px;color:#42624d;}
+#dw-workbench #dw-preview .dw-lego-track{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0;}
+#dw-workbench #dw-preview .dw-lego-piece{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:42px;min-height:43px;padding:5px 9px;border:1px solid #c7cfc5;border-radius:8px;background:linear-gradient(180deg,#fff,#edf1e9);box-shadow:0 2px 0 #d1d8ce;font-family:var(--font-japanese);overflow-wrap:anywhere;}
+#dw-workbench #dw-preview .dw-lego-piece small{font-family:inherit;font-size:9px;color:#68766a;line-height:1.3;}
+#dw-workbench #dw-preview .dw-lego-piece b{font-size:15px;line-height:1.45;}
+#dw-workbench #dw-preview .dw-lego-term{border-color:#9fb9a4;background:#e9f3e9;}
+#dw-workbench #dw-preview .dw-lego-particle{border-color:#c7d2df;background:#edf3f8;}
+#dw-workbench #dw-preview .dw-lego-predicate{border-color:#d8c6a4;background:#f8f1e4;}
+#dw-workbench #dw-preview .dw-lego-plus{font-size:13px;color:var(--muted);}
+#dw-workbench #dw-preview .dw-preview-jp-row{display:flex;align-items:center;gap:8px;min-width:0;}
+#dw-workbench #dw-preview .dw-preview-jp-row .dw-preview-jp{flex:1;min-width:0;}
+#dw-workbench #dw-preview .dw-speak-button{flex:0 0 42px;width:42px;min-width:42px;min-height:42px;border:1px solid #cbd9cf;border-radius:50%;background:#edf4ee;color:#365a40;font-size:19px;line-height:1;cursor:pointer;}
+#dw-workbench #dw-preview .dw-speak-button:active{transform:scale(.96);}
+#dw-workbench #dw-preview .dw-speech-status{min-height:16px;margin:2px 0 4px;font-size:11px;line-height:1.5;color:var(--muted);}
+#dw-workbench{padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))!important;}
+body.dw-workbench-active{overflow-x:hidden;}
