@@ -1,6 +1,6 @@
 (function(global){'use strict';
 global.KOTONOHA_DEMONSTRATIVE_WORKBENCH={
- workbenchId:"demonstrative-workbench",title:"指示词工作台",subtitle:"物品指示词与地点指示词对比练习｜场景选择、三步拆解与句子拼装",
+ workbenchId:"demonstrative-workbench",title:"指示词拆解工作台",subtitle:"物品指示词与地点指示词对比练习｜场景选择、三步拆解与句子拼装",
  scenarios:{
   "dem-obj-kore":"自己手边的物品","dem-obj-sore":"对方手边的物品","dem-obj-are":"双方都较远的物品","dem-obj-dore":"在多个物品中询问哪一个",
   "dem-obj-kono":"指着自己手边的物品＋名词","dem-obj-sono":"指着对方手边的物品＋名词","dem-obj-ano":"指着远处物品＋名词","dem-obj-dono":"在多个名词中询问哪一个",
