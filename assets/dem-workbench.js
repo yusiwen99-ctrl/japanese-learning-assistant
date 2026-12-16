@@ -16,60 +16,67 @@ function expected(r){
  return {dimension,distance,usage};
 }
 function current(){return findRecord(selectedId);}
-let speechUtterance=null,speechActive=false,speechStatus='',speechVoices=[];
-function refreshJapaneseVoices(){
- try{speechVoices=window.speechSynthesis&&window.speechSynthesis.getVoices?window.speechSynthesis.getVoices():[];}catch(error){speechVoices=[];}
-}
-if('speechSynthesis' in window){
- refreshJapaneseVoices();
- if(typeof window.speechSynthesis.addEventListener==='function')window.speechSynthesis.addEventListener('voiceschanged',refreshJapaneseVoices);
- else window.speechSynthesis.onvoiceschanged=refreshJapaneseVoices;
-}
+let speechStatus='',sentencePlaybackToken=0,sentencePlaybackTarget=null;
 function stopSentenceSpeech(){
- if(speechActive&&window.speechSynthesis&&typeof window.speechSynthesis.cancel==='function'){try{window.speechSynthesis.cancel();}catch(error){}}
- speechUtterance=null;speechActive=false;
-}
-function fallbackSentenceAudio(phrase){
- const audio=window.KotonohaAudio;
- if(audio&&typeof audio.playText==='function'){
-  try{return audio.playText(phrase,null,null)!==false;}catch(error){}
+ sentencePlaybackToken++;
+ if(sentencePlaybackTarget){
+  const {target,handlers}=sentencePlaybackTarget;
+  if(target&&target.audio&&handlers.audio){target.audio.removeEventListener('playing',handlers.audio.playing);target.audio.removeEventListener('ended',handlers.audio.ended);target.audio.removeEventListener('error',handlers.audio.error);}
+  if(target&&target.utterance&&handlers.utterance){target.utterance.removeEventListener('start',handlers.utterance.start);target.utterance.removeEventListener('end',handlers.utterance.end);target.utterance.removeEventListener('error',handlers.utterance.error);}
+  sentencePlaybackTarget=null;
  }
- return false;
+ if(window.KotonohaAudio&&typeof window.KotonohaAudio.stop==='function'){try{window.KotonohaAudio.stop();}catch(error){}}
+ speechStatus='';
 }
-function speakSentence(text){
+function speakSentence(text,button){
  const phrase=String(text||'').trim();
- if(!phrase){speechStatus='当前例句内容为空，无法朗读。';render();return;}
- if(!('speechSynthesis' in window)||typeof window.SpeechSynthesisUtterance!=='function'){
-  const used=fallbackSentenceAudio(phrase);
-  speechStatus=used?'系统朗读不可用，已尝试使用备用音频。':'此浏览器未提供可用的日语朗读。请检查设备日语语音设置。';render();return;
- }
+ if(!phrase){speechStatus='当前例句内容为空，无法播放。';render();return;}
+ stopSentenceSpeech();
+ const token=sentencePlaybackToken;
+ speechStatus='正在调用网站现有日语音频组件…';render();
+ let result=false;
  try{
-  const synth=window.speechSynthesis;
-  if(speechActive)try{synth.cancel();}catch(error){}
-  refreshJapaneseVoices();
-  const utterance=new window.SpeechSynthesisUtterance(phrase);
-  utterance.lang='ja-JP';utterance.rate=0.88;utterance.pitch=1;
-  const voice=speechVoices.find(v=>/^ja[-_]JP$/i.test(v.lang))||speechVoices.find(v=>/^ja([-_]|$)/i.test(v.lang));
-  if(voice)utterance.voice=voice;
-  speechUtterance=utterance;speechActive=true;
-  speechStatus=voice?'正在使用日语语音朗读…':'正在请求系统日语语音（首次加载可能稍慢）…';
-  utterance.onstart=()=>{if(speechUtterance===utterance){speechStatus='正在朗读日文例句…';render();}};
-  utterance.onend=()=>{if(speechUtterance!==utterance)return;speechUtterance=null;speechActive=false;speechStatus='朗读完成。';render();};
-  utterance.onerror=event=>{
-   if(speechUtterance!==utterance)return;
-   speechUtterance=null;speechActive=false;
-   const reason=event&&event.error;
-   if(reason==='canceled'||reason==='interrupted')speechStatus='朗读已停止。';
-   else{const used=fallbackSentenceAudio(phrase);speechStatus=used?'系统语音异常，已切换备用音频／朗读。':'语音播放失败。请确认媒体音量，并在 iPhone「设置→辅助功能→朗读内容」中检查日语语音。';}
-   render();
-  };
-  synth.resume();
-  synth.speak(utterance);
+  const workbench=window.KotonohaVerbWorkbench;
+  if(workbench&&typeof workbench.say==='function')result=workbench.say(phrase,button);
+  else if(typeof window.speak==='function')result=window.speak(phrase,button);
+  else if(window.KotonohaAudio&&typeof window.KotonohaAudio.playText==='function')result=window.KotonohaAudio.playText(phrase,null,button);
+ }catch(error){result=false;}
+ Promise.resolve(result).then(ok=>{
+  if(token!==sentencePlaybackToken)return;
+  const audio=window.KotonohaAudio;
+  const diagnostics=audio&&typeof audio.getDiagnostics==='function'?audio.getDiagnostics():null;
+  if(ok===false||!result){
+   speechStatus='网站音频组件未能启动播放。请检查网络、媒体音量及 iPhone 日语语音设置后重试。';
+   render();return;
+  }
+  speechStatus='已交由网站声音组件播放（日语音频优先，系统朗读作为兜底）。';
+  if(audio&&typeof audio.getPlaybackTarget==='function'){
+   const target=audio.getPlaybackTarget(),handlers={audio:{},utterance:{}};
+   const update=(message)=>{if(token!==sentencePlaybackToken)return;speechStatus=message;render();};
+   if(target.audio&&typeof target.audio.addEventListener==='function'){
+    handlers.audio.playing=()=>update('正在播放日语音频…');
+    handlers.audio.ended=()=>update('播放完成。');
+    handlers.audio.error=()=>update('音频文件暂不可用，网站正在尝试系统朗读兜底…');
+    target.audio.addEventListener('playing',handlers.audio.playing);
+    target.audio.addEventListener('ended',handlers.audio.ended);
+    target.audio.addEventListener('error',handlers.audio.error);
+   }
+   if(target.utterance&&typeof target.utterance.addEventListener==='function'){
+    handlers.utterance.start=()=>update('正在使用系统日语语音朗读…');
+    handlers.utterance.end=()=>update('朗读完成。');
+    handlers.utterance.error=()=>update('系统日语语音也无法播放。请检查媒体音量及 iPhone「设置→辅助功能→朗读内容」中的日语语音。');
+    target.utterance.addEventListener('start',handlers.utterance.start);
+    target.utterance.addEventListener('end',handlers.utterance.end);
+    target.utterance.addEventListener('error',handlers.utterance.error);
+   }
+   sentencePlaybackTarget={target,handlers};
+  }
+  if(diagnostics&&diagnostics.lastPlaybackEvent==='error')speechStatus='网站声音组件报告播放失败。请检查媒体音量及日语语音设置后重试。';
   render();
- }catch(error){
-  speechUtterance=null;speechActive=false;
-  speechStatus='启动朗读失败。请确认设备媒体音量和日语语音设置后重试。';render();
- }
+ }).catch(()=>{
+  if(token!==sentencePlaybackToken)return;
+  speechStatus='网站声音组件启动失败。请检查网络、媒体音量及日语语音设置后重试。';render();
+ });
 }
 function reset(){stopSentenceSpeech();step=0;answers={};feedback='';quizAnswers={};}
 function setRecord(id){const record=findRecord(id);moduleIndex=record.module;selectedId=record.item.id;reset();render();}
@@ -138,6 +145,7 @@ function render(){
 }
 let quizAnswers={};
 function answerStep(key,value){
+ const cue=window.KotonohaVerbWorkbench;if(cue&&typeof cue.playPositiveCue==='function')cue.playPositiveCue();
  const r=current(),e=expected(r),index={dimension:0,distance:1,usage:2}[key];
  if(index>step){feedback='请先完成前一步，再继续判断。';render();return;}
  if(value!==e[key]){answers[key]=value;feedback=key==='dimension'?'再看指代对象：物品还是地点／方向？':key==='distance'?'再对照说话人与听话人的位置，或是否在提问。':'注意词形功能：单独代词、名词前修饰，或礼貌方向表达。';render();return;}
@@ -147,7 +155,7 @@ function answerStep(key,value){
  if(step>=3){const preview=$('dw-preview');if(preview)preview.scrollIntoView({behavior:'smooth',block:'nearest'});}
 }
 function open(){
- if(active)return;
+ if(active)return;stopSentenceSpeech();
  const visible=[...document.querySelectorAll('main > section')].find(x=>!x.classList.contains('hide')&&!x.id.startsWith('vw-')&&!x.id.startsWith('dw-'));
  sourcePage=visible?visible.id:'home';sourceScroll=window.scrollY;
  sourceExpandedLevels=['N5','N4','N3'].filter(level=>{const list=$(level==='N5'?'n5LessonList':level.toLowerCase()+'LessonList');return list&&!list.classList.contains('hide');});
@@ -186,7 +194,7 @@ document.addEventListener('click',event=>{
  const choice=event.target.closest('[data-dw-step]');if(choice){answerStep(choice.dataset.dwStep,choice.dataset.dwValue);return;}
  const option=event.target.closest('[data-dw-answer]');if(option){const q=data.modules[moduleIndex].quizzes.find(x=>x.id===option.dataset.dwQid);if(!q||Object.prototype.hasOwnProperty.call(quizAnswers,q.id))return;quizAnswers[q.id]=Number(option.dataset.dwAnswer);render();return;}
  if(event.target.closest('#dw-random')){const pool=records.filter(r=>r.module===moduleIndex&&r.item.id!==selectedId);const next=pool[Math.floor(Math.random()*pool.length)]||records[Math.floor(Math.random()*records.length)];moduleIndex=next.module;setRecord(next.item.id);return;}
- if(event.target.closest('[data-dw-speak]')){speakSentence(current().item.exampleJp||'');return;}
+ if(event.target.closest('[data-dw-speak]')){speakSentence(current().item.exampleJp||'',event.target.closest('[data-dw-speak]'));return;}
  if(event.target.closest('#dw-reset')){reset();render();return;}
  if(event.target.closest('#dw-next')){const pool=records.filter(r=>r.module===moduleIndex);const index=pool.findIndex(r=>r.item.id===selectedId);const next=pool[(index+1)%pool.length];if(next)setRecord(next.item.id);return;}
 });
