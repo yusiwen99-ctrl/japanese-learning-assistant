@@ -17,7 +17,7 @@ function expected(r){
 }
 function current(){return findRecord(selectedId);}
 function reset(){step=0;answers={};feedback='';}
-function setRecord(id){selectedId=id;reset();render();}
+function setRecord(id){const record=findRecord(id);moduleIndex=record.module;selectedId=record.item.id;reset();render();}
 function optionsFor(r){
  const e=expected(r);
  return {
@@ -47,7 +47,7 @@ function render(){
  $('dw-progress').textContent='已完成 '+step+' / 3 步';
  $('dw-feedback').textContent=feedback;
  $('dw-feedback').className='dw-feedback '+(completed?'good':'');
- $('dw-preview').innerHTML=completed?'<div class="dw-preview-card"><div class="dw-preview-tag">乐高拼装完成</div><div class="dw-preview-jp">'+esc(item.exampleJp)+'</div><div class="dw-preview-kana">假名：'+esc(item.exampleKana)+'</div><div class="dw-preview-zh">中文：'+esc(item.exampleZh)+'</div><div class="dw-preview-rule">'+esc(item.rule)+'</div><div class="dw-preview-trap"><b>常见误用提醒</b><p>'+esc(module.traps[0]?module.traps[0].note:'注意结合说话人与听话人的位置判断。')+'</p></div></div>':'<div class="dw-preview-empty">完成三步判析后显示例句。</div>';
+ const preview=$('dw-preview');preview.dataset.complete=String(completed);preview.setAttribute('aria-live','polite');preview.innerHTML=completed?'<div class="dw-preview-card"><div class="dw-preview-tag">乐高拼装完成</div><div class="dw-preview-jp">'+esc(item.exampleJp)+'</div><div class="dw-preview-kana">假名：'+esc(item.exampleKana)+'</div><div class="dw-preview-zh">中文：'+esc(item.exampleZh)+'</div><div class="dw-preview-rule">词语规则：'+esc(item.rule)+'</div><div class="dw-preview-trap"><b>常见误用提醒</b>'+module.traps.map((trap,i)=>'<article class="dw-preview-trap-item"><small>易错提醒 '+(i+1)+'</small><p class="dw-preview-mistake">'+esc(trap.mistake)+'</p><p class="dw-preview-fix">'+esc(trap.fix)+'</p><p>'+esc(trap.note)+'</p></article>').join('')+'</div></div>':'<div class="dw-preview-empty">完成三步判析后显示完整句子拼装、假名、中文与误用提示。</div>';
  $('dw-traps').innerHTML=module.traps.map((trap,i)=>'<article class="dw-trap"><div class="dw-trap-label">易错提醒 '+(i+1)+'</div><p class="dw-mistake">'+esc(trap.mistake)+'</p><p class="dw-fix">'+esc(trap.fix)+'</p><p class="dw-trap-note">'+esc(trap.note)+'</p></article>').join('');
  $('dw-quizzes').innerHTML=module.quizzes.map((q,i)=>{const selected=quizAnswers[q.id],done=Number.isInteger(selected),correct=done&&selected===q.answer;return '<article class="dw-question"><h3>练习 '+(i+1)+'</h3><p>'+esc(q.prompt)+'</p><div class="dw-options">'+q.options.map((v,j)=>'<button type="button" data-dw-answer="'+j+'" data-dw-qid="'+esc(q.id)+'" '+(done?'disabled':'')+' class="'+(done&&j===selected?(correct?'is-correct':'is-wrong'):'')+'">'+esc(v)+'</button>').join('')+'</div><p class="dw-feedback">'+(done?(correct?'回答正确！':'正确答案：'+esc(q.options[q.answer])+'。')+esc(q.explanation):'请选择一个答案。')+'</p></article>';}).join('');
 }
@@ -66,14 +66,18 @@ function open(){
  sourcePage=visible?visible.id:'home';sourceScroll=window.scrollY;
  sourceExpandedLevels=['N5','N4','N3'].filter(level=>{const list=$(level==='N5'?'n5LessonList':level.toLowerCase()+'LessonList');return list&&!list.classList.contains('hide');});
  if(typeof window.go==='function')window.go('home');
- document.querySelectorAll('main > section').forEach(x=>x.classList.add('hide'));
+ document.body.classList.add('dw-workbench-active');
+ document.querySelectorAll('main > section').forEach(x=>{if(x.id!=='dw-workbench')x.classList.add('hide');});
  $('dw-workbench').classList.remove('hide');active=true;
  const tabs=document.querySelector('.tabs');if(tabs)tabs.classList.add('dw-nav-hidden');
+ document.querySelectorAll('body > .modal-overlay,body > [role="dialog"],body > .audio-speed-controls,body > #audioSpeedControls').forEach(layer=>layer.classList.add('dw-suspended-layer'));
  document.querySelectorAll('.dw-back').forEach(b=>b.textContent=sourcePage==='home'?'← 返回首页':'← 返回课程');
  window.scrollTo(0,0);
 }
 function back(){
  if(!active)return;active=false;
+ document.body.classList.remove('dw-workbench-active');
+ document.querySelectorAll('.dw-suspended-layer').forEach(layer=>layer.classList.remove('dw-suspended-layer'));
  const tabs=document.querySelector('.tabs');if(tabs)tabs.classList.remove('dw-nav-hidden');
  if(typeof window.go==='function')window.go(sourcePage);
  if(sourcePage==='courses')['N5','N4','N3'].forEach(level=>{const list=$(level==='N5'?'n5LessonList':level.toLowerCase()+'LessonList'),trigger=$(level.toLowerCase()+'LevelTrigger');if(list){const expanded=sourceExpandedLevels.includes(level);list.classList.toggle('hide',!expanded);if(trigger)trigger.setAttribute('aria-expanded',String(expanded));}});
@@ -84,7 +88,7 @@ function mount(){
  const entry=()=>{const wrap=document.createElement('div');wrap.className='dw-entry-grid';wrap.innerHTML='<button type="button" class="dw-entry" data-dem-open><span>🧭 指示词拆解工作台</span><small>指示词对比、分步拆解与句子拼装</small></button>';return wrap;};
  if(!home.querySelector('[data-dem-open]'))home.insertBefore(entry(),home.firstChild);
  if(!courses.querySelector('[data-dem-open]'))courses.insertBefore(entry(),courses.firstChild);
- const page=document.createElement('section');page.id='dw-workbench';page.className='page hide';
+ const page=document.createElement('section');page.id='dw-workbench';page.className='page hide dw-workbench-page';
  page.innerHTML='<button type="button" class="secondary dw-back" data-dem-back>← 返回首页</button><h2 class="section">🧭 指示词拆解工作台</h2><p class="sub">选词 → 三步判析 → 例句拼装</p><div class="dw-panel"><div class="dw-module-tabs" id="dw-module-tabs"></div><p id="dw-module-description" class="dw-module-description"></p><div class="dw-selector-grid"><label>场景选择<select id="dw-scene-select" class="field"></select></label><label>词项选择<select id="dw-item-select" class="field"></select></label><button type="button" class="btn dw-random" id="dw-random">随机换一个</button></div><div class="dw-selected-card"><div><small>当前指示词</small><strong id="dw-selected-term"></strong><p id="dw-selected-meta"></p></div><p id="dw-selected-rule"></p></div><div class="dw-diagnosis"><div class="dw-progress-row"><b>三步拆解判断</b><span id="dw-progress">已完成 0 / 3 步</span></div><div id="dw-step1" class="dw-step"></div><div id="dw-step2" class="dw-step"></div><div id="dw-step3" class="dw-step"></div><p id="dw-feedback" class="dw-feedback" aria-live="polite"></p><div class="dw-action-row"><button type="button" class="secondary dw-reset" id="dw-reset">重新判析</button><button type="button" class="btn dw-next" id="dw-next">下一词</button></div></div><section class="dw-build"><h3>乐高拼装台</h3><div id="dw-preview"></div></section></div><section class="dw-section"><h3>⚠️ 易错提示</h3><div id="dw-traps"></div></section><section class="dw-section"><h3>✍️ 小测验</h3><div id="dw-quizzes"></div></section>';
  main.append(page);
  selectedId=records[0].item.id;render();
