@@ -40,7 +40,7 @@ function forms(v){
  else {te=s+'して';ta=s+'した';}
  return {stem:s,masu:s+row[0]+'ます',nai:s+(last==='う'?'わ':row[1])+'ない',te,ta,note};
 }
-function say(t,b){if(typeof window.speak==='function')return window.speak(t,b);else if(window.KotonohaAudio)return window.KotonohaAudio.playText(t,null,b);return false;}
+function say(t,b,immediate){if(immediate&&window.KotonohaAudio)return window.KotonohaAudio.playText(String(t),null,b);if(typeof window.speak==='function')return window.speak(t,b);else if(window.KotonohaAudio)return window.KotonohaAudio.playText(t,null,b);return false;}
 function playPositiveCue(){
  try{
   const AudioCtx=window.AudioContext||window.webkitAudioContext;
