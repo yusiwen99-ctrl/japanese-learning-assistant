@@ -169,3 +169,10 @@ body.dw-workbench-active{overflow-x:hidden;}
 #dw-workbench #dw-preview .dw-lego-piece b{font-size:16px;line-height:1.45;white-space:normal;overflow-wrap:anywhere;word-break:normal;}
 #dw-workbench #dw-preview .dw-lego-plus{display:none!important;}
 @media(max-width:380px){#dw-workbench #dw-preview .dw-lego-track{column-gap:10px;row-gap:10px;}#dw-workbench #dw-preview .dw-lego-piece{padding-left:8px;padding-right:8px;}}
+
+/* v13: align LEGO studs and keep Japanese phrase blocks naturally wrap-safe. */
+#dw-workbench #dw-preview .dw-lego-track{align-items:stretch;padding:8px 2px 4px;column-gap:12px;row-gap:15px;}
+#dw-workbench #dw-preview .dw-lego-piece{flex:0 1 auto;max-width:100%;margin-top:0;word-break:normal;line-break:strict;}
+#dw-workbench #dw-preview .dw-lego-stud{top:-7px;z-index:1;}
+#dw-workbench #dw-preview .dw-lego-piece b{max-width:100%;white-space:normal;word-break:normal;line-break:strict;overflow-wrap:break-word;}
+#dw-workbench #dw-preview .dw-preview-jp{min-width:0;word-break:normal;line-break:strict;overflow-wrap:break-word;}
