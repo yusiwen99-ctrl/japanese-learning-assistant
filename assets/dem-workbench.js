@@ -54,7 +54,7 @@ function sentenceBlocks(item){
  if(target&&masked.includes(target))masked=masked.replace(target,termMarker);
  const predicateMatch=masked.match(/(ですか|でした|でしょう|ません|ますか|です|ます|ください|あります|います|だ)[。？！!?]?$/);
  if(predicateMatch){predicate=predicateMatch[0];masked=masked.slice(0,-predicate.length)+predicateMarker;}
- const pieces=masked.split(/(から|まで|は|が|を|に|で|へ|と|の|も)/).filter(Boolean),particles=new Set(['から','まで','は','が','を','に','で','へ','と','の','も']);
+ const pieces=masked.split(/(\uE000|\uE001|から|まで|は|が|を|に|で|へ|と|の|も)/).filter(Boolean),particles=new Set(['から','まで','は','が','を','に','で','へ','と','の','も']);
  return pieces.map((part,index)=>{
   const value=part===termMarker?target:part===predicateMarker?predicate:part;
   const kind=part===termMarker?'词语':part===predicateMarker?'谓语':particles.has(part)?'助词':'词块';
