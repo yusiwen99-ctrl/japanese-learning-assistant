@@ -45,3 +45,33 @@
 .dw-preview-trap{margin-top:10px;padding:10px;border-radius:10px;background:#fff8f2}
 .dw-preview-trap b{font-size:12px;color:#8b5038}.dw-preview-trap p{margin:4px 0 0;font-size:12px;line-height:1.6}
 @media(max-width:560px){.dw-selector-grid{grid-template-columns:1fr 1fr}.dw-selector-grid .dw-random{grid-column:1/-1;width:100%}.dw-selected-card{align-items:flex-start;flex-direction:column}.dw-selected-card>p{max-width:none;text-align:left}.dw-step-options{grid-template-columns:1fr}.dw-progress-row{align-items:flex-start;flex-direction:column}}
+
+
+/* Compact mobile controls and LEGO preview */
+.dw-action-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.dw-action-row button{min-height:42px;margin:0}
+.dw-selector-grid{margin:9px 0;gap:7px}
+.dw-selected-card{margin:8px 0;padding:10px}
+.dw-diagnosis{margin:10px 0;padding:10px}
+.dw-step{padding:9px 0}
+.dw-step h3{margin-bottom:7px}
+.dw-step-options{gap:6px}
+.dw-choice{min-height:40px;padding:7px 9px}
+.dw-progress-row{margin-bottom:5px}
+.dw-build{margin-top:10px;padding-top:10px}
+.dw-build h3{margin-bottom:7px}
+.dw-preview-card{padding:12px}
+.dw-preview-jp{font-size:20px}
+.dw-preview-kana,.dw-preview-zh{font-size:12px}
+.dw-preview-rule{margin-top:7px;padding-top:7px}
+.dw-preview-trap{margin-top:7px;padding:8px}
+.dw-module-description:empty{display:none}
+@media(max-width:560px){
+ .dw-panel{padding:10px}
+ .dw-selector-grid{grid-template-columns:1fr 1fr}
+ .dw-selector-grid .dw-random{grid-column:1/-1;min-height:40px}
+ .dw-step-options{grid-template-columns:1fr 1fr}
+ .dw-progress-row{align-items:center;flex-direction:row}
+ .dw-selected-card strong{font-size:27px}
+}
+@media(max-width:360px){.dw-step-options{grid-template-columns:1fr}.dw-action-row{gap:6px}}
