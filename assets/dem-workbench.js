@@ -104,10 +104,10 @@ function sentenceBlocks(item){
  const pieces=masked.split(splitPattern).filter(Boolean);
  return pieces.map(part=>{
   const value=part===termMarker?target:part===predicateMarker?predicate:part;
-  const kind=part===termMarker?'核心词':part===predicateMarker?'句尾／谓语':particles.has(part)?'助词／语气':'词块';
+  const kind=part===termMarker?'核心词':part===predicateMarker?'谓语':particles.has(part)?'助词':'词块';
   const cls=part===termMarker?'term':part===predicateMarker?'predicate':particles.has(part)?'particle':'phrase';
   return '<span class="dw-lego-piece dw-lego-'+cls+'"><i class="dw-lego-stud" aria-hidden="true"></i><small>'+kind+'</small><b>'+esc(value)+'</b></span>';
- }).join('<span class="dw-lego-plus" aria-hidden="true">＋</span>');
+ }).join('');
 }
 function renderPreview(preview,item,module,completed){
  if(!preview||!preview.isConnected)return;
