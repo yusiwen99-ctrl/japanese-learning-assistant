@@ -40,7 +40,7 @@ function forms(v){
  else {te=s+'して';ta=s+'した';}
  return {stem:s,masu:s+row[0]+'ます',nai:s+(last==='う'?'わ':row[1])+'ない',te,ta,note};
 }
-function say(t,b){if(typeof window.speak==='function')window.speak(t,b);else if(window.KotonohaAudio)window.KotonohaAudio.playText(t,null,b);}
+function say(t,b,immediate){if(immediate&&window.KotonohaAudio)return window.KotonohaAudio.playText(String(t),null,b);if(typeof window.speak==='function')return window.speak(t,b);else if(window.KotonohaAudio)return window.KotonohaAudio.playText(t,null,b);return false;}
 function playPositiveCue(){
  try{
   const AudioCtx=window.AudioContext||window.webkitAudioContext;
@@ -149,5 +149,5 @@ document.addEventListener('click',e=>{
  x=e.target.closest('[data-tip-filter]');if(x){document.querySelectorAll('[data-tip-filter]').forEach(b=>b.classList.toggle('active',b===x));document.querySelectorAll('.vw-tip').forEach((d,i)=>{const show=x.dataset.tipFilter==='全部'||String(i+1)===x.dataset.tipFilter;d.classList.toggle('hide',!show);if(show&&x.dataset.tipFilter!=='全部'){d.classList.add('is-open');d.querySelector('.vw-tip-body').style.display='block';d.querySelector('.vw-tip-heading').setAttribute('aria-expanded','true');}});}
 });
 document.addEventListener('change',e=>{if(e.target.id==='vw-filter'){filter=e.target.value;let pool=verbs.map((v,i)=>i).filter(i=>filter==='全部'||(filterKind(filter)==='特殊'?(kind(verbs[i])==='カ変'||kind(verbs[i])==='サ変'):kind(verbs[i])===filterKind(filter)));if(!pool.includes(current)){current=pool[0];resetDiagnosis();}renderVerb();}});
-mount();window.KotonohaVerbWorkbench={verbs,tips,kind,forms};
+mount();window.KotonohaVerbWorkbench={verbs,tips,kind,forms,say,playPositiveCue};
 })();

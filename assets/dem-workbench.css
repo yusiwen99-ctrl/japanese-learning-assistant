@@ -1,0 +1,211 @@
+
+/* Demonstrative workbench: isolated styles, independent of verb workbench. */
+.dw-entry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.dw-entry{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;min-width:0;min-height:112px;padding:17px 15px;border:1px solid #d9dfd5;border-radius:18px;background:linear-gradient(135deg,#eef3f7,#e6edf2);color:#34444f;text-align:left;box-shadow:0 5px 18px #343b360a}
+.dw-entry span{font-size:17px;font-weight:800;line-height:1.4}.dw-entry small{font-size:12px;line-height:1.6;color:#657580}
+.dw-back{min-height:46px;margin:0 0 14px;padding:10px 18px}.dw-panel,.dw-section{margin:12px 0;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:var(--shadow)}
+.dw-module-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.dw-module-tab{min-height:48px;padding:10px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-weight:750}.dw-module-tab.active{background:#e6edf2;border:2px solid #627b8b;color:#314c5c}
+.dw-module-description{margin:12px 0;color:var(--muted);font-size:13px;line-height:1.7}
+.dw-group{margin:16px 0}.dw-group h3,.dw-section>h3{margin:0 0 10px;font-size:16px}.dw-item-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.dw-item{min-width:0;padding:12px;border:1px solid var(--line);border-radius:14px;background:#fff}.dw-item-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px}.dw-item-top strong{font-family:var(--font-japanese);font-size:23px}.dw-item-top span{font-size:10px;color:var(--muted)}.dw-reading{margin:2px 0;color:var(--muted);font-size:12px}.dw-meaning{margin:6px 0;font-weight:800}.dw-rule{margin:5px 0;font-size:12px;line-height:1.65;color:var(--muted)}
+.dw-example{display:flex;flex-direction:column;gap:4px;margin-top:9px;padding:9px;border-radius:10px;background:#f4f5f2}.dw-example b{font-family:var(--font-japanese);font-size:14px;line-height:1.6;overflow-wrap:anywhere}.dw-example small{font-size:11px;color:var(--muted);line-height:1.5}.dw-example span{font-size:12px;line-height:1.5}
+.dw-trap{margin:9px 0;padding:12px;border:1px solid #e8c8b6;border-radius:13px;background:#fff8f2}.dw-trap-label{font-size:12px;font-weight:800;color:#8b5038}.dw-mistake{margin:8px 0;color:#a34d43;text-decoration:line-through;line-height:1.6}.dw-fix{margin:5px 0;font-weight:800;line-height:1.65}.dw-trap-note{margin:5px 0 0;font-size:12px;color:var(--muted);line-height:1.65}
+.dw-question{margin:10px 0;padding:13px;border:1px solid var(--line);border-radius:14px;background:#fff}.dw-question h3{margin:0 0 7px;font-size:14px}.dw-prompt{margin:0 0 10px;line-height:1.65}.dw-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.dw-options button{min-width:0;min-height:44px;padding:9px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);overflow-wrap:anywhere}.dw-options button.is-correct{background:#e2f0e4;border:2px solid #438052;color:#285b35;font-weight:800}.dw-options button.is-wrong{background:#f9e7e2;border:2px solid #c66a58;color:#873f35;font-weight:800}.dw-options button:disabled{opacity:1}.dw-feedback{margin:9px 0 0;font-size:12px;line-height:1.65;color:var(--muted)}.dw-feedback.good{color:#28623a}.dw-feedback.bad{color:#91483d}.dw-reset{min-height:44px;margin-top:5px}
+.dw-nav-hidden{display:none!important}
+@media(max-width:420px){.dw-entry-grid{grid-template-columns:1fr}.dw-entry{min-height:94px}.dw-item-grid{grid-template-columns:1fr}.dw-panel,.dw-section{padding:13px}}
+
+
+/* Guided demonstrative breakdown */
+.dw-selector-grid{display:grid;grid-template-columns:1fr 1fr auto;gap:9px;align-items:end;margin:14px 0}
+.dw-selector-grid label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:750;color:var(--muted)}
+.dw-selector-grid .field{width:100%;min-width:0;margin:0}
+.dw-random{min-height:46px;white-space:nowrap;padding:10px 14px}
+.dw-selected-card{display:flex;justify-content:space-between;gap:14px;align-items:center;margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:15px;background:#f4f7f8}
+.dw-selected-card>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.dw-selected-card small{font-size:11px;color:var(--muted)}
+.dw-selected-card strong{font-family:var(--font-japanese);font-size:30px;line-height:1.3;color:var(--ink)}
+.dw-selected-card p{margin:0;font-size:12px;line-height:1.6;color:var(--muted)}
+.dw-selected-card>p{max-width:48%;text-align:right}
+.dw-diagnosis{margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:15px;background:#fff}
+.dw-progress-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.dw-progress-row b{font-size:15px}.dw-progress-row span{font-size:11px;color:var(--muted);white-space:nowrap}
+.dw-step{padding:13px 0;border-top:1px solid var(--line)}
+.dw-step h3{margin:0 0 5px;font-size:14px}.dw-step>p{margin:0 0 10px;font-size:12px;line-height:1.6;color:var(--muted)}
+.dw-step-options{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.dw-choice{min-height:44px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-size:12px;line-height:1.5;text-align:left}
+.dw-choice:disabled{opacity:.55}.dw-choice.is-correct{border:2px solid #438052;background:#e8f3e9;color:#285b35;font-weight:800}.dw-choice.is-wrong{border:2px solid #c66a58;background:#f9e7e2;color:#873f35}
+.dw-feedback{min-height:20px;margin:9px 0;font-size:12px;line-height:1.6;color:#91483d}.dw-feedback.good{color:#28623a}
+.dw-build{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.dw-build h3{margin:0 0 10px;font-size:16px}
+.dw-preview-empty{padding:17px;border:1px dashed var(--line);border-radius:12px;background:#fafbfa;color:var(--muted);font-size:12px;line-height:1.7}
+.dw-preview-card{padding:15px;border:1px solid #cbd9df;border-radius:14px;background:linear-gradient(145deg,#f4f8fa,#eef3f5)}
+.dw-preview-tag{display:inline-block;margin-bottom:9px;padding:4px 8px;border-radius:999px;background:#dce9ee;color:#395868;font-size:10px;font-weight:800}
+.dw-preview-jp{font-family:var(--font-japanese);font-size:22px;font-weight:800;line-height:1.6;overflow-wrap:anywhere}
+.dw-preview-kana,.dw-preview-zh{margin-top:5px;font-size:13px;line-height:1.6}
+.dw-preview-rule{margin-top:10px;padding-top:9px;border-top:1px solid #d4dfe3;font-size:12px;line-height:1.65;color:var(--muted)}
+.dw-preview-trap{margin-top:10px;padding:10px;border-radius:10px;background:#fff8f2}
+.dw-preview-trap b{font-size:12px;color:#8b5038}.dw-preview-trap p{margin:4px 0 0;font-size:12px;line-height:1.6}
+@media(max-width:560px){.dw-selector-grid{grid-template-columns:1fr 1fr}.dw-selector-grid .dw-random{grid-column:1/-1;width:100%}.dw-selected-card{align-items:flex-start;flex-direction:column}.dw-selected-card>p{max-width:none;text-align:left}.dw-step-options{grid-template-columns:1fr}.dw-progress-row{align-items:flex-start;flex-direction:column}}
+
+
+/* Compact mobile controls and LEGO preview */
+.dw-action-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.dw-action-row button{min-height:42px;margin:0}
+.dw-selector-grid{margin:9px 0;gap:7px}
+.dw-selected-card{margin:8px 0;padding:10px}
+.dw-diagnosis{margin:10px 0;padding:10px}
+.dw-step{padding:9px 0}
+.dw-step h3{margin-bottom:7px}
+.dw-step-options{gap:6px}
+.dw-choice{min-height:44px;padding:7px 9px}
+.dw-progress-row{margin-bottom:5px}
+.dw-build{margin-top:10px;padding-top:10px}
+.dw-build h3{margin-bottom:7px}
+.dw-preview-card{padding:12px}
+.dw-preview-jp{font-size:20px}
+.dw-preview-kana,.dw-preview-zh{font-size:12px}
+.dw-preview-rule{margin-top:7px;padding-top:7px}
+.dw-preview-trap{margin-top:7px;padding:8px}
+.dw-module-description:empty{display:none}
+@media(max-width:560px){
+ .dw-panel{padding:10px}
+ .dw-selector-grid{grid-template-columns:1fr 1fr}
+ .dw-selector-grid .dw-random{grid-column:1/-1;min-height:40px}
+ .dw-step-options{grid-template-columns:1fr 1fr}
+ .dw-progress-row{align-items:center;flex-direction:row}
+ .dw-selected-card strong{font-size:27px}
+}
+@media(max-width:360px){.dw-step-options{grid-template-columns:1fr}.dw-action-row{gap:6px}}
+
+
+/* Demonstrative workbench: isolate layers and keep preview in normal mobile document flow. */
+#dw-workbench.dw-workbench-page:not(.hide){
+ position:relative;isolation:isolate;z-index:20;display:block!important;box-sizing:border-box;
+ width:100%;min-height:100vh;padding-bottom:max(24px,env(safe-area-inset-bottom));
+ background:#f6f7f5!important;color:var(--ink,#263238);opacity:1;overflow:visible!important;
+}
+#dw-workbench.dw-workbench-page::before{content:"";position:absolute;inset:0;z-index:-1;background:#f6f7f5;pointer-events:none;}
+body.dw-workbench-active{background:#f6f7f5!important;}
+body.dw-workbench-active .tabs,
+body.dw-workbench-active #audioSpeedControls,
+body.dw-workbench-active .audio-speed-controls,
+body.dw-workbench-active .modal-overlay,
+body.dw-workbench-active [role="dialog"],
+body.dw-workbench-active .dw-suspended-layer{display:none!important;visibility:hidden!important;pointer-events:none!important;}
+#dw-workbench .dw-diagnosis,#dw-workbench #dw-build,#dw-workbench #dw-preview,
+#dw-workbench #dw-preview .dw-preview-card,#dw-workbench #dw-preview .dw-preview-jp,
+#dw-workbench #dw-preview .dw-preview-kana,#dw-workbench #dw-preview .dw-preview-zh,
+#dw-workbench #dw-preview .dw-preview-rule,#dw-workbench #dw-preview .dw-preview-trap,
+#dw-workbench #dw-preview .dw-preview-trap-item{
+ box-sizing:border-box;position:relative;display:block!important;visibility:visible!important;
+ opacity:1!important;overflow:visible!important;max-height:none!important;height:auto!important;
+ clip:auto!important;content-visibility:visible!important;overflow-wrap:anywhere;word-break:normal;
+}
+#dw-workbench #dw-build{z-index:1;width:100%;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);scroll-margin-top:16px;}
+#dw-workbench #dw-preview{width:100%;min-width:0;min-height:0;}
+#dw-workbench #dw-preview[data-complete="false"] .dw-preview-empty{display:block!important;}
+#dw-workbench #dw-preview[data-complete="true"] .dw-preview-tag{display:inline-block!important;}
+#dw-workbench #dw-preview .dw-preview-card{width:100%;min-width:0;padding:12px;border:1px solid #cbd9df;border-radius:14px;background:linear-gradient(145deg,#f4f8fa,#eef3f5);}
+#dw-workbench #dw-preview .dw-preview-jp{font-family:var(--font-japanese);font-size:20px;font-weight:800;line-height:1.6;}
+#dw-workbench #dw-preview .dw-preview-kana,
+#dw-workbench #dw-preview .dw-preview-zh{margin-top:5px;font-size:13px;line-height:1.6;}
+#dw-workbench #dw-preview .dw-preview-rule{margin-top:8px;padding-top:8px;border-top:1px solid #d4dfe3;font-size:12px;line-height:1.65;color:var(--muted);}
+#dw-workbench #dw-preview .dw-preview-trap{margin-top:10px;padding:10px;border:1px solid #eadbd1;border-radius:10px;background:#fff8f2;}
+#dw-workbench #dw-preview .dw-preview-trap-item{display:block!important;margin-top:9px;padding-top:9px;border-top:1px solid #eadbd1;}
+#dw-workbench #dw-preview .dw-preview-trap-item small{font-size:11px;font-weight:800;color:#8b5038;}
+#dw-workbench #dw-preview .dw-preview-trap-item p{margin:4px 0;font-size:12px;line-height:1.6;overflow-wrap:anywhere;}
+#dw-workbench #dw-preview .dw-preview-mistake{color:#a34d43;text-decoration:line-through;}
+#dw-workbench #dw-preview .dw-preview-fix{font-weight:800;color:var(--ink,#263238);}
+#dw-workbench #dw-preview .dw-preview-note{color:var(--muted,#68736a);}
+#dw-workbench .dw-action-row{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;}
+#dw-workbench .dw-action-row button{position:relative;z-index:1;min-height:44px;margin:0;white-space:normal;}
+@media(max-width:360px){#dw-workbench .dw-action-row{gap:6px;}}
+
+/* Sentence assembly blocks and Japanese speech control (v8). */
+#dw-workbench #dw-preview .dw-lego-area{margin:10px 0 12px;padding:11px;border:1px solid #cbd9cf;border-radius:12px;background:#f1f6f1;}
+#dw-workbench #dw-preview .dw-lego-title{display:block;margin-bottom:9px;font-size:12px;color:#42624d;}
+#dw-workbench #dw-preview .dw-lego-track{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0;}
+#dw-workbench #dw-preview .dw-lego-piece{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:42px;min-height:43px;padding:5px 9px;border:1px solid #c7cfc5;border-radius:8px;background:linear-gradient(180deg,#fff,#edf1e9);box-shadow:0 2px 0 #d1d8ce;font-family:var(--font-japanese);overflow-wrap:anywhere;}
+#dw-workbench #dw-preview .dw-lego-piece small{font-family:inherit;font-size:9px;color:#68766a;line-height:1.3;}
+#dw-workbench #dw-preview .dw-lego-piece b{font-size:15px;line-height:1.45;}
+#dw-workbench #dw-preview .dw-lego-term{border-color:#9fb9a4;background:#e9f3e9;}
+#dw-workbench #dw-preview .dw-lego-particle{border-color:#c7d2df;background:#edf3f8;}
+#dw-workbench #dw-preview .dw-lego-predicate{border-color:#d8c6a4;background:#f8f1e4;}
+#dw-workbench #dw-preview .dw-lego-plus{font-size:13px;color:var(--muted);}
+#dw-workbench #dw-preview .dw-preview-jp-row{display:flex;align-items:center;gap:8px;min-width:0;}
+#dw-workbench #dw-preview .dw-preview-jp-row .dw-preview-jp{flex:1;min-width:0;}
+#dw-workbench{padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))!important;}
+body.dw-workbench-active{overflow-x:hidden;}
+
+
+/* v11: clearer LEGO studs, category contrast and capsule speech control. */
+#dw-workbench #dw-preview .dw-lego-area{padding:13px;background:linear-gradient(145deg,#edf5ef,#e8f0eb);border:1px solid #c6d8ca;border-radius:15px;}
+#dw-workbench #dw-preview .dw-lego-title{font-size:13px;margin-bottom:12px;}
+#dw-workbench #dw-preview .dw-lego-track{align-items:stretch;gap:7px;}
+#dw-workbench #dw-preview .dw-lego-piece{position:relative;min-width:48px;min-height:58px;padding:12px 10px 7px;border-width:1px;border-radius:10px;box-shadow:0 3px 0 rgba(54,75,59,.18),inset 0 1px 0 rgba(255,255,255,.9);gap:2px;}
+#dw-workbench #dw-preview .dw-lego-stud{position:absolute;top:-5px;left:50%;width:15px;height:6px;transform:translateX(-50%);border:1px solid currentColor;border-bottom:0;border-radius:5px 5px 0 0;background:inherit;opacity:.55;}
+#dw-workbench #dw-preview .dw-lego-piece small{font-size:9px;font-weight:750;white-space:nowrap;}
+#dw-workbench #dw-preview .dw-lego-piece b{font-size:16px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;}
+#dw-workbench #dw-preview .dw-lego-term{background:#e1f1e3;border-color:#8eb99a;color:#315f3c;}
+#dw-workbench #dw-preview .dw-lego-particle{background:#e5eef9;border-color:#9bb5d2;color:#355574;}
+#dw-workbench #dw-preview .dw-lego-predicate{background:#fff0d9;border-color:#d8b77d;color:#77531f;}
+#dw-workbench #dw-preview .dw-lego-phrase{background:#fff;border-color:#c9d2c8;color:#3f5142;}
+#dw-workbench #dw-preview .dw-lego-plus{align-self:center;font-weight:800;color:#87938a;}
+@media(max-width:380px){#dw-workbench #dw-preview .dw-lego-piece{min-width:42px;padding-left:7px;padding-right:7px;}}
+
+
+/* v12: refined stud-and-socket feel, compact labels and wrap-safe LEGO connectors. */
+#dw-workbench #dw-preview .dw-lego-track{align-items:stretch;column-gap:12px;row-gap:10px;overflow:visible;}
+#dw-workbench #dw-preview .dw-lego-piece{min-width:0;max-width:100%;padding:14px 11px 8px;border:1px solid currentColor;border-radius:9px;box-shadow:0 4px 0 rgba(49,70,54,.22),inset 0 1px 0 rgba(255,255,255,.95);overflow:visible;white-space:normal;overflow-wrap:anywhere;word-break:normal;}
+#dw-workbench #dw-preview .dw-lego-stud{top:-7px;width:19px;height:8px;border:1px solid currentColor;border-bottom:0;border-radius:6px 6px 0 0;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(218,230,218,.9));box-shadow:inset 0 1px 1px rgba(255,255,255,.9),0 -1px 0 rgba(255,255,255,.5);opacity:1;}
+#dw-workbench #dw-preview .dw-lego-piece:not(:last-child)::after{content:"";position:absolute;right:-8px;top:50%;width:8px;height:13px;transform:translateY(-50%);border:1px solid currentColor;border-left:0;border-radius:0 5px 5px 0;background:inherit;box-shadow:2px 1px 0 rgba(49,70,54,.10);}
+#dw-workbench #dw-preview .dw-lego-piece small{font-size:9px;font-weight:800;letter-spacing:.01em;line-height:1.25;}
+#dw-workbench #dw-preview .dw-lego-piece b{font-size:16px;line-height:1.45;white-space:normal;overflow-wrap:anywhere;word-break:normal;}
+#dw-workbench #dw-preview .dw-lego-plus{display:none!important;}
+@media(max-width:380px){#dw-workbench #dw-preview .dw-lego-track{column-gap:10px;row-gap:10px;}#dw-workbench #dw-preview .dw-lego-piece{padding-left:8px;padding-right:8px;}}
+
+/* v13: align LEGO studs and keep Japanese phrase blocks naturally wrap-safe. */
+#dw-workbench #dw-preview .dw-lego-track{align-items:stretch;padding:8px 2px 4px;column-gap:12px;row-gap:15px;}
+#dw-workbench #dw-preview .dw-lego-piece{flex:0 1 auto;max-width:100%;margin-top:0;word-break:normal;line-break:strict;}
+#dw-workbench #dw-preview .dw-lego-stud{top:-7px;z-index:1;}
+#dw-workbench #dw-preview .dw-lego-piece b{max-width:100%;white-space:normal;word-break:normal;line-break:strict;overflow-wrap:break-word;}
+#dw-workbench #dw-preview .dw-preview-jp{min-width:0;word-break:normal;line-break:strict;overflow-wrap:break-word;}
+
+
+/* v14: iPhone high-DPI readability pass; no sentence playback control. */
+#dw-workbench .dw-module-tab,
+#dw-workbench .dw-selector-grid label,
+#dw-workbench .dw-random,
+#dw-workbench .dw-action-row button{font-size:15px;font-weight:750;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+#dw-workbench .dw-selected-card small{font-size:14px;font-weight:700;color:#465966;}
+#dw-workbench .dw-selected-card p{font-size:14px;line-height:1.65;color:#40515c;}
+#dw-workbench .dw-progress-row b{font-size:17px;font-weight:800;color:#243746;}
+#dw-workbench .dw-progress-row span{font-size:14px;font-weight:650;color:#465966;}
+#dw-workbench .dw-step h3{font-size:17px;font-weight:800;line-height:1.45;color:#243746;}
+#dw-workbench .dw-choice{min-height:56px;padding:13px 12px;border:1.5px solid #aebdc7;border-radius:12px;background:#fff;color:#263b49;font-size:15.5px;font-weight:750;line-height:1.55;letter-spacing:.005em;text-align:left;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;touch-action:manipulation;}
+#dw-workbench .dw-choice:disabled{opacity:1;color:#263b49;background:#f1f5f7;border-color:#b8c5cd;}
+#dw-workbench .dw-choice.is-correct{border:2px solid #34734a;background:#e5f2e8;color:#205b35;font-weight:800;}
+#dw-workbench .dw-choice.is-wrong{border:2px solid #a94d40;background:#f9e9e5;color:#81382f;font-weight:800;}
+#dw-workbench .dw-feedback{font-size:14px;font-weight:650;line-height:1.7;color:#704238;}
+#dw-workbench .dw-preview-empty{font-size:14px;line-height:1.75;color:#465966;}
+#dw-workbench #dw-preview .dw-preview-tag{font-size:13px;font-weight:800;color:#294b5c;}
+#dw-workbench #dw-preview .dw-preview-jp{font-size:24px;font-weight:800;line-height:1.7;color:#1f303b;}
+#dw-workbench #dw-preview .dw-preview-kana,
+#dw-workbench #dw-preview .dw-preview-zh{font-size:15px;font-weight:600;line-height:1.75;color:#344752;}
+#dw-workbench #dw-preview .dw-preview-rule{font-size:14px;font-weight:550;line-height:1.8;color:#40515c;}
+#dw-workbench #dw-preview .dw-preview-trap b{font-size:14px;font-weight:800;}
+#dw-workbench #dw-preview .dw-preview-trap-item small{font-size:13px;font-weight:800;}
+#dw-workbench #dw-preview .dw-preview-trap-item p{font-size:14px;line-height:1.75;}
+#dw-workbench #dw-preview .dw-lego-title{font-size:15px;font-weight:800;color:#31543b;}
+#dw-workbench #dw-preview .dw-lego-piece small{font-size:11px;font-weight:800;color:#344b3b;}
+#dw-workbench #dw-preview .dw-lego-piece b{font-size:18px;font-weight:800;line-height:1.55;}
+@media(max-width:560px){
+ #dw-workbench .dw-choice{min-height:58px;padding:13px 11px;font-size:15px;}
+ #dw-workbench .dw-step h3{font-size:17px;}
+ #dw-workbench #dw-preview .dw-preview-jp{font-size:23px;}
+ #dw-workbench #dw-preview .dw-preview-kana,
+ #dw-workbench #dw-preview .dw-preview-zh{font-size:15px;}
+ #dw-workbench #dw-preview .dw-preview-rule{font-size:14px;}
+}
+@media(min-width:561px){
+ #dw-workbench .dw-choice{font-size:16px;min-height:58px;padding:14px;}
+}
