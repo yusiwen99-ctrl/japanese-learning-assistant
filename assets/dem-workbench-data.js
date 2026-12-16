@@ -1,6 +1,12 @@
 (function(global){'use strict';
 global.KOTONOHA_DEMONSTRATIVE_WORKBENCH={
- workbenchId:"demonstrative-workbench",title:"指示词工作台",subtitle:"物品指示词与地点指示词对比练习",
+ workbenchId:"demonstrative-workbench",title:"指示词工作台",subtitle:"物品指示词与地点指示词对比练习｜场景选择、三步拆解与句子拼装",
+ scenarios:{
+  "dem-obj-kore":"自己手边的物品","dem-obj-sore":"对方手边的物品","dem-obj-are":"双方都较远的物品","dem-obj-dore":"在多个物品中询问哪一个",
+  "dem-obj-kono":"指着自己手边的物品＋名词","dem-obj-sono":"指着对方手边的物品＋名词","dem-obj-ano":"指着远处物品＋名词","dem-obj-dono":"在多个名词中询问哪一个",
+  "dem-plc-koko":"说明自己所在的位置","dem-plc-soko":"说明对方附近的位置","dem-plc-asoko":"说明双方都较远的位置","dem-plc-doko":"询问地点在哪里",
+  "dem-plc-kochira":"礼貌地指向自己这边","dem-plc-sochira":"礼貌地指向对方那边","dem-plc-achira":"礼貌地指向远处方向","dem-plc-dochira":"礼貌询问地点／方向／哪一位"
+ },
  modules:[
   {id:"object-demonstratives",label:"物品指示词",description:"区分单独指代的代词（これ・それ・あれ・どれ）与必须接名词的连体词（この・その・あの・どの）。",groups:[
    {type:"pronoun",typeLabel:"物品代词（单独使用，不接名词）",items:[
