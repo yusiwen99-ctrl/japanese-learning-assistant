@@ -49,12 +49,15 @@ function buttonChoices(key,opts,enabled){
  return '<div class="dw-step-options">'+opts.map(o=>'<button type="button" class="dw-choice '+(chosen===o[0]?(chosen===expected(current())[key]?'is-correct':'is-wrong'):'')+'" data-dw-step="'+key+'" data-dw-value="'+o[0]+'" '+(!enabled?'disabled':'')+'>'+esc(o[1])+(chosen===o[0]?(chosen===expected(current())[key]?' ✓':' ✕'):'')+'</button>').join('')+'</div>';
 }
 function sentenceBlocks(item){
- const sentence=String(item.exampleJp||'').trim(),target=String(item.term||'').split(/[＋+]/)[0],marker='\uE000';
- let masked=sentence;if(target&&masked.includes(target))masked=masked.replace(target,marker);
+ const sentence=String(item.exampleJp||'').trim(),target=String(item.term||'').split(/[＋+]/)[0],termMarker='\uE000',predicateMarker='\uE001';
+ let masked=sentence,predicate='';
+ if(target&&masked.includes(target))masked=masked.replace(target,termMarker);
+ const predicateMatch=masked.match(/(ですか|でした|でしょう|ません|ますか|です|ます|ください|あります|います|だ)[。？！!?]?$/);
+ if(predicateMatch){predicate=predicateMatch[0];masked=masked.slice(0,-predicate.length)+predicateMarker;}
  const pieces=masked.split(/(から|まで|は|が|を|に|で|へ|と|の|も)/).filter(Boolean),particles=new Set(['から','まで','は','が','を','に','で','へ','と','の','も']);
  return pieces.map((part,index)=>{
-  const value=part.replace(marker,target);
-  const kind=part===marker?'词语':particles.has(part)?'助词':index===pieces.length-1&&/(です|ます|ください|あります|います|でした|ません|でしょう|だ)(か)?[。？！!?]?$/.test(value)?'谓语':'词块';
+  const value=part===termMarker?target:part===predicateMarker?predicate:part;
+  const kind=part===termMarker?'词语':part===predicateMarker?'谓语':particles.has(part)?'助词':'词块';
   return '<span class="dw-lego-piece dw-lego-'+(kind==='词语'?'term':kind==='助词'?'particle':kind==='谓语'?'predicate':'phrase')+'"><small>'+kind+'</small><b>'+esc(value)+'</b></span>';
  }).join('<span class="dw-lego-plus" aria-hidden="true">＋</span>');
 }
