@@ -35,9 +35,10 @@ function speakSentence(text,button){
  let result=false;
  try{
   const workbench=window.KotonohaVerbWorkbench;
-  if(workbench&&typeof workbench.say==='function')result=workbench.say(phrase,button);
+  const audio=window.KotonohaAudio;
+  if(workbench&&typeof workbench.say==='function')result=workbench.say(phrase,button,true);
+  else if(audio&&typeof audio.playText==='function')result=audio.playText(phrase,null,button);
   else if(typeof window.speak==='function')result=window.speak(phrase,button);
-  else if(window.KotonohaAudio&&typeof window.KotonohaAudio.playText==='function')result=window.KotonohaAudio.playText(phrase,null,button);
  }catch(error){result=false;}
  Promise.resolve(result).then(started=>{
   const token=Number(button.dataset.kotonohaPlayToken);
