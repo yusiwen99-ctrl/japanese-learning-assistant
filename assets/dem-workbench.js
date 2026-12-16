@@ -17,7 +17,7 @@ function expected(r){
 }
 function current(){return findRecord(selectedId);}
 function reset(){step=0;answers={};feedback='';}
-function setRecord(id){const record=findRecord(id);moduleIndex=record.module;selectedId=record.item.id;reset();render();}
+function setRecord(id){const record=findRecord(id);moduleIndex=record.module;selectedId=record.item.id;reset();quizAnswers={};render();}
 function optionsFor(r){
  const e=expected(r);
  return {
