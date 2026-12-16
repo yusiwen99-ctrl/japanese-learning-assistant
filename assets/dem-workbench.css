@@ -78,7 +78,7 @@
 
 
 /* Isolate the demonstrative workbench from every underlying page/layer. */
-#dw-workbench.dw-workbench-page{position:relative;isolation:isolate;z-index:20;display:block!important;box-sizing:border-box;width:100%;min-height:100vh;padding-bottom:max(24px,env(safe-area-inset-bottom));background:#f6f7f5!important;color:var(--ink,#263238);opacity:1;}
+#dw-workbench.dw-workbench-page:not(.hide){position:relative;isolation:isolate;z-index:20;display:block!important;box-sizing:border-box;width:100%;min-height:100vh;padding-bottom:max(24px,env(safe-area-inset-bottom));background:#f6f7f5!important;color:var(--ink,#263238);opacity:1;}
 #dw-workbench.dw-workbench-page::before{content:"";position:absolute;inset:0;z-index:-1;background:#f6f7f5;pointer-events:none;}
 body.dw-workbench-active{background:#f6f7f5!important;}
 body.dw-workbench-active .tabs,body.dw-workbench-active #audioSpeedControls,body.dw-workbench-active .audio-speed-controls,body.dw-workbench-active .modal-overlay,body.dw-workbench-active [role="dialog"],body.dw-workbench-active .dw-suspended-layer{display:none!important;visibility:hidden!important;pointer-events:none!important;}
