@@ -133,9 +133,6 @@ body.dw-workbench-active .dw-suspended-layer{display:none!important;visibility:h
 #dw-workbench #dw-preview .dw-lego-plus{font-size:13px;color:var(--muted);}
 #dw-workbench #dw-preview .dw-preview-jp-row{display:flex;align-items:center;gap:8px;min-width:0;}
 #dw-workbench #dw-preview .dw-preview-jp-row .dw-preview-jp{flex:1;min-width:0;}
-#dw-workbench #dw-preview .dw-speak-button{flex:0 0 42px;width:42px;min-width:42px;min-height:42px;border:1px solid #cbd9cf;border-radius:50%;background:#edf4ee;color:#365a40;font-size:19px;line-height:1;cursor:pointer;}
-#dw-workbench #dw-preview .dw-speak-button:active{transform:scale(.96);}
-#dw-workbench #dw-preview .dw-speech-status{min-height:16px;margin:2px 0 4px;font-size:11px;line-height:1.5;color:var(--muted);}
 #dw-workbench{padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))!important;}
 body.dw-workbench-active{overflow-x:hidden;}
 
@@ -153,11 +150,7 @@ body.dw-workbench-active{overflow-x:hidden;}
 #dw-workbench #dw-preview .dw-lego-predicate{background:#fff0d9;border-color:#d8b77d;color:#77531f;}
 #dw-workbench #dw-preview .dw-lego-phrase{background:#fff;border-color:#c9d2c8;color:#3f5142;}
 #dw-workbench #dw-preview .dw-lego-plus{align-self:center;font-weight:800;color:#87938a;}
-#dw-workbench #dw-preview .dw-speak-button{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;gap:6px;width:auto;min-width:88px;min-height:40px;padding:0 14px;border:1px solid #c5d6c8;border-radius:999px;background:linear-gradient(180deg,#f5fbf5,#e7f1e8);color:#315b3b;font-size:12px;font-weight:800;line-height:1;box-shadow:0 2px 0 #d3dfd4;touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
-#dw-workbench #dw-preview .dw-speak-button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
-#dw-workbench #dw-preview .dw-speak-button:active{transform:translateY(1px);box-shadow:0 1px 0 #d3dfd4;}
-#dw-workbench #dw-preview .dw-speech-status{min-height:18px;}
-@media(max-width:380px){#dw-workbench #dw-preview .dw-speak-button{min-width:76px;padding:0 10px;}#dw-workbench #dw-preview .dw-lego-piece{min-width:42px;padding-left:7px;padding-right:7px;}}
+@media(max-width:380px){#dw-workbench #dw-preview .dw-lego-piece{min-width:42px;padding-left:7px;padding-right:7px;}}
 
 
 /* v12: refined stud-and-socket feel, compact labels and wrap-safe LEGO connectors. */
@@ -176,3 +169,43 @@ body.dw-workbench-active{overflow-x:hidden;}
 #dw-workbench #dw-preview .dw-lego-stud{top:-7px;z-index:1;}
 #dw-workbench #dw-preview .dw-lego-piece b{max-width:100%;white-space:normal;word-break:normal;line-break:strict;overflow-wrap:break-word;}
 #dw-workbench #dw-preview .dw-preview-jp{min-width:0;word-break:normal;line-break:strict;overflow-wrap:break-word;}
+
+
+/* v14: iPhone high-DPI readability pass; no sentence playback control. */
+#dw-workbench .dw-module-tab,
+#dw-workbench .dw-selector-grid label,
+#dw-workbench .dw-random,
+#dw-workbench .dw-action-row button{font-size:15px;font-weight:750;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+#dw-workbench .dw-selected-card small{font-size:14px;font-weight:700;color:#465966;}
+#dw-workbench .dw-selected-card p{font-size:14px;line-height:1.65;color:#40515c;}
+#dw-workbench .dw-progress-row b{font-size:17px;font-weight:800;color:#243746;}
+#dw-workbench .dw-progress-row span{font-size:14px;font-weight:650;color:#465966;}
+#dw-workbench .dw-step h3{font-size:17px;font-weight:800;line-height:1.45;color:#243746;}
+#dw-workbench .dw-choice{min-height:56px;padding:13px 12px;border:1.5px solid #aebdc7;border-radius:12px;background:#fff;color:#263b49;font-size:15.5px;font-weight:750;line-height:1.55;letter-spacing:.005em;text-align:left;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;touch-action:manipulation;}
+#dw-workbench .dw-choice:disabled{opacity:1;color:#263b49;background:#f1f5f7;border-color:#b8c5cd;}
+#dw-workbench .dw-choice.is-correct{border:2px solid #34734a;background:#e5f2e8;color:#205b35;font-weight:800;}
+#dw-workbench .dw-choice.is-wrong{border:2px solid #a94d40;background:#f9e9e5;color:#81382f;font-weight:800;}
+#dw-workbench .dw-feedback{font-size:14px;font-weight:650;line-height:1.7;color:#704238;}
+#dw-workbench .dw-preview-empty{font-size:14px;line-height:1.75;color:#465966;}
+#dw-workbench #dw-preview .dw-preview-tag{font-size:13px;font-weight:800;color:#294b5c;}
+#dw-workbench #dw-preview .dw-preview-jp{font-size:24px;font-weight:800;line-height:1.7;color:#1f303b;}
+#dw-workbench #dw-preview .dw-preview-kana,
+#dw-workbench #dw-preview .dw-preview-zh{font-size:15px;font-weight:600;line-height:1.75;color:#344752;}
+#dw-workbench #dw-preview .dw-preview-rule{font-size:14px;font-weight:550;line-height:1.8;color:#40515c;}
+#dw-workbench #dw-preview .dw-preview-trap b{font-size:14px;font-weight:800;}
+#dw-workbench #dw-preview .dw-preview-trap-item small{font-size:13px;font-weight:800;}
+#dw-workbench #dw-preview .dw-preview-trap-item p{font-size:14px;line-height:1.75;}
+#dw-workbench #dw-preview .dw-lego-title{font-size:15px;font-weight:800;color:#31543b;}
+#dw-workbench #dw-preview .dw-lego-piece small{font-size:11px;font-weight:800;color:#344b3b;}
+#dw-workbench #dw-preview .dw-lego-piece b{font-size:18px;font-weight:800;line-height:1.55;}
+@media(max-width:560px){
+ #dw-workbench .dw-choice{min-height:58px;padding:13px 11px;font-size:15px;}
+ #dw-workbench .dw-step h3{font-size:17px;}
+ #dw-workbench #dw-preview .dw-preview-jp{font-size:23px;}
+ #dw-workbench #dw-preview .dw-preview-kana,
+ #dw-workbench #dw-preview .dw-preview-zh{font-size:15px;}
+ #dw-workbench #dw-preview .dw-preview-rule{font-size:14px;}
+}
+@media(min-width:561px){
+ #dw-workbench .dw-choice{font-size:16px;min-height:58px;padding:14px;}
+}
