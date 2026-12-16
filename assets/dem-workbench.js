@@ -29,11 +29,19 @@ function stopSentenceSpeech(){
  if(speechActive&&window.speechSynthesis&&typeof window.speechSynthesis.cancel==='function'){try{window.speechSynthesis.cancel();}catch(error){}}
  speechUtterance=null;speechActive=false;
 }
+function fallbackSentenceAudio(phrase){
+ const audio=window.KotonohaAudio;
+ if(audio&&typeof audio.playText==='function'){
+  try{return audio.playText(phrase,null,null)!==false;}catch(error){}
+ }
+ return false;
+}
 function speakSentence(text){
  const phrase=String(text||'').trim();
  if(!phrase){speechStatus='当前例句内容为空，无法朗读。';render();return;}
  if(!('speechSynthesis' in window)||typeof window.SpeechSynthesisUtterance!=='function'){
-  speechStatus='此浏览器未提供系统朗读功能。请使用设备的日语语音辅助功能。';render();return;
+  const used=fallbackSentenceAudio(phrase);
+  speechStatus=used?'系统朗读不可用，已尝试使用备用音频。':'此浏览器未提供可用的日语朗读。请检查设备日语语音设置。';render();return;
  }
  try{
   const synth=window.speechSynthesis;
@@ -51,7 +59,8 @@ function speakSentence(text){
    if(speechUtterance!==utterance)return;
    speechUtterance=null;speechActive=false;
    const reason=event&&event.error;
-   speechStatus=reason==='canceled'||reason==='interrupted'?'朗读已停止。':'系统日语语音暂不可用。请确认媒体音量，并在 iPhone「设置→辅助功能→朗读内容」中检查日语语音后重试。';
+   if(reason==='canceled'||reason==='interrupted')speechStatus='朗读已停止。';
+   else{const used=fallbackSentenceAudio(phrase);speechStatus=used?'系统语音异常，已切换备用音频／朗读。':'语音播放失败。请确认媒体音量，并在 iPhone「设置→辅助功能→朗读内容」中检查日语语音。';}
    render();
   };
   synth.resume();
