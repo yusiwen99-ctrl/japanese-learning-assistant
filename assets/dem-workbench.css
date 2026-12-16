@@ -89,3 +89,9 @@ body.dw-workbench-active .tabs,body.dw-workbench-active #audioSpeedControls,body
 .dw-preview-trap-item p{margin:4px 0;font-size:12px;line-height:1.6;overflow-wrap:anywhere;}
 .dw-preview-mistake{color:#a34d43;text-decoration:line-through;}
 .dw-preview-fix{font-weight:800;color:var(--ink,#263238);}
+
+/* Keep the sentence assembly preview visible and reachable after the third correct answer. */
+#dw-build{display:block!important;visibility:visible;opacity:1;scroll-margin-top:16px;}
+#dw-preview{display:block;min-height:0;visibility:visible;opacity:1;}
+#dw-preview[data-complete="true"]{display:block!important;visibility:visible!important;opacity:1!important;}
+#dw-preview[data-complete="true"] .dw-preview-card{display:block!important;visibility:visible!important;opacity:1!important;}
