@@ -75,3 +75,17 @@
  .dw-selected-card strong{font-size:27px}
 }
 @media(max-width:360px){.dw-step-options{grid-template-columns:1fr}.dw-action-row{gap:6px}}
+
+
+/* Isolate the demonstrative workbench from every underlying page/layer. */
+#dw-workbench.dw-workbench-page{position:relative;isolation:isolate;z-index:20;display:block!important;box-sizing:border-box;width:100%;min-height:100vh;padding-bottom:max(24px,env(safe-area-inset-bottom));background:#f6f7f5!important;color:var(--ink,#263238);opacity:1;}
+#dw-workbench.dw-workbench-page::before{content:"";position:absolute;inset:0;z-index:-1;background:#f6f7f5;pointer-events:none;}
+body.dw-workbench-active{background:#f6f7f5!important;}
+body.dw-workbench-active .tabs,body.dw-workbench-active #audioSpeedControls,body.dw-workbench-active .audio-speed-controls,body.dw-workbench-active .modal-overlay,body.dw-workbench-active [role="dialog"],body.dw-workbench-active .dw-suspended-layer{display:none!important;visibility:hidden!important;pointer-events:none!important;}
+#dw-preview[data-complete="true"]{display:block!important;visibility:visible!important;opacity:1!important;}
+#dw-preview[data-complete="true"] .dw-preview-card{display:block!important;visibility:visible!important;opacity:1!important;}
+.dw-preview-trap-item{margin-top:8px;padding-top:8px;border-top:1px solid #eadbd1;}
+.dw-preview-trap-item small{font-size:11px;font-weight:800;color:#8b5038;}
+.dw-preview-trap-item p{margin:4px 0;font-size:12px;line-height:1.6;overflow-wrap:anywhere;}
+.dw-preview-mistake{color:#a34d43;text-decoration:line-through;}
+.dw-preview-fix{font-weight:800;color:var(--ink,#263238);}
