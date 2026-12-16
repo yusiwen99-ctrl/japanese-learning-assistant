@@ -16,111 +16,39 @@ function expected(r){
  return {dimension,distance,usage};
 }
 function current(){return findRecord(selectedId);}
-let speechStatus='',sentencePlaybackToken=0,sentencePlaybackTarget=null,sentencePlaybackActive=false,sentencePlaybackTimers=[];
-function setSpeechStatus(message){
- speechStatus=String(message||'');
- const node=document.querySelector('#dw-preview .dw-speech-status');
- if(node)node.textContent=speechStatus;
-}
-function detachSentenceListeners(){
- if(!sentencePlaybackTarget)return;
- const target=sentencePlaybackTarget,handlers=target.handlers;
- if(target.audio&&handlers.audio){
-  target.audio.removeEventListener('playing',handlers.audio.playing);
-  target.audio.removeEventListener('ended',handlers.audio.ended);
-  target.audio.removeEventListener('error',handlers.audio.error);
- }
- if(target.utterance&&handlers.utterance){
-  target.utterance.removeEventListener('start',handlers.utterance.start);
-  target.utterance.removeEventListener('end',handlers.utterance.end);
-  target.utterance.removeEventListener('error',handlers.utterance.error);
- }
- sentencePlaybackTarget=null;
-}
-function attachSentenceTargets(token){
- if(token!==sentencePlaybackToken)return;
- const audio=window.KotonohaAudio;
- if(!audio||typeof audio.getPlaybackTarget!=='function')return;
- const current=audio.getPlaybackTarget();
- if(!sentencePlaybackTarget)sentencePlaybackTarget={audio:null,utterance:null,handlers:{audio:{},utterance:{}}};
- const record=sentencePlaybackTarget;
- const update=(message,finished)=>{if(token!==sentencePlaybackToken)return;setSpeechStatus(message);if(finished)sentencePlaybackActive=false;};
- if(current.audio&&current.audio!==record.audio&&typeof current.audio.addEventListener==='function'){
-  record.audio=current.audio;
-  record.handlers.audio.playing=()=>update('正在播放日语音频…',false);
-  record.handlers.audio.ended=()=>update('播放完成。',true);
-  record.handlers.audio.error=()=>{
-   update('音频文件暂不可用，正在切换系统日语语音兜底…',false);
-   const timer=window.setTimeout(()=>{
-    if(token!==sentencePlaybackToken)return;
-    attachSentenceTargets(token);
-    const latest=audio.getPlaybackTarget(),diagnostics=typeof audio.getDiagnostics==='function'?audio.getDiagnostics():null;
-    if(!latest.utterance&&diagnostics&&diagnostics.lastPlaybackEvent==='error'){
-     update('音频文件与系统日语朗读均未能启动。请检查网络、媒体音量及 iPhone 日语语音设置后重试。',true);
-    }
-   },0);
-   sentencePlaybackTimers.push(timer);
-  };
-  record.audio.addEventListener('playing',record.handlers.audio.playing);
-  record.audio.addEventListener('ended',record.handlers.audio.ended);
-  record.audio.addEventListener('error',record.handlers.audio.error);
- }
- if(current.utterance&&current.utterance!==record.utterance&&typeof current.utterance.addEventListener==='function'){
-  record.utterance=current.utterance;
-  record.handlers.utterance.start=()=>update('正在使用系统日语语音朗读…',false);
-  record.handlers.utterance.end=()=>update('朗读完成。',true);
-  record.handlers.utterance.error=()=>update('系统日语语音不可用或朗读失败。请检查媒体音量及 iPhone「设置→辅助功能→朗读内容」中的日语语音。',true);
-  record.utterance.addEventListener('start',record.handlers.utterance.start);
-  record.utterance.addEventListener('end',record.handlers.utterance.end);
-  record.utterance.addEventListener('error',record.handlers.utterance.error);
- }
-}
+let sentenceRequestId=0,sentencePlaybackToken=null;
 function stopSentenceSpeech(){
- const shouldStop=sentencePlaybackActive;
- sentencePlaybackToken++;
- detachSentenceListeners();
- sentencePlaybackTimers.forEach(timer=>window.clearTimeout(timer));
- sentencePlaybackTimers=[];
- sentencePlaybackActive=false;
- if(shouldStop&&window.KotonohaAudio&&typeof window.KotonohaAudio.stop==='function'){
-  try{window.KotonohaAudio.stop();}catch(error){}
+ sentenceRequestId++;
+ const token=sentencePlaybackToken;
+ sentencePlaybackToken=null;
+ const audio=window.KotonohaAudio;
+ if(Number.isInteger(token)&&audio&&typeof audio.stopIfCurrent==='function'){
+  try{audio.stopIfCurrent(token);}catch(error){}
  }
- setSpeechStatus('');
 }
 function speakSentence(text,button){
  const phrase=String(text||'').trim();
- if(!phrase){setSpeechStatus('当前例句内容为空，无法播放。');return;}
- // Only stop an existing sentence. An unconditional stop here cancels the
- // speech-synthesis unlock primed by audio.js during this same click.
- if(sentencePlaybackActive)stopSentenceSpeech();
- else{sentencePlaybackToken++;detachSentenceListeners();}
- const token=sentencePlaybackToken;
- sentencePlaybackActive=true;
- setSpeechStatus('正在启动日语朗读…');
+ if(!phrase||!button)return;
+ stopSentenceSpeech();
+ const requestId=sentenceRequestId;
+ delete button.dataset.kotonohaPlayToken;
  let result=false;
  try{
   const workbench=window.KotonohaVerbWorkbench;
-  if(workbench&&typeof workbench.say==='function')result=workbench.say(phrase,button,true);
+  if(workbench&&typeof workbench.say==='function')result=workbench.say(phrase,button);
+  else if(typeof window.speak==='function')result=window.speak(phrase,button);
   else if(window.KotonohaAudio&&typeof window.KotonohaAudio.playText==='function')result=window.KotonohaAudio.playText(phrase,null,button);
  }catch(error){result=false;}
- const immediateTarget=window.KotonohaAudio&&typeof window.KotonohaAudio.getPlaybackTarget==='function'?window.KotonohaAudio.getPlaybackTarget():null;
- if((result===false||!result)&&!(immediateTarget&&immediateTarget.utterance)){
-  sentencePlaybackActive=false;
-  setSpeechStatus('网站声音组件未能启动播放。当前浏览器可能不支持日语语音，请检查媒体音量、网络及 iPhone 日语语音设置。');
-  return;
- }
- attachSentenceTargets(token);
- const diagnostics=window.KotonohaAudio&&typeof window.KotonohaAudio.getDiagnostics==='function'?window.KotonohaAudio.getDiagnostics():null;
- const target=window.KotonohaAudio&&typeof window.KotonohaAudio.getPlaybackTarget==='function'?window.KotonohaAudio.getPlaybackTarget():null;
- if(target&&target.utterance)setSpeechStatus('已请求系统日语语音朗读…');
- else if(target&&target.audio)setSpeechStatus('正在加载日语例句音频…');
- else if(diagnostics&&diagnostics.lastPlaybackEvent==='error'){
-  sentencePlaybackActive=false;
-  setSpeechStatus('日语音频启动失败，且系统朗读不可用。请检查媒体音量及 iPhone 日语语音设置后重试。');
- }else setSpeechStatus('已请求播放；若无声音，请检查设备媒体音量与日语语音设置。');
- // Audio-file failure may create the fallback utterance asynchronously.
- const timer=window.setTimeout(()=>attachSentenceTargets(token),80);
- sentencePlaybackTimers.push(timer);
+ Promise.resolve(result).then(started=>{
+  const token=Number(button.dataset.kotonohaPlayToken);
+  const hasToken=Number.isInteger(token)&&token>0;
+  if(requestId!==sentenceRequestId){
+   if(hasToken&&window.KotonohaAudio&&typeof window.KotonohaAudio.stopIfCurrent==='function')window.KotonohaAudio.stopIfCurrent(token);
+   return;
+  }
+  if(hasToken)sentencePlaybackToken=token;
+  else if(started===false)button.setAttribute('aria-label','日语音频未能启动，请重试');
+ }).catch(()=>{});
 }
 function reset(){stopSentenceSpeech();step=0;answers={};feedback='';quizAnswers={};}
 function setRecord(id){const record=findRecord(id);moduleIndex=record.module;selectedId=record.item.id;reset();render();}
@@ -163,7 +91,7 @@ function renderPreview(preview,item,module,completed){
   const mistake=trap&&trap.mistake?trap.mistake:'（暂无误用示例）',fix=trap&&trap.fix?trap.fix:'（暂无正确表达）',note=trap&&trap.note?trap.note:'';
   return '<article class="dw-preview-trap-item"><small>易错提醒 '+(i+1)+'</small><p class="dw-preview-mistake"><b>常见误用：</b>'+esc(mistake)+'</p><p class="dw-preview-fix"><b>正确表达：</b>'+esc(fix)+'</p>'+(note?'<p class="dw-preview-note">'+esc(note)+'</p>':'')+'</article>';
  }).join(''):'<p class="dw-preview-note">当前模块暂无额外误用示例。</p>';
- preview.innerHTML='<div class="dw-preview-card"><div class="dw-preview-tag">✓ 三步全部正确 · 句子拼装完成</div><section class="dw-lego-area"><b class="dw-lego-title">🧱 乐高拼装台</b><div class="dw-lego-track">'+sentenceBlocks(item)+'</div></section><div class="dw-preview-jp-row"><div class="dw-preview-jp">'+esc(item.exampleJp||'例句暂缺')+'</div><button type="button" class="dw-speak-button" data-dw-speak data-audio-text="'+esc(item.exampleJp||'')+'" aria-label="播放日文例句语音" title="播放日文例句语音"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4z"/><path d="M16 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"/></svg><span>播放</span></button></div><p class="dw-speech-status" role="status">'+esc(speechStatus)+'</p><div class="dw-preview-kana"><b>假名：</b>'+esc(item.exampleKana||'假名暂缺')+'</div><div class="dw-preview-zh"><b>中文：</b>'+esc(item.exampleZh||'翻译暂缺')+'</div><div class="dw-preview-rule"><b>使用规则：</b>'+esc(item.rule||'规则暂缺')+'</div><section class="dw-preview-trap"><b>常见误用及正确表达</b>'+trapHtml+'</section></div>';
+ preview.innerHTML='<div class="dw-preview-card"><div class="dw-preview-tag">✓ 三步全部正确 · 句子拼装完成</div><section class="dw-lego-area"><b class="dw-lego-title">🧱 乐高拼装台</b><div class="dw-lego-track">'+sentenceBlocks(item)+'</div></section><div class="dw-preview-jp-row"><div class="dw-preview-jp">'+esc(item.exampleJp||'例句暂缺')+'</div><button type="button" class="dw-speak-button" data-dw-speak data-audio-text="'+esc(item.exampleJp||'')+'" aria-label="播放日文例句语音" title="播放日文例句语音"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4z"/><path d="M16 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"/></svg><span>播放</span></button></div><div class="dw-preview-kana"><b>假名：</b>'+esc(item.exampleKana||'假名暂缺')+'</div><div class="dw-preview-zh"><b>中文：</b>'+esc(item.exampleZh||'翻译暂缺')+'</div><div class="dw-preview-rule"><b>使用规则：</b>'+esc(item.rule||'规则暂缺')+'</div><section class="dw-preview-trap"><b>常见误用及正确表达</b>'+trapHtml+'</section></div>';
 }
 function render(){
  const module=data.modules[moduleIndex],r=current(),item=r.item,e=expected(r),opts=optionsFor(r);
