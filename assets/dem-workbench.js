@@ -41,9 +41,9 @@ function render(){
  $('dw-selected-meta').textContent=item.reading+'　｜　'+item.meaning+'　｜　'+item.distance;
  $('dw-selected-rule').textContent=item.rule;
  const completed=step>=3;
- $('dw-step1').innerHTML='<h3>第 1 步｜先判断维度</h3><p>你现在指的是物品，还是地点／方向？</p>'+buttonChoices('dimension',opts.dimension,step===0||answers.dimension!==undefined);
- $('dw-step2').innerHTML='<h3>第 2 步｜再判断距离／语境</h3><p>参照说话人与听话人的位置，或判断是否在提问。</p>'+buttonChoices('distance',opts.distance,step>=1||answers.distance!==undefined);
- $('dw-step3').innerHTML='<h3>第 3 步｜最后判断用法</h3><p>它是单独代词、名词前的连体修饰，还是场所／礼貌方向表达？</p>'+buttonChoices('usage',opts.usage,step>=2||answers.usage!==undefined);
+ $('dw-step1').innerHTML='<h3>第 1 步｜先判断维度</h3><p>你现在指的是物品，还是地点／方向？</p>'+buttonChoices('dimension',opts.dimension,step===0);
+ $('dw-step2').innerHTML='<h3>第 2 步｜再判断距离／语境</h3><p>参照说话人与听话人的位置，或判断是否在提问。</p>'+buttonChoices('distance',opts.distance,step===1);
+ $('dw-step3').innerHTML='<h3>第 3 步｜最后判断用法</h3><p>它是单独代词、名词前的连体修饰，还是场所／礼貌方向表达？</p>'+buttonChoices('usage',opts.usage,step===2);
  $('dw-progress').textContent='已完成 '+step+' / 3 步';
  $('dw-feedback').textContent=feedback;
  $('dw-feedback').className='dw-feedback '+(completed?'good':'');
