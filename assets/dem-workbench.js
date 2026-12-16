@@ -4,12 +4,7 @@ if(!data||!Array.isArray(data.modules))return;
 const $=id=>document.getElementById(id);
 const esc=value=>String(value==null?'':value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 let active=false,sourcePage='home',sourceScroll=0,sourceExpandedLevels=[],moduleIndex=0,selectedId='',step=0,answers={},feedback='';
-const sceneLabels={
-'dem-obj-kore':'自己手边的物品','dem-obj-sore':'对方手边的物品','dem-obj-are':'双方都较远的物品','dem-obj-dore':'在多个物品中询问哪一个',
-'dem-obj-kono':'指着自己手边的物品＋名词','dem-obj-sono':'指着对方手边的物品＋名词','dem-obj-ano':'指着远处物品＋名词','dem-obj-dono':'在多个名词中询问哪一个',
-'dem-plc-koko':'说明自己所在的位置','dem-plc-soko':'说明对方附近的位置','dem-plc-asoko':'说明双方都较远的位置','dem-plc-doko':'询问地点在哪里',
-'dem-plc-kochira':'礼貌地指向自己这边','dem-plc-sochira':'礼貌地指向对方那边','dem-plc-achira':'礼貌地指向远处方向','dem-plc-dochira':'礼貌询问地点／方向／哪一位'
-};
+const sceneLabels=data.scenarios||{};
 const allItems=()=>data.modules.flatMap((m,mi)=>m.groups.flatMap(g=>g.items.map(item=>({item,module:mi,group:g}))));
 const records=allItems();
 function findRecord(id){return records.find(r=>r.item.id===id)||records[0];}
