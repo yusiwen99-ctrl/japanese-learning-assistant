@@ -103,7 +103,8 @@ function speakSentence(text,button){
   if(workbench&&typeof workbench.say==='function')result=workbench.say(phrase,button,true);
   else if(window.KotonohaAudio&&typeof window.KotonohaAudio.playText==='function')result=window.KotonohaAudio.playText(phrase,null,button);
  }catch(error){result=false;}
- if(result===false||!result){
+ const immediateTarget=window.KotonohaAudio&&typeof window.KotonohaAudio.getPlaybackTarget==='function'?window.KotonohaAudio.getPlaybackTarget():null;
+ if((result===false||!result)&&!(immediateTarget&&immediateTarget.utterance)){
   sentencePlaybackActive=false;
   setSpeechStatus('网站声音组件未能启动播放。当前浏览器可能不支持日语语音，请检查媒体音量、网络及 iPhone 日语语音设置。');
   return;
