@@ -16,8 +16,8 @@ function expected(r){
  return {dimension,distance,usage};
 }
 function current(){return findRecord(selectedId);}
-function reset(){step=0;answers={};feedback='';}
-function setRecord(id){const record=findRecord(id);moduleIndex=record.module;selectedId=record.item.id;reset();quizAnswers={};render();}
+function reset(){step=0;answers={};feedback='';quizAnswers={};}
+function setRecord(id){const record=findRecord(id);moduleIndex=record.module;selectedId=record.item.id;reset();render();}
 function optionsFor(r){
  const e=expected(r);
  return {
@@ -29,6 +29,23 @@ function optionsFor(r){
 function buttonChoices(key,opts,enabled){
  const chosen=answers[key];
  return '<div class="dw-step-options">'+opts.map(o=>'<button type="button" class="dw-choice '+(chosen===o[0]?(chosen===expected(current())[key]?'is-correct':'is-wrong'):'')+'" data-dw-step="'+key+'" data-dw-value="'+o[0]+'" '+(!enabled?'disabled':'')+'>'+esc(o[1])+(chosen===o[0]?(chosen===expected(current())[key]?' ✓':' ✕'):'')+'</button>').join('')+'</div>';
+}
+function renderPreview(preview,item,module,completed){
+ preview.dataset.complete=String(completed);
+ preview.setAttribute('aria-live','polite');
+ preview.setAttribute('aria-label',completed?'完整句子拼装预览':'等待完成三步判析');
+ if(!completed){
+  preview.innerHTML='<div class="dw-preview-empty">完成三步判析后显示完整句子拼装、假名、中文、使用规则与误用提醒。</div>';
+  return;
+ }
+ const traps=Array.isArray(module.traps)?module.traps:[];
+ const trapHtml=traps.length?traps.map((trap,i)=>{
+  const mistake=trap&&trap.mistake?trap.mistake:'（暂无误用示例）';
+  const fix=trap&&trap.fix?trap.fix:'（暂无正确表达）';
+  const note=trap&&trap.note?trap.note:'';
+  return '<article class="dw-preview-trap-item"><small>易错提醒 '+(i+1)+'</small><p class="dw-preview-mistake"><b>常见误用：</b>'+esc(mistake)+'</p><p class="dw-preview-fix"><b>正确表达：</b>'+esc(fix)+'</p>'+(note?'<p class="dw-preview-note">'+esc(note)+'</p>':'')+'</article>';
+ }).join(''):'<p class="dw-preview-note">当前模块暂无额外误用示例。</p>';
+ preview.innerHTML='<div class="dw-preview-card"><div class="dw-preview-tag">✓ 三步全部正确 · 句子拼装完成</div><div class="dw-preview-jp">'+esc(item.exampleJp||'例句暂缺')+'</div><div class="dw-preview-kana"><b>假名：</b>'+esc(item.exampleKana||'假名暂缺')+'</div><div class="dw-preview-zh"><b>中文：</b>'+esc(item.exampleZh||'翻译暂缺')+'</div><div class="dw-preview-rule"><b>使用规则：</b>'+esc(item.rule||'规则暂缺')+'</div><section class="dw-preview-trap"><b>常见误用及正确表达</b>'+trapHtml+'</section></div>';
 }
 function render(){
  const module=data.modules[moduleIndex],r=current(),item=r.item,e=expected(r),opts=optionsFor(r);
@@ -47,7 +64,7 @@ function render(){
  $('dw-progress').textContent='已完成 '+['dimension','distance','usage'].filter(key=>answers[key]===e[key]).length+' / 3 步';
  $('dw-feedback').textContent=feedback;
  $('dw-feedback').className='dw-feedback '+(completed?'good':'');
- const preview=$('dw-preview');preview.dataset.complete=String(completed);preview.setAttribute('aria-live','polite');preview.innerHTML=completed?'<div class="dw-preview-card"><div class="dw-preview-tag">乐高拼装完成</div><div class="dw-preview-jp">'+esc(item.exampleJp)+'</div><div class="dw-preview-kana">假名：'+esc(item.exampleKana)+'</div><div class="dw-preview-zh">中文：'+esc(item.exampleZh)+'</div><div class="dw-preview-rule">词语规则：'+esc(item.rule)+'</div><div class="dw-preview-trap"><b>常见误用提醒</b>'+module.traps.map((trap,i)=>'<article class="dw-preview-trap-item"><small>易错提醒 '+(i+1)+'</small><p class="dw-preview-mistake">'+esc(trap.mistake)+'</p><p class="dw-preview-fix">'+esc(trap.fix)+'</p><p>'+esc(trap.note)+'</p></article>').join('')+'</div></div>':'<div class="dw-preview-empty">完成三步判析后显示完整句子拼装、假名、中文与误用提示。</div>';
+ renderPreview($('dw-preview'),item,module,completed);
  $('dw-traps').innerHTML=module.traps.map((trap,i)=>'<article class="dw-trap"><div class="dw-trap-label">易错提醒 '+(i+1)+'</div><p class="dw-mistake">'+esc(trap.mistake)+'</p><p class="dw-fix">'+esc(trap.fix)+'</p><p class="dw-trap-note">'+esc(trap.note)+'</p></article>').join('');
  $('dw-quizzes').innerHTML=module.quizzes.map((q,i)=>{const selected=quizAnswers[q.id],done=Number.isInteger(selected),correct=done&&selected===q.answer;return '<article class="dw-question"><h3>练习 '+(i+1)+'</h3><p>'+esc(q.prompt)+'</p><div class="dw-options">'+q.options.map((v,j)=>'<button type="button" data-dw-answer="'+j+'" data-dw-qid="'+esc(q.id)+'" '+(done?'disabled':'')+' class="'+(done&&j===selected?(correct?'is-correct':'is-wrong'):'')+'">'+esc(v)+'</button>').join('')+'</div><p class="dw-feedback">'+(done?(correct?'回答正确！':'正确答案：'+esc(q.options[q.answer])+'。')+esc(q.explanation):'请选择一个答案。')+'</p></article>';}).join('');
 }
