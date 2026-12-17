@@ -200,6 +200,12 @@
   function closeQuickNote() {
     const overlay = $('notebookQuickOverlay');
     if (!overlay) return;
+    const draft = notes.find((item) => item.id === quickNoteId);
+    if (draft && !draft.content.trim()) {
+      notes = notes.filter((item) => item.id !== quickNoteId);
+      persist();
+      renderList();
+    }
     overlay.hidden = true;
     overlay.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('notebook-lock-scroll');
@@ -208,6 +214,12 @@
 
   function bind() {
     $('notebookNew')?.addEventListener('click', newMainNote);
+    $('notebookCopyAll')?.addEventListener('click', () => {
+      const content = notes.map((note, index) =>
+        '【' + (index + 1) + '】' + note.source + ' · ' + formatTime(note.updatedAt) + '\\n' + note.content
+      ).join('\\n\\n--------------------\\n\\n');
+      if (content) copyText(content);
+    });
     $('notebookEditor')?.addEventListener('input', (event) => {
       if (selectedId) updateNote(selectedId, event.target.value);
     });
