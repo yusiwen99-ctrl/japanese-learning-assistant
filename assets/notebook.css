@@ -38,3 +38,18 @@
 .notebook-lock-scroll{overflow:hidden}
 @media(min-width:700px){.notebook-layout{grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr)}.notebook-editor{min-height:360px}}
 @media(max-width:420px){.notebook-fab{right:13px;padding:10px 13px;bottom:calc(80px + env(safe-area-inset-bottom))}.notebook-quick-sheet{padding:16px;border-radius:22px}.notebook-quick-input{min-height:170px}}
+
+/* Editable LEGO note blocks */
+.notebook-lego-panel{margin:0 0 12px;padding:13px;border:1px solid #E2E5DA;border-radius:17px;background:linear-gradient(145deg,#F7F6EF,#EDF1E9)}
+.notebook-lego-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;color:#39483C}
+.notebook-lego-heading strong{font-size:14px}
+.notebook-lego-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.notebook-lego-block{min-width:0;padding:9px;border:1px solid #DDE3D7;border-radius:13px;background:#FFFEFB;box-shadow:0 3px 9px #343B3608}
+.notebook-lego-block label{display:block;margin-bottom:6px;color:#52634F;font-size:12px;font-weight:700}
+.notebook-lego-block textarea{display:block;width:100%;min-height:42px;padding:7px;border:1px solid #E6E6DE;border-radius:9px;background:#FBFAF6;color:#343B36;font:13px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;resize:vertical}
+.notebook-lego-block textarea:focus{outline:2px solid #82917D55;border-color:#82917D}
+.notebook-lego-insert{margin-top:6px;padding:5px 10px;border:1px solid #DDE3D7;border-radius:999px;background:#F0F3EC;color:#52634F;font-size:11px}
+.notebook-lego-hint{margin:9px 0 0;color:#8A8175;font-size:11px;line-height:1.5}
+.notebook-quick-sheet .notebook-quick-input{min-height:130px}
+.notebook-fab[hidden]{display:none!important}
+@media(max-width:380px){.notebook-lego-grid{grid-template-columns:minmax(0,1fr)}}
