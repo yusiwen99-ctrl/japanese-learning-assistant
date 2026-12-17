@@ -263,9 +263,11 @@
       const id = quickNoteId;
       const input = $('notebookQuickInput');
       if (id && input) updateNote(id, input.value);
+      const hasSavedNote = !!(id && notes.some((item) => item.id === id));
       closeQuickNote();
-      if (id && notes.some((item) => item.id === id)) selectNote(id);
       if (typeof window.go === 'function') window.go('notebook');
+      if (hasSavedNote) selectNote(id);
+      else clearEditor();
     });
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && $('notebookQuickOverlay') && !$('notebookQuickOverlay').hidden) closeQuickNote();
