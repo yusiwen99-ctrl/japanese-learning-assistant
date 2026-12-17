@@ -288,7 +288,7 @@
     if (!input) return;
     const addition = String(value || '').trim();
     if (!addition) return;
-    input.value = input.value.trim() ? input.value.replace(/\\s+$/, '') + (/[、。！？!?]$/.test(input.value.trim()) ? '' : ' ') + addition : addition;
+    input.value = input.value.trim() ? input.value.replace(/\s+$/, '') + (/[、。！？!?]$/.test(input.value.trim()) ? '' : ' ') + addition : addition;
     input.dispatchEvent(new Event('input', { bubbles: true }));
     input.focus();
   }
