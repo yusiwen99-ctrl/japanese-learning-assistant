@@ -7,7 +7,7 @@
   let notes = [];
   let selectedId = null;
   let quickNoteId = null;
-  let saveTimer = null;
+  let storageReady = true;
 
   function readNotes() {
     try {
@@ -18,12 +18,20 @@
         item && typeof item.id === 'string' && typeof item.content === 'string'
       ) : [];
     } catch (error) {
+      storageReady = false;
       console.warn('[Kotonoha Notebook] 无法读取随手记数据：', error);
       return [];
     }
   }
 
   function persist() {
+    if (!storageReady) {
+      const status = $('notebookSaveStatus');
+      if (status) status.textContent = '读取失败，为保护原有笔记，本次已暂停保存。';
+      const quickStatus = $('notebookQuickStatus');
+      if (quickStatus) quickStatus.textContent = '读取失败，已暂停保存以保护原有笔记。';
+      return false;
+    }
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
       return true;
