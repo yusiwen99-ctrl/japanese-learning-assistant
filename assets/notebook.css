@@ -1,0 +1,39 @@
+.home-notebook-card{background:linear-gradient(135deg,#FFFEFB 0%,#F0F3EC 100%);border:1px solid #DDE4D8;position:relative;overflow:hidden}
+.home-notebook-card:after{content:"ノート";position:absolute;right:14px;bottom:5px;font-family:Georgia,serif;font-size:38px;color:#82917D;opacity:.12;pointer-events:none}
+#notebook{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+.notebook-intro{padding:17px;border:1px solid #E1E5DB;border-radius:18px;background:linear-gradient(135deg,#F8F6F0,#E8EDE5);margin-bottom:14px}
+.notebook-intro strong{display:block;font-size:19px;color:#39483C}
+.notebook-intro p{margin:6px 0 0;color:#687267;font-size:13px;line-height:1.65}
+.notebook-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:13px}
+.notebook-list-panel,.notebook-edit-panel{padding:14px;border:1px solid #E4E0D7;border-radius:18px;background:#FFFEFB;box-shadow:0 8px 24px #343B3609;min-width:0}
+.notebook-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.notebook-panel-head strong{font-size:15px}
+.notebook-note-list{display:grid;gap:9px}
+.notebook-note-card{padding:11px;border:1px solid #E8E5DC;border-radius:14px;background:#FBFAF6;min-width:0}
+.notebook-note-card.is-selected{border-color:#AAB9A5;background:#F0F4ED}
+.notebook-note-main{display:grid;gap:5px;width:100%;padding:0;border:0;background:transparent;text-align:left;color:#343B36}
+.notebook-note-main strong{font-size:14px;overflow-wrap:anywhere}
+.notebook-note-main span{font-size:12px;color:#697267;line-height:1.55;overflow-wrap:anywhere}
+.notebook-note-main small{font-size:10px;color:#9A7568}
+.notebook-note-actions{display:flex;gap:7px;justify-content:flex-end;margin-top:9px}
+.notebook-action{padding:6px 10px;border:1px solid #E0E2D9;border-radius:999px;background:#FFFEFB;color:#596D5C;font-size:11px}
+.notebook-empty{padding:22px 14px;border:1px dashed #D8DED3;border-radius:14px;color:#747B71;font-size:13px;line-height:1.7;text-align:center}
+.notebook-editor{width:100%;min-height:230px;padding:13px;border:1px solid #E2E3DA;border-radius:14px;background:#FFFefa;color:#343B36;font:15px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;resize:vertical}
+.notebook-editor:focus,.notebook-quick-input:focus{outline:2px solid #82917D55;border-color:#82917D}
+.notebook-editor-meta{margin:8px 0 0;color:#8A8175;font-size:11px;line-height:1.5}
+.notebook-save-status{min-height:18px;margin:8px 0 0;color:#637660;font-size:11px}
+.notebook-fab{position:fixed;z-index:30;right:17px;bottom:calc(82px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:7px;padding:11px 15px;border:1px solid rgba(255,255,255,.85);border-radius:999px;background:rgba(89,109,92,.94);color:#fff;box-shadow:0 8px 24px rgba(38,51,40,.24);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.notebook-fab span{font-size:19px;line-height:1}
+.notebook-fab small{font-size:12px;font-weight:700}
+.notebook-quick-overlay{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center;padding:16px 12px calc(12px + env(safe-area-inset-bottom));background:rgba(29,36,30,.36);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.notebook-quick-overlay[hidden]{display:none}
+.notebook-quick-sheet{width:min(100%,620px);max-height:min(78dvh,680px);overflow:auto;padding:18px;border:1px solid rgba(255,255,255,.8);border-radius:24px;background:#FFFEFB;box-shadow:0 18px 60px #20282030}
+.notebook-quick-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.notebook-quick-head strong{font-size:17px;color:#39483C}
+.notebook-quick-source{margin:6px 0 12px;color:#8A8175;font-size:11px}
+.notebook-quick-input{display:block;width:100%;min-height:190px;padding:14px;border:1px solid #E2E3DA;border-radius:15px;background:#FCFBF7;color:#343B36;font:15px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;resize:vertical}
+.notebook-quick-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.notebook-quick-status{margin:9px 0 0;color:#637660;font-size:11px;min-height:16px}
+.notebook-lock-scroll{overflow:hidden}
+@media(min-width:700px){.notebook-layout{grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr)}.notebook-editor{min-height:360px}}
+@media(max-width:420px){.notebook-fab{right:13px;padding:10px 13px;bottom:calc(80px + env(safe-area-inset-bottom))}.notebook-quick-sheet{padding:16px;border-radius:22px}.notebook-quick-input{min-height:170px}}
