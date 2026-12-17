@@ -376,7 +376,7 @@
     hint.textContent = '辅助试标仅供参考，请按语境随手微调。方块内容会同步到当前草稿并自动保存。';
     panel.append(heading, grid, hint);
     input.parentNode.insertBefore(panel, input);
-    if (inputId === 'notebookEditor') panel.addEventListener('pointerdown', () => { preserveEditorOnBlur = true; });
+    if (inputId === 'notebookEditor') panel.addEventListener('pointerdown', () => { preserveEditorOnBlur = true; window.setTimeout(() => { preserveEditorOnBlur = false; }, 0); });
     panel.addEventListener('change', () => syncLegoToDraft(panelId, inputId));
   }
 
