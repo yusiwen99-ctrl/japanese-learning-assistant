@@ -50,6 +50,11 @@
   }
 
   function pageSource() {
+    const modal = $('modal');
+    if (modal && !modal.classList.contains('hide')) {
+      const modalTitle = $('modalTitle')?.textContent.trim();
+      if (modalTitle) return modalTitle.slice(0, 30);
+    }
     const page = document.querySelector('main section.page:not(.hide)');
     const id = page ? page.id : 'home';
     const labels = {
@@ -267,6 +272,7 @@
     quick.className = 'notebook-fab';
     quick.setAttribute('aria-label', '打开言和随手记');
     quick.innerHTML = '<span aria-hidden="true">✎</span><small>随手记</small>';
+    quick.addEventListener('click', openQuickNote);
     document.body.appendChild(quick);
   }
 
