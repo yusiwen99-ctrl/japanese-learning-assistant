@@ -10,6 +10,7 @@
   let pageObserver = null;
   let editorDraftTimer = null;
   let editingExistingNote = false;
+  let preserveEditorOnBlur = false;
 
   function readNotes() {
     try {
@@ -119,6 +120,7 @@
   }
 
   function selectNote(id) {
+    if (editorDraftTimer) window.clearTimeout(editorDraftTimer);
     selectedId = id;
     editingExistingNote = true;
     const note = notes.find((item) => item.id === id);
@@ -257,7 +259,7 @@
       }
     });
     $('notebookEditor')?.addEventListener('blur', () => {
-      if (editingExistingNote) return;
+      if (editingExistingNote || preserveEditorOnBlur) { preserveEditorOnBlur = false; return; }
       const editor = $('notebookEditor');
       if (editor && editor.value.trim()) {
         if (editorDraftTimer) window.clearTimeout(editorDraftTimer);
@@ -374,6 +376,7 @@
     hint.textContent = '辅助试标仅供参考，请按语境随手微调。方块内容会同步到当前草稿并自动保存。';
     panel.append(heading, grid, hint);
     input.parentNode.insertBefore(panel, input);
+    if (inputId === 'notebookEditor') panel.addEventListener('pointerdown', () => { preserveEditorOnBlur = true; });
     panel.addEventListener('change', () => syncLegoToDraft(panelId, inputId));
   }
 
