@@ -9,6 +9,7 @@
   let storageReady = true;
   let pageObserver = null;
   let editorDraftTimer = null;
+  let editingExistingNote = false;
 
   function readNotes() {
     try {
@@ -119,6 +120,7 @@
 
   function selectNote(id) {
     selectedId = id;
+    editingExistingNote = true;
     const note = notes.find((item) => item.id === id);
     const editor = $('notebookEditor');
     if (!editor || !note) return;
@@ -240,6 +242,7 @@
       if (content) copyText(content);
     });
     $('notebookEditor')?.addEventListener('input', (event) => {
+      if (!event.target.value.trim() && !editingExistingNote) return;
       const value = event.target.value;
       if (selectedId) updateNote(selectedId, value);
       else if (value.trim()) {
@@ -251,11 +254,11 @@
       }
     });
     $('notebookEditor')?.addEventListener('blur', () => {
-      if (selectedId) return;
+      if (editingExistingNote) return;
       const editor = $('notebookEditor');
       if (editor && editor.value.trim()) {
         if (editorDraftTimer) window.clearTimeout(editorDraftTimer);
-        editorDraftTimer = window.setTimeout(() => { editor.value = ''; clearLegoFields('notebookEditorLegoPanel'); }, 0);
+        editorDraftTimer = window.setTimeout(() => { editor.value = ''; selectedId = null; clearLegoFields('notebookEditorLegoPanel'); }, 0);
       }
     });
     $('notebookQuickButton')?.addEventListener('click', openQuickNote);
