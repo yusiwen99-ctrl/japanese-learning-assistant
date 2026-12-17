@@ -187,7 +187,7 @@
   function clearEditor() {
     const editor = $('notebookEditor');
     if (editor) { editor.value = ''; editor.disabled = false; editor.placeholder = '点击这里直接开始记录，输入后会自动创建并保存……'; }
-    if ($('notebookEditorMeta')) $('notebookEditorMeta').textContent = '选择一条记录开始编辑，或新建记录。';
+    if ($('notebookEditorMeta')) $('notebookEditorMeta').textContent = '点击这里直接落笔，输入后自动创建并保存；也可以先选择已有记录。';
   }
 
   function newMainNote() {
@@ -359,7 +359,7 @@
       const token = tokens[index];
       const isParticle = /^(は|が|を|に|で|へ|と|も|から|まで|の)$/.test(token);
       const nextToken = tokens[index + 1] || '';
-      const target = isParticle ? particleTarget(token)
+      const target = isParticle ? (ambiguous.has(token) ? 'pending' : 'particle')
         : /^(は|が|を|に|で|へ|と|も|から|まで|の)$/.test(nextToken) ? particleTarget(nextToken)
         : 'pending';
       fields[target].value += (fields[target].value ? '' : '') + token;
