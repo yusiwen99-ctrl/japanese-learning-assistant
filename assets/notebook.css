@@ -53,3 +53,8 @@
 .notebook-quick-sheet .notebook-quick-input{min-height:130px}
 .notebook-fab[hidden]{display:none!important}
 @media(max-width:380px){.notebook-lego-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* LEGO editor integration */
+#notebookEditorLegoPanel{margin-top:12px}
+#notebookEditorLegoPanel .notebook-lego-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:380px){#notebookEditorLegoPanel .notebook-lego-grid{grid-template-columns:minmax(0,1fr)}}
