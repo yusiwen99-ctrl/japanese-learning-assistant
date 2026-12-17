@@ -204,7 +204,10 @@
     if (!overlay) return;
     if (quickNoteId) {
       const previous = notes.find((item) => item.id === quickNoteId);
-      if (previous && !previous.content.trim()) notes = notes.filter((item) => item.id !== quickNoteId);
+      if (previous && !previous.content.trim()) {
+        notes = notes.filter((item) => item.id !== quickNoteId);
+        persist();
+      }
     }
     const note = createNote('', pageSource());
     quickNoteId = note.id;
