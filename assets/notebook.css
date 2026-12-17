@@ -1,5 +1,6 @@
-.home-notebook-card{background:linear-gradient(135deg,#FFFEFB 0%,#F0F3EC 100%);border:1px solid #DDE4D8;position:relative;overflow:hidden}
-.home-notebook-card:after{content:"ノート";position:absolute;right:14px;bottom:5px;font-family:Georgia,serif;font-size:38px;color:#82917D;opacity:.12;pointer-events:none}
+.dw-entry-notebook{background:linear-gradient(135deg,#FFFEFB 0%,#F0F3EC 100%)!important;border-color:#DDE4D8!important;color:#39483C!important}
+.dw-entry-notebook span{color:#39483C!important}
+.dw-entry-notebook small{color:#687267!important}
 #notebook{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 .notebook-intro{padding:17px;border:1px solid #E1E5DB;border-radius:18px;background:linear-gradient(135deg,#F8F6F0,#E8EDE5);margin-bottom:14px}
 .notebook-intro strong{display:block;font-size:19px;color:#39483C}
