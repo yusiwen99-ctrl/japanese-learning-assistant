@@ -237,6 +237,9 @@
       if (selectedId) updateNote(selectedId, event.target.value);
     });
     $('notebookQuickButton')?.addEventListener('click', openQuickNote);
+    document.addEventListener('click', (event) => {
+      if (event.target.closest('[data-notebook-entry]') && typeof window.go === 'function') window.go('notebook');
+    });
     $('notebookQuickClose')?.addEventListener('click', closeQuickNote);
     $('notebookQuickOverlay')?.addEventListener('click', (event) => {
       if (event.target === $('notebookQuickOverlay')) closeQuickNote();
