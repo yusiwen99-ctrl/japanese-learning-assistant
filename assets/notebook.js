@@ -312,6 +312,8 @@
     if (!input) return;
     const addition = String(value || '').trim();
     if (!addition) return;
+    const existingLines = input.value.split(/\r?\n/).map((line) => line.trim());
+    if (existingLines.includes(addition)) return;
     input.value = input.value.trim() ? input.value.replace(/\s+$/, '') + '\n' + addition : addition;
     input.dispatchEvent(new Event('input', { bubbles: true }));
     input.focus();
@@ -331,6 +333,10 @@
       return value ? '【' + label + '】' + value : '';
     }).filter(Boolean).join('\n');
     if (!formatted) return;
+    const sentence = panel.querySelector('[data-lego-key="sentence"] textarea')?.value.trim() || '';
+    panel.dataset.syncedDraft = formatted;
+    panel.dataset.sourceSentence = sentence;
+    if (input.value === formatted) return;
     input.value = formatted;
     input.dispatchEvent(new Event('input', { bubbles: true }));
   }
@@ -382,9 +388,14 @@
 
   function assistSplit(inputId, panelId) {
     const input = $(inputId);
-    const sentence = input?.value.trim();
     const panel = $(panelId);
-    if (!sentence || !panel) return;
+    if (!input || !panel) return;
+    const sentenceField = panel.querySelector('[data-lego-key="sentence"] textarea');
+    const inputValue = input.value.trim();
+    const sentence = panel.dataset.syncedDraft === inputValue
+      ? (sentenceField?.value.trim() || panel.dataset.sourceSentence || inputValue)
+      : inputValue;
+    if (!sentence) return;
     const fields = {};
     LEGO_BLOCKS.forEach(([key]) => {
       const host = panel.querySelector('[data-lego-key="' + key + '"] textarea');
@@ -392,6 +403,7 @@
     });
     Object.values(fields).forEach((field) => { field.value = ''; });
     fields.sentence.value = sentence;
+    panel.dataset.sourceSentence = sentence;
     let rest = sentence.replace(/[。！？!?]+$/, '');
     const boundaryParticles = ['から','まで','は','が','を','に','で','へ','と','も','の'];
     const boundary = boundaryParticles.reduce((last, particle) => Math.max(last, rest.lastIndexOf(particle)), -1);
