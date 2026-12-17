@@ -349,15 +349,19 @@
     }
     const tokens = rest.split(/(は|が|を|に|で|へ|と|も|から|まで|の)/).filter(Boolean);
     const ambiguous = new Set(['と','も','から','まで','の']);
-    tokens.forEach((token, index) => {
-      const target = index > 0 && /^(は|が)$/.test(token) ? 'subject'
-        : index > 0 && token === 'を' ? 'object'
-        : index > 0 && /^(に|で|へ)$/.test(token) ? 'timeplace'
-        : index > 0 && ambiguous.has(token) ? 'pending'
-        : index > 0 && /^(は|が|を|に|で|へ|と|も|から|まで|の)$/.test(token) ? 'particle'
-        : fields.subject.value ? 'pending' : 'subject';
+    const particleTarget = (particle) => /^(は|が)$/.test(particle) ? 'subject'
+      : particle === 'を' ? 'object'
+      : /^(に|で|へ)$/.test(particle) ? 'timeplace'
+      : ambiguous.has(particle) ? 'pending' : 'particle';
+    for (let index = 0; index < tokens.length; index += 1) {
+      const token = tokens[index];
+      const isParticle = /^(は|が|を|に|で|へ|と|も|から|まで|の)$/.test(token);
+      const nextToken = tokens[index + 1] || '';
+      const target = isParticle ? particleTarget(token)
+        : /^(は|が|を|に|で|へ|と|も|から|まで|の)$/.test(nextToken) ? particleTarget(nextToken)
+        : 'pending';
       fields[target].value += (fields[target].value ? '' : '') + token;
-    });
+    }
     if (!fields.predicate.value) fields.pending.value += (fields.pending.value ? ' ' : '') + '句尾谓语未能可靠识别';
   }
 
