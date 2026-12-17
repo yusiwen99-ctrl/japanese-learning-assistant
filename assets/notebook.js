@@ -342,7 +342,7 @@
     Object.values(fields).forEach((field) => { field.value = ''; });
     fields.sentence.value = sentence;
     let rest = sentence.replace(/[。！？!?]+$/, '');
-    const predicate = rest.match(/(ませんでした|ません|ました|ましょう|ませんか|ましたか|ています|ていました|てください|ください|だった|でした|です|ます|する|した|行く|来る|ある|いる)$/);
+    const predicate = rest.match(/([一-龯々ぁ-んァ-ヶー]+(?:ませんでした|ません|ました|ましょう|ませんか|ましたか|ています|ていました|てください|ください|だった|でした|です|ます|する|した|行く|来る|ある|いる))$/);
     if (predicate) {
       fields.predicate.value = predicate[0];
       rest = rest.slice(0, -predicate[0].length);
