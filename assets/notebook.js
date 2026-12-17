@@ -8,6 +8,7 @@
   let selectedId = null;
   let quickNoteId = null;
   let storageReady = true;
+  let pageObserver = null;
 
   function readNotes() {
     try {
@@ -186,7 +187,7 @@
 
   function clearEditor() {
     const editor = $('notebookEditor');
-    if (editor) { editor.value = ''; editor.disabled = true; }
+    if (editor) { editor.value = ''; editor.disabled = false; editor.placeholder = '点击这里直接开始记录，输入后会自动创建并保存……'; }
     if ($('notebookEditorMeta')) $('notebookEditorMeta').textContent = '选择一条记录开始编辑，或新建记录。';
   }
 
@@ -234,7 +235,15 @@
       if (content) copyText(content);
     });
     $('notebookEditor')?.addEventListener('input', (event) => {
-      if (selectedId) updateNote(selectedId, event.target.value);
+      if (!selectedId) {
+        const note = createNote(event.target.value, pageSource());
+        selectedId = note.id;
+        $('notebookEditorMeta').textContent = note.source + ' · 创建于 ' + formatTime(note.createdAt);
+        renderList();
+        updateStatus();
+        return;
+      }
+      updateNote(selectedId, event.target.value);
     });
     $('notebookQuickButton')?.addEventListener('click', openQuickNote);
     document.addEventListener('click', (event) => {
@@ -248,18 +257,108 @@
       if (quickNoteId) updateNote(quickNoteId, event.target.value);
     });
     $('notebookTemplate')?.addEventListener('click', () => {
-      const input = $('notebookQuickInput');
-      input.value = input.value.trim() ? input.value + '\n\n' + TEMPLATE : TEMPLATE;
-      input.dispatchEvent(new Event('input', { bubbles: true }));
-      input.focus();
+      const panel = $('notebookLegoPanel');
+      if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
     $('notebookQuickOpenAll')?.addEventListener('click', () => {
+      const id = quickNoteId;
+      const input = $('notebookQuickInput');
+      if (id && input) updateNote(id, input.value);
       closeQuickNote();
+      if (id && notes.some((item) => item.id === id)) selectNote(id);
       if (typeof window.go === 'function') window.go('notebook');
     });
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && $('notebookQuickOverlay') && !$('notebookQuickOverlay').hidden) closeQuickNote();
     });
+  }
+
+  const LEGO_BLOCKS = [
+    ['subject','主语／主题块','例如：私は、田中さんは'],
+    ['timeplace','时间／地点块','例如：今日、学校で'],
+    ['object','宾语／对象块','例如：水を、本を'],
+    ['particle','助词／连接块','例如：は、が、を、に、で、へ'],
+    ['predicate','谓语／动作块','例如：食べます、行きました'],
+    ['pending','待确认块','放入不确定或有歧义的片段'],
+    ['sentence','整句拼装','在这里调整完整日语句子'],
+    ['meaning','中文意思','写下整句的中文意思']
+  ];
+
+  function appendQuickText(value) {
+    const input = $('notebookQuickInput');
+    if (!input) return;
+    const addition = String(value || '').trim();
+    if (!addition) return;
+    input.value = input.value.trim() ? input.value.replace(/\\s+$/, '') + (/[、。！？!?]$/.test(input.value.trim()) ? '' : ' ') + addition : addition;
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.focus();
+  }
+
+  function mountLegoBlocks() {
+    const input = $('notebookQuickInput');
+    if (!input || $('notebookLegoPanel')) return;
+    const panel = document.createElement('section');
+    panel.id = 'notebookLegoPanel';
+    panel.className = 'notebook-lego-panel';
+    const heading = document.createElement('div');
+    heading.className = 'notebook-lego-heading';
+    heading.innerHTML = '<strong>🧱 乐高方块</strong><button type="button" class="secondary" id="notebookAssistSplit">辅助拆块</button>';
+    const grid = document.createElement('div');
+    grid.className = 'notebook-lego-grid';
+    LEGO_BLOCKS.forEach(([key, label, hint]) => {
+      const block = document.createElement('div');
+      block.className = 'notebook-lego-block';
+      block.dataset.legoKey = key;
+      const title = document.createElement('label');
+      title.textContent = label;
+      const field = document.createElement('textarea');
+      field.rows = key === 'sentence' ? 2 : 1;
+      field.placeholder = hint;
+      field.setAttribute('aria-label', label);
+      const insert = document.createElement('button');
+      insert.type = 'button';
+      insert.className = 'notebook-lego-insert';
+      insert.textContent = key === 'sentence' ? '插入整句' : key === 'meaning' ? '插入中文' : '插入';
+      insert.addEventListener('click', () => appendQuickText(field.value));
+      block.append(title, field, insert);
+      grid.appendChild(block);
+    });
+    const hint = document.createElement('p');
+    hint.className = 'notebook-lego-hint';
+    hint.textContent = '辅助试标仅供参考，请按语境随手微调。';
+    panel.append(heading, grid, hint);
+    input.parentNode.insertBefore(panel, input);
+    $('notebookAssistSplit').addEventListener('click', assistSplit);
+  }
+
+  function assistSplit() {
+    const sentence = $('notebookQuickInput')?.value.trim();
+    if (!sentence) return;
+    const fields = {};
+    LEGO_BLOCKS.forEach(([key]) => {
+      const host = document.querySelector('[data-lego-key="' + key + '"] textarea');
+      if (host) fields[key] = host;
+    });
+    Object.values(fields).forEach((field) => { field.value = ''; });
+    fields.sentence.value = sentence;
+    let rest = sentence.replace(/[。！？!?]+$/, '');
+    const predicate = rest.match(/(ませんでした|ません|ました|ましょう|ませんか|ましたか|ています|ていました|てください|ください|だった|でした|です|ます|する|した|行く|来る|ある|いる)$/);
+    if (predicate) {
+      fields.predicate.value = predicate[0];
+      rest = rest.slice(0, -predicate[0].length);
+    }
+    const tokens = rest.split(/(は|が|を|に|で|へ|と|も|から|まで|の)/).filter(Boolean);
+    const ambiguous = new Set(['と','も','から','まで','の']);
+    tokens.forEach((token, index) => {
+      const target = index > 0 && /^(は|が)$/.test(token) ? 'subject'
+        : index > 0 && token === 'を' ? 'object'
+        : index > 0 && /^(に|で|へ)$/.test(token) ? 'timeplace'
+        : index > 0 && ambiguous.has(token) ? 'pending'
+        : index > 0 && /^(は|が|を|に|で|へ|と|も|から|まで|の)$/.test(token) ? 'particle'
+        : fields.subject.value ? 'pending' : 'subject';
+      fields[target].value += (fields[target].value ? '' : '') + token;
+    });
+    if (!fields.predicate.value) fields.pending.value += (fields.pending.value ? ' ' : '') + '句尾谓语未能可靠识别';
   }
 
   function init() {
@@ -269,6 +368,7 @@
     bind();
     renderList();
     clearEditor();
+    mountLegoBlocks();
     const quick = document.createElement('button');
     quick.id = 'notebookQuickButton';
     quick.type = 'button';
@@ -277,6 +377,13 @@
     quick.innerHTML = '<span aria-hidden="true">✎</span><small>随手记</small>';
     quick.addEventListener('click', openQuickNote);
     document.body.appendChild(quick);
+    const refreshFab = () => {
+      const notebookPage = $('notebook');
+      quick.hidden = !!(notebookPage && !notebookPage.classList.contains('hide'));
+    };
+    pageObserver = new MutationObserver(refreshFab);
+    document.querySelectorAll('main section.page').forEach((page) => pageObserver.observe(page, { attributes: true, attributeFilter: ['class'] }));
+    refreshFab();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
