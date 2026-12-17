@@ -2,7 +2,6 @@
   'use strict';
 
   const STORAGE_KEY = 'kotonoha_notebook_v1';
-  const TEMPLATE = '例句：\n假名：\n中文：\n备注：';
   const $ = (id) => document.getElementById(id);
   let notes = [];
   let selectedId = null;
