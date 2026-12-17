@@ -58,3 +58,7 @@
 #notebookEditorLegoPanel{margin-top:12px}
 #notebookEditorLegoPanel .notebook-lego-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:380px){#notebookEditorLegoPanel .notebook-lego-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Keep the split action unmistakable and easy to tap on mobile. */
+.notebook-lego-heading button{min-height:38px;padding:8px 15px;border:1px solid #82917D;border-radius:999px;background:#E7EEE3;color:#354A38;font-size:13px;font-weight:700;white-space:nowrap;touch-action:manipulation}
+.notebook-lego-heading button:focus-visible{outline:3px solid #82917D66;outline-offset:2px}
