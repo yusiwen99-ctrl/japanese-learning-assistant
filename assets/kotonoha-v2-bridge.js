@@ -362,7 +362,7 @@ async function boot() {
     lessonBackToLearn();
   };
 
-  const installCourseTabs = () => {
+  const installCourseTabs = (lessonId) => {
     const content = document.getElementById('modalContent');
     if (!content || content.dataset.kotoTabsInstalled==='1') return;
     content.dataset.kotoTabsInstalled='1';
@@ -381,11 +381,40 @@ async function boot() {
       tabBar.append(button);
       const panel=document.createElement('section');panel.className='koto-course-tab-panel';panel.dataset.coursePanel=key;panel.hidden=index!==0;panels[key]=panel;
     });
+
+    let currentKey='grammar';
     originalChildren.forEach(node=>{
-      const t=(node.textContent||'').toLowerCase();
-      const key=/词汇|単語|vocabulary/.test(t)?'vocab':/场景|对话|会話|dialogue/.test(t)?'dialogue':/练习|测试|题|practice/.test(t)?'practice':'grammar';
-      panels[key].append(node);
+      const tag=node.tagName;
+      const heading=(tag==='H3'||tag==='H4')?(node.textContent||''):'';
+      if(heading){
+        if(/词汇|単語|核心词汇/.test(heading))currentKey='vocab';
+        else if(/场景对话|情景对话|会話/.test(heading))currentKey='dialogue';
+        else if(/练习|测试|四选一|听力练习/.test(heading))currentKey='practice';
+        else currentKey='grammar';
+      }
+      panels[currentKey].append(node);
     });
+
+    if(!panels.vocab.children.length){
+      const match=String(lessonId||'').match(/^(n5|n4)-l(\\d{2})$/);
+      if(match&&Array.isArray(window.KOTONOHA_WORDS)){
+        const n=Number(match[2]);
+        const lessonLabel=match[1]==='n4'?'N4第'+n+'课':'第'+n+'课';
+        const words=window.KOTONOHA_WORDS.filter(word=>word.lesson===lessonLabel);
+        words.forEach(word=>{
+          const row=document.createElement('div');row.className='koto-course-vocab-row';
+          const copy=document.createElement('div');
+          const jp=document.createElement('div');jp.className='koto-course-vocab-jp';jp.textContent=word.jp||'';
+          const kana=document.createElement('div');kana.className='koto-course-vocab-kana';kana.textContent=word.kana||'';
+          const zh=document.createElement('div');zh.className='koto-course-vocab-zh';zh.textContent=word.zh||'';
+          copy.append(jp,kana,zh);
+          const play=document.createElement('button');play.type='button';play.className='koto-lego-play';play.textContent='▶';play.setAttribute('aria-label','播放 '+(word.jp||''));
+          play.addEventListener('click',()=>window.KotonohaAudio?.playEntry(word.id,null,play,word.jp||word.kana||''));
+          row.append(copy,play);panels.vocab.append(row);
+        });
+      }
+    }
+
     if (source===content) content.replaceChildren();
     content.append(tabBar,...Object.values(panels));
     Object.entries(panels).forEach(([key,panel])=>{
@@ -409,7 +438,7 @@ async function boot() {
       v2Api?.mountLessonLegoInto(mount,lessonId);
       const host=modalContent.firstElementChild||modalContent;
       host.append(section);
-      installCourseTabs();
+      installCourseTabs(lessonId);
     }
     const detailModal=document.getElementById('modal');
     detailModal?.classList.add('koto-v2-course-modal');
