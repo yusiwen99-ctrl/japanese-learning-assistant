@@ -476,32 +476,6 @@ const syncVocabScene=()=>{
   const ptxt=document.querySelector('.koto-vocab-progress-text');if(ptxt)ptxt.textContent=knownCount+' / '+total;
   const sp=document.querySelector('#flashcardSpeech span');if(sp&&sp.textContent!=='跟读')sp.textContent='跟读';
   const kanaEl=document.getElementById('flashcardKana');
-  if(kanaEl&&word){
-    // 声调线简化: 只画高拍一条线+落点小竖线, 低拍不画, 无数字标 (东京音)
-    let pitchEl=kanaEl.parentElement.querySelector('.koto-pitch-line');
-    if(!pitchEl){pitchEl=document.createElement('div');pitchEl.className='koto-pitch-line';kanaEl.before(pitchEl);}
-    const accent=/^[0-5]$/.test(String(word.accent))?Number(word.accent):(window.KOTONOHA_PITCH_ACCENTS||new Map()).get(String(word.jp||'')+'\u0000'+String(word.kana||''));
-    const key=word.jp+'|'+word.kana+'|'+accent;
-    if(pitchEl.dataset.key!==key){
-      pitchEl.dataset.key=key;pitchEl.replaceChildren();
-      if(Number.isInteger(accent)){
-        const small='ゃゅょぁぃぅぇぉャュョァィゥェォ';
-        const morae=[];for(const ch of String(word.kana||'')){if(small.includes(ch)&&morae.length)morae[morae.length-1]+=ch;else morae.push(ch);}
-        // 0型 L H H.. / 1型 H L L.. / n型 L H..(至第n拍) L..
-        const level=i=>accent===1?(i===0?'hi':'lo'):(i===0?'lo':(accent===0||i<accent?'hi':'lo'));
-        pitchEl.setAttribute('role','img');
-        pitchEl.setAttribute('aria-label','声调 '+accent+' 型高低线');
-        morae.forEach((m,i)=>{
-          const cell=document.createElement('span');
-          cell.className='koto-pitch-mora is-'+level(i);
-          cell.style.width=(m.length)+'em';
-          if(accent>=1&&i===accent-1&&i<morae.length-1)cell.classList.add('is-drop');
-          pitchEl.append(cell);
-        });
-        pitchEl.hidden=false;
-      }else{pitchEl.hidden=true;pitchEl.removeAttribute('aria-label');}
-    }
-  }
   if(kanaEl&&word){let r=kanaEl.parentElement.querySelector('.koto-vocab-romaji');if(!r){r=document.createElement('div');r.className='koto-vocab-romaji';kanaEl.after(r);}const roma=kanaToRomaji(word.kana||'');if(r.textContent!==roma)r.textContent=roma;}
 };
 const enhanceVocab=()=>{
