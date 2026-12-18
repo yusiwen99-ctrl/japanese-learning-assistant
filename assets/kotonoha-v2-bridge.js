@@ -1,5 +1,5 @@
-import { initKotonohaV2 } from './kotonoha-v2-init.js?v=20261219-bottomnav-active-1';
-import { annotateFurigana } from './kotonoha-v2-renderers.js?v=20261218-lego-merge-1';
+import { initKotonohaV2 } from './kotonoha-v2-init.js?v=20261219-particle-shadow-1';
+import { annotateFurigana } from './kotonoha-v2-renderers.js?v=20261219-particle-shadow-1';
 
 const waitFor = (test, timeout = 25000) => new Promise(resolve => {
   const started = Date.now();
@@ -21,6 +21,7 @@ const waitFor = (test, timeout = 25000) => new Promise(resolve => {
 // Each owner no-ops when idle, so this is safe on every navigation.
 const releaseMicrophone = () => {
   try { window.__kotoStopTrioMic?.(); } catch (_) {}
+  try { window.__kotoStopShadowMic?.(); } catch (_) {}
   try { window.KotonohaReleaseMic?.(); } catch (_) {}
   try { window.KotonohaBatch3?.stop?.(); } catch (_) {}
 };
@@ -40,7 +41,7 @@ const trioNormalizeText = value => String(value ?? '').normalize('NFKC').replace
 const loadTrioManifest = () => {
   if (trioManifest) return Promise.resolve(trioManifest);
   if (!trioManifestPromise) {
-    trioManifestPromise = fetch('./audio-manifest.json?v=20261219-bottomnav-active-1', { cache: 'no-cache' })
+    trioManifestPromise = fetch('./audio-manifest.json?v=20261219-particle-shadow-1', { cache: 'no-cache' })
       .then(r => r.ok ? r.json() : null)
       .then(manifest => {
         trioManifest = manifest;
@@ -366,8 +367,53 @@ const playText = text => {
   return false;
 };
 
-const shadowText = async text => {
-  notify('任意例句注入录音识别队列尚未完成；为避免跳入旧版整页，本次不打开旧跟读页。');
+// 助词展开面板/乐高例句跟读 (Quinn 2026-12-19: 点了没反应, 选修复):
+// 与听力一句三练同套: ja-JP 识别核对当前例句, 读对夸奖音,
+// 切页/切标签/切后台由 releaseMicrophone 统一释放麦克风。
+let shadowRecognition = null, shadowButton = null, shadowStatus = null;
+const shadowNorm = value => String(value || '').replace(/[\s。、！？!?・「」『』]/g, '');
+const resetShadowButton = () => {
+  if (shadowButton) { shadowButton.disabled = false; shadowButton.textContent = '再跟读一次'; shadowButton.setAttribute('aria-pressed', 'false'); }
+  shadowButton = null; shadowStatus = null;
+};
+window.__kotoStopShadowMic = () => {
+  const rec = shadowRecognition; shadowRecognition = null;
+  if (rec) { try { rec.abort(); } catch (_) { try { rec.stop(); } catch (__) {} } }
+  resetShadowButton();
+};
+const shadowText = (text, button, status) => {
+  const target = String(text || '').trim();
+  if (!target) return;
+  const setStatus = message => { if (status && status.isConnected) status.textContent = message; };
+  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!Recognition) { setStatus('这台设备不支持语音识别，先点播放听一遍，再自己读一遍。'); return; }
+  stopAllAudio();
+  const rec = new Recognition();
+  shadowRecognition = rec; shadowButton = button || null; shadowStatus = status || null;
+  rec.lang = 'ja-JP'; rec.interimResults = false; rec.maxAlternatives = 5;
+  if (button) { button.disabled = true; button.textContent = '● 正在听…'; button.setAttribute('aria-pressed', 'true'); }
+  setStatus('请读这句：' + target);
+  let praised = false;
+  rec.onresult = e => {
+    if (shadowRecognition !== rec) return;
+    const alts = Array.from(e.results?.[0] || []).map(x => x.transcript).filter(Boolean);
+    const goal = shadowNorm(target);
+    const ok = alts.some(a => { const n = shadowNorm(a); return n === goal || n.includes(goal) || (goal.includes(n) && n.length >= goal.length * 0.6); });
+    setStatus((alts[0] ? `听到：${alts[0]}　` : '') + (ok ? '读对了。' : '再对照原文读一次。'));
+    if (ok && !praised) { praised = true; window.KotonohaSfx?.playPraise?.(); }
+  };
+  rec.onerror = e => {
+    if (shadowRecognition !== rec) return;
+    setStatus(e.error === 'not-allowed' ? '麦克风权限未开启，允许后再点跟读。' : '没听清，再点跟读试一次。');
+  };
+  rec.onend = () => {
+    if (shadowRecognition === rec) shadowRecognition = null;
+    if (shadowButton === button) resetShadowButton();
+  };
+  try { rec.start(); } catch (_) {
+    shadowRecognition = null; resetShadowButton();
+    setStatus('录音没启动，再点一次。');
+  }
 };
 
 const syncTimerPill = () => {
@@ -881,7 +927,7 @@ async function boot() {
       const wanted = (Array.isArray(ids) ? ids : []).map(String).filter(id => id && !prefetched.has(id));
       if (!wanted.length) return Promise.resolve(0);
       wanted.forEach(id => prefetched.add(id));
-      if (!manifestPromise) manifestPromise = fetch('./audio-manifest.json?v=20261219-bottomnav-active-1', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
+      if (!manifestPromise) manifestPromise = fetch('./audio-manifest.json?v=20261219-particle-shadow-1', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
       return manifestPromise.then(manifest => {
         const entries = manifest?.entries || {};
         const urls = wanted.map(id => entries[id]?.src).filter(Boolean)
