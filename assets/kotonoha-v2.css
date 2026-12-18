@@ -2248,3 +2248,10 @@ body.koto-v2 .koto-trio-next{height:46px;padding:0 22px;border-radius:999px;bord
 body.koto-v2 .koto-trio-tools{display:flex;gap:8px;margin-top:22px;border-top:1px solid #E3D5BE;padding-top:14px}
 body.koto-v2 .koto-trio-tool{flex:1;height:40px;padding:0 10px;border-radius:999px;border:1px solid #E3D5BE;background:#FBF2E4;color:#1C3D2E;font-size:13px;font-weight:600;white-space:nowrap}
 body.koto-v2 .koto-trio-return{flex:none;margin:0 0 12px}
+
+/* 一句三练单入口 (Quinn确认): 顶部只留一句三练/词汇/助词,答完自动下一步,底部大按钮继续 */
+body.koto-v2 #koto-practice-tabs{justify-content:flex-start!important;gap:8px!important}
+body.koto-v2 #koto-trio-panel{padding-bottom:24px}
+body.koto-v2 .koto-trio-foot{position:sticky;bottom:calc(70px + env(safe-area-inset-bottom));z-index:20;margin-top:18px;padding:10px 0 2px;background:#FAEFE0}
+body.koto-v2 .koto-trio-next{display:block;width:100%;height:56px;padding:0 22px;border-radius:999px;font-size:17px;font-weight:700}
+body.koto-v2 .koto-trio-next:disabled{background:#D8CBB2;border-color:#D8CBB2;color:#6B5D49}
