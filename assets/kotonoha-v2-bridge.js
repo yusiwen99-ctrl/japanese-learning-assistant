@@ -942,12 +942,12 @@ async function boot() {
     const item = data[trioState.index % data.length];
     const step = trioState.step;
     trioClearTimer();
-    trioPanel.replaceChildren();
+    const frag = document.createDocumentFragment();
 
     const head = trioEl('div','koto-trio-head');
     head.append(trioEl('h1','koto-trio-title','听力'), trioEl('span','koto-trio-count',`第${(trioState.index%data.length)+1}句 / ${data.length} · ${item.lesson.toUpperCase()}`));
-    trioPanel.append(head);
-    trioPanel.append(trioEl('p','koto-trio-sub','同一句听、跟读、小测，三步可直接点，不必按顺序。'));
+    frag.append(head);
+    frag.append(trioEl('p','koto-trio-sub','同一句听、跟读、小测，三步可直接点，不必按顺序。'));
 
     const bar = trioEl('div','koto-trio-bar');
     ['1 听','2 跟读','3 小测'].forEach((label,i)=>{
@@ -963,13 +963,13 @@ async function boot() {
       });
       bar.append(seg);
     });
-    trioPanel.append(bar);
+    frag.append(bar);
 
     const img = trioEl('img','koto-trio-img'); img.src=trioScene(item); img.alt=''; img.loading='lazy';
-    trioPanel.append(img);
+    frag.append(img);
 
     const body = trioEl('div','koto-trio-body');
-    trioPanel.append(body);
+    frag.append(body);
     const feedback = trioEl('p','koto-trio-feedback');
     const foot = trioEl('div','koto-trio-foot');
 
@@ -1070,7 +1070,7 @@ async function boot() {
       body.append(list);
     }
 
-    trioPanel.append(feedback);
+    frag.append(feedback);
 
     const tools = trioEl('div','koto-trio-tools');
     const shuffle = trioEl('button','koto-trio-tool','随机一句'); shuffle.type='button';
@@ -1094,7 +1094,8 @@ async function boot() {
       window.scrollTo({top:0,behavior:'instant'});
     });
     tools.append(shuffle, whole);
-    trioPanel.append(tools, foot);
+    frag.append(tools, foot);
+    trioPanel.replaceChildren(frag);
   }
 
   async function openTrio(entry) {
