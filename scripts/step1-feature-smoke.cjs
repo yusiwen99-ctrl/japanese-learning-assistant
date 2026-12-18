@@ -26,7 +26,7 @@ function assert(ok,message){if(!ok)throw new Error(message);}
   await page.locator('[data-ptab="particles"]').click();
   assert(await page.locator('#koto-particle-wall-mount .koto-particle-tile').count()===12,'V2 particle atlas must contain 12 particles');
   await page.locator('#koto-particle-wall-mount .koto-particle-tile[data-particle="は"]').click();
-  assert(await page.locator('#koto-particle-detail-mount .koto-lego-item').count()>0,'V2 particle examples must expand');
+  assert(await page.locator('#koto-particle-detail-mount .koto-pd-panel .koto-pd-block').count()>0,'V2 particle examples must expand');
   const progress=await page.evaluate(()=>{const state=JSON.parse(localStorage.getItem('jpStudyApp_v1')||'{}');return state.lessonStatus?.['n5-l01'];});
   assert(progress==='completed','Existing lesson completion data was not preserved');
   await page.evaluate(()=>window.KotonohaSfx?.playAnswer(true));

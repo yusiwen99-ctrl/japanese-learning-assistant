@@ -871,3 +871,83 @@ body.koto-v2::before{content:"";position:fixed;inset:0;pointer-events:none;opaci
 #flashcardIllustration{order:-1!important}
 .koto-row--kana .koto-row-title{font-size:19px!important;white-space:nowrap}
 #industry .industry-hero-card{display:none!important}
+
+/* ===== 助词页打样重做（按效果图比例，430px 换算） ===== */
+#koto-practice-tabs{display:flex;gap:8px;margin:2px 0 14px;overflow:visible}
+#koto-practice-tabs .koto-tab{flex:1;min-width:0!important;height:36px!important;padding:0 4px!important;font-size:14px!important;border:1px solid #E4DCCB;border-radius:999px;background:rgba(255,253,248,.75);color:#2F4A3E;font-size:14px;white-space:nowrap;cursor:pointer}
+#koto-practice-tabs .koto-tab.is-active{background:#33523F!important;color:#fff;border-color:#33523F}
+#koto-particle-panel .koto-particle-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:0}
+#koto-particle-panel .koto-particle-heading h1{font:600 38px/1.12 var(--font-serif);color:#24402F;margin:0;letter-spacing:.01em}
+#koto-particle-panel .koto-p-leaf{font-size:20px;color:#7A8B74;margin-left:8px;vertical-align:14px}
+#koto-particle-panel .koto-particle-heading>span{font-size:12px;color:#6B7A6E;padding-bottom:6px;white-space:nowrap}
+#koto-particle-panel .koto-particle-eyebrow{display:flex;align-items:center;gap:12px;font-size:11px!important;letter-spacing:.18em;color:#6B7A6E;margin:5px 0 12px!important}
+#koto-particle-panel .koto-particle-eyebrow span{flex:0 0 44px;height:1px;background:#C9BFA5!important}
+#koto-particle-panel .koto-particle-searchrow{display:flex;gap:9px;margin-bottom:12px}
+#koto-particle-panel .koto-particle-search{flex:1;min-width:0;height:42px;border:1px solid #E4DCCB;border-radius:12px;background:#FFFDF8!important;padding:0 13px;font:15px var(--font-jp);color:#24402F;margin:0}
+#koto-particle-panel .koto-filter-btn{height:42px;padding:0 18px;border:0;border-radius:12px;background:#C9D2B8!important;color:#24402F;font-size:14px;cursor:pointer}
+#koto-particle-panel .koto-particle-filters{margin:0 0 12px}
+#koto-particle-panel .koto-particle-wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+#koto-particle-panel .koto-particle-tile{position:relative;height:104px!important;min-height:104px!important;border:0;border-radius:13px;padding:9px 6px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(90,70,35,.06);color:#24402F}
+#koto-particle-panel .koto-particle-char{font-family:var(--font-serif);font-size:34px!important;line-height:1.12;color:inherit}
+#koto-particle-panel .koto-particle-hint{font-size:13px!important;line-height:1.3;margin-top:3px;color:inherit}
+#koto-particle-panel .koto-particle-en{font-size:8px;padding-right:14px;letter-spacing:.09em;margin-top:3px;opacity:.82;color:inherit;white-space:nowrap}
+#koto-particle-panel .koto-particle-icon{position:absolute;right:8px;bottom:7px;width:15px;height:15px;opacity:.75;color:inherit}
+#koto-particle-panel .koto-particle-icon svg{width:100%;height:100%}
+#koto-particle-panel .koto-particle-check{position:absolute;top:5px;right:8px;font-size:13px;color:#fff;opacity:0}
+#koto-particle-panel .koto-particle-tile[data-particle="は"]{background:linear-gradient(160deg,#C06A42,#B0552F)!important;color:#fff}
+#koto-particle-panel .koto-particle-tile[data-particle="が"]{background:#EFC3A6!important}
+#koto-particle-panel .koto-particle-tile[data-particle="を"]{background:#CBD6BC!important}
+#koto-particle-panel .koto-particle-tile[data-particle="に"]{background:#E3A87E!important;color:#fff}
+#koto-particle-panel .koto-particle-tile[data-particle="へ"]{background:#DFA07A!important}
+#koto-particle-panel .koto-particle-tile[data-particle="で"]{background:#C3CFB2!important}
+#koto-particle-panel .koto-particle-tile[data-particle="と"]{background:#F3E2CB!important}
+#koto-particle-panel .koto-particle-tile[data-particle="から"]{background:#D3DCC6!important}
+#koto-particle-panel .koto-particle-tile[data-particle="まで"]{background:#BCCED6!important}
+#koto-particle-panel .koto-particle-tile[data-particle="も"]{background:#DFA07A!important;color:#fff}
+#koto-particle-panel .koto-particle-tile[data-particle="の"]{background:#EFC3A6!important}
+#koto-particle-panel .koto-particle-tile[data-particle="か"]{background:#7A8B74!important;color:#fff}
+#koto-particle-panel .koto-particle-tile.is-selected{outline:1.5px solid rgba(255,253,248,.95)!important;outline-offset:-5px;box-shadow:0 4px 14px rgba(90,70,35,.16)}
+#koto-particle-panel .koto-particle-tile.is-selected .koto-particle-char,#koto-particle-panel .koto-particle-tile.is-selected .koto-particle-hint,#koto-particle-panel .koto-particle-tile.is-selected .koto-particle-en{color:inherit!important}
+#koto-particle-panel .koto-particle-tile.is-selected .koto-particle-check{opacity:1}
+#koto-particle-detail-mount{margin-top:14px}
+.koto-pd-panel{background:rgba(255,253,248,.88);border:1px solid #E4DCCB;border-radius:16px;padding:13px 14px 12px}
+.koto-pd-head{display:flex;align-items:center;gap:7px;font-size:14px;color:#24402F}
+.koto-pd-leaf{color:#7A8B74}
+.koto-pd-title{font-family:var(--font-serif);font-weight:600}
+.koto-pd-detail{font-size:9.5px;letter-spacing:.16em;color:#6B7A6E}
+.koto-pd-topic{margin-left:auto;font-size:11px;border:1px solid #D8CFB8;border-radius:999px;padding:3px 10px;color:#4A5D4E;background:#FBF6E9!important;white-space:nowrap}
+.koto-pd-body{display:flex;gap:14px;margin-top:12px}
+.koto-pd-card{flex:0 0 94px;border-radius:12px;padding:12px 9px 10px;display:flex;flex-direction:column;align-items:center;text-align:center;color:#24402F;background:#EFC3A6!important}
+.koto-pd-card[data-particle="は"]{background:linear-gradient(160deg,#C06A42,#B0552F)!important;color:#fff}
+.koto-pd-card[data-particle="が"],.koto-pd-card[data-particle="の"]{background:#EFC3A6!important}
+.koto-pd-card[data-particle="を"],.koto-pd-card[data-particle="で"]{background:#C3CFB2!important}
+.koto-pd-card[data-particle="に"],.koto-pd-card[data-particle="も"]{background:#E3A87E!important;color:#fff}
+.koto-pd-card[data-particle="へ"]{background:#DFA07A!important}
+.koto-pd-card[data-particle="と"]{background:#F3E2CB!important}
+.koto-pd-card[data-particle="から"]{background:#D3DCC6!important}
+.koto-pd-card[data-particle="まで"]{background:#BCCED6!important}
+.koto-pd-card[data-particle="か"]{background:#7A8B74!important;color:#fff}
+.koto-pd-card-char{font-family:var(--font-serif);font-size:40px;line-height:1.1}
+.koto-pd-card-hint{font-size:12.5px;margin-top:3px}
+.koto-pd-card-desc{font-size:10.5px;line-height:1.55;margin-top:9px;opacity:.92}
+.koto-pd-main{flex:1;min-width:0}
+.koto-pd-main-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;letter-spacing:.06em;color:#4A5D4E}
+.koto-pd-play{border:1px solid #D8CFB8;background:#FBF6E9!important;border-radius:999px;padding:4px 12px;font-size:12px;color:#24402F;cursor:pointer;white-space:nowrap}
+.koto-pd-blocks{display:flex;align-items:flex-start;gap:4px;margin-top:12px;flex-wrap:wrap}
+.koto-pd-block{display:flex;flex-direction:column;align-items:center;gap:4px}
+.koto-pd-block i{display:block;width:30px;height:6px;border-radius:3px 3px 0 0;background:radial-gradient(circle at 6px 3px,rgba(255,255,255,.55) 2.4px,transparent 2.6px),radial-gradient(circle at 15px 3px,rgba(255,255,255,.55) 2.4px,transparent 2.6px),radial-gradient(circle at 24px 3px,rgba(255,255,255,.55) 2.4px,transparent 2.6px),currentColor;opacity:.85}
+.koto-pd-block b{font-family:var(--font-serif);font-weight:600;font-size:19px;line-height:1.15;padding:8px 11px;border-radius:8px;color:#fff;background:#7A8B74!important;white-space:nowrap}
+.koto-pd-block small{font-size:10px;color:#6B7A6E;white-space:nowrap}
+.koto-pd-block--particle{color:#C06A42}.koto-pd-block--particle b{background:#C96A45!important}
+.koto-pd-block--topic,.koto-pd-block--subject{color:#93A487}.koto-pd-block--topic b,.koto-pd-block--subject b{background:#A9B99B!important}
+.koto-pd-block--object,.koto-pd-block--other,.koto-pd-block--modifier,.koto-pd-block--place,.koto-pd-block--time,.koto-pd-block--adverb{color:#E3A87E}
+.koto-pd-block--object b,.koto-pd-block--other b,.koto-pd-block--modifier b,.koto-pd-block--place b,.koto-pd-block--time b,.koto-pd-block--adverb b{background:#EFC3A6!important;color:#24402F}
+.koto-pd-block--predicate{color:#33523F}.koto-pd-block--predicate b{background:#33523F!important}
+.koto-pd-arrow{font-size:13px;color:#A79B7E;padding-top:16px}
+.koto-pd-round{width:40px;height:40px;border:0;border-radius:50%;background:#33523F!important;color:#fff;font-size:15px;cursor:pointer;margin-left:2px;flex:0 0 auto}
+.koto-pd-cn{text-align:center;font-family:var(--font-serif);font-size:17px;color:#24402F;margin:12px 0 2px}
+.koto-pd-jp{text-align:center;font-size:11px;letter-spacing:.05em;color:#6B7A6E;margin:0}
+.koto-pd-foot{display:flex;align-items:center;gap:8px;margin-top:11px;font-size:12px;color:#6B7A6E}
+.koto-pd-foot button{border:1px solid #E4DCCB;background:#FBF6E9!important;border-radius:999px;padding:5px 12px;font-size:12px;color:#24402F;cursor:pointer}
+.koto-pd-foot button:disabled{opacity:.4}
+.koto-pd-foot button[data-act="shadow"]{margin-left:auto;background:#C9D2B8!important;border-color:transparent}
