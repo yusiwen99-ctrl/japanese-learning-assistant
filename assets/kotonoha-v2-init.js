@@ -1,0 +1,94 @@
+/* =========================================================
+ * 言和・ことのは / KOTONOHA 全站改版 v2 启动入口
+ * 串联：kotonoha-v2-config.js + kotonoha-v2-renderers.js
+ *       四栏导航切换 + 振假名开关 + 防懵锦囊 25 课 + 助词墙
+ *       原有 timer.js / storage.js / backup.js 通过 adapters 回调接入
+ * ========================================================= */
+import { loadKotonohaDatasets, resolveHeroWeather } from './kotonoha-v2-config.js';
+import { mountGuideN5, mountParticleWall, mountLessonLego } from './kotonoha-v2-renderers.js';
+
+export async function initKotonohaV2(adapters = {}) {
+  const {
+    onPlayText = () => {},
+    onShadowText = () => {},
+    onToggleTimer = () => {},
+    onOpenRoute = () => {},
+    onOpenSearch = () => {}
+  } = adapters;
+
+  document.body.classList.add('koto-v2');
+
+  // 1. 视图切换 helper
+  const views = document.querySelectorAll('[data-koto-view]');
+  const navBtns = document.querySelectorAll('[data-koto-nav]');
+
+  function showView(viewName) {
+    views.forEach(v => { v.hidden = v.dataset.kotoView !== viewName; });
+    navBtns.forEach(b => b.classList.toggle('is-active', b.dataset.kotoNav === viewName));
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  navBtns.forEach(btn => {
+    btn.addEventListener('click', () => showView(btn.dataset.kotoNav));
+  });
+
+  document.getElementById('koto-back-home')?.addEventListener('click', () => showView('home'));
+
+  // 2. 顶栏按钮：搜索 / 振假名开关 / 计时小胶囊
+  document.getElementById('koto-btn-search')?.addEventListener('click', onOpenSearch);
+  document.getElementById('koto-btn-furigana')?.addEventListener('click', () => {
+    document.body.classList.toggle('koto-hide-furigana');
+  });
+  document.getElementById('koto-timer-pill')?.addEventListener('click', onToggleTimer);
+
+  // 3. 首页时段与天气层（失败自动静默回退）
+  const heroState = await resolveHeroWeather(new Date());
+  const greetEl = document.getElementById('koto-hero-greeting');
+  const weatherEl = document.getElementById('koto-hero-weather');
+  const heroImg = document.getElementById('koto-hero-img');
+  if (greetEl) greetEl.textContent = heroState.greeting;
+  if (weatherEl) weatherEl.textContent = heroState.weatherLine;
+  if (heroImg && heroState.key) heroImg.src = \`./images/hero/\${heroState.key}.webp\`;
+
+  // 4. 加载两份现成 JSON（176 条例句 + 防懵锦囊 N5 25 课）
+  const { legoExamples, guideN5 } = await loadKotonohaDatasets();
+
+  // 5. 挂载助词墙（練習页默认激活「助词」标签）
+  mountParticleWall(
+    document.getElementById('koto-particle-wall-mount'),
+    document.getElementById('koto-particle-detail-mount'),
+    legoExamples,
+    { onPlay: onPlayText, onShadow: onShadowText }
+  );
+
+  // 6. 挂载新版防懵锦囊 N5 25 课
+  mountGuideN5(
+    document.getElementById('koto-guide-n5-mount'),
+    guideN5,
+    { onPlay: onPlayText }
+  );
+
+  // 7. 统一子页面入口分发（其余旧模块由 ChatGPT 接原路由回调）
+  document.querySelectorAll('[data-koto-open]').forEach(el => {
+    el.addEventListener('click', () => {
+      const target = el.dataset.kotoOpen;
+      if (target === 'tool-guide') {
+        showView('tool-guide');
+        return;
+      }
+      onOpenRoute(target);
+    });
+  });
+
+  // 8. 对外暴露按课号挂载乐高例句的工具方法，供课程内页直接调用
+  return {
+    showView,
+    mountLessonLegoInto(container, lessonId) {
+      mountLessonLego(container, legoExamples, lessonId, {
+        onPlay: onPlayText,
+        onShadow: onShadowText
+      });
+    },
+    datasets: { legoExamples, guideN5 }
+  };
+}
