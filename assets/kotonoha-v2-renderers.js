@@ -1,5 +1,6 @@
 /* =========================================================
- * 通用渲染器：
+ * 通用渲染器（v2.1 安全转义版）：
+ * - 新增 escapeHtml()，防止 JSON 字段内容被当作 HTML 执行
  * - renderLegoSentence：读取 例句乐高标注.json
  * - mountGuideN5：读取 防懵锦囊-N5-25课.json（旧 10 课已删除）
  * - mountParticleWall：12 个常用助词墙
@@ -14,6 +15,15 @@ export const PARTICLE_WALL_ITEMS = [
   { p: 'で', hint: '动作舞台'   }, { p: 'か', hint: '疑问钩子' }
 ];
 
+export function escapeHtml(str) {
+  return String(str ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}
+
 // 渲染单条乐高例句（课程内页 / 短文内页 / 助词页 / 工作台共用）
 export function renderLegoSentence(item, { onPlay, onShadow } = {}) {
   const wrap = document.createElement('div');
@@ -24,11 +34,18 @@ export function renderLegoSentence(item, { onPlay, onShadow } = {}) {
 
   (item.blocks || []).forEach(b => {
     const block = document.createElement('div');
-    block.className = `koto-block koto-block--${b.type || 'other'}`;
-    block.innerHTML = `
-      <span class="koto-block-chip">${b.text}</span>
-      <span class="koto-block-label">${b.label || ''}</span>
-    `;
+    const safeType = escapeHtml(b.type || 'other');
+    block.className = \`koto-block koto-block--\${safeType}\`;
+
+    const chip = document.createElement('span');
+    chip.className = 'koto-block-chip';
+    chip.textContent = b.text || '';
+
+    const label = document.createElement('span');
+    label.className = 'koto-block-label';
+    label.textContent = b.label || '';
+
+    block.append(chip, label);
     blocksRow.appendChild(block);
   });
 
@@ -62,38 +79,40 @@ export function renderLegoSentence(item, { onPlay, onShadow } = {}) {
 
 // 按课号筛选并渲染某课乐高例句
 export function mountLessonLego(container, allLegoData, lessonId, handlers) {
+  if (!container) return;
   container.innerHTML = '';
   const list = allLegoData.filter(row => row.lesson === lessonId);
   list.forEach(item => container.appendChild(renderLegoSentence(item, handlers)));
 }
 
-// 渲染新版防懵锦囊 N5 25课（严格保留 卡壳现场/大白话破局/一秒口诀/错误 vs 正确）
+// 渲染新版防懵锦囊 N5 25课（全部使用安全转义/textContent）
 export function mountGuideN5(container, guideList, { onPlay } = {}) {
+  if (!container) return;
   container.innerHTML = '';
   guideList.forEach(g => {
     const card = document.createElement('article');
     card.className = 'koto-lego-item';
-    card.innerHTML = `
-      <p class="koto-section-label" style="margin-top:4px;">${g.lesson.toUpperCase()}</p>
-      <h3 class="koto-row-title" style="font-size:16px;margin-bottom:10px;">${g.title}</h3>
-      <p class="koto-lego-cn"><strong>卡壳现场：</strong>${g.stuck}</p>
-      <p class="koto-lego-cn"><strong>大白话破局：</strong>${g.explain}</p>
-      <p class="koto-tag koto-tag--terracotta" style="display:inline-block;margin:6px 0 12px;">一秒口诀：${g.mnemonic}</p>
+    card.innerHTML = \`
+      <p class="koto-section-label" style="margin-top:4px;">\${escapeHtml(String(g.lesson || '').toUpperCase())}</p>
+      <h3 class="koto-row-title" style="font-size:16px;margin-bottom:10px;">\${escapeHtml(g.title)}</h3>
+      <p class="koto-lego-cn"><strong>卡壳现场：</strong>\${escapeHtml(g.stuck)}</p>
+      <p class="koto-lego-cn"><strong>大白话破局：</strong>\${escapeHtml(g.explain)}</p>
+      <p class="koto-tag koto-tag--terracotta" style="display:inline-block;margin:6px 0 12px;">一秒口诀：\${escapeHtml(g.mnemonic)}</p>
       <div style="padding:10px 12px;border-radius:10px;background:#F9F7F2;margin-bottom:8px;">
-        <div style="font-size:12px;color:#C98A5B;margin-bottom:4px;">错误 · ${g.wrong.cn}</div>
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span style="font-family:var(--font-jp);">${g.wrong.jp}</span>
-          <button type="button" class="koto-icon-btn" data-say="${g.wrong.jp}">▶</button>
+        <div style="font-size:12px;color:#C98A5B;margin-bottom:4px;">错误 · \${escapeHtml(g.wrong?.cn)}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-family:var(--font-jp);">\${escapeHtml(g.wrong?.jp)}</span>
+          <button type="button" class="koto-icon-btn" data-say="\${escapeHtml(g.wrong?.jp)}">▶</button>
         </div>
       </div>
       <div style="padding:10px 12px;border-radius:10px;background:#F9F7F2;">
-        <div style="font-size:12px;color:#6E9A5E;margin-bottom:4px;">正确 · ${g.right.cn}</div>
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span style="font-family:var(--font-jp);">${g.right.jp}</span>
-          <button type="button" class="koto-icon-btn" data-say="${g.right.jp}">▶</button>
+        <div style="font-size:12px;color:#6E9A5E;margin-bottom:4px;">正确 · \${escapeHtml(g.right?.cn)}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-family:var(--font-jp);">\${escapeHtml(g.right?.jp)}</span>
+          <button type="button" class="koto-icon-btn" data-say="\${escapeHtml(g.right?.jp)}">▶</button>
         </div>
       </div>
-    `;
+    \`;
     card.querySelectorAll('[data-say]').forEach(btn => {
       btn.addEventListener('click', () => onPlay && onPlay(btn.dataset.say));
     });
@@ -103,6 +122,7 @@ export function mountGuideN5(container, guideList, { onPlay } = {}) {
 
 // 渲染 12 助词墙，点开展示对应乐高例句
 export function mountParticleWall(container, detailContainer, allLegoData, handlers) {
+  if (!container || !detailContainer) return;
   container.innerHTML = '';
   const grid = document.createElement('div');
   grid.className = 'koto-particle-wall';
@@ -111,12 +131,23 @@ export function mountParticleWall(container, detailContainer, allLegoData, handl
     const tile = document.createElement('button');
     tile.type = 'button';
     tile.className = 'koto-particle-tile';
-    tile.innerHTML = `
-      <span class="koto-particle-char">${item.p}</span>
-      <span class="koto-particle-hint">${item.hint}</span>
-    `;
+
+    const ch = document.createElement('span');
+    ch.className = 'koto-particle-char';
+    ch.textContent = item.p;
+
+    const hint = document.createElement('span');
+    hint.className = 'koto-particle-hint';
+    hint.textContent = item.hint;
+
+    tile.append(ch, hint);
     tile.onclick = () => {
-      detailContainer.innerHTML = `<p class="koto-section-label">助词「${item.p}」・${item.hint}</p>`;
+      detailContainer.innerHTML = '';
+      const heading = document.createElement('p');
+      heading.className = 'koto-section-label';
+      heading.textContent = \`助词「\${item.p}」・\${item.hint}\`;
+      detailContainer.appendChild(heading);
+
       const matched = allLegoData.filter(row =>
         (row.blocks || []).some(b => b.type === 'particle' && b.text === item.p)
       ).slice(0, 6);
