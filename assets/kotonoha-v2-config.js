@@ -6,6 +6,8 @@
 export const KOTONOHA_CONFIG = {
   // 天气取向：'local'（默认取当地）| 'osaka'（固定取大阪）
   weatherMode: 'local',
+  // 首页七张主图尚未入库；图片齐了改 true，避免请求不存在的 hero 图。
+  heroImagesReady: false,
   osakaCoords: { lat: 34.6937, lon: 135.5023 },
 
   // 两份现成 JSON 路径（由 ChatGPT 直接从交付文件入库）
@@ -57,7 +59,10 @@ export async function resolveHeroWeather(now = new Date()) {
     }
 
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`;
-    const res = await fetch(url);
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const fetchTimer = controller ? setTimeout(() => controller.abort(), 4000) : null;
+    const res = await fetch(url, controller ? { signal: controller.signal } : undefined);
+    if (fetchTimer) clearTimeout(fetchTimer);
     if (!res.ok) return { ...base, weatherLine: '' };
 
     const data = await res.json();

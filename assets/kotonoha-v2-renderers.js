@@ -13,6 +13,34 @@ export const PARTICLE_WALL_ITEMS = [
   { p: 'も', hint: '复制粘贴' }, { p: 'の', hint: '所属粘合' }, { p: 'か', hint: '疑问钩子' }
 ];
 
+// 现有 176 条乐高数据把句尾「ですか」整体标为 predicate，没有独立的
+// {type:'particle',text:'か'}，导致「か」展开为空。以下三句均取自现有
+// 课程原文（N5 第1课疑问句、第2课疑问词），只补乐高分块标注。
+export const PARTICLE_FALLBACK_EXAMPLES = {
+  'か': [
+    { lesson: 'n5-l01', grammar_point: '疑问句', jp: 'あなたは会社員ですか。', cn: '你是公司职员吗？', blocks: [
+      { text: 'あなた', type: 'topic', label: '话题' }, { text: 'は', type: 'particle', label: '助词は' },
+      { text: '会社員', type: 'other', label: '名词' }, { text: 'です', type: 'predicate', label: '谓语' },
+      { text: 'か', type: 'particle', label: '助词か' }, { text: '。', type: 'other', label: '标点' } ] },
+    { lesson: 'n5-l02', grammar_point: '疑问词', jp: 'これは何ですか。', cn: '这是什么？', blocks: [
+      { text: 'これ', type: 'topic', label: '话题' }, { text: 'は', type: 'particle', label: '助词は' },
+      { text: '何', type: 'other', label: '疑问词' }, { text: 'です', type: 'predicate', label: '谓语' },
+      { text: 'か', type: 'particle', label: '助词か' }, { text: '。', type: 'other', label: '标点' } ] },
+    { lesson: 'n5-l02', grammar_point: '疑问词', jp: '何を食べますか。', cn: '吃什么？', blocks: [
+      { text: '何', type: 'object', label: '对象' }, { text: 'を', type: 'particle', label: '助词を' },
+      { text: '食べます', type: 'predicate', label: '谓语' }, { text: 'か', type: 'particle', label: '助词か' },
+      { text: '。', type: 'other', label: '标点' } ] }
+  ]
+};
+
+export function particleExamples(allLegoData, particle) {
+  const matched = (allLegoData || []).filter(row =>
+    (row.blocks || []).some(b => b.type === 'particle' && b.text === particle)
+  );
+  const fallback = PARTICLE_FALLBACK_EXAMPLES[particle] || [];
+  return (matched.length ? matched : fallback).slice(0, 6);
+}
+
 export function escapeHtml(str) {
   return String(str ?? '')
     .replaceAll('&', '&amp;')
@@ -99,15 +127,15 @@ export function mountGuideN5(container, guideList, { onPlay } = {}) {
       <p class="koto-lego-cn"><strong>卡壳现场：</strong>${escapeHtml(g.stuck)}</p>
       <p class="koto-lego-cn"><strong>大白话破局：</strong>${escapeHtml(g.explain)}</p>
       <p class="koto-tag koto-tag--terracotta" style="display:inline-block;margin:6px 0 12px;">一秒口诀：${escapeHtml(g.mnemonic)}</p>
-      <div style="padding:10px 12px;border-radius:10px;background:#F9F7F2;margin-bottom:8px;">
-        <div style="font-size:12px;color:#C98A5B;margin-bottom:4px;">错误 · ${escapeHtml(g.wrong?.cn)}</div>
+      <div style="padding:10px 12px;border-radius:10px;background:#FFFDF8;margin-bottom:8px;">
+        <div style="font-size:12px;color:#B85C38;margin-bottom:4px;">错误 · ${escapeHtml(g.wrong?.cn)}</div>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
           <span style="font-family:var(--font-jp);">${escapeHtml(g.wrong?.jp)}</span>
           <button type="button" class="koto-icon-btn" data-say="${escapeHtml(g.wrong?.jp)}">▶</button>
         </div>
       </div>
-      <div style="padding:10px 12px;border-radius:10px;background:#F9F7F2;">
-        <div style="font-size:12px;color:#6E9A5E;margin-bottom:4px;">正确 · ${escapeHtml(g.right?.cn)}</div>
+      <div style="padding:10px 12px;border-radius:10px;background:#FFFDF8;">
+        <div style="font-size:12px;color:#7A8B74;margin-bottom:4px;">正确 · ${escapeHtml(g.right?.cn)}</div>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
           <span style="font-family:var(--font-jp);">${escapeHtml(g.right?.jp)}</span>
           <button type="button" class="koto-icon-btn" data-say="${escapeHtml(g.right?.jp)}">▶</button>
@@ -153,9 +181,13 @@ export function mountParticleWall(container, detailContainer, allLegoData, handl
       heading.textContent = `助词「${item.p}」・${item.hint}`;
       detailContainer.appendChild(heading);
 
-      const matched = allLegoData.filter(row =>
-        (row.blocks || []).some(b => b.type === 'particle' && b.text === item.p)
-      ).slice(0, 6);
+      const matched = particleExamples(allLegoData, item.p);
+      if (!matched.length) {
+        const note = document.createElement('p');
+        note.className = 'koto-row-sub';
+        note.textContent = '这个助词的例句正在整理中。';
+        detailContainer.appendChild(note);
+      }
       matched.forEach(m => detailContainer.appendChild(renderLegoSentence(m, handlers)));
     };
     grid.appendChild(tile);

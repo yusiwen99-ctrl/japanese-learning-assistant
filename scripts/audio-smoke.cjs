@@ -131,6 +131,8 @@ async function main() {
     ];
     for (const [lessonId, label, expectedText] of lessonChecks) {
       await page.evaluate(id => window.__KOTONOHA_TEST__.openLesson(id), lessonId);
+      const grammarTab = page.locator('#koto-course-detail-mount .koto-course-tabs button[data-course-tab="grammar"]');
+      if (await grammarTab.count()) await grammarTab.click();
       const text = await page.locator('#modalContent').innerText();
       assert(text.includes(expectedText), label + ' page content did not render expected text: ' + expectedText);
     }

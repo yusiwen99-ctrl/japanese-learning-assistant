@@ -3,15 +3,15 @@
  * 严格遵循定稿色板：米纸底 / 墨绿 / 叶绿 / 陶土
  * ========================================================= */
 :root {
-  --bg-rice: #F4F2EC;
-  --surface-warm: #F9F7F2;
-  --surface-soft: #ECE8DE;
-  --ink-green: #4D5B4F;       /* 主文字、谓语积木 */
-  --ink-sub: rgba(77, 91, 79, 0.74);
-  --ink-muted: rgba(77, 91, 79, 0.48);
-  --accent-leaf: #6E9A5E;     /* 强调、主语/对象积木 */
-  --accent-terracotta: #C98A5B; /* 助词积木、标签点缀 */
-  --hairline: rgba(77, 91, 79, 0.10);
+  --bg-rice: #F6F0E4;
+  --surface-warm: #FFFDF8;
+  --surface-soft: #E4DCCB;
+  --ink-green: #2F4A3E;       /* 主文字、谓语积木 */
+  --ink-sub: rgba(47, 74, 62, 0.74);
+  --ink-muted: rgba(47, 74, 62, 0.48);
+  --accent-leaf: #7A8B74;     /* 强调、主语/对象积木 */
+  --accent-terracotta: #B85C38; /* 助词积木、标签点缀 */
+  --hairline: rgba(47, 74, 62, 0.10);
 
   --font-jp: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
   --font-cn: "PingFang SC", "Noto Sans SC", sans-serif;
@@ -161,9 +161,9 @@ body.koto-hide-furigana rt {
   flex-shrink: 0;
 }
 
-.koto-tag--leaf { background: rgba(110, 154, 94, 0.14); color: var(--accent-leaf); }
-.koto-tag--terracotta { background: rgba(201, 138, 91, 0.14); color: var(--accent-terracotta); }
-.koto-tag--ink { background: rgba(77, 91, 79, 0.10); color: var(--ink-green); }
+.koto-tag--leaf { background: rgba(122, 139, 116, 0.14); color: var(--accent-leaf); }
+.koto-tag--terracotta { background: rgba(184, 92, 56, 0.14); color: var(--accent-terracotta); }
+.koto-tag--ink { background: rgba(47, 74, 62, 0.10); color: var(--ink-green); }
 
 /* 顶部标签切换（假名 / 練習 / 课程 / 食品主题通用） */
 .koto-tabs {
@@ -229,7 +229,7 @@ body.koto-hide-furigana rt {
   line-height: 1.4;
   padding: 5px 10px;
   border-radius: 6px;
-  color: #F4F2EC;
+  color: #F6F0E4;
 }
 
 .koto-block-label {
@@ -256,7 +256,7 @@ body.koto-hide-furigana rt {
 
 .koto-block--other .koto-block-chip,
 .koto-block--adverb .koto-block-chip {
-  background-color: rgba(77, 91, 79, 0.62);
+  background-color: rgba(47, 74, 62, 0.62);
 }
 
 .koto-lego-cn {
@@ -304,10 +304,10 @@ body.koto-hide-furigana rt {
   max-width: 412px;
   padding: 8px 10px;
   border-radius: 999px;
-  background-color: rgba(244, 242, 236, 0.78);
+  background-color: rgba(255, 253, 248, 0.78);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  box-shadow: 0 8px 28px rgba(77, 91, 79, 0.12);
+  box-shadow: 0 8px 28px rgba(47, 74, 62, 0.12);
   border: 1px solid rgba(255, 255, 255, 0.55);
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -334,25 +334,25 @@ body.koto-hide-furigana rt {
 
 /* ===== v2 second-round visual and viewport corrections ===== */
 :root {
-  --bg-rice: #F4F2EC !important;
-  --ink-green: #4D5B4F !important;
+  --bg-rice: #F6F0E4 !important;
+  --ink-green: #2F4A3E !important;
   --font-scale-v2: 1.08;
 }
 body.koto-v2 {
-  background: #F4F2EC !important;
-  color: #4D5B4F !important;
+  background: #F6F0E4 !important;
+  color: #2F4A3E !important;
   font-size: 16px !important;
   padding-bottom: calc(104px + env(safe-area-inset-bottom)) !important;
 }
 body.koto-v2 #koto-v2-shell-host {
-  background: #F4F2EC;
+  background: #F6F0E4;
   min-height: 100dvh;
 }
 .koto-shell {
   min-height: 100dvh;
   padding-bottom: calc(112px + env(safe-area-inset-bottom)) !important;
 }
-.koto-brand { font-size: 16px !important; color: #4D5B4F !important; }
+.koto-brand { font-size: 16px !important; color: #2F4A3E !important; }
 .koto-row-title { font-size: 17px !important; }
 .koto-row-sub { font-size: 14px !important; }
 .koto-section-label { font-size: 13px !important; }
@@ -365,45 +365,45 @@ body.koto-v2 #koto-v2-shell-host {
 .koto-particle-tile {
   min-height: 104px;
   border: 0 !important;
-  box-shadow: 0 3px 12px rgba(77,91,79,.07);
+  box-shadow: 0 3px 12px rgba(47,74,62,.07);
   transition: transform .16s ease, background .16s ease;
 }
 .koto-particle-char {
-  color: #4D5B4F !important;
+  color: #2F4A3E !important;
   font-size: 30px !important;
   font-weight: 650;
 }
-.koto-particle-hint { color: #4D5B4F !important; font-size: 12px !important; }
+.koto-particle-hint { color: #2F4A3E !important; font-size: 12px !important; }
 .koto-particle-tile[data-particle="は"],
 .koto-particle-tile[data-particle="へ"],
-.koto-particle-tile[data-particle="の"] { background:#C98A5B !important; }
+.koto-particle-tile[data-particle="の"] { background:#B85C38 !important; }
 .koto-particle-tile[data-particle="が"],
 .koto-particle-tile[data-particle="に"],
 .koto-particle-tile[data-particle="から"],
-.koto-particle-tile[data-particle="も"] { background:#E8C7B5 !important; }
+.koto-particle-tile[data-particle="も"] { background:#E9B18C !important; }
 .koto-particle-tile[data-particle="を"],
 .koto-particle-tile[data-particle="で"],
-.koto-particle-tile[data-particle="か"] { background:#A9B9A1 !important; }
-.koto-particle-tile[data-particle="と"] { background:#E9E0D0 !important; }
-.koto-particle-tile[data-particle="まで"] { background:#C6D1D8 !important; }
+.koto-particle-tile[data-particle="か"] { background:#C9D2B8 !important; }
+.koto-particle-tile[data-particle="と"] { background:#F0DCC4 !important; }
+.koto-particle-tile[data-particle="まで"] { background:#B9CBD1 !important; }
 .koto-particle-tile.is-selected {
-  background:#4D5B4F !important;
+  background:#2F4A3E !important;
   color:#fff !important;
-  outline:2px solid #4D5B4F;
+  outline:2px solid #2F4A3E;
   outline-offset:2px;
 }
 .koto-particle-tile.is-selected .koto-particle-char,
 .koto-particle-tile.is-selected .koto-particle-hint { color:#fff !important; }
 #koto-hero-box {
-  background: linear-gradient(135deg,#C98A5B 0%,#D9B49A 48%,#A9B9A1 100%) !important;
+  background:#E9B18C !important;
 }
 #koto-hero-img[src=""], #koto-hero-img:not([src]) { display:none !important; }
 .koto-thumb-placeholder {
   width:56px;height:42px;flex:0 0 56px;border-radius:9px;
-  background:linear-gradient(135deg,#D7B49A,#A9B9A1);
+  background:#C9D2B8;
   display:block;
 }
-#koto-review-queue-mount { color:#4D5B4F !important; line-height:1.7; }
+#koto-review-queue-mount { color:#2F4A3E !important; line-height:1.7; }
 @media (max-width:480px) {
   .koto-shell { padding-left:16px; padding-right:16px; }
   .koto-particle-wall { gap:9px; }
@@ -588,3 +588,33 @@ body.koto-v2 #koto-v2-shell-host {display:block!important;background:var(--koto-
 .koto-lesson-row-copy {flex:1;min-width:0;}
 #koto-course-mount #courses .lesson.koto-course-lesson-row h3 {font-size:17px!important;margin:0!important;}
 #koto-course-mount #courses .lesson.koto-course-lesson-row p {display:none!important;}
+
+/* ===== Muse fix: single visual-spec layer + course detail visibility ===== */
+:root{--bg-rice:#F6F0E4!important;--surface-warm:#FFFDF8!important;--surface-soft:#E4DCCB!important;--ink-green:#2F4A3E!important;--ink-sub:#6B7A6E!important;--ink-muted:#6B7A6E!important;--accent-leaf:#7A8B74!important;--accent-terracotta:#B85C38!important;--hairline:#E4DCCB!important;}
+body.koto-v2{background:#F6F0E4!important;color:#2F4A3E!important;font-size:16px!important;}
+.koto-shell{background:#F6F0E4!important;}
+.koto-section-label{font-size:13px!important;letter-spacing:.12em!important;color:#6B7A6E!important;font-weight:600!important;margin:24px 0 12px!important;}
+.koto-particle-detail-mount .koto-section-label,#koto-particle-detail-mount .koto-section-label{font-size:19px!important;letter-spacing:0!important;color:#2F4A3E!important;}
+.koto-icon-btn{width:34px!important;height:34px!important;background:#FFFDF8!important;border:1px solid #E4DCCB!important;color:#2F4A3E!important;font-size:14px!important;}
+#koto-hero-box{background:#E9B18C!important;height:200px!important;border-radius:20px!important;}
+.koto-thumb-placeholder{background:#C9D2B8!important;}
+/* Course list: no duplicated workbench/guide cards inside the course directory */
+#koto-course-mount .vw-entry-grid,#koto-course-mount .dw-entry-grid,#koto-course-mount [class*="workbench-entry"],#koto-course-mount #n5-review-shortcut{display:none!important;}
+#koto-course-mount[hidden],#koto-course-detail-mount[hidden],#koto-course-status[hidden]{display:none!important;}
+body.koto-course-detail-open #koto-course-mount{display:none!important;}
+body.koto-course-detail-open #koto-course-detail-mount{display:block!important;}
+#koto-course-detail-mount #modal{visibility:visible!important;opacity:1!important;pointer-events:auto!important;}
+#koto-course-detail-mount .modal-sheet{background:#FFFDF8!important;border:1px solid #E4DCCB!important;border-radius:18px!important;padding:18px!important;}
+#koto-course-detail-mount #modalContent .detail h2{font-size:28px!important;line-height:1.35!important;}
+#koto-course-detail-mount #modalContent .word,#koto-course-detail-mount #modalContent .lesson{background:#FFFDF8!important;border:1px solid #E4DCCB!important;border-radius:14px!important;padding:12px!important;margin:10px 0!important;}
+.koto-course-tabs button{min-height:40px!important;}
+.koto-bottom-nav{background:rgba(255,253,248,.92)!important;backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;}
+
+#koto-course-detail-mount #modalContent>.detail:empty{display:none!important;}
+
+/* iPhone Safari: no tap flash/zoom, safe areas, -webkit- prefixes */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+body.koto-v2{-webkit-tap-highlight-color:transparent;}
+.koto-shell button,.koto-bottom-nav button,.koto-course-tabs button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
+.koto-search-input,.koto-shell input{font-size:16px!important;}
+.koto-bottom-nav{padding-bottom:calc(6px + env(safe-area-inset-bottom))!important;}

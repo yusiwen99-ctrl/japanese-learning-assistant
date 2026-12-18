@@ -4,8 +4,8 @@
  *       四栏导航切换 + 振假名开关 + 防懵锦囊 25 课 + 助词墙
  *       原有 timer.js / storage.js / backup.js 通过 adapters 回调接入
  * ========================================================= */
-import { loadKotonohaDatasets, resolveHeroWeather } from './kotonoha-v2-config.js?v=20261218-v2';
-import { mountGuideN5, mountParticleWall, mountLessonLego } from './kotonoha-v2-renderers.js?v=20261218-v2-4';
+import { KOTONOHA_CONFIG, loadKotonohaDatasets, resolveHeroWeather } from './kotonoha-v2-config.js?v=20261218-fix-muse-1';
+import { mountGuideN5, mountParticleWall, mountLessonLego } from './kotonoha-v2-renderers.js?v=20261218-v2-5';
 
 export async function initKotonohaV2(adapters = {}) {
   const {
@@ -42,14 +42,17 @@ export async function initKotonohaV2(adapters = {}) {
   });
   document.getElementById('koto-timer-pill')?.addEventListener('click', onToggleTimer);
 
-  // 3. 首页时段与天气层（失败自动静默回退）
-  const heroState = await resolveHeroWeather(new Date());
+  // 3. 首页时段与天气层：问候语先按时段显示，天气异步补，
+  // 绝不让定位/天气请求阻塞外壳启动（iPhone Safari 定位弹窗会卡住初始化）。
   const greetEl = document.getElementById('koto-hero-greeting');
   const weatherEl = document.getElementById('koto-hero-weather');
   const heroImg = document.getElementById('koto-hero-img');
-  if (greetEl) greetEl.textContent = heroState.greeting;
-  if (weatherEl) weatherEl.textContent = heroState.weatherLine;
-  if (heroImg && heroState.key) heroImg.src = `./images/hero/${heroState.key}.webp`;
+  if (greetEl) greetEl.textContent = KOTONOHA_CONFIG.heroByHour(new Date().getHours()).greeting;
+  resolveHeroWeather(new Date()).then(heroState => {
+    if (greetEl) greetEl.textContent = heroState.greeting;
+    if (weatherEl) weatherEl.textContent = heroState.weatherLine;
+    if (heroImg && heroState.key && KOTONOHA_CONFIG.heroImagesReady) heroImg.src = `./images/hero/${heroState.key}.webp`;
+  }).catch(() => {});
 
   // 4. 加载两份现成 JSON（176 条例句 + 防懵锦囊 N5 25 课）
   const { legoExamples, guideN5 } = await loadKotonohaDatasets();

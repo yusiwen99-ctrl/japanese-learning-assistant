@@ -1,4 +1,4 @@
-import { initKotonohaV2 } from './kotonoha-v2-init.js?v=20261218-v2-4';
+import { initKotonohaV2 } from './kotonoha-v2-init.js?v=20261218-v2-5';
 
 const waitFor = (test, timeout = 25000) => new Promise(resolve => {
   const started = Date.now();
@@ -49,6 +49,9 @@ const showLegacy = async page => {
 };
 
 let v2Api = null;
+let resolveBridgeReady;
+const bridgeReady = new Promise(resolve => { resolveBridgeReady = resolve; });
+const waitBridgeReady = () => Promise.race([bridgeReady, new Promise(resolve => window.setTimeout(() => resolve(false), 12000))]);
 
 const returnToV2 = () => {
   if (!v2Api) return;
@@ -73,13 +76,26 @@ const openWorkbench = async (selector, label) => {
 const openLegacyRoute = async target => {
   if (target === 'course-n5' || target === 'course-n4') {
     if (!v2Api) return;
-    document.body.classList.remove('koto-legacy-active');
-    window.go('courses');
+    await waitBridgeReady();
+    document.body.classList.remove('koto-legacy-active', 'koto-course-detail-open');
+    const coursesEl = document.getElementById('courses');
+    const courseMount = document.getElementById('koto-course-mount');
+    const detailMount = document.getElementById('koto-course-detail-mount');
+    if (courseMount) courseMount.hidden = false;
+    if (detailMount) detailMount.hidden = true;
     v2Api.showView('course');
-    const n5 = document.getElementById('n5LevelTrigger');
-    const n4 = document.getElementById('n4LevelTrigger');
-    if (target === 'course-n5') { if(n5?.getAttribute('aria-expanded')!=='true') n5?.click(); courses?.classList.remove('koto-course-n4'); courses?.classList.add('koto-course-n5'); }
-    else { if(n4?.getAttribute('aria-expanded')!=='true') n4?.click(); courses?.classList.remove('koto-course-n5'); courses?.classList.add('koto-course-n4'); }
+    if (typeof window.go === 'function') window.go('courses');
+    const level = target === 'course-n5' ? 'n5' : 'n4';
+    const trigger = document.getElementById(level + 'LevelTrigger');
+    const list = document.getElementById(level === 'n5' ? 'n5LessonList' : 'n4LessonList');
+    if (list?.classList.contains('hide')) {
+      if (trigger?.getAttribute('aria-expanded') === 'true') list.classList.remove('hide');
+      else trigger?.click();
+      if (list.classList.contains('hide')) list.classList.remove('hide');
+    }
+    coursesEl?.classList.toggle('koto-course-n5', level === 'n5');
+    coursesEl?.classList.toggle('koto-course-n4', level === 'n4');
+    document.getElementById('n5-review-shortcut')?.remove();
     return;
   }
   if (target === 'essay-01-osaka' || target === 'essay-02-tokyo') {
@@ -126,51 +142,65 @@ async function boot() {
   if (!response.ok) throw new Error('新版主外壳加载失败：HTTP ' + response.status);
   host.innerHTML = await response.text();
 
-  // Preserve every tap in FIFO order. Wait for the real engine completion event; never debounce clicks.
-  if (window.KotonohaAudio && !window.__kotoAudioQueueInstalled) {
+  // Latest tap wins: rapid clicks replace the current sound instead of
+  // stacking a FIFO queue that keeps playing stale taps (freeze/overlap).
+  if (window.KotonohaAudio && !window.__kotoAudioLatestInstalled) {
     const engine = window.KotonohaAudio;
-    const queue = [];
-    let busy = false;
-    let pollTimer = null;
-    const runNext = () => {
-      if (busy || !queue.length) return;
-      busy = true;
-      const job = queue.shift();
-      const started = Date.now();
-      try { job.invoke(); } catch (_) {}
-      const maxWait = Math.max(5000, Math.min(20000, Array.from(job.text || '').length * 420));
-      pollTimer = window.setInterval(() => {
-        let status = '';
-        try { status = engine.getDiagnostics?.().lastPlaybackEvent || ''; } catch (_) {}
-        if (['ended','error','missing','idle'].includes(status) || Date.now()-started > maxWait) {
-          window.clearInterval(pollTimer); pollTimer = null; busy = false; runNext();
-        }
-      }, 90);
+    let generation = 0;
+    let sequenceTimer = null;
+    const cancelSequence = () => {
+      generation++;
+      if (sequenceTimer) { window.clearInterval(sequenceTimer); sequenceTimer = null; }
+    };
+    const playLatest = (invoke) => {
+      cancelSequence();
+      try { engine.stop(); } catch (_) {}
+      try { return invoke(); } catch (_) { return false; }
+    };
+    const playSequence = (texts) => {
+      const items = (Array.isArray(texts) ? texts : []).map(text => String(text || '')).filter(Boolean);
+      if (!items.length) return false;
+      cancelSequence();
+      const token = generation;
+      let index = 0;
+      const playNext = () => {
+        if (token !== generation || index >= items.length) return;
+        const text = items[index++];
+        try { engine.stop(); } catch (_) {}
+        try { engine.playText(text); } catch (_) {}
+        const started = Date.now();
+        let sawActive = false;
+        const maxWait = Math.max(6000, Math.min(20000, Array.from(text).length * 450));
+        sequenceTimer = window.setInterval(() => {
+          if (token !== generation) { window.clearInterval(sequenceTimer); sequenceTimer = null; return; }
+          let status = '';
+          try { status = engine.getDiagnostics?.().lastPlaybackEvent || ''; } catch (_) {}
+          if (['loading','buffer-loading','fallback-loading','tts-fallback','playing'].includes(status)) sawActive = true;
+          if ((sawActive && ['ended','error','missing','idle'].includes(status)) || Date.now() - started > maxWait) {
+            window.clearInterval(sequenceTimer); sequenceTimer = null; playNext();
+          }
+        }, 120);
+      };
+      playNext();
+      return true;
     };
     window.KotonohaAudio = new Proxy({}, {
       get(_facade, property) {
+        if (property === 'playSequence') return playSequence;
         const value = Reflect.get(engine, property, engine);
         if (property === 'stop' && typeof value === 'function') {
-          return (...args) => {
-            queue.length = 0;
-            if (pollTimer) { window.clearInterval(pollTimer); pollTimer = null; }
-            busy = false;
-            return value.apply(engine,args);
-          };
+          return (...args) => { cancelSequence(); return value.apply(engine, args); };
         }
-        if (['playText','playEntry','playDictionary'].includes(property) && typeof value === 'function') {
-          return (...args) => {
-            const text = property === 'playText' || property === 'playDictionary' ? String(args[0] || '') : String(args[3] || '');
-            queue.push({text,invoke:()=>value.apply(engine,args)});
-            runNext();
-            return true;
-          };
+        if (['playText','playEntry','playDictionary','playFile'].includes(property) && typeof value === 'function') {
+          return (...args) => playLatest(() => value.apply(engine, args));
         }
+        // setRate/getRate/getDiagnostics etc. pass straight through:
+        // changing speed never enqueues a replay and never stacks rates.
         return typeof value === 'function' ? value.bind(engine) : value;
       },
-      has(_facade, property) { return property in engine; }
+      has(_facade, property) { return property === 'playSequence' || property in engine; }
     });
-    window.__kotoAudioQueueInstalled = true;
+    window.__kotoAudioLatestInstalled = true;
   }
 
   // Delay TTS only after cancel() has actually been called; do not enqueue silent unlock utterances.
@@ -179,13 +209,27 @@ async function boot() {
     const nativeCancel = synth.cancel.bind(synth);
     const nativeSpeak = synth.speak.bind(synth);
     let lastCancelAt = 0;
+    let speechGeneration = 0;
+    let pendingTimer = null;
     try {
-      synth.cancel = function(...args) { lastCancelAt = Date.now(); return nativeCancel(...args); };
+      synth.cancel = function(...args) {
+        speechGeneration++;
+        lastCancelAt = Date.now();
+        if (pendingTimer) { window.clearTimeout(pendingTimer); pendingTimer = null; }
+        return nativeCancel(...args);
+      };
       synth.speak = function(utterance) {
         if (utterance && utterance.volume === 0 && String(utterance.text || '') === 'あ') return;
+        const generation = ++speechGeneration;
+        if (pendingTimer) { window.clearTimeout(pendingTimer); pendingTimer = null; }
         const wait = Math.max(0, 130 - (Date.now() - lastCancelAt));
-        if (wait) window.setTimeout(() => { try { nativeSpeak(utterance); } catch (_) {} }, wait);
-        else nativeSpeak(utterance);
+        if (wait) {
+          pendingTimer = window.setTimeout(() => {
+            pendingTimer = null;
+            if (generation !== speechGeneration) return;
+            try { nativeSpeak(utterance); } catch (_) {}
+          }, wait);
+        } else nativeSpeak(utterance);
       };
       window.__kotoSpeechCancelGapInstalled = true;
     } catch (_) {}
@@ -216,7 +260,8 @@ async function boot() {
 
   if (apiResult.status === 'fulfilled') {
     v2Api = apiResult.value;
-    window.KOTONOHA_V2 = v2Api;
+    // window.KOTONOHA_V2 在 boot 全部完成（旧模块重挂载+入口包装）后才暴露，
+    // 避免外部在 openLesson/go 尚未包装时调用导致课程打不开。
   } else {
     console.error('KOTONOHA v2 初始化失败：', apiResult.reason);
     const oldNotice = document.getElementById('storageNotice');
@@ -229,10 +274,20 @@ async function boot() {
     document.body.classList.add('koto-v2', 'koto-legacy-active');
   }
 
+  const resetCourseDetail = () => {
+    document.body.classList.remove('koto-course-embedded', 'koto-course-detail-open');
+    const courseMount = document.getElementById('koto-course-mount');
+    const detailMount = document.getElementById('koto-course-detail-mount');
+    const status = document.getElementById('koto-course-status');
+    if (courseMount) courseMount.hidden = false;
+    if (detailMount) detailMount.hidden = true;
+    if (status) status.hidden = false;
+  };
   document.getElementById('koto-course-back')?.addEventListener('click', () => {
-    document.body.classList.remove('koto-course-embedded');
+    resetCourseDetail();
     v2Api?.showView('learn');
   });
+  document.querySelectorAll('[data-koto-nav]').forEach(button => button.addEventListener('click', resetCourseDetail));
 
   const continueEntry = document.getElementById('koto-continue-entry');
   continueEntry?.addEventListener('click', async () => {
@@ -382,7 +437,7 @@ async function boot() {
     const list=document.createElement('div');list.id='readingSentenceList';list.className='reading-sentence-list';
     const sentences=Array.isArray(article.sentences)?article.sentences:[];
     const full=document.createElement('button');full.type='button';full.className='reading-play-button';full.textContent='全文连播';
-    full.addEventListener('click',()=>sentences.forEach(sentence=>{if(sentence.jp)window.KotonohaAudio?.playText(sentence.jp);}));
+    full.addEventListener('click',()=>{const texts=sentences.map(sentence=>sentence.jp).filter(Boolean);if(window.KotonohaAudio?.playSequence)window.KotonohaAudio.playSequence(texts);else if(texts[0])window.KotonohaAudio?.playText(texts[0]);});
     host.append(eyebrow,title,intro,banner,full,list);
     sentences.forEach((sentence,index)=>{
       const card=document.createElement('article');card.className='reading-sentence-card';
@@ -428,12 +483,25 @@ async function boot() {
 
   const lessonBackToLearn = () => {
     document.body.classList.remove('koto-legacy-active');
+    resetCourseDetail();
     v2Api?.showView('learn');
+  };
+  const showCourseDetail = () => {
+    const courseMount = document.getElementById('koto-course-mount');
+    const detailMount = document.getElementById('koto-course-detail-mount');
+    const status = document.getElementById('koto-course-status');
+    if (courseMount) courseMount.hidden = true;
+    if (detailMount) detailMount.hidden = false;
+    if (status) status.hidden = true;
+    document.body.classList.add('koto-course-detail-open');
+    v2Api?.showView('course');
+    window.scrollTo({ top: 0, behavior: 'instant' });
   };
   const originalCloseModal = window.closeModal;
   window.closeModal = function() {
+    const wasCourseDetail = document.body.classList.contains('koto-course-detail-open');
     if (typeof originalCloseModal==='function') originalCloseModal();
-    lessonBackToLearn();
+    if (wasCourseDetail) lessonBackToLearn();
   };
   document.querySelector('#koto-course-detail-mount #modal .modal-sheet > .row button')?.addEventListener('click', lessonBackToLearn);
 
@@ -490,6 +558,11 @@ async function boot() {
       }
     }
 
+    if (!panels.dialogue.children.length) {
+      const heading=document.createElement('h3');heading.textContent='场景对话跟读';
+      const intro=document.createElement('p');intro.className='koto-row-sub';intro.textContent='用本课例句开口跟读，先听一遍，再自己说一遍。';
+      panels.dialogue.append(heading,intro);
+    }
     if (source===content) content.replaceChildren();
     content.append(tabBar,...Object.values(panels));
     Object.entries(panels).forEach(([key,panel])=>{
@@ -500,6 +573,7 @@ async function boot() {
   const openLessonOriginal = window.openLesson;
   window.openLesson = function(lessonId,...args) {
     const result = openLessonOriginal.call(this,lessonId,...args);
+    showCourseDetail();
     const modalContent = document.getElementById('modalContent');
     if (modalContent) {
       modalContent.dataset.kotoTabsInstalled='0';
@@ -514,11 +588,21 @@ async function boot() {
       installCourseTabs(lessonId);
       const grammarPanel=modalContent.querySelector('[data-course-panel="grammar"]');
       (grammarPanel||modalContent).append(section);
+      const dialoguePanel=modalContent.querySelector('[data-course-panel="dialogue"]');
+      if (dialoguePanel && !dialoguePanel.querySelector('.koto-lego-item')) {
+        const dialogueMount=document.createElement('div');
+        dialogueMount.className='koto-lesson-dialogue-lego';
+        dialoguePanel.append(dialogueMount);
+        v2Api?.mountLessonLegoInto(dialogueMount,lessonId);
+        if (!dialogueMount.children.length) dialogueMount.remove();
+      }
+      showCourseDetail();
     }
     const detailModal=document.getElementById('modal');
     detailModal?.classList.add('koto-v2-course-modal');
     return result;
   };
+  try { if (window.__KOTONOHA_TEST__) window.__KOTONOHA_TEST__.openLesson = window.openLesson; } catch (_) {}
 
   const syncShellSummary = () => {
     const timer = document.getElementById('timer')?.textContent?.trim();
@@ -538,6 +622,8 @@ async function boot() {
   };
   syncShellSummary();
   window.setInterval(syncShellSummary, 1000);
+  if (v2Api) window.KOTONOHA_V2 = v2Api;
+  resolveBridgeReady(true);
 }
 
 boot().catch(error => {
