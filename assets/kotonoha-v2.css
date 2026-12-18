@@ -579,3 +579,12 @@ body.koto-v2 #koto-v2-shell-host {display:block!important;background:var(--koto-
 #koto-practice-content #flashcardIllustration {height:220px!important;min-height:220px!important;border-radius:20px!important;overflow:hidden;background:#C9D2B8!important;}
 #koto-practice-content .flashcard-actions-grid button {min-height:44px!important;border-radius:999px!important;}
 #koto-practice-content #flashcardAudio,#koto-practice-content #flashcardKnown {background:var(--koto-selected)!important;color:#fff!important;}
+
+
+#koto-course-mount #courses.koto-course-n5 .course-level-n5 > .course-level-trigger,
+#koto-course-mount #courses.koto-course-n4 .course-level-n4 > .course-level-trigger {display:none!important;}
+#koto-course-mount #courses .lesson.koto-course-lesson-row {display:flex!important;align-items:center!important;gap:12px!important;min-height:76px!important;padding:10px 0!important;border-bottom:1px solid var(--koto-line)!important;}
+.koto-lesson-cover {width:64px;height:48px;flex:0 0 64px;border-radius:12px;background:#C9D2B8;color:#2F4A3E;display:grid;place-items:center;font:12px/1 var(--font-serif);letter-spacing:.03em;}
+.koto-lesson-row-copy {flex:1;min-width:0;}
+#koto-course-mount #courses .lesson.koto-course-lesson-row h3 {font-size:17px!important;margin:0!important;}
+#koto-course-mount #courses .lesson.koto-course-lesson-row p {display:none!important;}
