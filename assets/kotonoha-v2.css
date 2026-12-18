@@ -2048,3 +2048,14 @@ body.koto-v2 .koto-tools-list .koto-row-title{color:#122E21!important;font-weigh
 body.koto-v2 .koto-tools-list .koto-row-jp,body.koto-v2 .koto-tools-list .koto-row-sub{color:#2A4A3A!important;font-weight:600!important}
 body.koto-v2 #koto-continue-entry .koto-eyebrow,body.koto-v2 #koto-continue-entry .koto-continue-meta,body.koto-v2 #koto-continue-entry .koto-continue-foot{color:#2A4A3A!important;font-weight:600!important}
 body.koto-v2 .koto-section-head h2{color:#122E21!important;font-weight:700!important}
+
+/* ===== 首页顶部重叠修复 (Quinn 20:05 录屏): 言和・ことのは与问候语
+   间距偏紧, 右上竖排三列挤. 拉开: topbar下距18, 问候块gap16,
+   竖排列距9->15, 圆点贴最后一列下方. 防抖: 纯布局无动画/滤镜. */
+body.koto-v2 .koto-topbar{margin-bottom:18px!important;align-items:center!important}
+body.koto-v2 .koto-greeting-block{display:flex!important;justify-content:space-between!important;align-items:flex-start!important;gap:16px!important;margin:0 0 14px!important}
+body.koto-v2 .koto-greeting-main{min-width:0!important;flex:1 1 auto!important}
+body.koto-v2 #koto-hero-greeting{line-height:1.35!important;margin:0!important}
+body.koto-v2 .koto-greeting-vertical{flex:0 0 auto!important;gap:15px!important;padding-top:3px!important;letter-spacing:.26em!important}
+body.koto-v2 .koto-greeting-vertical i{line-height:1!important}
+body.koto-v2 .koto-greeting-vertical span{align-self:flex-end!important;margin:0 0 1px!important}
