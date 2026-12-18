@@ -42,7 +42,7 @@ function assert(ok, message) { if (!ok) throw new Error(message); }
     const expected = { 'n5-l08': 24, 'n5-l09': 41, 'n5-l10': 31 };
     let total = 0;
     for (const [lessonId, count] of Object.entries(expected)) {
-      await page.evaluate(id => window.__KOTONOHA_TEST__.openLesson(id), lessonId);
+      await page.evaluate(id => window.openLesson(id), lessonId);
       await page.locator('#koto-course-detail-mount .koto-course-tabs button[data-course-tab="grammar"]').click();
       const buttons = page.locator('#modalContent .lesson-audio-library button[data-audio-entry]');
       const actual = await buttons.count();
