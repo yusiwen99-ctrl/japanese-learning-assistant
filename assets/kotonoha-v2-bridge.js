@@ -261,7 +261,6 @@ const enhanceKana = () => {
   tabs=document.createElement('div'); tabs.className='koto-kana-tabs';
   names.forEach((name,i)=>{
     const b=document.createElement('button');b.type='button';b.textContent=name;b.className=i===0?'is-active':'';
-    b.addEventListener('pointerdown',e=>e.preventDefault(),{passive:false});
     b.addEventListener('click',e=>{
       e.preventDefault();
       // keep the tab bar at the same viewport position: group heights differ
@@ -945,6 +944,39 @@ async function boot() {
     });
   };
 
+  // Lesson hero banners: reuse existing scene images, mapped by lesson theme.
+  const LESSON_HERO = {
+    'n5-l01':'covers/kana-classroom', // 名词判断句: classroom self-introduction
+    'n5-l02':'tools/tool-guide', // 疑问词与助词: desk, asking/checking
+    'n5-l03':'tools/tool-demonstrative', // 物品指示词: shopping street pointing
+    'n5-l04':'hero/hero-day', // 地点指示词: town street places
+    'n5-l05':'hero/hero-morning', // 存在表达: houses in the morning
+    'n5-l06':'tools/tool-verb', // 日常动作: kitchen daily actions
+    'n5-l07':'covers/cover-n5', // 助词与て形: classroom basics
+    'n5-l08':'covers/vocab-yaoya', // 形容词: describing vegetables
+    'n5-l09':'covers/cover-n4', // 好き・から: bakery, liked food
+    'n5-l10':'tools/tool-demonstrative', // 数量词: counting at shops
+    'n5-l11':'hero/hero-morning', // 时间日程: morning schedule
+    'n5-l12':'hero/hero-day', // 频率习惯: everyday street
+    'n5-l13':'hero/hero-cloudy', // 位置方位: neighbourhood layout
+    'n5-l14':'covers/cover-osaka', // 交通路线: Osaka station
+    'n5-l15':'tools/tool-verb', // 正在进行: cooking in progress
+    'n5-l16':'covers/cover-food', // 状态职业: factory work
+    'n5-l17':'tools/tool-guide', // 动作先后: desk routine order
+    'n5-l18':'covers/cover-tokyo', // 经验经历: Tokyo trip
+    'n5-l19':'covers/cover-n3', // 请求委托: library asking
+    'n5-l20':'covers/cover-n2', // 许可禁止: lecture hall rules
+    'n5-l21':'covers/cover-food', // 义务不必: workplace duties
+    'n5-l22':'covers/cover-n1', // 能力: study room
+    'n5-l23':'covers/cover-osaka', // 过去经验: Osaka trip
+    'n5-l24':'covers/vocab-yaoya', // 给予接受: shop exchange
+    'n5-l25':'hero/hero-rain', // 条件假设: if it rains
+    'n4-l01':'tools/tool-guide', // 说明原因: desk explaining
+    'n4-l02':'covers/cover-n4', // 尝试样态: bakery tasting
+    'n4-l03':'tools/tool-verb', // 同时准备: kitchen preparation
+    'n4-l04':'covers/cover-n1', // 能力变化习惯: study room
+    'n4-l05':'hero/hero-evening', // 计划打算: evening planning
+  };
   const openLessonOriginal = window.openLesson;
   window.openLesson = function(lessonId,...args) {
     const result = openLessonOriginal.call(this,lessonId,...args);
@@ -963,12 +995,20 @@ async function boot() {
       v2Api?.mountLessonLegoInto(mount,lessonId);
       installCourseTabs(lessonId);
       const rowTitle=document.querySelector('.lesson[data-lesson-id="'+lessonId+'"] h3')?.textContent?.trim(); const titleText=rowTitle||(document.getElementById('modalTitle')?.textContent||'').trim();
+      modalContent.querySelector('.koto-lesson-hero-img')?.remove();
+      const heroKey=LESSON_HERO[lessonId];
+      if(heroKey){
+        const him=document.createElement('img');
+        him.className='koto-lesson-hero-img';
+        him.src='./images/'+heroKey+'.svg'; him.alt=''; him.loading='eager';
+        modalContent.prepend(him);
+      }
       if(titleText&&!modalContent.querySelector('.koto-course-title-head')){
         const th=document.createElement('div');th.className='koto-course-title-head';
         const m=String(lessonId).match(/^(n5|n4)-l(\d{2})$/);
         th.innerHTML='<p class="koto-eyebrow">'+(m?m[1].toUpperCase()+' · 第'+Number(m[2])+'课':'课程')+'</p><h2></h2>';
         th.querySelector('h2').textContent=titleText.replace(/^第\d+课[:：]?\s*/,'');
-        modalContent.prepend(th);
+        const heroImg=modalContent.querySelector('.koto-lesson-hero-img'); if(heroImg)heroImg.after(th); else modalContent.prepend(th);
       }
       const grammarPanel=modalContent.querySelector('[data-course-panel="grammar"]');
       (grammarPanel||modalContent).prepend(section);

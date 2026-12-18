@@ -31,15 +31,11 @@
     const speaker=document.createElementNS('http://www.w3.org/2000/svg','svg');speaker.setAttribute('viewBox','0 0 24 24');speaker.setAttribute('aria-hidden','true');speaker.classList.add('speaker-icon','kana-audio-icon');const shape=document.createElementNS('http://www.w3.org/2000/svg','path');shape.setAttribute('d','M4 10v4h4l5 4V6l-5 4H4z');const waves=document.createElementNS('http://www.w3.org/2000/svg','path');waves.setAttribute('d','M16 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12');speaker.append(shape,waves);
     cardButton.append(main,sub,speaker);
     cardButton.dataset.audioEntry='kana_'+romaji;
-    cardButton.addEventListener('pointerdown',event=>{event.preventDefault();},{passive:false});
     cardButton.addEventListener('click',event=>{
      event.preventDefault();
      event.stopPropagation();
-     // iOS Safari may focus-scroll the tapped tile / resize the visual
-     // viewport when audio starts; pin scrollY across the tap.
-     const pinnedY=window.scrollY;
-     const restore=()=>{if(Math.abs(window.scrollY-pinnedY)>1)window.scrollTo({top:pinnedY,behavior:'instant'});};
-     requestAnimationFrame(restore);global.setTimeout(restore,60);global.setTimeout(restore,180);
+     // No scroll pinning: restore timers fought iOS rubber-banding and
+     // read as whole-page jitter. overscroll-behavior handles it in CSS.
      if(document.activeElement&&document.activeElement!==document.body)document.activeElement.blur();
      if(global.KotonohaAudio)global.KotonohaAudio.playEntry('kana_'+romaji,null,event.currentTarget,kana);
      else{cardButton.classList.add('is-audio-error');global.setTimeout(()=>cardButton.classList.remove('is-audio-error'),650);}

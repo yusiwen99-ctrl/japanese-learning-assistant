@@ -1529,3 +1529,27 @@ body:has(#kana:not(.hide)) #audioSpeedControls{display:none!important;visibility
 .koto-row--preparing .koto-cover{opacity:.5;filter:saturate(.55) contrast(.95)}
 .koto-row--preparing .koto-row-title,.koto-row--preparing .koto-row-sub,.koto-row--preparing .koto-tag{opacity:.5}
 #kana .kana-cell:active,#kana .kana-cell.is-loading,#kana .kana-cell.is-playing,#kana .kana-cell[aria-pressed="true"]{background-color:rgba(232,214,182,.95)!important;background-image:var(--koto-texture-layers)!important;background-size:var(--koto-texture-size)!important;border-radius:14px!important;border-bottom-color:transparent!important}
+
+/* kana deep fix (Quinn 17:50): frame analysis of the device recording shows
+   no translation - the whole grid's brightness oscillates on every tap
+   (~30k px repaint across the grid bbox, hero/nav stable). Causes:
+   (1) .koto-shell min-height:100svh above loses to the earlier
+       min-height:100dvh!important, so Safari chrome still resizes it;
+   (2) selected cell paints 3 texture layers + background-color transition,
+       forcing Safari to repaint the big textured ancestor layer per tap;
+   (3) overscroll rubber-banding + JS scroll-pin timers fighting it;
+   (4) bottom-nav backdrop-filter repainting over the grid. */
+.koto-shell{min-height:100svh!important}
+html.is-kana-page,body.is-kana-page.koto-v2:not(.koto-legacy-active){overscroll-behavior:none!important;overscroll-behavior-y:none!important}
+body.is-kana-page .koto-shell{overscroll-behavior:none}
+#kanaArea{contain:layout paint style;transform:translateZ(0)}
+#kana .kana-grid{contain:layout paint style}
+#kana .kana-cell{contain:layout paint style;transition:none!important}
+#kana .kana-cell:active,#kana .kana-cell.is-loading,#kana .kana-cell.is-playing,#kana .kana-cell[aria-pressed="true"]{background-color:rgba(232,214,182,.95)!important;background-image:none!important;border-radius:14px!important;border-bottom-color:transparent!important}
+#kana .kana-audio-icon{animation:none!important;transition:none!important;transform:none!important}
+body.is-kana-page .koto-bottom-nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(255,253,248,.97)!important;transform:translateX(-50%) translateZ(0)!important}
+#kana.page{animation:none!important}
+
+/* course detail: drop duplicate 关闭 capsule (返回学習 remains) + lesson hero */
+#koto-course-detail-mount #modal .modal-sheet>.row{display:none!important}
+.koto-lesson-hero-img{display:block;width:100%;height:168px;object-fit:cover;border-radius:16px;margin:0 0 14px}
