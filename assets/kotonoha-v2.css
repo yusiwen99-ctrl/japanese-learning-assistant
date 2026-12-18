@@ -561,3 +561,11 @@ body.koto-v2 #koto-v2-shell-host {display:block!important;background:var(--koto-
 .koto-page-title {font:38px/1.2 var(--font-serif);color:var(--koto-ink);margin:4px 0 18px;}
 .koto-shell p:not(.koto-row-sub):not(.koto-section-label):not(.koto-particle-eyebrow) {line-height:1.65;}
 .koto-shell .koto-row-sub {font-size:13px!important;}
+
+
+.koto-course-vocab-row {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--koto-line);}
+.koto-course-vocab-jp {font:18px/1.4 var(--font-serif);color:var(--koto-ink);}
+.koto-course-vocab-kana {font-size:13px;color:var(--koto-muted);margin-top:2px;}
+.koto-course-vocab-zh {font-size:15px;color:var(--koto-ink);margin-top:4px;}
+.koto-course-tab-panel {min-width:0;}
+.koto-course-tab-panel .koto-row-sub {font-size:13px!important;line-height:1.6;}
