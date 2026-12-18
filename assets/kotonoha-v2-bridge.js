@@ -1033,16 +1033,14 @@ async function boot() {
     const mastered = document.getElementById('myKnown')?.textContent?.trim();
     const due = document.getElementById('myWrong')?.textContent?.trim();
     const resume = document.getElementById('homeResumeTitle')?.textContent?.trim();
-    const timerDisplay = document.getElementById('koto-timer-display');
-    if (timerDisplay && timer) timerDisplay.textContent = timer.replace(/^(\d+):(\d+):\d+$/,'$1:$2');
-    const today = document.getElementById('koto-me-today');
-    if (today && timer) today.textContent = timer.replace(/^(\d+):(\d+):\d+$/,'$1:$2');
-    const masteredEl = document.getElementById('koto-me-mastered');
-    if (masteredEl && mastered) masteredEl.textContent = mastered;
-    const dueEl = document.getElementById('koto-me-due');
-    if (dueEl && due) dueEl.textContent = due;
-    const continueTitle = document.getElementById('koto-continue-title');
-    if (continueTitle && resume) continueTitle.textContent = resume;
+    // 只在文本真变时写 DOM: 每秒无条件 textContent 会让计时胶囊逐秒重绘
+    const setText = (id, value) => { const el = document.getElementById(id); if (el && value && el.textContent !== value) el.textContent = value; };
+    const hm = timer ? timer.replace(/^(\d+):(\d+):\d+$/,'$1:$2') : '';
+    setText('koto-timer-display', hm);
+    setText('koto-me-today', hm);
+    setText('koto-me-mastered', mastered);
+    setText('koto-me-due', due);
+    setText('koto-continue-title', resume);
     const m=(resume||'').match(/第(\d+)[课課]/);
     const meta=document.getElementById('koto-continue-meta');
     const pos=document.getElementById('koto-continue-pos');

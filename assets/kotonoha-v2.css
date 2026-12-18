@@ -1570,3 +1570,39 @@ body.is-kana-page .koto-bottom-nav{backdrop-filter:none!important;-webkit-backdr
 #kana .kana-card[hidden],#kana .kana-sokuon-note[hidden]{display:none!important}
 #kana .kana-card,#kana .kana-grid,#kana .kana-cell,#kana .koto-kana-tabs button{animation:none!important;transition:none!important;opacity:1!important}
 #kana .koto-kana-tabs button:active{transform:none!important}
+
+/* ===== 全站抖动根治 (Quinn 17:59 真机: 五十音依旧抖, 其他页抖得更厉害) =====
+   逐帧证据: 87 食品页滚动 613 帧, 168 帧单帧变化像素>5%, 滚动中双字重叠
+   = 整页重绘撕裂; 93 五十音点击闪烁。根因不是位移, 是重绘成本:
+   (1) feTurbulence 三层纹理同时铺在 body+host+shell 三个滚动层上, 每个
+       助词块/工作台面板再叠三层, iOS 滚动时逐帧重算 SVG 滤镜;
+   (2) 底栏/胶囊 backdrop-filter blur(18-22px)+saturate 滚动时全屏采样;
+   (3) 全站 img filter saturate/contrast 逐图滤镜;
+   (4) motion.css+app.css 入场动画 translateY+scale、按压缩放、喇叭波纹
+       无限动画, 每次切页/点击整页合成;
+   (5) body::before fixed 7px 点阵层。
+   根治: 纹理换预渲染单层小图平铺 (米纸斑驳保留), 只铺 body 一层;
+   毛玻璃改实底; 图片去滤镜; 全站关动画/过渡/按压缩放。 */
+:root{
+  --koto-texture-layers:url("data:image/webp;base64,UklGRmYDAABXRUJQVlA4TFkDAAAvn8AnEBcwX6M3N2MQ8Ajfte3WtiXJVscHNDDoA3v900pBMzN3EbY+JsJzqUkSJGcxASL6PwHqAy4pAZOkgS7XSo24NTYFepObQTwS2LR/UCfl1xJ9yHHZp/Bfk/85Y0G0kga+qynBe7ZJ6Lg0gM5oDLANhFSAt7zjqwQkgLgVqwF4TljHNtkomr7LHiu6sROSlH4N2y1B0i579BJMqoPIGwO8M1aqC7UYB668lkcaV+LMJOUlXZAuVbS0zDM61TodN+KefUQCLkHH74itNexSbbyhw/LV2LCLE1jlzjd+kOAL7ULSAOwsVrXBpITQGavREvgHuKTC7mUvXwh+aaiOBLGRlFNM+UidOCqsNRr4yQi1czfADo5b8WZ0eKP6mMTP4o7GBS6tD+xRNPxF9uKRT8NeCWwqf5auBgcQrS1xloDdit64xR2/pc8wSapoFGAP+ACfwB4lxMp7uoK9S2xiEa04KdYn7Mo3vIJVtgpaPiXYYlzKC3ViR2OTzHY2zsZCY+dSEQvbaGaVu3WoGjGNRUh1pEJzHY0zfbfxqRYuafRc+8JO5nFHM0s7s05cySve0v6KdaIxNjrOI9UDJd7JW4OQelrEWeFHdc0k4gNAR+NOTgmtvFPEZyT4wjq6UYBJ46TOBoAu5FkBcUN1xSXVUQI9AFvpsG5oESfjnm8y3oC2RUwJdid2gF/ITeKbBJCka9azSyYNdEO9PxfVGJNLqt7g319xiUbuOPo/oSSuWO/r/6A6MinhZ7BN8fWNuaEBSBrMfuaNLcvYwNf/D9iMFauEf1e281Wdbc/Y2mI0tC7iUawSuFM769iibmk9AH8SmwJiMTZasrUWi7zj2jJbK3qubS6YtPJOqLnxqRbWMHXHikZo52rXxiWNyRq6E5Jy0rb8gL0kATGFzhP+XJmkApcE8WosErCjAf+uXFKCSXVNDY2QxJWCP1VTTHNe++OorqHRS2YdMxV8g82Y4qw2X42a/BL88fXrqwHkDWsRkhIY8GdnTGomIEks//ziGps8y4OcTPP07xex0cHoaPrWqV6d/PlrZzyBN97zXQL2EXplL6KnZoE/iCe0fCLOxpkkDTBJA+zEFk0gLvlBAnzEmHyhfS7iRkxxxEFNfI5p4M/+/BX8QCubAAA=");
+  --koto-texture-size:160px 160px;
+}
+html{scroll-behavior:auto!important}
+body.koto-v2{background-color:var(--koto-paper)!important;background-image:var(--koto-texture-layers),linear-gradient(180deg,#F8F2E6,#F4ECDC)!important;background-size:var(--koto-texture-size),auto!important}
+body.koto-v2::before{display:none!important;content:none!important}
+#koto-v2-shell-host,.koto-shell{background:transparent!important;background-image:none!important}
+.koto-textured,#koto-particle-panel .koto-particle-tile[data-particle],.koto-pd-card[data-particle],.koto-pd-panel,#koto-practice-tabs .koto-tab,#koto-particle-panel .koto-particle-search,#koto-particle-panel .koto-filter-btn,#koto-continue-entry{background-image:var(--koto-texture-layers)!important;background-size:var(--koto-texture-size)!important}
+#vw-workbench .vw-panel,#vw-workbench .vw-build,#vw-workbench .vw-diagnosis,#vw-workbench .vw-target-main,#vw-workbench .vw-trap,#vw-workbench .vw-tip,#vw-workbench .vw-entry,#vw-workbench .vw-pick,#vw-workbench .vw-actions button,#vw-workbench .vw-tabs button,#vw-workbench .vw-tip-filter button,#vw-workbench .vw-example,#vw-workbench .vw-core,#vw-workbench .vw-ending,#dw-workbench .koto-dem-tabs button,#dw-workbench .koto-dem-bar button,#dw-workbench .koto-dem-block b,#dw-workbench .dw-options button,#dw-workbench .koto-dem-pin-dot,#dw-workbench .koto-dem-play{background-image:var(--koto-texture-layers)!important;background-size:var(--koto-texture-size)!important}
+/* 毛玻璃 -> 实底 */
+.koto-bottom-nav,.tabs,#modal,.modal-overlay,#koto-search-overlay,.koto-timer-pill,.audio-speed-controls{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.koto-bottom-nav{background:#FFFDF8!important}
+.tabs{background:#FFFDF8!important}
+#koto-search-overlay{background:rgba(36,50,40,.55)!important}
+#modal,.modal-overlay{background:rgba(52,59,54,.55)!important}
+/* 图片去 CSS 滤镜 (饱和度靠原图) */
+.koto-shell img,.koto-row .koto-cover,#koto-hero-img,#dw-workbench .koto-dem-scene>img,.koto-guide-hero img{filter:none!important}
+.koto-row--preparing .koto-cover{filter:none!important;opacity:.5}
+/* 全站关动画/过渡/按压缩放 (状态色保留, 切换瞬间完成) */
+body.koto-v2 *,body.koto-v2 *::before,body.koto-v2 *::after{animation:none!important;transition:none!important}
+body.koto-v2 button:active,body.koto-v2 .tile:active,body.koto-v2 .word:active,body.koto-v2 .lesson:active,body.koto-v2 .card:active,body.koto-v2 [role="button"]:active{transform:none!important;opacity:1!important}
+body.koto-v2 .page{animation:none!important;transform:none!important}
