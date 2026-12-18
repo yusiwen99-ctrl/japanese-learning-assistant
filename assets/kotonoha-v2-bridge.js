@@ -74,6 +74,7 @@ const openLegacyRoute = async target => {
   if (target === 'course-n5' || target === 'course-n4') {
     if (!v2Api) return;
     document.body.classList.remove('koto-legacy-active');
+    window.go('courses');
     v2Api.showView('course');
     const n5 = document.getElementById('n5LevelTrigger');
     const n4 = document.getElementById('n4LevelTrigger');
@@ -186,6 +187,7 @@ async function boot() {
     try {
       synth.cancel = function(...args) { lastCancelAt = Date.now(); return nativeCancel(...args); };
       synth.speak = function(utterance) {
+        if (utterance && utterance.volume === 0 && String(utterance.text || '') === 'あ') return;
         const wait = Math.max(0, 130 - (Date.now() - lastCancelAt));
         if (wait) window.setTimeout(() => { try { nativeSpeak(utterance); } catch (_) {} }, wait);
         else nativeSpeak(utterance);
