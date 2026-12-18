@@ -1655,3 +1655,11 @@ body.koto-v2 .page{animation:none!important;transform:none!important}
 /* 全站返回胶囊统一 (Quinn 18:05: 短文页鼠尾草底+白边覆盖不匀):
    暖米纹理底 + 墨绿字 + 细边, 覆盖所有返回入口 */
 .koto-back-btn,#koto-reading-back,#koto-course-back,#koto-library-back,#koto-legacy-back,#koto-back-home{background-color:rgba(248,241,226,.9)!important;background-image:var(--koto-texture-layers)!important;background-size:var(--koto-texture-size)!important;color:#24402F!important;border:1px solid var(--koto-line-soft,#E4DCCB)!important;border-radius:999px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:44px!important;padding:0 20px!important;font-size:16px!important;font-weight:600;cursor:pointer;box-shadow:none!important;margin-bottom:14px}
+
+/* 食品三标签完整胶囊 (Quinn 18:11: 只有下半边框像半个胶囊)
+   与课程四标签一致: 暖米纹理底细边, 选中墨绿白字 */
+.koto-food-tabs{display:flex;gap:8px;border-bottom:0!important;margin:14px 0 10px}
+.koto-food-tabs button{flex:1;height:44px;padding:0 10px;border:1px solid var(--koto-line-soft,#E4DCCB)!important;border-radius:999px!important;background-color:rgba(248,241,226,.9)!important;background-image:var(--koto-texture-layers)!important;background-size:var(--koto-texture-size)!important;color:#33523F!important;font-family:var(--font-serif);font-size:16px;font-weight:600;cursor:pointer;box-shadow:none!important;margin:0!important}
+.koto-food-tabs button.is-active{background-color:#33523F!important;background-image:none!important;color:#FFFDF8!important;border-color:#33523F!important}
+.koto-food-panel[hidden]{display:none!important}
+.koto-food-panel{animation:none!important;transition:none!important;opacity:1!important}
