@@ -23,6 +23,7 @@ export async function initKotonohaV2(adapters = {}) {
   const navBtns = document.querySelectorAll('[data-koto-nav]');
 
   function showView(viewName) {
+    document.body.classList.remove('koto-course-embedded');
     views.forEach(v => { v.hidden = v.dataset.kotoView !== viewName; });
     navBtns.forEach(b => b.classList.toggle('is-active', b.dataset.kotoNav === viewName));
     window.scrollTo({ top: 0, behavior: 'instant' });
