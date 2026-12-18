@@ -370,7 +370,17 @@ async function boot() {
   });
 
   const openEssayInsideShell = async articleId => {
-    const ready = await waitFor(() => typeof window.openReadingSource === 'function' && typeof window.openReadingArticle === 'function', 30000);
+    let ready = await waitFor(() => typeof window.openReadingSource === 'function' && typeof window.openReadingArticle === 'function', 5000);
+    if (!ready && window.KOTONOHA_READING_SOURCES?.free_culture?.articles?.length) {
+      try {
+        await new Promise((resolve,reject) => {
+          const script=document.createElement('script');
+          script.src='./assets/short-reading.js?v=20261218-v2-shell-direct';
+          script.onload=resolve;script.onerror=reject;document.body.append(script);
+        });
+      } catch (_) {}
+      ready = typeof window.openReadingSource === 'function' && typeof window.openReadingArticle === 'function';
+    }
     if (!ready) { notify('短文模块尚未加载，未打开旧版页面。'); return; }
     try {
       window.openReadingSource('free_culture');
