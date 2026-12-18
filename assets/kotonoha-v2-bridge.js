@@ -726,9 +726,27 @@ async function boot() {
       playNext();
       return true;
     };
+    // Prefetch MP3s into HTTP cache so the engine's 2.5s load timeout
+    // doesn't fire on 4G and drop to TTS outside the tap gesture
+    // (iOS silently discards that TTS: subtitles walked, no sound).
+    let manifestPromise = null;
+    const prefetched = new Set();
+    const prefetchEntries = (ids) => {
+      const wanted = (Array.isArray(ids) ? ids : []).map(String).filter(id => id && !prefetched.has(id));
+      if (!wanted.length) return Promise.resolve(0);
+      wanted.forEach(id => prefetched.add(id));
+      if (!manifestPromise) manifestPromise = fetch('./audio-manifest.json', { cache: 'force-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
+      return manifestPromise.then(manifest => {
+        const entries = manifest?.entries || {};
+        const urls = wanted.map(id => entries[id]?.src).filter(Boolean)
+          .map(src => { const u = new URL(src, document.baseURI); u.searchParams.set('v', '20261211-industry-v1'); return u.href; });
+        return Promise.all(urls.map(u => fetch(u, { cache: 'force-cache' }).then(r => r.arrayBuffer()).catch(() => null))).then(() => urls.length);
+      }).catch(() => 0);
+    };
     window.KotonohaAudio = new Proxy({}, {
       get(_facade, property) {
         if (property === 'playSequence') return playSequence;
+        if (property === 'prefetchEntries') return prefetchEntries;
         const value = Reflect.get(engine, property, engine);
         if (property === 'stop' && typeof value === 'function') {
           return (...args) => { cancelSequence(); return value.apply(engine, args); };
@@ -740,9 +758,12 @@ async function boot() {
         // changing speed never enqueues a replay and never stacks rates.
         return typeof value === 'function' ? value.bind(engine) : value;
       },
-      has(_facade, property) { return property === 'playSequence' || property in engine; }
+      has(_facade, property) { return property === 'playSequence' || property === 'prefetchEntries' || property in engine; }
     });
     window.__kotoAudioLatestInstalled = true;
+    const idlePrefetch = () => { try { prefetchEntries(['reading02_1','reading02_2','reading02_3','reading02_4','reading02_5','reading03_1','reading03_2','reading03_3']); } catch (_) {} };
+    if (window.requestIdleCallback) window.requestIdleCallback(idlePrefetch, { timeout: 6000 });
+    else window.setTimeout(idlePrefetch, 3500);
   }
 
   // Delay TTS only after cancel() has actually been called; do not enqueue silent unlock utterances.
