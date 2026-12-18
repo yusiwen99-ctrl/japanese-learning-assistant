@@ -52,6 +52,7 @@ let v2Api = null;
 
 const returnToV2 = () => {
   if (!v2Api) return;
+  document.body.classList.remove('koto-course-embedded');
   try { window.KotonohaAudio?.stop(); } catch (_) {}
   document.body.classList.remove('koto-legacy-active');
   const returnButton = document.getElementById('koto-v2-return');
@@ -71,18 +72,22 @@ const openWorkbench = async (selector, label) => {
 
 const openLegacyRoute = async target => {
   switch (target) {
+    case 'course-n5':
+    case 'course-n4': {
+      const ready = await waitFor(() => typeof window.go === 'function' && typeof window.openLesson === 'function');
+      if (!ready) { notify('课程模块尚未加载，请稍后重试。'); return; }
+      document.body.classList.remove('koto-legacy-active');
+      v2Api?.showView('course');
+      window.go('courses');
+      document.body.classList.add('koto-course-embedded');
+      const status = document.getElementById('koto-course-status');
+      if (status) status.textContent = target === 'course-n5' ? 'N5 · 25课课程列表' : 'N4 · 首批5课课程列表';
+      if (target === 'course-n4') document.getElementById('n4LevelTrigger')?.click();
+      return;
+    }
     case 'kana':
       await showLegacy('kana');
       return;
-    case 'course-n5':
-      await showLegacy('courses');
-      return;
-    case 'course-n4': {
-      if (await showLegacy('courses')) {
-        document.getElementById('n4LevelTrigger')?.click();
-      }
-      return;
-    }
     case 'theme-food':
       await showLegacy('industry');
       return;
@@ -195,11 +200,16 @@ async function boot() {
     document.body.classList.add('koto-v2', 'koto-legacy-active');
   }
 
+  document.getElementById('koto-course-back')?.addEventListener('click', () => {
+    document.body.classList.remove('koto-course-embedded');
+    v2Api?.showView('learn');
+  });
+
   const continueEntry = document.getElementById('koto-continue-entry');
   continueEntry?.addEventListener('click', async () => {
-    if (!(await showLegacy('courses'))) return;
+    await openLegacyRoute('course-n5');
     if (typeof window.resumeCurrentLesson === 'function') window.resumeCurrentLesson();
-    else notify('旧版继续学习入口尚未就绪。');
+    else notify('继续学习入口尚未就绪。');
   });
 
   document.querySelectorAll('[data-ptab]').forEach(button => {
