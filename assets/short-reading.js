@@ -27,15 +27,17 @@ function resetReadingButtons(){document.querySelectorAll('.reading-play-button')
 let directAudio=null,directToken=0,directManifest=null,directManifestPromise=null;
 const directBlobs=new Map(),directLoading=new Map();
 function directPlayer(){if(!directAudio){directAudio=new global.Audio();directAudio.preload='auto';directAudio.playsInline=true;directAudio.volume=1;directAudio.muted=false;try{directAudio.preservesPitch=true;}catch(error){}}return directAudio;}
-function loadDirectManifest(){if(directManifest)return Promise.resolve(directManifest);if(!directManifestPromise)directManifestPromise=fetch('./audio-manifest.json',{cache:'force-cache'}).then(r=>r.ok?r.json():null).then(m=>{directManifest=m;return m;}).catch(()=>null);return directManifestPromise;}
+function loadDirectManifest(force){if(directManifest&&!force)return Promise.resolve(directManifest);if(force){directManifest=null;directManifestPromise=null;}if(!directManifestPromise)directManifestPromise=fetch('./audio-manifest.json?v=20261219-yaoya-audio-2',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(m=>{directManifest=m;return m;}).catch(()=>null);return directManifestPromise;}
 function directEntryUrl(entry){const u=new URL(entry.src,document.baseURI);u.searchParams.set('v','20261211-industry-v1');return u.href;}
-function preloadDirect(ids){loadDirectManifest().then(manifest=>{const entries=manifest?.entries||{};let chain=Promise.resolve();(ids||[]).forEach(id=>{const entry=entries[id];if(!entry||directBlobs.has(id)||directLoading.has(id))return;const task=chain.then(()=>fetch(directEntryUrl(entry),{cache:'force-cache'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.blob();}).then(blob=>{directBlobs.set(id,URL.createObjectURL(blob));}).catch(()=>{}).finally(()=>directLoading.delete(id)));directLoading.set(id,task);chain=task;});});}
+function decodeB64Audio(text){const bin=atob(text.trim());const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new Blob([bytes],{type:'audio/mpeg'});}
+function preloadDirect(ids){loadDirectManifest().then(manifest=>{const entries=manifest?.entries||{};let chain=Promise.resolve();(ids||[]).forEach(id=>{const entry=entries[id];if(!entry||directBlobs.has(id)||directLoading.has(id))return;const task=chain.then(()=>fetch(directEntryUrl(entry),{cache:'force-cache'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return entry.src.endsWith('.b64')?r.text().then(decodeB64Audio):r.blob();}).then(blob=>{directBlobs.set(id,URL.createObjectURL(blob));}).catch(()=>{}).finally(()=>directLoading.delete(id)));directLoading.set(id,task);chain=task;});});}
 function stopDirect(){directToken++;if(directAudio){try{directAudio.pause();}catch(error){}directAudio.onended=null;directAudio.onerror=null;directAudio.ontimeupdate=null;}}
 function playDirect(entryId,handlers,attempt){
  const entry=directManifest?.entries?.[entryId];
- if(!entry){loadDirectManifest().then(()=>{if(directManifest?.entries?.[entryId])playDirect(entryId,handlers,attempt);else if(handlers?.onError)handlers.onError();});return;}
+ if(!entry){loadDirectManifest(true).then(()=>{if(directManifest?.entries?.[entryId])playDirect(entryId,handlers,attempt);else if(handlers?.onError)handlers.onError();});return;}
  try{global.KotonohaAudio?.stop();}catch(error){}
  try{global.speechSynthesis?.cancel();}catch(error){}
+ if(entry.src.endsWith('.b64')&&!directBlobs.has(entryId)&&!attempt){preloadDirect([entryId]);const wait=directLoading.get(entryId);if(wait){wait.then(()=>playDirect(entryId,handlers,attempt));return;}}
  const audio=directPlayer();const token=++directToken;
  try{audio.pause();}catch(error){}
  audio.muted=false;audio.volume=1;audio.playbackRate=slowRate?0.8:1;
