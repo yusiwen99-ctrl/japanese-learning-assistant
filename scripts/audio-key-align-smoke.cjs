@@ -37,11 +37,13 @@ function assert(ok, message) { if (!ok) throw new Error(message); }
       localStorage.setItem(key, JSON.stringify(current));
     });
     await page.goto(`http://127.0.0.1:${server.address().port}/`, { waitUntil: 'domcontentloaded' });
-    await page.waitForFunction(() => window.KOTONOHA_WORDS && window.KotonohaAudio && window.__KOTONOHA_TEST__);
+    await page.waitForFunction(() => window.KOTONOHA_WORDS && window.KotonohaAudio && window.__KOTONOHA_TEST__ && window.KOTONOHA_V2);
+    await page.evaluate(() => window.KOTONOHA_V2.showView('course'));
     const expected = { 'n5-l08': 24, 'n5-l09': 41, 'n5-l10': 31 };
     let total = 0;
     for (const [lessonId, count] of Object.entries(expected)) {
       await page.evaluate(id => window.__KOTONOHA_TEST__.openLesson(id), lessonId);
+      await page.locator('#koto-course-detail-mount .koto-course-tabs button[data-course-tab="grammar"]').click();
       const buttons = page.locator('#modalContent .lesson-audio-library button[data-audio-entry]');
       const actual = await buttons.count();
       assert(actual === count, lessonId + ': expected ' + count + ' explicit-ID audio buttons, found ' + actual);
