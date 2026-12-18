@@ -87,6 +87,9 @@ const openLegacyRoute = async target => {
     if (!ready) { notify('短文内容模块尚未加载，暂时无法打开文章。'); return; }
     window.openReadingSource('free_culture');
     window.openReadingArticle(target === 'essay-01-osaka' ? 'free-osaka-01' : 'free-tokyo-02');
+    await waitFor(() => !!document.querySelector('#readingArticle .reading-sentence-card'), 8000);
+    document.getElementById('readingDetail')?.classList.remove('hide');
+    v2Api?.showView('reading');
     return;
   }
   if (target === 'kana' || target === 'theme-food' || target === 'me-records' || target === 'me-mistakes' || target === 'me-food' || target === 'me-datacenter' || target === 'tool-demonstrative' || target === 'tool-verb' || target === 'me-bookmark') {
