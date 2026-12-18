@@ -2277,11 +2277,11 @@ body.koto-v2 .koto-bottom-nav{
   display:grid!important;
   grid-template-columns:repeat(4,1fr)!important;
   gap:4px!important;
-  background-color:rgba(255,249,240,.70)!important;
+  background-color:rgba(255,249,240,.46)!important;
   background-image:
-    radial-gradient(120% 160% at 18% -30%,rgba(255,255,255,.85) 0%,rgba(255,255,255,0) 46%),
-    linear-gradient(135deg,rgba(255,255,255,.80) 0%,rgba(255,249,240,.58) 38%,rgba(250,239,224,.70) 68%,rgba(255,255,255,.62) 100%)!important;
-  border:1px solid rgba(255,255,255,.78)!important;
+    radial-gradient(120% 160% at 18% -30%,rgba(255,255,255,.62) 0%,rgba(255,255,255,0) 46%),
+    linear-gradient(135deg,rgba(255,255,255,.54) 0%,rgba(255,249,240,.34) 38%,rgba(250,239,224,.44) 68%,rgba(255,255,255,.40) 100%)!important;
+  border:1px solid rgba(255,255,255,.66)!important;
   box-shadow:
     inset 0 1px 0 rgba(255,255,255,.95),
     inset 0 -1px 0 rgba(120,92,58,.14),
@@ -2301,9 +2301,10 @@ body.koto-v2 .koto-bottom-nav .koto-nav-btn{
   background:transparent!important;
   background-image:none!important;
   box-shadow:none!important;
-  color:#3E5546!important;
+  color:#24402F!important;
   font-size:11px!important;
-  font-weight:600!important;
+  font-weight:700!important;
+  text-shadow:0 1px 2px rgba(255,249,240,.65)!important;
   line-height:1.15!important;
   display:flex!important;
   flex-direction:column!important;
@@ -2323,6 +2324,7 @@ body.koto-v2 .koto-bottom-nav .koto-nav-btn[aria-selected="true"]{
     linear-gradient(180deg,#35634E 0%,#274C3D 46%,#1E4030 100%)!important;
   color:#FFF9F0!important;
   font-weight:700!important;
+  text-shadow:none!important;
   box-shadow:
     inset 0 1px 0 rgba(255,255,255,.45),
     inset 0 -1px 0 rgba(0,0,0,.18),
