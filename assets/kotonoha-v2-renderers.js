@@ -35,7 +35,7 @@ export function renderLegoSentence(item, { onPlay, onShadow } = {}) {
   (item.blocks || []).forEach(b => {
     const block = document.createElement('div');
     const safeType = escapeHtml(b.type || 'other');
-    block.className = \`koto-block koto-block--\${safeType}\`;
+    block.className = `koto-block koto-block--${safeType}`;
 
     const chip = document.createElement('span');
     chip.className = 'koto-block-chip';
@@ -92,27 +92,27 @@ export function mountGuideN5(container, guideList, { onPlay } = {}) {
   guideList.forEach(g => {
     const card = document.createElement('article');
     card.className = 'koto-lego-item';
-    card.innerHTML = \`
-      <p class="koto-section-label" style="margin-top:4px;">\${escapeHtml(String(g.lesson || '').toUpperCase())}</p>
-      <h3 class="koto-row-title" style="font-size:16px;margin-bottom:10px;">\${escapeHtml(g.title)}</h3>
-      <p class="koto-lego-cn"><strong>卡壳现场：</strong>\${escapeHtml(g.stuck)}</p>
-      <p class="koto-lego-cn"><strong>大白话破局：</strong>\${escapeHtml(g.explain)}</p>
-      <p class="koto-tag koto-tag--terracotta" style="display:inline-block;margin:6px 0 12px;">一秒口诀：\${escapeHtml(g.mnemonic)}</p>
+    card.innerHTML = `
+      <p class="koto-section-label" style="margin-top:4px;">${escapeHtml(String(g.lesson || '').toUpperCase())}</p>
+      <h3 class="koto-row-title" style="font-size:16px;margin-bottom:10px;">${escapeHtml(g.title)}</h3>
+      <p class="koto-lego-cn"><strong>卡壳现场：</strong>${escapeHtml(g.stuck)}</p>
+      <p class="koto-lego-cn"><strong>大白话破局：</strong>${escapeHtml(g.explain)}</p>
+      <p class="koto-tag koto-tag--terracotta" style="display:inline-block;margin:6px 0 12px;">一秒口诀：${escapeHtml(g.mnemonic)}</p>
       <div style="padding:10px 12px;border-radius:10px;background:#F9F7F2;margin-bottom:8px;">
-        <div style="font-size:12px;color:#C98A5B;margin-bottom:4px;">错误 · \${escapeHtml(g.wrong?.cn)}</div>
+        <div style="font-size:12px;color:#C98A5B;margin-bottom:4px;">错误 · ${escapeHtml(g.wrong?.cn)}</div>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <span style="font-family:var(--font-jp);">\${escapeHtml(g.wrong?.jp)}</span>
-          <button type="button" class="koto-icon-btn" data-say="\${escapeHtml(g.wrong?.jp)}">▶</button>
+          <span style="font-family:var(--font-jp);">${escapeHtml(g.wrong?.jp)}</span>
+          <button type="button" class="koto-icon-btn" data-say="${escapeHtml(g.wrong?.jp)}">▶</button>
         </div>
       </div>
       <div style="padding:10px 12px;border-radius:10px;background:#F9F7F2;">
-        <div style="font-size:12px;color:#6E9A5E;margin-bottom:4px;">正确 · \${escapeHtml(g.right?.cn)}</div>
+        <div style="font-size:12px;color:#6E9A5E;margin-bottom:4px;">正确 · ${escapeHtml(g.right?.cn)}</div>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <span style="font-family:var(--font-jp);">\${escapeHtml(g.right?.jp)}</span>
-          <button type="button" class="koto-icon-btn" data-say="\${escapeHtml(g.right?.jp)}">▶</button>
+          <span style="font-family:var(--font-jp);">${escapeHtml(g.right?.jp)}</span>
+          <button type="button" class="koto-icon-btn" data-say="${escapeHtml(g.right?.jp)}">▶</button>
         </div>
       </div>
-    \`;
+    `;
     card.querySelectorAll('[data-say]').forEach(btn => {
       btn.addEventListener('click', () => onPlay && onPlay(btn.dataset.say));
     });
@@ -145,7 +145,7 @@ export function mountParticleWall(container, detailContainer, allLegoData, handl
       detailContainer.innerHTML = '';
       const heading = document.createElement('p');
       heading.className = 'koto-section-label';
-      heading.textContent = \`助词「\${item.p}」・\${item.hint}\`;
+      heading.textContent = `助词「${item.p}」・${item.hint}`;
       detailContainer.appendChild(heading);
 
       const matched = allLegoData.filter(row =>
