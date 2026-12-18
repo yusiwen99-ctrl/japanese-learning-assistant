@@ -2335,3 +2335,40 @@ body.koto-v2 .koto-bottom-nav .koto-nav-btn.is-active:after{display:none!importa
 body.koto-v2 .koto-shell{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}
 body.koto-v2 .koto-trio-foot{bottom:calc(88px + env(safe-area-inset-bottom))!important}
 body.koto-v2 .audio-speed-controls{bottom:calc(90px + env(safe-area-inset-bottom))!important}
+
+/* 指示词圆点细节照效果图 (2026-12-18 Quinn): 图上圆徽章下小白圆点,
+   距离条三格彩色圆点,小测验三框彩色圆点+选中对应色底(远处雾蓝).
+   三标签(指示代词/地点/拼装)同理,静态样式防抖无动画 */
+#dw-workbench .koto-dem-pin{gap:8px}
+#dw-workbench .koto-dem-pin-dot{position:relative}
+#dw-workbench .koto-dem-pin-dot::after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);width:7px;height:7px;border-radius:50%;background:#FFFDF8;box-shadow:0 1px 4px rgba(60,45,20,.45);z-index:1}
+#dw-workbench .koto-dem-bar b{display:flex;align-items:center;justify-content:center;gap:7px}
+#dw-workbench .koto-dem-bar b::before{content:"";width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+#dw-workbench .koto-dem-bar .bar-near b::before{background:#C96A45}
+#dw-workbench .koto-dem-bar .bar-mid b::before{background:#7A8B74}
+#dw-workbench .koto-dem-bar .bar-far b::before{background:#6E8B99}
+#dw-workbench .koto-dem-quiz-opts .koto-dem-opt-word{display:flex;align-items:center;justify-content:center;gap:7px}
+#dw-workbench .koto-dem-quiz-opts .koto-dem-opt-word::before{content:"";width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+#dw-workbench .koto-dem-quiz-opts .opt-near .koto-dem-opt-word::before{background:#C96A45}
+#dw-workbench .koto-dem-quiz-opts .opt-mid .koto-dem-opt-word::before{background:#7A8B74}
+#dw-workbench .koto-dem-quiz-opts .opt-far .koto-dem-opt-word::before{background:#6E8B99}
+#dw-workbench .koto-dem-quiz-opts button.is-right{color:#FFFDF8}
+#dw-workbench .koto-dem-quiz-opts button.opt-near.is-right{background:#C96A45;border-color:#C96A45}
+#dw-workbench .koto-dem-quiz-opts button.opt-mid.is-right{background:#7A8B74;border-color:#7A8B74}
+#dw-workbench .koto-dem-quiz-opts button.opt-far.is-right{background:#8FA6AD;border-color:#8FA6AD}
+#dw-workbench .koto-dem-quiz-opts button.is-right .koto-dem-opt-word::before{background:#FFFDF8}
+#dw-workbench .koto-dem-quiz-opts button.is-right .koto-dem-opt-word::after{content:"✓";font-size:13px}
+#dw-workbench .koto-dem-quiz-opts button.is-right small{color:rgba(255,253,248,.88)}
+/* 下方旧练习题三框同理加圆点 */
+#dw-workbench .dw-options button::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:2px}
+#dw-workbench .dw-options button:nth-child(1)::before{background:#C96A45}
+#dw-workbench .dw-options button:nth-child(2)::before{background:#7A8B74}
+#dw-workbench .dw-options button:nth-child(3)::before{background:#6E8B99}
+#dw-workbench .koto-dem-bar button.is-active{box-shadow:inset 0 0 0 2px rgba(36,64,47,.55);color:var(--koto-ink-deep)}
+#dw-workbench .koto-dem-bar .bar-near.is-active{background-color:#EFC3A6!important}
+#dw-workbench .koto-dem-bar .bar-mid.is-active{background-color:#C9D2B8!important}
+#dw-workbench .koto-dem-bar .bar-far.is-active{background-color:#B9CBD1!important}
+#dw-workbench .koto-dem-quiz-opts button.is-right small{color:rgba(255,253,248,.9)!important}
+#dw-workbench .dw-options button:nth-child(4)::before{background:#C96A45}
+#dw-workbench .koto-dem-bar button.is-active b{color:#17382A!important}
+#dw-workbench .koto-dem-bar button.is-active small{color:#3E5546!important}

@@ -368,7 +368,7 @@ const enhanceDemonstrative = () => {
   const renderQuiz=mode=>{
     const z=QUIZZES[mode]||QUIZZES.obj;
     quiz.innerHTML='<p class="koto-dem-quiz-q">'+z.q+'</p><div class="koto-dem-quiz-opts">'
-      +z.opts.map(([w,note])=>'<button type="button" data-quiz="'+w+'">'+w+'<small>'+note+'</small></button>').join('')
+      +z.opts.map(([w,note],i)=>'<button type="button" class="opt-'+['near','mid','far'][i]+'" data-quiz="'+w+'"><span class="koto-dem-opt-word">'+w+'</span><small>'+note+'</small></button>').join('')
       +'</div><p class="koto-dem-quiz-fb" aria-live="polite"></p>';
     quiz.querySelectorAll('[data-quiz]').forEach(b=>b.addEventListener('click',()=>{
       const ok=b.dataset.quiz===z.answer;
