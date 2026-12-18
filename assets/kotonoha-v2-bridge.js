@@ -1,5 +1,5 @@
 import { initKotonohaV2 } from './kotonoha-v2-init.js?v=20261218-furigana-1';
-import { annotateFurigana } from './kotonoha-v2-renderers.js?v=20261218-reading-fix-1';
+import { annotateFurigana } from './kotonoha-v2-renderers.js?v=20261218-reading-fix-2';
 
 const waitFor = (test, timeout = 25000) => new Promise(resolve => {
   const started = Date.now();
@@ -484,6 +484,26 @@ const enhanceReading = (articleId) => {
     const sentence = furiSentences.find(x => x.jp === lineText) || (furiSentences[i]?.jp === lineText ? furiSentences[i] : null);
     if (!sentence) return;
     annotateFurigana(jpLine, sentence.jp, sentence.kana, { charSpans: jpLine.classList.contains('reading-char-line'), keywordEnd: Array.from(sentence.jp||'').indexOf('、') });
+  });
+  // 句尾整段不拆行 (Quinn: です的す跑第二行): 把谓语句尾连同前面的词
+  // 包进 nowrap 片段, 逐字 span/ruby 节点整体移动, 高亮逻辑不受影响.
+  host.querySelectorAll('.reading-char-line').forEach(line => {
+    if (line.dataset.tailWrapped) return;
+    const clone = line.cloneNode(true); clone.querySelectorAll('rt').forEach(r => r.remove());
+    const text = clone.textContent.trim();
+    const m = text.match(/(?:^|[はを、])([^はを、]{1,13}?(?:ございました|くださいまして|ください|ませんでした|ました|ません|でした|でしょう|です|ます)(?:か|ね)?。?)$/);
+    if (!m) { line.dataset.tailWrapped = '1'; return; }
+    const tailLen = Array.from(m[1]).length;
+    const nodes = Array.from(line.childNodes);
+    const picked = []; let count = 0;
+    for (let i = nodes.length - 1; i >= 0 && count < tailLen; i--) {
+      const c = nodes[i].cloneNode(true); c.querySelectorAll?.('rt').forEach(r => r.remove());
+      count += Array.from(c.textContent).length; picked.unshift(nodes[i]);
+    }
+    if (count !== tailLen || !picked.length) { line.dataset.tailWrapped = '1'; return; }
+    const wrap = document.createElement('span'); wrap.className = 'reading-tail';
+    line.insertBefore(wrap, picked[0]); picked.forEach(n => wrap.append(n));
+    line.dataset.tailWrapped = '1';
   });
   if(!host.dataset.furiganaObserver){
     host.dataset.furiganaObserver='1';

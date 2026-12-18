@@ -1755,3 +1755,24 @@ body.koto-v2 .page{animation:none!important;transform:none!important}
 #koto-reading-mount .reading-lego-label{font-size:10.5px;line-height:1.35;text-align:center;word-break:break-all}
 #koto-reading-mount .reading-lego-blocks{width:100%;box-sizing:border-box}
 #koto-reading-mount .reading-lego-item{overflow:hidden}
+
+/* 短文页继续对效果图 (Quinn 18:42): 句尾不拆行, 窗口与页面同米纸底,
+   标题编号独立列不重叠, 乐高柔和色. 防抖: 无动画/滤镜/backdrop. */
+#koto-reading-mount .reading-article-title{display:block;font-size:31px!important;line-height:1.36}
+#koto-reading-mount .reading-title-num{display:inline-block;width:54px;margin-right:0;white-space:nowrap;vertical-align:baseline}
+#koto-reading-mount .reading-title-rest{display:inline;white-space:nowrap}
+#koto-reading-mount .reading-title-line2{display:block;padding-left:54px;white-space:nowrap}
+#koto-reading-mount .reading-sentence-card{background-color:rgba(247,241,227,.38)!important;background-image:var(--koto-texture-layers)!important;background-size:var(--koto-texture-size)!important;border:1px solid var(--koto-line-soft,#E4DCCB)!important;box-shadow:none!important}
+#koto-reading-mount .reading-dimension.reading-japanese p{font-size:19px!important;line-height:2.0!important}
+#koto-reading-mount .reading-tail{white-space:nowrap}
+#koto-reading-mount .reading-play-button{padding:5px 9px!important}
+#koto-reading-mount .reading-toggle,#koto-reading-mount .reading-speed-group,#koto-reading-mount .reading-play-button{background-color:rgba(248,241,226,.9)!important;background-image:var(--koto-texture-layers)!important;background-size:var(--koto-texture-size)!important}
+#koto-reading-mount .reading-toggle.is-on,#koto-reading-mount .reading-play-button.is-queue-playing{background-color:#33523F!important;background-image:none!important}
+#koto-reading-mount .reading-lego-chip{background-image:var(--koto-texture-layers);background-size:var(--koto-texture-size);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(60,40,20,.12)}
+#koto-reading-mount .reading-lego--topic .reading-lego-chip,#koto-reading-mount .reading-lego--subject .reading-lego-chip{background-color:#DCE5D2}
+#koto-reading-mount .reading-lego--place .reading-lego-chip{background-color:#F0D9BE}
+#koto-reading-mount .reading-lego--object .reading-lego-chip{background-color:#EFD9C4}
+#koto-reading-mount .reading-lego--adverb .reading-lego-chip,#koto-reading-mount .reading-lego--time .reading-lego-chip{background-color:#EDE6CC}
+#koto-reading-mount .reading-lego--particle .reading-lego-chip{background-color:#CD7A52;color:#FFFDF8}
+#koto-reading-mount .reading-lego--predicate .reading-lego-chip{background-color:#33523F;color:#FFFDF8}
+#koto-reading-mount .reading-vocab-chip{background-image:var(--koto-texture-layers)!important;background-size:var(--koto-texture-size)!important;border:1px solid var(--koto-line-soft,#E4DCCB)!important}
