@@ -182,18 +182,33 @@ export function annotateFurigana(el, jp, kana, { charSpans = false, keywordEnd =
 }
 
 // 渲染单条乐高例句（课程内页 / 短文内页 / 助词页 / 工作台共用）
-export function renderLegoSentence(item, { onPlay, onShadow } = {}) {
+export function renderLegoSentence(item, { onPlay, onShadow, index } = {}) {
   const wrap = document.createElement('div');
   wrap.className = 'koto-lego-item';
 
+  if (index != null) {
+    const head = document.createElement('div');
+    head.className = 'koto-lego-head';
+    const pill = document.createElement('span');
+    pill.className = 'koto-lego-example-pill';
+    pill.textContent = '例 ' + (index + 1);
+    head.appendChild(pill);
+    wrap.appendChild(head);
+  }
+
   const blocksRow = document.createElement('div');
   blocksRow.className = 'koto-lego-blocks';
+  const splitBlocks = pdSplitBlocks((item.blocks || []).filter(b=>b.text!=='。'));
+  const totalChars = splitBlocks.reduce((n,b)=>n+[...String(b.text||'')].length,0);
+  const legoFont = totalChars<=11?18:totalChars<=14?16:totalChars<=17?14.5:totalChars<=20?13:totalChars<=24?11.5:10.5;
+  blocksRow.style.setProperty('--lego-font', legoFont+'px');
 
-  pdSplitBlocks((item.blocks || []).filter(b=>b.text!=='。')).forEach((b,i) => {
+  splitBlocks.forEach((b,i) => {
     if(i){const ar=document.createElement('span');ar.className='koto-lego-arrow';ar.textContent='→';blocksRow.appendChild(ar);}
     const block = document.createElement('div');
     const safeType = escapeHtml(b.type || 'other');
     block.className = `koto-block koto-block--${safeType}`;
+    block.style.setProperty('flex-grow',String(Math.max(1,[...String(b.text||'')].length)),'important');
 
     const chip = document.createElement('span');
     chip.className = 'koto-block-chip';
@@ -215,14 +230,14 @@ export function renderLegoSentence(item, { onPlay, onShadow } = {}) {
   cn.textContent = item.cn || '';
 
   const actions = document.createElement('div');
-  actions.style.cssText = 'display:flex;gap:10px;';
+  actions.className = 'koto-lego-actions';
 
   const playBtn = document.createElement('button');
   playBtn.type = 'button';
   playBtn.className = 'koto-icon-btn koto-lego-play';
   playBtn.style.border = 'none';
   playBtn.style.cursor = 'pointer';
-  playBtn.textContent = '▶';
+  playBtn.textContent = '▶ 播放';
   playBtn.onclick = () => onPlay && onPlay(item.jp);
 
   const shadowBtn = document.createElement('button');
@@ -234,7 +249,10 @@ export function renderLegoSentence(item, { onPlay, onShadow } = {}) {
   shadowBtn.onclick = () => onShadow && onShadow(item.jp);
 
   actions.append(playBtn, shadowBtn);
-  wrap.append(blocksRow, jp, cn, actions);
+  const foot = document.createElement('div');
+  foot.className = 'koto-lego-foot';
+  foot.append(cn, actions);
+  wrap.append(blocksRow, jp, foot);
   return wrap;
 }
 
@@ -243,7 +261,7 @@ export function mountLessonLego(container, allLegoData, lessonId, handlers) {
   if (!container) return;
   container.innerHTML = '';
   const list = allLegoData.filter(row => row.lesson === lessonId);
-  list.forEach(item => container.appendChild(renderLegoSentence(item, handlers)));
+  list.forEach((item,index) => container.appendChild(renderLegoSentence(item, { ...handlers, index })));
 }
 
 // 渲染新版防懵锦囊 N5 25课：课次目录手风琴，一次展开一课（内容不改）
