@@ -2261,3 +2261,75 @@ body.koto-v2 #koto-particle-panel .koto-particle-search,body.koto-v2 #vocab #sea
 body.koto-v2 #koto-particle-panel .koto-filter-btn,body.koto-v2 .koto-vocab-filter-btn{flex:0 0 auto!important;width:auto!important;height:46px!important;padding:0 18px!important;border-radius:14px!important;background:#B9C9A8!important;border:1px solid #A3B892!important;color:#17382A!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;font-size:15px!important;font-weight:700!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)!important}
 body.koto-v2 .koto-vocab-filter-btn{height:40px!important}
 body.koto-v2 #koto-particle-panel .koto-filter-btn svg,body.koto-v2 .koto-vocab-filter-btn svg{width:20px;height:20px;display:block}
+
+/* 底部四栏液态玻璃 (2026-12-18 Quinn): 苹果式悬浮胶囊,静态渐变模拟玻璃高光,
+   防抖禁用 backdrop-filter 实时采样(此前全站抖动根因),选中墨绿胶囊 */
+body.koto-v2 .koto-bottom-nav{
+  position:fixed!important;
+  left:50%!important;
+  transform:translateX(-50%)!important;
+  bottom:calc(10px + env(safe-area-inset-bottom))!important;
+  width:calc(100% - 32px)!important;
+  max-width:430px!important;
+  height:68px!important;
+  padding:6px!important;
+  border-radius:999px!important;
+  display:grid!important;
+  grid-template-columns:repeat(4,1fr)!important;
+  gap:4px!important;
+  background-color:rgba(255,249,240,.70)!important;
+  background-image:
+    radial-gradient(120% 160% at 18% -30%,rgba(255,255,255,.85) 0%,rgba(255,255,255,0) 46%),
+    linear-gradient(135deg,rgba(255,255,255,.80) 0%,rgba(255,249,240,.58) 38%,rgba(250,239,224,.70) 68%,rgba(255,255,255,.62) 100%)!important;
+  border:1px solid rgba(255,255,255,.78)!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.95),
+    inset 0 -1px 0 rgba(120,92,58,.14),
+    inset 1px 0 0 rgba(255,255,255,.35),
+    inset -1px 0 0 rgba(255,255,255,.35),
+    0 14px 34px rgba(74,58,36,.20),
+    0 3px 10px rgba(74,58,36,.12)!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  z-index:1000!important;
+}
+body.koto-v2 .koto-bottom-nav .koto-nav-btn{
+  height:56px!important;
+  padding:5px 2px 4px!important;
+  border:0!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  color:#3E5546!important;
+  font-size:11px!important;
+  font-weight:600!important;
+  line-height:1.15!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:2px!important;
+  position:relative!important;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+body.koto-v2 .koto-bottom-nav .koto-nav-btn svg{width:23px!important;height:23px!important}
+body.koto-v2 .koto-bottom-nav .koto-nav-btn.is-active,
+body.koto-v2 .koto-bottom-nav .koto-nav-btn[aria-selected="true"]{
+  background-color:#274C3D!important;
+  background-image:
+    radial-gradient(120% 170% at 50% -40%,rgba(255,255,255,.38) 0%,rgba(255,255,255,0) 52%),
+    linear-gradient(180deg,#35634E 0%,#274C3D 46%,#1E4030 100%)!important;
+  color:#FFF9F0!important;
+  font-weight:700!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.45),
+    inset 0 -1px 0 rgba(0,0,0,.18),
+    0 6px 16px rgba(30,64,48,.30)!important;
+}
+body.koto-v2 .koto-bottom-nav .koto-nav-btn.is-active:after{display:none!important;content:none!important}
+/* 悬浮胶囊占高约78px+安全区,内容与吸底按钮让位 */
+body.koto-v2 .koto-shell{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}
+body.koto-v2 .koto-trio-foot{bottom:calc(88px + env(safe-area-inset-bottom))!important}
+body.koto-v2 .audio-speed-controls{bottom:calc(90px + env(safe-area-inset-bottom))!important}
