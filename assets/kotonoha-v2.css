@@ -973,3 +973,55 @@ body.koto-v2{background-color:var(--koto-paper)!important;background-image:var(-
 .koto-pd-block small{white-space:normal;text-align:center;line-height:1.25}
 .koto-pd-foot{flex-wrap:wrap}
 .koto-pd-topic,.koto-pd-play,.koto-pd-foot button{background:var(--koto-paper-warm)!important}
+
+/* ===== 纹理加深（Quinn 14:23）：皮质/牛皮纸斑驳云纹 + 双指缩放 =====
+   上一轮纹理只在 body 上，却被 .koto-shell 的纯色底盖住，所以真机光滑。
+   本轮：大尺度低频斑驳（暗云+亮云）+ 细噪点，背景/助词块/展开面板全叠。
+   工具类 .koto-textured 供推广：任何纯色面加此类即得皮质纹理。 */
+:root{
+  --koto-cloud-dark:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27420%27%20height%3D%27420%27%3E%3Cfilter%20id%3D%27n%27%20x%3D%270%27%20y%3D%270%27%20width%3D%27100%25%27%20height%3D%27100%25%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%270.011%200.017%27%20numOctaves%3D%274%27%20seed%3D%277%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20type%3D%27matrix%27%20values%3D%270%200%200%200%200.36%20%200%200%200%200%200.27%20%200%200%200%200%200.14%20%200.85%200%200%200%20-0.34%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27420%27%20height%3D%27420%27%20filter%3D%27url%28%23n%29%27%2F%3E%3C%2Fsvg%3E");
+  --koto-cloud-light:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27420%27%20height%3D%27420%27%3E%3Cfilter%20id%3D%27n%27%20x%3D%270%27%20y%3D%270%27%20width%3D%27100%25%27%20height%3D%27100%25%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%270.013%200.009%27%20numOctaves%3D%274%27%20seed%3D%2719%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20type%3D%27matrix%27%20values%3D%270%200%200%200%201%20%200%200%200%200%200.97%20%200%200%200%200%200.88%20%200%200.8%200%200%20-0.32%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27420%27%20height%3D%27420%27%20filter%3D%27url%28%23n%29%27%2F%3E%3C%2Fsvg%3E");
+  --koto-grain:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27180%27%20height%3D%27180%27%3E%3Cfilter%20id%3D%27n%27%20x%3D%270%27%20y%3D%270%27%20width%3D%27100%25%27%20height%3D%27100%25%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%270.75%27%20numOctaves%3D%272%27%20seed%3D%273%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20type%3D%27matrix%27%20values%3D%270%200%200%200%200.30%20%200%200%200%200%200.22%20%200%200%200%200%200.10%20%200%200%200.5%200%20-0.16%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27180%27%20height%3D%27180%27%20filter%3D%27url%28%23n%29%27%2F%3E%3C%2Fsvg%3E");
+  --koto-texture-layers:var(--koto-cloud-dark),var(--koto-cloud-light),var(--koto-grain);
+  --koto-texture-size:420px 420px,420px 420px,180px 180px;
+}
+body.koto-v2,#koto-v2-shell-host,.koto-shell{
+  background-color:var(--koto-paper)!important;
+  background-image:var(--koto-texture-layers),linear-gradient(180deg,#F5ECDA,#EFE2C9)!important;
+  background-size:var(--koto-texture-size),auto!important;
+}
+.koto-textured,
+#koto-particle-panel .koto-particle-tile[data-particle],
+.koto-pd-card[data-particle],.koto-pd-panel,
+#koto-practice-tabs .koto-tab,
+#koto-particle-panel .koto-particle-search,
+#koto-particle-panel .koto-filter-btn{
+  background-image:var(--koto-texture-layers)!important;
+  background-size:var(--koto-texture-size)!important;
+}
+/* は 原为渐变底，纹理层替换后补回等效纯色（纹理在其上斑驳） */
+#koto-particle-panel .koto-particle-tile[data-particle="は"],.koto-pd-card[data-particle="は"]{background-color:#B85C38!important}
+.koto-pd-panel{background-color:rgba(246,238,220,.9)!important}
+/* 双指缩放：pan-y 单独会挡 pinch-zoom，补上 pinch-zoom；按钮 manipulation 本含缩放 */
+.koto-shell,.koto-view{touch-action:pan-y pinch-zoom!important}
+
+/* 展开面板对效果图：方形大卡+说明在卡下、乐高箭头凸点立体、圆形播放 */
+.koto-pd-side{flex:0 0 92px}
+.koto-pd-card{position:relative;width:92px;height:92px;aspect-ratio:1;flex:none;justify-content:center;padding:8px 6px}
+.koto-pd-card-char{font-size:38px}
+.koto-pd-card-leaf{position:absolute;right:7px;bottom:5px;font-size:13px;opacity:.75}
+.koto-pd-card-desc{font-size:11px;line-height:1.6;color:#33523F;margin:8px 2px 0}
+.koto-pd-blocks{gap:5px 3px;align-items:flex-start}
+.koto-pd-arrow{font-size:12px;color:#A79B7E;padding-top:20px;flex:0 0 auto}
+.koto-pd-block b{box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(60,40,20,.22),0 2px 4px rgba(90,70,35,.25);background-image:var(--koto-grain)!important;background-size:180px 180px!important}
+.koto-pd-block i{box-shadow:0 1px 2px rgba(90,70,35,.3)}
+.koto-pd-block small{max-width:76px}
+.koto-pd-trans{display:flex;align-items:center;gap:10px;margin-top:12px}
+.koto-pd-trans>div{flex:1;min-width:0}
+.koto-pd-trans .koto-pd-cn{margin:0;text-align:left}
+.koto-pd-romaji{font-size:10.5px;letter-spacing:.14em;color:#6B7A6E;margin:3px 0 0;text-transform:uppercase}
+.koto-pd-round{width:46px;height:46px;font-size:16px;box-shadow:0 4px 12px rgba(51,82,63,.35),inset 0 2px 0 rgba(255,255,255,.3)}
+.koto-pd-side{flex-basis:86px}.koto-pd-card{width:86px;height:86px}
+.koto-pd-block b{font-size:18px;padding:7px 8px}
+.koto-pd-arrow{padding-top:18px;font-size:11px}
+.koto-pd-blocks{gap:5px 2px;flex-wrap:wrap}
