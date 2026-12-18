@@ -255,6 +255,7 @@ const enhanceKana = () => {
   // legacy render() rebuilds cards on every open; reapply tab state to fresh cards
   const activeIdx=Math.max(0,[...(tabs?.querySelectorAll('button')||[])].findIndex(b=>b.classList.contains('is-active')));
   cards.forEach((card,i)=>{card.dataset.kanaGroup=names[i]||'';card.hidden=i!==activeIdx;const h=card.querySelector('h3');if(h)h.hidden=true;});
+  const sokuonNote=page.querySelector('.kana-sokuon-note'); if(sokuonNote)sokuonNote.hidden=activeIdx!==0;
   if(tabs) return;
   page.dataset.kotoEnhanced='1';
   tabs=document.createElement('div'); tabs.className='koto-kana-tabs';
@@ -269,6 +270,7 @@ const enhanceKana = () => {
       const topBefore=tabs.getBoundingClientRect().top;
       tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('is-active',x===b));
       [...page.querySelectorAll('.kana-card')].forEach((c,j)=>c.hidden=j!==i);
+      const note=page.querySelector('.kana-sokuon-note'); if(note)note.hidden=i!==0;
       const delta=tabs.getBoundingClientRect().top-topBefore;
       if(delta) window.scrollBy({top:delta,behavior:'instant'});
       if(document.activeElement===b) b.blur();

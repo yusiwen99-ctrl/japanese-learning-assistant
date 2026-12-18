@@ -1522,3 +1522,10 @@ body:has(#kana:not(.hide)) #audioSpeedControls{display:none!important;visibility
 #kana .kana-grid--yoon .kana-main{font-size:32px!important}
 #kana .kana-meta{font-size:11.5px!important;line-height:1.3!important;color:#8A7B5C!important;white-space:nowrap;margin-top:3px;text-shadow:none!important}
 #kana .kana-audio-icon{position:absolute!important;right:5px;top:6px;width:12px!important;height:12px!important;flex:none;margin:0!important;opacity:.35;pointer-events:none}
+
+/* learn polish (Quinn 17:48): preparing rows muted/non-clickable,
+   selected kana warm rice-paper texture with rounded corners */
+.koto-row--preparing{cursor:default}
+.koto-row--preparing .koto-cover{opacity:.5;filter:saturate(.55) contrast(.95)}
+.koto-row--preparing .koto-row-title,.koto-row--preparing .koto-row-sub,.koto-row--preparing .koto-tag{opacity:.5}
+#kana .kana-cell:active,#kana .kana-cell.is-loading,#kana .kana-cell.is-playing,#kana .kana-cell[aria-pressed="true"]{background-color:rgba(232,214,182,.95)!important;background-image:var(--koto-texture-layers)!important;background-size:var(--koto-texture-size)!important;border-radius:14px!important;border-bottom-color:transparent!important}
