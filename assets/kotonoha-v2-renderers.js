@@ -84,7 +84,8 @@ export function renderLegoSentence(item, { onPlay, onShadow } = {}) {
   const blocksRow = document.createElement('div');
   blocksRow.className = 'koto-lego-blocks';
 
-  (item.blocks || []).forEach(b => {
+  pdSplitBlocks((item.blocks || []).filter(b=>b.text!=='。')).forEach((b,i) => {
+    if(i){const ar=document.createElement('span');ar.className='koto-lego-arrow';ar.textContent='→';blocksRow.appendChild(ar);}
     const block = document.createElement('div');
     const safeType = escapeHtml(b.type || 'other');
     block.className = `koto-block koto-block--${safeType}`;

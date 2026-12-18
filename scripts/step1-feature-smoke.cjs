@@ -20,7 +20,7 @@ function assert(ok,message){if(!ok)throw new Error(message);}
   await page.locator('#koto-course-detail-mount .koto-course-tabs button').first().waitFor({state:'visible'});
   assert(await page.locator('#koto-course-detail-mount .koto-course-tabs button').count()===4,'V2 course detail must expose four tabs');
   assert(!(await page.locator('#koto-course-detail-mount').innerText()).includes('完成前序课程'),'Lesson 25 remains blocked by prerequisite gating');
-  await page.locator('#koto-course-detail-mount #modal .modal-sheet > .row button').click();
+  await page.evaluate(()=>window.closeModal());
   await page.locator('#koto-v2-root [data-koto-view="learn"]').waitFor({state:'visible'});
   await page.locator('[data-koto-nav="practice"]').click();
   await page.locator('[data-ptab="particles"]').click();

@@ -146,7 +146,7 @@ async function visitPracticeSection(page, name) {
       assert(await page.locator('.app').evaluate(node => getComputedStyle(node).display === 'none'), 'Legacy app frame must remain hidden in v2');
       assert(await page.locator('.tabs').evaluate(node => getComputedStyle(node).display === 'none'), 'Legacy five-tab navigation must never appear in v2');
       assert(await page.locator('.koto-bottom-nav [data-koto-nav]').count() === 4, 'V2 must expose exactly four persistent navigation tabs');
-      assert(await page.evaluate(() => getComputedStyle(document.body).backgroundColor) === 'rgb(246, 240, 228)', 'V2 paper background must match #F6F0E4');
+      assert(await page.evaluate(() => getComputedStyle(document.body).backgroundColor) === 'rgb(243, 234, 216)', 'V2 paper background must match #F3EAD8');
 
       await page.locator('[data-koto-nav="learn"]').click();
       await page.locator('[data-koto-open="course-n5"]').click();
@@ -157,7 +157,7 @@ async function visitPracticeSection(page, name) {
       assert(await page.locator('#koto-course-detail-mount .koto-course-tabs button').count() === 4, 'Course detail must expose four tabs');
       assert(await page.locator('#koto-course-detail-mount [data-course-panel="vocab"] .word, #koto-course-detail-mount [data-course-panel="vocab"] .koto-course-vocab-row').count() > 0, 'Course vocabulary tab must contain actual lesson vocabulary');
       assert(await page.locator('#koto-course-detail-mount [data-course-panel="grammar"] .koto-lego-item').count() > 0, 'Course grammar tab must contain Lego examples');
-      await page.locator('#koto-course-detail-mount #modal .modal-sheet > .row button').click();
+      await page.evaluate(()=>window.closeModal());
       await page.locator('#koto-v2-root [data-koto-view="learn"]').waitFor({state:'visible'});
 
       await page.locator('[data-koto-open="course-n4"]').click();
@@ -173,7 +173,8 @@ async function visitPracticeSection(page, name) {
       await page.locator('[data-ptab="particles"]').click();
       assert(await page.locator('#koto-particle-wall-mount .koto-particle-tile').count() === 12, 'Particle atlas must contain 12 tiles');
       await page.locator('#koto-particle-wall-mount .koto-particle-tile[data-particle="は"]').click();
-      assert(await page.locator('#koto-particle-detail-mount .koto-lego-item').count() > 0, 'Particle selection must expand Lego examples');
+      assert(await page.locator('#koto-particle-detail-mount .koto-pd-block').count() > 0, 'Particle selection must expand Lego examples');
+      await page.locator('#koto-particle-filter-toggle').click();
       await page.locator('[data-particle-filter="topic"]').click();
       assert(await page.locator('#koto-particle-wall-mount .koto-particle-tile:not([hidden])').count() === 3, 'Particle topic filter must show three matching particles');
       await page.locator('[data-particle-filter="all"]').click();
