@@ -103,13 +103,7 @@ const playText = text => {
 };
 
 const shadowText = async text => {
-  if (!(await showLegacy('shadowing'))) return;
-  const current = typeof window.currentShadowLine === 'function' ? window.currentShadowLine() : null;
-  if (current?.jp === text) {
-    notify('已打开跟读页，当前句与这条例句一致。');
-  } else {
-    notify('已打开旧版跟读页。旧版跟读训练目前使用固定的50句短句，尚不能把任意乐高例句自动加入录音识别队列；本次没有替换原跟读句。');
-  }
+  notify('任意例句注入录音识别队列尚未完成；为避免跳入旧版整页，本次不打开旧跟读页。');
 };
 
 const toggleTimer = () => {
@@ -119,10 +113,7 @@ const toggleTimer = () => {
 };
 
 const openSearch = async () => {
-  if (!(await showLegacy('vocab'))) return;
-  const input = document.getElementById('search');
-  input?.focus();
-  notify('目前接入的是旧版词汇搜索框，只搜索词汇；跨课程、短文和练习的全站搜索仍未实现。');
+  notify('全站搜索尚未迁移到新版；当前不会跳入旧版词汇页。');
 };
 
 async function boot() {
@@ -340,10 +331,21 @@ async function boot() {
   });
 
   const particleSearch = document.getElementById('koto-particle-search');
-  particleSearch?.addEventListener('input', () => {
-    const query = particleSearch.value.trim().toLowerCase();
+  let activeParticleFilter = 'all';
+  const applyParticleFilters = () => {
+    const query = (particleSearch?.value || '').trim().toLowerCase();
     document.querySelectorAll('#koto-particle-wall-mount .koto-particle-tile').forEach(tile => {
-      tile.hidden = !!query && !(tile.textContent||'').toLowerCase().includes(query);
+      const matchesText = !query || (tile.textContent||'').toLowerCase().includes(query);
+      const matchesGroup = activeParticleFilter === 'all' || tile.dataset.group === activeParticleFilter;
+      tile.hidden = !(matchesText && matchesGroup);
+    });
+  };
+  particleSearch?.addEventListener('input', applyParticleFilters);
+  document.querySelectorAll('[data-particle-filter]').forEach(button => {
+    button.addEventListener('click', () => {
+      activeParticleFilter = button.dataset.particleFilter;
+      document.querySelectorAll('[data-particle-filter]').forEach(item => item.setAttribute('aria-pressed',String(item===button)));
+      applyParticleFilters();
     });
   });
 
