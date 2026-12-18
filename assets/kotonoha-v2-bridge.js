@@ -1,4 +1,4 @@
-import { initKotonohaV2 } from './kotonoha-v2-init.js?v=20261218-particle-1';
+import { initKotonohaV2 } from './kotonoha-v2-init.js?v=20261218-guide-accordion-1';
 
 const waitFor = (test, timeout = 25000) => new Promise(resolve => {
   const started = Date.now();

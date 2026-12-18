@@ -1435,3 +1435,40 @@ body.koto-v2 #dw-workbench.dw-workbench-page:not(.hide).koto-dem-page{background
 /* verb workbench filter: warm rice-paper texture instead of pure white */
 #vw-workbench #vw-filter{appearance:none;-webkit-appearance:none;background-color:rgba(248,241,226,.88)!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%2324402F' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E"),var(--koto-texture-layers)!important;background-repeat:no-repeat,no-repeat;background-position:right 14px center,center;background-size:12px 8px,cover;border:1px solid var(--koto-line-soft)!important;border-radius:12px;color:#24402F!important;font-family:var(--font-cn);font-weight:500;padding:0 38px 0 14px;box-shadow:none!important}
 #vw-workbench #vw-filter:focus{outline:2px solid rgba(51,82,63,.35);outline-offset:1px}
+
+/* guide accordion: hero header + lesson directory, no nested white cards */
+.koto-guide-hero{position:relative;margin:0 0 14px;border-radius:16px;overflow:hidden}
+.koto-guide-hero img{width:100%;height:196px;object-fit:cover;display:block;filter:saturate(1.24) contrast(1.09)}
+.koto-guide-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:52px;background:linear-gradient(transparent,rgba(35,28,12,.42));pointer-events:none}
+.koto-guide-hero figcaption{position:absolute;left:14px;bottom:11px;z-index:1;color:rgba(255,252,244,.95);font-family:var(--font-serif);font-size:14px;letter-spacing:.08em;text-shadow:0 1px 6px rgba(40,30,10,.55)}
+.koto-guide-pagetitle{font-family:var(--font-serif);font-size:28px;font-weight:600;color:#24402F;margin:0;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.koto-guide-pagetitle .koto-tag{font-size:11px}
+.koto-guide-pagesub{font-size:13.5px;line-height:1.7;color:#6B7A6E;margin:6px 0 14px}
+.koto-guide-search input{width:100%;height:42px;border:1px solid var(--koto-line-soft,#E4DCCB);border-radius:999px;background:rgba(248,241,226,.8);background-image:var(--koto-texture-layers);padding:0 16px;font-size:16px;color:#24402F;outline:none;margin-bottom:6px}
+.koto-guide-list{border-top:1px solid var(--koto-line-soft,#E4DCCB)}
+.koto-guide-item{border-bottom:1px solid var(--koto-line-soft,#E4DCCB)}
+.koto-guide-head{width:100%;display:flex;align-items:center;gap:12px;padding:14px 2px;background:none;border:0;cursor:pointer;text-align:left;color:#24402F}
+.koto-guide-num{flex:0 0 auto;font-size:11px;letter-spacing:.08em;color:#8A5A2B;background:rgba(217,164,65,.22);background-image:var(--koto-texture-layers);border-radius:999px;padding:4px 9px}
+.koto-guide-headmain{flex:1;min-width:0}
+.koto-guide-headtitle{display:block;font-family:var(--font-serif);font-size:17px;font-weight:600;line-height:1.4}
+.koto-guide-headmain small{display:block;font-size:12px;color:#8A7B5C;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.koto-guide-chevron{flex:0 0 auto;font-size:20px;color:#8A7B5C;transition:transform .2s}
+.koto-guide-item.is-open .koto-guide-chevron{transform:rotate(90deg)}
+.koto-guide-body{padding:2px 2px 20px}
+.koto-guide-sec{margin:0 0 14px}
+.koto-guide-sec h4{font-size:11px;font-weight:600;letter-spacing:.16em;color:#B85C38;margin:0 0 5px}
+.koto-guide-sec:nth-child(2) h4{color:#7A8B74}
+.koto-guide-sec p{font-size:15.5px;line-height:1.8;color:#24402F;margin:0}
+.koto-guide-body .koto-guide-mnemonic{display:inline-block;background:rgba(217,164,65,.25);background-image:var(--koto-texture-layers);color:#8A5A2B;border-radius:999px;padding:7px 15px;font-size:13.5px;margin:0 0 16px}
+.koto-guide-contrast{border-top:1px solid var(--koto-line-soft,#E4DCCB)}
+.koto-guide-ex{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--koto-line-soft,#E4DCCB)}
+.koto-guide-exlabel{flex:0 0 auto;font-size:11px;letter-spacing:.14em;border-radius:999px;padding:4px 10px;background-image:var(--koto-texture-layers)}
+.koto-guide-ex.is-wrong .koto-guide-exlabel{background-color:rgba(184,92,56,.16);color:#9A4A2A}
+.koto-guide-ex.is-right .koto-guide-exlabel{background-color:rgba(122,139,116,.22);color:#4C6448}
+.koto-guide-exmain{flex:1;min-width:0}
+.koto-guide-exjp{font-family:var(--font-serif);font-size:17px;color:#24402F;margin:0;line-height:1.55}
+.koto-guide-ex.is-wrong .koto-guide-exjp{text-decoration:line-through;text-decoration-color:rgba(184,92,56,.55)}
+.koto-guide-excn{font-size:12.5px;color:#6B7A6E;margin:2px 0 0;line-height:1.6}
+.koto-guide-play{flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--koto-line-soft,#E4DCCB);background:rgba(248,241,226,.85);background-image:var(--koto-texture-layers);color:#33523F;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.koto-guide-empty{font-size:14px;color:#6B7A6E;padding:18px 2px}
+body.koto-v2:has([data-koto-view="tool-guide"]:not([hidden])) #audioSpeedControls{display:none!important;visibility:hidden!important;pointer-events:none!important}

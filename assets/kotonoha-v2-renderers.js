@@ -141,38 +141,65 @@ export function mountLessonLego(container, allLegoData, lessonId, handlers) {
   list.forEach(item => container.appendChild(renderLegoSentence(item, handlers)));
 }
 
-// 渲染新版防懵锦囊 N5 25课（全部使用安全转义/textContent）
+// 渲染新版防懵锦囊 N5 25课：课次目录手风琴，一次展开一课（内容不改）
 export function mountGuideN5(container, guideList, { onPlay } = {}) {
   if (!container) return;
   container.innerHTML = '';
-  guideList.forEach(g => {
-    const card = document.createElement('article');
-    card.className = 'koto-guide-card';
-    card.innerHTML = `
-      <p class="koto-section-label" style="margin-top:4px;">${escapeHtml(String(g.lesson || '').toUpperCase())}</p>
-      <h3 class="koto-guide-title">${escapeHtml(g.title)}</h3>
-      <p class="koto-guide-block guide-stuck"><span>卡壳现场</span>${escapeHtml(g.stuck)}</p>
-      <p class="koto-guide-block guide-explain"><span>大白话破局</span>${escapeHtml(g.explain)}</p>
-      <p class="koto-guide-mnemonic">一秒口诀 · ${escapeHtml(g.mnemonic)}</p>
-      <div style="padding:10px 12px;border-radius:10px;background:#FFFDF8;margin-bottom:8px;">
-        <div style="font-size:12px;color:#B85C38;margin-bottom:4px;">错误 · ${escapeHtml(g.wrong?.cn)}</div>
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <span style="font-family:var(--font-jp);">${escapeHtml(g.wrong?.jp)}</span>
-          <button type="button" class="koto-icon-btn" data-say="${escapeHtml(g.wrong?.jp)}">▶</button>
+  const searchWrap = document.createElement('div');
+  searchWrap.className = 'koto-guide-search';
+  searchWrap.innerHTML = '<input type="search" placeholder="⌕ 搜课名、口诀，如 助词 / て形…" aria-label="搜索防懵锦囊">';
+  container.appendChild(searchWrap);
+  const list = document.createElement('div');
+  list.className = 'koto-guide-list';
+  container.appendChild(list);
+  const empty = document.createElement('p');
+  empty.className = 'koto-guide-empty'; empty.textContent = '没找到这一课，换个词试试。'; empty.hidden = true;
+  container.appendChild(empty);
+
+  const items = guideList.map((g, i) => {
+    const num = (String(g.lesson || '').match(/(\d+)\s*$/) || [])[1] || String(i + 1);
+    const title = String(g.title || '').replace(/^N5\s*第\d+课\s*[｜|]\s*/, '');
+    const item = document.createElement('article');
+    item.className = 'koto-guide-item' + (i === 0 ? ' is-open' : '');
+    item.dataset.search = `${g.title} ${g.mnemonic} ${g.stuck}`.toLowerCase();
+    item.innerHTML = `
+      <button type="button" class="koto-guide-head" aria-expanded="${i === 0}">
+        <span class="koto-guide-num">第${escapeHtml(String(Number(num)))}课</span>
+        <span class="koto-guide-headmain"><span class="koto-guide-headtitle">${escapeHtml(title)}</span><small>${escapeHtml(g.mnemonic)}</small></span>
+        <span class="koto-guide-chevron" aria-hidden="true">›</span>
+      </button>
+      <div class="koto-guide-body" ${i === 0 ? '' : 'hidden'}>
+        <section class="koto-guide-sec"><h4>卡壳现场</h4><p>${escapeHtml(g.stuck)}</p></section>
+        <section class="koto-guide-sec"><h4>大白话破局</h4><p>${escapeHtml(g.explain)}</p></section>
+        <p class="koto-guide-mnemonic">一秒口诀 · ${escapeHtml(g.mnemonic)}</p>
+        <div class="koto-guide-contrast">
+          <div class="koto-guide-ex is-wrong">
+            <span class="koto-guide-exlabel">错误</span>
+            <div class="koto-guide-exmain"><p class="koto-guide-exjp">${escapeHtml(g.wrong?.jp)}</p><p class="koto-guide-excn">${escapeHtml(g.wrong?.cn)}</p></div>
+            <button type="button" class="koto-guide-play" data-say="${escapeHtml(g.wrong?.jp)}" aria-label="播放错误例句">▶</button>
+          </div>
+          <div class="koto-guide-ex is-right">
+            <span class="koto-guide-exlabel">正确</span>
+            <div class="koto-guide-exmain"><p class="koto-guide-exjp">${escapeHtml(g.right?.jp)}</p><p class="koto-guide-excn">${escapeHtml(g.right?.cn)}</p></div>
+            <button type="button" class="koto-guide-play" data-say="${escapeHtml(g.right?.jp)}" aria-label="播放正确例句">▶</button>
+          </div>
         </div>
-      </div>
-      <div style="padding:10px 12px;border-radius:10px;background:#FFFDF8;">
-        <div style="font-size:12px;color:#7A8B74;margin-bottom:4px;">正确 · ${escapeHtml(g.right?.cn)}</div>
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <span style="font-family:var(--font-jp);">${escapeHtml(g.right?.jp)}</span>
-          <button type="button" class="koto-icon-btn" data-say="${escapeHtml(g.right?.jp)}">▶</button>
-        </div>
-      </div>
-    `;
-    card.querySelectorAll('[data-say]').forEach(btn => {
-      btn.addEventListener('click', () => onPlay && onPlay(btn.dataset.say));
+      </div>`;
+    item.querySelector('.koto-guide-head').addEventListener('click', () => {
+      const wasOpen = item.classList.contains('is-open');
+      items.forEach(it => { it.classList.remove('is-open'); it.querySelector('.koto-guide-body').hidden = true; it.querySelector('.koto-guide-head').setAttribute('aria-expanded', 'false'); });
+      if (!wasOpen) { item.classList.add('is-open'); item.querySelector('.koto-guide-body').hidden = false; item.querySelector('.koto-guide-head').setAttribute('aria-expanded', 'true'); }
     });
-    container.appendChild(card);
+    item.querySelectorAll('[data-say]').forEach(btn => btn.addEventListener('click', () => onPlay && onPlay(btn.dataset.say)));
+    list.appendChild(item);
+    return item;
+  });
+
+  searchWrap.querySelector('input').addEventListener('input', e => {
+    const q = e.target.value.trim().toLowerCase();
+    let shown = 0;
+    items.forEach(it => { const hit = !q || it.dataset.search.includes(q); it.hidden = !hit; if (hit) shown++; });
+    empty.hidden = shown > 0;
   });
 }
 
