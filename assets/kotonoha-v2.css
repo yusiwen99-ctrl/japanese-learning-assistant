@@ -2038,3 +2038,13 @@ body.koto-v2 .koto-tools-list .koto-row-jp{color:#3E5546!important;font-weight:6
 body.koto-v2 .koto-tools-list .koto-row-sub{color:#3E5546!important;font-weight:600!important}
 body.koto-v2 #koto-continue-entry .koto-eyebrow,body.koto-v2 #koto-continue-entry .koto-continue-meta,body.koto-v2 #koto-continue-entry .koto-continue-foot{color:#3E5546!important;font-weight:600!important}
 body.koto-v2 .koto-bottom-nav .koto-nav-btn:not(.is-active){color:#4A5A4E!important}
+
+/* ===== 首页标题加深 (Quinn 19:59): 第九课标题/三工具首页展示浅.
+   根因: #koto-continue-entry .koto-continue-title 旧规则 weight400
+   ID特异度压过全站标题700. 首页标题统一 #122E21 700,
+   副文 #2A4A3A 600, 学習ツール700. 防抖: 纯色. */
+body.koto-v2 #koto-continue-entry .koto-continue-title{color:#122E21!important;font-weight:700!important}
+body.koto-v2 .koto-tools-list .koto-row-title{color:#122E21!important;font-weight:700!important}
+body.koto-v2 .koto-tools-list .koto-row-jp,body.koto-v2 .koto-tools-list .koto-row-sub{color:#2A4A3A!important;font-weight:600!important}
+body.koto-v2 #koto-continue-entry .koto-eyebrow,body.koto-v2 #koto-continue-entry .koto-continue-meta,body.koto-v2 #koto-continue-entry .koto-continue-foot{color:#2A4A3A!important;font-weight:600!important}
+body.koto-v2 .koto-section-head h2{color:#122E21!important;font-weight:700!important}
