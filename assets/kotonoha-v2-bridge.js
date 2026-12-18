@@ -197,6 +197,7 @@ async function boot() {
     });
   });
 
+  await waitFor(() => typeof window.openLesson === 'function' && typeof window.go === 'function', 30000);
   const openLessonOriginal = window.openLesson;
   if (typeof openLessonOriginal === 'function' && v2Api) {
     window.openLesson = function (lessonId, ...args) {
