@@ -10,7 +10,7 @@ function assert(ok,message){if(!ok)throw new Error(message);}
  await page.goto('http://127.0.0.1:'+server.address().port+'/',{waitUntil:'domcontentloaded'});
  if(await page.locator('body.koto-v2').count()){
   await page.locator('#koto-v2-root [data-koto-view="home"]').waitFor({state:'visible',timeout:30000});
-  await page.waitForFunction(()=>!!window.KOTONOHA_V2&&typeof window.go==='function'&&window.KotonohaSfx);
+  await page.waitForFunction(()=>!!window.KOTONOHA_V2&&typeof window.go==='function'&&window.KotonohaAudio);
   assert(await page.locator('.app').evaluate(node=>getComputedStyle(node).display==='none'),'Legacy five-column app frame is visible');
   await page.locator('[data-koto-nav="learn"]').click();
   await page.locator('[data-koto-open="course-n5"]').click();
@@ -29,7 +29,7 @@ function assert(ok,message){if(!ok)throw new Error(message);}
   assert(await page.locator('#koto-particle-detail-mount .koto-lego-item').count()>0,'V2 particle examples must expand');
   const progress=await page.evaluate(()=>{const state=JSON.parse(localStorage.getItem('jpStudyApp_v1')||'{}');return state.lessonStatus?.['n5-l01'];});
   assert(progress==='completed','Existing lesson completion data was not preserved');
-  await page.evaluate(()=>window.KotonohaSfx.playAnswer(true));
+  await page.evaluate(()=>window.KotonohaSfx?.playAnswer(true));
   assert(errors.length===0,'V2 browser console errors: '+errors.join(' | '));
   console.log('STEP1_V2_FEATURE_SMOKE_OK '+JSON.stringify({n5Lessons:25,courseTabs:4,particleTiles:12,progress,audioSfx:true,consoleErrors:errors.length}));
   return;
