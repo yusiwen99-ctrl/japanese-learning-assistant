@@ -396,7 +396,7 @@ async function boot() {
     });
 
     if(!panels.vocab.children.length){
-      const match=String(lessonId||'').match(/^(n5|n4)-l(\\d{2})$/);
+      const match=String(lessonId||'').match(/^(n5|n4)-l(\d{2})$/);
       if(match&&Array.isArray(window.KOTONOHA_WORDS)){
         const n=Number(match[2]);
         const lessonLabel=match[1]==='n4'?'N4第'+n+'课':'第'+n+'课';
