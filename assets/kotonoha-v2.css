@@ -569,3 +569,13 @@ body.koto-v2 #koto-v2-shell-host {display:block!important;background:var(--koto-
 .koto-course-vocab-zh {font-size:15px;color:var(--koto-ink);margin-top:4px;}
 .koto-course-tab-panel {min-width:0;}
 .koto-course-tab-panel .koto-row-sub {font-size:13px!important;line-height:1.6;}
+
+
+/* My-page summary and vocabulary card scale */
+#koto-me-today,#koto-me-mastered,#koto-me-due {font:24px/1.2 var(--font-serif)!important;color:var(--koto-ink)!important;display:block;margin-top:4px;}
+.koto-view[data-koto-view="me"] .koto-row {min-height:56px!important;}
+#koto-practice-content #flashcardCard {background:var(--koto-card)!important;border:1px solid var(--koto-line)!important;border-radius:20px!important;box-shadow:none!important;padding:18px!important;}
+#koto-practice-content #flashcardJapanese {font:34px/1.25 var(--font-serif)!important;color:var(--koto-ink)!important;}
+#koto-practice-content #flashcardIllustration {height:220px!important;min-height:220px!important;border-radius:20px!important;overflow:hidden;background:#C9D2B8!important;}
+#koto-practice-content .flashcard-actions-grid button {min-height:44px!important;border-radius:999px!important;}
+#koto-practice-content #flashcardAudio,#koto-practice-content #flashcardKnown {background:var(--koto-selected)!important;color:#fff!important;}
