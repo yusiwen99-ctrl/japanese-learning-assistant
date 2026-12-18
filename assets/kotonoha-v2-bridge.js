@@ -14,10 +14,21 @@ const waitFor = (test, timeout = 25000) => new Promise(resolve => {
 });
 
 const notify = message => {
-  const el = document.getElementById('koto-v2-bridge-notice');
+  const legacyMode = document.body.classList.contains('koto-legacy-active');
+  let el = legacyMode ? document.getElementById('koto-legacy-bridge-notice') : document.getElementById('koto-v2-bridge-notice');
+  if (legacyMode && !el) {
+    const app = document.querySelector('.app');
+    if (app) {
+      el = document.createElement('div');
+      el.id = 'koto-legacy-bridge-notice';
+      el.className = 'notice';
+      app.insertBefore(el, app.firstChild);
+    }
+  }
   if (!el) return;
   el.textContent = String(message || '');
   el.hidden = !message;
+  if (legacyMode) el.classList.toggle('hide', !message);
 };
 
 const showLegacy = async page => {
