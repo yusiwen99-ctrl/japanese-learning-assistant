@@ -1802,3 +1802,40 @@ body.koto-v2 .page{animation:none!important;transform:none!important}
 #koto-reading-mount .reading-play-button.is-queue-playing{background-color:#2C4A38!important;color:#FFFDF8!important}
 #koto-reading-mount .reading-lego-chip{background-image:none;box-shadow:none;color:#1E3A2C;font-weight:600}
 #koto-reading-mount .reading-vocab-chip{background-image:none!important}
+
+/* ===== 全站去雾 (Quinn 18:59/19:03): 整个网站不要迷雾感.
+   纹理变量清零 -> 所有引用处自动纯色; 底奶油米 #FBF7EE 干净明亮,
+   卡 #FFFCF4, 字 #1E3A2C, 次字 #4A5D50. 防抖: 无动画/滤镜/backdrop. */
+:root{--koto-texture-layers:none;--koto-paper-texture:none;--koto-cloud-dark:none;--koto-cloud-light:none;--koto-grain:none;--koto-paper:#FBF7EE;--koto-card:#FFFCF4;--koto-ink:#1E3A2C;--koto-ink-deep:#1E3A2C;--koto-line-soft:#E7DEC9}
+html{background:#FBF7EE!important}
+body.koto-v2{background-color:#FBF7EE!important;background-image:none!important;color:#1E3A2C;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+#koto-v2-shell-host,.koto-shell{background:#FBF7EE!important;background-image:none!important}
+body.koto-v2 *{background-image:none!important}
+body.koto-v2 img{filter:none!important}
+.koto-bottom-nav,.tabs{background:#FFFCF4!important}
+.koto-row,.koto-card,.card,.tile,.lesson,.word{background-color:#FFFCF4}
+body.koto-v2 .sub,body.koto-v2 small{color:#4A5D50}
+/* 短文: 标题加深不下沉, 胶囊真缩小 (压 .page button min-height:44), 句子左缘对齐 */
+#koto-reading-mount .reading-article-title{color:#16301F!important;font-weight:700}
+#koto-reading-mount .reading-title-rest,#koto-reading-mount .reading-title-line2{color:#16301F!important}
+#koto-reading-mount .reading-toggle{min-height:0!important;height:34px!important;font-size:13.5px!important}
+#koto-reading-mount .reading-speed-group{height:40px!important}
+#koto-reading-mount .reading-speed-button{min-height:0!important;height:38px!important;padding:0 14px!important}
+#koto-reading-mount .reading-fullplay{min-height:40px!important;height:40px!important}
+#koto-reading-mount .reading-play-button{min-height:30px!important;height:30px!important}
+#koto-reading-mount .reading-japanese p{text-indent:0!important;margin-left:0!important;padding-left:0!important}
+#koto-reading-mount .reading-char{padding-left:0!important;padding-right:0!important;margin:0!important}
+#koto-reading-mount .reading-char.is-keyword{padding:1px 0!important}
+#koto-reading-mount ruby{margin:0!important;padding:0!important}
+
+/* ===== 底色校准 (Quinn 19:05): 效果图采样暖粉奶油 #FAEEE0/#FBEFE1,
+   最底层 #FAEFE0, 卡片 #FFF9F0, 全站一致. 防抖: 纯色无纹理. */
+:root{--bg:#FAEFE0!important;--bg-rice:#FAEFE0!important;--koto-paper:#FAEFE0!important;--card:#FFF9F0!important;--surface:#FFF9F0!important;--surface-warm:#FFF9F0!important;--koto-card:#FFF9F0!important;--koto-paper-warm:#FFF9F0!important}
+html{background:#FAEFE0!important}
+body.koto-v2{background-color:#FAEFE0!important;background-image:none!important}
+#koto-v2-shell-host,.koto-shell{background:#FAEFE0!important;background-image:none!important}
+html body.koto-v2.koto-course-embedded .app{background:#FAEFE0!important}
+.koto-bottom-nav,.tabs{background:#FFF9F0!important}
+.koto-row,.koto-card,.card,.tile,.lesson,.word,.koto-continue,.koto-back-btn,.koto-icon-btn,.koto-timer-pill,.koto-tab,.koto-course-tabs button,.koto-particle-search,.koto-search-head button,#koto-search-input,.koto-search-item,.koto-kana-tabs button,#kana .kana-cell{background-color:#FFF9F0!important}
+#koto-reading-mount .reading-toggle,#koto-reading-mount .reading-speed-group,#koto-reading-mount .reading-sentence-card,#koto-reading-mount .reading-play-button{background-color:#FFF9F0!important}
+#koto-reading-mount .reading-toggle.is-on,#koto-reading-mount .reading-play-button.is-queue-playing{background-color:#2C4A38!important}
