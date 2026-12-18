@@ -748,3 +748,126 @@ body.koto-course-detail-open [data-koto-view="course"]>.koto-page-title{display:
 #koto-reading-mount .reading-scene-banner>img.koto-reading-hero{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
 
 body.koto-v2 #koto-v2-root #koto-hero-greeting{color:#2F4A3E!important;}
+
+/* ===== 一次性全修轮 (2026-12-18) ===== */
+:root{--ink-green:#24402F;--ink-sub:rgba(36,64,47,.82);--ink-muted:rgba(36,64,47,.58);--hairline:rgba(36,64,47,.16)}
+body.koto-v2{background:
+ radial-gradient(120% 60% at 50% -10%,#FBF3DF 0%,rgba(251,243,223,0) 55%),
+ radial-gradient(100% 50% at 100% 110%,#EFE3C8 0%,rgba(239,227,200,0) 55%),
+ linear-gradient(180deg,#F8F1E0,#F3EAD6 60%,#EFE4CC);}
+body.koto-v2::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;z-index:0;
+ background-image:radial-gradient(rgba(122,95,55,.07) 1px,transparent 1.4px);background-size:7px 7px;}
+.koto-shell{position:relative;z-index:1}
+.koto-shell img{filter:saturate(1.14) contrast(1.06) brightness(.97)}
+.koto-brand{font-size:24px!important;letter-spacing:.04em;color:var(--ink-green)!important}
+.koto-brand small{display:block;font-size:10px;letter-spacing:.34em;color:var(--ink-muted)}
+.koto-timer-pill{padding:9px 16px!important;background:rgba(255,253,248,.85)!important;border:1px solid var(--hairline)!important;font-size:16px!important;color:var(--ink-green)!important;font-family:var(--font-serif)}
+.koto-timer-pill svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.koto-greeting-block{display:flex;justify-content:space-between;align-items:flex-start;margin:2px 0 14px}
+#koto-hero-greeting{font-size:21px!important;color:var(--ink-green)!important;font-family:var(--font-serif)}
+#koto-hero-date{font-size:11px;letter-spacing:.14em;color:var(--ink-muted);margin-top:5px}
+#koto-hero-weather{font-size:12px;color:var(--accent-terracotta);margin-top:3px}
+.koto-home-tools{display:flex;gap:8px;margin-top:12px}
+.koto-home-tools button{border:1px solid var(--hairline);background:rgba(255,253,248,.8);border-radius:999px;padding:6px 13px;font-size:12px;color:var(--ink-sub);cursor:pointer}
+.koto-greeting-vertical{writing-mode:vertical-rl;font-family:var(--font-serif);font-size:11px;letter-spacing:.3em;color:var(--ink-muted);display:flex;align-items:center;gap:8px}
+.koto-greeting-vertical span{width:6px;height:6px;border-radius:50%;background:var(--accent-terracotta)}
+#koto-hero-box{height:238px!important}
+#koto-hero-box figcaption{font-size:10px;letter-spacing:.22em;color:rgba(255,253,248,.92);text-shadow:0 1px 10px rgba(20,40,28,.65);background:linear-gradient(90deg,rgba(20,40,28,.28),transparent);padding:4px 26px 4px 6px;border-radius:6px}
+.koto-continue{background:linear-gradient(180deg,#FFFDF8,#FBF4E3)!important;border:1px solid var(--hairline);border-radius:20px;padding:20px!important;box-shadow:0 10px 28px rgba(90,70,35,.10)}
+.koto-continue-title{font-size:29px!important;line-height:1.35}
+.koto-continue-meta{font-size:13px;color:var(--ink-sub);margin:10px 0 14px}
+.koto-progress-track{height:6px;border-radius:99px;background:#E7DCC2;overflow:hidden;margin-bottom:10px}
+.koto-progress-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8FAE6B,#5E8A4E);border-radius:99px}
+.koto-row-en{font-size:10px;letter-spacing:.18em;color:var(--ink-muted);margin:2px 0}
+.koto-row--cover .koto-cover{width:132px!important;height:88px!important;flex-basis:132px!important;border-radius:14px}
+.koto-row-title{font-size:18px!important;color:var(--ink-green)}
+.koto-row--kana{background:linear-gradient(90deg,rgba(184,92,56,.10),transparent);border-radius:16px;padding:10px!important}
+.koto-row--kana .koto-row-title{font-size:21px!important}
+/* search */
+#koto-search-overlay{position:fixed;inset:0;z-index:1200;background:rgba(36,50,40,.42);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.koto-search-box{max-width:440px;margin:0 auto;height:100%;background:linear-gradient(180deg,#FBF4E3,#F4EBD7);padding:max(18px,env(safe-area-inset-top)) 20px 24px;overflow:auto}
+.koto-search-head{display:flex;justify-content:space-between;align-items:center}
+.koto-search-head h2{font-family:var(--font-serif);font-size:30px;margin:8px 0}
+.koto-search-head button{border:1px solid var(--hairline);background:#FFFDF8;border-radius:999px;padding:7px 14px}
+#koto-search-input{width:100%;font-size:16px;padding:14px 16px;border-radius:14px;border:1px solid var(--hairline);background:#FFFDF8;margin:10px 0 16px}
+.koto-search-item{display:flex;gap:12px;width:100%;text-align:left;background:#FFFDF8;border:1px solid var(--hairline);border-radius:14px;padding:13px 15px;margin-bottom:9px;cursor:pointer}
+.koto-search-kind{font-size:11px;color:#FFFDF8;background:var(--accent-leaf);border-radius:99px;padding:3px 9px;height:fit-content}
+.koto-search-main b{display:block;font-size:16px;color:var(--ink-green)}
+.koto-search-main small{color:var(--ink-muted)}
+/* particle atlas comfort */
+.koto-particle-heading h1{font-size:44px!important}
+.koto-particle-wall{display:grid!important;grid-template-columns:repeat(3,1fr);gap:12px!important}
+.koto-particle-tile{height:128px!important;min-height:128px!important;border-radius:20px!important;box-shadow:0 8px 20px rgba(90,70,35,.14)}
+.koto-particle-char{font-size:56px!important;font-family:var(--font-serif)}
+.koto-particle-hint{font-size:13px!important}
+.koto-lego-blocks{gap:8px!important;flex-wrap:wrap}
+.koto-block-chip{font-size:22px!important;padding:10px 14px!important;border-radius:12px!important;font-family:var(--font-serif)}
+.koto-block-label{font-size:11px!important}
+.koto-lego-jp{font-size:19px!important}
+.koto-lego-item{background:linear-gradient(180deg,#FFFDF8,#FBF4E3);border:1px solid var(--hairline);border-radius:18px;padding:18px;margin-bottom:14px}
+/* vocab big card: image top */
+#vocab .flashcard-front{display:flex;flex-direction:column}
+#flashcardIllustration{order:-1;margin:-6px -6px 14px}
+.koto-vocab-scene{width:100%;height:210px;object-fit:cover;border-radius:16px;display:block}
+#flashcardJapanese{font-size:52px!important;font-family:var(--font-serif)}
+.flashcard-actions-grid button{min-height:52px;font-size:16px;border-radius:14px!important}
+#vocab .vocab-category-tabs,#vocab .vocab-status-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;flex-wrap:nowrap}
+#vocab .vocab-category-tabs button,#vocab .vocab-status-tabs button{white-space:nowrap;border-radius:999px;padding:8px 14px}
+/* kana */
+.koto-kana-tabs{display:flex;gap:8px;margin:14px 0}
+.koto-kana-tabs button{flex:1;padding:12px 0;border-radius:999px;border:1px solid var(--hairline);background:#FFFDF8;font-size:16px;color:var(--ink-sub)}
+.koto-kana-tabs button.is-active{background:var(--ink-green);color:#FFFDF8}
+#kana .kana-grid{display:grid!important;grid-template-columns:repeat(5,1fr);gap:10px!important}
+#kana .kana-cell{background:#FFFDF8;border:1px solid var(--hairline);border-radius:16px;padding:14px 4px;text-align:center;min-height:86px}
+#kana .kana-main{font-size:34px!important;font-family:var(--font-serif);display:block}
+#kana .kana-meta{font-size:11px;color:var(--ink-muted)}
+#kana .kana-card{background:transparent!important;border:none!important;box-shadow:none!important;padding:0!important}
+/* food */
+.koto-custom-title{font-family:var(--font-serif);font-size:38px;margin:6px 0;color:var(--ink-green)}
+.koto-food-badge{font-size:13px;color:var(--accent-terracotta);border:1px solid var(--accent-terracotta);border-radius:999px;padding:4px 12px;vertical-align:middle}
+.koto-food-tabs{display:flex;border-bottom:1px solid var(--hairline);margin:16px 0}
+.koto-food-tabs button{flex:1;background:none;border:none;font-size:17px;padding:13px 0;color:var(--ink-muted);font-family:var(--font-serif)}
+.koto-food-tabs button.is-active{color:var(--ink-green);box-shadow:inset 0 -3px 0 var(--accent-terracotta)}
+#industry .card{background:linear-gradient(180deg,#FFFDF8,#FBF4E3)!important;border:1px solid var(--hairline)!important;border-radius:18px!important;padding:20px!important;margin-bottom:14px;font-size:16px;line-height:1.7}
+#industry .btn,#industry button.secondary{min-height:48px;border-radius:999px;font-size:15px;padding:10px 20px}
+/* reading */
+#readingArticle .reading-scene-banner{height:230px!important;border-radius:20px;overflow:hidden;position:relative;margin-bottom:18px;padding:0!important}
+#readingArticle .reading-scene-banner img{width:100%;height:100%;object-fit:cover;display:block}
+.reading-article-title{font-family:var(--font-serif);font-size:34px!important;line-height:1.35}
+.reading-sentence-card{background:linear-gradient(180deg,#FFFDF8,#FBF4E3)!important;border:1px solid var(--hairline);border-radius:18px;padding:20px!important;margin-bottom:14px}
+.reading-jp{font-size:21px!important;line-height:1.8;font-family:var(--font-serif)}
+/* demonstrative scene */
+.koto-dem-scene{position:relative;border-radius:20px;overflow:hidden;margin:14px 0 18px}
+.koto-dem-scene img{width:100%;height:240px;object-fit:cover;display:block}
+.koto-dem-pin{position:absolute;border:none;border-radius:999px;background:rgba(255,253,248,.94);color:var(--ink-green);font-family:var(--font-serif);font-size:22px;padding:8px 16px;box-shadow:0 6px 18px rgba(30,50,38,.3);cursor:pointer}
+.koto-dem-pin small{display:block;font-size:10px;font-family:var(--font-cn);color:var(--ink-muted)}
+.koto-dem-pin.is-active{background:var(--accent-terracotta);color:#FFFDF8}
+.koto-dem-pin.is-active small{color:#FFE9DC}
+.pin-near{left:8%;bottom:12%}.pin-mid{left:42%;bottom:34%}.pin-far{right:7%;top:12%}
+#dw-workbench select{font-size:16px;min-height:48px;border-radius:12px}
+/* course */
+.koto-course-lesson-row{display:flex;gap:14px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--hairline)}
+.koto-lesson-cover{width:104px!important;height:70px!important;flex-basis:104px!important;border-radius:12px;display:flex;align-items:flex-end;padding:7px;font-size:11px;letter-spacing:.08em}
+.koto-course-tabs{display:flex;gap:8px;margin:14px 0;overflow-x:auto}
+.koto-course-tabs button{white-space:nowrap;border:1px solid var(--hairline);background:#FFFDF8;border-radius:999px;padding:10px 18px;font-size:15px}
+.koto-course-tabs button[aria-selected="true"]{background:var(--ink-green);color:#FFFDF8}
+.koto-course-vocab-row{display:flex;justify-content:space-between;align-items:center;padding:14px 4px;border-bottom:1px solid var(--hairline)}
+.koto-course-vocab-jp{font-size:24px;font-family:var(--font-serif)}
+/* guide cards */
+.koto-guide-card{background:linear-gradient(180deg,#FFFDF8,#FBF4E3);border:1px solid var(--hairline);border-radius:20px;padding:22px;margin-bottom:16px;box-shadow:0 8px 22px rgba(90,70,35,.08)}
+.koto-guide-title{font-family:var(--font-serif);font-size:22px;margin:4px 0 14px}
+.koto-guide-block{font-size:16px;line-height:1.75;margin:0 0 12px}
+.koto-guide-block span{display:block;font-size:11px;letter-spacing:.16em;color:var(--accent-terracotta);margin-bottom:3px}
+.koto-guide-mnemonic{display:inline-block;background:#F3DFC8;color:#8A4A24;border-radius:999px;padding:7px 15px;font-size:14px;margin:2px 0 14px}
+/* practice + me legacy cards */
+#koto-practice-content .card,#koto-legacy-mount .card{background:linear-gradient(180deg,#FFFDF8,#FBF4E3)!important;border:1px solid var(--hairline)!important;border-radius:18px!important;padding:20px!important;margin-bottom:14px;font-size:16px;line-height:1.7}
+#koto-practice-content .btn,#koto-legacy-mount .btn{min-height:50px;border-radius:999px;font-size:16px;padding:11px 22px}
+#koto-practice-content h2.section,#koto-legacy-mount h2.section{font-family:var(--font-serif);font-size:32px}
+.koto-empty-card{background:linear-gradient(180deg,#FFFDF8,#FBF4E3);border:1px solid var(--hairline);border-radius:18px;padding:24px;font-size:16px;line-height:1.7}
+.koto-bottom-nav svg{width:25px;height:25px}
+@media(max-width:380px){.koto-particle-tile{height:112px!important;min-height:112px!important}.koto-particle-char{font-size:46px!important}.koto-row--cover .koto-cover{width:104px!important;flex-basis:104px!important}}
+
+#flashcardFront{display:flex!important;flex-direction:column!important}
+#flashcardIllustration{order:-1!important}
+.koto-row--kana .koto-row-title{font-size:19px!important;white-space:nowrap}
+#industry .industry-hero-card{display:none!important}

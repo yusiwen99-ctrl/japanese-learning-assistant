@@ -1,4 +1,4 @@
-import { initKotonohaV2 } from './kotonoha-v2-init.js?v=20261218-visual-1';
+import { initKotonohaV2 } from './kotonoha-v2-init.js?v=20261218-fullfix-1';
 
 const waitFor = (test, timeout = 25000) => new Promise(resolve => {
   const started = Date.now();
@@ -90,7 +90,7 @@ const openWorkbench = async (selector, label) => {
   else notify(`${label}模块尚未挂载到旧页面；未创建替代页面，请检查旧模块加载。`);
 };
 
-const EMBED_HERO = { kana:'./images/covers/kana-classroom.svg', industry:'./images/covers/cover-food.svg', 'dw-workbench':'./images/tools/tool-demonstrative.svg', 'vw-workbench':'./images/tools/tool-verb.svg' };
+const EMBED_HERO = { kana:'./images/covers/kana-classroom.svg', industry:'./images/covers/cover-food.svg', 'vw-workbench':'./images/tools/tool-verb.svg' };
 const openEmbeddedPage = async (pageId, target) => {
   stopAllAudio(); unlockDocumentScroll(); notify('');
   await waitBridgeReady();
@@ -113,6 +113,9 @@ const openEmbeddedPage = async (pageId, target) => {
   // trigger legacy renderers (kana/industry/progress/review/backup)
   try { if (typeof window.go === 'function' && !['dw-workbench','vw-workbench'].includes(pageId)) window.__kotoOriginalGo?.(pageId); } catch (_) {}
   page.classList.remove('hide');
+  if(pageId==='kana')enhanceKana();
+  if(pageId==='industry')enhanceFood();
+  if(pageId==='dw-workbench')enhanceDemonstrative();
   window.scrollTo({ top: 0, behavior: 'instant' });
 };
 const openLegacyRoute = async target => {
@@ -153,7 +156,8 @@ const openLegacyRoute = async target => {
     v2Api?.showView('reading');
     return;
   }
-  const embedMap = { kana:'kana', 'theme-food':'industry', 'me-records':'progress', 'me-mistakes':'review', 'me-food':'progress', 'me-datacenter':'backup', 'tool-demonstrative':'dw-workbench', 'tool-verb':'vw-workbench', 'me-bookmark':'progress' };
+  const embedMap = { kana:'kana', 'theme-food':'industry', 'me-records':'progress', 'me-mistakes':'review', 'me-datacenter':'backup', 'tool-demonstrative':'dw-workbench', 'tool-verb':'vw-workbench' };
+  if (target==='me-bookmark'||target==='me-food') { await openCustomMePage(target); return; }
   if (embedMap[target]) { await openEmbeddedPage(embedMap[target], target); return; }
 };
 
@@ -174,7 +178,92 @@ const toggleTimer = () => {
 };
 
 const openSearch = async () => {
-  notify('全站搜索尚未迁移到新版；当前不会跳入旧版词汇页。');
+  const ov=document.getElementById('koto-search-overlay');
+  if(ov){ov.hidden=false;document.getElementById('koto-search-input')?.focus();}
+};
+
+const openCustomMePage = async target => {
+  stopAllAudio(); unlockDocumentScroll();
+  await waitBridgeReady();
+  const mount=document.getElementById('koto-legacy-mount'); if(!mount) return;
+  let page=document.getElementById('koto-custom-me');
+  if(!page){page=document.createElement('section');page.id='koto-custom-me';page.className='page koto-custom-page';mount.appendChild(page);}
+  mount.querySelectorAll(':scope > .page').forEach(n=>n.classList.toggle('hide',n!==page));
+  page.classList.remove('hide');
+  if(target==='me-bookmark'){
+    page.innerHTML='<img class="koto-legacy-hero" src="./images/covers/kana-classroom.svg" alt=""><h2 class="koto-custom-title">しおり</h2><p class="koto-eyebrow">SAVED · BOOKMARKS</p><div class="koto-empty-card"><p>还没有收藏。</p><p class="koto-row-sub">读短文、学课程时收藏的内容会收在这里，像书里夹的书签。</p></div>';
+  }else{
+    const summary=document.getElementById('industryProgressSummary')?.textContent?.trim()||'尚无专项练习记录。';
+    page.innerHTML='<img class="koto-legacy-hero" src="./images/covers/cover-food.svg" alt=""><h2 class="koto-custom-title">食品製造業の記録</h2><p class="koto-eyebrow">FOOD MANUFACTURING LOG</p><div class="koto-empty-card"><p>'+summary.replace(/</g,'&lt;')+'</p><p class="koto-row-sub">完成現場会話、語彙、試験対策后，最近成绩会汇总在这里。</p></div>';
+  }
+  const back=document.getElementById('koto-legacy-back'); if(back)back.dataset.returnView='me';
+  v2Api?.showView('legacy'); window.scrollTo({top:0,behavior:'instant'});
+};
+
+const enhanceKana = () => {
+  const page=document.getElementById('kana'); if(!page||page.dataset.kotoEnhanced) return;
+  const cards=[...page.querySelectorAll('.kana-card')]; if(!cards.length) return;
+  page.dataset.kotoEnhanced='1';
+  const tabs=document.createElement('div'); tabs.className='koto-kana-tabs';
+  const names=['清音','濁音','半濁音','拗音'];
+  cards.forEach((card,i)=>{card.dataset.kanaGroup=names[i]||'';card.hidden=i!==0;const h=card.querySelector('h3');if(h)h.hidden=true;});
+  names.forEach((name,i)=>{
+    const b=document.createElement('button');b.type='button';b.textContent=name;b.className=i===0?'is-active':'';
+    b.addEventListener('click',()=>{tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('is-active',x===b));cards.forEach((c,j)=>c.hidden=j!==i);});
+    tabs.append(b);
+  });
+  const area=document.getElementById('kanaArea'); area?.before(tabs);
+};
+
+const enhanceFood = () => {
+  const page=document.getElementById('industry'); if(!page||page.dataset.kotoEnhanced) return;
+  page.dataset.kotoEnhanced='1';
+  const head=document.createElement('div'); head.className='koto-food-head';
+  head.innerHTML='<p class="koto-eyebrow">FOOD MANUFACTURING</p><h2 class="koto-custom-title">食品製造業 <span class="koto-food-badge">特定技能1号</span></h2><p class="koto-row-sub">工場で働くための、現場で使える日本語を学びましょう。</p>';
+  const hero=page.querySelector(':scope > .koto-legacy-hero');
+  if(hero) hero.after(head); else page.prepend(head);
+  const tabs=document.createElement('div'); tabs.className='koto-food-tabs';
+  const panels={}; const labels=[['talk','現場会話'],['words','語彙'],['exam','試験対策']];
+  labels.forEach(([key,label],i)=>{
+    const b=document.createElement('button');b.type='button';b.textContent=label;b.className=i===0?'is-active':'';
+    b.addEventListener('click',()=>{tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('is-active',x===b));Object.entries(panels).forEach(([k,pn])=>pn.hidden=k!==key);stopAllAudio();});
+    tabs.append(b);
+    const pn=document.createElement('section');pn.className='koto-food-panel';pn.hidden=i!==0;panels[key]=pn;
+  });
+  head.after(tabs); tabs.after(panels.talk,panels.words,panels.exam);
+  [...page.children].forEach(node=>{
+    if(node===hero||node===head||node===tabs||Object.values(panels).includes(node))return;
+    const txt=node.textContent||'';
+    if(node.classList?.contains('section')||node.tagName==='H2'){node.remove();return;}
+    let key='talk';
+    if(node.classList?.contains('industry-hero-card')||node.classList?.contains('industry-roleplay-card'))key='talk';
+    else
+    if(/分主题词汇|配对训练|生产流程|工厂常用指令/.test(txt))key='words';
+    else if(/听力|考核|考试|测验|小测|情景考试|综合/.test(txt))key='exam';
+    panels[key].append(node);
+  });
+};
+
+const enhanceDemonstrative = () => {
+  const page=document.getElementById('dw-workbench'); if(!page||page.dataset.kotoScene) return;
+  page.dataset.kotoScene='1';
+  const scene=document.createElement('div'); scene.className='koto-dem-scene';
+  scene.innerHTML='<img src="./images/tools/tool-demonstrative.svg" alt="商店街"><button type="button" class="koto-dem-pin pin-near" data-dem-word="これ">これ<small>我这里</small></button><button type="button" class="koto-dem-pin pin-mid" data-dem-word="それ">それ<small>你那里</small></button><button type="button" class="koto-dem-pin pin-far" data-dem-word="あれ">あれ<small>远处</small></button>';
+  const title=page.querySelector('h2'); if(title)title.after(scene); else page.prepend(scene);
+  scene.querySelectorAll('[data-dem-word]').forEach(pin=>pin.addEventListener('click',()=>{
+    const word=pin.dataset.demWord;
+    try{window.KotonohaAudio?.playText(word);}catch(_){}
+    const sel=document.getElementById('dw-item-select');
+    if(sel){const opt=[...sel.options].find(o=>o.textContent.startsWith(word));if(opt){sel.value=opt.value;sel.dispatchEvent(new Event('change',{bubbles:true}));}}
+    scene.querySelectorAll('.koto-dem-pin').forEach(x=>x.classList.toggle('is-active',x===pin));
+  }));
+};
+
+const enhanceReading = () => {
+  const host=document.getElementById('readingArticle'); if(!host) return;
+  const banner=host.querySelector('.reading-scene-banner');
+  if(banner){banner.querySelectorAll(':scope > :not(img)').forEach(n=>n.remove());host.prepend(banner);}
+  host.querySelectorAll('.reading-diagram,.reading-route,.reading-visual').forEach(n=>n.remove());
 };
 
 async function boot() {
@@ -387,6 +476,8 @@ async function boot() {
     const vimg=document.createElement('img');vimg.className='koto-vocab-scene';vimg.src='./images/covers/vocab-yaoya.svg';vimg.alt='';vimg.loading='lazy';
     flashIll.prepend(vimg);
   }
+  const flashCard=document.getElementById('flashcardCard');
+  if(flashCard&&flashIll&&flashIll.parentElement!==flashCard){const head=flashCard.querySelector(':scope > .row');if(head)head.after(flashIll);else flashCard.prepend(flashIll);}
   const readingMount = document.getElementById('koto-reading-mount');
   const readingDetail = document.getElementById('readingDetail');
   if (readingMount && readingDetail) {
@@ -532,6 +623,7 @@ async function boot() {
     document.getElementById('readingDetail')?.classList.remove('hide');
     const banner=document.querySelector('#readingArticle .reading-scene-banner');
     if(banner&&!banner.querySelector('img.koto-reading-hero')){const im=document.createElement('img');im.className='koto-reading-hero';im.src=articleId==='free-tokyo-02'?'./images/covers/cover-tokyo.svg':'./images/covers/cover-osaka.svg';im.alt='';banner.append(im);}
+    enhanceReading();
     v2Api?.showView('reading');
     if (!rendered) notify('该短文数据暂时不完整，无法显示句子内容。');
   };
@@ -654,7 +746,7 @@ async function boot() {
       v2Api?.mountLessonLegoInto(mount,lessonId);
       installCourseTabs(lessonId);
       const grammarPanel=modalContent.querySelector('[data-course-panel="grammar"]');
-      (grammarPanel||modalContent).append(section);
+      (grammarPanel||modalContent).prepend(section);
       const dialoguePanel=modalContent.querySelector('[data-course-panel="dialogue"]');
       if (dialoguePanel && !dialoguePanel.querySelector('.koto-lego-item')) {
         const dialogueMount=document.createElement('div');
@@ -677,18 +769,60 @@ async function boot() {
     const due = document.getElementById('myWrong')?.textContent?.trim();
     const resume = document.getElementById('homeResumeTitle')?.textContent?.trim();
     const timerDisplay = document.getElementById('koto-timer-display');
-    if (timerDisplay && timer) timerDisplay.textContent = timer;
+    if (timerDisplay && timer) timerDisplay.textContent = timer.replace(/^(\d+):(\d+):\d+$/,'$1:$2');
     const today = document.getElementById('koto-me-today');
-    if (today && timer) today.textContent = timer;
+    if (today && timer) today.textContent = timer.replace(/^(\d+):(\d+):\d+$/,'$1:$2');
     const masteredEl = document.getElementById('koto-me-mastered');
     if (masteredEl && mastered) masteredEl.textContent = mastered;
     const dueEl = document.getElementById('koto-me-due');
     if (dueEl && due) dueEl.textContent = due;
     const continueTitle = document.getElementById('koto-continue-title');
     if (continueTitle && resume) continueTitle.textContent = resume;
+    const m=(resume||'').match(/第(\d+)[课課]/);
+    const meta=document.getElementById('koto-continue-meta');
+    const pos=document.getElementById('koto-continue-pos');
+    const bar=document.getElementById('koto-continue-progress');
+    if(m&&meta&&!meta.dataset.done){
+      const n=Number(m[1]); const lessonId='n5-l'+String(n).padStart(2,'0');
+      const rows=(v2Api?.datasets?.legoExamples||[]).filter(r=>r.lesson===lessonId);
+      const gp=rows[0]?.grammar_point||'';
+      meta.textContent=(gp?gp+' · ':'')+'文法 + 例句 '+rows.length+' 题';
+      if(pos)pos.textContent='第'+n+'课 / 全25课';
+      if(bar)bar.style.width=Math.round(n/25*100)+'%';
+      if(rows.length)meta.dataset.done='1';
+    }
   };
   syncShellSummary();
   window.setInterval(syncShellSummary, 1000);
+
+  // greeting date + hero clock
+  const now=new Date();
+  const weekdays=['日曜日','月曜日','火曜日','水曜日','木曜日','金曜日','土曜日'];
+  const enGreet=now.getHours()<11?'GOOD MORNING':now.getHours()<17?'GOOD AFTERNOON':'GOOD EVENING';
+  const dateEl=document.getElementById('koto-hero-date');
+  if(dateEl)dateEl.textContent=enGreet+' — '+(now.getMonth()+1)+'月'+now.getDate()+'日・'+weekdays[now.getDay()];
+  const clockEl=document.getElementById('koto-hero-clock');
+  if(clockEl)clockEl.textContent=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+
+  // global search: words / kana / lessons / readings
+  const searchOverlay=document.getElementById('koto-search-overlay');
+  const searchInput=document.getElementById('koto-search-input');
+  const searchResults=document.getElementById('koto-search-results');
+  document.getElementById('koto-search-close')?.addEventListener('click',()=>{if(searchOverlay)searchOverlay.hidden=true;});
+  searchOverlay?.addEventListener('click',e=>{if(e.target===searchOverlay)searchOverlay.hidden=true;});
+  const kanaIndex='あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをんがぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽ'.split('');
+  const runSearch=()=>{
+    const q=(searchInput?.value||'').trim().toLowerCase(); if(!searchResults)return;
+    searchResults.innerHTML='';
+    if(!q){searchResults.innerHTML='<p class="koto-row-sub">输入关键词，单词 / 假名 / 短文 / 课程都能找。</p>';return;}
+    const add=(label,title,sub,fn)=>{const b=document.createElement('button');b.type='button';b.className='koto-search-item';b.innerHTML='<span class="koto-search-kind"></span><span class="koto-search-main"><b></b><small></small></span>';b.querySelector('.koto-search-kind').textContent=label;b.querySelector('b').textContent=title;b.querySelector('small').textContent=sub;b.addEventListener('click',()=>{searchOverlay.hidden=true;fn();});searchResults.append(b);};
+    (window.KOTONOHA_WORDS||[]).filter(w=>[w.jp,w.kana,w.zh].some(x=>String(x||'').toLowerCase().includes(q))).slice(0,12).forEach(w=>add('词汇',w.jp+'（'+(w.kana||'')+'）',w.zh||'',()=>{v2Api?.showView('practice');document.querySelector('[data-ptab="vocab"]')?.click();const inp=document.getElementById('search');if(inp){inp.value=w.jp;inp.dispatchEvent(new Event('input',{bubbles:true}));}}));
+    kanaIndex.filter(k=>k.includes(q)).slice(0,5).forEach(k=>add('假名',k,'五十音 · 点读发音',()=>openLegacyRoute('kana')));
+    document.querySelectorAll('#lessonList .lesson, #n4LessonList .lesson').forEach(row=>{if((row.textContent||'').toLowerCase().includes(q))add('课程',row.textContent.trim().slice(0,40),'课程内页',()=>{v2Api?.showView('course');row.click();});});
+    [['01 JR大阪駅・車内アナウンス','essay-01-osaka'],['02 JR東京駅・車内アナウンス','essay-02-tokyo']].filter(([t])=>t.toLowerCase().includes(q)||'短文'.includes(q)).forEach(([t,target])=>add('短文',t,'車内アナウンス',()=>document.querySelector('[data-koto-open="'+target+'"]')?.click()));
+    if(!searchResults.children.length)searchResults.innerHTML='<p class="koto-row-sub">没找到。换个词试试。</p>';
+  };
+  searchInput?.addEventListener('input',runSearch);
   if (v2Api) window.KOTONOHA_V2 = v2Api;
   resolveBridgeReady(true);
 }

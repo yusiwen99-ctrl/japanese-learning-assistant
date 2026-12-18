@@ -120,13 +120,13 @@ export function mountGuideN5(container, guideList, { onPlay } = {}) {
   container.innerHTML = '';
   guideList.forEach(g => {
     const card = document.createElement('article');
-    card.className = 'koto-lego-item';
+    card.className = 'koto-guide-card';
     card.innerHTML = `
       <p class="koto-section-label" style="margin-top:4px;">${escapeHtml(String(g.lesson || '').toUpperCase())}</p>
-      <h3 class="koto-row-title" style="font-size:16px;margin-bottom:10px;">${escapeHtml(g.title)}</h3>
-      <p class="koto-lego-cn"><strong>卡壳现场：</strong>${escapeHtml(g.stuck)}</p>
-      <p class="koto-lego-cn"><strong>大白话破局：</strong>${escapeHtml(g.explain)}</p>
-      <p class="koto-tag koto-tag--terracotta" style="display:inline-block;margin:6px 0 12px;">一秒口诀：${escapeHtml(g.mnemonic)}</p>
+      <h3 class="koto-guide-title">${escapeHtml(g.title)}</h3>
+      <p class="koto-guide-block guide-stuck"><span>卡壳现场</span>${escapeHtml(g.stuck)}</p>
+      <p class="koto-guide-block guide-explain"><span>大白话破局</span>${escapeHtml(g.explain)}</p>
+      <p class="koto-guide-mnemonic">一秒口诀 · ${escapeHtml(g.mnemonic)}</p>
       <div style="padding:10px 12px;border-radius:10px;background:#FFFDF8;margin-bottom:8px;">
         <div style="font-size:12px;color:#B85C38;margin-bottom:4px;">错误 · ${escapeHtml(g.wrong?.cn)}</div>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
