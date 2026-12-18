@@ -1371,6 +1371,16 @@ async function boot() {
     setText('koto-me-today', hm);
     setText('koto-me-mastered', mastered);
     setText('koto-me-due', due);
+    const masteredNum=parseInt(mastered,10);
+    if(Number.isFinite(masteredNum)){
+      const total=(window.KOTONOHA_WORDS||[]).length||446;
+      const pct=total?Math.min(100,Math.round(masteredNum/total*100)):0;
+      const fill=document.getElementById('koto-me-progress-fill');
+      const track=document.getElementById('koto-me-progress-track');
+      if(fill&&fill.style.width!==pct+'%')fill.style.width=pct+'%';
+      if(track){track.setAttribute('aria-valuemax',String(total));track.setAttribute('aria-valuenow',String(masteredNum));}
+      setText('koto-me-progress-text', masteredNum+' / '+total+' · '+pct+'%');
+    }
     setText('koto-continue-title', resume);
     const m=(resume||'').match(/第(\d+)[课課]/);
     const meta=document.getElementById('koto-continue-meta');

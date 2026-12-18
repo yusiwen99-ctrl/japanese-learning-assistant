@@ -2380,3 +2380,9 @@ body.koto-v2 .audio-speed-controls{bottom:calc(90px + env(safe-area-inset-bottom
 #dw-workbench .koto-dem-pin.pin-far{left:79%;top:13%}
 #dw-workbench .koto-dem-pin-dot{flex:0 0 auto}
 #dw-workbench .koto-dem-pin.pin-near{left:18%}
+
+/* マイページ 已掌握词汇进度条 */
+.koto-me-progress{display:flex;align-items:center;gap:10px;padding:12px 2px 4px}
+.koto-me-progress-track{flex:1;height:8px;border-radius:999px;background:#EADFC8;overflow:hidden}
+.koto-me-progress-track i{display:block;height:100%;width:0;border-radius:999px;background:#9DB89A}
+.koto-me-progress span{font-size:12.5px;font-weight:600;color:#3E5546;white-space:nowrap}
