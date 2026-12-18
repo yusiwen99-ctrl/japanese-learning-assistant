@@ -1,4 +1,4 @@
-import { initKotonohaV2 } from './kotonoha-v2-init.js?v=20261218-v2-2';
+import { initKotonohaV2 } from './kotonoha-v2-init.js?v=20261218-v2-3';
 
 const waitFor = (test, timeout = 25000) => new Promise(resolve => {
   const started = Date.now();
@@ -71,67 +71,28 @@ const openWorkbench = async (selector, label) => {
 };
 
 const openLegacyRoute = async target => {
-  switch (target) {
-    case 'course-n5':
-    case 'course-n4': {
-      const ready = await waitFor(() => typeof window.go === 'function' && typeof window.openLesson === 'function');
-      if (!ready) { notify('课程模块尚未加载，请稍后重试。'); return; }
-      document.body.classList.remove('koto-legacy-active');
-      v2Api?.showView('course');
-      window.go('courses');
-      document.body.classList.add('koto-course-embedded');
-      const status = document.getElementById('koto-course-status');
-      if (status) status.textContent = target === 'course-n5' ? 'N5 · 25课课程列表' : 'N4 · 首批5课课程列表';
-      if (target === 'course-n4') document.getElementById('n4LevelTrigger')?.click();
-      return;
-    }
-    case 'kana':
-      await showLegacy('kana');
-      return;
-    case 'theme-food':
-      await showLegacy('industry');
-      return;
-    case 'essay-01-osaka':
-    case 'essay-02-tokyo': {
-      const ready = await waitFor(() =>
-        typeof window.openReadingSource === 'function' &&
-        typeof window.openReadingArticle === 'function'
-      );
-      if (!ready) {
-        notify('短文模块尚未加载，暂时无法打开指定文章。');
-        return;
-      }
-      await showLegacy('shortReading');
-      window.openReadingSource('free_culture');
-      window.openReadingArticle(target === 'essay-01-osaka' ? 'free-osaka-01' : 'free-tokyo-02');
-      return;
-    }
-    case 'me-records':
-      await showLegacy('progress');
-      return;
-    case 'me-mistakes':
-      await showLegacy('review');
-      return;
-    case 'me-food':
-      if (await showLegacy('industry')) {
-        document.getElementById('industryProgressSummary')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-      return;
-    case 'me-datacenter':
-      await showLegacy('backup');
-      return;
-    case 'tool-demonstrative':
-      await openWorkbench('[data-dem-open]', '指示词拆解工作台');
-      return;
-    case 'tool-verb':
-      await openWorkbench('[data-open="vw-workbench"]', '动词拆解工作台');
-      return;
-    case 'me-bookmark':
-      notify('旧版页面中没有独立的「しおり／书签」页面或可复用的数据接口，因此没有伪造入口。该项列入待补清单。');
-      return;
-    default:
-      notify(`尚未找到旧模块路由：${target}。此入口暂不跳转，避免误开其他页面。`);
+  if (target === 'course-n5' || target === 'course-n4') {
+    if (!v2Api) return;
+    document.body.classList.remove('koto-legacy-active');
+    v2Api.showView('course');
+    const n5 = document.getElementById('n5LevelTrigger');
+    const n4 = document.getElementById('n4LevelTrigger');
+    if (target === 'course-n5') n5?.click();
+    else n4?.click();
+    return;
   }
+  if (target === 'essay-01-osaka' || target === 'essay-02-tokyo') {
+    const ready = await waitFor(() => typeof window.openReadingSource === 'function' && typeof window.openReadingArticle === 'function', 30000);
+    if (!ready) { notify('短文内容模块尚未加载，暂时无法打开文章。'); return; }
+    window.openReadingSource('free_culture');
+    window.openReadingArticle(target === 'essay-01-osaka' ? 'free-osaka-01' : 'free-tokyo-02');
+    return;
+  }
+  if (target === 'kana' || target === 'theme-food' || target === 'me-records' || target === 'me-mistakes' || target === 'me-food' || target === 'me-datacenter' || target === 'tool-demonstrative' || target === 'tool-verb' || target === 'me-bookmark') {
+    notify('该模块仍依赖旧版独立页面，尚未完成新版内页迁移；本次不会跳入旧五栏页面。');
+    return;
+  }
+  notify(`尚未接通新版内页：${target}。为避免打开旧版整页，本次保持在新版外壳。`);
 };
 
 const playText = text => {
@@ -170,55 +131,44 @@ async function boot() {
   if (!response.ok) throw new Error('新版主外壳加载失败：HTTP ' + response.status);
   host.innerHTML = await response.text();
 
-  // Audio resilience belongs in this adapter: keep the legacy audio engine byte-identical.
-  if (window.KotonohaAudio && !window.__kotoAudioStabilityInstalled) {
+  // Do not debounce or cancel legitimate taps: serialize every audio request in order.
+  if (window.KotonohaAudio && !window.__kotoAudioQueueInstalled) {
     const engine = window.KotonohaAudio;
-    let playbackTimer = null;
+    const queue = [];
+    let busy = false;
+    const runNext = () => {
+      if (busy || !queue.length) return;
+      busy = true;
+      const job = queue.shift();
+      let settled = false;
+      const finish = () => {
+        if (settled) return;
+        settled = true;
+        const delay = Math.max(180, Math.min(900, Array.from(job.text || '').length * 55));
+        window.setTimeout(() => { busy = false; runNext(); }, delay);
+      };
+      try {
+        const result = job.invoke();
+        if (result && typeof result.then === 'function') result.finally(finish);
+        else finish();
+      } catch (_) { finish(); }
+    };
     window.KotonohaAudio = new Proxy(engine, {
       get(target, property) {
         const value = Reflect.get(target, property, target);
         if (['playText', 'playEntry', 'playDictionary'].includes(property) && typeof value === 'function') {
           return (...args) => {
-            if (playbackTimer) window.clearTimeout(playbackTimer);
-            playbackTimer = window.setTimeout(() => {
-              playbackTimer = null;
-              try { window.speechSynthesis?.cancel(); } catch (_) {}
-              value.apply(target, args);
-            }, 90);
+            const text = property === 'playText' || property === 'playDictionary' ? String(args[0] || '') : String(args[3] || '');
+            queue.push({ text, invoke: () => value.apply(target, args) });
+            runNext();
             return true;
           };
         }
         return typeof value === 'function' ? value.bind(target) : value;
       }
     });
-    window.__kotoAudioStabilityInstalled = true;
+    window.__kotoAudioQueueInstalled = true;
   }
-
-  // iOS Safari requires speech synthesis to be primed during a real user gesture.
-  let speechUnlockAttempted = false;
-  let speechUnlocked = false;
-  const primeSpeech = () => {
-    if (speechUnlockAttempted || speechUnlocked) return;
-    const synth = window.speechSynthesis;
-    const Utterance = window.SpeechSynthesisUtterance;
-    if (!synth || typeof Utterance !== 'function') return;
-    speechUnlockAttempted = true;
-    try {
-      synth.cancel();
-      synth.getVoices();
-      const unlock = new Utterance('あ');
-      unlock.lang = 'ja-JP';
-      unlock.volume = 0;
-      unlock.rate = 1;
-      unlock.onstart = () => { speechUnlocked = true; };
-      unlock.onerror = () => { speechUnlockAttempted = false; };
-      synth.speak(unlock);
-    } catch (_) {
-      speechUnlockAttempted = false;
-    }
-  };
-  document.addEventListener('pointerdown', primeSpeech, { once: true, capture: true });
-  document.addEventListener('touchstart', primeSpeech, { once: true, passive: true, capture: true });
   const heroImage = document.getElementById('koto-hero-img');
   heroImage?.addEventListener('error', () => { heroImage.style.display = 'none'; });
 
@@ -262,42 +212,161 @@ async function boot() {
     else notify('继续学习入口尚未就绪。');
   });
 
+  await waitFor(() => typeof window.openLesson === 'function' && typeof window.go === 'function', 30000);
+
+  // Reparent legacy learning modules as data-backed content inside the v2 shell.
+  const courses = document.getElementById('courses');
+  const courseMount = document.getElementById('koto-course-mount');
+  if (courses && courseMount) {
+    courseMount.appendChild(courses);
+    courses.classList.remove('hide');
+    courses.querySelectorAll(':scope > .course-level-upcoming').forEach(node => node.remove());
+    courses.querySelector(':scope > .course-stage-overview')?.remove();
+    courses.querySelector(':scope > .section')?.remove();
+    courses.querySelector(':scope > p.sub')?.remove();
+    const n5 = courses.querySelector('.course-level-n5');
+    const n4 = courses.querySelector('.course-level-n4');
+    [n5,n4].forEach(card => { if(card) card.classList.add('koto-v2-course-level'); });
+  }
+
+  const practiceMount = document.getElementById('koto-practice-content');
+  const practicePages = ['listening','shadowing','vocab','exam'];
+  if (practiceMount) {
+    practicePages.forEach(id => {
+      const page = document.getElementById(id);
+      if (!page) return;
+      practiceMount.appendChild(page);
+      page.classList.remove('hide');
+      page.classList.add('is-v2-active');
+    });
+  }
+
+  const readingMount = document.getElementById('koto-reading-mount');
+  const readingDetail = document.getElementById('readingDetail');
+  if (readingMount && readingDetail) {
+    readingMount.appendChild(readingDetail);
+    readingDetail.classList.remove('hide');
+  }
+
+  const modal = document.getElementById('modal');
+  const detailMount = document.getElementById('koto-course-detail-mount');
+  if (modal && detailMount) detailMount.appendChild(modal);
+
+  const originalGo = window.go;
+  window.go = function(page) {
+    if (page === 'home') { v2Api?.showView('home'); return; }
+    if (page === 'courses') { v2Api?.showView('course'); originalGo.call(this,page); return; }
+    if (page === 'shortReading') { v2Api?.showView('learn'); return; }
+    if (page === 'readingDetail') {
+      v2Api?.showView('reading');
+      const detail = document.getElementById('readingDetail');
+      if (detail) detail.classList.add('is-v2-reading-active');
+      return;
+    }
+    if (['listening','shadowing','vocab','exam'].includes(page)) {
+      v2Api?.showView('practice');
+      document.querySelectorAll('#koto-practice-content > .page').forEach(node => node.classList.toggle('is-v2-active',node.id===page));
+      originalGo.call(this,page);
+      document.querySelectorAll('#koto-practice-content > .page').forEach(node => node.classList.toggle('is-v2-active',node.id===page));
+      return;
+    }
+    if (page === 'grammar') {
+      v2Api?.showView('practice');
+      selectPracticeTab('particles');
+      return;
+    }
+    return originalGo.call(this,page);
+  };
+
+  function selectPracticeTab(tab) {
+    const map = {listening:'listening',shadowing:'shadowing',vocab:'vocab',particles:'particles',exam:'exam'};
+    document.querySelectorAll('[data-ptab]').forEach(button => {
+      button.classList.toggle('is-active',button.dataset.ptab===tab);
+      button.setAttribute('aria-selected',String(button.dataset.ptab===tab));
+    });
+    const page = map[tab];
+    const particleWall = document.getElementById('koto-particle-wall-mount')?.parentElement;
+    const practiceContent = document.getElementById('koto-practice-content');
+    if (practiceContent) practiceContent.hidden = tab==='particles';
+    if (particleWall) particleWall.hidden = tab!=='particles';
+    if (tab==='particles') {
+      document.querySelectorAll('#koto-practice-content > .page').forEach(node=>node.classList.remove('is-v2-active'));
+    } else if (page) window.go(page);
+  }
+
   document.querySelectorAll('[data-ptab]').forEach(button => {
-    button.addEventListener('click', async () => {
-      const tab = button.dataset.ptab;
-      document.querySelectorAll('[data-ptab]').forEach(item => item.classList.toggle('is-active', item === button));
-      if (tab === 'particles') {
-        document.body.classList.remove('koto-legacy-active');
-        v2Api?.showView('practice');
-        notify('');
-        return;
-      }
-      const page = ({ listening: 'listening', shadowing: 'shadowing', vocab: 'vocab', exam: 'exam' })[tab];
-      if (page) await showLegacy(page);
+    button.addEventListener('click', () => {
+      v2Api?.showView('practice');
+      selectPracticeTab(button.dataset.ptab);
     });
   });
 
-  await waitFor(() => typeof window.openLesson === 'function' && typeof window.go === 'function', 30000);
+  const readingBack = document.getElementById('koto-reading-back');
+  readingBack?.addEventListener('click',()=>v2Api?.showView('learn'));
+
+  const lessonBackToLearn = () => {
+    document.body.classList.remove('koto-legacy-active');
+    v2Api?.showView('learn');
+  };
+  const originalCloseModal = window.closeModal;
+  window.closeModal = function() {
+    if (typeof originalCloseModal==='function') originalCloseModal();
+    lessonBackToLearn();
+  };
+
+  const installCourseTabs = () => {
+    const content = document.getElementById('modalContent');
+    if (!content || content.dataset.kotoTabsInstalled==='1') return;
+    content.dataset.kotoTabsInstalled='1';
+    const source = content.firstElementChild || content;
+    const originalChildren = Array.from(source.children);
+    const tabBar = document.createElement('div');
+    tabBar.className='koto-course-tabs';
+    tabBar.setAttribute('role','tablist');
+    const labels=[['vocab','本课词汇'],['grammar','本课文法'],['dialogue','场景对话'],['practice','练习']];
+    const panels={};
+    labels.forEach(([key,label],index)=>{
+      const button=document.createElement('button');
+      button.type='button';button.textContent=label;button.dataset.courseTab=key;
+      button.setAttribute('role','tab');button.setAttribute('aria-selected',String(index===0));
+      button.addEventListener('click',()=>{tabBar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',String(b===button)));Object.entries(panels).forEach(([k,p])=>p.hidden=k!==key);});
+      tabBar.append(button);
+      const panel=document.createElement('section');panel.className='koto-course-tab-panel';panel.dataset.coursePanel=key;panel.hidden=index!==0;panels[key]=panel;
+    });
+    originalChildren.forEach(node=>{
+      const t=(node.textContent||'').toLowerCase();
+      const key=/词汇|単語|vocabulary/.test(t)?'vocab':/场景|对话|会話|dialogue/.test(t)?'dialogue':/练习|测试|题|practice/.test(t)?'practice':'grammar';
+      panels[key].append(node);
+    });
+    if (source===content) content.replaceChildren();
+    content.append(tabBar,...Object.values(panels));
+    Object.entries(panels).forEach(([key,panel])=>{
+      if(!panel.children.length){const note=document.createElement('p');note.className='koto-row-sub';note.textContent='本课该部分尚未形成独立内容，当前没有可展示的完整模块。';panel.append(note);}
+    });
+  };
+
   const openLessonOriginal = window.openLesson;
-  if (typeof openLessonOriginal === 'function' && v2Api) {
-    window.openLesson = function (lessonId, ...args) {
-      const result = openLessonOriginal.call(this, lessonId, ...args);
-      const modal = document.getElementById('modalContent');
-      if (modal) {
-        const section = document.createElement('section');
-        section.className = 'koto-lesson-lego-section';
-        const heading = document.createElement('h3');
-        heading.className = 'section';
-        heading.textContent = '例句乐高';
-        const mount = document.createElement('div');
-        mount.className = 'koto-lesson-lego-mount';
-        section.append(heading, mount);
-        modal.append(section);
-        v2Api.mountLessonLegoInto(mount, lessonId);
-      }
-      return result;
-    };
-  }
+  window.openLesson = function(lessonId,...args) {
+    const result = openLessonOriginal.call(this,lessonId,...args);
+    const modalContent = document.getElementById('modalContent');
+    if (modalContent) {
+      modalContent.dataset.kotoTabsInstalled='0';
+      const oldLego = modalContent.querySelector('.koto-lesson-lego-section');
+      if(oldLego)oldLego.remove();
+      const section=document.createElement('section');
+      section.className='koto-lesson-lego-section';
+      const heading=document.createElement('h3');heading.textContent='例句乐高拆解';
+      const mount=document.createElement('div');mount.className='koto-lesson-lego-mount';
+      section.append(heading,mount);
+      v2Api?.mountLessonLegoInto(mount,lessonId);
+      const host=modalContent.firstElementChild||modalContent;
+      host.append(section);
+      installCourseTabs();
+    }
+    const detailModal=document.getElementById('modal');
+    detailModal?.classList.add('koto-v2-course-modal');
+    return result;
+  };
 
   const syncShellSummary = () => {
     const timer = document.getElementById('timer')?.textContent?.trim();
