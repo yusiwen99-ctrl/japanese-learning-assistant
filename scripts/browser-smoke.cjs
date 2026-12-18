@@ -146,7 +146,7 @@ async function visitPracticeSection(page, name) {
       assert(await page.locator('.app').evaluate(node => getComputedStyle(node).display === 'none'), 'Legacy app frame must remain hidden in v2');
       assert(await page.locator('.tabs').evaluate(node => getComputedStyle(node).display === 'none'), 'Legacy five-tab navigation must never appear in v2');
       assert(await page.locator('.koto-bottom-nav [data-koto-nav]').count() === 4, 'V2 must expose exactly four persistent navigation tabs');
-      assert(await page.evaluate(() => getComputedStyle(document.body).backgroundColor) === 'rgb(243, 234, 216)', 'V2 paper background must match #F3EAD8');
+      assert(await page.evaluate(() => getComputedStyle(document.body).backgroundColor) === 'rgb(247, 241, 227)', 'V2 paper background must match #F7F1E3 (texture dialed back 2026-12-18)');
 
       await page.locator('[data-koto-nav="learn"]').click();
       await page.locator('[data-koto-open="course-n5"]').click();
