@@ -386,7 +386,7 @@ async function boot() {
     let currentKey='grammar';
     originalChildren.forEach(node=>{
       const tag=node.tagName;
-      const heading=(tag==='H3'||tag==='H4')?(node.textContent||''):'';
+      const heading=(tag==='H3'||tag==='H4')?(node.textContent||''):(node.querySelector?.('h3,h4')?.textContent||'');
       if(heading){
         if(/词汇|単語|核心词汇/.test(heading))currentKey='vocab';
         else if(/场景对话|情景对话|会話/.test(heading))currentKey='dialogue';
