@@ -553,3 +553,11 @@ body.koto-v2 #koto-v2-shell-host {display:block!important;background:var(--koto-
 .koto-particle-filters button {height:36px;padding:0 14px;border:0;border-radius:999px;background:var(--koto-sage);color:var(--koto-ink);font-size:14px;white-space:nowrap;}
 .koto-particle-filters button[aria-pressed="true"] {background:var(--koto-selected);color:#fff;}
 .koto-particle-tile[hidden] {display:none!important;}
+
+
+/* Solid-color placeholders only: no abstract gradients in the approved visual system. */
+#koto-hero-box {background:#E9B18C!important;}
+.koto-thumb-placeholder {background:#C9D2B8!important;border:1px solid #B7C4A8!important;box-shadow:none!important;}
+.koto-page-title {font:38px/1.2 var(--font-serif);color:var(--koto-ink);margin:4px 0 18px;}
+.koto-shell p:not(.koto-row-sub):not(.koto-section-label):not(.koto-particle-eyebrow) {line-height:1.65;}
+.koto-shell .koto-row-sub {font-size:13px!important;}
