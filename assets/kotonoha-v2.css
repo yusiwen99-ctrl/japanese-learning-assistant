@@ -331,3 +331,80 @@ body.koto-hide-furigana rt {
   color: var(--ink-green);
   font-weight: 600;
 }
+
+/* ===== v2 second-round visual and viewport corrections ===== */
+:root {
+  --bg-rice: #F4F2EC !important;
+  --ink-green: #4D5B4F !important;
+  --font-scale-v2: 1.08;
+}
+body.koto-v2 {
+  background: #F4F2EC !important;
+  color: #4D5B4F !important;
+  font-size: 16px !important;
+  padding-bottom: calc(104px + env(safe-area-inset-bottom)) !important;
+}
+body.koto-v2 #koto-v2-shell-host {
+  background: #F4F2EC;
+  min-height: 100dvh;
+}
+.koto-shell {
+  min-height: 100dvh;
+  padding-bottom: calc(112px + env(safe-area-inset-bottom)) !important;
+}
+.koto-brand { font-size: 16px !important; color: #4D5B4F !important; }
+.koto-row-title { font-size: 17px !important; }
+.koto-row-sub { font-size: 14px !important; }
+.koto-section-label { font-size: 13px !important; }
+.koto-lego-cn { font-size: 15px !important; }
+.koto-view[hidden] { display: none !important; }
+.koto-view { display: block; min-width: 0; }
+.koto-bottom-nav {
+  bottom: calc(env(safe-area-inset-bottom) + 8px) !important;
+}
+.koto-particle-tile {
+  min-height: 104px;
+  border: 0 !important;
+  box-shadow: 0 3px 12px rgba(77,91,79,.07);
+  transition: transform .16s ease, background .16s ease;
+}
+.koto-particle-char {
+  color: #4D5B4F !important;
+  font-size: 30px !important;
+  font-weight: 650;
+}
+.koto-particle-hint { color: #4D5B4F !important; font-size: 12px !important; }
+.koto-particle-tile[data-particle="は"],
+.koto-particle-tile[data-particle="へ"],
+.koto-particle-tile[data-particle="の"] { background:#C98A5B !important; }
+.koto-particle-tile[data-particle="が"],
+.koto-particle-tile[data-particle="に"],
+.koto-particle-tile[data-particle="から"],
+.koto-particle-tile[data-particle="も"] { background:#E8C7B5 !important; }
+.koto-particle-tile[data-particle="を"],
+.koto-particle-tile[data-particle="で"],
+.koto-particle-tile[data-particle="か"] { background:#A9B9A1 !important; }
+.koto-particle-tile[data-particle="と"] { background:#E9E0D0 !important; }
+.koto-particle-tile[data-particle="まで"] { background:#C6D1D8 !important; }
+.koto-particle-tile.is-selected {
+  background:#4D5B4F !important;
+  color:#fff !important;
+  outline:2px solid #4D5B4F;
+  outline-offset:2px;
+}
+.koto-particle-tile.is-selected .koto-particle-char,
+.koto-particle-tile.is-selected .koto-particle-hint { color:#fff !important; }
+#koto-hero-box {
+  background: linear-gradient(135deg,#C98A5B 0%,#D9B49A 48%,#A9B9A1 100%) !important;
+}
+#koto-hero-img[src=""], #koto-hero-img:not([src]) { display:none !important; }
+.koto-thumb-placeholder {
+  width:56px;height:42px;flex:0 0 56px;border-radius:9px;
+  background:linear-gradient(135deg,#D7B49A,#A9B9A1);
+  display:block;
+}
+#koto-review-queue-mount { color:#4D5B4F !important; line-height:1.7; }
+@media (max-width:480px) {
+  .koto-shell { padding-left:16px; padding-right:16px; }
+  .koto-particle-wall { gap:9px; }
+}
