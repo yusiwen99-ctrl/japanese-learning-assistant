@@ -7,7 +7,7 @@ export const KOTONOHA_CONFIG = {
   // 天气取向：'local'（默认取当地）| 'osaka'（固定取大阪）
   weatherMode: 'local',
   // 首页七张主图尚未入库；图片齐了改 true，避免请求不存在的 hero 图。
-  heroImagesReady: false,
+  heroImagesReady: true,
   osakaCoords: { lat: 34.6937, lon: 135.5023 },
 
   // 两份现成 JSON 路径（由 ChatGPT 直接从交付文件入库）

@@ -4,8 +4,8 @@
  *       四栏导航切换 + 振假名开关 + 防懵锦囊 25 课 + 助词墙
  *       原有 timer.js / storage.js / backup.js 通过 adapters 回调接入
  * ========================================================= */
-import { KOTONOHA_CONFIG, loadKotonohaDatasets, resolveHeroWeather } from './kotonoha-v2-config.js?v=20261218-fix-muse-1';
-import { mountGuideN5, mountParticleWall, mountLessonLego } from './kotonoha-v2-renderers.js?v=20261218-v2-5';
+import { KOTONOHA_CONFIG, loadKotonohaDatasets, resolveHeroWeather } from './kotonoha-v2-config.js?v=20261218-visual-1';
+import { mountGuideN5, mountParticleWall, mountLessonLego } from './kotonoha-v2-renderers.js?v=20261218-visual-1';
 
 export async function initKotonohaV2(adapters = {}) {
   const {
@@ -13,7 +13,8 @@ export async function initKotonohaV2(adapters = {}) {
     onShadowText = () => {},
     onToggleTimer = () => {},
     onOpenRoute = () => {},
-    onOpenSearch = () => {}
+    onOpenSearch = () => {},
+    onStopAudio = () => {}
   } = adapters;
 
   document.body.classList.add('koto-v2');
@@ -23,9 +24,10 @@ export async function initKotonohaV2(adapters = {}) {
   const navBtns = document.querySelectorAll('[data-koto-nav]');
 
   function showView(viewName) {
+    onStopAudio();
     document.body.classList.remove('koto-course-embedded');
     views.forEach(v => { v.hidden = v.dataset.kotoView !== viewName; });
-    navBtns.forEach(b => b.classList.toggle('is-active', b.dataset.kotoNav === (['course','reading'].includes(viewName) ? 'learn' : viewName)));
+    navBtns.forEach(b => b.classList.toggle('is-active', b.dataset.kotoNav === (['course','reading','legacy'].includes(viewName) ? (b.dataset.kotoNav==='learn'&&viewName!=='legacy'?'learn':b.dataset.kotoNav) : viewName)));
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
@@ -47,11 +49,13 @@ export async function initKotonohaV2(adapters = {}) {
   const greetEl = document.getElementById('koto-hero-greeting');
   const weatherEl = document.getElementById('koto-hero-weather');
   const heroImg = document.getElementById('koto-hero-img');
-  if (greetEl) greetEl.textContent = KOTONOHA_CONFIG.heroByHour(new Date().getHours()).greeting;
+  const heroNow = KOTONOHA_CONFIG.heroByHour(new Date().getHours());
+  if (greetEl) greetEl.textContent = heroNow.greeting + '。';
+  if (heroImg && KOTONOHA_CONFIG.heroImagesReady) { heroImg.src = `./images/hero/${heroNow.key}.svg`; heroImg.style.display='block'; }
   resolveHeroWeather(new Date()).then(heroState => {
-    if (greetEl) greetEl.textContent = heroState.greeting;
+    if (greetEl) greetEl.textContent = heroState.greeting + '。';
     if (weatherEl) weatherEl.textContent = heroState.weatherLine;
-    if (heroImg && heroState.key && KOTONOHA_CONFIG.heroImagesReady) heroImg.src = `./images/hero/${heroState.key}.webp`;
+    if (heroImg && heroState.key && KOTONOHA_CONFIG.heroImagesReady) { heroImg.src = `./images/hero/${heroState.key}.svg`; heroImg.style.display='block'; }
   }).catch(() => {});
 
   // 4. 加载两份现成 JSON（176 条例句 + 防懵锦囊 N5 25 课）

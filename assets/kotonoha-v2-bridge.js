@@ -1,4 +1,4 @@
-import { initKotonohaV2 } from './kotonoha-v2-init.js?v=20261218-v2-5';
+import { initKotonohaV2 } from './kotonoha-v2-init.js?v=20261218-visual-1';
 
 const waitFor = (test, timeout = 25000) => new Promise(resolve => {
   const started = Date.now();
@@ -13,7 +13,13 @@ const waitFor = (test, timeout = 25000) => new Promise(resolve => {
   }, 100);
 });
 
+const stopAllAudio = () => {
+  try { window.KotonohaAudio?.stop(); } catch (_) {}
+  try { window.speechSynthesis?.cancel(); } catch (_) {}
+};
 const notify = message => {
+  if (message) console.info('[kotonoha]', message);
+  return;
   const legacyMode = document.body.classList.contains('koto-legacy-active');
   let el = legacyMode ? document.getElementById('koto-legacy-bridge-notice') : document.getElementById('koto-v2-bridge-notice');
   if (legacyMode && !el) {
@@ -84,7 +90,33 @@ const openWorkbench = async (selector, label) => {
   else notify(`${label}模块尚未挂载到旧页面；未创建替代页面，请检查旧模块加载。`);
 };
 
+const EMBED_HERO = { kana:'./images/covers/kana-classroom.svg', industry:'./images/covers/cover-food.svg', 'dw-workbench':'./images/tools/tool-demonstrative.svg', 'vw-workbench':'./images/tools/tool-verb.svg' };
+const openEmbeddedPage = async (pageId, target) => {
+  stopAllAudio(); unlockDocumentScroll(); notify('');
+  await waitBridgeReady();
+  // workbench pages mount asynchronously after boot
+  await waitFor(() => document.getElementById(pageId), 8000);
+  const mount = document.getElementById('koto-legacy-mount');
+  const page = document.getElementById(pageId);
+  if (!mount || !page) { console.warn('embedded page missing', pageId); return; }
+  if (page.parentElement !== mount) mount.appendChild(page);
+  mount.querySelectorAll(':scope > .page').forEach(n => n.classList.toggle('hide', n !== page));
+  page.classList.remove('hide');
+  if (!page.querySelector(':scope > .koto-legacy-hero') && EMBED_HERO[pageId]) {
+    const img = document.createElement('img');
+    img.className = 'koto-legacy-hero'; img.src = EMBED_HERO[pageId]; img.alt = ''; img.loading = 'lazy';
+    page.prepend(img);
+  }
+  const back = document.getElementById('koto-legacy-back');
+  if (back) back.dataset.returnView = ['kana','theme-food'].includes(target) ? 'learn' : (target.startsWith('me-') ? 'me' : 'home');
+  v2Api?.showView('legacy');
+  // trigger legacy renderers (kana/industry/progress/review/backup)
+  try { if (typeof window.go === 'function' && !['dw-workbench','vw-workbench'].includes(pageId)) window.__kotoOriginalGo?.(pageId); } catch (_) {}
+  page.classList.remove('hide');
+  window.scrollTo({ top: 0, behavior: 'instant' });
+};
 const openLegacyRoute = async target => {
+  stopAllAudio();
   if (target === 'course-n5' || target === 'course-n4') {
     if (!v2Api) return;
     await waitBridgeReady();
@@ -121,11 +153,8 @@ const openLegacyRoute = async target => {
     v2Api?.showView('reading');
     return;
   }
-  if (target === 'kana' || target === 'theme-food' || target === 'me-records' || target === 'me-mistakes' || target === 'me-food' || target === 'me-datacenter' || target === 'tool-demonstrative' || target === 'tool-verb' || target === 'me-bookmark') {
-    notify('该模块仍依赖旧版独立页面，尚未完成新版内页迁移；本次不会跳入旧五栏页面。');
-    return;
-  }
-  notify(`尚未接通新版内页：${target}。为避免打开旧版整页，本次保持在新版外壳。`);
+  const embedMap = { kana:'kana', 'theme-food':'industry', 'me-records':'progress', 'me-mistakes':'review', 'me-food':'progress', 'me-datacenter':'backup', 'tool-demonstrative':'dw-workbench', 'tool-verb':'vw-workbench', 'me-bookmark':'progress' };
+  if (embedMap[target]) { await openEmbeddedPage(embedMap[target], target); return; }
 };
 
 const playText = text => {
@@ -274,7 +303,8 @@ async function boot() {
       onShadowText: shadowText,
       onToggleTimer: toggleTimer,
       onOpenRoute: openLegacyRoute,
-      onOpenSearch: openSearch
+      onOpenSearch: openSearch,
+      onStopAudio: stopAllAudio
     })
   ]);
 
@@ -309,7 +339,9 @@ async function boot() {
     resetCourseDetail();
     v2Api?.showView('learn');
   });
-  document.querySelectorAll('[data-koto-nav]').forEach(button => button.addEventListener('click', resetCourseDetail));
+  document.querySelectorAll('[data-koto-nav]').forEach(button => button.addEventListener('click', () => { stopAllAudio(); resetCourseDetail(); }));
+  document.getElementById('koto-legacy-back')?.addEventListener('click', e => { stopAllAudio(); v2Api?.showView(e.currentTarget.dataset.returnView || 'home'); });
+  document.getElementById('koto-particle-filter-toggle')?.addEventListener('click', () => { const f=document.querySelector('.koto-particle-filters'); if(f) f.hidden=!f.hidden; });
 
   const continueEntry = document.getElementById('koto-continue-entry');
   continueEntry?.addEventListener('click', async () => {
@@ -350,6 +382,11 @@ async function boot() {
     });
   }
 
+  const flashIll = document.getElementById('flashcardIllustration');
+  if (flashIll && !flashIll.querySelector('img.koto-vocab-scene')) {
+    const vimg=document.createElement('img');vimg.className='koto-vocab-scene';vimg.src='./images/covers/vocab-yaoya.svg';vimg.alt='';vimg.loading='lazy';
+    flashIll.prepend(vimg);
+  }
   const readingMount = document.getElementById('koto-reading-mount');
   const readingDetail = document.getElementById('readingDetail');
   if (readingMount && readingDetail) {
@@ -378,6 +415,7 @@ async function boot() {
   };
 
   const originalGo = window.go;
+  window.__kotoOriginalGo = originalGo;
   window.go = function(page) {
     if (page === 'home') { v2Api?.showView('home'); return; }
     if (page === 'courses') { v2Api?.showView('course'); originalGo.call(this,page); document.getElementById('n5-review-shortcut')?.remove(); decorateCourseRows(); return; }
@@ -406,6 +444,7 @@ async function boot() {
   };
 
   function selectPracticeTab(tab) {
+    stopAllAudio();
     unlockDocumentScroll();
     notify('');
     const map = {listening:'listening',shadowing:'shadowing',vocab:'vocab',particles:'particles',exam:'exam'};
@@ -457,7 +496,7 @@ async function boot() {
     const eyebrow=document.createElement('p');eyebrow.className='reading-article-eyebrow';eyebrow.textContent='自由・文化美食 · '+(article.number||article.id);
     const title=document.createElement('h2');title.className='reading-article-title';title.textContent=article.title||'短文読解';
     const intro=document.createElement('p');intro.className='reading-article-intro';intro.textContent=article.scene||'场景阅读';
-    const banner=document.createElement('div');banner.className='reading-scene-banner';banner.style.cssText='height:180px;border-radius:20px;background:#E9B18C;display:flex;align-items:center;justify-content:center;padding:18px;color:#2F4A3E;font-size:16px;text-align:center;';banner.textContent=article.scene||article.title||'场景图位';
+    const banner=document.createElement('div');banner.className='reading-scene-banner';banner.style.cssText='height:180px;border-radius:20px;background:#E9B18C;display:flex;align-items:center;justify-content:center;padding:18px;color:#2F4A3E;font-size:16px;text-align:center;';const bimg=document.createElement('img');bimg.src=articleId==='free-tokyo-02'?'./images/covers/cover-tokyo.svg':'./images/covers/cover-osaka.svg';bimg.alt='';banner.replaceChildren(bimg);
     const list=document.createElement('div');list.id='readingSentenceList';list.className='reading-sentence-list';
     const sentences=Array.isArray(article.sentences)?article.sentences:[];
     const full=document.createElement('button');full.type='button';full.className='reading-play-button';full.textContent='全文连播';
@@ -491,6 +530,8 @@ async function boot() {
     }
     if (!rendered) rendered=renderReadingFallback(articleId);
     document.getElementById('readingDetail')?.classList.remove('hide');
+    const banner=document.querySelector('#readingArticle .reading-scene-banner');
+    if(banner&&!banner.querySelector('img.koto-reading-hero')){const im=document.createElement('img');im.className='koto-reading-hero';im.src=articleId==='free-tokyo-02'?'./images/covers/cover-tokyo.svg':'./images/covers/cover-osaka.svg';im.alt='';banner.append(im);}
     v2Api?.showView('reading');
     if (!rendered) notify('该短文数据暂时不完整，无法显示句子内容。');
   };
