@@ -14,10 +14,29 @@ const waitFor = (test, timeout = 25000) => new Promise(resolve => {
   }, 100);
 });
 
+// Release every microphone owner (trio 跟读 / 词汇录音 / 旧跟读 / 情景对话):
+// abort SpeechRecognition and stop getUserMedia tracks, otherwise the iOS
+// orange mic indicator stays lit in the Dynamic Island after leaving the
+// page (Quinn真机: 点了跟读去其他板块，黄色麦克风灯还亮着).
+// Each owner no-ops when idle, so this is safe on every navigation.
+const releaseMicrophone = () => {
+  try { window.__kotoStopTrioMic?.(); } catch (_) {}
+  try { window.KotonohaReleaseMic?.(); } catch (_) {}
+  try { window.KotonohaBatch3?.stop?.(); } catch (_) {}
+};
 const stopAllAudio = () => {
+  // Kill the reading queue poll/gap timers too: otherwise they survive
+  // navigation and the next word's 'ended' event makes the reading
+  // resume by itself (Quinn真机: 切出短文后点单词又接着播短文).
+  releaseMicrophone();
+  try { window.stopReadingQueue?.(false); } catch (_) {}
+  try { window.KotonohaSfx?.stopPraise?.(); } catch (_) {}
   try { window.KotonohaAudio?.stop(); } catch (_) {}
   try { window.speechSynthesis?.cancel(); } catch (_) {}
 };
+// 切页/切标签/切步都走 stopAllAudio；切后台/关页也要灭麦克风灯。
+document.addEventListener('visibilitychange', () => { if (document.hidden) releaseMicrophone(); });
+window.addEventListener('pagehide', releaseMicrophone);
 const notify = message => {
   if (message) console.info('[kotonoha]', message);
   return;
@@ -418,7 +437,7 @@ const enhanceDemonstrative = () => {
       quiz.querySelectorAll('[data-quiz]').forEach(x=>{x.classList.toggle('is-right',x.dataset.quiz===z.answer);x.classList.remove('is-wrong');});
       b.classList.toggle('is-wrong',!ok);
       quiz.querySelector('.koto-dem-quiz-fb').textContent=ok?z.fbOk:z.fbNo;
-      if(ok)pick(z.answer);
+      if(ok){pick(z.answer);window.KotonohaSfx?.playPraise?.();}else window.KotonohaSfx?.playAnswer?.(false);
     }));
   };
   const words={ 'これ':['これはりんごです。','这是苹果。'], 'それ':['それはりんごです。','那是苹果（你那边的）。'], 'あれ':['あれはりんごです。','那是苹果（远处的）。'],
@@ -659,11 +678,27 @@ async function boot() {
     };
     const playLatest = (invoke) => {
       cancelSequence();
+      try { window.KotonohaSfx?.stopPraise?.(); } catch (_) {}
+      const token = generation;
       // Do NOT pre-stop here: engine.play* already stops once internally.
       // A second reset (removeAttribute('src') + load()) in the same tick
       // makes Safari abort the following play() promise intermittently,
       // which then fell back to delayed TTS outside the user gesture.
-      try { return invoke(); } catch (_) { return false; }
+      let result;
+      try { result = invoke(); } catch (_) { return false; }
+      // Word sometimes silent: slow MP3 hits engine 2.5s timeout, TTS
+      // fallback then fires outside the tap gesture and iOS drops it,
+      // leaving fallback-loading/error stuck. Retry once (MP3 likely
+      // cached by then) if nothing ever started playing.
+      window.setTimeout(() => {
+        if (token !== generation) return;
+        let status = '';
+        try { status = engine.getDiagnostics?.().lastPlaybackEvent || ''; } catch (_) {}
+        if (['fallback-loading','error','missing'].includes(status)) {
+          try { invoke(); } catch (_) {}
+        }
+      }, 3400);
+      return result;
     };
     const playSequence = (texts) => {
       const items = (Array.isArray(texts) ? texts : []).map(text => String(text || '')).filter(Boolean);
@@ -920,6 +955,12 @@ async function boot() {
   const trioPanel = document.getElementById('koto-trio-panel');
   const trioState = { data:null, index:0, step:1, answered:false, entry:'trio', recognition:null, timer:null };
   const trioClearTimer = () => { if (trioState.timer) { clearTimeout(trioState.timer); trioState.timer=null; } };
+  // 切页/切标签/切步/切后台时由 releaseMicrophone 调用，灭麦克风灯。
+  window.__kotoStopTrioMic = () => {
+    const rec = trioState.recognition;
+    trioState.recognition = null;
+    if (rec) { try { rec.abort(); } catch (_) { try { rec.stop(); } catch (__) {} } }
+  };
   const trioSceneMap = [['学生','kyoshitsu'],['学校','kyoshitsu'],['教室','kyoshitsu'],['先生','sensei'],['駅','eki'],['電車','densha-naka'],['バス','basu'],['飛行機','hikouki'],['船','fune'],['自転車','jitensha'],['図書館','toshokan'],['病院','byoin'],['銀行','ginko'],['ホテル','hotel'],['スーパー','supermarket'],['魚','sakana-ichiba'],['野菜','yaoya'],['パン','pan-ya'],['肉','niku-ya'],['果物','kudamono'],['ご飯','gohan'],['食べ','gohan'],['コーヒー','cafe'],['公園','koen'],['山','yama'],['海','umi'],['川','kawa'],['森','mori'],['桜','sakura'],['雪','yuki'],['雨','ame'],['家族','kazoku'],['仕事','shigoto'],['郵便','post'],['時計','tokei-tou'],['台所','kitchen'],['料理','kitchen'],['掃除','souji'],['傘','kasa-genkan'],['鍵','door-key'],['頑張','ganbaru'],['走','running'],['車','taxi'],['町','toshi'],['家','genkan'],['部屋','genkan']];
   const trioScene = item => {
     const hit = trioSceneMap.find(([k]) => item.jp.includes(k));
@@ -975,7 +1016,7 @@ async function boot() {
 
     const playBtn = label => {
       const b = trioEl('button','koto-trio-play',label); b.type='button';
-      b.addEventListener('click',()=>{ try{window.KotonohaAudio?.playText(item.jp);}catch(_){} });
+      b.addEventListener('click',()=>{ releaseMicrophone(); try{window.KotonohaAudio?.playText(item.jp);}catch(_){} });
       return b;
     };
     let continueBtn = null;
@@ -1005,6 +1046,7 @@ async function boot() {
         body.querySelectorAll('.koto-trio-option').forEach(o=>{ o.disabled=true; if(o.dataset.correct==='1')o.classList.add('is-right'); });
         if (!correct) b.classList.add('is-wrong');
         feedback.textContent = correct ? '答对了。' : '不对，正确答案已标出。';
+        if (correct) window.KotonohaSfx?.playPraise?.(); else window.KotonohaSfx?.playAnswer?.(false);
         onDone();
       });
       b.dataset.correct = correct ? '1' : '0';
@@ -1045,7 +1087,7 @@ async function boot() {
           if (ok) toQuiz(true);
         };
         rec.onerror = e => { heard.textContent = e.error==='not-allowed' ? '麦克风权限未开启，读完点下面大按钮继续。' : '没听清，再试一次，也可以点下面继续。'; };
-        rec.onend = () => { recBtn.disabled=false; recBtn.textContent='● 再录一次'; };
+        rec.onend = () => { if (trioState.recognition === rec) trioState.recognition = null; recBtn.disabled=false; recBtn.textContent='● 再录一次'; };
         try { rec.start(); } catch(_) { recBtn.disabled=false; recBtn.textContent='● 开始录音跟读'; heard.textContent='录音没启动，再点一次。'; }
       });
       body.append(recBtn, heard);

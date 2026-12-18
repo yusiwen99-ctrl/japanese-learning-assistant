@@ -1556,6 +1556,15 @@ function forceStopShadowRecording(){
  shadowStream=null;if(recorder&&shadowRecorder===recorder)shadowRecorder=null;
  shadowInteractionState='idle';clearShadowInteractionWatchdog();syncShadowInteractionButtons();
 }
+// 切页/切标签时由 v2 bridge 调用：停识别+停录音+释放麦克风轨道，灭 iOS 麦克风灯。
+// 空闲时无操作；getUserMedia 还在申请中也要失效令牌，流回来立刻停轨道。
+if(typeof window!=='undefined')window.KotonohaReleaseMic=function(){
+ if(flashcardRecognition||flashcardRecognitionListening)cancelFlashcardSpeechCheck(true);
+ if(shadowRecognition||shadowStream||shadowInteractionState==='recording'||shadowInteractionState==='recording-starting'||(shadowRecorder&&shadowRecorder.state!=='inactive')){
+  shadowSessionToken++;shadowInteractionToken++;
+  forceStopShadowRecording();
+ }
+};
 function resetShadowStandardPlayback(stopEngine){
  clearPitchAccentTimer();const button=shadowStandardButton;shadowStandardButton=null;shadowStandardPlaybackToken++;clearShadowInteractionWatchdog();
  if(shadowInteractionState==='playing'||shadowInteractionState==='playing-starting')shadowInteractionState='idle';

@@ -226,7 +226,7 @@ function renderArticle(article){
 }
 function syncSpeed(){document.querySelectorAll('.reading-speed-button').forEach(b=>b.classList.toggle('active',Number(b.dataset.rate)===(slowRate?0.8:1)));}
 function openArticle(id){const article=currentArticles().find(item=>item.id===id);if(!article)return;renderArticle(article);global.go('readingDetail');}
-global.openReadingArticle=openArticle;
+global.openReadingArticle=openArticle;global.stopReadingQueue=stopReadingQueue;
 global.openReadingSource=function(key){if(!CHAPTERS.some(ch=>ch.key===key))return;activeSource=key;activeArticle=null;global.go('shortReading');renderList();};
 loadPreferences();renderList();
 })(window);

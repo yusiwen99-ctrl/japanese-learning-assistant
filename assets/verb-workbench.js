@@ -41,23 +41,7 @@ function forms(v){
  return {stem:s,masu:s+row[0]+'ます',nai:s+(last==='う'?'わ':row[1])+'ない',te,ta,note};
 }
 function say(t,b,immediate){if(immediate&&window.KotonohaAudio)return window.KotonohaAudio.playText(String(t),null,b);if(typeof window.speak==='function')return window.speak(t,b);else if(window.KotonohaAudio)return window.KotonohaAudio.playText(t,null,b);return false;}
-function playPositiveCue(){
- try{
-  const AudioCtx=window.AudioContext||window.webkitAudioContext;
-  if(!AudioCtx)return;
-  const ctx=new AudioCtx();ctx.resume().catch(()=>{});const now=ctx.currentTime,gain=ctx.createGain();
-  gain.gain.setValueAtTime(0.0001,now);
-  gain.gain.exponentialRampToValueAtTime(0.11,now+0.025);
-  gain.gain.exponentialRampToValueAtTime(0.0001,now+0.42);
-  gain.connect(ctx.destination);
-  [659.25,880].forEach((hz,i)=>{
-   const osc=ctx.createOscillator(),at=now+i*0.105;
-   osc.type='sine';osc.frequency.setValueAtTime(hz,at);
-   osc.connect(gain);osc.start(at);osc.stop(at+0.19);
-  });
-  setTimeout(()=>ctx.close().catch(()=>{}),650);
- }catch(_){}
-}
+function playPositiveCue(){if(window.KotonohaSfx)return window.KotonohaSfx.playAnswer(true);}
 let diagnosisAnswers={},diagnosisResults={};
 function resetDiagnosis(){diagnosisStep=0;diagnosisAnswers={};diagnosisResults={};}
 function stepButton(key,label,step,enabled){
@@ -108,7 +92,7 @@ function answer(key){
   if(ok)diagnosisStep=4;
   msg=traps.includes(v.word)?(ok?'音段判断正确！但「'+v.word+'」是伪二类例外，最终仍属于一类。':'看清红色假名对应的音段，再选一次。记住它是伪二类例外。'):ok?(key==='ie'?'漂亮！这是 i/e 段，常规情况归二类。':'正确！这是 a/u/o 段，归一类。'):'看清「る」前面的假名，再选一次。';
  }
- if(ok)playPositiveCue();
+ if(ok){if(diagnosisStep>=3&&window.KotonohaSfx)window.KotonohaSfx.playPraise();else playPositiveCue();}else if(window.KotonohaSfx)window.KotonohaSfx.playAnswer(false);
  if(diagnosisStep===4)msg+=' 三步诊断完成！';
  renderVerb();
  showFeedback((ok?'✓ ':'再想想：')+msg,ok);
@@ -142,7 +126,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('[data-back]')){back();return;}
  x=e.target.closest('[data-pick]');if(x){current=Number(x.dataset.pick);resetDiagnosis();renderVerb();return;}
  x=e.target.closest('[data-answer]');if(x){answer(x.dataset.answer);return;}
- x=e.target.closest('[data-form]');if(x){form=x.dataset.form;renderVerb();return;}
+ x=e.target.closest('[data-form]');if(x){form=x.dataset.form;if(window.KotonohaSfx)window.KotonohaSfx.playTap();renderVerb();return;}
  x=e.target.closest('[data-say]');if(x){say(x.dataset.say,x);return;}
  if(e.target.closest('#vw-random')){let pool=verbs.map((v,i)=>i).filter(i=>filter==='全部'||(filterKind(filter)==='特殊'?(kind(verbs[i])==='カ変'||kind(verbs[i])==='サ変'):kind(verbs[i])===filterKind(filter)));current=pool[Math.floor(Math.random()*pool.length)];resetDiagnosis();renderVerb();return;}
  x=e.target.closest('.vw-tip-heading');if(x){const card=x.closest('.vw-tip'),opened=!card.classList.contains('is-open');card.classList.toggle('is-open',opened);card.querySelector('.vw-tip-body').style.display=opened?'block':'none';x.setAttribute('aria-expanded',String(opened));return;}
