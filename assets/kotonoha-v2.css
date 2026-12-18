@@ -1410,3 +1410,28 @@ body.koto-v2 #dw-workbench.dw-workbench-page:not(.hide).koto-dem-page{background
 .koto-tool-fig{border-radius:12px;overflow:hidden}
 .koto-tool-fig::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;background:linear-gradient(transparent,rgba(35,28,12,.38));pointer-events:none}
 .koto-tool-fig figcaption{z-index:1}
+
+/* dem quiz notes: place/build tabs + legacy quizzes */
+#dw-workbench .dw-options button small{display:block;font-size:10.5px;letter-spacing:.14em;color:#8A7B5C;margin-top:1px;font-family:var(--font-jp);font-weight:400}
+#dw-workbench .dw-options button.is-correct small{color:#4C6448}
+#dw-workbench .dw-options button.is-wrong small{color:#A05A34}
+#dw-workbench .koto-dem-scene[hidden],#dw-workbench .koto-dem-bar[hidden]{display:none!important}
+
+
+/* dem legacy quiz readability: Chinese scene line + unified feedback type */
+#dw-workbench .dw-section>h3{margin-bottom:8px}
+#dw-workbench .dw-question{padding:16px 2px 18px}
+#dw-workbench .dw-question h3{font-family:var(--font-cn);font-size:12px;font-weight:600;letter-spacing:.12em;color:#8A7B5C;margin:0 0 8px}
+#dw-workbench .dw-question p.dw-prompt{font-family:var(--font-serif);font-size:17px!important;font-weight:400;line-height:1.7;color:#24402F;margin:0}
+#dw-workbench .dw-question p.dw-prompt-zh{font-family:var(--font-cn);font-size:13px!important;font-weight:400;line-height:1.7;color:#6B7A6E;margin:5px 0 13px}
+#dw-workbench .dw-options{gap:9px}
+#dw-workbench .dw-options button{font-weight:400;line-height:1.35;padding:8px 6px}
+#dw-workbench .dw-question p.dw-feedback{font-family:var(--font-cn);font-size:13.5px!important;font-weight:400;line-height:1.75;color:#5F6F63;margin:11px 0 0;min-height:0}
+#dw-workbench .dw-question p.dw-feedback.is-correct{color:#3F6248}
+#dw-workbench .dw-question p.dw-feedback.is-wrong{color:#9A5636}
+#dw-workbench .dw-question p.dw-feedback.is-pending{color:#8A7B5C}
+#dw-workbench .koto-dem-quiz-fb{font-family:var(--font-cn);font-weight:400;line-height:1.7}
+
+/* verb workbench filter: warm rice-paper texture instead of pure white */
+#vw-workbench #vw-filter{appearance:none;-webkit-appearance:none;background-color:rgba(248,241,226,.88)!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%2324402F' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E"),var(--koto-texture-layers)!important;background-repeat:no-repeat,no-repeat;background-position:right 14px center,center;background-size:12px 8px,cover;border:1px solid var(--koto-line-soft)!important;border-radius:12px;color:#24402F!important;font-family:var(--font-cn);font-weight:500;padding:0 38px 0 14px;box-shadow:none!important}
+#vw-workbench #vw-filter:focus{outline:2px solid rgba(51,82,63,.35);outline-offset:1px}

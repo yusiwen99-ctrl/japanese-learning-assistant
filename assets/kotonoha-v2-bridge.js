@@ -316,10 +316,25 @@ const enhanceDemonstrative = () => {
   const build=document.createElement('div'); build.className='koto-dem-build'; build.id='koto-dem-build';
   bar.after(build);
   const quiz=document.createElement('div'); quiz.className='koto-dem-quiz';
-  quiz.innerHTML='<p class="koto-dem-quiz-q">小测验 · 远处的店，用哪个？</p><div class="koto-dem-quiz-opts">'
-    +'<button type="button" data-quiz="これ">これ<small>近</small></button><button type="button" data-quiz="それ">それ<small>对方</small></button><button type="button" data-quiz="あれ">あれ<small>远处</small></button></div>'
-    +'<p class="koto-dem-quiz-fb" aria-live="polite"></p>';
   build.after(quiz);
+  const QUIZZES={
+    obj:{q:'小测验 · 远处的店，用哪个？',opts:[['これ','近'],['それ','对方'],['あれ','远处']],answer:'あれ',fbOk:'对了，远处用「あれ」。',fbNo:'再想想：离说话人和听话人都远，用「あれ」。'},
+    place:{q:'小测验 · 远处的地方，用哪个？',opts:[['ここ','近'],['そこ','对方'],['あそこ','远处']],answer:'あそこ',fbOk:'对了，远处的地方用「あそこ」。',fbNo:'再想想：离说话人和听话人都远的地方，用「あそこ」。'},
+    build:{q:'小测验 · 拼「那是苹果（远处的）」，先选哪个？',opts:[['これ','这个·近'],['それ','那个·对方'],['あれ','那个·远处']],answer:'あれ',fbOk:'对了，先放「あれ」，再接は・りんご・です。',fbNo:'再想想：远处的那一个，先放「あれ」。'}
+  };
+  const renderQuiz=mode=>{
+    const z=QUIZZES[mode]||QUIZZES.obj;
+    quiz.innerHTML='<p class="koto-dem-quiz-q">'+z.q+'</p><div class="koto-dem-quiz-opts">'
+      +z.opts.map(([w,note])=>'<button type="button" data-quiz="'+w+'">'+w+'<small>'+note+'</small></button>').join('')
+      +'</div><p class="koto-dem-quiz-fb" aria-live="polite"></p>';
+    quiz.querySelectorAll('[data-quiz]').forEach(b=>b.addEventListener('click',()=>{
+      const ok=b.dataset.quiz===z.answer;
+      quiz.querySelectorAll('[data-quiz]').forEach(x=>{x.classList.toggle('is-right',x.dataset.quiz===z.answer);x.classList.remove('is-wrong');});
+      b.classList.toggle('is-wrong',!ok);
+      quiz.querySelector('.koto-dem-quiz-fb').textContent=ok?z.fbOk:z.fbNo;
+      if(ok)pick(z.answer);
+    }));
+  };
   const words={ 'これ':['これはりんごです。','这是苹果。'], 'それ':['それはりんごです。','那是苹果（你那边的）。'], 'あれ':['あれはりんごです。','那是苹果（远处的）。'],
     'ここ':['ここは商店街です。','这里是商店街。'], 'そこ':['そこは商店街です。','那里是商店街（你那边的）。'], 'あそこ':['あそこは商店街です。','那里是商店街（远处的）。'] };
   const renderBuild=word=>{
@@ -344,18 +359,14 @@ const enhanceDemonstrative = () => {
     if(sel){const opt=[...sel.options].find(o=>o.textContent.startsWith(word));if(opt){sel.value=opt.value;sel.dispatchEvent(new Event('change',{bubbles:true}));}}
   };
   page.querySelectorAll('[data-dem-word]').forEach(el=>el.addEventListener('click',()=>pick(el.dataset.demWord)));
-  quiz.querySelectorAll('[data-quiz]').forEach(b=>b.addEventListener('click',()=>{
-    const ok=b.dataset.quiz==='あれ';
-    quiz.querySelectorAll('[data-quiz]').forEach(x=>x.classList.toggle('is-right',x.dataset.quiz==='あれ'));
-    b.classList.toggle('is-wrong',!ok);
-    quiz.querySelector('.koto-dem-quiz-fb').textContent=ok?'对了，远处用「あれ」。':'再想想：离说话人和听话人都远，用「あれ」。';
-    if(ok)pick('あれ');
-  }));
+  renderQuiz('obj');
   const placeWords=['ここ','そこ','あそこ'];
   tabs.querySelectorAll('[data-dem-tab]').forEach(t=>t.addEventListener('click',()=>{
     tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('is-active',x===t));
     const mode=t.dataset.demTab;
+    page.querySelector('[data-dw-module="'+(mode==='place'?1:0)+'"]')?.click();
     scene.hidden=mode==='build'; bar.hidden=mode==='build';
+    renderQuiz(mode);
     if(mode==='place'){
       const placeCards=[['ここ・近く（話し手）','这里（我这里）'],['そこ・相手の近く','那里（你那里）'],['あそこ・遠く','那里（远处）']];
       scene.querySelectorAll('.koto-dem-pin').forEach((pin,i)=>{pin.dataset.demWord=placeWords[i];pin.querySelector('b').textContent=placeWords[i];pin.querySelector('.koto-dem-pin-card strong').textContent=placeCards[i][0];pin.querySelector('.koto-dem-pin-card small').textContent=placeCards[i][1];});
@@ -368,6 +379,7 @@ const enhanceDemonstrative = () => {
       bar.querySelectorAll('button').forEach((b,i)=>{b.dataset.demWord=ow[i];b.querySelector('b').textContent=ow[i];});
       renderBuild('これ');
     }else{
+      renderBuild('これ');
       build.scrollIntoView({behavior:'smooth',block:'center'});
     }
     stopAllAudio();
@@ -375,6 +387,17 @@ const enhanceDemonstrative = () => {
   // hide legacy selector/three-step UI (kept in DOM for data wiring)
   page.querySelectorAll('.dw-section>h3').forEach(h=>{h.textContent=h.textContent.replace(/^[\u26A0\uFE0F\u270D\uFE0F\s]+/,'');});
   page.querySelectorAll('.dw-panel,.dw-result,.dw-steps,.dw-judge,.dw-answer').forEach(n=>{n.hidden=true;n.classList.add('koto-dem-legacy-hidden');});
+  const NOTE_MAP={'これ':'近','それ':'对方','あれ':'远处','この':'这个~','その':'那个~','あの':'那个~（远）','どれ':'哪个','どの':'哪个~','ここ':'近','そこ':'对方','あそこ':'远处','こちら':'这边（礼貌）','そちら':'那边（礼貌）','あちら':'那边（远·礼貌）','どこ':'哪里','どちら':'哪边（礼貌）','どこですか':'哪里','どちらですか':'哪边（礼貌）','どれですか':'哪个','どのですか':'哪个~'};
+  const annotateLegacyQuiz=()=>{
+    page.querySelectorAll('#dw-quizzes .dw-options button').forEach(b=>{
+      if(b.querySelector('small'))return;
+      const word=b.textContent.trim(); const note=NOTE_MAP[word];
+      if(note){const sm=document.createElement('small');sm.textContent=note;b.append(sm);}
+    });
+  };
+  annotateLegacyQuiz();
+  const dwQuizzes=page.querySelector('#dw-quizzes');
+  if(dwQuizzes)new MutationObserver(annotateLegacyQuiz).observe(dwQuizzes,{childList:true,subtree:true});
 };
 
 
