@@ -1117,7 +1117,7 @@ async function boot() {
   // 同一句: 先听(原文隐藏听音选义) -> 跟读(原文录音核对) -> 小测(挖空选词)
   // 数据: 现有课程例句 data/例句乐高标注.json (176条), 不编造; 整卷考试保留旧页入口。
   const trioPanel = document.getElementById('koto-trio-panel');
-  const trioState = { data:null, index:0, step:1, answered:false, entry:'trio', recognition:null, timer:null };
+  const trioState = { data:null, index:0, step:1, answered:false, entry:'trio', recognition:null, timer:null, praised:false };
   const trioClearTimer = () => { if (trioState.timer) { clearTimeout(trioState.timer); trioState.timer=null; } };
   // 切页/切标签/切步/切后台时由 releaseMicrophone 调用，灭麦克风灯。
   window.__kotoStopTrioMic = () => {
@@ -1146,6 +1146,7 @@ async function boot() {
     const data = trioState.data;
     const item = data[trioState.index % data.length];
     const step = trioState.step;
+    trioState.praised = false;
     trioClearTimer();
     // Preload this sentence's MP3 as a blob (then the next one) so the
     // tap plays instantly instead of timing out into silent TTS.
@@ -1245,7 +1246,7 @@ async function boot() {
       body.append(playBtn('▶ 听标准朗读'));
       const recBtn = trioEl('button','koto-trio-rec','● 开始录音跟读'); recBtn.type='button';
       const heard = trioEl('p','koto-trio-heard');
-      const toQuiz = auto => armContinue('继续 · 小测',()=>{ trioState.step=3; trioState.answered=false; trioRender(); }, auto ? 1300 : 0);
+      const toQuiz = auto => armContinue('继续 · 小测',()=>{ trioState.step=3; trioState.answered=false; trioRender(); }, auto ? 2300 : 0);
       recBtn.addEventListener('click',()=>{
         const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
         if (!Recognition) { heard.textContent='这台设备不支持语音识别，读完点下面大按钮继续。'; return; }
@@ -1258,6 +1259,9 @@ async function boot() {
           const target = trioNorm(item.jp);
           const ok = alts.some(a=>{ const n=trioNorm(a); return n===target || n.includes(target) || target.includes(n) && n.length>=target.length*0.6; });
           heard.textContent = (alts[0]?`听到：${alts[0]}　`:'') + (ok?'读对了，自动下一步。':'再对照原文读一次，也可以点下面继续。');
+          // 读对了给兴奋夸奖（提示音+日语女生夸奖，Quinn 2026-12-18）；
+          // 自动下一步延到 2.3s，等夸奖播完再切，免得 stopAllAudio 掐掉。
+          if (ok && !trioState.praised) { trioState.praised = true; window.KotonohaSfx?.playPraise?.(); }
           if (ok) toQuiz(true);
         };
         rec.onerror = e => { heard.textContent = e.error==='not-allowed' ? '麦克风权限未开启，读完点下面大按钮继续。' : '没听清，再试一次，也可以点下面继续。'; };
