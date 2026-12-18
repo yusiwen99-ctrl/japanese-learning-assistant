@@ -83,8 +83,103 @@
       ]
     },
     {
-      "id": "free-conbini-03",
+      "id": "free-yaoya-03",
       "number": "03",
+      "pinned": true,
+      "pinnedOrder": 3,
+      "title": "八百屋・朝の商店街",
+      "subtitle": "商店街の八百屋・買い物",
+      "scene": "晴れた朝、商店街の八百屋でりんご、トマト、みかんを買います。",
+      "sentences": [
+        {
+          "jp": "朝、商店街の八百屋へ行きます。",
+          "kana": "あさ、しょうてんがいのやおやへいきます。",
+          "romaji": "Asa, shōtengai no yaoya e ikimasu.",
+          "zh": "早上，我去商店街的蔬菜水果店。",
+          "audioId": "reading10_1"
+        },
+        {
+          "jp": "店の前に、赤いりんごと黄色いみかんがたくさんあります。",
+          "kana": "みせのまえに、あかいりんごときいろいみかんがたくさんあります。",
+          "romaji": "Mise no mae ni, akai ringo to kiiroi mikan ga takusan arimasu.",
+          "zh": "店前有很多红苹果和黄橘子。",
+          "audioId": "reading10_2"
+        },
+        {
+          "jp": "店員さんは「おはようございます。今日のりんごは安いですよ」と言います。",
+          "kana": "てんいんさんは「おはようございます。きょうのりんごはやすいですよ」といいます。",
+          "romaji": "Ten'in-san wa “Ohayō gozaimasu. Kyō no ringo wa yasui desu yo” to iimasu.",
+          "zh": "店员说：“早上好。今天的苹果很便宜哦。”",
+          "audioId": "reading10_3"
+        },
+        {
+          "jp": "私は「りんごは一ついくらですか」と聞きます。",
+          "kana": "わたしは「りんごはひとついくらですか」とききます。",
+          "romaji": "Watashi wa “Ringo wa hitotsu ikura desu ka” to kikimasu.",
+          "zh": "我问：“苹果一个多少钱？”",
+          "audioId": "reading10_4"
+        },
+        {
+          "jp": "「一つ百円です。トマトは一つ百五十円です」と店員さんは答えます。",
+          "kana": "「ひとつひゃくえんです。トマトはひとつひゃくごじゅうえんです」とてんいんさんはこたえます。",
+          "romaji": "“Hitotsu hyaku-en desu. Tomato wa hitotsu hyaku-gojū-en desu” to ten'in-san wa kotaemasu.",
+          "zh": "店员回答：“一个一百日元。番茄一个一百五十日元。”",
+          "audioId": "reading10_5"
+        },
+        {
+          "jp": "トマトは新鮮で、大きくて赤いです。",
+          "kana": "トマトはしんせんで、おおきくてあかいです。",
+          "romaji": "Tomato wa shinsen de, ōkikute akai desu.",
+          "zh": "番茄很新鲜，又大又红。",
+          "audioId": "reading10_6"
+        },
+        {
+          "jp": "私はりんごを三つと、トマトを二つ買います。",
+          "kana": "わたしはりんごをみっつと、トマトをふたつかいます。",
+          "romaji": "Watashi wa ringo o mittsu to, tomato o futatsu kaimasu.",
+          "zh": "我买三个苹果和两个番茄。",
+          "audioId": "reading10_7"
+        },
+        {
+          "jp": "「みかんも五つください。みかんは一つ六十円ですね」と言います。",
+          "kana": "「みかんもいつつください。みかんはひとつろくじゅうえんですね」といいます。",
+          "romaji": "“Mikan mo itsutsu kudasai. Mikan wa hitotsu rokujū-en desu ne” to iimasu.",
+          "zh": "我说：“橘子也请给我五个。橘子一个六十日元，对吧？”",
+          "audioId": "reading10_8"
+        },
+        {
+          "jp": "店員さんは野菜と果物を袋に入れます。",
+          "kana": "てんいんさんはやさいとくだものをふくろにいれます。",
+          "romaji": "Ten'in-san wa yasai to kudamono o fukuro ni iremasu.",
+          "zh": "店员把蔬菜和水果装进袋子里。",
+          "audioId": "reading10_9"
+        },
+        {
+          "jp": "全部で九百円です。私は千円を払います。",
+          "kana": "ぜんぶできゅうひゃくえんです。わたしはせんえんをはらいます。",
+          "romaji": "Zenbu de kyūhyaku-en desu. Watashi wa sen-en o haraimasu.",
+          "zh": "一共九百日元。我付了一千日元。",
+          "audioId": "reading10_10"
+        },
+        {
+          "jp": "店員さんは「百円のおつりです。ありがとうございました」と言います。",
+          "kana": "てんいんさんは「ひゃくえんのおつりです。ありがとうございました」といいます。",
+          "romaji": "Ten'in-san wa “Hyaku-en no otsuri desu. Arigatō gozaimashita” to iimasu.",
+          "zh": "店员说：“找您一百日元。谢谢光临。”",
+          "audioId": "reading10_11"
+        },
+        {
+          "jp": "家に帰って、りんごを食べます。甘くて、とてもおいしいです。",
+          "kana": "いえにかえって、りんごをたべます。あまくて、とてもおいしいです。",
+          "romaji": "Ie ni kaette, ringo o tabemasu. Amakute, totemo oishii desu.",
+          "zh": "回到家，我吃了一个苹果。又甜，又非常好吃。",
+          "audioId": "reading10_12"
+        }
+      ]
+    },
+    {
+      "id": "free-conbini-03",
+      "number": "04",
       "title": "コンビニのレジ・温めと袋の確認",
       "subtitle": "日常の買い物・日本のコンビニ文化",
       "scene": "在日本便利店买便当和咖啡时，店员必定会询问的微波炉加热、购物袋及积分卡经典对话。",
@@ -127,11 +222,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 3
+      "pinnedOrder": 4
     },
     {
       "id": "free-asakusa-04",
-      "number": "04",
+      "number": "05",
       "title": "浅草の商店街・食べ歩きマナー",
       "subtitle": "街歩き・浅草仲見世通りの楽しみ方",
       "scene": "游览东京浅草寺仲见世商业街时，购买人形烧与抹茶冰淇淋，体验日本独特的定点品尝礼仪。",
@@ -174,11 +269,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 4
+      "pinnedOrder": 5
     },
     {
       "id": "free-ramen-05",
-      "number": "05",
+      "number": "06",
       "title": "ラーメン屋の食券機と好みを伝える",
       "subtitle": "食べ物・食券機と麺の硬さの注文",
       "scene": "走进日本街头拉面店，在食券机购买餐券，并向店员准确传达面条硬度与汤底浓淡的偏好。",
@@ -221,11 +316,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 5
+      "pinnedOrder": 6
     },
     {
       "id": "free-onsen-06",
-      "number": "06",
+      "number": "07",
       "title": "銭湯と温泉の基本ルール",
       "subtitle": "日本の文化・お風呂の正しい入り方",
       "scene": "体验日本传统钱汤与温泉文化，了解进浴池前先冲洗身体、毛巾不入水等核心泡汤礼仪。",
@@ -268,11 +363,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 6
+      "pinnedOrder": 7
     },
     {
       "id": "free-izakaya-07",
-      "number": "07",
+      "number": "08",
       "title": "金曜夜の居酒屋・焼き鳥と生ビール",
       "subtitle": "食べ物・日本の居酒屋文化",
       "scene": "周五下班推开居酒屋暖帘，点一杯冰镇生啤配盐烤与酱烤鸡肉串，感受地道日式夜生活。",
@@ -315,11 +410,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 7
+      "pinnedOrder": 8
     },
     {
       "id": "free-katsu-08",
-      "number": "08",
+      "number": "09",
       "title": "街の洋食屋・ひとりで食べるカツカレー",
       "subtitle": "食べ物・街歩きとひとりご飯",
       "scene": "走进昭和风街头洋食店，一个人坐在吧台前点一份外酥里嫩的刚炸猪排咖喱饭，体验日本一人食日常。",
@@ -362,7 +457,7 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 8
+      "pinnedOrder": 9
     }
   ]
 }

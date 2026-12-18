@@ -70,6 +70,18 @@ const READING_LEGO={
 '今日も、JR西日本をご利用くださいまして、ありがとうございました。':[['今日も','きょうも','时间・今天也','time'],['JR西日本','じぇいあーるにしにほん','对象','object'],['を','を','对象助词','particle'],['ご利用くださいまして','ごりようくださいまして','谓语・承蒙使用','predicate'],['ありがとうございました','ありがとうございました','感谢','predicate']],
 '次は、東京、東京。':[['次','つぎ','话题・下一站','topic'],['は','は','话题助词','particle'],['東京','とうきょう','地点','place'],['東京','とうきょう','地点','place']],
 'お出口は左側です。':[['お出口','おでぐち','话题・出口','topic'],['は','は','话题助词','particle'],['左側','ひだりがわ','地点・左侧','place'],['です','です','谓语','predicate']],
+'朝、商店街の八百屋へ行きます。':[['朝','あさ','时间・早上','time'],['商店街の八百屋','しょうてんがいのやおや','地点・蔬菜水果店','place'],['へ','へ','方向助词','particle'],['行きます','いきます','谓语','predicate']],
+'店の前に、赤いりんごと黄色いみかんがたくさんあります。':[['店の前','みせのまえ','地点・店前','place'],['に','に','地点助词','particle'],['赤いりんごと黄色いみかん','あかいりんごときいろいみかん','主语・苹果和橘子','subject'],['が','が','主语助词','particle'],['たくさんあります','たくさんあります','谓语','predicate']],
+'店員さんは「おはようございます。今日のりんごは安いですよ」と言います。':[['店員さん','てんいんさん','话题・店员','topic'],['は','は','话题助词','particle'],['「今日のりんごは安いですよ」','きょうのりんごはやすいですよ','引用・今天苹果便宜','object'],['と','と','引用助词','particle'],['言います','いいます','谓语','predicate']],
+'私は「りんごは一ついくらですか」と聞きます。':[['私','わたし','话题・我','topic'],['は','は','话题助词','particle'],['「りんごは一ついくらですか」','りんごはひとついくらですか','引用・一个多少钱','object'],['と','と','引用助词','particle'],['聞きます','ききます','谓语','predicate']],
+'「一つ百円です。トマトは一つ百五十円です」と店員さんは答えます。':[['「一つ百円です」','ひとつひゃくえんです','引用・一个一百日元','object'],['と','と','引用助词','particle'],['店員さん','てんいんさん','话题・店员','topic'],['は','は','话题助词','particle'],['答えます','こたえます','谓语','predicate']],
+'トマトは新鮮で、大きくて赤いです。':[['トマト','トマト','话题・番茄','topic'],['は','は','话题助词','particle'],['新鮮で','しんせんで','状态・新鲜','modifier'],['大きくて赤いです','おおきくてあかいです','谓语','predicate']],
+'私はりんごを三つと、トマトを二つ買います。':[['私','わたし','话题・我','topic'],['は','は','话题助词','particle'],['りんごを三つと','りんごをみっつと','对象・三个苹果','object'],['トマトを二つ','トマトをふたつ','对象・两个番茄','object'],['買います','かいます','谓语','predicate']],
+'「みかんも五つください。みかんは一つ六十円ですね」と言います。':[['「みかんも五つください」','みかんもいつつください','引用・请给五个橘子','object'],['と','と','引用助词','particle'],['言います','いいます','谓语','predicate']],
+'店員さんは野菜と果物を袋に入れます。':[['店員さん','てんいんさん','话题・店员','topic'],['は','は','话题助词','particle'],['野菜と果物','やさいとくだもの','对象・蔬菜和水果','object'],['を','を','对象助词','particle'],['袋に','ふくろに','地点・袋子里','place'],['入れます','いれます','谓语','predicate']],
+'全部で九百円です。私は千円を払います。':[['全部で九百円です','ぜんぶできゅうひゃくえんです','谓语・一共九百日元','predicate'],['私','わたし','话题・我','topic'],['は','は','话题助词','particle'],['千円','せんえん','对象・一千日元','object'],['を','を','对象助词','particle'],['払います','はらいます','谓语','predicate']],
+'店員さんは「百円のおつりです。ありがとうございました」と言います。':[['店員さん','てんいんさん','话题・店员','topic'],['は','は','话题助词','particle'],['「百円のおつりです」','ひゃくえんのおつりです','引用・找零一百日元','object'],['と','と','引用助词','particle'],['言います','いいます','谓语','predicate']],
+'家に帰って、りんごを食べます。甘くて、とてもおいしいです。':[['家','いえ','地点・家','place'],['に','に','方向助词','particle'],['帰って','かえって','动作・回去','modifier'],['りんご','りんご','对象・苹果','object'],['を','を','对象助词','particle'],['食べます','たべます','谓语','predicate'],['甘くておいしいです','あまくておいしいです','谓语','predicate']],
 '新幹線、東海道線、横須賀線、総武快速線、京葉線、地下鉄丸ノ内線はお乗り換えです。':[['新幹線・東海道線・横須賀線・総武快速線・京葉線・地下鉄丸ノ内線','しんかんせん・とうかいどうせん・よこすかせん・そうぶかいそくせん・けいようせん・ちかてつまるのうちせん','话题・各线路','topic'],['は','は','话题助词','particle'],['お乗り換え','おのりかえ','名词・换乘','place'],['です','です','谓语','predicate']]
 };
 const SPEAKER_SVG='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18 6a8.5 8.5 0 0 1 0 12"/></svg>';
@@ -174,13 +186,14 @@ function renderSceneBanner(article){
 }
 const READING_VOCAB={
 'free-osaka-01':[['乗車','じょうしゃ','乘车'],['出口','でぐち','出口'],['右側','みぎがわ','右侧'],['乗り換え','のりかえ','换乘'],['利用','りよう','使用']],
+'free-yaoya-03':[['八百屋','やおや','蔬菜水果店'],['商店街','しょうてんがい','商店街'],['店員','てんいん','店员'],['野菜','やさい','蔬菜'],['果物','くだもの','水果'],['新鮮','しんせん','新鲜'],['袋','ふくろ','袋子'],['おつり','おつり','找零']],
 'free-tokyo-02':[['次','つぎ','下一站'],['出口','でぐち','出口'],['左側','ひだりがわ','左侧'],['新幹線','しんかんせん','新干线'],['乗り換え','のりかえ','换乘']]
 };
 function renderArticle(article){
  stopReadingQueue(true);activeArticle=article;
  const host=document.getElementById('readingArticle');if(!host)return;host.replaceChildren();
  const source=currentSource(),chapter=CHAPTERS.find(x=>x.key===activeSource);
- const isTrain=article.id==='free-osaka-01'||article.id==='free-tokyo-02';
+ const READING_HERO={'free-osaka-01':['./images/covers/cover-osaka.svg','JR大阪駅・ホーム','车内广播・'],'free-tokyo-02':['./images/covers/cover-tokyo.svg','JR東京駅・山手線ホーム','车内广播・'],'free-yaoya-03':['./images/covers/cover-yaoya.svg','商店街の八百屋・朝','文化・美食・']};const hero=READING_HERO[article.id];const isTrain=!!hero;
  const eyebrow=document.createElement('p');eyebrow.className='reading-article-eyebrow';
  if(isTrain){
   const pill=document.createElement('span');pill.className='reading-level-pill';pill.textContent='N5';
@@ -215,11 +228,11 @@ function renderArticle(article){
  if(isTrain){
   const banner=document.createElement('div');banner.className='reading-scene-banner';
   const img=document.createElement('img');img.className='koto-reading-hero';
-  img.src=article.id==='free-tokyo-02'?'./images/covers/cover-tokyo.svg':'./images/covers/cover-osaka.svg';img.alt='';img.decoding='async';try{img.fetchPriority='high';}catch(error){}
+  img.src=hero[0];img.alt='';img.decoding='async';try{img.fetchPriority='high';}catch(error){}
   const caption=document.createElement('span');caption.className='reading-banner-caption';
-  caption.textContent=article.id==='free-tokyo-02'?'JR東京駅・山手線ホーム':'JR大阪駅・ホーム';
+  caption.textContent=hero[1];
   const dur=document.createElement('span');dur.className='reading-banner-duration';
-  dur.textContent='车内广播・'+(article.sentences?.length||0)+'句';
+  dur.textContent=hero[2]+(article.sentences?.length||0)+'句';
   banner.append(img,caption,dur);host.append(banner);
  }else{
   const intro=document.createElement('p');intro.className='sub reading-article-intro';intro.textContent=article.scene||source.subtitle||'';
