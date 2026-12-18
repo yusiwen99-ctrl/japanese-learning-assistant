@@ -77,8 +77,8 @@ const openLegacyRoute = async target => {
     v2Api.showView('course');
     const n5 = document.getElementById('n5LevelTrigger');
     const n4 = document.getElementById('n4LevelTrigger');
-    if (target === 'course-n5') n5?.click();
-    else n4?.click();
+    if (target === 'course-n5') { if(n5?.getAttribute('aria-expanded')!=='true') n5?.click(); courses?.classList.remove('koto-course-n4'); courses?.classList.add('koto-course-n5'); }
+    else { if(n4?.getAttribute('aria-expanded')!=='true') n4?.click(); courses?.classList.remove('koto-course-n5'); courses?.classList.add('koto-course-n4'); }
     return;
   }
   if (target === 'essay-01-osaka' || target === 'essay-02-tokyo') {
@@ -262,6 +262,9 @@ async function boot() {
   }
 
   const practiceMount = document.getElementById('koto-practice-content');
+  if (practiceMount) practiceMount.hidden = true;
+  const particlePanel = document.getElementById('koto-particle-panel');
+  if (particlePanel) particlePanel.hidden = false;
   const practicePages = ['listening','shadowing','vocab','exam'];
   if (practiceMount) {
     practicePages.forEach(id => {
@@ -287,7 +290,7 @@ async function boot() {
   const originalGo = window.go;
   window.go = function(page) {
     if (page === 'home') { v2Api?.showView('home'); return; }
-    if (page === 'courses') { v2Api?.showView('course'); originalGo.call(this,page); return; }
+    if (page === 'courses') { v2Api?.showView('course'); originalGo.call(this,page); document.getElementById('n5-review-shortcut')?.remove(); return; }
     if (page === 'shortReading') { v2Api?.showView('learn'); return; }
     if (page === 'readingDetail') {
       v2Api?.showView('reading');
@@ -300,6 +303,7 @@ async function boot() {
       document.querySelectorAll('#koto-practice-content > .page').forEach(node => node.classList.toggle('is-v2-active',node.id===page));
       originalGo.call(this,page);
       document.querySelectorAll('#koto-practice-content > .page').forEach(node => node.classList.toggle('is-v2-active',node.id===page));
+      document.getElementById('n5-review-shortcut')?.remove();
       return;
     }
     if (page === 'grammar') {
