@@ -2166,3 +2166,48 @@ body.koto-v2 #flashcardCard .flashcard-nav-grid button{flex:0 0 auto!important;h
 body.koto-v2 #flashcardCard .flashcard-actions-grid{margin-top:14px!important}
 
 body.koto-v2 #flashcardKana{margin-top:0!important}
+
+/* 助词页照效果图 (2026-12-18 Quinn): 暖米搜索/圆形滑杆/苗条块/配色/展开全宽 */
+body.koto-v2 #koto-particle-panel .koto-particle-searchrow{display:flex!important;align-items:center!important;gap:10px!important;margin-bottom:14px!important}
+body.koto-v2 #koto-particle-panel .koto-particle-search{flex:1!important;min-width:0!important;height:46px!important;background:#FBF2E4!important;background-image:none!important;border:1px solid #E3D5BE!important;border-radius:999px!important;padding:0 18px!important;color:#1C3D2E!important;box-shadow:none!important}
+body.koto-v2 #koto-particle-panel .koto-filter-btn{flex:0 0 46px!important;width:46px!important;height:46px!important;padding:0!important;border-radius:50%!important;background:#FBF2E4!important;background-image:none!important;border:1px solid #E3D5BE!important;color:#274C3D!important;display:flex!important;align-items:center!important;justify-content:center!important}
+body.koto-v2 #koto-particle-panel .koto-filter-btn svg{width:21px;height:21px;display:block}
+body.koto-v2 #koto-particle-panel .koto-particle-wall{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important;padding:0 4px!important;box-sizing:border-box!important}
+body.koto-v2 #koto-particle-panel .koto-particle-tile{height:128px!important;min-height:128px!important;border-radius:18px!important;padding:12px 4px 10px!important;background-image:none!important;box-shadow:none!important}
+body.koto-v2 #koto-particle-panel .koto-particle-char{font-size:42px!important;line-height:1.15!important}
+body.koto-v2 #koto-particle-panel .koto-particle-hint{font-size:14px!important;font-weight:600!important;margin-top:6px!important}
+body.koto-v2 #koto-particle-panel .koto-particle-tile[data-particle="は"]{background:#B0552F!important;color:#FFF9F0!important}
+body.koto-v2 #koto-particle-panel .koto-particle-tile[data-particle="が"]{background:#F0C9AC!important;color:#17382A!important}
+body.koto-v2 #koto-particle-panel .koto-particle-tile[data-particle="を"]{background:#C3CFB2!important;color:#17382A!important}
+body.koto-v2 #koto-particle-panel .koto-particle-tile[data-particle="に"]{background:#E0A37C!important;color:#FFF9F0!important}
+body.koto-v2 #koto-particle-panel .koto-particle-tile[data-particle="へ"]{background:#DFA07A!important;color:#17382A!important}
+body.koto-v2 #koto-particle-panel .koto-particle-tile[data-particle="で"]{background:#B9C9A8!important;color:#17382A!important}
+body.koto-v2 #koto-particle-panel .koto-particle-tile[data-particle="と"]{background:#F3E2CB!important;color:#17382A!important}
+body.koto-v2 #koto-particle-panel .koto-particle-tile[data-particle="から"]{background:#CBD6BC!important;color:#17382A!important}
+body.koto-v2 #koto-particle-panel .koto-particle-tile[data-particle="まで"]{background:#AFC6D2!important;color:#FFF9F0!important}
+body.koto-v2 #koto-particle-panel .koto-particle-tile[data-particle="も"]{background:#DFA07A!important;color:#FFF9F0!important}
+body.koto-v2 #koto-particle-panel .koto-particle-tile[data-particle="の"]{background:#F0C9AC!important;color:#17382A!important}
+body.koto-v2 #koto-particle-panel .koto-particle-tile[data-particle="か"]{background:#6E8268!important;color:#FFF9F0!important}
+body.koto-v2 #koto-particle-panel .koto-particle-tile .koto-particle-char,body.koto-v2 #koto-particle-panel .koto-particle-tile .koto-particle-hint{color:inherit!important}
+body.koto-v2 #koto-particle-detail-mount{margin:16px 0 110px!important}
+body.koto-v2 #koto-particle-detail-mount .koto-pd-panel{background:#FBF2E4!important;background-image:none!important;border:1px solid #E3D5BE!important;border-radius:18px!important;padding:16px!important;box-shadow:none!important}
+body.koto-v2 #koto-particle-detail-mount .koto-pd-body{display:flex!important;flex-direction:column!important;gap:14px!important;margin-top:14px!important}
+body.koto-v2 #koto-particle-detail-mount .koto-pd-side{flex:none!important;display:flex!important;align-items:center!important;gap:14px!important;width:100%!important}
+body.koto-v2 #koto-particle-detail-mount .koto-pd-card{width:auto!important;height:auto!important;min-width:132px!important;aspect-ratio:auto!important;flex-direction:row!important;align-items:baseline!important;justify-content:center!important;gap:10px!important;padding:12px 18px!important;border-radius:14px!important;background-image:none!important}
+body.koto-v2 #koto-particle-detail-mount .koto-pd-card-char{font-size:36px!important;white-space:nowrap!important}
+body.koto-v2 #koto-particle-detail-mount .koto-pd-card-hint{font-size:14px!important;font-weight:600!important;white-space:nowrap!important;margin:0!important}
+body.koto-v2 #koto-particle-detail-mount .koto-pd-card-leaf{display:none!important}
+body.koto-v2 #koto-particle-detail-mount .koto-pd-card-desc{flex:1!important;margin:0!important;font-size:13px!important;line-height:1.6!important;color:#2A4A3A!important}
+body.koto-v2 #koto-particle-detail-mount .koto-pd-card[data-particle="は"]{background:#B0552F!important;color:#FFF9F0!important}
+body.koto-v2 #koto-particle-detail-mount .koto-pd-card[data-particle="が"],body.koto-v2 #koto-particle-detail-mount .koto-pd-card[data-particle="の"]{background:#F0C9AC!important;color:#17382A!important}
+body.koto-v2 #koto-particle-detail-mount .koto-pd-card[data-particle="を"],body.koto-v2 #koto-particle-detail-mount .koto-pd-card[data-particle="で"],body.koto-v2 #koto-particle-detail-mount .koto-pd-card[data-particle="から"]{background:#C3CFB2!important;color:#17382A!important}
+body.koto-v2 #koto-particle-detail-mount .koto-pd-card[data-particle="に"],body.koto-v2 #koto-particle-detail-mount .koto-pd-card[data-particle="も"],body.koto-v2 #koto-particle-detail-mount .koto-pd-card[data-particle="へ"]{background:#DFA07A!important;color:#FFF9F0!important}
+body.koto-v2 #koto-particle-detail-mount .koto-pd-card[data-particle="と"]{background:#F3E2CB!important;color:#17382A!important}
+body.koto-v2 #koto-particle-detail-mount .koto-pd-card[data-particle="まで"]{background:#AFC6D2!important;color:#FFF9F0!important}
+body.koto-v2 #koto-particle-detail-mount .koto-pd-card[data-particle="か"]{background:#6E8268!important;color:#FFF9F0!important}
+body.koto-v2 #koto-particle-detail-mount .koto-pd-main{width:100%!important;min-width:0!important}
+body.koto-v2 #koto-particle-detail-mount .koto-pd-blocks{width:100%!important}
+body.koto-v2 #koto-particle-detail-mount .koto-pd-foot{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:8px!important;margin-top:14px!important}
+body.koto-v2 #koto-particle-detail-mount .koto-pd-foot button{height:38px!important;padding:0 16px!important;border-radius:999px!important;background:#FFF9F0!important;border:1px solid #E3D5BE!important;color:#1C3D2E!important;font-size:13px!important;font-weight:600!important;white-space:nowrap!important}
+body.koto-v2 #koto-particle-detail-mount .koto-pd-foot button[data-act="shadow"]{margin-left:auto!important;background:#C3CFB2!important;border-color:transparent!important}
+@media(max-width:380px){body.koto-v2 #koto-particle-panel .koto-particle-tile{height:118px!important;min-height:118px!important}body.koto-v2 #koto-particle-panel .koto-particle-char{font-size:38px!important}}
