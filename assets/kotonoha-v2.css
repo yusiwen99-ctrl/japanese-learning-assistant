@@ -1,0 +1,333 @@
+/* =========================================================
+ * 言和・ことのは / KOTONOHA 全站改版 v2 样式系统
+ * 严格遵循定稿色板：米纸底 / 墨绿 / 叶绿 / 陶土
+ * ========================================================= */
+:root {
+  --bg-rice: #F4F2EC;
+  --surface-warm: #F9F7F2;
+  --surface-soft: #ECE8DE;
+  --ink-green: #4D5B4F;       /* 主文字、谓语积木 */
+  --ink-sub: rgba(77, 91, 79, 0.74);
+  --ink-muted: rgba(77, 91, 79, 0.48);
+  --accent-leaf: #6E9A5E;     /* 强调、主语/对象积木 */
+  --accent-terracotta: #C98A5B; /* 助词积木、标签点缀 */
+  --hairline: rgba(77, 91, 79, 0.10);
+
+  --font-jp: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+  --font-cn: "PingFang SC", "Noto Sans SC", sans-serif;
+  --font-serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+
+  /* 字号调节变量（支持振假名 + 字号调节） */
+  --koto-font-scale: 1;
+}
+
+* { box-sizing: border-box; }
+
+body.koto-v2 {
+  margin: 0;
+  background-color: var(--bg-rice);
+  color: var(--ink-green);
+  font-family: var(--font-cn);
+  font-size: calc(15px * var(--koto-font-scale));
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: max(84px, calc(env(safe-area-inset-bottom) + 72px));
+}
+
+/* 振假名全局开关 */
+body.koto-hide-furigana rt {
+  visibility: hidden;
+}
+
+.koto-shell {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: max(14px, env(safe-area-inset-top)) 20px 24px;
+}
+
+/* 全站统一顶栏：品牌行 + 全站搜索 + 计时小胶囊 */
+.koto-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0 18px;
+}
+
+.koto-brand {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.koto-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.koto-icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(236, 232, 222, 0.72);
+  color: var(--ink-green);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* 全站唯一计时小胶囊（删除各页原有计时大卡） */
+.koto-timer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background-color: rgba(236, 232, 222, 0.78);
+  color: var(--ink-sub);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  border: none;
+  cursor: pointer;
+}
+
+.koto-timer-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background-color: var(--accent-terracotta);
+}
+
+/* 目录行（无重边框、无嵌套小卡） */
+.koto-section-label {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+  margin: 28px 0 10px;
+}
+
+.koto-row-list {
+  border-top: 1px solid var(--hairline);
+}
+
+.koto-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 2px;
+  border-bottom: 1px solid var(--hairline);
+  cursor: pointer;
+}
+
+.koto-row-thumb {
+  width: 56px;
+  height: 42px;
+  border-radius: 8px;
+  object-fit: cover;
+  background-color: var(--surface-soft);
+  flex-shrink: 0;
+}
+
+.koto-row-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.koto-row-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink-green);
+  margin: 0 0 2px;
+}
+
+.koto-row-sub {
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+.koto-tag {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.koto-tag--leaf { background: rgba(110, 154, 94, 0.14); color: var(--accent-leaf); }
+.koto-tag--terracotta { background: rgba(201, 138, 91, 0.14); color: var(--accent-terracotta); }
+.koto-tag--ink { background: rgba(77, 91, 79, 0.10); color: var(--ink-green); }
+
+/* 顶部标签切换（假名 / 練習 / 课程 / 食品主题通用） */
+.koto-tabs {
+  display: flex;
+  gap: 18px;
+  border-bottom: 1px solid var(--hairline);
+  margin-bottom: 20px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.koto-tabs::-webkit-scrollbar { display: none; }
+
+.koto-tab {
+  position: relative;
+  border: none;
+  background: transparent;
+  padding: 10px 0;
+  font-size: 14px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.koto-tab.is-active {
+  color: var(--ink-green);
+  font-weight: 500;
+}
+
+.koto-tab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background-color: var(--accent-leaf);
+}
+
+/* 乐高例句积木（全站统一：主语/对象叶绿，助词陶土，谓语墨绿） */
+.koto-lego-item {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.koto-lego-blocks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+.koto-block {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.koto-block-chip {
+  font-family: var(--font-jp);
+  font-size: calc(15px * var(--koto-font-scale));
+  line-height: 1.4;
+  padding: 5px 10px;
+  border-radius: 6px;
+  color: #F4F2EC;
+}
+
+.koto-block-label {
+  font-size: 10px;
+  color: var(--ink-muted);
+}
+
+.koto-block--subject .koto-block-chip,
+.koto-block--topic .koto-block-chip,
+.koto-block--object .koto-block-chip,
+.koto-block--place .koto-block-chip,
+.koto-block--time .koto-block-chip,
+.koto-block--modifier .koto-block-chip {
+  background-color: var(--accent-leaf);
+}
+
+.koto-block--particle .koto-block-chip {
+  background-color: var(--accent-terracotta);
+}
+
+.koto-block--predicate .koto-block-chip {
+  background-color: var(--ink-green);
+}
+
+.koto-block--other .koto-block-chip,
+.koto-block--adverb .koto-block-chip {
+  background-color: rgba(77, 91, 79, 0.62);
+}
+
+.koto-lego-cn {
+  font-size: 13px;
+  color: var(--ink-sub);
+  margin: 0 0 8px;
+}
+
+/* 助词墙（12 常用助词） */
+.koto-particle-wall {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.koto-particle-tile {
+  padding: 16px 8px;
+  border-radius: 12px;
+  background-color: var(--surface-warm);
+  border: 1px solid var(--hairline);
+  text-align: center;
+  cursor: pointer;
+}
+
+.koto-particle-char {
+  font-family: var(--font-jp);
+  font-size: 22px;
+  color: var(--accent-terracotta);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.koto-particle-hint {
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+/* 底部四栏液态玻璃导航 */
+.koto-bottom-nav {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: max(12px, env(safe-area-inset-bottom));
+  width: calc(100% - 28px);
+  max-width: 412px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  background-color: rgba(244, 242, 236, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 8px 28px rgba(77, 91, 79, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  z-index: 60;
+}
+
+.koto-nav-btn {
+  border: none;
+  background: transparent;
+  padding: 6px 4px;
+  font-size: 11px;
+  color: var(--ink-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+}
+
+.koto-nav-btn.is-active {
+  color: var(--ink-green);
+  font-weight: 600;
+}
