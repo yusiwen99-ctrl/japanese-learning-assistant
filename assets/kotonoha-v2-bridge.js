@@ -152,6 +152,8 @@ async function boot() {
   const response = await fetch('./assets/kotonoha-v2-shell.html', { cache: 'no-cache' });
   if (!response.ok) throw new Error('新版主外壳加载失败：HTTP ' + response.status);
   host.innerHTML = await response.text();
+  const heroImage = document.getElementById('koto-hero-img');
+  heroImage?.addEventListener('error', () => { heroImage.style.display = 'none'; });
 
   const returnButton = document.getElementById('koto-v2-return');
   returnButton?.addEventListener('click', returnToV2);
