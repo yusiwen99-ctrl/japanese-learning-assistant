@@ -54,7 +54,7 @@ const openWorkbench = async (selector, label) => {
   const found = await waitFor(() => document.querySelector(selector), 5000);
   const entry = document.querySelector(selector);
   if (found && entry) entry.click();
-  else notify(\`\${label}模块尚未挂载到旧页面；未创建替代页面，请检查旧模块加载。\`);
+  else notify(`${label}模块尚未挂载到旧页面；未创建替代页面，请检查旧模块加载。`);
 };
 
 const openLegacyRoute = async target => {
@@ -113,7 +113,7 @@ const openLegacyRoute = async target => {
       notify('旧版页面中没有独立的「しおり／书签」页面或可复用的数据接口，因此没有伪造入口。该项列入待补清单。');
       return;
     default:
-      notify(\`尚未找到旧模块路由：\${target}。此入口暂不跳转，避免误开其他页面。\`);
+      notify(`尚未找到旧模块路由：${target}。此入口暂不跳转，避免误开其他页面。`);
   }
 };
 
