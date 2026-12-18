@@ -140,7 +140,7 @@ async function visitPracticeSection(page, name) {
   try {
     await page.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
 
-    if (await page.locator('#koto-v2-root').count()) {
+    if (await page.locator('body.koto-v2').count()) {
       await page.locator('#koto-v2-root [data-koto-view="home"]').waitFor({state:'visible',timeout:30000});
       await page.waitForFunction(() => !!window.KOTONOHA_V2 && typeof window.go === 'function');
       assert(await page.locator('.app').evaluate(node => getComputedStyle(node).display === 'none'), 'Legacy app frame must remain hidden in v2');
