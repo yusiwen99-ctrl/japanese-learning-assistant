@@ -2232,6 +2232,8 @@ body.koto-v2 .koto-trio-ask{font-size:15px;font-weight:700;color:#122E21;margin:
 body.koto-v2 .koto-trio-jp{font-size:24px;font-weight:700;color:#122E21;line-height:1.5;margin:0 0 6px}
 body.koto-v2 .koto-trio-cn{font-size:14px;font-weight:600;color:#3E5546;margin:0 0 14px}
 body.koto-v2 .koto-trio-play,body.koto-v2 .koto-trio-rec{display:block;width:100%;height:48px;border-radius:999px;border:1px solid #274C3D;background:#274C3D;color:#FFF9F0;font-size:16px;font-weight:700;margin:0 0 12px}
+body.koto-v2 .koto-trio-play.is-loading{opacity:.75}
+body.koto-v2 .koto-trio-play.is-playing{background:#3E6B52;border-color:#3E6B52}
 body.koto-v2 .koto-trio-rec{background:#B0552F;border-color:#B0552F}
 body.koto-v2 .koto-trio-rec:disabled{opacity:.55}
 body.koto-v2 .koto-trio-options{display:grid;gap:8px}

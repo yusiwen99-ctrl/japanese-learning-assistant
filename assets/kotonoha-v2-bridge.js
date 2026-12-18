@@ -24,11 +24,155 @@ const releaseMicrophone = () => {
   try { window.KotonohaReleaseMic?.(); } catch (_) {}
   try { window.KotonohaBatch3?.stop?.(); } catch (_) {}
 };
+// Direct trio （听力/跟读标准朗读） player, same fix as short reading:
+// dedicated HTMLAudio element, current sentence MP3 preloaded as a blob
+// when the panel renders, play() called synchronously in the tap handler.
+// The engine+bridge path (2.5s load timeout -> TTS outside the gesture,
+// iOS silently drops it) left 播放原声/听标准朗读 with no reaction at all
+// on Quinn's iPhone while everything else worked. Sentences without an
+// MP3 in the manifest (32/176, mostly N4) fall back to engine TTS, still
+// synchronously inside the tap gesture.
+let trioDirectAudio = null, trioDirectToken = 0, trioDirectButton = null;
+let trioManifest = null, trioManifestPromise = null, trioTextToEntry = null;
+const trioBlobs = new Map(), trioBlobLoading = new Map();
+let trioPreloadChain = Promise.resolve();
+const trioNormalizeText = value => String(value ?? '').normalize('NFKC').replace(/[\s　]+/g, ' ').trim();
+const loadTrioManifest = () => {
+  if (trioManifest) return Promise.resolve(trioManifest);
+  if (!trioManifestPromise) {
+    trioManifestPromise = fetch('./audio-manifest.json', { cache: 'force-cache' })
+      .then(r => r.ok ? r.json() : null)
+      .then(manifest => {
+        trioManifest = manifest;
+        trioTextToEntry = {};
+        const entries = manifest?.entries || {};
+        Object.entries(entries).forEach(([id, entry]) => {
+          if (entry?.text && entry.src) {
+            const key = trioNormalizeText(entry.text);
+            if (key && !trioTextToEntry[key]) trioTextToEntry[key] = id;
+          }
+        });
+        Object.entries(manifest?.textToEntry || {}).forEach(([text, id]) => {
+          if (entries[id]?.src) trioTextToEntry[trioNormalizeText(text)] = id;
+        });
+        return manifest;
+      })
+      .catch(() => null);
+  }
+  return trioManifestPromise;
+};
+const trioEntryForText = text => {
+  const id = trioTextToEntry?.[trioNormalizeText(text)];
+  const entry = id ? trioManifest?.entries?.[id] : null;
+  return entry?.src ? { id, entry } : null;
+};
+const trioEntryUrl = entry => {
+  const base = new URL(trioManifest?.basePath || './', document.baseURI);
+  const url = new URL(entry.src, base);
+  url.searchParams.set('v', '20261211-industry-v1');
+  return url.href;
+};
+const preloadTrioText = text => {
+  // Sequential chain: current sentence first, next sentence after it,
+  // never parallel downloads competing with the tap on 4G.
+  trioPreloadChain = trioPreloadChain.then(() => loadTrioManifest()).then(() => {
+    const found = trioEntryForText(text);
+    if (!found || trioBlobs.has(found.id)) return null;
+    if (trioBlobLoading.has(found.id)) return trioBlobLoading.get(found.id);
+    const task = fetch(trioEntryUrl(found.entry), { cache: 'force-cache' })
+      .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.blob(); })
+      .then(blob => {
+        trioBlobs.set(found.id, URL.createObjectURL(blob));
+        while (trioBlobs.size > 10) {
+          const oldest = trioBlobs.keys().next().value;
+          if (trioDirectAudio && trioDirectAudio.src === trioBlobs.get(oldest)) break;
+          URL.revokeObjectURL(trioBlobs.get(oldest));
+          trioBlobs.delete(oldest);
+        }
+      })
+      .catch(() => {})
+      .finally(() => trioBlobLoading.delete(found.id));
+    trioBlobLoading.set(found.id, task);
+    return task;
+  }).catch(() => {});
+  return trioPreloadChain;
+};
+const resetTrioDirectButton = () => {
+  if (!trioDirectButton) return;
+  trioDirectButton.classList.remove('is-playing', 'is-loading');
+  trioDirectButton.setAttribute('aria-pressed', 'false');
+  if (trioDirectButton.dataset.trioLabel) trioDirectButton.textContent = trioDirectButton.dataset.trioLabel;
+  trioDirectButton = null;
+};
+const stopTrioDirectAudio = () => {
+  trioDirectToken++;
+  if (trioDirectAudio) {
+    try { trioDirectAudio.pause(); } catch (_) {}
+    trioDirectAudio.onended = null;
+    trioDirectAudio.onerror = null;
+    trioDirectAudio.onplaying = null;
+  }
+  resetTrioDirectButton();
+};
+const playTrioDirect = (text, button, onError, attempt = 0) => {
+  const found = trioEntryForText(text);
+  if (!found) {
+    // No MP3 for this sentence (or manifest unavailable): engine TTS,
+    // still synchronous in the tap gesture.
+    stopTrioDirectAudio();
+    try { return window.KotonohaAudio?.playText(text, null, button) ?? false; } catch (_) { onError?.(); return false; }
+  }
+  try { window.KotonohaSfx?.stopPraise?.(); } catch (_) {}
+  try { window.KotonohaAudio?.stop(); } catch (_) {}
+  try { window.speechSynthesis?.cancel(); } catch (_) {}
+  if (!trioDirectAudio) {
+    trioDirectAudio = new Audio();
+    trioDirectAudio.preload = 'auto';
+    trioDirectAudio.playsInline = true;
+    try { trioDirectAudio.preservesPitch = true; } catch (_) {}
+  }
+  const audio = trioDirectAudio;
+  const token = ++trioDirectToken;
+  resetTrioDirectButton();
+  trioDirectButton = button || null;
+  if (button) {
+    if (!button.dataset.trioLabel) button.dataset.trioLabel = button.textContent;
+    button.classList.add('is-loading');
+    button.setAttribute('aria-pressed', 'true');
+    button.textContent = '▶ 再生中…';
+  }
+  try { audio.pause(); } catch (_) {}
+  audio.muted = false;
+  audio.volume = 1;
+  audio.playbackRate = window.KotonohaAudio?.getRate?.() || 1;
+  audio.src = (attempt ? null : trioBlobs.get(found.id)) || trioEntryUrl(found.entry);
+  audio.onplaying = () => {
+    if (token !== trioDirectToken) return;
+    button?.classList.remove('is-loading');
+    button?.classList.add('is-playing');
+  };
+  audio.onended = () => { if (token === trioDirectToken) resetTrioDirectButton(); };
+  const fail = () => {
+    if (token !== trioDirectToken) return;
+    if (!attempt) { playTrioDirect(text, button, onError, 1); return; }
+    resetTrioDirectButton();
+    // Last resort inside the same tap chain: engine path (MP3/TTS).
+    try { window.KotonohaAudio?.playText(text, null, button); } catch (_) { onError?.(); }
+  };
+  audio.onerror = fail;
+  try {
+    const promise = audio.play();
+    if (promise?.catch) promise.catch(fail);
+  } catch (_) { fail(); }
+  return true;
+};
+
 const stopAllAudio = () => {
   // Kill the reading queue poll/gap timers too: otherwise they survive
   // navigation and the next word's 'ended' event makes the reading
   // resume by itself (Quinn真机: 切出短文后点单词又接着播短文).
   releaseMicrophone();
+  stopTrioDirectAudio();
   try { window.stopReadingQueue?.(false); } catch (_) {}
   try { window.KotonohaSfx?.stopPraise?.(); } catch (_) {}
   try { window.KotonohaAudio?.stop(); } catch (_) {}
@@ -992,7 +1136,7 @@ async function boot() {
 
   async function trioLoad() {
     if (trioState.data) return trioState.data;
-    const res = await fetch('./data/例句乐高标注.json');
+    const [res] = await Promise.all([fetch('./data/例句乐高标注.json'), loadTrioManifest()]);
     trioState.data = await res.json();
     return trioState.data;
   }
@@ -1003,6 +1147,10 @@ async function boot() {
     const item = data[trioState.index % data.length];
     const step = trioState.step;
     trioClearTimer();
+    // Preload this sentence's MP3 as a blob (then the next one) so the
+    // tap plays instantly instead of timing out into silent TTS.
+    preloadTrioText(item.jp);
+    preloadTrioText(data[(trioState.index + 1) % data.length].jp);
     const frag = document.createDocumentFragment();
 
     const head = trioEl('div','koto-trio-head');
@@ -1036,7 +1184,12 @@ async function boot() {
 
     const playBtn = label => {
       const b = trioEl('button','koto-trio-play',label); b.type='button';
-      b.addEventListener('click',()=>{ releaseMicrophone(); try{window.KotonohaAudio?.playText(item.jp);}catch(_){} });
+      b.dataset.trioLabel = label;
+      b.setAttribute('aria-pressed','false');
+      b.addEventListener('click',()=>{
+        releaseMicrophone();
+        playTrioDirect(item.jp, b, ()=>{ feedback.textContent='音频没播出来，再点一次。'; });
+      });
       return b;
     };
     let continueBtn = null;
@@ -1063,6 +1216,7 @@ async function boot() {
       b.addEventListener('click',()=>{
         if (trioState.answered) return;
         trioState.answered = true;
+        stopTrioDirectAudio();
         body.querySelectorAll('.koto-trio-option').forEach(o=>{ o.disabled=true; if(o.dataset.correct==='1')o.classList.add('is-right'); });
         if (!correct) b.classList.add('is-wrong');
         feedback.textContent = correct ? '答对了。' : '不对，正确答案已标出。';
