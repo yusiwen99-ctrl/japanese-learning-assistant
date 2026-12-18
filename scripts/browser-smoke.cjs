@@ -180,7 +180,17 @@ async function visitPracticeSection(page, name) {
 
       await page.locator('[data-koto-nav="learn"]').click();
       await page.locator('[data-koto-open="essay-01-osaka"]').click();
-      await page.locator('#koto-v2-root [data-koto-view="reading"]').waitFor({state:'visible'});
+      await page.waitForTimeout(15000);
+      const readingDebug = await page.evaluate(() => ({
+        visible: !document.querySelector('#koto-v2-root [data-koto-view="reading"]')?.hidden,
+        openSource: typeof window.openReadingSource,
+        openArticle: typeof window.openReadingArticle,
+        readingData: window.KOTONOHA_READING_SOURCES?.free_culture?.articles?.length || 0,
+        articleText: document.getElementById('readingArticle')?.innerText?.slice(0,180) || '',
+        detailClass: document.getElementById('readingDetail')?.className || '',
+        notice: document.getElementById('storageNotice')?.textContent || ''
+      }));
+      assert(readingDebug.visible, 'Reading view did not open: ' + JSON.stringify(readingDebug));
       assert(await page.locator('#koto-reading-mount #readingSentenceList .reading-sentence-card').count() > 0, 'Osaka article must open directly in the v2 reading detail');
       assert(await page.locator('#koto-reading-mount .reading-scene-banner').count() === 1, 'Reading detail must include its existing scene illustration');
       await page.locator('#koto-reading-back').click();
