@@ -849,7 +849,12 @@ async function boot() {
       if (detail) detail.classList.add('is-v2-reading-active');
       return;
     }
-    if (['listening','shadowing','vocab','exam'].includes(page)) {
+    if (['listening','shadowing','exam'].includes(page)) {
+      v2Api?.showView('practice');
+      selectPracticeTab(page);
+      return;
+    }
+    if (page === 'vocab') {
       v2Api?.showView('practice');
       document.querySelectorAll('#koto-practice-content > .page').forEach(node => node.classList.toggle('is-v2-active',node.id===page));
       originalGo.call(this,page);
@@ -866,6 +871,178 @@ async function boot() {
     return originalGo.call(this,page);
   };
 
+  // ---- 一句三练: 听力/跟读/模拟考试融合 (2026-12-18 Quinn) ----
+  // 同一句: 先听(原文隐藏听音选义) -> 跟读(原文录音核对) -> 小测(挖空选词)
+  // 数据: 现有课程例句 data/例句乐高标注.json (176条), 不编造; 整卷考试保留旧页入口。
+  const trioPanel = document.getElementById('koto-trio-panel');
+  const trioState = { data:null, index:0, step:1, answered:false, entry:'listening', recognition:null };
+  const trioSceneMap = [['学生','kyoshitsu'],['学校','kyoshitsu'],['教室','kyoshitsu'],['先生','sensei'],['駅','eki'],['電車','densha-naka'],['バス','basu'],['飛行機','hikouki'],['船','fune'],['自転車','jitensha'],['図書館','toshokan'],['病院','byoin'],['銀行','ginko'],['ホテル','hotel'],['スーパー','supermarket'],['魚','sakana-ichiba'],['野菜','yaoya'],['パン','pan-ya'],['肉','niku-ya'],['果物','kudamono'],['ご飯','gohan'],['食べ','gohan'],['コーヒー','cafe'],['公園','koen'],['山','yama'],['海','umi'],['川','kawa'],['森','mori'],['桜','sakura'],['雪','yuki'],['雨','ame'],['家族','kazoku'],['仕事','shigoto'],['郵便','post'],['時計','tokei-tou'],['台所','kitchen'],['料理','kitchen'],['掃除','souji'],['傘','kasa-genkan'],['鍵','door-key'],['頑張','ganbaru'],['走','running'],['車','taxi'],['町','toshi'],['家','genkan'],['部屋','genkan']];
+  const trioScene = item => {
+    const hit = trioSceneMap.find(([k]) => item.jp.includes(k));
+    return hit ? `./images/words-cat/${hit[1]}.svg` : `./images/lessons/${item.lesson}.svg`;
+  };
+  const trioSeeded = (arr, seed) => arr.map((v,i)=>[((seed+7)*(i+13)*2654435761)%997, v]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  const trioNorm = s => String(s||'').replace(/[\s。、！？!?・「」『』]/g,'');
+  const trioEl = (tag, cls, text) => { const n=document.createElement(tag); if(cls)n.className=cls; if(text!=null)n.textContent=text; return n; };
+
+  async function trioLoad() {
+    if (trioState.data) return trioState.data;
+    const res = await fetch('./data/例句乐高标注.json');
+    trioState.data = await res.json();
+    return trioState.data;
+  }
+
+  function trioRender() {
+    if (!trioPanel || !trioState.data) return;
+    const data = trioState.data;
+    const item = data[trioState.index % data.length];
+    const step = trioState.step;
+    trioPanel.replaceChildren();
+
+    const head = trioEl('div','koto-trio-head');
+    head.append(trioEl('h1','koto-trio-title','一句三练'), trioEl('span','koto-trio-count',`第${(trioState.index%data.length)+1}句 / ${data.length} · ${item.lesson.toUpperCase()}`));
+    trioPanel.append(head);
+    trioPanel.append(trioEl('p','koto-trio-sub','同一句，先听、再跟读、最后小测。'));
+
+    const bar = trioEl('div','koto-trio-bar');
+    ['1 听','2 跟读','3 小测'].forEach((label,i)=>{
+      const seg = trioEl('span','koto-trio-seg'+(i+1===step?' is-on':i+1<step?' is-done':''),label);
+      bar.append(seg);
+    });
+    trioPanel.append(bar);
+
+    const img = trioEl('img','koto-trio-img'); img.src=trioScene(item); img.alt=''; img.loading='lazy';
+    trioPanel.append(img);
+
+    const body = trioEl('div','koto-trio-body');
+    trioPanel.append(body);
+    const feedback = trioEl('p','koto-trio-feedback');
+    const foot = trioEl('div','koto-trio-foot');
+
+    const playBtn = label => {
+      const b = trioEl('button','koto-trio-play',label); b.type='button';
+      b.addEventListener('click',()=>{ try{window.KotonohaAudio?.playText(item.jp);}catch(_){} });
+      return b;
+    };
+    const nextBtn = (label, fn) => {
+      const b = trioEl('button','koto-trio-next',label); b.type='button';
+      b.addEventListener('click',()=>{ stopAllAudio(); fn(); });
+      return b;
+    };
+    const optionBtn = (text, correct, onDone) => {
+      const b = trioEl('button','koto-trio-option',text); b.type='button';
+      b.addEventListener('click',()=>{
+        if (trioState.answered) return;
+        trioState.answered = true;
+        body.querySelectorAll('.koto-trio-option').forEach(o=>{ o.disabled=true; if(o.dataset.correct==='1')o.classList.add('is-right'); });
+        if (!correct) b.classList.add('is-wrong');
+        feedback.textContent = correct ? '答对了。' : '不对，正确答案已标出。';
+        onDone();
+      });
+      b.dataset.correct = correct ? '1' : '0';
+      return b;
+    };
+
+    if (step === 1) {
+      body.append(trioEl('p','koto-trio-ask','先听一遍，这句话是什么意思？'));
+      body.append(playBtn('▶ 播放原声'));
+      const others = trioSeeded(data.filter(x=>x.cn!==item.cn), trioState.index).slice(0,3).map(x=>x.cn);
+      const opts = trioSeeded([item.cn,...others], trioState.index+3);
+      const list = trioEl('div','koto-trio-options');
+      opts.forEach(cn=>list.append(optionBtn(cn, cn===item.cn, ()=>{
+        foot.append(nextBtn('下一步 · 跟读',()=>{ trioState.step=2; trioState.answered=false; trioRender(); }));
+      })));
+      body.append(list);
+    } else if (step === 2) {
+      body.append(trioEl('p','koto-trio-ask','看着原文，跟读一遍。'));
+      body.append(trioEl('p','koto-trio-jp',item.jp));
+      body.append(trioEl('p','koto-trio-cn',item.cn));
+      body.append(playBtn('▶ 听标准朗读'));
+      const recBtn = trioEl('button','koto-trio-rec','● 开始录音跟读'); recBtn.type='button';
+      const heard = trioEl('p','koto-trio-heard');
+      const toQuiz = () => { if(!foot.querySelector('.koto-trio-next')) foot.append(nextBtn('下一步 · 小测',()=>{ trioState.step=3; trioState.answered=false; trioRender(); })); };
+      recBtn.addEventListener('click',()=>{
+        const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!Recognition) { heard.textContent='这台设备不支持语音识别，读完点下面按钮继续。'; toQuiz(); return; }
+        stopAllAudio();
+        const rec = new Recognition(); trioState.recognition = rec;
+        rec.lang='ja-JP'; rec.interimResults=false; rec.maxAlternatives=5;
+        recBtn.disabled=true; recBtn.textContent='● 正在听…';
+        rec.onresult = e => {
+          const alts = Array.from(e.results?.[0]||[]).map(x=>x.transcript).filter(Boolean);
+          const target = trioNorm(item.jp);
+          const ok = alts.some(a=>{ const n=trioNorm(a); return n===target || n.includes(target) || target.includes(n) && n.length>=target.length*0.6; });
+          heard.textContent = (alts[0]?`听到：${alts[0]}　`:'') + (ok?'读对了。':'再对照原文读一次，也可以继续。');
+          toQuiz();
+        };
+        rec.onerror = e => { heard.textContent = e.error==='not-allowed' ? '麦克风权限未开启，读完点下面按钮继续。' : '没听清，再试一次，也可以继续。'; toQuiz(); };
+        rec.onend = () => { recBtn.disabled=false; recBtn.textContent='● 再录一次'; };
+        try { rec.start(); } catch(_) { recBtn.disabled=false; recBtn.textContent='● 开始录音跟读'; heard.textContent='录音没启动，再点一次。'; }
+      });
+      body.append(recBtn, heard);
+      const skip = trioEl('button','koto-trio-skip','读完了，继续'); skip.type='button';
+      skip.addEventListener('click',toQuiz);
+      body.append(skip);
+    } else {
+      const blocks = item.blocks || [];
+      const cand = blocks.map((b,i)=>[b,i]).filter(([b])=>b.type!=='predicate' && b.text && !/[。、]/.test(b.text));
+      const [blank, blankIdx] = cand.length ? cand[trioState.index % cand.length] : [blocks[0],0];
+      body.append(trioEl('p','koto-trio-ask','挖空选词，选出缺的那一块。'));
+      const sentence = trioEl('p','koto-trio-jp', blocks.map((b,i)=>i===blankIdx?'＿＿':b.text).join(''));
+      body.append(sentence);
+      body.append(trioEl('p','koto-trio-cn',item.cn));
+      let pool = [...new Set(data.flatMap(x=>(x.blocks||[]).filter(b=>b.type===blank.type).map(b=>b.text)))].filter(t=>t!==blank.text && !/[。、]/.test(t));
+      if (pool.length < 3) pool = ['は','が','を','に','へ','で','と','から','まで','も','の','か'].filter(t=>t!==blank.text);
+      const opts = trioSeeded([blank.text, ...trioSeeded(pool, trioState.index).slice(0,3)], trioState.index+5);
+      const list = trioEl('div','koto-trio-options is-words');
+      opts.forEach(t=>list.append(optionBtn(t, t===blank.text, ()=>{
+        sentence.textContent = item.jp;
+        foot.append(nextBtn('下一句 · 从听开始',()=>{ trioState.index=(trioState.index+1)%data.length; trioState.step=1; trioState.answered=false; trioRender(); }));
+      })));
+      body.append(list);
+    }
+
+    trioPanel.append(feedback, foot);
+
+    const tools = trioEl('div','koto-trio-tools');
+    const shuffle = trioEl('button','koto-trio-tool','随机一句'); shuffle.type='button';
+    shuffle.addEventListener('click',()=>{ stopAllAudio(); trioState.index=Math.floor(Math.random()*data.length); trioState.step=1; trioState.answered=false; trioRender(); });
+    const whole = trioEl('button','koto-trio-tool','模拟考试 · 整卷模式'); whole.type='button';
+    whole.addEventListener('click',()=>{
+      stopAllAudio();
+      trioPanel.hidden = true;
+      const pc = document.getElementById('koto-practice-content');
+      if (pc) pc.hidden = false;
+      document.querySelectorAll('#koto-practice-content > .page').forEach(n=>n.classList.toggle('is-v2-active',n.id==='exam'));
+      try { window.__kotoOriginalGo?.call(window,'exam'); } catch(_){}
+      document.querySelectorAll('#koto-practice-content > .page').forEach(n=>n.classList.toggle('is-v2-active',n.id==='exam'));
+      let back = document.getElementById('koto-trio-return');
+      if (!back) {
+        back = trioEl('button','koto-trio-tool koto-trio-return','← 回一句三练'); back.type='button'; back.id='koto-trio-return';
+        back.addEventListener('click',()=>{ back.hidden=true; const p=document.getElementById('koto-practice-content'); if(p)p.hidden=true; trioPanel.hidden=false; });
+        pc?.before(back);
+      }
+      back.hidden = false;
+      window.scrollTo({top:0,behavior:'instant'});
+    });
+    tools.append(shuffle, whole);
+    trioPanel.append(tools);
+  }
+
+  async function openTrio(entry) {
+    trioState.entry = entry;
+    if (!trioPanel) return;
+    trioPanel.hidden = false;
+    if (!trioState.data) {
+      trioPanel.replaceChildren(trioEl('p','koto-trio-sub','例句加载中…'));
+      try { await trioLoad(); } catch(_) { trioPanel.replaceChildren(trioEl('p','koto-trio-sub','例句没加载出来，检查网络后重进。')); return; }
+    }
+    trioState.step = entry==='shadowing' ? 2 : entry==='exam' ? 3 : 1;
+    trioState.answered = false;
+    trioRender();
+    window.scrollTo({top:0,behavior:'instant'});
+  }
+
   function selectPracticeTab(tab) {
     stopAllAudio();
     unlockDocumentScroll();
@@ -878,6 +1055,16 @@ async function boot() {
     const page = map[tab];
     const particleWall = document.getElementById('koto-particle-panel');
     const practiceContent = document.getElementById('koto-practice-content');
+    const trio = document.getElementById('koto-trio-panel');
+    const trioReturn = document.getElementById('koto-trio-return');
+    if (trioReturn) trioReturn.hidden = true;
+    if (['listening','shadowing','exam'].includes(tab)) {
+      if (practiceContent) practiceContent.hidden = true;
+      if (particleWall) particleWall.hidden = true;
+      openTrio(tab);
+      return;
+    }
+    if (trio) trio.hidden = true;
     if (practiceContent) practiceContent.hidden = tab==='particles';
     if (particleWall) particleWall.hidden = tab!=='particles';
     if (tab==='particles') {
