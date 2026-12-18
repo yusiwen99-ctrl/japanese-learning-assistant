@@ -761,9 +761,8 @@ async function boot() {
       has(_facade, property) { return property === 'playSequence' || property === 'prefetchEntries' || property in engine; }
     });
     window.__kotoAudioLatestInstalled = true;
-    const idlePrefetch = () => { try { prefetchEntries(['reading02_1','reading02_2','reading02_3','reading02_4','reading02_5','reading03_1','reading03_2','reading03_3']); } catch (_) {} };
-    if (window.requestIdleCallback) window.requestIdleCallback(idlePrefetch, { timeout: 6000 });
-    else window.setTimeout(idlePrefetch, 3500);
+    // No idle MP3 prefetch: on 4G it competed with cover images and
+    // the reading player now preloads its own blobs on article open.
   }
 
   // Delay TTS only after cancel() has actually been called; do not enqueue silent unlock utterances.
