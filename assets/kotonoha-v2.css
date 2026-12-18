@@ -1606,3 +1606,52 @@ body.koto-v2::before{display:none!important;content:none!important}
 body.koto-v2 *,body.koto-v2 *::before,body.koto-v2 *::after{animation:none!important;transition:none!important}
 body.koto-v2 button:active,body.koto-v2 .tile:active,body.koto-v2 .word:active,body.koto-v2 .lesson:active,body.koto-v2 .card:active,body.koto-v2 [role="button"]:active{transform:none!important;opacity:1!important}
 body.koto-v2 .page{animation:none!important;transform:none!important}
+
+/* ===== 食品製造業内页重做 (Quinn 18:04: 仍老版本白卡嵌套/藏青字/空圆圈) =====
+   效果图: 大图+衬线大标题+三标签下划线, 内容开放排版无卡片。
+   纯 CSS 覆盖旧 .card/.lesson/.word 与内联样式, 数据功能不动;
+   防抖: 无 backdrop/动画/实时滤镜, 纹理用预渲染单层变量。 */
+#industry .card{background:transparent!important;background-image:none!important;border:0!important;border-bottom:1px solid var(--koto-line-soft,#E4DCCB)!important;border-radius:0!important;box-shadow:none!important;padding:20px 2px!important;margin:0!important}
+#industry .card>b{display:block;font-family:var(--font-serif);font-size:20px;font-weight:600;color:#24402F;letter-spacing:.04em;margin:0 0 6px}
+#industry .card .sub{font-size:13.5px!important;color:#6B7A6E!important;line-height:1.7}
+#industry .industry-hero-emoji{display:none!important}
+#industry .industry-hero-title{font-size:22px!important}
+/* 场景/筛选胶囊: 暖米纹理, 选中墨绿 */
+#industry .industry-chip-row{gap:8px;margin:12px 0 4px}
+#industry .industry-chip-row button{min-height:38px;padding:8px 15px;border:1px solid var(--koto-line-soft,#E4DCCB)!important;border-radius:999px;background-color:rgba(248,241,226,.85)!important;background-image:var(--koto-texture-layers)!important;background-size:var(--koto-texture-size)!important;color:#33523F!important;font-size:14px;font-weight:600;box-shadow:none!important}
+#industry .industry-chip-row button.is-active{background-color:#33523F!important;color:#FFFDF8!important;border-color:#33523F!important}
+/* 场景头: 去浅黄块, 开放标题 */
+#industrySceneContent>div:first-child{background:transparent!important;padding:14px 2px 2px!important;border-radius:0!important}
+#industrySceneContent>div:first-child>div:first-child{display:none!important}
+#industrySceneContent>div:first-child>b{font-family:var(--font-serif);font-size:19px;color:#24402F}
+#industrySceneContent h4{font-family:var(--font-serif);font-size:16px;color:#24402F;margin:18px 0 4px!important}
+/* 对话开放行: 角色色标 + 圆形播放钮 */
+#industry .lesson{background:transparent!important;border:0!important;border-bottom:1px solid var(--koto-line-soft,#E4DCCB)!important;border-left:0!important;border-radius:0!important;box-shadow:none!important;padding:16px 2px!important;margin:0!important}
+#industry .lesson>b{font-size:15px;color:#557B5D!important;letter-spacing:.06em}
+#industry .lesson:nth-child(even)>b{color:#557B9A!important}
+#industry .lesson p{font-size:16.5px!important;color:#24402F!important;line-height:1.75;margin:6px 0!important}
+#industry .lesson p:last-of-type{font-size:14px!important;color:#6B7A6E!important}
+#industry .lesson button.secondary,#industry .word button.audio-play-button{width:46px;height:46px;min-width:46px;min-height:46px;padding:0;border-radius:50%;border:1px solid var(--koto-line-soft,#E4DCCB)!important;background-color:rgba(248,241,226,.9)!important;background-image:var(--koto-texture-layers)!important;background-size:var(--koto-texture-size)!important;color:#33523F!important;font-size:0;display:inline-flex;align-items:center;justify-content:center;box-shadow:none!important}
+#industry .speaker-icon{width:21px;height:21px;stroke:#33523F!important;fill:none!important;flex:0 0 auto}
+/* 词汇开放行 */
+#industry .industry-word-list .word{background:transparent!important;border:0!important;border-bottom:1px solid var(--koto-line-soft,#E4DCCB)!important;border-radius:0!important;box-shadow:none!important;padding:15px 2px!important;margin:0!important}
+#industry .industry-word-list .jp{font-size:20px;font-weight:600;color:#24402F!important;line-height:1.45}
+#industry .industry-word-list .kana{font-size:14px;color:#6B7A6E!important;margin-top:2px}
+#industry .industry-word-list .meaning{font-size:14px;color:#6B7A6E!important;margin-top:1px}
+/* 生产流程四步开放排 */
+#industry .detailgrid{gap:0 18px;margin-top:8px}
+#industry .detailgrid>div{background:transparent!important;border:0!important;border-top:1px solid var(--koto-line-soft,#E4DCCB);border-radius:0!important;padding:12px 2px!important;font-size:15px;color:#24402F!important}
+#industry .detailgrid small{display:block;font-family:var(--font-serif);font-size:13px;color:#B85C38!important;margin-bottom:3px}
+/* 考试/角色扮演: ABC 选项行 + 反馈开放 */
+#industry .btn{background:#33523F!important;color:#FFFDF8!important;border:0!important;border-radius:999px;min-height:48px;padding:11px 24px;font-size:15.5px;font-weight:600;box-shadow:none!important}
+#industry button.secondary:not(.lesson button):not(.word button):not(.industry-chip-row button){background-color:rgba(255,253,248,.7)!important;background-image:var(--koto-texture-layers)!important;background-size:var(--koto-texture-size)!important;border:1px solid var(--koto-line-soft,#E4DCCB)!important;border-radius:14px;color:#24402F!important;padding:13px 16px;font-size:15.5px;box-shadow:none!important}
+#industry button.answer-correct{background-color:#DCE5D2!important;border-color:#87A88B!important;color:#24402F!important}
+#industry button.answer-incorrect{background-color:#F3DCCB!important;border-color:#C96A45!important;color:#8A3B1E!important}
+#industry .pill{background:rgba(217,164,65,.2)!important;color:#8A5A2B!important;font-size:12.5px;padding:5px 12px}
+#industry .notice{background:transparent!important;border:0!important;border-left:3px solid #C96A45!important;border-radius:0!important;padding:10px 0 10px 14px!important;margin:14px 0!important;font-size:13.5px!important;color:#6B7A6E!important;line-height:1.75}
+#industry [style*="background:#fff"],#industry [style*="background:white"],#industry [style*="background:#f5f7f1"]{background:transparent!important}
+#industrySceneContent .card>div>div{background:transparent!important;border:0!important;border-top:1px solid var(--koto-line-soft,#E4DCCB)!important;border-radius:0!important;padding:10px 2px!important;min-width:44%}
+
+/* 全站返回胶囊统一 (Quinn 18:05: 短文页鼠尾草底+白边覆盖不匀):
+   暖米纹理底 + 墨绿字 + 细边, 覆盖所有返回入口 */
+.koto-back-btn,#koto-reading-back,#koto-course-back,#koto-library-back,#koto-legacy-back,#koto-back-home{background-color:rgba(248,241,226,.9)!important;background-image:var(--koto-texture-layers)!important;background-size:var(--koto-texture-size)!important;color:#24402F!important;border:1px solid var(--koto-line-soft,#E4DCCB)!important;border-radius:999px!important;padding:7px 16px!important;font-size:13.5px!important;font-weight:600;cursor:pointer;box-shadow:none!important;margin-bottom:12px}

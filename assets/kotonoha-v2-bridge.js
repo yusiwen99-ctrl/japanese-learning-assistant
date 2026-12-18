@@ -302,9 +302,24 @@ const enhanceFood = () => {
     let key='talk';
     if(node.classList?.contains('industry-hero-card')||node.classList?.contains('industry-roleplay-card'))key='talk';
     else
-    if(/分主题词汇|配对训练|生产流程|工厂常用指令/.test(txt))key='words';
+    if(/分主题词汇|配对训练|生产流程/.test(txt))key='words';
+    else if(/工厂常用指令/.test(txt))key='talk';
     else if(/听力|考核|考试|测验|小测|情景考试|综合/.test(txt))key='exam';
     panels[key].append(node);
+  });
+  // chip active state: scene tabs re-render with inline bg (active != #fff);
+  // mirror it into .is-active for the open-layout CSS, strip leading emoji.
+  const syncChips=()=>{
+    page.querySelectorAll('#industrySceneTabs button').forEach(b=>{
+      b.classList.toggle('is-active',!!b.style.background&&b.style.background!=='rgb(255, 255, 255)'&&b.style.background!=='#fff');
+      b.textContent=b.textContent.replace(/^[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F\s]+/u,'');
+    });
+  };
+  syncChips();
+  const sceneTabs=document.getElementById('industrySceneTabs');
+  if(sceneTabs)new MutationObserver(syncChips).observe(sceneTabs,{childList:true});
+  page.querySelectorAll('.industry-chip-row button[onclick*="renderIndustryWords"]').forEach(b=>{
+    b.addEventListener('click',()=>{b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('is-active',x===b));});
   });
 };
 
