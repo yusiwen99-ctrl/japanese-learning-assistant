@@ -255,6 +255,22 @@ const enhanceMeInner=(pageId)=>{
     }
   });
   page.classList.add('koto-me-inner');
+  if(pageId==='progress'){
+    // 学習記録去重复: 词汇概览/今日时间/错题/食品记录/数据管理与マイページ目录重复,只留课程练习记录+復習重点.
+    // 重复卡只隐藏不删 DOM: myKnown/myWrong/industryProgressSummary/progressTimer 仍被我的页与计时读取.
+    page.classList.add('koto-records-dedup');
+    const title=page.querySelector('.profile-title'); if(title)title.textContent='学習記録';
+    const sub=page.querySelector('.profile-subtitle'); if(sub)sub.textContent='課程と練習の記録';
+    page.querySelectorAll('.profile-group-title').forEach(n=>n.classList.add('koto-records-hide'));
+    page.querySelectorAll('.card').forEach(card=>{
+      const keep=['review','course-records'].includes(card.dataset.action);
+      card.classList.toggle('koto-records-keep',keep);
+      card.classList.toggle('koto-records-hide',!keep);
+    });
+    page.querySelectorAll('.profile-group').forEach(g=>{
+      if(!g.querySelector('.koto-records-keep'))g.classList.add('koto-records-hide');
+    });
+  }
 };
 
 const enhanceKana = () => {

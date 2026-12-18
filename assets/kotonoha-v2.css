@@ -2386,3 +2386,16 @@ body.koto-v2 .audio-speed-controls{bottom:calc(90px + env(safe-area-inset-bottom
 .koto-me-progress-track{flex:1;height:8px;border-radius:999px;background:#EADFC8;overflow:hidden}
 .koto-me-progress-track i{display:block;height:100%;width:0;border-radius:999px;background:#9DB89A}
 .koto-me-progress span{font-size:12.5px;font-weight:600;color:#3E5546;white-space:nowrap}
+
+/* 学習記録去重复: 只留课程练习记录+復習重点,融底细线字深,静态防抖 */
+body.koto-v2 #progress.koto-records-dedup .koto-records-hide{display:none!important}
+body.koto-v2 #progress.koto-records-dedup .profile-header{padding:4px 2px 10px}
+body.koto-v2 #progress.koto-records-dedup .profile-title{font-family:var(--font-serif);font-size:27px;font-weight:700;color:#122E21;margin:0}
+body.koto-v2 #progress.koto-records-dedup .profile-subtitle{font-size:13px;font-weight:600;color:#3E5546;margin:4px 0 0}
+body.koto-v2 #progress.koto-records-dedup .profile-group{display:flex;flex-direction:column;background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+body.koto-v2 #progress.koto-records-dedup .card.koto-records-keep{background:#FBF2E4!important;background-image:none!important;border:1px solid #E3D5BE!important;border-radius:14px!important;box-shadow:none!important;padding:16px!important;margin:0 0 12px!important;color:#1C3D2E}
+body.koto-v2 #progress.koto-records-dedup .card[data-action="course-records"]{order:1}
+body.koto-v2 #progress.koto-records-dedup .card[data-action="review"]{order:2}
+body.koto-v2 #progress.koto-records-dedup .card.koto-records-keep>b{font-size:17px;font-weight:700;color:#122E21}
+body.koto-v2 #progress.koto-records-dedup .card.koto-records-keep .sub{font-size:13.5px;font-weight:600;color:#2A4A3A;line-height:1.7}
+body.koto-v2 #progress.koto-records-dedup .card.koto-records-keep button{border:1px solid #E3D5BE;background:#FFF9F0;border-radius:999px;padding:8px 18px;font-size:13.5px;font-weight:600;color:#1C3D2E;cursor:pointer}
