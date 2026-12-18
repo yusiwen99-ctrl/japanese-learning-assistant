@@ -169,6 +169,56 @@ async function boot() {
   const response = await fetch('./assets/kotonoha-v2-shell.html', { cache: 'no-cache' });
   if (!response.ok) throw new Error('新版主外壳加载失败：HTTP ' + response.status);
   host.innerHTML = await response.text();
+
+  // Audio resilience belongs in this adapter: keep the legacy audio engine byte-identical.
+  if (window.KotonohaAudio && !window.__kotoAudioStabilityInstalled) {
+    const engine = window.KotonohaAudio;
+    let playbackTimer = null;
+    window.KotonohaAudio = new Proxy(engine, {
+      get(target, property) {
+        const value = Reflect.get(target, property, target);
+        if (['playText', 'playEntry', 'playDictionary'].includes(property) && typeof value === 'function') {
+          return (...args) => {
+            if (playbackTimer) window.clearTimeout(playbackTimer);
+            playbackTimer = window.setTimeout(() => {
+              playbackTimer = null;
+              try { window.speechSynthesis?.cancel(); } catch (_) {}
+              value.apply(target, args);
+            }, 90);
+            return true;
+          };
+        }
+        return typeof value === 'function' ? value.bind(target) : value;
+      }
+    });
+    window.__kotoAudioStabilityInstalled = true;
+  }
+
+  // iOS Safari requires speech synthesis to be primed during a real user gesture.
+  let speechUnlockAttempted = false;
+  let speechUnlocked = false;
+  const primeSpeech = () => {
+    if (speechUnlockAttempted || speechUnlocked) return;
+    const synth = window.speechSynthesis;
+    const Utterance = window.SpeechSynthesisUtterance;
+    if (!synth || typeof Utterance !== 'function') return;
+    speechUnlockAttempted = true;
+    try {
+      synth.cancel();
+      synth.getVoices();
+      const unlock = new Utterance('あ');
+      unlock.lang = 'ja-JP';
+      unlock.volume = 0;
+      unlock.rate = 1;
+      unlock.onstart = () => { speechUnlocked = true; };
+      unlock.onerror = () => { speechUnlockAttempted = false; };
+      synth.speak(unlock);
+    } catch (_) {
+      speechUnlockAttempted = false;
+    }
+  };
+  document.addEventListener('pointerdown', primeSpeech, { once: true, capture: true });
+  document.addEventListener('touchstart', primeSpeech, { once: true, passive: true, capture: true });
   const heroImage = document.getElementById('koto-hero-img');
   heroImage?.addEventListener('error', () => { heroImage.style.display = 'none'; });
 
