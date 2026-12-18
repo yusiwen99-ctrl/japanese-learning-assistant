@@ -31,6 +31,17 @@ const notify = message => {
   if (legacyMode) el.classList.toggle('hide', !message);
 };
 
+// Legacy showModal() locks document scroll (html/body.modal-open +
+// inline overflow:hidden). In v2 the modal is reparented as an inline
+// course-detail page, so that lock must never survive: it froze touch
+// scrolling on every view after opening a lesson (iPhone Safari).
+const unlockDocumentScroll = () => {
+  document.documentElement.classList.remove('modal-open');
+  document.body.classList.remove('modal-open');
+  document.documentElement.style.overflow = '';
+  document.body.style.overflow = '';
+};
+
 const showLegacy = async page => {
   const ready = await waitFor(() =>
     typeof window.go === 'function' &&
@@ -77,6 +88,8 @@ const openLegacyRoute = async target => {
   if (target === 'course-n5' || target === 'course-n4') {
     if (!v2Api) return;
     await waitBridgeReady();
+    unlockDocumentScroll();
+    notify('');
     document.body.classList.remove('koto-legacy-active', 'koto-course-detail-open');
     const coursesEl = document.getElementById('courses');
     const courseMount = document.getElementById('koto-course-mount');
@@ -154,7 +167,10 @@ async function boot() {
     };
     const playLatest = (invoke) => {
       cancelSequence();
-      try { engine.stop(); } catch (_) {}
+      // Do NOT pre-stop here: engine.play* already stops once internally.
+      // A second reset (removeAttribute('src') + load()) in the same tick
+      // makes Safari abort the following play() promise intermittently,
+      // which then fell back to delayed TTS outside the user gesture.
       try { return invoke(); } catch (_) { return false; }
     };
     const playSequence = (texts) => {
@@ -166,7 +182,6 @@ async function boot() {
       const playNext = () => {
         if (token !== generation || index >= items.length) return;
         const text = items[index++];
-        try { engine.stop(); } catch (_) {}
         try { engine.playText(text); } catch (_) {}
         const started = Date.now();
         let sawActive = false;
@@ -209,11 +224,16 @@ async function boot() {
     const nativeCancel = synth.cancel.bind(synth);
     const nativeSpeak = synth.speak.bind(synth);
     let lastCancelAt = 0;
+    let cancelInterruptedSpeech = false;
     let speechGeneration = 0;
     let pendingTimer = null;
     try {
       synth.cancel = function(...args) {
         speechGeneration++;
+        // Only a cancel that actually interrupted speech needs the gap.
+        // Delaying every speak() pushed it outside the tap gesture, and
+        // iOS Safari then drops TTS intermittently (words/sentences).
+        cancelInterruptedSpeech = !!(synth.speaking || synth.pending);
         lastCancelAt = Date.now();
         if (pendingTimer) { window.clearTimeout(pendingTimer); pendingTimer = null; }
         return nativeCancel(...args);
@@ -222,7 +242,7 @@ async function boot() {
         if (utterance && utterance.volume === 0 && String(utterance.text || '') === 'あ') return;
         const generation = ++speechGeneration;
         if (pendingTimer) { window.clearTimeout(pendingTimer); pendingTimer = null; }
-        const wait = Math.max(0, 130 - (Date.now() - lastCancelAt));
+        const wait = cancelInterruptedSpeech ? Math.max(0, 130 - (Date.now() - lastCancelAt)) : 0;
         if (wait) {
           pendingTimer = window.setTimeout(() => {
             pendingTimer = null;
@@ -238,7 +258,7 @@ async function boot() {
   // Keep the actual user gesture synchronous for MP3/TTS playback; no silent speech unlock.
   if (typeof window.speak === 'function' && !window.__kotoSpeakGestureInstalled) {
     window.speak = function(text,button) { return window.KotonohaAudio?.playText(String(text ?? ''),null,button) ?? false; };
-    if (typeof window.speakEntry === 'function') window.speakEntry = function(id,text,button) { return window.KotonohaAudio?.playEntry(String(id),null,button,String(text||'')) ?? false; };
+    if (typeof window.speakEntry === 'function') window.speakEntry = function(id,text,button) { const word = Array.isArray(window.KOTONOHA_WORDS) ? window.KOTONOHA_WORDS.find(item => String(item.id) === String(id)) : null; return window.KotonohaAudio?.playEntry(String(id),null,button,String(word?.ttsText || word?.kana || text || '')) ?? false; };
     if (typeof window.playVerbDictionaryAudio === 'function') window.playVerbDictionaryAudio = function(text,button) { return window.KotonohaAudio?.playDictionary(String(text),null,button) ?? false; };
     window.__kotoSpeakGestureInstalled = true;
   }
@@ -275,6 +295,8 @@ async function boot() {
   }
 
   const resetCourseDetail = () => {
+    unlockDocumentScroll();
+    notify('');
     document.body.classList.remove('koto-course-embedded', 'koto-course-detail-open');
     const courseMount = document.getElementById('koto-course-mount');
     const detailMount = document.getElementById('koto-course-detail-mount');
@@ -384,6 +406,8 @@ async function boot() {
   };
 
   function selectPracticeTab(tab) {
+    unlockDocumentScroll();
+    notify('');
     const map = {listening:'listening',shadowing:'shadowing',vocab:'vocab',particles:'particles',exam:'exam'};
     document.querySelectorAll('[data-ptab]').forEach(button => {
       button.classList.toggle('is-active',button.dataset.ptab===tab);
@@ -494,6 +518,7 @@ async function boot() {
     if (detailMount) detailMount.hidden = false;
     if (status) status.hidden = true;
     document.body.classList.add('koto-course-detail-open');
+    unlockDocumentScroll();
     v2Api?.showView('course');
     window.scrollTo({ top: 0, behavior: 'instant' });
   };
@@ -573,6 +598,7 @@ async function boot() {
   const openLessonOriginal = window.openLesson;
   window.openLesson = function(lessonId,...args) {
     const result = openLessonOriginal.call(this,lessonId,...args);
+    unlockDocumentScroll();
     showCourseDetail();
     const modalContent = document.getElementById('modalContent');
     if (modalContent) {

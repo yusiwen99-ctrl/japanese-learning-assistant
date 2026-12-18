@@ -618,3 +618,48 @@ body.koto-v2{-webkit-tap-highlight-color:transparent;}
 .koto-shell button,.koto-bottom-nav button,.koto-course-tabs button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
 .koto-search-input,.koto-shell input{font-size:16px!important;}
 .koto-bottom-nav{padding-bottom:calc(6px + env(safe-area-inset-bottom))!important;}
+
+/* ===== Muse fix round 2: Safari scroll lock + visual spec gaps ===== */
+/* Legacy modal scroll-lock must never freeze the v2 shell (modal is an
+   inline page here). !important beats the inline overflow:hidden. */
+html:has(body.koto-v2:not(.koto-legacy-active)),
+body.koto-v2:not(.koto-legacy-active){
+  overflow-x:clip!important;overflow-y:visible!important;
+  overscroll-behavior-y:auto!important;height:auto!important;
+}
+.koto-shell,.koto-view{touch-action:pan-y;}
+.koto-shell button,.koto-bottom-nav button{touch-action:manipulation;}
+/* Font stacks: Mincho for Japanese serif, Songti for Chinese serif,
+   Hiragino Sans + PingFang for body (iPhone Safari fallbacks). */
+:root{
+  --font-serif:"Hiragino Mincho ProN","YuMincho","Songti SC","STSong","Noto Serif JP","Noto Serif SC",serif!important;
+  --font-jp:"Hiragino Sans","PingFang SC","Yu Gothic","Noto Sans JP","Noto Sans SC",sans-serif!important;
+}
+/* Practice pages: hide duplicated legacy switcher (v2 tabs already exist)
+   and recolor legacy navy/grey text to spec ink/muted. */
+#koto-practice-content .practice-switcher{display:none!important;}
+#koto-practice-content,#koto-practice-content p,#koto-practice-content label,
+#koto-practice-content li,#koto-practice-content .sub{color:#2F4A3E!important;}
+#koto-practice-content .sub{color:#6B7A6E!important;font-size:13px!important;}
+#koto-practice-content input[type="search"],#koto-practice-content input.field,
+#koto-practice-content select.field{background:#FFFDF8!important;border:1px solid #E4DCCB!important;
+  border-radius:14px!important;color:#2F4A3E!important;font-size:16px!important;min-height:48px;}
+#koto-practice-content .vocab-category-tabs button,#koto-practice-content .vocab-status-tabs button{
+  background:#FFFDF8!important;border:1px solid #E4DCCB!important;color:#2F4A3E!important;
+  border-radius:999px!important;min-height:40px;font-size:14px!important;}
+#koto-practice-content .vocab-category-tabs button.is-active,
+#koto-practice-content .vocab-status-tabs button.is-active{background:#C9D2B8!important;color:#2F4A3E!important;}
+#koto-practice-content .word{background:#FFFDF8!important;border:1px solid #E4DCCB!important;border-radius:16px!important;}
+#koto-practice-content .word .jp,#koto-practice-content .jp{color:#2F4A3E!important;font-size:19px!important;}
+#koto-practice-content .kana,#koto-practice-content .meaning{color:#6B7A6E!important;font-size:13px!important;}
+/* Course detail: spec ink instead of legacy navy, no nested-card look. */
+#koto-course-detail-mount #modalContent,#koto-course-detail-mount #modalContent p,
+#koto-course-detail-mount #modalContent .jp,#koto-course-detail-mount #modalContent .word .jp{color:#2F4A3E!important;}
+#koto-course-detail-mount #modalContent .kana,#koto-course-detail-mount #modalContent .meaning,
+#koto-course-detail-mount #modalContent .sub{color:#6B7A6E!important;font-size:13px!important;}
+#koto-course-detail-mount #modalContent .word,#koto-course-detail-mount #modalContent .lesson{
+  background:transparent!important;border:0!important;border-bottom:1px solid #E4DCCB!important;border-radius:0!important;}
+#koto-course-detail-mount #modalContent .detail{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;}
+/* Reading + learn rows keep spec colors */
+#koto-reading-mount p,#koto-reading-mount .reading-zh{color:#6B7A6E!important;}
+#koto-reading-mount .reading-jp{color:#2F4A3E!important;}
