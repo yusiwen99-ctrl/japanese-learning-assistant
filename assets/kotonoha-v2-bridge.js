@@ -1411,7 +1411,6 @@ async function boot() {
     const hm = timer ? timer.replace(/^(\d+):(\d+):\d+$/,'$1:$2') : '';
     setText('koto-timer-display', hm);
     syncTimerPill();
-    setText('koto-me-today', hm);
     setText('koto-me-mastered', mastered);
     setText('koto-me-due', due);
     const masteredNum=parseInt(mastered,10);

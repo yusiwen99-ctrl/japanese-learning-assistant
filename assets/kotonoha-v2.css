@@ -572,7 +572,7 @@ body.koto-v2 #koto-v2-shell-host {display:block!important;background:var(--koto-
 
 
 /* My-page summary and vocabulary card scale */
-#koto-me-today,#koto-me-mastered,#koto-me-due {font:24px/1.2 var(--font-serif)!important;color:var(--koto-ink)!important;display:block;margin-top:4px;}
+#koto-me-mastered,#koto-me-due {font:24px/1.2 var(--font-serif)!important;color:var(--koto-ink)!important;display:block;margin-top:4px;}
 .koto-view[data-koto-view="me"] .koto-row {min-height:56px!important;}
 #koto-practice-content #flashcardCard {background:var(--koto-card)!important;border:1px solid var(--koto-line)!important;border-radius:20px!important;box-shadow:none!important;padding:18px!important;}
 #koto-practice-content #flashcardJapanese {font:34px/1.25 var(--font-serif)!important;color:var(--koto-ink)!important;}
