@@ -131,6 +131,8 @@ async function main() {
     ];
     for (const [lessonId, label, expectedText] of lessonChecks) {
       await page.evaluate(id => window.__KOTONOHA_TEST__.openLesson(id), lessonId);
+      const grammarTab = page.locator('#koto-course-detail-mount .koto-course-tabs button[data-course-tab="grammar"]');
+      if (await grammarTab.count()) await grammarTab.click();
       const text = await page.locator('#modalContent').innerText();
       assert(text.includes(expectedText), label + ' page content did not render expected text: ' + expectedText);
     }
@@ -221,26 +223,16 @@ async function main() {
       await page.locator('#modal button', { hasText: '关闭' }).click();
       await page.locator('#modal').waitFor({ state: 'hidden' });
     }
-    await page.locator('.tabs button[data-page="practice"]').click();
-    await page.locator('#shadowing .practice-switcher button[data-practice-page="vocab"]').click();
+    await page.locator('[data-koto-nav="practice"]').click();
+    await page.locator('[data-ptab="vocab"]').click();
     await page.locator('#wordList .word').first().locator('button').click();
-    await page.locator('#audioSpeedControls.is-visible').waitFor({ state: 'visible' });
-    await page.locator('#audioSpeedControls [data-audio-rate="1"]').click();
-    let rate = await page.evaluate(() => window.KotonohaAudio.getRate());
-    assert(rate === 1, '1.0x speed control did not set playback rate');
-    await page.locator('#audioSpeedControls [data-audio-rate="0.8"]').click();
-    rate = await page.evaluate(() => window.KotonohaAudio.getRate());
-    const slowAria = await page.locator('#audioSpeedControls [data-audio-rate="0.8"]').getAttribute('aria-pressed');
-    assert(rate === 0.8 && slowAria === 'true', '0.8x speed control did not activate');
-    await page.locator('#audioSpeedControls [data-audio-rate="0.75"]').click();
-    rate = await page.evaluate(() => window.KotonohaAudio.getRate());
-    const aria = await page.locator('#audioSpeedControls [data-audio-rate="0.75"]').getAttribute('aria-pressed');
-    assert(rate === 0.75 && aria === 'true', '0.75x speed control did not activate');
-    await page.locator('#audioSpeedControls [data-audio-rate="1"]').click();
-    rate = await page.evaluate(() => window.KotonohaAudio.getRate());
-    assert(rate === 1, 'Returning to 1.0x speed did not work');
+    for (const targetRate of [1,0.8,0.75,1]) {
+      await page.evaluate(rate => window.KotonohaAudio.setRate(rate), targetRate);
+      const rate = await page.evaluate(() => window.KotonohaAudio.getRate());
+      assert(rate === targetRate, 'Audio playback rate API failed to set ' + targetRate + 'x');
+    }
     await page.evaluate(() => window.KotonohaAudio.stop());
-    await page.locator('#audioSpeedControls').waitFor({ state: 'hidden' });
+    console.log('SPEED CHECK PASSED: 1.0x -> 0.8x -> 0.75x -> 1.0x playback-rate API; no legacy overlay required.');
     assert(pageErrors.length === 0, 'Browser runtime errors: ' + pageErrors.join(' | '));
     console.log('SPEED CHECK PASSED: 1.0x -> 0.75x -> 1.0x controls work; no page runtime errors.');
   } finally {

@@ -4,10 +4,36 @@ const http=require('node:http');
 const path=require('node:path');
 const {chromium}=require('playwright');
 const root=path.resolve(__dirname,'..');
-const server=http.createServer((req,res)=>{const pathname=new URL(req.url,'http://127.0.0.1').pathname;const file=path.resolve(root,pathname==='/'?'index.html':pathname.slice(1));if(file!==root&&!file.startsWith(root+path.sep)){res.writeHead(403).end();return;}fs.readFile(file,(error,bytes)=>{if(error){res.writeHead(404).end();return;}res.writeHead(200,{'content-type':file.endsWith('.js')?'text/javascript':file.endsWith('.css')?'text/css':file.endsWith('.json')?'application/json':file.endsWith('.mp3')?'audio/mpeg':'text/html'}).end(bytes);});});
+const server=http.createServer((req,res)=>{const pathname=decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname);const file=path.resolve(root,pathname==='/'?'index.html':pathname.slice(1));if(file!==root&&!file.startsWith(root+path.sep)){res.writeHead(403).end();return;}fs.readFile(file,(error,bytes)=>{if(error){res.writeHead(404).end();return;}res.writeHead(200,{'content-type':file.endsWith('.js')?'text/javascript':file.endsWith('.css')?'text/css':file.endsWith('.json')?'application/json':file.endsWith('.mp3')?'audio/mpeg':'text/html'}).end(bytes);});});
 function assert(ok,message){if(!ok)throw new Error(message);}
 (async()=>{await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));const browser=await chromium.launch({headless:true});const page=await browser.newPage({viewport:{width:390,height:844}});const errors=[];page.on('pageerror',error=>errors.push(error.message));await page.addInitScript(()=>{localStorage.setItem('jpStudyApp_v1',JSON.stringify({lessonStatus:{'n5-l01':'completed','n5-l08':'review'}}));});try{
  await page.goto('http://127.0.0.1:'+server.address().port+'/',{waitUntil:'domcontentloaded'});
+ if(await page.locator('body.koto-v2').count()){
+  await page.locator('#koto-v2-root [data-koto-view="home"]').waitFor({state:'visible',timeout:30000});
+  await page.waitForFunction(()=>!!window.KOTONOHA_V2&&typeof window.go==='function'&&window.KotonohaAudio);
+  assert(await page.locator('.app').evaluate(node=>getComputedStyle(node).display==='none'),'Legacy five-column app frame is visible');
+  await page.locator('[data-koto-nav="learn"]').click();
+  await page.locator('[data-koto-open="course-n5"]').click();
+  await page.locator('#koto-course-mount #lessonList .lesson[data-lesson-id="n5-l25"]').waitFor({state:'visible'});
+  assert(await page.locator('#koto-course-mount #lessonList .lesson').count()===25,'V2 N5 directory must contain 25 lessons');
+  await page.locator('#koto-course-mount #lessonList .lesson[data-lesson-id="n5-l25"]').click();
+  await page.locator('#koto-course-detail-mount .koto-course-tabs button').first().waitFor({state:'visible'});
+  assert(await page.locator('#koto-course-detail-mount .koto-course-tabs button').count()===4,'V2 course detail must expose four tabs');
+  assert(!(await page.locator('#koto-course-detail-mount').innerText()).includes('完成前序课程'),'Lesson 25 remains blocked by prerequisite gating');
+  await page.evaluate(()=>window.closeModal());
+  await page.locator('#koto-v2-root [data-koto-view="learn"]').waitFor({state:'visible'});
+  await page.locator('[data-koto-nav="practice"]').click();
+  await page.locator('[data-ptab="particles"]').click();
+  assert(await page.locator('#koto-particle-wall-mount .koto-particle-tile').count()===12,'V2 particle atlas must contain 12 particles');
+  await page.locator('#koto-particle-wall-mount .koto-particle-tile[data-particle="は"]').click();
+  assert(await page.locator('#koto-particle-detail-mount .koto-pd-panel .koto-pd-block').count()>0,'V2 particle examples must expand');
+  const progress=await page.evaluate(()=>{const state=JSON.parse(localStorage.getItem('jpStudyApp_v1')||'{}');return state.lessonStatus?.['n5-l01'];});
+  assert(progress==='completed','Existing lesson completion data was not preserved');
+  await page.evaluate(()=>window.KotonohaSfx?.playAnswer(true));
+  assert(errors.length===0,'V2 browser console errors: '+errors.join(' | '));
+  console.log('STEP1_V2_FEATURE_SMOKE_OK '+JSON.stringify({n5Lessons:25,courseTabs:4,particleTiles:12,progress,audioSfx:true,consoleErrors:errors.length}));
+  return;
+ }
  await page.waitForFunction(()=>typeof window.go==='function'&&window.KotonohaSfx&&document.querySelectorAll('#lessonList .lesson').length>0);
  await page.locator('.tabs button[data-page="courses"]').click();
  const courseState=await page.evaluate(()=>({count:document.querySelectorAll('#lessonList .lesson').length,completed:document.querySelector('#lessonList [data-lesson-id="n5-l01"]')?.textContent||'',lockedText:document.querySelector('#lessonList')?.textContent.includes('按顺序解锁'),stages:[...document.querySelectorAll('.course-stage-pill')].map(x=>x.textContent),n2:!!document.getElementById('n2LevelTrigger'),n1:!!document.getElementById('n1LevelTrigger')}));

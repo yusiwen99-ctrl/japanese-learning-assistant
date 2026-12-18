@@ -79,15 +79,14 @@ function render(){
  const preview=$('dw-preview'),build=$('dw-build');
  if(preview&&build&&build.contains(preview))renderPreview(preview,item,module,completed);
  $('dw-traps').innerHTML=module.traps.map((trap,i)=>'<article class="dw-trap"><div class="dw-trap-label">易错提醒 '+(i+1)+'</div><p class="dw-mistake">'+esc(trap.mistake)+'</p><p class="dw-fix">'+esc(trap.fix)+'</p><p class="dw-trap-note">'+esc(trap.note)+'</p></article>').join('');
- $('dw-quizzes').innerHTML=module.quizzes.map((q,i)=>{const selected=quizAnswers[q.id],done=Number.isInteger(selected),correct=done&&selected===q.answer;return '<article class="dw-question"><h3>练习 '+(i+1)+'</h3><p>'+esc(q.prompt)+'</p><div class="dw-options">'+q.options.map((v,j)=>'<button type="button" data-dw-answer="'+j+'" data-dw-qid="'+esc(q.id)+'" '+(done?'disabled':'')+' class="'+(done&&j===selected?(correct?'is-correct':'is-wrong'):'')+'">'+esc(v)+'</button>').join('')+'</div><p class="dw-feedback">'+(done?(correct?'回答正确！':'正确答案：'+esc(q.options[q.answer])+'。')+esc(q.explanation):'请选择一个答案。')+'</p></article>';}).join('');
+ $('dw-quizzes').innerHTML=module.quizzes.map((q,i)=>{const selected=quizAnswers[q.id],done=Number.isInteger(selected),correct=done&&selected===q.answer;return '<article class="dw-question"><h3>练习 '+(i+1)+'</h3><p class="dw-prompt">'+esc(q.prompt)+'</p>'+(q.promptZh?'<p class="dw-prompt-zh">'+esc(q.promptZh)+'</p>':'')+'<div class="dw-options">'+q.options.map((v,j)=>'<button type="button" data-dw-answer="'+j+'" data-dw-qid="'+esc(q.id)+'" '+(done?'disabled':'')+' class="'+(done&&j===selected?(correct?'is-correct':'is-wrong'):'')+'">'+esc(v)+'</button>').join('')+'</div><p class="dw-feedback '+(done?(correct?'is-correct':'is-wrong'):'is-pending')+'" aria-live="polite">'+(done?(correct?'回答正确！':'正确答案：'+esc(q.options[q.answer])+'。')+esc(q.explanation):'请选择一个答案。')+'</p></article>';}).join('');
 }
 let quizAnswers={};
 function answerStep(key,value){
- const cue=window.KotonohaVerbWorkbench;if(cue&&typeof cue.playPositiveCue==='function')cue.playPositiveCue();
  const r=current(),e=expected(r),index={dimension:0,distance:1,usage:2}[key];
  if(index>step){feedback='请先完成前一步，再继续判断。';render();return;}
- if(value!==e[key]){answers[key]=value;feedback=key==='dimension'?'再看指代对象：物品还是地点／方向？':key==='distance'?'再对照说话人与听话人的位置，或是否在提问。':'注意词形功能：单独代词、名词前修饰，或礼貌方向表达。';render();return;}
- answers[key]=value;step=Math.max(step,index+1);
+ if(value!==e[key]){if(window.KotonohaSfx)window.KotonohaSfx.playAnswer(false);answers[key]=value;feedback=key==='dimension'?'再看指代对象：物品还是地点／方向？':key==='distance'?'再对照说话人与听话人的位置，或是否在提问。':'注意词形功能：单独代词、名词前修饰，或礼貌方向表达。';render();return;}
+ answers[key]=value;step=Math.max(step,index+1);if(window.KotonohaSfx){if(step>=3)window.KotonohaSfx.playPraise();else window.KotonohaSfx.playAnswer(true);}
  feedback=step===3?'三步全部正确！现在查看下方句子拼装预览。':'判断正确！继续下一步。';
  render();
  if(step>=3){const preview=$('dw-preview');if(preview)preview.scrollIntoView({behavior:'smooth',block:'nearest'});}
@@ -130,7 +129,7 @@ document.addEventListener('click',event=>{
  if(event.target.closest('[data-dem-back]')){back();return;}
  const tab=event.target.closest('[data-dw-module]');if(tab){moduleIndex=Number(tab.dataset.dwModule);const first=records.find(r=>r.module===moduleIndex);if(first)setRecord(first.item.id);return;}
  const choice=event.target.closest('[data-dw-step]');if(choice){answerStep(choice.dataset.dwStep,choice.dataset.dwValue);return;}
- const option=event.target.closest('[data-dw-answer]');if(option){const q=data.modules[moduleIndex].quizzes.find(x=>x.id===option.dataset.dwQid);if(!q||Object.prototype.hasOwnProperty.call(quizAnswers,q.id))return;quizAnswers[q.id]=Number(option.dataset.dwAnswer);render();return;}
+ const option=event.target.closest('[data-dw-answer]');if(option){const q=data.modules[moduleIndex].quizzes.find(x=>x.id===option.dataset.dwQid);if(!q||Object.prototype.hasOwnProperty.call(quizAnswers,q.id))return;quizAnswers[q.id]=Number(option.dataset.dwAnswer);if(window.KotonohaSfx){if(quizAnswers[q.id]===q.answer)window.KotonohaSfx.playPraise();else window.KotonohaSfx.playAnswer(false);}render();return;}
  if(event.target.closest('#dw-random')){const pool=records.filter(r=>r.module===moduleIndex&&r.item.id!==selectedId);const next=pool[Math.floor(Math.random()*pool.length)]||records[Math.floor(Math.random()*records.length)];moduleIndex=next.module;setRecord(next.item.id);return;}
  if(event.target.closest('#dw-reset')){reset();render();return;}
  if(event.target.closest('#dw-next')){const pool=records.filter(r=>r.module===moduleIndex);const index=pool.findIndex(r=>r.item.id===selectedId);const next=pool[(index+1)%pool.length];if(next)setRecord(next.item.id);return;}

@@ -15,11 +15,40 @@ function resetCharacterProgress(){if(readingProgressAudio&&readingProgressAudioH
 let readingProgressBoundaryHandler=null;
 function paintCharacterProgress(ratio){if(!readingProgressCard)return;const safeRatio=Math.max(0,Math.min(1,ratio));readingProgressCard.querySelectorAll('.reading-char-line').forEach(line=>{const chars=line.querySelectorAll('.reading-char');const current=safeRatio>=1?chars.length:Math.min(chars.length-1,Math.floor(safeRatio*chars.length));chars.forEach((node,index)=>{node.classList.toggle('is-read',index<current);node.classList.toggle('is-current',safeRatio<1&&index===current);});});}
 function startCharacterProgress(card,sentence){resetCharacterProgress();if(!card||!sentence)return;readingProgressCard=card;const primary=preferences.jp?sentence.jp:sentence.kana;readingProgressDuration=Math.max(1,Array.from(String(primary||'')).length/(7.2*(global.KotonohaAudio?.getRate?.()||1)));readingProgressStartedAt=0;readingProgressBoundarySeen=false;const updateFromAudio=()=>{const duration=readingProgressAudio&&readingProgressAudio.duration;if(duration&&Number.isFinite(duration)&&duration>0)paintCharacterProgress(readingProgressAudio.currentTime/duration);};const target=global.KotonohaAudio?.getPlaybackTarget?.();if(target&&target.audio){readingProgressAudio=target.audio;readingProgressAudioHandler=updateFromAudio;readingProgressAudio.addEventListener('timeupdate',readingProgressAudioHandler);}
-const bindUtterance=utterance=>{if(!utterance||readingProgressUtterance===utterance)return;readingProgressUtterance=utterance;readingProgressStartedAt=Date.now();readingProgressBoundaryHandler=event=>{if(!event||typeof event.charIndex!=='number')return;readingProgressBoundarySeen=true;if(readingProgressTimer!==null){global.clearInterval(readingProgressTimer);readingProgressTimer=null;}const length=Math.max(1,Array.from(String(primary||'')).length);paintCharacterProgress(event.charIndex/length);};if(utterance.addEventListener)utterance.addEventListener('boundary',readingProgressBoundaryHandler);else{const previous=utterance.onboundary;utterance.onboundary=event=>{if(typeof previous==='function')previous.call(utterance,event);readingProgressBoundaryHandler(event);};}readingProgressTimer=global.setInterval(()=>{if(readingProgressBoundarySeen)return;const rate=global.KotonohaAudio?.getRate?.()||1;const duration=Math.max(1,Array.from(String(primary||'')).length/(7.2*rate));paintCharacterProgress((Date.now()-readingProgressStartedAt)/1000/duration);},50);};
+const bindUtterance=utterance=>{if(!utterance||readingProgressUtterance===utterance)return;readingProgressUtterance=utterance;readingProgressStartedAt=Date.now();readingProgressBoundaryHandler=event=>{if(!event||typeof event.charIndex!=='number')return;readingProgressBoundarySeen=true;if(readingProgressTimer!==null){global.clearInterval(readingProgressTimer);readingProgressTimer=null;}const length=Math.max(1,Array.from(String(primary||'')).length);paintCharacterProgress(event.charIndex/length);};if(utterance.addEventListener)utterance.addEventListener('boundary',readingProgressBoundaryHandler);else{const previous=utterance.onboundary;utterance.onboundary=event=>{if(typeof previous==='function')previous.call(utterance,event);readingProgressBoundaryHandler(event);};}readingProgressTimer=global.setInterval(()=>{if(readingProgressBoundarySeen)return;const event=global.KotonohaAudio?.getDiagnostics?.().lastPlaybackEvent;if(event!=='playing'){readingProgressStartedAt=Date.now();return;}const rate=global.KotonohaAudio?.getRate?.()||1;const duration=Math.max(1,Array.from(String(primary||'')).length/(7.2*rate));paintCharacterProgress((Date.now()-readingProgressStartedAt)/1000/duration);},50);};
 const tick=()=>{if(!readingProgressCard)return;const playback=global.KotonohaAudio?.getPlaybackTarget?.();if(playback&&playback.audio&&playback.audio!==readingProgressAudio){readingProgressAudio=playback.audio;readingProgressAudioHandler=updateFromAudio;readingProgressAudio.addEventListener('timeupdate',readingProgressAudioHandler);}if(playback&&playback.utterance)bindUtterance(playback.utterance);if(readingProgressAudio)updateFromAudio();readingProgressFrame=global.requestAnimationFrame(tick);};readingProgressFrame=global.requestAnimationFrame(tick);}
-function resetReadingButtons(){document.querySelectorAll('.reading-play-button').forEach(b=>{b.textContent='音声を聞く';b.classList.remove('is-queue-playing');b.setAttribute('aria-pressed','false');});document.querySelectorAll('.reading-sentence-card.is-speaking').forEach(card=>card.classList.remove('is-speaking'));}
-function stopReadingQueue(stopAudio=true){clearReadingTimers();resetCharacterProgress();readingQueue=null;readingIndex=-1;resetReadingButtons();if(stopAudio&&global.KotonohaAudio)global.KotonohaAudio.stop();}
-function playQueuedSentence(index){if(!readingQueue||!activeArticle)return;const sentences=activeArticle.sentences||[];if(index>=sentences.length){stopReadingQueue(false);return;}readingIndex=index;resetReadingButtons();const host=document.getElementById('readingSentenceList');const card=host&&host.children[index];if(!card){stopReadingQueue(false);return;}const playButton=card.querySelector('.reading-play-button');card.classList.add('is-speaking');if(playButton){playButton.textContent='停止 / 再生中';playButton.classList.add('is-queue-playing');playButton.setAttribute('aria-pressed','true');}card.scrollIntoView({behavior:'smooth',block:'center'});play(sentences[index].audioId,playButton);startCharacterProgress(card,sentences[index]);clearReadingTimers();readingPoll=global.setInterval(()=>{const diagnostics=global.KotonohaAudio?.getDiagnostics?.();if(!diagnostics||!['ended','error','missing'].includes(diagnostics.lastPlaybackEvent))return;resetCharacterProgress();clearReadingTimers();readingGap=global.setTimeout(()=>{readingGap=null;if(readingQueue)playQueuedSentence(index+1);},400);},80);}
+function setPlayLabel(b,t){const l=b&&b.querySelector('.reading-play-label');if(l)l.textContent=t;else if(b)b.textContent=t;}
+function resetReadingButtons(){document.querySelectorAll('.reading-play-button').forEach(b=>{setPlayLabel(b,'播放');b.classList.remove('is-queue-playing');b.setAttribute('aria-pressed','false');});document.querySelectorAll('.reading-sentence-card.is-speaking').forEach(card=>card.classList.remove('is-speaking'));}
+
+// Direct reading player (old-site path): one dedicated HTMLAudio element,
+// MP3s preloaded as blobs on article open, play() called synchronously in
+// the tap handler. Bypasses the engine+bridge: no 2.5s timeout dropping to
+// silent iOS TTS (highlight walked, no sound), no watchdog re-invoke.
+let directAudio=null,directToken=0,directManifest=null,directManifestPromise=null;
+const directBlobs=new Map(),directLoading=new Map();
+function directPlayer(){if(!directAudio){directAudio=new global.Audio();directAudio.preload='auto';directAudio.playsInline=true;directAudio.volume=1;directAudio.muted=false;try{directAudio.preservesPitch=true;}catch(error){}}return directAudio;}
+function loadDirectManifest(){if(directManifest)return Promise.resolve(directManifest);if(!directManifestPromise)directManifestPromise=fetch('./audio-manifest.json',{cache:'force-cache'}).then(r=>r.ok?r.json():null).then(m=>{directManifest=m;return m;}).catch(()=>null);return directManifestPromise;}
+function directEntryUrl(entry){const u=new URL(entry.src,document.baseURI);u.searchParams.set('v','20261211-industry-v1');return u.href;}
+function preloadDirect(ids){loadDirectManifest().then(manifest=>{const entries=manifest?.entries||{};let chain=Promise.resolve();(ids||[]).forEach(id=>{const entry=entries[id];if(!entry||directBlobs.has(id)||directLoading.has(id))return;const task=chain.then(()=>fetch(directEntryUrl(entry),{cache:'force-cache'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.blob();}).then(blob=>{directBlobs.set(id,URL.createObjectURL(blob));}).catch(()=>{}).finally(()=>directLoading.delete(id)));directLoading.set(id,task);chain=task;});});}
+function stopDirect(){directToken++;if(directAudio){try{directAudio.pause();}catch(error){}directAudio.onended=null;directAudio.onerror=null;directAudio.ontimeupdate=null;}}
+function playDirect(entryId,handlers,attempt){
+ const entry=directManifest?.entries?.[entryId];
+ if(!entry){loadDirectManifest().then(()=>{if(directManifest?.entries?.[entryId])playDirect(entryId,handlers,attempt);else if(handlers?.onError)handlers.onError();});return;}
+ try{global.KotonohaAudio?.stop();}catch(error){}
+ try{global.speechSynthesis?.cancel();}catch(error){}
+ const audio=directPlayer();const token=++directToken;
+ try{audio.pause();}catch(error){}
+ audio.muted=false;audio.volume=1;audio.playbackRate=slowRate?0.8:1;
+ audio.src=(attempt?null:directBlobs.get(entryId))||directEntryUrl(entry);
+ audio.ontimeupdate=()=>{if(token===directToken&&handlers?.onTime)handlers.onTime(audio);};
+ audio.onended=()=>{if(token===directToken&&handlers?.onEnded)handlers.onEnded();};
+ audio.onerror=()=>{if(token!==directToken)return;if(!attempt)playDirect(entryId,handlers,1);else if(handlers?.onError)handlers.onError();};
+ const promise=audio.play();
+ if(promise&&promise.catch)promise.catch(()=>{if(token!==directToken)return;if(!attempt)playDirect(entryId,handlers,1);else if(handlers?.onError)handlers.onError();});
+}
+
+function stopReadingQueue(stopAudio=true){clearReadingTimers();resetCharacterProgress();readingQueue=null;readingIndex=-1;resetReadingButtons();stopDirect();if(stopAudio&&global.KotonohaAudio)global.KotonohaAudio.stop();}
+function playQueuedSentence(index){if(!readingQueue||!activeArticle)return;const sentences=activeArticle.sentences||[];if(index>=sentences.length){stopReadingQueue(false);return;}readingIndex=index;resetReadingButtons();const host=document.getElementById('readingSentenceList');const card=host&&host.children[index];if(!card){stopReadingQueue(false);return;}const playButton=card.querySelector('.reading-play-button');card.classList.add('is-speaking');if(playButton){setPlayLabel(playButton,'再生中');playButton.classList.add('is-queue-playing');playButton.setAttribute('aria-pressed','true');}card.scrollIntoView({behavior:'auto',block:'center'});resetCharacterProgress();readingProgressCard=card;playDirect(sentences[index].audioId,{onTime:audio=>{if(audio.duration&&Number.isFinite(audio.duration))paintCharacterProgress(audio.currentTime/audio.duration);},onEnded:()=>{resetCharacterProgress();clearReadingTimers();readingGap=global.setTimeout(()=>{readingGap=null;if(readingQueue)playQueuedSentence(index+1);},400);},onError:()=>stopReadingQueue(true)});}
 function startReadingQueue(index){stopReadingQueue(true);readingQueue=true;playQueuedSentence(index);}
 function toggleReadingQueue(index){if(readingQueue&&readingIndex===index){stopReadingQueue(true);return;}startReadingQueue(index);}
 function loadPreferences(){try{const saved=JSON.parse(global.localStorage.getItem(PREF_KEY)||'null');if(saved&&typeof saved==='object')preferences={...DEFAULTS,...saved};}catch(error){}}
@@ -31,9 +60,82 @@ function renderTabs(){const host=document.getElementById('readingChapterTabs');i
 function renderIntro(){const host=document.getElementById('readingChapterIntro');if(!host)return;const source=currentSource(),chapter=CHAPTERS.find(x=>x.key===activeSource);host.replaceChildren();const title=document.createElement('strong');title.textContent=source.title||chapter.label;const sub=document.createElement('p');sub.textContent=source.subtitle||chapter.description;host.append(title,sub);if(activeSource==='chapter1_prep'){const credit=document.createElement('p');credit.className='reading-voice-credit';credit.textContent='音声：VOICEVOX（青山龍星・四国めたん・玄野武宏）';host.append(credit);}if(activeSource==='chapter1_prep'&&source.protagonist){const bio=document.createElement('details');bio.className='chapter-protagonist';const summary=document.createElement('summary');summary.textContent='主人公プロフィール・人生路线';const body=document.createElement('div');const p=document.createElement('p');p.textContent='1997年生まれの29歳・男性。性格は稳重踏实。';const list=document.createElement('ol');source.protagonist.route.forEach(route=>{const li=document.createElement('li');li.textContent=route;list.append(li);});body.append(p,list);bio.append(summary,body);host.append(bio);}}
 function renderList(){renderTabs();renderIntro();const list=document.getElementById('readingList');if(!list)return;list.replaceChildren();const source=currentSource();if(source.status==='preparing'||!Array.isArray(source.articles)){renderPlaceholder(list,source);return;}const articles=currentArticles();if(!articles.length){renderPlaceholder(list,source);return;}articles.forEach(article=>{const card=button('','reading-story-card',()=>openArticle(article.id));const body=document.createElement('div');body.className='reading-story-body';const number=document.createElement('span');number.className='reading-story-number';number.textContent=article.number||article.id;const title=document.createElement('strong');title.textContent=article.title;const sub=document.createElement('span');sub.textContent=article.subtitle||'';const status=document.createElement('em');status.textContent='読む';body.append(number,title,sub,status);const scene=document.createElement('p');scene.className='reading-story-scene';scene.textContent=article.scene||'';card.append(body,scene);list.append(card);});}
 function renderPlaceholder(host,source){const card=document.createElement('article');card.className='reading-placeholder-card';const badge=document.createElement('span');badge.className='reading-placeholder-badge';badge.textContent=source.notice||'準備中';const title=document.createElement('h3');title.textContent=source.title||'準備中';const text=document.createElement('p');text.textContent=source.placeholder?.zh||'敬请期待，内容正在准备中。';card.append(badge,title,text);if(source.bilingual){const ja=document.createElement('p');ja.className='reading-placeholder-ja';ja.lang='ja';ja.textContent=source.bilingual.ja;const en=document.createElement('p');en.className='reading-placeholder-en';en.lang='en';en.textContent=source.bilingual.en;const zh=document.createElement('p');zh.className='reading-placeholder-zh';zh.textContent=source.bilingual.zh;card.append(ja,en,zh);}host.append(card);}
-function renderControls(){const host=document.getElementById('readingDisplayControls');if(!host)return;host.replaceChildren();[['jp','日本語原文'],['zh','中国語訳'],['kana','ひらがな'],['romaji','ローマ字']].forEach(([key,label])=>{const b=button(label,'reading-toggle',()=>{preferences[key]=!preferences[key];savePreferences();renderControls();renderSentences(activeArticle);if(readingQueue&&readingIndex>=0){const currentCard=document.getElementById('readingSentenceList')?.children[readingIndex];startCharacterProgress(currentCard,activeArticle.sentences[readingIndex]);}});b.classList.toggle('is-on',preferences[key]);b.setAttribute('aria-pressed',String(preferences[key]));b.dataset.key=key;host.append(b);});}
-function play(entryId,control){if(!entryId||!global.KotonohaAudio)return;global.KotonohaAudio.playEntry(entryId,null,control);}
-function renderSentence(sentence,index,singlePlayback=false){const card=document.createElement('article');card.className='reading-sentence-card';const head=document.createElement('div');head.className='reading-sentence-head';const number=document.createElement('span');number.className='reading-sentence-number';number.textContent=String(index+1).padStart(2,'0');const playButton=button('音声を聞く','reading-play-button',()=>{if(singlePlayback){stopReadingQueue(true);play(sentence.audioId,playButton);}else toggleReadingQueue(index);});head.append(number,playButton);card.append(head);[['jp','日本語原文','reading-japanese'],['kana','ひらがな','reading-kana'],['romaji','ローマ字','reading-romaji'],['zh','中国語訳','reading-chinese']].forEach(([key,label,className])=>{if(!preferences[key])return;const line=document.createElement('div');line.className='reading-dimension '+className;const caption=document.createElement('small');caption.textContent=label;const text=document.createElement('p');if(key==='jp'||key==='kana'){text.classList.add('reading-char-line');Array.from(String(sentence[key]||'')).forEach((character,charIndex)=>{const span=document.createElement('span');span.className='reading-char';span.dataset.charIndex=String(charIndex);span.textContent=character;text.append(span);});}else{text.textContent=sentence[key]||'';}line.append(caption,text);card.append(line);});return card;}
+function renderControls(){const host=document.getElementById('readingDisplayControls');if(!host)return;host.replaceChildren();const lab=document.createElement('span');lab.className='reading-controls-label';lab.textContent='显示';host.append(lab);[['jp','原文'],['zh','中文訳'],['kana','ひらがな'],['romaji','ローマ字']].forEach(([key,label])=>{const b=button(label,'reading-toggle',()=>{preferences[key]=!preferences[key];savePreferences();renderControls();renderSentences(activeArticle);if(readingQueue&&readingIndex>=0){const currentCard=document.getElementById('readingSentenceList')?.children[readingIndex];startCharacterProgress(currentCard,activeArticle.sentences[readingIndex]);}});b.classList.toggle('is-on',preferences[key]);b.setAttribute('aria-pressed',String(preferences[key]));b.dataset.key=key;host.append(b);});}
+function play(entryId,control){if(!entryId)return;playDirect(entryId,{onEnded:()=>resetReadingButtons(),onError:()=>resetReadingButtons()});}
+const READING_LEGO={
+'ご乗車、ありがとうございました。':[['ご乗車','ごじょうしゃ','名词・乘坐','place'],['ありがとうございました','ありがとうございました','谓语・感谢','predicate']],
+'まもなく、大阪、大阪です。':[['まもなく','まもなく','副词・马上','adverb'],['大阪','おおさか','地点','place'],['大阪','おおさか','地点','place'],['です','です','谓语','predicate']],
+'お出口は右側です。':[['お出口','おでぐち','话题・出口','topic'],['は','は','话题助词','particle'],['右側','みぎがわ','地点・右侧','place'],['です','です','谓语','predicate']],
+'大阪環状線、阪急線、阪神線、地下鉄線はお乗り換えです。':[['大阪環状線・阪急線・阪神線・地下鉄線','おおさかかんじょうせん・はんきゅうせん・はんしんせん・ちかてつせん','话题・各线路','topic'],['は','は','话题助词','particle'],['お乗り換え','おのりかえ','名词・换乘','place'],['です','です','谓语','predicate']],
+'今日も、JR西日本をご利用くださいまして、ありがとうございました。':[['今日も','きょうも','时间・今天也','time'],['JR西日本','じぇいあーるにしにほん','对象','object'],['を','を','对象助词','particle'],['ご利用くださいまして','ごりようくださいまして','谓语・承蒙使用','predicate'],['ありがとうございました','ありがとうございました','感谢','predicate']],
+'次は、東京、東京。':[['次','つぎ','话题・下一站','topic'],['は','は','话题助词','particle'],['東京','とうきょう','地点','place'],['東京','とうきょう','地点','place']],
+'お出口は左側です。':[['お出口','おでぐち','话题・出口','topic'],['は','は','话题助词','particle'],['左側','ひだりがわ','地点・左侧','place'],['です','です','谓语','predicate']],
+'新幹線、東海道線、横須賀線、総武快速線、京葉線、地下鉄丸ノ内線はお乗り換えです。':[['新幹線・東海道線・横須賀線・総武快速線・京葉線・地下鉄丸ノ内線','しんかんせん・とうかいどうせん・よこすかせん・そうぶかいそくせん・けいようせん・ちかてつまるのうちせん','话题・各线路','topic'],['は','は','话题助词','particle'],['お乗り換え','おのりかえ','名词・换乘','place'],['です','です','谓语','predicate']]
+};
+const SPEAKER_SVG='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18 6a8.5 8.5 0 0 1 0 12"/></svg>';
+function renderLego(sentence){
+ const raw=READING_LEGO[sentence.jp];if(!raw)return null;
+ // 谓语合并 (Quinn 19:25): 右側+です -> 右側です 一块谓语; 连续谓语合并; 标注缩短
+ const blocks=[];
+ raw.forEach(([text,reading,label,type])=>{
+  const prev=blocks[blocks.length-1];
+  const pureEnding=/^(です|でした|ではありません|じゃありません|ます|ません|ました|ませんでした|ください)$/.test(text);
+  if(type==='predicate'&&prev&&((pureEnding&&prev[3]!=='particle'&&prev[3]!=='predicate')||(prev[3]==='predicate'&&!/[、,]$/.test(prev[0])))){
+   prev[0]+=text;prev[1]=(prev[1]===prev[0].slice(0,-text.length)?prev[0]:prev[1]+reading);prev[2]='谓语';prev[3]='predicate';return;
+  }
+  const short=type==='predicate'?'谓语':type==='particle'?'助词':String(label).split('・')[0];
+  blocks.push([text,reading,short,type]);
+ });
+ const wrap=document.createElement('div');wrap.className='reading-lego';wrap.hidden=true;
+ const row=document.createElement('div');row.className='reading-lego-blocks';const totalChars=blocks.reduce((n,b)=>n+String(b[0]).length,0);row.style.setProperty('--lego-font',(totalChars<=12?18:totalChars<=16?16:totalChars<=22?14:totalChars<=30?12:10.5)+'px');row.dataset.count=String(blocks.length);
+ blocks.forEach(([text,reading,label,type],i)=>{
+  if(i>0){const arrow=document.createElement('span');arrow.className='reading-lego-arrow';arrow.textContent='›';row.append(arrow);}
+  const item=document.createElement('span');item.className='reading-lego-item reading-lego--'+type;item.style.flexGrow=String(text.length+1.4);
+  const rd=document.createElement('small');rd.className='reading-lego-reading';rd.textContent=reading===text?'':reading;
+  const chip=document.createElement('b');chip.className='reading-lego-chip'+(text.length>10?' reading-lego-chip--long':'');chip.textContent=text;
+  const lb=document.createElement('small');lb.className='reading-lego-label';lb.textContent=label;
+  item.append(rd,chip,lb);row.append(item);
+ });
+ wrap.append(row);return wrap;
+}
+function renderSentence(sentence,index,singlePlayback=false){
+ const card=document.createElement('article');card.className='reading-sentence-card';
+ const number=document.createElement('span');number.className='reading-sentence-number';number.textContent=String(index+1).padStart(2,'0');
+ const body=document.createElement('div');body.className='reading-sentence-body';
+ const playButton=button('','reading-play-button',event=>{event.stopPropagation();if(singlePlayback){stopReadingQueue(true);play(sentence.audioId,playButton);}else toggleReadingQueue(index);});
+ playButton.innerHTML=SPEAKER_SVG;const pl=document.createElement('span');pl.className='reading-play-label';pl.textContent='播放';playButton.append(pl);
+ playButton.setAttribute('aria-label','播放第'+(index+1)+'句');
+ const order=[['jp','reading-japanese'],['zh','reading-chinese'],['kana','reading-kana'],['romaji','reading-romaji']];
+ order.forEach(([key,className])=>{
+  if(!preferences[key])return;
+  const line=document.createElement('div');line.className='reading-dimension '+className;
+  const text=document.createElement('p');
+  if(key==='jp'||key==='kana'){
+   text.classList.add('reading-char-line');
+   const chars=Array.from(String(sentence[key]||''));
+   const keywordEnd=key==='jp'?chars.indexOf('、'): -1;
+   chars.forEach((character,charIndex)=>{
+    const span=document.createElement('span');span.className='reading-char'+(keywordEnd>0&&charIndex<keywordEnd?' is-keyword':'');
+    span.dataset.charIndex=String(charIndex);span.textContent=character;text.append(span);
+   });
+  }else{text.textContent=sentence[key]||'';}
+  line.append(text);body.append(line);
+ });
+ const lego=renderLego(sentence);
+ let hint=null;
+ if(lego){
+  hint=document.createElement('span');hint.className='reading-lego-hint';hint.setAttribute('aria-hidden','true');
+  hint.innerHTML='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="9" width="7" height="7" rx="2"/><rect x="14" y="9" width="7" height="7" rx="2"/><path d="M10 12.5h4"/></svg>';
+  body.append(hint);
+  card.classList.add('has-lego');
+  card.addEventListener('click',()=>{
+   const open=lego.hidden;lego.hidden=!open;card.classList.toggle('is-open',open);
+  });
+ }
+ card.append(number,body,playButton);
+ if(lego)card.append(lego);
+ return card;
+}
 function renderSentences(article){const host=document.getElementById('readingSentenceList');if(!host)return;host.replaceChildren();(article.sentences||[]).forEach((sentence,index)=>host.append(renderSentence(sentence,index)));if(article.interaction)host.append(renderInteraction(article.interaction,(article.sentences||[]).length+1));}
 function renderInteraction(interaction,index){
  const card=document.createElement('article');card.className='reading-sentence-card reading-interaction-card';
@@ -70,10 +172,89 @@ function renderSceneBanner(article){
  host.innerHTML=scene.svg;
  return host;
 }
-function renderArticle(article){stopReadingQueue(true);activeArticle=article;const host=document.getElementById('readingArticle');if(!host)return;host.replaceChildren();const source=currentSource(),chapter=CHAPTERS.find(x=>x.key===activeSource);const eyebrow=document.createElement('p');eyebrow.className='reading-article-eyebrow';eyebrow.textContent=(chapter?.label||'')+' · '+(article.number||article.id);const title=document.createElement('h2');title.className='section';title.textContent=article.title;const intro=document.createElement('p');intro.className='sub';intro.textContent=article.scene||source.subtitle||'';const controls=document.createElement('div');controls.id='readingDisplayControls';controls.className='reading-display-controls';const speed=document.createElement('div');speed.className='reading-speed-control';const label=document.createElement('span');label.textContent='再生速度';const normal=button('1.0x','reading-speed-button',()=>{slowRate=false;global.KotonohaAudio?.setRate(1);syncSpeed();});const slow=button('0.8x','reading-speed-button',()=>{slowRate=true;global.KotonohaAudio?.setRate(0.8);syncSpeed();});normal.dataset.rate='1';slow.dataset.rate='0.8';speed.append(label,normal,slow);const list=document.createElement('div');list.id='readingSentenceList';list.className='reading-sentence-list';host.append(eyebrow,title,intro);const sceneBanner=renderSceneBanner(article);if(sceneBanner)host.append(sceneBanner);host.append(controls,speed,list);renderControls();renderSentences(article);if(article.vocabulary?.length||article.grammar?.length){const notes=document.createElement('section');notes.className='reading-study-notes';const h=document.createElement('h3');h.textContent='重点词汇与句型';notes.append(h);if(article.vocabulary?.length){const vh=document.createElement('h4');vh.textContent='重点词汇｜东京音声调';const vg=document.createElement('div');vg.className='reading-vocab-grid';article.vocabulary.forEach(w=>{const c=document.createElement('article');c.className='reading-vocab-card';const t=document.createElement('strong');t.textContent=w.jp+' '+w.accent;const k=document.createElement('span');k.textContent=w.kana;const z=document.createElement('p');z.textContent=w.zh;c.append(t,k,z);vg.append(c);});notes.append(vh,vg);}if(article.grammar?.length){const gh=document.createElement('h4');gh.textContent='句型解析';const gl=document.createElement('div');gl.className='reading-grammar-list';article.grammar.forEach(g=>{const c=document.createElement('article');c.className='reading-grammar-card';const p=document.createElement('strong');p.textContent=g.pattern;const e=document.createElement('p');e.textContent=g.explanation;const x=document.createElement('p');x.className='reading-grammar-example';x.textContent=g.example+'｜'+g.translation;c.append(p,e,x);gl.append(c);});notes.append(gh,gl);}host.append(notes);}syncSpeed();}
+const READING_VOCAB={
+'free-osaka-01':[['乗車','じょうしゃ','乘车'],['出口','でぐち','出口'],['右側','みぎがわ','右侧'],['乗り換え','のりかえ','换乘'],['利用','りよう','使用']],
+'free-tokyo-02':[['次','つぎ','下一站'],['出口','でぐち','出口'],['左側','ひだりがわ','左侧'],['新幹線','しんかんせん','新干线'],['乗り換え','のりかえ','换乘']]
+};
+function renderArticle(article){
+ stopReadingQueue(true);activeArticle=article;
+ const host=document.getElementById('readingArticle');if(!host)return;host.replaceChildren();
+ const source=currentSource(),chapter=CHAPTERS.find(x=>x.key===activeSource);
+ const isTrain=article.id==='free-osaka-01'||article.id==='free-tokyo-02';
+ const eyebrow=document.createElement('p');eyebrow.className='reading-article-eyebrow';
+ if(isTrain){
+  const pill=document.createElement('span');pill.className='reading-level-pill';pill.textContent='N5';
+  const sep=document.createElement('span');sep.textContent='/ 短文阅读';
+  eyebrow.append(pill,sep);
+ }else{eyebrow.textContent=(chapter?.label||'')+' · '+(article.number||article.id);}
+ const title=document.createElement('h2');title.className='section reading-article-title';
+ if(isTrain){
+  const num=document.createElement('span');num.className='reading-title-num';num.textContent=article.number||'';
+  const rest=document.createElement('span');rest.className='reading-title-rest';
+  const parts=String(article.title||'').split('・');
+  rest.textContent=parts[0]+(parts.length>1?'・':'');
+  const line2=document.createElement('span');line2.className='reading-title-line2';line2.textContent=parts.slice(1).join('・');
+  title.append(num,rest,line2);
+ }else{title.textContent=article.title;}
+ const controls=document.createElement('div');controls.id='readingDisplayControls';controls.className='reading-display-controls';
+ const speed=document.createElement('div');speed.className='reading-speed-control';
+ const label=document.createElement('span');label.className='reading-controls-label';label.textContent='播放速度';
+ const normal=button('1.0x','reading-speed-button',()=>{slowRate=false;global.KotonohaAudio?.setRate(1);if(directAudio)directAudio.playbackRate=1;syncSpeed();});
+ const slow=button('0.8x','reading-speed-button',()=>{slowRate=true;global.KotonohaAudio?.setRate(0.8);if(directAudio)directAudio.playbackRate=0.8;syncSpeed();});
+ normal.dataset.rate='1';slow.dataset.rate='0.8';
+ const speedGroup=document.createElement('span');speedGroup.className='reading-speed-group';speedGroup.append(normal,slow);
+ const full=button('','reading-fullplay',()=>{if(readingQueue)stopReadingQueue(true);else startReadingQueue(0);});
+ full.innerHTML='<span class="reading-fullplay-icon">▶</span>';
+ const fullText=document.createElement('span');fullText.className='reading-fullplay-text';
+ const fullMain=document.createElement('b');fullMain.textContent='全文を聞く';
+ const fullSub=document.createElement('small');fullSub.textContent='通读全文';
+ fullText.append(fullMain,fullSub);full.append(fullText);
+ speed.append(label,speedGroup,full);
+ const list=document.createElement('div');list.id='readingSentenceList';list.className='reading-sentence-list';
+ host.append(eyebrow,title);
+ if(isTrain){
+  const banner=document.createElement('div');banner.className='reading-scene-banner';
+  const img=document.createElement('img');img.className='koto-reading-hero';
+  img.src=article.id==='free-tokyo-02'?'./images/covers/cover-tokyo.svg':'./images/covers/cover-osaka.svg';img.alt='';img.decoding='async';try{img.fetchPriority='high';}catch(error){}
+  const caption=document.createElement('span');caption.className='reading-banner-caption';
+  caption.textContent=article.id==='free-tokyo-02'?'JR東京駅・山手線ホーム':'JR大阪駅・ホーム';
+  const dur=document.createElement('span');dur.className='reading-banner-duration';
+  dur.textContent='车内广播・'+(article.sentences?.length||0)+'句';
+  banner.append(img,caption,dur);host.append(banner);
+ }else{
+  const intro=document.createElement('p');intro.className='sub reading-article-intro';intro.textContent=article.scene||source.subtitle||'';
+  host.append(intro);
+  const sceneBanner=renderSceneBanner(article);if(sceneBanner)host.append(sceneBanner);
+ }
+ host.append(controls,speed,list);renderControls();renderSentences(article);preloadDirect((article.sentences||[]).map(x=>x.audioId).filter(Boolean));
+ const vocab=READING_VOCAB[article.id];
+ if(vocab){
+  const sec=document.createElement('section');sec.className='reading-vocab';
+  const h=document.createElement('h3');h.className='reading-vocab-title';h.textContent='本课词汇';
+  const row=document.createElement('div');row.className='reading-vocab-row';
+  vocab.forEach(([word,kana,zh],i)=>{
+   const chip=button('','reading-vocab-chip reading-vocab-chip--'+(i%3),()=>{global.KotonohaAudio?.playText(word);});
+   const k=document.createElement('small');k.textContent=kana;
+   const w=document.createElement('b');w.textContent=word;
+   const z=document.createElement('span');z.textContent=zh;
+   chip.append(k,w,z);row.append(chip);
+  });
+  sec.append(h,row);host.append(sec);
+  const footer=document.createElement('p');footer.className='reading-footer';footer.textContent='— ゆっくり、確実に。 —';
+  host.append(footer);
+ }
+ if(article.vocabulary?.length||article.grammar?.length){
+  const notes=document.createElement('section');notes.className='reading-study-notes';
+  const h=document.createElement('h3');h.textContent='重点词汇与句型';notes.append(h);
+  if(article.vocabulary?.length){const vh=document.createElement('h4');vh.textContent='重点词汇｜东京音声调';const vg=document.createElement('div');vg.className='reading-vocab-grid';article.vocabulary.forEach(w=>{const c=document.createElement('article');c.className='reading-vocab-card';const t=document.createElement('strong');t.textContent=w.jp+' '+w.accent;const k=document.createElement('span');k.textContent=w.kana;const z=document.createElement('p');z.textContent=w.zh;c.append(t,k,z);vg.append(c);});notes.append(vh,vg);}
+  if(article.grammar?.length){const gh=document.createElement('h4');gh.textContent='句型解析';const gl=document.createElement('div');gl.className='reading-grammar-list';article.grammar.forEach(g=>{const c=document.createElement('article');c.className='reading-grammar-card';const pp=document.createElement('strong');pp.textContent=g.pattern;const e=document.createElement('p');e.textContent=g.explanation;const x=document.createElement('p');x.className='reading-grammar-example';x.textContent=g.example+'｜'+g.translation;c.append(pp,e,x);gl.append(c);});notes.append(gh,gl);}
+  host.append(notes);
+ }
+ syncSpeed();
+}
 function syncSpeed(){document.querySelectorAll('.reading-speed-button').forEach(b=>b.classList.toggle('active',Number(b.dataset.rate)===(slowRate?0.8:1)));}
 function openArticle(id){const article=currentArticles().find(item=>item.id===id);if(!article)return;renderArticle(article);global.go('readingDetail');}
-global.openReadingArticle=openArticle;
+loadDirectManifest();global.openReadingArticle=openArticle;global.stopReadingQueue=stopReadingQueue;
 global.openReadingSource=function(key){if(!CHAPTERS.some(ch=>ch.key===key))return;activeSource=key;activeArticle=null;global.go('shortReading');renderList();};
 loadPreferences();renderList();
 })(window);

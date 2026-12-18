@@ -1,0 +1,5225 @@
+[
+ {
+  "lesson": "n5-l01",
+  "grammar_point": "A は B です。",
+  "jp": "私は学生です。",
+  "cn": "我是学生。",
+  "blocks": [
+   {
+    "text": "私",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "学生です。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l01",
+  "grammar_point": "A は B です。",
+  "jp": "私は中国人です。",
+  "cn": "我是中国人。",
+  "blocks": [
+   {
+    "text": "私",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "中国人です。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l01",
+  "grammar_point": "A は B ではありません。",
+  "jp": "私は先生ではありません。",
+  "cn": "我不是老师。",
+  "blocks": [
+   {
+    "text": "私",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "先生ではありません。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l01",
+  "grammar_point": "A は B ではありません。",
+  "jp": "田中さんは学生じゃありません。",
+  "cn": "田中不是学生。",
+  "blocks": [
+   {
+    "text": "田中さん",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "学生じゃありません。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l01",
+  "grammar_point": "A は B ですか。",
+  "jp": "あなたは会社員ですか。",
+  "cn": "你是公司职员吗？",
+  "blocks": [
+   {
+    "text": "あなた",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "会社員ですか。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l01",
+  "grammar_point": "A は B ですか。",
+  "jp": "はい、会社員です。",
+  "cn": "是的，我是公司职员。",
+  "blocks": [
+   {
+    "text": "はい、",
+    "type": "other",
+    "label": "应答"
+   },
+   {
+    "text": "会社員です。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l02",
+  "grammar_point": "何（なん／なに）",
+  "jp": "これは何ですか。",
+  "cn": "这是什么？",
+  "blocks": [
+   {
+    "text": "これ",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "何ですか。",
+    "type": "predicate",
+    "label": "疑问谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l02",
+  "grammar_point": "何（なん／なに）",
+  "jp": "何を食べますか。",
+  "cn": "吃什么？",
+  "blocks": [
+   {
+    "text": "何",
+    "type": "object",
+    "label": "疑问对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "食べますか。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l02",
+  "grammar_point": "名词 + も",
+  "jp": "私も学生です。",
+  "cn": "我也是学生。",
+  "blocks": [
+   {
+    "text": "私",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "も",
+    "type": "particle",
+    "label": "助词·も"
+   },
+   {
+    "text": "学生です。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l02",
+  "grammar_point": "名词 + も",
+  "jp": "田中さんも日本人です。",
+  "cn": "田中也是日本人。",
+  "blocks": [
+   {
+    "text": "田中さん",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "も",
+    "type": "particle",
+    "label": "助词·も"
+   },
+   {
+    "text": "日本人です。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l02",
+  "grammar_point": "名词 + の + 名词",
+  "jp": "これは私の本です。",
+  "cn": "这是我的书。",
+  "blocks": [
+   {
+    "text": "これ",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "私",
+    "type": "modifier",
+    "label": "修饰"
+   },
+   {
+    "text": "の",
+    "type": "particle",
+    "label": "助词·の"
+   },
+   {
+    "text": "本です。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l02",
+  "grammar_point": "名词 + の + 名词",
+  "jp": "日本語の先生です。",
+  "cn": "是日语老师。",
+  "blocks": [
+   {
+    "text": "日本語",
+    "type": "modifier",
+    "label": "修饰"
+   },
+   {
+    "text": "の",
+    "type": "particle",
+    "label": "助词·の"
+   },
+   {
+    "text": "先生です。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l03",
+  "grammar_point": "これ／それ／あれ／どれ",
+  "jp": "これは本です。",
+  "cn": "这是书。",
+  "blocks": [
+   {
+    "text": "これ",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "本です。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l03",
+  "grammar_point": "これ／それ／あれ／どれ",
+  "jp": "それは何ですか。",
+  "cn": "那是什么？",
+  "blocks": [
+   {
+    "text": "それ",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "何ですか。",
+    "type": "predicate",
+    "label": "疑问谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l03",
+  "grammar_point": "この／その／あの／どの + 名词",
+  "jp": "この本は私のです。",
+  "cn": "这本书是我的。",
+  "blocks": [
+   {
+    "text": "この本",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "私のです。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l03",
+  "grammar_point": "この／その／あの／どの + 名词",
+  "jp": "どのかばんですか。",
+  "cn": "是哪一个包？",
+  "blocks": [
+   {
+    "text": "どのかばんですか。",
+    "type": "predicate",
+    "label": "疑问谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l03",
+  "grammar_point": "そうですか。",
+  "jp": "あれは山田さんの車です。",
+  "cn": "那是山田的车。",
+  "blocks": [
+   {
+    "text": "あれ",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "山田さん",
+    "type": "modifier",
+    "label": "修饰"
+   },
+   {
+    "text": "の",
+    "type": "particle",
+    "label": "助词·の"
+   },
+   {
+    "text": "車です。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l03",
+  "grammar_point": "そうですか。",
+  "jp": "そうですか。",
+  "cn": "这样啊。",
+  "blocks": [
+   {
+    "text": "そうですか。",
+    "type": "other",
+    "label": "感叹"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l04",
+  "grammar_point": "ここ／そこ／あそこ／どこ",
+  "jp": "ここは教室です。",
+  "cn": "这里是教室。",
+  "blocks": [
+   {
+    "text": "ここ",
+    "type": "topic",
+    "label": "话题·地点"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "教室です。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l04",
+  "grammar_point": "ここ／そこ／あそこ／どこ",
+  "jp": "トイレはどこですか。",
+  "cn": "洗手间在哪里？",
+  "blocks": [
+   {
+    "text": "トイレ",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "どこですか。",
+    "type": "predicate",
+    "label": "疑问谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l04",
+  "grammar_point": "こちら／そちら／あちら／どちら",
+  "jp": "受付はこちらです。",
+  "cn": "接待处在这边。",
+  "blocks": [
+   {
+    "text": "受付",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "こちらです。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l04",
+  "grammar_point": "こちら／そちら／あちら／どちら",
+  "jp": "駅はどちらですか。",
+  "cn": "车站在哪边？",
+  "blocks": [
+   {
+    "text": "駅",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "どちらですか。",
+    "type": "predicate",
+    "label": "疑问谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l04",
+  "grammar_point": "地点 + は + どこですか。",
+  "jp": "銀行はどこですか。",
+  "cn": "银行在哪里？",
+  "blocks": [
+   {
+    "text": "銀行",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "どこですか。",
+    "type": "predicate",
+    "label": "疑问谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l04",
+  "grammar_point": "地点 + は + どこですか。",
+  "jp": "あそこです。",
+  "cn": "在那边。",
+  "blocks": [
+   {
+    "text": "あそこです。",
+    "type": "predicate",
+    "label": "地点谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l05",
+  "grammar_point": "地点 に あります",
+  "jp": "机の上に本があります。",
+  "cn": "桌子上有书。",
+  "blocks": [
+   {
+    "text": "机の上",
+    "type": "place",
+    "label": "地点"
+   },
+   {
+    "text": "に",
+    "type": "particle",
+    "label": "助词·に"
+   },
+   {
+    "text": "本",
+    "type": "subject",
+    "label": "主语"
+   },
+   {
+    "text": "が",
+    "type": "particle",
+    "label": "助词·が"
+   },
+   {
+    "text": "あります。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l05",
+  "grammar_point": "地点 に あります",
+  "jp": "部屋にテレビがあります。",
+  "cn": "房间里有电视。",
+  "blocks": [
+   {
+    "text": "部屋",
+    "type": "place",
+    "label": "地点"
+   },
+   {
+    "text": "に",
+    "type": "particle",
+    "label": "助词·に"
+   },
+   {
+    "text": "テレビ",
+    "type": "subject",
+    "label": "主语"
+   },
+   {
+    "text": "が",
+    "type": "particle",
+    "label": "助词·が"
+   },
+   {
+    "text": "あります。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l05",
+  "grammar_point": "地点 に います",
+  "jp": "教室に先生がいます。",
+  "cn": "教室里有老师。",
+  "blocks": [
+   {
+    "text": "教室",
+    "type": "place",
+    "label": "地点"
+   },
+   {
+    "text": "に",
+    "type": "particle",
+    "label": "助词·に"
+   },
+   {
+    "text": "先生",
+    "type": "subject",
+    "label": "主语"
+   },
+   {
+    "text": "が",
+    "type": "particle",
+    "label": "助词·が"
+   },
+   {
+    "text": "います。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l05",
+  "grammar_point": "地点 に います",
+  "jp": "公園に犬がいます。",
+  "cn": "公园里有狗。",
+  "blocks": [
+   {
+    "text": "公園",
+    "type": "place",
+    "label": "地点"
+   },
+   {
+    "text": "に",
+    "type": "particle",
+    "label": "助词·に"
+   },
+   {
+    "text": "犬",
+    "type": "subject",
+    "label": "主语"
+   },
+   {
+    "text": "が",
+    "type": "particle",
+    "label": "助词·が"
+   },
+   {
+    "text": "います。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l05",
+  "grammar_point": "地点 に + が + あります／います",
+  "jp": "冷蔵庫に牛乳があります。",
+  "cn": "冰箱里有牛奶。",
+  "blocks": [
+   {
+    "text": "冷蔵庫",
+    "type": "place",
+    "label": "地点"
+   },
+   {
+    "text": "に",
+    "type": "particle",
+    "label": "助词·に"
+   },
+   {
+    "text": "牛乳",
+    "type": "subject",
+    "label": "主语"
+   },
+   {
+    "text": "が",
+    "type": "particle",
+    "label": "助词·が"
+   },
+   {
+    "text": "あります。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l05",
+  "grammar_point": "地点 に + が + あります／います",
+  "jp": "部屋に誰がいますか。",
+  "cn": "房间里有谁？",
+  "blocks": [
+   {
+    "text": "部屋",
+    "type": "place",
+    "label": "地点"
+   },
+   {
+    "text": "に",
+    "type": "particle",
+    "label": "助词·に"
+   },
+   {
+    "text": "誰",
+    "type": "subject",
+    "label": "疑问主语"
+   },
+   {
+    "text": "が",
+    "type": "particle",
+    "label": "助词·が"
+   },
+   {
+    "text": "いますか。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l06",
+  "grammar_point": "ます／ません／ました／ませんでした",
+  "jp": "毎日水を飲みます。",
+  "cn": "每天喝水。",
+  "blocks": [
+   {
+    "text": "毎日",
+    "type": "time",
+    "label": "时间"
+   },
+   {
+    "text": "水",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "飲みます。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l06",
+  "grammar_point": "ます／ません／ました／ませんでした",
+  "jp": "昨日は勉強しませんでした。",
+  "cn": "昨天没有学习。",
+  "blocks": [
+   {
+    "text": "昨日",
+    "type": "topic",
+    "label": "话题·时间"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "勉強しませんでした。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l06",
+  "grammar_point": "名词 + を + 动词",
+  "jp": "ご飯を食べます。",
+  "cn": "吃饭。",
+  "blocks": [
+   {
+    "text": "ご飯",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "食べます。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l06",
+  "grammar_point": "名词 + を + 动词",
+  "jp": "日本語を勉強します。",
+  "cn": "学习日语。",
+  "blocks": [
+   {
+    "text": "日本語",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "勉強します。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l06",
+  "grammar_point": "时间 + に（具体时刻）",
+  "jp": "七時に起きます。",
+  "cn": "七点起床。",
+  "blocks": [
+   {
+    "text": "七時",
+    "type": "time",
+    "label": "时间"
+   },
+   {
+    "text": "に",
+    "type": "particle",
+    "label": "助词·に"
+   },
+   {
+    "text": "起きます。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l06",
+  "grammar_point": "时间 + に（具体时刻）",
+  "jp": "毎日日本語を勉強します。",
+  "cn": "每天学习日语。",
+  "blocks": [
+   {
+    "text": "毎日",
+    "type": "time",
+    "label": "时间"
+   },
+   {
+    "text": "日本語",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "勉強します。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l07",
+  "grammar_point": "地点に／地点で／地点へ",
+  "jp": "学校に行きます。",
+  "cn": "去学校。",
+  "blocks": [
+   {
+    "text": "学校",
+    "type": "place",
+    "label": "目的地"
+   },
+   {
+    "text": "に",
+    "type": "particle",
+    "label": "助词·に"
+   },
+   {
+    "text": "行きます。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l07",
+  "grammar_point": "地点に／地点で／地点へ",
+  "jp": "図書館で勉強します。",
+  "cn": "在图书馆学习。",
+  "blocks": [
+   {
+    "text": "図書館",
+    "type": "place",
+    "label": "地点"
+   },
+   {
+    "text": "で",
+    "type": "particle",
+    "label": "助词·で"
+   },
+   {
+    "text": "勉強します。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l07",
+  "grammar_point": "て形＋ください／て形连接动作",
+  "jp": "朝ご飯を食べて、学校へ行きます。",
+  "cn": "吃完早饭后去学校。",
+  "blocks": [
+   {
+    "text": "朝ご飯",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "食べて、",
+    "type": "predicate",
+    "label": "谓语·て形"
+   },
+   {
+    "text": "学校",
+    "type": "place",
+    "label": "目的地"
+   },
+   {
+    "text": "へ",
+    "type": "particle",
+    "label": "助词·へ"
+   },
+   {
+    "text": "行きます。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l07",
+  "grammar_point": "て形＋ください／て形连接动作",
+  "jp": "ここに名前を書いてください。",
+  "cn": "请在这里写名字。",
+  "blocks": [
+   {
+    "text": "ここ",
+    "type": "place",
+    "label": "地点"
+   },
+   {
+    "text": "に",
+    "type": "particle",
+    "label": "助词·に"
+   },
+   {
+    "text": "名前",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "書いてください。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ] },
+ {
+  "lesson": "n5-l08",
+  "grammar_point": "い形容词去い＋くない／かった／くなかった",
+  "jp": "このりんごはおいしいです。",
+  "cn": "这个苹果很好吃。",
+  "blocks": [
+   {
+    "text": "このりんご",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "おいしいです。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l08",
+  "grammar_point": "い形容词去い＋くない／かった／くなかった",
+  "jp": "この店は高くないです。",
+  "cn": "这家店不贵。",
+  "blocks": [
+   {
+    "text": "この店",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "高くないです。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l08",
+  "grammar_point": "な形容词＋です／ではありません／でした",
+  "jp": "この部屋は静かです。",
+  "cn": "这个房间很安静。",
+  "blocks": [
+   {
+    "text": "この部屋",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "静かです。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l08",
+  "grammar_point": "な形容词＋です／ではありません／でした",
+  "jp": "この部屋は静かではありません。",
+  "cn": "这个房间不安静。",
+  "blocks": [
+   {
+    "text": "この部屋",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "静かではありません。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l08",
+  "grammar_point": "い形容词：去い＋くて；な形容词：＋で",
+  "jp": "このりんごはおいしくて、大きいです。",
+  "cn": "这个苹果又好吃又大。",
+  "blocks": [
+   {
+    "text": "このりんご",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "おいしくて、",
+    "type": "predicate",
+    "label": "谓语·て形"
+   },
+   {
+    "text": "大きいです。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l08",
+  "grammar_point": "い形容词：去い＋くて；な形容词：＋で",
+  "jp": "この部屋は静かで、きれいです。",
+  "cn": "这个房间既安静又漂亮。",
+  "blocks": [
+   {
+    "text": "この部屋",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "静かで、",
+    "type": "predicate",
+    "label": "谓语·て形"
+   },
+   {
+    "text": "きれいです。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l09",
+  "grammar_point": "名词が好きです／嫌いです；名词が上手です／下手です",
+  "jp": "日本語が好きです。",
+  "cn": "我喜欢日语。",
+  "blocks": [
+   {
+    "text": "日本語",
+    "type": "subject",
+    "label": "对象主语"
+   },
+   {
+    "text": "が",
+    "type": "particle",
+    "label": "助词·が"
+   },
+   {
+    "text": "好きです。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l09",
+  "grammar_point": "名词が好きです／嫌いです；名词が上手です／下手です",
+  "jp": "納豆はあまり好きではありません。",
+  "cn": "我不太喜欢纳豆。",
+  "blocks": [
+   {
+    "text": "納豆",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "あまり",
+    "type": "adverb",
+    "label": "副词"
+   },
+   {
+    "text": "好きではありません。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l09",
+  "grammar_point": "よく・たくさん・少し・とても・あまり",
+  "jp": "英語が少しわかります。",
+  "cn": "我懂一点英语。",
+  "blocks": [
+   {
+    "text": "英語",
+    "type": "subject",
+    "label": "对象主语"
+   },
+   {
+    "text": "が",
+    "type": "particle",
+    "label": "助词·が"
+   },
+   {
+    "text": "少し",
+    "type": "adverb",
+    "label": "副词"
+   },
+   {
+    "text": "わかります。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l09",
+  "grammar_point": "よく・たくさん・少し・とても・あまり",
+  "jp": "毎日、日本語を四時間勉強します。",
+  "cn": "每天学习日语四小时。",
+  "blocks": [
+   {
+    "text": "毎日、",
+    "type": "time",
+    "label": "时间"
+   },
+   {
+    "text": "日本語",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "四時間",
+    "type": "adverb",
+    "label": "时长"
+   },
+   {
+    "text": "勉強します。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l09",
+  "grammar_point": "原因句＋から、结果句",
+  "jp": "日本語が好きですから、毎日勉強します。",
+  "cn": "因为喜欢日语，所以每天学习。",
+  "blocks": [
+   {
+    "text": "日本語",
+    "type": "subject",
+    "label": "对象主语"
+   },
+   {
+    "text": "が",
+    "type": "particle",
+    "label": "助词·が"
+   },
+   {
+    "text": "好きですから、",
+    "type": "predicate",
+    "label": "原因谓语"
+   },
+   {
+    "text": "毎日",
+    "type": "time",
+    "label": "时间"
+   },
+   {
+    "text": "勉強します。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l09",
+  "grammar_point": "原因句＋から、结果句",
+  "jp": "今日は雨ですから、出かけません。",
+  "cn": "因为今天下雨，所以不出门。",
+  "blocks": [
+   {
+    "text": "今日",
+    "type": "topic",
+    "label": "话题·时间"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "雨ですから、",
+    "type": "predicate",
+    "label": "原因谓语"
+   },
+   {
+    "text": "出かけません。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l10",
+  "grammar_point": "一つ／二つ／三つ……",
+  "jp": "りんごを三つください。",
+  "cn": "请给我三个苹果。",
+  "blocks": [
+   {
+    "text": "りんご",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "三つ",
+    "type": "adverb",
+    "label": "数量"
+   },
+   {
+    "text": "ください。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l10",
+  "grammar_point": "一つ／二つ／三つ……",
+  "jp": "りんごをいくつ買いましたか。",
+  "cn": "买了几个苹果？",
+  "blocks": [
+   {
+    "text": "りんご",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "いくつ",
+    "type": "adverb",
+    "label": "数量疑问"
+   },
+   {
+    "text": "買いましたか。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l10",
+  "grammar_point": "一人（ひとり）／二人（ふたり）／何人（なんにん）",
+  "jp": "学生が一人います。",
+  "cn": "有一名学生。",
+  "blocks": [
+   {
+    "text": "学生",
+    "type": "subject",
+    "label": "主语"
+   },
+   {
+    "text": "が",
+    "type": "particle",
+    "label": "助词·が"
+   },
+   {
+    "text": "一人",
+    "type": "adverb",
+    "label": "数量"
+   },
+   {
+    "text": "います。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l10",
+  "grammar_point": "一人（ひとり）／二人（ふたり）／何人（なんにん）",
+  "jp": "学生が二人います。",
+  "cn": "有两名学生。",
+  "blocks": [
+   {
+    "text": "学生",
+    "type": "subject",
+    "label": "主语"
+   },
+   {
+    "text": "が",
+    "type": "particle",
+    "label": "助词·が"
+   },
+   {
+    "text": "二人",
+    "type": "adverb",
+    "label": "数量"
+   },
+   {
+    "text": "います。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l10",
+  "grammar_point": "数字 + 助数词",
+  "jp": "紙を一枚ください。",
+  "cn": "请给我一张纸。",
+  "blocks": [
+   {
+    "text": "紙",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "一枚",
+    "type": "adverb",
+    "label": "数量"
+   },
+   {
+    "text": "ください。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l10",
+  "grammar_point": "数字 + 助数词",
+  "jp": "本を二冊買いました。",
+  "cn": "买了两本书。",
+  "blocks": [
+   {
+    "text": "本",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "二冊",
+    "type": "adverb",
+    "label": "数量"
+   },
+   {
+    "text": "買いました。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l11",
+  "grammar_point": "月・日・曜日",
+  "jp": "今日は十二月十二日です。",
+  "cn": "今天是十二月十二日。",
+  "blocks": [
+   {
+    "text": "今日",
+    "type": "topic",
+    "label": "话题·时间"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "十二月十二日です。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l11",
+  "grammar_point": "月・日・曜日",
+  "jp": "明日は月曜日です。",
+  "cn": "明天是星期一。",
+  "blocks": [
+   {
+    "text": "明日",
+    "type": "topic",
+    "label": "话题·时间"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "月曜日です。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l11",
+  "grammar_point": "时刻＋に＋动作",
+  "jp": "毎朝七時に起きます。",
+  "cn": "我每天早上七点起床。",
+  "blocks": [
+   {
+    "text": "毎朝",
+    "type": "time",
+    "label": "时间"
+   },
+   {
+    "text": "七時",
+    "type": "time",
+    "label": "时间"
+   },
+   {
+    "text": "に",
+    "type": "particle",
+    "label": "助词·に"
+   },
+   {
+    "text": "起きます。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l11",
+  "grammar_point": "时刻＋に＋动作",
+  "jp": "日曜日に友達に会います。",
+  "cn": "星期日和朋友见面。",
+  "blocks": [
+   {
+    "text": "日曜日",
+    "type": "time",
+    "label": "时间"
+   },
+   {
+    "text": "に",
+    "type": "particle",
+    "label": "助词·に"
+   },
+   {
+    "text": "友達",
+    "type": "other",
+    "label": "对象"
+   },
+   {
+    "text": "に",
+    "type": "particle",
+    "label": "助词·に"
+   },
+   {
+    "text": "会います。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l11",
+  "grammar_point": "いつ／何時に／何曜日に",
+  "jp": "会議は何時に始まりますか。",
+  "cn": "会议几点开始？",
+  "blocks": [
+   {
+    "text": "会議",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "何時",
+    "type": "time",
+    "label": "疑问时间"
+   },
+   {
+    "text": "に",
+    "type": "particle",
+    "label": "助词·に"
+   },
+   {
+    "text": "始まりますか。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l11",
+  "grammar_point": "いつ／何時に／何曜日に",
+  "jp": "午後二時に始まります。",
+  "cn": "下午两点开始。",
+  "blocks": [
+   {
+    "text": "午後二時",
+    "type": "time",
+    "label": "时间"
+   },
+   {
+    "text": "に",
+    "type": "particle",
+    "label": "助词·に"
+   },
+   {
+    "text": "始まります。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l12",
+  "grammar_point": "いつも／よく／ときどき",
+  "jp": "私はいつも朝ご飯を食べます。",
+  "cn": "我总是吃早饭。",
+  "blocks": [
+   {
+    "text": "私",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "いつも",
+    "type": "adverb",
+    "label": "副词"
+   },
+   {
+    "text": "朝ご飯",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "食べます。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l12",
+  "grammar_point": "いつも／よく／ときどき",
+  "jp": "週末はよく図書館へ行きます。",
+  "cn": "周末我经常去图书馆。",
+  "blocks": [
+   {
+    "text": "週末",
+    "type": "topic",
+    "label": "话题·时间"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "よく",
+    "type": "adverb",
+    "label": "副词"
+   },
+   {
+    "text": "図書館",
+    "type": "place",
+    "label": "目的地"
+   },
+   {
+    "text": "へ",
+    "type": "particle",
+    "label": "助词·へ"
+   },
+   {
+    "text": "行きます。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l12",
+  "grammar_point": "あまり／ぜんぜん＋否定",
+  "jp": "私はあまりテレビを見ません。",
+  "cn": "我不太看电视。",
+  "blocks": [
+   {
+    "text": "私",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "あまり",
+    "type": "adverb",
+    "label": "副词"
+   },
+   {
+    "text": "テレビ",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "見ません。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l12",
+  "grammar_point": "あまり／ぜんぜん＋否定",
+  "jp": "朝はぜんぜんコーヒーを飲みません。",
+  "cn": "早上我完全不喝咖啡。",
+  "blocks": [
+   {
+    "text": "朝",
+    "type": "topic",
+    "label": "话题·时间"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "ぜんぜん",
+    "type": "adverb",
+    "label": "副词"
+   },
+   {
+    "text": "コーヒー",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "飲みません。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l12",
+  "grammar_point": "一週間に～回／毎日／毎週",
+  "jp": "一週間に三回、日本語を勉強します。",
+  "cn": "我每周学习三次日语。",
+  "blocks": [
+   {
+    "text": "一週間",
+    "type": "time",
+    "label": "时间"
+   },
+   {
+    "text": "に",
+    "type": "particle",
+    "label": "助词·に"
+   },
+   {
+    "text": "三回、",
+    "type": "adverb",
+    "label": "频率"
+   },
+   {
+    "text": "日本語",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "勉強します。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l12",
+  "grammar_point": "一週間に～回／毎日／毎週",
+  "jp": "毎晩寝る前に本を読みます。",
+  "cn": "我每天晚上睡前读书。",
+  "blocks": [
+   {
+    "text": "毎晩",
+    "type": "time",
+    "label": "时间"
+   },
+   {
+    "text": "寝る前に",
+    "type": "time",
+    "label": "时间"
+   },
+   {
+    "text": "本",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "読みます。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l13",
+  "grammar_point": "上／下／前／後ろ／中／外",
+  "jp": "机の上に本があります。",
+  "cn": "桌子上有书。",
+  "blocks": [
+   {
+    "text": "机の上",
+    "type": "place",
+    "label": "地点"
+   },
+   {
+    "text": "に",
+    "type": "particle",
+    "label": "助词·に"
+   },
+   {
+    "text": "本",
+    "type": "subject",
+    "label": "主语"
+   },
+   {
+    "text": "が",
+    "type": "particle",
+    "label": "助词·が"
+   },
+   {
+    "text": "あります。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l13",
+  "grammar_point": "上／下／前／後ろ／中／外",
+  "jp": "箱の中に猫がいます。",
+  "cn": "箱子里有猫。",
+  "blocks": [
+   {
+    "text": "箱の中",
+    "type": "place",
+    "label": "地点"
+   },
+   {
+    "text": "に",
+    "type": "particle",
+    "label": "助词·に"
+   },
+   {
+    "text": "猫",
+    "type": "subject",
+    "label": "主语"
+   },
+   {
+    "text": "が",
+    "type": "particle",
+    "label": "助词·が"
+   },
+   {
+    "text": "います。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l13",
+  "grammar_point": "右／左／隣／間／近く／向かい",
+  "jp": "銀行は郵便局の隣にあります。",
+  "cn": "银行在邮局旁边。",
+  "blocks": [
+   {
+    "text": "銀行",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "郵便局の隣",
+    "type": "place",
+    "label": "地点"
+   },
+   {
+    "text": "に",
+    "type": "particle",
+    "label": "助词·に"
+   },
+   {
+    "text": "あります。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l13",
+  "grammar_point": "右／左／隣／間／近く／向かい",
+  "jp": "学校は駅の向かいにあります。",
+  "cn": "学校在车站对面。",
+  "blocks": [
+   {
+    "text": "学校",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "駅の向かい",
+    "type": "place",
+    "label": "地点"
+   },
+   {
+    "text": "に",
+    "type": "particle",
+    "label": "助词·に"   },
+   {
+    "text": "あります。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l13",
+  "grammar_point": "地点に＋人／物が＋あります・います",
+  "jp": "公園に子どもがいます。",
+  "cn": "公园里有孩子。",
+  "blocks": [
+   {
+    "text": "公園",
+    "type": "place",
+    "label": "地点"
+   },
+   {
+    "text": "に",
+    "type": "particle",
+    "label": "助词·に"
+   },
+   {
+    "text": "子ども",
+    "type": "subject",
+    "label": "主语"
+   },
+   {
+    "text": "が",
+    "type": "particle",
+    "label": "助词·が"
+   },
+   {
+    "text": "います。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l13",
+  "grammar_point": "地点に＋人／物が＋あります・います",
+  "jp": "図書館で日本語を勉強します。",
+  "cn": "我在图书馆学习日语。",
+  "blocks": [
+   {
+    "text": "図書館",
+    "type": "place",
+    "label": "地点"
+   },
+   {
+    "text": "で",
+    "type": "particle",
+    "label": "助词·で"
+   },
+   {
+    "text": "日本語",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "勉強します。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l14",
+  "grammar_point": "交通工具＋で＋移动动词",
+  "jp": "電車で会社へ行きます。",
+  "cn": "我坐电车去公司。",
+  "blocks": [
+   {
+    "text": "電車",
+    "type": "other",
+    "label": "交通工具"
+   },
+   {
+    "text": "で",
+    "type": "particle",
+    "label": "助词·で"
+   },
+   {
+    "text": "会社",
+    "type": "place",
+    "label": "目的地"
+   },
+   {
+    "text": "へ",
+    "type": "particle",
+    "label": "助词·へ"
+   },
+   {
+    "text": "行きます。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l14",
+  "grammar_point": "交通工具＋で＋移动动词",
+  "jp": "バスで学校に行きます。",
+  "cn": "我坐公交车去学校。",
+  "blocks": [
+   {
+    "text": "バス",
+    "type": "other",
+    "label": "交通工具"
+   },
+   {
+    "text": "で",
+    "type": "particle",
+    "label": "助词·で"
+   },
+   {
+    "text": "学校",
+    "type": "place",
+    "label": "目的地"
+   },
+   {
+    "text": "に",
+    "type": "particle",
+    "label": "助词·に"
+   },
+   {
+    "text": "行きます。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l14",
+  "grammar_point": "地点から＋地点まで",
+  "jp": "家から駅まで歩きます。",
+  "cn": "我从家走到车站。",
+  "blocks": [
+   {
+    "text": "家",
+    "type": "place",
+    "label": "起点"
+   },
+   {
+    "text": "から",
+    "type": "particle",
+    "label": "助词·から"
+   },
+   {
+    "text": "駅",
+    "type": "place",
+    "label": "终点"
+   },
+   {
+    "text": "まで",
+    "type": "particle",
+    "label": "助词·まで"
+   },
+   {
+    "text": "歩きます。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l14",
+  "grammar_point": "地点から＋地点まで",
+  "jp": "東京から大阪まで新幹線で行きます。",
+  "cn": "我坐新干线从东京去大阪。",
+  "blocks": [
+   {
+    "text": "東京",
+    "type": "place",
+    "label": "起点"
+   },
+   {
+    "text": "から",
+    "type": "particle",
+    "label": "助词·から"
+   },
+   {
+    "text": "大阪",
+    "type": "place",
+    "label": "终点"
+   },
+   {
+    "text": "まで",
+    "type": "particle",
+    "label": "助词·まで"
+   },
+   {
+    "text": "新幹線",
+    "type": "other",
+    "label": "交通工具"
+   },
+   {
+    "text": "で",
+    "type": "particle",
+    "label": "助词·で"
+   },
+   {
+    "text": "行きます。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l14",
+  "grammar_point": "に／へ／で；乗ります・降ります・乗り換えます",
+  "jp": "駅で電車に乗ります。",
+  "cn": "我在车站上电车。",
+  "blocks": [
+   {
+    "text": "駅",
+    "type": "place",
+    "label": "地点"
+   },
+   {
+    "text": "で",
+    "type": "particle",
+    "label": "助词·で"
+   },
+   {
+    "text": "電車",
+    "type": "other",
+    "label": "对象"
+   },
+   {
+    "text": "に",
+    "type": "particle",
+    "label": "助词·に"
+   },
+   {
+    "text": "乗ります。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l14",
+  "grammar_point": "に／へ／で；乗ります・降ります・乗り換えます",
+  "jp": "次の駅でバスを降ります。",
+  "cn": "我在下一站下公交车。",
+  "blocks": [
+   {
+    "text": "次の駅",
+    "type": "place",
+    "label": "地点"
+   },
+   {
+    "text": "で",
+    "type": "particle",
+    "label": "助词·で"
+   },
+   {
+    "text": "バス",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "降ります。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l15",
+  "grammar_point": "动词て形＋います",
+  "jp": "今、日本語を勉強しています。",
+  "cn": "现在正在学习日语。",
+  "blocks": [
+   {
+    "text": "今、",
+    "type": "time",
+    "label": "时间"
+   },
+   {
+    "text": "日本語",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "勉強しています。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l15",
+  "grammar_point": "动词て形＋います",
+  "jp": "母は台所で料理を作っています。",
+  "cn": "妈妈正在厨房做饭。",
+  "blocks": [
+   {
+    "text": "母",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "台所",
+    "type": "place",
+    "label": "地点"
+   },
+   {
+    "text": "で",
+    "type": "particle",
+    "label": "助词·で"
+   },
+   {
+    "text": "料理",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "作っています。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l15",
+  "grammar_point": "何をしていますか／～ています",
+  "jp": "田中さんは何を読んでいますか。",
+  "cn": "田中正在读什么？",
+  "blocks": [
+   {
+    "text": "田中さん",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "何",
+    "type": "object",
+    "label": "疑问对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "読んでいますか。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l15",
+  "grammar_point": "何をしていますか／～ています",
+  "jp": "音楽を聞いています。",
+  "cn": "正在听音乐。",
+  "blocks": [
+   {
+    "text": "音楽",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "聞いています。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l15",
+  "grammar_point": "～ています：进行中／持续状态",
+  "jp": "雨が降っています。",
+  "cn": "正在下雨。",
+  "blocks": [
+   {
+    "text": "雨",
+    "type": "subject",
+    "label": "主语"
+   },
+   {
+    "text": "が",
+    "type": "particle",
+    "label": "助词·が"
+   },
+   {
+    "text": "降っています。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l15",
+  "grammar_point": "～ています：进行中／持续状态",
+  "jp": "子どもたちは公園で遊んでいます。",
+  "cn": "孩子们正在公园玩。",
+  "blocks": [
+   {
+    "text": "子どもたち",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "公園",
+    "type": "place",
+    "label": "地点"
+   },
+   {
+    "text": "で",
+    "type": "particle",
+    "label": "助词·で"
+   },
+   {
+    "text": "遊んでいます。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l16",
+  "grammar_point": "住んでいます／結婚しています",
+  "jp": "私は大阪に住んでいます。",
+  "cn": "我住在大阪。",
+  "blocks": [
+   {
+    "text": "私",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "大阪",
+    "type": "place",
+    "label": "地点"
+   },
+   {
+    "text": "に",
+    "type": "particle",
+    "label": "助词·に"
+   },
+   {
+    "text": "住んでいます。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l16",
+  "grammar_point": "住んでいます／結婚しています",
+  "jp": "姉は結婚しています。",
+  "cn": "姐姐已经结婚了。",
+  "blocks": [
+   {
+    "text": "姉",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "結婚しています。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l16",
+  "grammar_point": "会社に勤めています／学校で働いています",
+  "jp": "父は銀行に勤めています。",
+  "cn": "父亲在银行工作。",
+  "blocks": [
+   {
+    "text": "父",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "銀行",
+    "type": "place",
+    "label": "地点"
+   },
+   {
+    "text": "に",
+    "type": "particle",
+    "label": "助词·に"
+   },
+   {
+    "text": "勤めています。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l16",
+  "grammar_point": "会社に勤めています／学校で働いています",
+  "jp": "母は病院で働いています。",
+  "cn": "母亲在医院工作。",
+  "blocks": [
+   {
+    "text": "母",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "病院",
+    "type": "place",
+    "label": "地点"
+   },
+   {
+    "text": "で",
+    "type": "particle",
+    "label": "助词·で"
+   },
+   {
+    "text": "働いています。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l16",
+  "grammar_point": "持っています／知っています",
+  "jp": "私は日本の友達を持っています。",
+  "cn": "我有日本朋友。",
+  "blocks": [
+   {
+    "text": "私",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "日本の友達",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "持っています。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l16",
+  "grammar_point": "持っています／知っています",
+  "jp": "その人の名前を知っています。",
+  "cn": "我知道那个人的名字。",
+  "blocks": [
+   {
+    "text": "その人の名前",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "知っています。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l17",
+  "grammar_point": "动词て形＋から",
+  "jp": "朝ご飯を食べてから、学校へ行きます。",
+  "cn": "吃完早饭后去学校。",
+  "blocks": [
+   {
+    "text": "朝ご飯",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "食べてから、",
+    "type": "predicate",
+    "label": "谓语·之后"
+   },
+   {
+    "text": "学校",
+    "type": "place",
+    "label": "目的地"
+   },
+   {
+    "text": "へ",
+    "type": "particle",
+    "label": "助词·へ"
+   },
+   {
+    "text": "行きます。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l17",
+  "grammar_point": "动词て形＋から",
+  "jp": "手を洗ってから、ご飯を食べます。",
+  "cn": "洗手之后吃饭。",
+  "blocks": [
+   {
+    "text": "手",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "洗ってから、",
+    "type": "predicate",
+    "label": "谓语·之后"
+   },
+   {
+    "text": "ご飯",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "食べます。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l17",
+  "grammar_point": "动词辞书形＋前に／名词＋の前に",
+  "jp": "寝る前に、歯を磨きます。",
+  "cn": "睡觉前刷牙。",
+  "blocks": [
+   {
+    "text": "寝る前に、",
+    "type": "time",
+    "label": "时间"
+   },
+   {
+    "text": "歯",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "磨きます。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l17",
+  "grammar_point": "动词辞书形＋前に／名词＋の前に",
+  "jp": "授業の前に、宿題をします。",
+  "cn": "上课前做作业。",
+  "blocks": [
+   {
+    "text": "授業の前に、",
+    "type": "time",
+    "label": "时间"
+   },
+   {
+    "text": "宿題",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "します。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l17",
+  "grammar_point": "动词た形＋あとで／名词＋のあとで",
+  "jp": "仕事が終わったあとで、買い物をします。",
+  "cn": "工作结束后去购物。",
+  "blocks": [
+   {
+    "text": "仕事",
+    "type": "subject",
+    "label": "主语"
+   },
+   {
+    "text": "が",
+    "type": "particle",
+    "label": "助词·が"
+   },
+   {
+    "text": "終わったあとで、",
+    "type": "predicate",
+    "label": "谓语·之后"
+   },
+   {
+    "text": "買い物",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "します。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l17",
+  "grammar_point": "动词た形＋あとで／名词＋のあとで",
+  "jp": "食事のあとで、薬を飲みます。",
+  "cn": "饭后吃药。",
+  "blocks": [
+   {
+    "text": "食事のあとで、",
+    "type": "time",
+    "label": "时间"
+   },
+   {
+    "text": "薬",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "飲みます。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l18",
+  "grammar_point": "动词た形＋ことがあります",
+  "jp": "日本へ行ったことがあります。",
+  "cn": "我曾经去过日本。",
+  "blocks": [
+   {
+    "text": "日本",
+    "type": "place",
+    "label": "目的地"
+   },
+   {
+    "text": "へ",
+    "type": "particle",
+    "label": "助词·へ"
+   },
+   {
+    "text": "行ったことがあります。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l18",
+  "grammar_point": "动词た形＋ことがあります",
+  "jp": "馬に乗ったことがあります。",
+  "cn": "我曾经骑过马。",
+  "blocks": [
+   {
+    "text": "馬",
+    "type": "other",
+    "label": "对象"
+   },
+   {
+    "text": "に",
+    "type": "particle",
+    "label": "助词·に"
+   },
+   {
+    "text": "乗ったことがあります。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l18",
+  "grammar_point": "～たことがありますか／ありません",
+  "jp": "富士山を見たことがありますか。",
+  "cn": "你见过富士山吗？",
+  "blocks": [
+   {
+    "text": "富士山",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "見たことがありますか。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l18",
+  "grammar_point": "～たことがありますか／ありません",
+  "jp": "いいえ、一度も見たことがありません。",
+  "cn": "不，一次也没见过。",
+  "blocks": [
+   {
+    "text": "いいえ、",
+    "type": "other",
+    "label": "应答"
+   },
+   {
+    "text": "一度も",
+    "type": "adverb",
+    "label": "副词"
+   },
+   {
+    "text": "見たことがありません。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l18",
+  "grammar_point": "动词た形＋り、动词た形＋りします",
+  "jp": "週末は映画を見たり、買い物をしたりします。",
+  "cn": "周末看看电影、买买东西等。",
+  "blocks": [
+   {
+    "text": "週末",
+    "type": "topic",
+    "label": "话题·时间"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "映画",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "見たり、",
+    "type": "predicate",
+    "label": "谓语·列举"
+   },
+   {
+    "text": "買い物",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "したりします。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l18",
+  "grammar_point": "动词た形＋り、动词た形＋りします",
+  "jp": "休みの日は本を読んだり、音楽を聞いたりします。",
+  "cn": "休息日读读书、听听音乐等。",
+  "blocks": [
+   {
+    "text": "休みの日",
+    "type": "topic",
+    "label": "话题·时间"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "本",
+    "type": "object",    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "読んだり、",
+    "type": "predicate",
+    "label": "谓语·列举"
+   },
+   {
+    "text": "音楽",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "聞いたりします。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l19",
+  "grammar_point": "动词て形＋ください",
+  "jp": "ここに名前を書いてください。",
+  "cn": "请在这里写下名字。",
+  "blocks": [
+   {
+    "text": "ここ",
+    "type": "place",
+    "label": "地点"
+   },
+   {
+    "text": "に",
+    "type": "particle",
+    "label": "助词·に"
+   },
+   {
+    "text": "名前",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "書いてください。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l19",
+  "grammar_point": "动词て形＋ください",
+  "jp": "ゆっくり話してください。",
+  "cn": "请慢一点说。",
+  "blocks": [
+   {
+    "text": "ゆっくり",
+    "type": "adverb",
+    "label": "副词"
+   },
+   {
+    "text": "話してください。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l19",
+  "grammar_point": "动词て形＋ましょうか",
+  "jp": "荷物を持ちましょうか。",
+  "cn": "我来帮你拿行李吧？",
+  "blocks": [
+   {
+    "text": "荷物",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "持ちましょうか。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l19",
+  "grammar_point": "动词て形＋ましょうか",
+  "jp": "窓を開けましょうか。",
+  "cn": "我来开窗好吗？",
+  "blocks": [
+   {
+    "text": "窓",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "開けましょうか。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l19",
+  "grammar_point": "动词ます形去ます＋ませんか",
+  "jp": "いっしょに昼ご飯を食べませんか。",
+  "cn": "要不要一起吃午饭？",
+  "blocks": [
+   {
+    "text": "いっしょに",
+    "type": "adverb",
+    "label": "副词"
+   },
+   {
+    "text": "昼ご飯",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "食べませんか。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l19",
+  "grammar_point": "动词ます形去ます＋ませんか",
+  "jp": "週末、映画を見に行きませんか。",
+  "cn": "周末要不要一起去看电影？",
+  "blocks": [
+   {
+    "text": "週末、",
+    "type": "time",
+    "label": "时间"
+   },
+   {
+    "text": "映画",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "見に行きませんか。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l20",
+  "grammar_point": "动词て形＋もいいですか",
+  "jp": "ここで写真を撮ってもいいですか。",
+  "cn": "可以在这里拍照吗？",
+  "blocks": [
+   {
+    "text": "ここ",
+    "type": "place",
+    "label": "地点"
+   },
+   {
+    "text": "で",
+    "type": "particle",
+    "label": "助词·で"
+   },
+   {
+    "text": "写真",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "撮ってもいいですか。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l20",
+  "grammar_point": "动词て形＋もいいですか",
+  "jp": "この席に座ってもいいですか。",
+  "cn": "可以坐这个座位吗？",
+  "blocks": [
+   {
+    "text": "この席",
+    "type": "place",
+    "label": "地点"
+   },
+   {
+    "text": "に",
+    "type": "particle",
+    "label": "助词·に"
+   },
+   {
+    "text": "座ってもいいですか。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l20",
+  "grammar_point": "动词て形＋もいいです",
+  "jp": "窓を開けてもいいです。",
+  "cn": "可以开窗。",
+  "blocks": [
+   {
+    "text": "窓",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "開けてもいいです。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l20",
+  "grammar_point": "动词て形＋もいいです",
+  "jp": "ここで電話を使ってもいいです。",
+  "cn": "可以在这里使用电话。",
+  "blocks": [
+   {
+    "text": "ここ",
+    "type": "place",
+    "label": "地点"
+   },
+   {
+    "text": "で",
+    "type": "particle",
+    "label": "助词·で"
+   },
+   {
+    "text": "電話",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "使ってもいいです。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l20",
+  "grammar_point": "动词て形＋はいけません",
+  "jp": "ここでタバコを吸ってはいけません。",
+  "cn": "这里禁止吸烟。",
+  "blocks": [
+   {
+    "text": "ここ",
+    "type": "place",
+    "label": "地点"
+   },
+   {
+    "text": "で",
+    "type": "particle",
+    "label": "助词·で"
+   },
+   {
+    "text": "タバコ",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "吸ってはいけません。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l20",
+  "grammar_point": "动词て形＋はいけません",
+  "jp": "機械に触ってはいけません。",
+  "cn": "不可以触碰机器。",
+  "blocks": [
+   {
+    "text": "機械",
+    "type": "other",
+    "label": "对象"
+   },
+   {
+    "text": "に",
+    "type": "particle",
+    "label": "助词·に"
+   },
+   {
+    "text": "触ってはいけません。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l21",
+  "grammar_point": "动词ない形去掉い＋なければなりません",
+  "jp": "毎日、薬を飲まなければなりません。",
+  "cn": "每天必须吃药。",
+  "blocks": [
+   {
+    "text": "毎日、",
+    "type": "time",
+    "label": "时间"
+   },
+   {
+    "text": "薬",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "飲まなければなりません。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l21",
+  "grammar_point": "动词ない形去掉い＋なければなりません",
+  "jp": "明日、早く起きなければなりません。",
+  "cn": "明天必须早起。",
+  "blocks": [
+   {
+    "text": "明日、",
+    "type": "time",
+    "label": "时间"
+   },
+   {
+    "text": "早く",
+    "type": "adverb",
+    "label": "副词"
+   },
+   {
+    "text": "起きなければなりません。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l21",
+  "grammar_point": "动词ない形去掉い＋なくてもいいです",
+  "jp": "今日は残業しなくてもいいです。",
+  "cn": "今天不必加班。",
+  "blocks": [
+   {
+    "text": "今日",
+    "type": "topic",
+    "label": "话题·时间"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "残業しなくてもいいです。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l21",
+  "grammar_point": "动词ない形去掉い＋なくてもいいです",
+  "jp": "全部食べなくてもいいです。",
+  "cn": "不必全部吃完。",
+  "blocks": [
+   {
+    "text": "全部",
+    "type": "adverb",
+    "label": "副词"
+   },
+   {
+    "text": "食べなくてもいいです。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l21",
+  "grammar_point": "なければなりません／なくてもいいです",
+  "jp": "工場では帽子をかぶらなければなりません。",
+  "cn": "在工厂必须戴帽子。",
+  "blocks": [
+   {
+    "text": "工場",
+    "type": "topic",
+    "label": "话题·地点"
+   },
+   {
+    "text": "では",
+    "type": "particle",
+    "label": "助词·では"
+   },
+   {
+    "text": "帽子",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "かぶらなければなりません。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l21",
+  "grammar_point": "なければなりません／なくてもいいです",
+  "jp": "日曜日は会社へ行かなくてもいいです。",
+  "cn": "星期日不必去公司。",
+  "blocks": [
+   {
+    "text": "日曜日",
+    "type": "topic",
+    "label": "话题·时间"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "会社",
+    "type": "place",
+    "label": "目的地"
+   },
+   {
+    "text": "へ",
+    "type": "particle",
+    "label": "助词·へ"
+   },
+   {
+    "text": "行かなくてもいいです。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l22",
+  "grammar_point": "动词辞书形＋ことができます",
+  "jp": "私は日本語を話すことができます。",
+  "cn": "我会说日语。",
+  "blocks": [
+   {
+    "text": "私",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "日本語",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "話すことができます。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l22",
+  "grammar_point": "动词辞书形＋ことができます",
+  "jp": "妹は一人で料理を作ることができます。",
+  "cn": "妹妹能够独自做饭。",
+  "blocks": [
+   {
+    "text": "妹",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "一人で",
+    "type": "adverb",
+    "label": "副词"
+   },
+   {
+    "text": "料理",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "作ることができます。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l22",
+  "grammar_point": "趣味は＋动词辞书形＋ことです",
+  "jp": "私の趣味は写真を撮ることです。",
+  "cn": "我的兴趣是拍照。",
+  "blocks": [
+   {
+    "text": "私の趣味",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "写真",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "撮ることです。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l22",
+  "grammar_point": "趣味は＋动词辞书形＋ことです",
+  "jp": "趣味は音楽を聞くことです。",
+  "cn": "兴趣是听音乐。",
+  "blocks": [
+   {
+    "text": "趣味",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "音楽",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "聞くことです。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l23",
+  "grammar_point": "动词た形＋ことがあります",
+  "jp": "日本へ行ったことがあります。",
+  "cn": "我去过日本。",
+  "blocks": [
+   {
+    "text": "日本",
+    "type": "place",
+    "label": "目的地"
+   },
+   {
+    "text": "へ",
+    "type": "particle",
+    "label": "助词·へ"
+   },
+   {
+    "text": "行ったことがあります。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l23",
+  "grammar_point": "动词た形＋ことがあります",
+  "jp": "納豆を食べたことがありません。",
+  "cn": "我没有吃过纳豆。",
+  "blocks": [
+   {
+    "text": "納豆",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "食べたことがありません。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l23",
+  "grammar_point": "动词た形＋り、动词た形＋りします",
+  "jp": "週末は本を読んだり、映画を見たりします。",
+  "cn": "周末会看看书、看看电影等。",
+  "blocks": [
+   {
+    "text": "週末",
+    "type": "topic",
+    "label": "话题·时间"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "本",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "読んだり、",
+    "type": "predicate",
+    "label": "谓语·列举"
+   },
+   {
+    "text": "映画",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "見たりします。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l23",
+  "grammar_point": "动词た形＋り、动词た形＋りします",
+  "jp": "休みの日は料理を作ったり、散歩したりします。",
+  "cn": "休息日会做做饭、散散步等。",
+  "blocks": [
+   {
+    "text": "休みの日",
+    "type": "topic",
+    "label": "话题·时间"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "料理",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "作ったり、",
+    "type": "predicate",
+    "label": "谓语·列举"
+   },
+   {
+    "text": "散歩したりします。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l23",
+  "grammar_point": "たことがあります／たり～たりします",
+  "jp": "富士山を見たことがありますか。",
+  "cn": "你见过富士山吗？",
+  "blocks": [
+   {
+    "text": "富士山",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "見たことがありますか。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l23",
+  "grammar_point": "たことがあります／たり～たりします",
+  "jp": "旅行では写真を撮ったり、お土産を買ったりします。",
+  "cn": "旅行时会拍拍照、买买纪念品等。",
+  "blocks": [
+   {
+    "text": "旅行",
+    "type": "topic",
+    "label": "话题·地点"
+   },
+   {
+    "text": "では",
+    "type": "particle",
+    "label": "助词·では"
+   },
+   {
+    "text": "写真",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "撮ったり、",
+    "type": "predicate",
+    "label": "谓语·列举"
+   },
+   {
+    "text": "お土産",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "買ったりします。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l24",
+  "grammar_point": "A は B に 物を あげます",
+  "jp": "私は友達に本をあげました。",
+  "cn": "我送给朋友一本书。",
+  "blocks": [
+   {
+    "text": "私",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "友達",
+    "type": "other",
+    "label": "对象"
+   },
+   {
+    "text": "に",
+    "type": "particle",
+    "label": "助词·に"
+   },
+   {
+    "text": "本",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "あげました。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l24",
+  "grammar_point": "A は B に 物を あげます",
+  "jp": "妹は母に花をあげました。",
+  "cn": "妹妹送给妈妈花。",
+  "blocks": [
+   {
+    "text": "妹",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "母",
+    "type": "other",
+    "label": "对象"
+   },
+   {
+    "text": "に",
+    "type": "particle",
+    "label": "助词·に"
+   },
+   {
+    "text": "花",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "あげました。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l24",
+  "grammar_point": "A は B に／から 物を もらいます",
+  "jp": "私は先生から辞書をもらいました。",
+  "cn": "我从老师那里得到了一本词典。",
+  "blocks": [
+   {
+    "text": "私",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "先生",
+    "type": "other",
+    "label": "来源"
+   },
+   {
+    "text": "から",
+    "type": "particle",
+    "label": "助词·から"
+   },
+   {
+    "text": "辞書",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "もらいました。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l24",
+  "grammar_point": "A は B に／から 物を もらいます",
+  "jp": "弟は友達にプレゼントをもらいました。",
+  "cn": "弟弟从朋友那里收到了礼物。",
+  "blocks": [
+   {
+    "text": "弟",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "友達",
+    "type": "other",
+    "label": "对象"
+   },
+   {
+    "text": "に",    "type": "particle",
+    "label": "助词·に"
+   },
+   {
+    "text": "プレゼント",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "もらいました。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l24",
+  "grammar_point": "别人 は 私／我方 に 物を くれます",
+  "jp": "友達は私に本をくれました。",
+  "cn": "朋友送给我一本书。",
+  "blocks": [
+   {
+    "text": "友達",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "私",
+    "type": "other",
+    "label": "对象"
+   },
+   {
+    "text": "に",
+    "type": "particle",
+    "label": "助词·に"
+   },
+   {
+    "text": "本",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "くれました。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l24",
+  "grammar_point": "别人 は 私／我方 に 物を くれます",
+  "jp": "先生は妹に日本語の辞書をくれました。",
+  "cn": "老师给了妹妹一本日语词典。",
+  "blocks": [
+   {
+    "text": "先生",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "妹",
+    "type": "other",
+    "label": "对象"
+   },
+   {
+    "text": "に",
+    "type": "particle",
+    "label": "助词·に"
+   },
+   {
+    "text": "日本語の辞書",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "くれました。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l25",
+  "grammar_point": "动词た形＋ら",
+  "jp": "雨が降ったら、家にいます。",
+  "cn": "如果下雨，我就待在家里。",
+  "blocks": [
+   {
+    "text": "雨",
+    "type": "subject",
+    "label": "主语"
+   },
+   {
+    "text": "が",
+    "type": "particle",
+    "label": "助词·が"
+   },
+   {
+    "text": "降ったら、",
+    "type": "predicate",
+    "label": "条件谓语"
+   },
+   {
+    "text": "家",
+    "type": "place",
+    "label": "地点"
+   },
+   {
+    "text": "に",
+    "type": "particle",
+    "label": "助词·に"
+   },
+   {
+    "text": "います。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l25",
+  "grammar_point": "动词た形＋ら",
+  "jp": "仕事が終わったら、電話してください。",
+  "cn": "工作结束后，请给我打电话。",
+  "blocks": [
+   {
+    "text": "仕事",
+    "type": "subject",
+    "label": "主语"
+   },
+   {
+    "text": "が",
+    "type": "particle",
+    "label": "助词·が"
+   },
+   {
+    "text": "終わったら、",
+    "type": "predicate",
+    "label": "条件谓语"
+   },
+   {
+    "text": "電話してください。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l25",
+  "grammar_point": "动词て形＋も／い形容词去い＋くても／な形容词・名词＋でも",
+  "jp": "雨が降っても、学校へ行きます。",
+  "cn": "即使下雨，我也去学校。",
+  "blocks": [
+   {
+    "text": "雨",
+    "type": "subject",
+    "label": "主语"
+   },
+   {
+    "text": "が",
+    "type": "particle",
+    "label": "助词·が"
+   },
+   {
+    "text": "降っても、",
+    "type": "predicate",
+    "label": "让步谓语"
+   },
+   {
+    "text": "学校",
+    "type": "place",
+    "label": "目的地"
+   },
+   {
+    "text": "へ",
+    "type": "particle",
+    "label": "助词·へ"
+   },
+   {
+    "text": "行きます。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l25",
+  "grammar_point": "动词て形＋も／い形容词去い＋くても／な形容词・名词＋でも",
+  "jp": "高くても、この靴を買います。",
+  "cn": "即使贵，我也买这双鞋。",
+  "blocks": [
+   {
+    "text": "高くても、",
+    "type": "predicate",
+    "label": "让步谓语"
+   },
+   {
+    "text": "この靴",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "買います。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l25",
+  "grammar_point": "～たら／～ても",
+  "jp": "時間があったら、映画を見ます。",
+  "cn": "如果有时间，我就看电影。",
+  "blocks": [
+   {
+    "text": "時間",
+    "type": "subject",
+    "label": "主语"
+   },
+   {
+    "text": "が",
+    "type": "particle",
+    "label": "助词·が"
+   },
+   {
+    "text": "あったら、",
+    "type": "predicate",
+    "label": "条件谓语"
+   },
+   {
+    "text": "映画",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "見ます。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n5-l25",
+  "grammar_point": "～たら／～ても",
+  "jp": "忙しくても、毎日日本語を勉強します。",
+  "cn": "即使忙，我也每天学习日语。",
+  "blocks": [
+   {
+    "text": "忙しくても、",
+    "type": "predicate",
+    "label": "让步谓语"
+   },
+   {
+    "text": "毎日",
+    "type": "time",
+    "label": "时间"
+   },
+   {
+    "text": "日本語",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "勉強します。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n4-l01",
+  "grammar_point": "普通形＋んです／のです",
+  "jp": "実は、昨日から熱があるんです。",
+  "cn": "其实我从昨天开始就发烧了。",
+  "blocks": [
+   {
+    "text": "実は、",
+    "type": "adverb",
+    "label": "副词"
+   },
+   {
+    "text": "昨日",
+    "type": "time",
+    "label": "时间"
+   },
+   {
+    "text": "から",
+    "type": "particle",
+    "label": "助词·から"
+   },
+   {
+    "text": "熱",
+    "type": "subject",
+    "label": "主语"
+   },
+   {
+    "text": "が",
+    "type": "particle",
+    "label": "助词·が"
+   },
+   {
+    "text": "あるんです。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n4-l01",
+  "grammar_point": "普通形＋んです／のです",
+  "jp": "どうしたんですか。顔色が悪いですよ。",
+  "cn": "怎么了？你脸色不太好。",
+  "blocks": [
+   {
+    "text": "どうしたんですか。",
+    "type": "predicate",
+    "label": "疑问谓语"
+   },
+   {
+    "text": "顔色",
+    "type": "subject",
+    "label": "主语"
+   },
+   {
+    "text": "が",
+    "type": "particle",
+    "label": "助词·が"
+   },
+   {
+    "text": "悪いですよ。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n4-l01",
+  "grammar_point": "どうして＋普通形＋んですか",
+  "jp": "どうして今日会社を休んだんですか。",
+  "cn": "你今天为什么请假了？",
+  "blocks": [
+   {
+    "text": "どうして",
+    "type": "adverb",
+    "label": "疑问副词"
+   },
+   {
+    "text": "今日",
+    "type": "time",
+    "label": "时间"
+   },
+   {
+    "text": "会社",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "休んだんですか。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n4-l01",
+  "grammar_point": "どうして＋普通形＋んですか",
+  "jp": "どうして遅れたんですか。",
+  "cn": "你为什么迟到了？",
+  "blocks": [
+   {
+    "text": "どうして",
+    "type": "adverb",
+    "label": "疑问副词"
+   },
+   {
+    "text": "遅れたんですか。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n4-l01",
+  "grammar_point": "普通形＋ので",
+  "jp": "電車が遅れているので、少し遅れます。",
+  "cn": "因为电车晚点，我会晚一点到。",
+  "blocks": [
+   {
+    "text": "電車",
+    "type": "subject",
+    "label": "主语"
+   },
+   {
+    "text": "が",
+    "type": "particle",
+    "label": "助词·が"
+   },
+   {
+    "text": "遅れているので、",
+    "type": "predicate",
+    "label": "原因谓语"
+   },
+   {
+    "text": "少し",
+    "type": "adverb",
+    "label": "副词"
+   },
+   {
+    "text": "遅れます。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n4-l01",
+  "grammar_point": "普通形＋ので",
+  "jp": "熱があるので、今日は休ませてください。",
+  "cn": "因为发烧，今天请允许我休息。",
+  "blocks": [
+   {
+    "text": "熱",
+    "type": "subject",
+    "label": "主语"
+   },
+   {
+    "text": "が",
+    "type": "particle",
+    "label": "助词·が"
+   },
+   {
+    "text": "あるので、",
+    "type": "predicate",
+    "label": "原因谓语"
+   },
+   {
+    "text": "今日",
+    "type": "topic",
+    "label": "话题·时间"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "休ませてください。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n4-l02",
+  "grammar_point": "动词て形＋みる",
+  "jp": "この新しい料理を食べてみます。",
+  "cn": "我来尝尝这道新菜。",
+  "blocks": [
+   {
+    "text": "この新しい料理",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "食べてみます。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n4-l02",
+  "grammar_point": "动词て形＋みる",
+  "jp": "この靴を履いてみてもいいですか。",
+  "cn": "我可以试穿这双鞋吗？",
+  "blocks": [
+   {
+    "text": "この靴",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "履いてみてもいいですか。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n4-l02",
+  "grammar_point": "样态そうです",
+  "jp": "このケーキはおいしそうです。",
+  "cn": "这个蛋糕看起来很好吃。",
+  "blocks": [
+   {
+    "text": "このケーキ",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "おいしそうです。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n4-l02",
+  "grammar_point": "样态そうです",
+  "jp": "雨が降りそうなので、傘を持って行きます。",
+  "cn": "看起来要下雨，所以我带伞去。",
+  "blocks": [
+   {
+    "text": "雨",
+    "type": "subject",
+    "label": "主语"
+   },
+   {
+    "text": "が",
+    "type": "particle",
+    "label": "助词·が"
+   },
+   {
+    "text": "降りそうなので、",
+    "type": "predicate",
+    "label": "原因谓语"
+   },
+   {
+    "text": "傘",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "持って行きます。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n4-l02",
+  "grammar_point": "ます形词干／形容词词干＋すぎる",
+  "jp": "昨日は食べすぎて、おなかが痛くなりました。",
+  "cn": "昨天吃得太多，肚子疼了。",
+  "blocks": [
+   {
+    "text": "昨日",
+    "type": "topic",
+    "label": "话题·时间"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "食べすぎて、",
+    "type": "predicate",
+    "label": "谓语·て形"
+   },
+   {
+    "text": "おなか",
+    "type": "subject",
+    "label": "主语"
+   },
+   {
+    "text": "が",
+    "type": "particle",
+    "label": "助词·が"
+   },
+   {
+    "text": "痛くなりました。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n4-l02",
+  "grammar_point": "ます形词干／形容词词干＋すぎる",
+  "jp": "この商品の値段は高すぎます。",
+  "cn": "这个商品的价格太贵了。",
+  "blocks": [
+   {
+    "text": "この商品の値段",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "高すぎます。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n4-l03",
+  "grammar_point": "ます形词干＋ながら",
+  "jp": "音楽を聞きながら、資料を作ります。",
+  "cn": "我一边听音乐，一边制作资料。",
+  "blocks": [
+   {
+    "text": "音楽",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "聞きながら、",
+    "type": "predicate",
+    "label": "谓语·同时"
+   },
+   {
+    "text": "資料",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "作ります。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n4-l03",
+  "grammar_point": "ます形词干＋ながら",
+  "jp": "昼ご飯を食べながら、同僚と話します。",
+  "cn": "我一边吃午饭，一边和同事聊天。",
+  "blocks": [
+   {
+    "text": "昼ご飯",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "食べながら、",
+    "type": "predicate",
+    "label": "谓语·同时"
+   },
+   {
+    "text": "同僚",
+    "type": "other",
+    "label": "对象"
+   },
+   {
+    "text": "と",
+    "type": "particle",
+    "label": "助词·と"
+   },
+   {
+    "text": "話します。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n4-l03",
+  "grammar_point": "て形＋おく",
+  "jp": "会議の前に、資料を印刷しておきます。",
+  "cn": "开会前先把资料打印好。",
+  "blocks": [
+   {
+    "text": "会議の前に、",
+    "type": "time",
+    "label": "时间"
+   },
+   {
+    "text": "資料",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "印刷しておきます。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n4-l03",
+  "grammar_point": "て形＋おく",
+  "jp": "明日の朝使うので、道具を出しておきます。",
+  "cn": "因为明早要用，所以我先把工具拿出来。",
+  "blocks": [
+   {
+    "text": "明日の朝使うので、",
+    "type": "predicate",
+    "label": "原因谓语"
+   },
+   {
+    "text": "道具",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "出しておきます。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n4-l03",
+  "grammar_point": "て形＋しまう",
+  "jp": "大切な書類を忘れてしまいました。",
+  "cn": "我竟然忘了重要文件。",
+  "blocks": [
+   {
+    "text": "大切な書類",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "忘れてしまいました。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n4-l03",
+  "grammar_point": "て形＋しまう",
+  "jp": "急いでいて、電車に傘を忘れてしまいました。",
+  "cn": "因为太匆忙，我把伞忘在电车上了。",
+  "blocks": [
+   {
+    "text": "急いでいて、",
+    "type": "predicate",
+    "label": "谓语·て形"
+   },
+   {
+    "text": "電車",
+    "type": "place",
+    "label": "地点"
+   },
+   {
+    "text": "に",
+    "type": "particle",
+    "label": "助词·に"
+   },
+   {
+    "text": "傘",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "忘れてしまいました。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n4-l04",
+  "grammar_point": "辞书形／可能形＋ようになる",
+  "jp": "日本語のニュースが少し分かるようになりました。",
+  "cn": "我渐渐能听懂一些日语新闻了。",
+  "blocks": [
+   {
+    "text": "日本語のニュース",
+    "type": "subject",
+    "label": "对象主语"
+   },
+   {
+    "text": "が",
+    "type": "particle",
+    "label": "助词·が"
+   },
+   {
+    "text": "少し",
+    "type": "adverb",
+    "label": "副词"
+   },
+   {
+    "text": "分かるようになりました。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n4-l04",
+  "grammar_point": "辞书形／可能形＋ようになる",
+  "jp": "一人で料理ができるようになりました。",
+  "cn": "我变得能够独自做饭了。",
+  "blocks": [
+   {
+    "text": "一人で",
+    "type": "adverb",
+    "label": "副词"
+   },
+   {
+    "text": "料理",
+    "type": "subject",
+    "label": "对象主语"
+   },
+   {
+    "text": "が",
+    "type": "particle",
+    "label": "助词·が"
+   },
+   {
+    "text": "できるようになりました。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n4-l04",
+  "grammar_point": "辞书形／ない形＋ようにする",
+  "jp": "毎晩、寝る前に単語を復習するようにしています。",
+  "cn": "我一直尽量每天晚上睡前复习单词。",
+  "blocks": [
+   {
+    "text": "毎晩、",
+    "type": "time",
+    "label": "时间"
+   },
+   {
+    "text": "寝る前に",
+    "type": "time",
+    "label": "时间"
+   },
+   {
+    "text": "単語",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "復習するようにしています。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n4-l04",
+  "grammar_point": "辞书形／ない形＋ようにする",
+  "jp": "健康のために、エレベーターを使わないようにしています。",
+  "cn": "为了健康，我一直尽量不使用电梯。",
+  "blocks": [
+   {
+    "text": "健康のために、",
+    "type": "other",
+    "label": "目的"
+   },
+   {
+    "text": "エレベーター",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "使わないようにしています。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n4-l04",
+  "grammar_point": "辞书形／ない形＋ことにする",
+  "jp": "来月から毎朝歩くことにしました。",
+  "cn": "我决定从下个月开始每天早上走路。",
+  "blocks": [
+   {
+    "text": "来月",
+    "type": "time",
+    "label": "时间"
+   },
+   {
+    "text": "から",
+    "type": "particle",
+    "label": "助词·から"
+   },
+   {
+    "text": "毎朝",
+    "type": "time",
+    "label": "时间"
+   },
+   {
+    "text": "歩くことにしました。",
+    "type": "predicate",
+    "label": "谓语"   }
+  ]
+ },
+ {
+  "lesson": "n4-l04",
+  "grammar_point": "辞书形／ない形＋ことにする",
+  "jp": "夜は甘い飲み物を飲まないことにします。",
+  "cn": "我决定晚上不喝甜饮料。",
+  "blocks": [
+   {
+    "text": "夜",
+    "type": "topic",
+    "label": "话题·时间"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "甘い飲み物",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "飲まないことにします。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n4-l05",
+  "grammar_point": "辞书形／ない形＋ことになる",
+  "jp": "来月から大阪の支店で働くことになりました。",
+  "cn": "我被安排从下个月起在大阪分店工作。",
+  "blocks": [
+   {
+    "text": "来月",
+    "type": "time",
+    "label": "时间"
+   },
+   {
+    "text": "から",
+    "type": "particle",
+    "label": "助词·から"
+   },
+   {
+    "text": "大阪の支店",
+    "type": "place",
+    "label": "地点"
+   },
+   {
+    "text": "で",
+    "type": "particle",
+    "label": "助词·で"
+   },
+   {
+    "text": "働くことになりました。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n4-l05",
+  "grammar_point": "辞书形／ない形＋ことになる",
+  "jp": "会議は来週の月曜日に行うことになりました。",
+  "cn": "会议决定安排在下周一举行。",
+  "blocks": [
+   {
+    "text": "会議",
+    "type": "topic",
+    "label": "话题"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "来週の月曜日",
+    "type": "time",
+    "label": "时间"
+   },
+   {
+    "text": "に",
+    "type": "particle",
+    "label": "助词·に"
+   },
+   {
+    "text": "行うことになりました。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n4-l05",
+  "grammar_point": "辞书形＋つもりだ",
+  "jp": "来年、日本語能力試験を受けるつもりです。",
+  "cn": "我打算明年参加日语能力考试。",
+  "blocks": [
+   {
+    "text": "来年、",
+    "type": "time",
+    "label": "时间"
+   },
+   {
+    "text": "日本語能力試験",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "受けるつもりです。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n4-l05",
+  "grammar_point": "辞书形＋つもりだ",
+  "jp": "週末は家でゆっくり休むつもりです。",
+  "cn": "我打算周末在家好好休息。",
+  "blocks": [
+   {
+    "text": "週末",
+    "type": "topic",
+    "label": "话题·时间"
+   },
+   {
+    "text": "は",
+    "type": "particle",
+    "label": "助词·は"
+   },
+   {
+    "text": "家",
+    "type": "place",
+    "label": "地点"
+   },
+   {
+    "text": "で",
+    "type": "particle",
+    "label": "助词·で"
+   },
+   {
+    "text": "ゆっくり",
+    "type": "adverb",
+    "label": "副词"
+   },
+   {
+    "text": "休むつもりです。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n4-l05",
+  "grammar_point": "辞书形＋予定だ",
+  "jp": "来週の金曜日に面接を受ける予定です。",
+  "cn": "我预定下周五参加面试。",
+  "blocks": [
+   {
+    "text": "来週の金曜日",
+    "type": "time",
+    "label": "时间"
+   },
+   {
+    "text": "に",
+    "type": "particle",
+    "label": "助词·に"
+   },
+   {
+    "text": "面接",
+    "type": "object",
+    "label": "对象"
+   },
+   {
+    "text": "を",
+    "type": "particle",
+    "label": "助词·を"
+   },
+   {
+    "text": "受ける予定です。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ },
+ {
+  "lesson": "n4-l05",
+  "grammar_point": "辞书形＋予定だ",
+  "jp": "再来週、大阪へ出張する予定です。",
+  "cn": "我计划下下周去大阪出差。",
+  "blocks": [
+   {
+    "text": "再来週、",
+    "type": "time",
+    "label": "时间"
+   },
+   {
+    "text": "大阪",
+    "type": "place",
+    "label": "目的地"
+   },
+   {
+    "text": "へ",
+    "type": "particle",
+    "label": "助词·へ"
+   },
+   {
+    "text": "出張する予定です。",
+    "type": "predicate",
+    "label": "谓语"
+   }
+  ]
+ }
+]

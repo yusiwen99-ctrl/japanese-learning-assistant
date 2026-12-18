@@ -85,15 +85,10 @@ function stopCapture(){
  const sceneButton=$('sceneRecord'),courseButton=state.courseButton;
  if(sceneButton){sceneButton.textContent='开始录音';sceneButton.disabled=false;sceneButton.setAttribute('aria-pressed','false');}
  if(courseButton){courseButton.textContent='开始录音';courseButton.disabled=false;courseButton.setAttribute('aria-pressed','false');courseButton.textContent=courseButton.dataset.passed==='true'?'✅ 已通关':'🎤 跟读通关';}
- Promise.resolve().then(()=>{
-  if(recognition){try{recognition.abort();}catch(e){}}
-  let stopRequested=false,tracksReleased=false;
-  if(recorder&&recorder.state!=='inactive'){
-   try{recorder.stop();stopRequested=true;}
-   catch(e){if(stream){stream.getTracks().forEach(t=>t.stop());tracksReleased=true;}}
-  }
-  if(stream&&!stopRequested&&!tracksReleased)stream.getTracks().forEach(t=>t.stop());
- },0);
+ // 同步释放：不等 recorder.onstop，轨道立刻停，iOS 麦克风灯马上灭。
+ if(recognition){try{recognition.abort();}catch(e){}}
+ if(recorder&&recorder.state!=='inactive'){try{recorder.stop();}catch(e){}}
+ if(stream)stream.getTracks().forEach(t=>{try{t.stop();}catch(e){}});
 }
 function speak(text,buttonId='scenePlay'){
  if(typeof window.unlockFlashcardAudioFromGesture==='function')window.unlockFlashcardAudioFromGesture();
@@ -204,5 +199,5 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){state.sess
 window.addEventListener('pagehide',()=>{state.session++;stopCapture();stopSpeech();state.roleplay=false;});
 const oldGo=window.go;if(typeof oldGo==='function')window.go=function(page){if(page!=='shadowing'){state.session++;stopCapture();stopSpeech();state.roleplay=false;}const result=oldGo.apply(this,arguments);if(page==='shadowing')mount();return result;};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
-window.KotonohaBatch3={scenes:SCENES,matches,stop:()=>{stopCapture();stopSpeech();state.roleplay=false;}};
+window.KotonohaBatch3={scenes:SCENES,matches,stop:()=>{state.session++;stopCapture();stopSpeech();state.roleplay=false;}};
 })();

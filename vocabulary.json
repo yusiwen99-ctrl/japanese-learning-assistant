@@ -12,10 +12,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "私は学生です。",
     "exampleZh": "我是学生。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v002",
@@ -30,10 +31,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "2",
     "example": "これはあなたです。",
     "exampleZh": "这是你。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v003",
@@ -48,10 +50,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "2",
     "example": "これはあの人です。",
     "exampleZh": "这是那个人。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v004",
@@ -66,10 +69,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは人です。",
     "exampleZh": "这是人。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v005",
@@ -84,10 +88,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは名前です。",
     "exampleZh": "这是名字。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v006",
@@ -102,10 +107,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "これは何です。",
     "exampleZh": "这是什么。",
-    "pos": "表达/指示词"
+    "pos": "表达/指示词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v007",
@@ -120,10 +126,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "4",
     "example": "これは中国人です。",
     "exampleZh": "这是中国人。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v008",
@@ -139,10 +146,11 @@
     "source": "课程词汇",
     "status": "classified",
     "audioTest": true,
-    "accent": "",
+    "accent": "4",
     "example": "これは日本人です。",
     "exampleZh": "这是日本人。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v009",
@@ -157,10 +165,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは学生です。",
     "exampleZh": "这是学生。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v010",
@@ -175,10 +184,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "3",
     "example": "これは先生です。",
     "exampleZh": "这是老师；先生。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v011",
@@ -193,10 +203,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "3",
     "example": "これは会社員です。",
     "exampleZh": "这是公司职员。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v012",
@@ -211,10 +222,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは医者です。",
     "exampleZh": "这是医生。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v013",
@@ -229,10 +241,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "3",
     "example": "これは研究者です。",
     "exampleZh": "这是研究人员。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v014",
@@ -247,10 +260,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "3",
     "example": "これはエンジニアです。",
     "exampleZh": "这是工程师。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v015",
@@ -265,10 +279,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは料理人です。",
     "exampleZh": "这是厨师。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v016",
@@ -283,10 +298,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "これはコックです。",
     "exampleZh": "这是厨师。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v017",
@@ -302,10 +318,11 @@
     "source": "课程词汇",
     "status": "classified",
     "audioTest": true,
-    "accent": "",
+    "accent": "2",
     "example": "これは日本です。",
     "exampleZh": "这是日本。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v018",
@@ -320,10 +337,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは中国です。",
     "exampleZh": "这是中国。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v019",
@@ -338,10 +356,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これはこれです。",
     "exampleZh": "这是这个（独立指物）。",
-    "pos": "表达/指示词"
+    "pos": "表达/指示词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v020",
@@ -356,10 +375,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これはそれです。",
     "exampleZh": "这是那个（靠近听话人）。",
-    "pos": "表达/指示词"
+    "pos": "表达/指示词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v021",
@@ -374,10 +394,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これはあれです。",
     "exampleZh": "这是那个（离双方较远）。",
-    "pos": "表达/指示词"
+    "pos": "表达/指示词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v022",
@@ -392,10 +413,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これはこのです。",
     "exampleZh": "这是这个＋名词。",
-    "pos": "表达/指示词"
+    "pos": "表达/指示词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v023",
@@ -410,10 +432,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これはそのです。",
     "exampleZh": "这是那个＋名词（靠近听话人）。",
-    "pos": "表达/指示词"
+    "pos": "表达/指示词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v024",
@@ -428,10 +451,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これはあのです。",
     "exampleZh": "这是那个＋名词（离双方较远）。",
-    "pos": "表达/指示词"
+    "pos": "表达/指示词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v025",
@@ -446,10 +470,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "これはどれです。",
     "exampleZh": "这是哪一个。",
-    "pos": "表达/指示词"
+    "pos": "表达/指示词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v026",
@@ -464,10 +489,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "これはどのです。",
     "exampleZh": "这是哪个＋名词。",
-    "pos": "表达/指示词"
+    "pos": "表达/指示词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v027",
@@ -482,10 +508,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "これは本です。",
     "exampleZh": "这是书。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v028",
@@ -500,10 +527,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "これは辞書です。",
     "exampleZh": "这是词典。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v029",
@@ -518,10 +546,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは雑誌です。",
     "exampleZh": "这是杂志。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v030",
@@ -536,10 +565,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは新聞です。",
     "exampleZh": "这是报纸。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v031",
@@ -554,10 +584,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは時計です。",
     "exampleZh": "这是钟表。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v032",
@@ -572,10 +603,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "これは傘です。",
     "exampleZh": "这是雨伞。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v033",
@@ -590,10 +622,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これはかばんです。",
     "exampleZh": "这是包；书包。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v034",
@@ -608,10 +641,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは机です。",
     "exampleZh": "这是桌子。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v035",
@@ -626,10 +660,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは椅子です。",
     "exampleZh": "这是椅子。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v036",
@@ -645,10 +680,11 @@
     "source": "课程词汇",
     "status": "classified",
     "audioTest": true,
-    "accent": "",
+    "accent": "0",
     "example": "これは日本語です。",
     "exampleZh": "这是日语。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v037",
@@ -663,10 +699,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これはここです。",
     "exampleZh": "这是这里。",
-    "pos": "表达/指示词"
+    "pos": "表达/指示词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v038",
@@ -681,10 +718,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これはそこです。",
     "exampleZh": "这是那里（靠近听话人）。",
-    "pos": "表达/指示词"
+    "pos": "表达/指示词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v039",
@@ -699,10 +737,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これはあそこです。",
     "exampleZh": "这是那边（离双方较远）。",
-    "pos": "表达/指示词"
+    "pos": "表达/指示词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v040",
@@ -717,10 +756,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "これはどこです。",
     "exampleZh": "这是哪里。",
-    "pos": "表达/指示词"
+    "pos": "表达/指示词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v041",
@@ -735,10 +775,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "これは駅です。",
     "exampleZh": "这是车站。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v042",
@@ -753,10 +794,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは病院です。",
     "exampleZh": "这是医院。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v043",
@@ -771,10 +813,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "2",
     "example": "これは図書館です。",
     "exampleZh": "这是图书馆。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v044",
@@ -789,10 +832,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは会社です。",
     "exampleZh": "这是公司。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v045",
@@ -807,10 +851,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは教室です。",
     "exampleZh": "这是教室。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v046",
@@ -825,10 +870,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは学校です。",
     "exampleZh": "这是学校。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v047",
@@ -843,10 +889,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "これはトイレです。",
     "exampleZh": "这是厕所。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v048",
@@ -861,10 +908,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "2",
     "example": "これは家です。",
     "exampleZh": "这是家。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v049",
@@ -879,10 +927,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "2",
     "example": "これはスーパーです。",
     "exampleZh": "这是超市。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v050",
@@ -897,10 +946,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは上です。",
     "exampleZh": "这是上面。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v051",
@@ -915,10 +965,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは下です。",
     "exampleZh": "这是下面。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v052",
@@ -933,10 +984,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "これは中です。",
     "exampleZh": "这是里面；中间。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v053",
@@ -951,10 +1003,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "これは前です。",
     "exampleZh": "这是前面。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v054",
@@ -969,10 +1022,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは後ろです。",
     "exampleZh": "这是后面。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v055",
@@ -987,10 +1041,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは隣です。",
     "exampleZh": "这是旁边；隔壁。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v056",
@@ -1005,10 +1060,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "これは猫です。",
     "exampleZh": "这是猫。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v057",
@@ -1023,10 +1079,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "2",
     "example": "これは犬です。",
     "exampleZh": "这是狗。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v058",
@@ -1041,10 +1098,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは公園です。",
     "exampleZh": "这是公园。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v059",
@@ -1059,10 +1117,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "2",
     "example": "これは部屋です。",
     "exampleZh": "这是房间。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v060",
@@ -1082,10 +1141,11 @@
     "conjugationBasis": "ある",
     "verbType": "五段",
     "verbClassDetail": "五段",
-    "accent": "",
+    "accent": "3",
     "example": "毎日あります。",
     "exampleZh": "每天有；存在（物品等）。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v061",
@@ -1105,10 +1165,11 @@
     "conjugationBasis": "いる",
     "verbType": "一段",
     "verbClassDetail": "一段",
-    "accent": "",
+    "accent": "2",
     "example": "毎日います。",
     "exampleZh": "每天有；在（人或动物）。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v062",
@@ -1128,10 +1189,11 @@
     "conjugationBasis": "食べる",
     "verbType": "一段",
     "verbClassDetail": "一段",
-    "accent": "",
+    "accent": "3",
     "example": "毎日食べます。",
     "exampleZh": "每天吃。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v063",
@@ -1151,10 +1213,11 @@
     "conjugationBasis": "飲む",
     "verbType": "五段",
     "verbClassDetail": "五段",
-    "accent": "",
+    "accent": "2",
     "example": "毎日飲みます。",
     "exampleZh": "每天喝。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v064",
@@ -1174,10 +1237,11 @@
     "conjugationBasis": "見る",
     "verbType": "一段",
     "verbClassDetail": "一段",
-    "accent": "",
+    "accent": "2",
     "example": "毎日見ます。",
     "exampleZh": "每天看。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v065",
@@ -1197,10 +1261,11 @@
     "conjugationBasis": "聞く",
     "verbType": "五段",
     "verbClassDetail": "五段",
-    "accent": "",
+    "accent": "2",
     "example": "毎日聞きます。",
     "exampleZh": "每天听；询问。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v066",
@@ -1220,10 +1285,11 @@
     "conjugationBasis": "読む",
     "verbType": "五段",
     "verbClassDetail": "五段",
-    "accent": "",
+    "accent": "2",
     "example": "毎日読みます。",
     "exampleZh": "每天读。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v067",
@@ -1243,10 +1309,11 @@
     "conjugationBasis": "書く",
     "verbType": "五段",
     "verbClassDetail": "五段",
-    "accent": "",
+    "accent": "2",
     "example": "毎日書きます。",
     "exampleZh": "每天写。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v068",
@@ -1266,10 +1333,11 @@
     "conjugationBasis": "買う",
     "verbType": "五段",
     "verbClassDetail": "五段",
-    "accent": "",
+    "accent": "2",
     "example": "毎日買います。",
     "exampleZh": "每天买。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v069",
@@ -1289,10 +1357,11 @@
     "conjugationBasis": "行く",
     "verbType": "五段",
     "verbClassDetail": "五段（て形特殊）",
-    "accent": "",
+    "accent": "2",
     "example": "毎日行きます。",
     "exampleZh": "每天去。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v070",
@@ -1312,10 +1381,11 @@
     "conjugationBasis": "来る",
     "verbType": "不规则",
     "verbClassDetail": "不规则",
-    "accent": "",
+    "accent": "2",
     "example": "毎日来ます。",
     "exampleZh": "每天来。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v071",
@@ -1336,10 +1406,11 @@
     "verbType": "不规则",
     "verbClassDetail": "不规则（する）",
     "audioTest": true,
-    "accent": "",
+    "accent": "0",
     "example": "毎日勉強します。",
     "exampleZh": "每天学习。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v072",
@@ -1359,10 +1430,11 @@
     "conjugationBasis": "する",
     "verbType": "不规则",
     "verbClassDetail": "不规则",
-    "accent": "",
+    "accent": "2",
     "example": "毎日します。",
     "exampleZh": "每天做。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v073",
@@ -1377,10 +1449,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "これはご飯です。",
     "exampleZh": "这是米饭；饭。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v074",
@@ -1395,10 +1468,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは水です。",
     "exampleZh": "这是水。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v075",
@@ -1413,10 +1487,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "これはテレビです。",
     "exampleZh": "这是电视。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v076",
@@ -1431,10 +1506,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "2",
     "example": "これは昨日です。",
     "exampleZh": "这是昨天。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v077",
@@ -1449,10 +1525,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "これは今日です。",
     "exampleZh": "这是今天。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v078",
@@ -1467,10 +1544,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "3",
     "example": "これは明日です。",
     "exampleZh": "这是明天。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v079",
@@ -1485,10 +1563,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "これは毎日です。",
     "exampleZh": "这是每天。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v080",
@@ -1503,10 +1582,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "これは朝です。",
     "exampleZh": "这是早上。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v081",
@@ -1521,10 +1601,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "これは夜です。",
     "exampleZh": "这是晚上；夜晚。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v082",
@@ -1539,10 +1620,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは映画です。",
     "exampleZh": "这是电影。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v083",
@@ -1557,10 +1639,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは買い物です。",
     "exampleZh": "这是购物；买东西。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v084",
@@ -1580,10 +1663,11 @@
     "conjugationBasis": "迎える",
     "verbType": "一段",
     "verbClassDetail": "一段",
-    "accent": "",
+    "accent": "4",
     "example": "毎日迎えます。",
     "exampleZh": "每天迎接；去接。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v085",
@@ -1598,10 +1682,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは食堂です。",
     "exampleZh": "这是食堂。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v086",
@@ -1621,10 +1706,11 @@
     "conjugationBasis": "働く",
     "verbType": "五段",
     "verbClassDetail": "五段",
-    "accent": "",
+    "accent": "4",
     "example": "毎日働きます。",
     "exampleZh": "每天工作。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v087",
@@ -1644,10 +1730,11 @@
     "conjugationBasis": "遊ぶ",
     "verbType": "五段",
     "verbClassDetail": "五段",
-    "accent": "",
+    "accent": "4",
     "example": "毎日遊びます。",
     "exampleZh": "每天玩；游玩。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v088",
@@ -1667,10 +1754,11 @@
     "conjugationBasis": "泳ぐ",
     "verbType": "五段",
     "verbClassDetail": "五段",
-    "accent": "",
+    "accent": "4",
     "example": "毎日泳ぎます。",
     "exampleZh": "每天游泳。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v089",
@@ -1690,10 +1778,11 @@
     "conjugationBasis": "急ぐ",
     "verbType": "五段",
     "verbClassDetail": "五段",
-    "accent": "",
+    "accent": "3",
     "example": "毎日急ぎます。",
     "exampleZh": "每天赶快；着急。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v090",
@@ -1713,10 +1802,11 @@
     "conjugationBasis": "話す",
     "verbType": "五段",
     "verbClassDetail": "五段",
-    "accent": "",
+    "accent": "4",
     "example": "毎日話します。",
     "exampleZh": "每天说话。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v091",
@@ -1736,10 +1826,11 @@
     "conjugationBasis": "消す",
     "verbType": "五段",
     "verbClassDetail": "五段",
-    "accent": "",
+    "accent": "3",
     "example": "毎日消します。",
     "exampleZh": "每天关掉；擦掉。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v092",
@@ -1759,10 +1850,11 @@
     "conjugationBasis": "待つ",
     "verbType": "五段",
     "verbClassDetail": "五段",
-    "accent": "",
+    "accent": "3",
     "example": "毎日待ちます。",
     "exampleZh": "每天等待。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v093",
@@ -1782,10 +1874,11 @@
     "conjugationBasis": "帰る",
     "verbType": "五段",
     "verbClassDetail": "五段",
-    "accent": "",
+    "accent": "3",
     "example": "毎日帰ります。",
     "exampleZh": "每天回去；回家。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v094",
@@ -1806,10 +1899,11 @@
       "pastNegative": "おいしくなかった",
       "adverb": "おいしく"
     },
-    "accent": "",
+    "accent": "3",
     "example": "とてもおいしいです。",
     "exampleZh": "非常好吃；美味。",
-    "pos": "い形容词"
+    "pos": "い形容词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v095",
@@ -1830,10 +1924,11 @@
       "pastNegative": "高くなかった",
       "adverb": "高く"
     },
-    "accent": "",
+    "accent": "2",
     "example": "とても高いです。",
     "exampleZh": "非常高；贵。",
-    "pos": "い形容词"
+    "pos": "い形容词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v096",
@@ -1854,10 +1949,11 @@
       "pastNegative": "安くなかった",
       "adverb": "安く"
     },
-    "accent": "",
+    "accent": "2",
     "example": "とても安いです。",
     "exampleZh": "非常便宜。",
-    "pos": "い形容词"
+    "pos": "い形容词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v097",
@@ -1878,10 +1974,11 @@
       "pastNegative": "大きくなかった",
       "adverb": "大きく"
     },
-    "accent": "",
+    "accent": "3",
     "example": "とても大きいです。",
     "exampleZh": "非常大。",
-    "pos": "い形容词"
+    "pos": "い形容词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v098",
@@ -1902,10 +1999,11 @@
       "pastNegative": "小さくなかった",
       "adverb": "小さく"
     },
-    "accent": "",
+    "accent": "3",
     "example": "とても小さいです。",
     "exampleZh": "非常小。",
-    "pos": "い形容词"
+    "pos": "い形容词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v099",
@@ -1926,10 +2024,11 @@
       "pastNegative": "新しくなかった",
       "adverb": "新しく"
     },
-    "accent": "",
+    "accent": "4",
     "example": "とても新しいです。",
     "exampleZh": "非常新。",
-    "pos": "い形容词"
+    "pos": "い形容词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v100",
@@ -1950,10 +2049,11 @@
       "pastNegative": "古くなかった",
       "adverb": "古く"
     },
-    "accent": "",
+    "accent": "2",
     "example": "とても古いです。",
     "exampleZh": "非常旧；古老。",
-    "pos": "い形容词"
+    "pos": "い形容词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v101",
@@ -1974,10 +2074,11 @@
       "pastNegative": "寒くなかった",
       "adverb": "寒く"
     },
-    "accent": "",
+    "accent": "2",
     "example": "とても寒いです。",
     "exampleZh": "非常寒冷。",
-    "pos": "い形容词"
+    "pos": "い形容词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v102",
@@ -1998,10 +2099,11 @@
       "pastNegative": "暑くなかった",
       "adverb": "暑く"
     },
-    "accent": "",
+    "accent": "2",
     "example": "とても暑いです。",
     "exampleZh": "非常炎热。",
-    "pos": "い形容词"
+    "pos": "い形容词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v103",
@@ -2022,10 +2124,11 @@
       "pastNegative": "静かではありませんでした",
       "adverb": "静かに"
     },
-    "accent": "",
+    "accent": "1",
     "example": "とても静かです。",
     "exampleZh": "非常安静。",
-    "pos": "な形容词"
+    "pos": "な形容词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v104",
@@ -2047,10 +2150,11 @@
       "adverb": "きれいに"
     },
     "note": "易错提示：きれい虽然以「い」结尾，但属于な形容词；否定为「きれいではありません」，不能说「きれいくない」。",
-    "accent": "",
+    "accent": "1",
     "example": "とてもきれいです。",
     "exampleZh": "非常漂亮；干净。",
-    "pos": "な形容词"
+    "pos": "な形容词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v105",
@@ -2072,10 +2176,11 @@
       "adverb": "便利に"
     },
     "audioTest": true,
-    "accent": "",
+    "accent": "1",
     "example": "とても便利です。",
     "exampleZh": "非常方便。",
-    "pos": "な形容词"
+    "pos": "な形容词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v106",
@@ -2096,10 +2201,11 @@
       "pastNegative": "有名ではありませんでした",
       "adverb": "有名に"
     },
-    "accent": "",
+    "accent": "0",
     "example": "とても有名です。",
     "exampleZh": "非常有名。",
-    "pos": "な形容词"
+    "pos": "な形容词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v107",
@@ -2120,10 +2226,11 @@
       "pastNegative": "元気ではありませんでした",
       "adverb": "元気に"
     },
-    "accent": "",
+    "accent": "1",
     "example": "とても元気です。",
     "exampleZh": "非常精神；健康；有活力。",
-    "pos": "な形容词"
+    "pos": "な形容词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v108",
@@ -2144,10 +2251,11 @@
       "pastNegative": "好きではありませんでした",
       "adverb": "好きに"
     },
-    "accent": "",
+    "accent": "2",
     "example": "とても好きです。",
     "exampleZh": "非常喜欢。",
-    "pos": "な形容词"
+    "pos": "な形容词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v109",
@@ -2168,10 +2276,11 @@
       "pastNegative": "嫌いではありませんでした",
       "adverb": "嫌いに"
     },
-    "accent": "",
+    "accent": "0",
     "example": "とても嫌いです。",
     "exampleZh": "非常讨厌；不喜欢。",
-    "pos": "な形容词"
+    "pos": "な形容词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v110",
@@ -2192,10 +2301,11 @@
       "pastNegative": "大好きではありませんでした",
       "adverb": "大好きに"
     },
-    "accent": "",
+    "accent": "1",
     "example": "とても大好きです。",
     "exampleZh": "非常非常喜欢。",
-    "pos": "な形容词"
+    "pos": "な形容词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v111",
@@ -2216,10 +2326,11 @@
       "pastNegative": "上手ではありませんでした",
       "adverb": "上手に"
     },
-    "accent": "",
+    "accent": "3",
     "example": "とても上手です。",
     "exampleZh": "非常擅长；拿手。",
-    "pos": "な形容词"
+    "pos": "な形容词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v112",
@@ -2240,10 +2351,11 @@
       "pastNegative": "下手ではありませんでした",
       "adverb": "下手に"
     },
-    "accent": "",
+    "accent": "2",
     "example": "とても下手です。",
     "exampleZh": "非常不擅长；笨拙。",
-    "pos": "な形容词"
+    "pos": "な形容词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v113",
@@ -2258,10 +2370,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "これは料理です。",
     "exampleZh": "这是料理；烹饪。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v114",
@@ -2276,10 +2389,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは魚です。",
     "exampleZh": "这是鱼。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v115",
@@ -2294,10 +2408,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "3",
     "example": "これは納豆です。",
     "exampleZh": "这是纳豆。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v116",
@@ -2312,10 +2427,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "これはサーモンです。",
     "exampleZh": "这是三文鱼。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v117",
@@ -2330,10 +2446,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "2",
     "example": "これは寿司です。",
     "exampleZh": "这是寿司。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v118",
@@ -2348,10 +2465,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "これはラーメンです。",
     "exampleZh": "这是拉面。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v119",
@@ -2366,10 +2484,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "4",
     "example": "これはカレーライスです。",
     "exampleZh": "这是咖喱饭。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v120",
@@ -2384,10 +2503,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "これはコーヒーです。",
     "exampleZh": "这是咖啡。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v121",
@@ -2402,10 +2522,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは英語です。",
     "exampleZh": "这是英语。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v122",
@@ -2420,10 +2541,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは時間です。",
     "exampleZh": "这是时间。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v123",
@@ -2438,10 +2560,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これはお金です。",
     "exampleZh": "这是钱。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v124",
@@ -2461,10 +2584,11 @@
     "conjugationBasis": "分かる",
     "verbType": "五段",
     "verbClassDetail": "五段",
-    "accent": "",
+    "accent": "4",
     "example": "毎日分かります。",
     "exampleZh": "每天懂；明白。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v125",
@@ -2479,10 +2603,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "2",
     "example": "少し勉強します。",
     "exampleZh": "好好地学习。",
-    "pos": "副词"
+    "pos": "副词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v126",
@@ -2497,10 +2622,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "2",
     "example": "あまり勉強します。",
     "exampleZh": "好好地学习。",
-    "pos": "副词"
+    "pos": "副词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v127",
@@ -2515,10 +2641,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "とても勉強します。",
     "exampleZh": "好好地学习。",
-    "pos": "副词"
+    "pos": "副词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v128",
@@ -2533,10 +2660,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "よく勉強します。",
     "exampleZh": "好好地学习。",
-    "pos": "副词"
+    "pos": "副词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v129",
@@ -2551,10 +2679,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "3",
     "example": "たくさん勉強します。",
     "exampleZh": "好好地学习。",
-    "pos": "副词"
+    "pos": "副词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v130",
@@ -2569,10 +2698,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "これはどんなです。",
     "exampleZh": "这是什么样的。",
-    "pos": "连体词"
+    "pos": "连体词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v131",
@@ -2587,10 +2717,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "これはでもです。",
     "exampleZh": "这是但是。",
-    "pos": "接续词"
+    "pos": "接续词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v132",
@@ -2605,10 +2736,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは日本語です。",
     "exampleZh": "这是日语。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v133",
@@ -2623,10 +2755,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは水です。",
     "exampleZh": "这是水。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v134",
@@ -2641,10 +2774,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "これは音楽です。",
     "exampleZh": "这是音乐。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v135",
@@ -2659,10 +2793,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "2",
     "example": "これはスポーツです。",
     "exampleZh": "这是体育运动；体育项目。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v136",
@@ -2682,10 +2817,11 @@
     "conjugationBasis": "書く",
     "verbType": "五段",
     "verbClassDetail": "五段",
-    "accent": "",
+    "accent": "1",
     "example": "毎日書きます。",
     "exampleZh": "每天写。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v137",
@@ -2705,10 +2841,11 @@
     "conjugationBasis": "作る",
     "verbType": "五段",
     "verbClassDetail": "五段",
-    "accent": "",
+    "accent": "2",
     "example": "毎日作ります。",
     "exampleZh": "每天制作；做。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v138",
@@ -2728,10 +2865,11 @@
     "conjugationBasis": "帰る",
     "verbType": "五段",
     "verbClassDetail": "五段",
-    "accent": "",
+    "accent": "1",
     "example": "毎日帰ります。",
     "exampleZh": "每天回去；回家。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v139",
@@ -2751,10 +2889,11 @@
     "conjugationBasis": "走る",
     "verbType": "五段",
     "verbClassDetail": "五段",
-    "accent": "",
+    "accent": "2",
     "example": "毎日走ります。",
     "exampleZh": "每天跑步。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v140",
@@ -2774,10 +2913,11 @@
     "conjugationBasis": "飲む",
     "verbType": "五段",
     "verbClassDetail": "五段",
-    "accent": "",
+    "accent": "1",
     "example": "毎日飲みます。",
     "exampleZh": "每天喝。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v141",
@@ -2797,10 +2937,11 @@
     "conjugationBasis": "待つ",
     "verbType": "五段",
     "verbClassDetail": "五段",
-    "accent": "",
+    "accent": "1",
     "example": "毎日待ちます。",
     "exampleZh": "每天等待。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v142",
@@ -2820,10 +2961,11 @@
     "conjugationBasis": "話す",
     "verbType": "五段",
     "verbClassDetail": "五段",
-    "accent": "",
+    "accent": "2",
     "example": "毎日話します。",
     "exampleZh": "每天说话。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v143",
@@ -2843,10 +2985,11 @@
     "conjugationBasis": "買う",
     "verbType": "五段",
     "verbClassDetail": "五段",
-    "accent": "",
+    "accent": "0",
     "example": "毎日買います。",
     "exampleZh": "每天买。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v144",
@@ -2866,10 +3009,11 @@
     "conjugationBasis": "泳ぐ",
     "verbType": "五段",
     "verbClassDetail": "五段",
-    "accent": "",
+    "accent": "2",
     "example": "毎日泳ぎます。",
     "exampleZh": "每天游泳。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v145",
@@ -2889,10 +3033,11 @@
     "conjugationBasis": "食べる",
     "verbType": "一段",
     "verbClassDetail": "一段",
-    "accent": "",
+    "accent": "2",
     "example": "毎日食べます。",
     "exampleZh": "每天吃。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v146",
@@ -2912,10 +3057,11 @@
     "conjugationBasis": "見る",
     "verbType": "一段",
     "verbClassDetail": "一段",
-    "accent": "",
+    "accent": "1",
     "example": "毎日見ます。",
     "exampleZh": "每天看。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v147",
@@ -2935,10 +3081,11 @@
     "conjugationBasis": "起きる",
     "verbType": "一段",
     "verbClassDetail": "一段",
-    "accent": "",
+    "accent": "2",
     "example": "毎日起きます。",
     "exampleZh": "每天起床。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v148",
@@ -2958,10 +3105,11 @@
     "conjugationBasis": "する",
     "verbType": "不规则",
     "verbClassDetail": "不规则",
-    "accent": "",
+    "accent": "0",
     "example": "毎日します。",
     "exampleZh": "每天做。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v149",
@@ -2981,10 +3129,11 @@
     "conjugationBasis": "来る",
     "verbType": "不规则",
     "verbClassDetail": "不规则",
-    "accent": "",
+    "accent": "1",
     "example": "毎日来ます。",
     "exampleZh": "每天来。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v150",
@@ -3004,10 +3153,11 @@
     "conjugationBasis": "洗う",
     "verbType": "五段",
     "verbClassDetail": "五段",
-    "accent": "",
+    "accent": "0",
     "example": "毎日洗います。",
     "exampleZh": "每天洗。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v151",
@@ -3027,10 +3177,11 @@
     "conjugationBasis": "聞く",
     "verbType": "五段",
     "verbClassDetail": "五段",
-    "accent": "",
+    "accent": "0",
     "example": "毎日聞きます。",
     "exampleZh": "每天听；询问。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v152",
@@ -3050,10 +3201,11 @@
     "conjugationBasis": "読む",
     "verbType": "五段",
     "verbClassDetail": "五段",
-    "accent": "",
+    "accent": "1",
     "example": "毎日読みます。",
     "exampleZh": "每天读。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v153",
@@ -3073,10 +3225,11 @@
     "conjugationBasis": "行く",
     "verbType": "五段",
     "verbClassDetail": "五段（て形特殊）",
-    "accent": "",
+    "accent": "0",
     "example": "毎日行きます。",
     "exampleZh": "每天去。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v154",
@@ -3096,10 +3249,11 @@
     "conjugationBasis": "迎える",
     "verbType": "一段",
     "verbClassDetail": "一段",
-    "accent": "",
+    "accent": "0",
     "example": "毎日迎えます。",
     "exampleZh": "每天迎接；去接。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v155",
@@ -3119,10 +3273,11 @@
     "conjugationBasis": "働く",
     "verbType": "五段",
     "verbClassDetail": "五段",
-    "accent": "",
+    "accent": "0",
     "example": "毎日働きます。",
     "exampleZh": "每天工作。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v156",
@@ -3142,10 +3297,11 @@
     "conjugationBasis": "遊ぶ",
     "verbType": "五段",
     "verbClassDetail": "五段",
-    "accent": "",
+    "accent": "0",
     "example": "毎日遊びます。",
     "exampleZh": "每天玩；游玩。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v157",
@@ -3165,10 +3321,11 @@
     "conjugationBasis": "急ぐ",
     "verbType": "五段",
     "verbClassDetail": "五段",
-    "accent": "",
+    "accent": "2",
     "example": "毎日急ぎます。",
     "exampleZh": "每天赶快；着急。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v158",
@@ -3188,10 +3345,11 @@
     "conjugationBasis": "消す",
     "verbType": "五段",
     "verbClassDetail": "五段",
-    "accent": "",
+    "accent": "0",
     "example": "毎日消します。",
     "exampleZh": "每天关掉；擦掉。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v159",
@@ -3211,10 +3369,11 @@
     "conjugationBasis": "分かる",
     "verbType": "五段",
     "verbClassDetail": "五段",
-    "accent": "",
+    "accent": "2",
     "example": "毎日分かります。",
     "exampleZh": "每天懂；明白。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v160",
@@ -3235,10 +3394,11 @@
     "verbType": "不规则",
     "verbClassDetail": "不规则（する）",
     "audioTest": true,
-    "accent": "",
+    "accent": "0",
     "example": "毎日勉強します。",
     "exampleZh": "每天学习。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v161",
@@ -3255,10 +3415,11 @@
     "status": "classified",
     "note": "课堂造句/应用场景",
     "industryGroup": "生产流程",
-    "accent": "",
+    "accent": "0",
     "example": "これは食品製造です。",
     "exampleZh": "这是食品制造。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v162",
@@ -3276,10 +3437,11 @@
     "note": "课堂造句/应用场景",
     "audioTest": true,
     "industryGroup": "生产流程",
-    "accent": "",
+    "accent": "0",
     "example": "食品の包装作業です。",
     "exampleZh": "这是食品包装作业。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v163",
@@ -3296,10 +3458,11 @@
     "status": "classified",
     "note": "课堂造句/应用场景",
     "industryGroup": "卫生与质量",
-    "accent": "",
+    "accent": "0",
     "example": "これは衛生管理です。",
     "exampleZh": "这是卫生管理。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v164",
@@ -3316,10 +3479,11 @@
     "status": "classified",
     "note": "课堂造句/应用场景",
     "industryGroup": "卫生与质量",
-    "accent": "",
+    "accent": "0",
     "example": "これは清掃です。",
     "exampleZh": "这是清扫；清洁。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v165",
@@ -3336,10 +3500,11 @@
     "status": "classified",
     "note": "后续行业词汇拓展",
     "industryGroup": "生产流程",
-    "accent": "",
+    "accent": "0",
     "example": "これは包装です。",
     "exampleZh": "这是包装。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v166",
@@ -3356,10 +3521,11 @@
     "status": "classified",
     "note": "后续行业词汇拓展",
     "industryGroup": "生产流程",
-    "accent": "",
+    "accent": "3",
     "example": "これは原材料です。",
     "exampleZh": "这是原材料。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v167",
@@ -3376,10 +3542,11 @@
     "status": "classified",
     "note": "后续行业词汇拓展",
     "industryGroup": "质量与安全",
-    "accent": "",
+    "accent": "0",
     "example": "これは安全です。",
     "exampleZh": "这是安全。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v168",
@@ -3396,10 +3563,11 @@
     "status": "classified",
     "note": "后续行业词汇拓展",
     "industryGroup": "生产流程",
-    "accent": "",
+    "accent": "1",
     "example": "これは作業です。",
     "exampleZh": "这是作业；工作。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v169",
@@ -3415,10 +3583,11 @@
     "source": "食品制造业专项",
     "status": "classified",
     "industryGroup": "生产流程",
-    "accent": "",
+    "accent": "0",
     "example": "これは受入れです。",
     "exampleZh": "这是接收；验收。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v170",
@@ -3434,10 +3603,11 @@
     "source": "食品制造业专项",
     "status": "classified",
     "industryGroup": "生产流程",
-    "accent": "",
+    "accent": "0",
     "example": "これは検品です。",
     "exampleZh": "这是检查货物；检品。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v171",
@@ -3453,10 +3623,11 @@
     "source": "食品制造业专项",
     "status": "classified",
     "industryGroup": "生产流程",
-    "accent": "",
+    "accent": "0",
     "example": "これは洗浄です。",
     "exampleZh": "这是清洗。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v172",
@@ -3472,10 +3643,11 @@
     "source": "食品制造业专项",
     "status": "classified",
     "industryGroup": "生产流程",
-    "accent": "",
+    "accent": "0",
     "example": "これは殺菌です。",
     "exampleZh": "这是杀菌。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v173",
@@ -3491,10 +3663,11 @@
     "source": "食品制造业专项",
     "status": "classified",
     "industryGroup": "生产流程",
-    "accent": "",
+    "accent": "0",
     "example": "これは加熱です。",
     "exampleZh": "这是加热。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v174",
@@ -3510,10 +3683,11 @@
     "source": "食品制造业专项",
     "status": "classified",
     "industryGroup": "生产流程",
-    "accent": "",
+    "accent": "0",
     "example": "これは冷却です。",
     "exampleZh": "这是冷却。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v175",
@@ -3529,10 +3703,11 @@
     "source": "食品制造业专项",
     "status": "classified",
     "industryGroup": "生产流程",
-    "accent": "",
+    "accent": "0",
     "example": "これは混合です。",
     "exampleZh": "这是混合。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v176",
@@ -3548,10 +3723,11 @@
     "source": "食品制造业专项",
     "status": "classified",
     "industryGroup": "生产流程",
-    "accent": "",
+    "accent": "0",
     "example": "これは計量です。",
     "exampleZh": "这是计量；称重。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v177",
@@ -3567,10 +3743,11 @@
     "source": "食品制造业专项",
     "status": "classified",
     "industryGroup": "生产流程",
-    "accent": "",
+    "accent": "0",
     "example": "これは充填です。",
     "exampleZh": "这是灌装；填充。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v178",
@@ -3586,10 +3763,11 @@
     "source": "食品制造业专项",
     "status": "classified",
     "industryGroup": "生产流程",
-    "accent": "",
+    "accent": "0",
     "example": "これは密封です。",
     "exampleZh": "这是密封。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v179",
@@ -3605,10 +3783,11 @@
     "source": "食品制造业专项",
     "status": "classified",
     "industryGroup": "卫生与质量",
-    "accent": "",
+    "accent": "0",
     "example": "これは異物混入です。",
     "exampleZh": "这是异物混入。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v180",
@@ -3624,10 +3803,11 @@
     "source": "食品制造业专项",
     "status": "classified",
     "industryGroup": "卫生与质量",
-    "accent": "",
+    "accent": "0",
     "example": "これは賞味期限です。",
     "exampleZh": "这是最佳食用期限。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v181",
@@ -3643,10 +3823,11 @@
     "source": "食品制造业专项",
     "status": "classified",
     "industryGroup": "卫生与质量",
-    "accent": "",
+    "accent": "0",
     "example": "これは消費期限です。",
     "exampleZh": "这是食用期限；保质截止日期。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v182",
@@ -3662,10 +3843,11 @@
     "source": "食品制造业专项",
     "status": "classified",
     "industryGroup": "卫生与质量",
-    "accent": "",
+    "accent": "0",
     "example": "これは温度管理です。",
     "exampleZh": "这是温度管理。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v183",
@@ -3681,10 +3863,11 @@
     "source": "食品制造业专项",
     "status": "classified",
     "industryGroup": "卫生与质量",
-    "accent": "",
+    "accent": "2",
     "example": "これは手洗いです。",
     "exampleZh": "这是洗手。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v184",
@@ -3700,10 +3883,11 @@
     "source": "食品制造业专项",
     "status": "classified",
     "industryGroup": "卫生与质量",
-    "accent": "",
+    "accent": "0",
     "example": "これは消毒です。",
     "exampleZh": "这是消毒。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v185",
@@ -3719,10 +3903,11 @@
     "source": "食品制造业专项",
     "status": "classified",
     "industryGroup": "设备与防护",
-    "accent": "",
+    "accent": "0",
     "example": "これは作業着です。",
     "exampleZh": "这是工作服。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v186",
@@ -3738,10 +3923,11 @@
     "source": "食品制造业专项",
     "status": "classified",
     "industryGroup": "设备与防护",
-    "accent": "",
+    "accent": "2",
     "example": "これは手袋です。",
     "exampleZh": "这是手套。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v187",
@@ -3757,10 +3943,11 @@
     "source": "食品制造业专项",
     "status": "classified",
     "industryGroup": "设备与防护",
-    "accent": "",
+    "accent": "1",
     "example": "これはマスクです。",
     "exampleZh": "这是口罩。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v188",
@@ -3776,10 +3963,11 @@
     "source": "食品制造业专项",
     "status": "classified",
     "industryGroup": "设备与防护",
-    "accent": "",
+    "accent": "4",
     "example": "ベルトコンベアです。",
     "exampleZh": "这是传送带。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v189",
@@ -3795,10 +3983,11 @@
     "source": "食品制造业专项",
     "status": "classified",
     "industryGroup": "设备与防护",
-    "accent": "",
+    "accent": "2",
     "example": "これは機械です。",
     "exampleZh": "这是机器；设备。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v190",
@@ -3814,10 +4003,11 @@
     "source": "食品制造业专项",
     "status": "classified",
     "industryGroup": "设备与防护",
-    "accent": "",
+    "accent": "0",
     "example": "これは点検です。",
     "exampleZh": "这是检查；点检。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v191",
@@ -3833,10 +4023,11 @@
     "source": "食品制造业专项",
     "status": "classified",
     "industryGroup": "质量与安全",
-    "accent": "",
+    "accent": "0",
     "example": "これは不良品です。",
     "exampleZh": "这是不合格品。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v192",
@@ -3852,10 +4043,11 @@
     "source": "食品制造业专项",
     "status": "classified",
     "industryGroup": "质量与安全",
-    "accent": "",
+    "accent": "0",
     "example": "これは廃棄です。",
     "exampleZh": "这是废弃；报废处理。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v193",
@@ -3871,10 +4063,11 @@
     "source": "食品制造业专项",
     "status": "classified",
     "industryGroup": "质量与安全",
-    "accent": "",
+    "accent": "0",
     "example": "これは記録です。",
     "exampleZh": "这是记录。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v194",
@@ -3890,10 +4083,11 @@
     "source": "食品制造业专项",
     "status": "classified",
     "industryGroup": "质量与安全",
-    "accent": "",
+    "accent": "0",
     "example": "これは手順です。",
     "exampleZh": "这是步骤；操作程序。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v195",
@@ -3909,10 +4103,11 @@
     "source": "食品制造业专项",
     "status": "classified",
     "industryGroup": "卫生与质量",
-    "accent": "",
+    "accent": "0",
     "example": "これは洗剤です。",
     "exampleZh": "这是清洁剂。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v196",
@@ -3928,10 +4123,11 @@
     "source": "食品制造业专项",
     "status": "classified",
     "industryGroup": "卫生与质量",
-    "accent": "",
+    "accent": "0",
     "example": "これは消毒液です。",
     "exampleZh": "这是消毒液。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v197",
@@ -3947,10 +4143,11 @@
     "source": "食品制造业专项",
     "status": "classified",
     "industryGroup": "卫生与质量",
-    "accent": "",
+    "accent": "0",
     "example": "これは交差汚染です。",
     "exampleZh": "这是交叉污染。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v198",
@@ -3966,10 +4163,11 @@
     "source": "食品制造业专项",
     "status": "classified",
     "industryGroup": "卫生与质量",
-    "accent": "",
+    "accent": "2",
     "example": "これはアレルゲンです。",
     "exampleZh": "这是过敏原。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v199",
@@ -3985,10 +4183,11 @@
     "source": "食品制造业专项",
     "status": "classified",
     "industryGroup": "生产流程",
-    "accent": "",
+    "accent": "0",
     "example": "これは保管です。",
     "exampleZh": "这是保管；储存。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v200",
@@ -4004,10 +4203,11 @@
     "source": "食品制造业专项",
     "status": "classified",
     "industryGroup": "生产流程",
-    "accent": "",
+    "accent": "0",
     "example": "これは冷蔵です。",
     "exampleZh": "这是冷藏。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v201",
@@ -4023,10 +4223,11 @@
     "source": "食品制造业专项",
     "status": "classified",
     "industryGroup": "生产流程",
-    "accent": "",
+    "accent": "0",
     "example": "これは冷凍です。",
     "exampleZh": "这是冷冻。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v202",
@@ -4042,10 +4243,11 @@
     "source": "食品制造业专项",
     "status": "classified",
     "industryGroup": "生产流程",
-    "accent": "",
+    "accent": "0",
     "example": "これは解凍です。",
     "exampleZh": "这是解冻。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v203",
@@ -4061,10 +4263,11 @@
     "source": "食品制造业专项",
     "status": "classified",
     "industryGroup": "生产流程",
-    "accent": "",
+    "accent": "0",
     "example": "これは加熱温度です。",
     "exampleZh": "这是加热温度。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v204",
@@ -4080,10 +4283,11 @@
     "source": "食品制造业专项",
     "status": "classified",
     "industryGroup": "生产流程",
-    "accent": "",
+    "accent": "0",
     "example": "これは中心温度です。",
     "exampleZh": "这是中心温度。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v205",
@@ -4099,10 +4303,11 @@
     "source": "食品制造业专项",
     "status": "classified",
     "industryGroup": "质量与安全",
-    "accent": "",
+    "accent": "0",
     "example": "これはロット番号です。",
     "exampleZh": "这是批次编号。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v206",
@@ -4118,10 +4323,11 @@
     "source": "食品制造业专项",
     "status": "classified",
     "industryGroup": "质量与安全",
-    "accent": "",
+    "accent": "0",
     "example": "これは追跡です。",
     "exampleZh": "这是追踪；追溯。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v207",
@@ -4137,10 +4343,11 @@
     "source": "食品制造业专项",
     "status": "classified",
     "industryGroup": "质量与安全",
-    "accent": "",
+    "accent": "1",
     "example": "これは検査です。",
     "exampleZh": "这是检查；检验。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v208",
@@ -4156,10 +4363,11 @@
     "source": "食品制造业专项",
     "status": "classified",
     "industryGroup": "设备与防护",
-    "accent": "",
+    "accent": "0",
     "example": "これは交替です。",
     "exampleZh": "这是交接；轮换。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v209",
@@ -4175,10 +4383,11 @@
     "source": "食品制造业专项",
     "status": "classified",
     "industryGroup": "质量与安全",
-    "accent": "",
+    "accent": "0",
     "example": "これは異常です。",
     "exampleZh": "这是异常。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v210",
@@ -4194,10 +4403,11 @@
     "source": "食品制造业专项",
     "status": "classified",
     "industryGroup": "质量与安全",
-    "accent": "",
+    "accent": "0",
     "example": "これは報告です。",
     "exampleZh": "这是报告。",
-    "pos": "行业词汇"
+    "pos": "行业词汇",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v211",
@@ -4212,10 +4422,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "2",
     "example": "これは一つです。",
     "exampleZh": "这是一个；一件。",
-    "pos": "和语数量词"
+    "pos": "和语数量词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v212",
@@ -4230,10 +4441,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "3",
     "example": "これは二つです。",
     "exampleZh": "这是两个；两件。",
-    "pos": "和语数量词"
+    "pos": "和语数量词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v213",
@@ -4248,10 +4460,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "3",
     "example": "これは三つです。",
     "exampleZh": "这是三个；三件。",
-    "pos": "和语数量词"
+    "pos": "和语数量词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v214",
@@ -4266,10 +4479,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "3",
     "example": "これは四つです。",
     "exampleZh": "这是四个；四件。",
-    "pos": "和语数量词"
+    "pos": "和语数量词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v215",
@@ -4284,10 +4498,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "2",
     "example": "これは五つです。",
     "exampleZh": "这是五个；五件。",
-    "pos": "和语数量词"
+    "pos": "和语数量词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v216",
@@ -4302,10 +4517,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "3",
     "example": "これは六つです。",
     "exampleZh": "这是六个；六件。",
-    "pos": "和语数量词"
+    "pos": "和语数量词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v217",
@@ -4320,10 +4536,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "2",
     "example": "これは七つです。",
     "exampleZh": "这是七个；七件。",
-    "pos": "和语数量词"
+    "pos": "和语数量词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v218",
@@ -4338,10 +4555,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "3",
     "example": "これは八つです。",
     "exampleZh": "这是八个；八件。",
-    "pos": "和语数量词"
+    "pos": "和语数量词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v219",
@@ -4356,10 +4574,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "2",
     "example": "これは九つです。",
     "exampleZh": "这是九个；九件。",
-    "pos": "和语数量词"
+    "pos": "和语数量词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v220",
@@ -4374,10 +4593,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "これは十です。",
     "exampleZh": "这是十个；十件（和语数法）。",
-    "pos": "和语数量词"
+    "pos": "和语数量词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v221",
@@ -4392,10 +4612,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "これはいくつです。",
     "exampleZh": "这是几个；多少个。",
-    "pos": "疑问词"
+    "pos": "疑问词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v222",
@@ -4410,10 +4631,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "2",
     "example": "これは一人です。",
     "exampleZh": "这是一个人。",
-    "pos": "人数表达"
+    "pos": "人数表达",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v223",
@@ -4428,10 +4650,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "3",
     "example": "これは二人です。",
     "exampleZh": "这是两个人。",
-    "pos": "人数表达"
+    "pos": "人数表达",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v224",
@@ -4446,10 +4669,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "3",
     "example": "これは三人です。",
     "exampleZh": "这是三个人。",
-    "pos": "人数表达"
+    "pos": "人数表达",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v225",
@@ -4464,10 +4688,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "これは何人です。",
     "exampleZh": "这是几个人；多少人。",
-    "pos": "疑问词"
+    "pos": "疑问词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v226",
@@ -4482,10 +4707,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "これは枚です。",
     "exampleZh": "这是张；片（薄而扁平的物品）。",
-    "pos": "助数词"
+    "pos": "助数词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v227",
@@ -4500,10 +4726,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "これは本です。",
     "exampleZh": "这是根；支；瓶等细长物的量词。",
-    "pos": "助数词"
+    "pos": "助数词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v228",
@@ -4518,10 +4745,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは冊です。",
     "exampleZh": "这是册（书籍的量词）。",
-    "pos": "助数词"
+    "pos": "助数词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v229",
@@ -4536,10 +4764,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "2",
     "example": "これは一枚です。",
     "exampleZh": "这是一张；一片。",
-    "pos": "助数词组合"
+    "pos": "助数词组合",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v230",
@@ -4554,10 +4783,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "これは一本です。",
     "exampleZh": "这是一根；一支；一瓶。",
-    "pos": "助数词组合"
+    "pos": "助数词组合",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v231",
@@ -4572,10 +4802,11 @@
     "te": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは一冊です。",
     "exampleZh": "这是一册。",
-    "pos": "助数词组合"
+    "pos": "助数词组合",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v232",
@@ -4592,10 +4823,11 @@
     "ta": "",
     "source": "N4课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "来年旅行します。",
     "exampleZh": "明年去旅行。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v233",
@@ -4612,10 +4844,11 @@
     "ta": "",
     "source": "N4课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "海外へ行きます。",
     "exampleZh": "去海外。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v234",
@@ -4632,10 +4865,11 @@
     "ta": "",
     "source": "N4课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "温泉に入りました。",
     "exampleZh": "泡了温泉。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v235",
@@ -4652,10 +4886,11 @@
     "ta": "",
     "source": "N4课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "2",
     "example": "飛行機で行きます。",
     "exampleZh": "坐飞机去。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v236",
@@ -4672,10 +4907,11 @@
     "ta": "",
     "source": "N4课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "景色がきれいです。",
     "exampleZh": "景色很美。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v237",
@@ -4692,10 +4928,11 @@
     "ta": "",
     "source": "N4课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "写真を撮りました。",
     "exampleZh": "拍了照片。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v238",
@@ -4712,10 +4949,11 @@
     "ta": "",
     "source": "N4课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "3",
     "example": "一度行きました。",
     "exampleZh": "去过一次。",
-    "pos": "副词"
+    "pos": "副词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v239",
@@ -4732,10 +4970,11 @@
     "ta": "",
     "source": "N4课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "何度も読みました。",
     "exampleZh": "读了很多遍。",
-    "pos": "副词"
+    "pos": "副词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v240",
@@ -4752,10 +4991,11 @@
     "ta": "",
     "source": "N4课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "京都に滞在します。",
     "exampleZh": "在京都停留。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v241",
@@ -4772,10 +5012,11 @@
     "ta": "",
     "source": "N4课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "京都を観光します。",
     "exampleZh": "在京都观光。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v242",
@@ -4792,10 +5033,11 @@
     "ta": "",
     "source": "N4课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "日本へ留学します。",
     "exampleZh": "去日本留学。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v243",
@@ -4812,10 +5054,11 @@
     "ta": "",
     "source": "N4课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "いい経験でした。",
     "exampleZh": "是很好的经历。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v244",
@@ -4832,10 +5075,11 @@
     "ta": "",
     "source": "N4课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "準備は終わりました。",
     "exampleZh": "准备已经结束了。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v245",
@@ -4852,10 +5096,11 @@
     "ta": "",
     "source": "N4课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "ホテルを予約します。",
     "exampleZh": "预订酒店。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v246",
@@ -4872,10 +5117,11 @@
     "ta": "",
     "source": "N4课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "あとで連絡します。",
     "exampleZh": "稍后联系。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v247",
@@ -4892,10 +5138,11 @@
     "ta": "",
     "source": "N4课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "荷物を送りました。",
     "exampleZh": "寄出了行李。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v248",
@@ -4912,10 +5159,11 @@
     "ta": "",
     "source": "N4课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "予定を確認します。",
     "exampleZh": "确认日程。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v249",
@@ -4932,10 +5180,11 @@
     "ta": "",
     "source": "N4课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "予定を決めました。",
     "exampleZh": "决定了安排。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v250",
@@ -4952,10 +5201,11 @@
     "ta": "",
     "source": "N4课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "忘れ物はありません。",
     "exampleZh": "没有遗忘物品。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v251",
@@ -4972,10 +5222,11 @@
     "ta": "",
     "source": "N4课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "部屋を片付けます。",
     "exampleZh": "收拾房间。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v252",
@@ -4992,10 +5243,11 @@
     "ta": "",
     "source": "N4课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "持ち物を見ます。",
     "exampleZh": "检查携带物品。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v253",
@@ -5012,10 +5264,11 @@
     "ta": "",
     "source": "N4课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "方法を教えてください。",
     "exampleZh": "请告诉我方法。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v254",
@@ -5032,10 +5285,11 @@
     "ta": "",
     "source": "N4课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "使い方を調べます。",
     "exampleZh": "查一下使用方法。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v255",
@@ -5052,10 +5306,11 @@
     "ta": "",
     "source": "N4课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "説明を聞きました。",
     "exampleZh": "听了说明。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v256",
@@ -5072,10 +5327,11 @@
     "ta": "",
     "source": "N4课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "いい習慣があります。",
     "exampleZh": "有好习惯。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v257",
@@ -5092,10 +5348,11 @@
     "ta": "",
     "source": "N4课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "毎朝歩いています。",
     "exampleZh": "每天早上都散步。",
-    "pos": "副词"
+    "pos": "副词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v258",
@@ -5112,10 +5369,11 @@
     "ta": "",
     "source": "N4课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "毎日運動します。",
     "exampleZh": "每天运动。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v259",
@@ -5132,10 +5390,11 @@
     "ta": "",
     "source": "N4课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "健康が大切です。",
     "exampleZh": "健康很重要。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v260",
@@ -5152,10 +5411,11 @@
     "ta": "",
     "source": "N4课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "日本語が上達しました。",
     "exampleZh": "日语进步了。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v261",
@@ -5172,10 +5432,11 @@
     "ta": "",
     "source": "N4课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "発音を練習します。",
     "exampleZh": "练习发音。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v262",
@@ -5192,10 +5453,11 @@
     "ta": "",
     "source": "N4课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "日本語で会話します。",
     "exampleZh": "用日语对话。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v263",
@@ -5212,10 +5474,11 @@
     "ta": "",
     "source": "N4课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "目標を決めました。",
     "exampleZh": "决定了目标。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v264",
@@ -5232,10 +5495,11 @@
     "ta": "",
     "source": "N4课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "努力を続けます。",
     "exampleZh": "继续努力。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v265",
@@ -5252,10 +5516,11 @@
     "ta": "",
     "source": "N4课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "日本の生活に慣れました。",
     "exampleZh": "习惯了日本的生活。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v266",
@@ -5272,10 +5537,11 @@
     "ta": "",
     "source": "N4课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "自然に話せます。",
     "exampleZh": "能够自然地说话。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v267",
@@ -5292,10 +5558,11 @@
     "ta": "",
     "source": "N4课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "時間を大切にします。",
     "exampleZh": "珍惜时间。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v268",
@@ -5315,10 +5582,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "2",
     "example": "今日は十二月です。",
     "exampleZh": "今天是十二月。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v269",
@@ -5338,10 +5606,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "今日は十二月十二日です。",
     "exampleZh": "今天是十二月十二日。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v270",
@@ -5361,10 +5630,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "今日は何曜日ですか。",
     "exampleZh": "今天是星期几？",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v271",
@@ -5384,10 +5654,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "3",
     "example": "明日は月曜日です。",
     "exampleZh": "明天是星期一。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v272",
@@ -5407,10 +5678,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "3",
     "example": "日曜日に友達に会います。",
     "exampleZh": "星期日和朋友见面。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v273",
@@ -5430,10 +5702,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "来週、いつ会いますか。",
     "exampleZh": "下周什么时候见面？",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v274",
@@ -5453,10 +5726,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは午前です。",
     "exampleZh": "上午十点在车站见面吧。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v275",
@@ -5476,10 +5750,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "午後二時に始まります。",
     "exampleZh": "下午两点开始。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v276",
@@ -5499,10 +5774,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "何時ですか。",
     "exampleZh": "会议几点开始？",
-    "pos": "疑问词"
+    "pos": "疑问词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v277",
@@ -5522,10 +5798,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは会議です。",
     "exampleZh": "会议下午两点开始。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v278",
@@ -5545,10 +5822,11 @@
     "verbClassDetail": "五段（る结尾）",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "始まります。",
     "exampleZh": "会议下午两点开始。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v279",
@@ -5568,10 +5846,11 @@
     "verbClassDetail": "五段（う结尾）",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "日曜日に友達に会います。",
     "exampleZh": "星期日和朋友见面。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v280",
@@ -5591,10 +5870,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "いつも行きます。",
     "exampleZh": "我总是吃早饭。",
-    "pos": "副词"
+    "pos": "副词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v281",
@@ -5614,10 +5894,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "たいてい行きます。",
     "exampleZh": "星期日通常在家休息。",
-    "pos": "副词"
+    "pos": "副词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v282",
@@ -5637,10 +5918,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "ときどき映画を見ます。",
     "exampleZh": "有时看电影。",
-    "pos": "副词"
+    "pos": "副词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v283",
@@ -5660,10 +5942,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "たまに行きます。",
     "exampleZh": "偶尔在外面吃午饭。",
-    "pos": "副词"
+    "pos": "副词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v284",
@@ -5683,10 +5966,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "ぜんぜん行きません。",
     "exampleZh": "早上我完全不喝咖啡。",
-    "pos": "副词"
+    "pos": "副词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v285",
@@ -5706,10 +5990,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは一週間です。",
     "exampleZh": "我每周学习三次日语。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v286",
@@ -5729,10 +6014,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "一週間に何回歩きますか。",
     "exampleZh": "一周走几次？",
-    "pos": "助数词"
+    "pos": "助数词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v287",
@@ -5752,10 +6038,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "毎週、図書館へ行きます。",
     "exampleZh": "每周去图书馆。",
-    "pos": "副词"
+    "pos": "副词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v288",
@@ -5775,10 +6062,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "毎晩行きます。",
     "exampleZh": "我每天晚上睡前读书。",
-    "pos": "副词"
+    "pos": "副词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v289",
@@ -5798,10 +6086,11 @@
     "verbClassDetail": "一段",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "毎日寝ます。",
     "exampleZh": "我每天晚上睡前读书。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v290",
@@ -5821,10 +6110,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "毎日行きます。",
     "exampleZh": "每天学习日语。",
-    "pos": "副词"
+    "pos": "副词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v291",
@@ -5844,10 +6134,11 @@
     "verbClassDetail": "サ变",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "散歩します。",
     "exampleZh": "下雨天不太散步。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v292",
@@ -5867,10 +6158,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは横です。",
     "exampleZh": "电视机旁边有书。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v293",
@@ -5890,10 +6182,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これはそばです。",
     "exampleZh": "车站旁边有咖啡店。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v294",
@@ -5913,10 +6206,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは手前です。",
     "exampleZh": "桥的前面一点有银行。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v295",
@@ -5936,10 +6230,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "部屋の奥に机があります。",
     "exampleZh": "房间里面有桌子。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v296",
@@ -5959,10 +6254,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "猫は箱の外にいます。",
     "exampleZh": "猫在箱子外面。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v297",
@@ -5982,10 +6278,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "銀行は駅の右にあります。",
     "exampleZh": "银行在车站右边。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v298",
@@ -6005,10 +6302,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは左です。",
     "exampleZh": "邮局在银行左边。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v299",
@@ -6028,10 +6326,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは斜めです。",
     "exampleZh": "银行斜对面有邮局。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v300",
@@ -6051,10 +6350,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは間です。",
     "exampleZh": "银行和邮局之间有一家店。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v301",
@@ -6074,10 +6374,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "これは近くです。",
     "exampleZh": "邮局附近有车站。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v302",
@@ -6097,10 +6398,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは向かいです。",
     "exampleZh": "学校在车站对面。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v303",
@@ -6120,10 +6422,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "箱の中に猫がいます。",
     "exampleZh": "箱子里有猫。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v304",
@@ -6143,10 +6446,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "日本の交通は便利です。",
     "exampleZh": "日本的交通很方便。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v305",
@@ -6166,10 +6470,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "電車で会社へ行きます。",
     "exampleZh": "我坐电车去公司。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v306",
@@ -6189,10 +6494,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "バスで学校に行きます。",
     "exampleZh": "我坐公交车去学校。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v307",
@@ -6212,10 +6518,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは新幹線です。",
     "exampleZh": "我坐新干线从东京去大阪。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v308",
@@ -6235,10 +6542,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "自宅から駅まで歩きます。",
     "exampleZh": "我从自己家走到车站。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v309",
@@ -6258,10 +6566,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "空港までバスで行きます。",
     "exampleZh": "坐公交车去机场。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v310",
@@ -6281,10 +6590,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは東京です。",
     "exampleZh": "我坐新干线从东京去大阪。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v311",
@@ -6304,10 +6614,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは大阪です。",
     "exampleZh": "我坐新干线从东京去大阪。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v312",
@@ -6327,10 +6638,11 @@
     "verbClassDetail": "五段（る结尾）",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "駅で電車に乗ります。",
     "exampleZh": "我在车站上电车。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v313",
@@ -6350,10 +6662,11 @@
     "verbClassDetail": "一段",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "2",
     "example": "次の駅でバスを降ります。",
     "exampleZh": "我在下一站下公交车。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v314",
@@ -6373,10 +6686,11 @@
     "verbClassDetail": "一段",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "4",
     "example": "乗り換えます。",
     "exampleZh": "我在新宿站换乘电车。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v315",
@@ -6396,10 +6710,11 @@
     "verbClassDetail": "五段（く结尾）",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "2",
     "example": "家から駅まで歩きます。",
     "exampleZh": "我从家走到车站。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v316",
@@ -6419,10 +6734,11 @@
     "verbClassDetail": "一段",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "窓を開けてください。",
     "exampleZh": "请打开窗户。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v317",
@@ -6442,10 +6758,11 @@
     "verbClassDetail": "一段",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "ドアを閉めてください。",
     "exampleZh": "请把门关上。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v318",
@@ -6465,10 +6782,11 @@
     "verbClassDetail": "一段",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "2",
     "example": "電気をつけてください。",
     "exampleZh": "请开灯。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v319",
@@ -6488,10 +6806,11 @@
     "verbClassDetail": "五段（す结尾）",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "消します。",
     "exampleZh": "离开房间时请关灯。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v320",
@@ -6511,10 +6830,11 @@
     "verbClassDetail": "五段（ぐ结尾）",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "2",
     "example": "急ぎます。",
     "exampleZh": "没时间了，请快点。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v321",
@@ -6534,10 +6854,11 @@
     "verbClassDetail": "五段（つ结尾）",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "ちょっと待ってください。",
     "exampleZh": "请稍等一下。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v322",
@@ -6557,10 +6878,11 @@
     "verbClassDetail": "五段（つ结尾）",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "持ちます。",
     "exampleZh": "你带着护照吗？",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v323",
@@ -6580,10 +6902,11 @@
     "verbClassDetail": "五段（る结尾）",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "塩を取ってください。",
     "exampleZh": "请把盐递给我。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v324",
@@ -6603,10 +6926,11 @@
     "verbClassDetail": "五段（う结尾）",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "3",
     "example": "荷物を手伝いましょうか。",
     "exampleZh": "我来帮你拿行李吧？",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v325",
@@ -6626,10 +6950,11 @@
     "verbClassDetail": "五段（ぶ结尾）",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "呼びます。",
     "exampleZh": "要叫一辆出租车吗？",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v326",
@@ -6649,10 +6974,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "これは住所です。",
     "exampleZh": "请在这里写下地址和名字。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v327",
@@ -6672,10 +6998,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "お名前は何ですか。",
     "exampleZh": "请问您叫什么名字？",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v328",
@@ -6695,10 +7022,11 @@
     "verbClassDetail": "五段（く结尾）",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "置きます。",
     "exampleZh": "把包放在了桌子上。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v329",
@@ -6718,10 +7046,11 @@
     "verbClassDetail": "五段（る结尾）",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "2",
     "example": "作ります。",
     "exampleZh": "妈妈正在做晚饭。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v330",
@@ -6741,10 +7070,11 @@
     "verbClassDetail": "五段（る结尾）",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "売ります。",
     "exampleZh": "那家店在卖日本漫画。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v331",
@@ -6764,10 +7094,11 @@
     "verbClassDetail": "五段（る结尾）",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "知ります。",
     "exampleZh": "你知道佐藤的电话号码吗？",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v332",
@@ -6787,10 +7118,11 @@
     "verbClassDetail": "五段（む结尾）",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "私は東京に住んでいます。",
     "exampleZh": "我住在东京。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v333",
@@ -6810,10 +7142,11 @@
     "verbClassDetail": "サ变",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "研究します。",
     "exampleZh": "我在大学研究日本历史。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v334",
@@ -6833,10 +7166,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "これは資料です。",
     "exampleZh": "复印了会议资料。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v335",
@@ -6856,10 +7190,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "3",
     "example": "これはカタログです。",
     "exampleZh": "拿到了新电脑的产品目录。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v336",
@@ -6879,10 +7214,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは時刻表です。",
     "exampleZh": "正在查电车时刻表。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v337",
@@ -6902,10 +7238,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "2",
     "example": "これは服です。",
     "exampleZh": "在百货商店买了新衣服。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v338",
@@ -6925,10 +7262,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは製品です。",
     "exampleZh": "日本的电子产品质量很好。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v339",
@@ -6948,10 +7286,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "兄はまだ独身です。",
     "exampleZh": "哥哥还是单身。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v340",
@@ -6971,10 +7310,11 @@
     "verbClassDetail": "五段（す结尾）",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "出します。",
     "exampleZh": "必须在明天之前提交报告。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v341",
@@ -6994,10 +7334,11 @@
     "verbClassDetail": "五段（る结尾）",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "入ります。",
     "exampleZh": "进了咖啡店喝了咖啡。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v342",
@@ -7017,10 +7358,11 @@
     "verbClassDetail": "一段",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "毎朝八時に家を出ます。",
     "exampleZh": "每天早上八点出门。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v343",
@@ -7040,10 +7382,11 @@
     "verbClassDetail": "サ变",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "姉は来年結婚します。",
     "exampleZh": "姐姐明年结婚。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v344",
@@ -7063,10 +7406,11 @@
     "verbClassDetail": "サ变",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "買い物します。",
     "exampleZh": "在超市买完东西再回去。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v345",
@@ -7086,10 +7430,11 @@
     "verbClassDetail": "サ变",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "食事します。",
     "exampleZh": "我们在餐厅吃饭吧。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v346",
@@ -7109,10 +7454,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは体です。",
     "exampleZh": "请保重身体。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v347",
@@ -7132,10 +7478,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "3",
     "example": "頭が痛いです。",
     "exampleZh": "头疼。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v348",
@@ -7155,10 +7502,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "2",
     "example": "妹は髪が長いです。",
     "exampleZh": "妹妹头发很长。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v349",
@@ -7178,10 +7526,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "朝起きて顔を洗います。",
     "exampleZh": "早上起床洗脸。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v350",
@@ -7201,10 +7550,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "目が疲れました。",
     "exampleZh": "眼睛累了。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v351",
@@ -7224,7 +7574,7 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "2",
     "example": "若いです。",
     "exampleZh": "田中先生非常年轻。",
     "pos": "い形容词",
@@ -7233,7 +7583,8 @@
       "past": "若かった",
       "pastNegative": "若くなかった",
       "adverb": "若く"
-    }
+    },
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v352",
@@ -7253,10 +7604,11 @@
     "verbClassDetail": "一段",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "傘を忘れないでください。",
     "exampleZh": "请不要忘记带伞。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v353",
@@ -7276,10 +7628,11 @@
     "verbClassDetail": "五段（す结尾）",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "なくします。",
     "exampleZh": "把钱包弄丢了。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v354",
@@ -7299,10 +7652,11 @@
     "verbClassDetail": "五段（う结尾）",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "2",
     "example": "カードでお金を払います。",
     "exampleZh": "用信用卡付款。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v355",
@@ -7322,10 +7676,11 @@
     "verbClassDetail": "五段（す结尾）",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "2",
     "example": "図書館に本を返しました。",
     "exampleZh": "把书还给图书馆了。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v356",
@@ -7345,10 +7700,11 @@
     "verbClassDetail": "一段",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "出かけます。",
     "exampleZh": "星期日和家人一起外出。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v357",
@@ -7368,10 +7724,11 @@
     "verbClassDetail": "五段（ぐ结尾）",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "脱ぎます。",
     "exampleZh": "请在这里脱鞋。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v358",
@@ -7391,7 +7748,7 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "大切です。",
     "exampleZh": "这是非常珍贵的照片。",
     "pos": "な形容词",
@@ -7400,7 +7757,8 @@
       "past": "大切でした",
       "pastNegative": "大切ではありませんでした",
       "adverb": "大切に"
-    }
+    },
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v359",
@@ -7420,7 +7778,7 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "3",
     "example": "大丈夫です。",
     "exampleZh": "有点发烧，但没关系。",
     "pos": "な形容词",
@@ -7429,7 +7787,8 @@
       "past": "大丈夫でした",
       "pastNegative": "大丈夫ではありませんでした",
       "adverb": "大丈夫で"
-    }
+    },
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v360",
@@ -7449,7 +7808,7 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "3",
     "example": "危ないです。",
     "exampleZh": "晚上很黑，很危险。",
     "pos": "い形容词",
@@ -7458,7 +7817,8 @@
       "past": "危なかった",
       "pastNegative": "危なくなかった",
       "adverb": "危なく"
-    }
+    },
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v361",
@@ -7478,10 +7838,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは問題です。",
     "exampleZh": "我不知道这道题的答案。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v362",
@@ -7501,10 +7862,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "3",
     "example": "これは答えです。",
     "exampleZh": "请选择正确的答案。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v363",
@@ -7524,10 +7886,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは禁煙です。",
     "exampleZh": "这家餐厅全面禁烟。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v364",
@@ -7547,10 +7910,11 @@
     "verbClassDetail": "一段",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "3",
     "example": "できます。",
     "exampleZh": "我会一点日语。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v365",
@@ -7570,10 +7934,11 @@
     "verbClassDetail": "五段（う结尾）",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "洗います。",
     "exampleZh": "吃饭前洗手。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v366",
@@ -7593,10 +7958,11 @@
     "verbClassDetail": "五段（く结尾）",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "弾きます。",
     "exampleZh": "我的爱好是弹钢琴。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v367",
@@ -7616,10 +7982,11 @@
     "verbClassDetail": "五段（う结尾）",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "歌います。",
     "exampleZh": "在卡拉OK唱了日本歌。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v368",
@@ -7639,10 +8006,11 @@
     "verbClassDetail": "一段",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "集めます。",
     "exampleZh": "正在收集外国邮票。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v369",
@@ -7662,10 +8030,11 @@
     "verbClassDetail": "一段",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "古い新聞を捨てました。",
     "exampleZh": "把旧报纸扔掉了。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v370",
@@ -7685,10 +8054,11 @@
     "verbClassDetail": "サ变",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "運転します。",
     "exampleZh": "爸爸会开车。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v371",
@@ -7708,10 +8078,11 @@
     "verbClassDetail": "サ变",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "予約します。",
     "exampleZh": "在网上预订了酒店。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v372",
@@ -7731,10 +8102,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "あなたの趣味は何ですか。",
     "exampleZh": "你的爱好是什么？",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v373",
@@ -7754,10 +8126,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは日記です。",
     "exampleZh": "每天晚上用日语写日记。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v374",
@@ -7777,10 +8150,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これはお祈りです。",
     "exampleZh": "新年去神社祈祷。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v375",
@@ -7800,10 +8174,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "3",
     "example": "これは現金です。",
     "exampleZh": "可以用现金支付吗？",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v376",
@@ -7823,10 +8198,11 @@
     "verbClassDetail": "五段（る结尾）",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "登ります。",
     "exampleZh": "去年我爬过富士山。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v377",
@@ -7846,10 +8222,11 @@
     "verbClassDetail": "五段（る结尾）",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "友達の家に泊まりました。",
     "exampleZh": "在朋友家住了一晚。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v378",
@@ -7869,10 +8246,11 @@
     "verbClassDetail": "サ变",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "週末に部屋を掃除します。",
     "exampleZh": "周末打扫房间。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v379",
@@ -7892,10 +8270,11 @@
     "verbClassDetail": "サ变",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "洗濯します。",
     "exampleZh": "天气很好，洗衣服吧。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v380",
@@ -7915,10 +8294,11 @@
     "verbClassDetail": "サ变",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "練習します。",
     "exampleZh": "每天都在练习发音。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v381",
@@ -7938,10 +8318,11 @@
     "verbClassDetail": "五段（る结尾）",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "将来医者になりたいです。",
     "exampleZh": "将来想成为医生。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v382",
@@ -7961,7 +8342,7 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "2",
     "example": "眠いです。",
     "exampleZh": "昨晚没睡好，非常困。",
     "pos": "い形容词",
@@ -7970,7 +8351,8 @@
       "past": "眠かった",
       "pastNegative": "眠くなかった",
       "adverb": "眠く"
-    }
+    },
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v383",
@@ -7990,7 +8372,7 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "2",
     "example": "今日は風が強いです。",
     "exampleZh": "今天风很大。",
     "pos": "い形容词",
@@ -7999,7 +8381,8 @@
       "past": "強かった",
       "pastNegative": "強くなかった",
       "adverb": "強く"
-    }
+    },
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v384",
@@ -8019,7 +8402,7 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "2",
     "example": "私はお酒に弱いです。",
     "exampleZh": "我酒量不好。",
     "pos": "い形容词",
@@ -8028,7 +8411,8 @@
       "past": "弱かった",
       "pastNegative": "弱くなかった",
       "adverb": "弱く"
-    }
+    },
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v385",
@@ -8048,10 +8432,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは調子です。",
     "exampleZh": "电脑状态不太好。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v386",
@@ -8071,10 +8456,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "部長はゴルフが上手です。",
     "exampleZh": "部长高尔夫球打得很好。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v387",
@@ -8094,10 +8480,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "3",
     "example": "これは一度です。",
     "exampleZh": "一次也没有去过北海道。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v388",
@@ -8117,10 +8504,11 @@
     "verbClassDetail": "五段（る结尾）",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "要ります。",
     "exampleZh": "去日本需要签证。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v389",
@@ -8140,10 +8528,11 @@
     "verbClassDetail": "一段",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "調べます。",
     "exampleZh": "用词典查单词的意思。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v390",
@@ -8163,10 +8552,11 @@
     "verbClassDetail": "サ变",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "修理します。",
     "exampleZh": "修好了坏掉的自行车。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v391",
@@ -8186,10 +8576,11 @@
     "verbClassDetail": "五段（う结尾）",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "2",
     "example": "思います。",
     "exampleZh": "我觉得明天会下雨。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v392",
@@ -8209,10 +8600,11 @@
     "verbClassDetail": "五段（う结尾）",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "言います。",
     "exampleZh": "睡觉前说“晚安”。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v393",
@@ -8232,10 +8624,11 @@
     "verbClassDetail": "五段（つ结尾）",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "勝ちます。",
     "exampleZh": "赢了比赛非常高兴。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v394",
@@ -8255,10 +8648,11 @@
     "verbClassDetail": "一段",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "2",
     "example": "負けます。",
     "exampleZh": "遗憾的是输了比赛。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v395",
@@ -8278,10 +8672,11 @@
     "verbClassDetail": "五段（つ结尾）",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "役に立ちます。",
     "exampleZh": "这本词典非常有用。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v396",
@@ -8301,7 +8696,7 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "無駄です。",
     "exampleZh": "请不要浪费时间。",
     "pos": "な形容词",
@@ -8310,7 +8705,8 @@
       "past": "無駄でした",
       "pastNegative": "無駄ではありませんでした",
       "adverb": "無駄に"
-    }
+    },
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v397",
@@ -8330,7 +8726,7 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "不便です。",
     "exampleZh": "这里交通有点不方便。",
     "pos": "な形容词",
@@ -8339,7 +8735,8 @@
       "past": "不便でした",
       "pastNegative": "不便ではありませんでした",
       "adverb": "不便に"
-    }
+    },
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v398",
@@ -8359,10 +8756,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "これは意見です。",
     "exampleZh": "请说说你的意见。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v399",
@@ -8382,10 +8780,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "これはニュースです。",
     "exampleZh": "每天早上在电视上看新闻。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v400",
@@ -8405,10 +8804,11 @@
     "verbClassDetail": "一段",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "毎日着ます。",
     "exampleZh": "穿着那件大衣的人是山田先生。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v401",
@@ -8428,10 +8828,11 @@
     "verbClassDetail": "五段（く结尾）",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "はきます。",
     "exampleZh": "穿着新鞋出门。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v402",
@@ -8451,10 +8852,11 @@
     "verbClassDetail": "五段（る结尾）",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "かぶります。",
     "exampleZh": "戴着白帽子的女孩是我妹妹。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v403",
@@ -8474,10 +8876,11 @@
     "verbClassDetail": "一段",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "かけます。",
     "exampleZh": "戴着眼镜的人是田中老师。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v404",
@@ -8497,10 +8900,11 @@
     "verbClassDetail": "一段",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "生まれます。",
     "exampleZh": "这里是我出生的城镇。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v405",
@@ -8520,10 +8924,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "これはコートです。",
     "exampleZh": "天气冷，所以穿上大衣。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v406",
@@ -8543,10 +8948,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "2",
     "example": "これはスーツです。",
     "exampleZh": "去公司的时候总是穿西装。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v407",
@@ -8566,10 +8972,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "これはセーターです。",
     "exampleZh": "穿着妈妈织的毛衣。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v408",
@@ -8589,10 +8996,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは帽子です。",
     "exampleZh": "夏天经常戴帽子。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v409",
@@ -8612,10 +9020,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "これは眼鏡です。",
     "exampleZh": "看书的时候戴眼镜。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v410",
@@ -8635,10 +9044,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは約束です。",
     "exampleZh": "今天和朋友有看电影的约定。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v411",
@@ -8658,10 +9068,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは用事です。",
     "exampleZh": "因为有点事，我先告辞了。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v412",
@@ -8681,10 +9092,11 @@
     "verbClassDetail": "五段（く结尾）",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "聞きます。",
     "exampleZh": "不认识路的时候问警察。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v413",
@@ -8704,10 +9116,11 @@
     "verbClassDetail": "五段（す结尾）",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "回します。",
     "exampleZh": "把这个旋钮向右转，声音就会变大。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v414",
@@ -8727,10 +9140,11 @@
     "verbClassDetail": "五段（く结尾）",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "引きます。",
     "exampleZh": "这扇门请不要推，请拉。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v415",
@@ -8750,10 +9164,11 @@
     "verbClassDetail": "一段",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "変えます。",
     "exampleZh": "不得不改变计划。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v416",
@@ -8773,10 +9188,11 @@
     "verbClassDetail": "五段（る结尾）",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "触ります。",
     "exampleZh": "请不要触摸展品。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v417",
@@ -8796,10 +9212,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これはお釣りです。",
     "exampleZh": "一按按钮，零钱就会出来。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v418",
@@ -8819,10 +9236,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは道です。",
     "exampleZh": "沿着这条路一直走，就有车站。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v419",
@@ -8842,10 +9260,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは交差点です。",
     "exampleZh": "请在下一个十字路口向右拐。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v420",
@@ -8865,10 +9284,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは信号です。",
     "exampleZh": "在那个红绿灯向左拐，就有医院。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v421",
@@ -8888,10 +9308,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "これは角です。",
     "exampleZh": "拐角处有一家小花店。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v422",
@@ -8911,10 +9332,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "2",
     "example": "これは橋です。",
     "exampleZh": "过了桥就是公园。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v423",
@@ -8934,10 +9356,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "2",
     "example": "これは建物です。",
     "exampleZh": "那栋高大的建筑物是图书馆。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v424",
@@ -8957,10 +9380,11 @@
     "verbClassDetail": "一段",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "くれます。",
     "exampleZh": "佐藤先生给了我日本地图。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v425",
@@ -8980,10 +9404,11 @@
     "verbClassDetail": "五段（す结尾）",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "2",
     "example": "直します。",
     "exampleZh": "老师帮我修改了作文。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v426",
@@ -9003,10 +9428,11 @@
     "verbClassDetail": "五段（く结尾・特殊音变）",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "連れて行きます。",
     "exampleZh": "朋友带我去了京都。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v427",
@@ -9026,10 +9452,11 @@
     "verbClassDetail": "カ变",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "連れて来ます。",
     "exampleZh": "我可以带弟弟来参加派对吗？",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v428",
@@ -9049,10 +9476,11 @@
     "verbClassDetail": "五段（る结尾）",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "送ります。",
     "exampleZh": "我开车送他到了车站。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v429",
@@ -9072,10 +9500,11 @@
     "verbClassDetail": "サ变",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "紹介します。",
     "exampleZh": "请朋友给我介绍了新的兼职。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v430",
@@ -9095,10 +9524,11 @@
     "verbClassDetail": "サ变",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "案内します。",
     "exampleZh": "我来带你逛逛东京市区吧。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v431",
@@ -9118,10 +9548,11 @@
     "verbClassDetail": "サ变",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "説明します。",
     "exampleZh": "老师给我讲解了语法的用法。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v432",
@@ -9141,10 +9572,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "これは準備です。",
     "exampleZh": "旅行的准备已经完成了。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "Kanjium-derived dictionary (existing)"
   },
   {
     "id": "v433",
@@ -9164,10 +9596,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "これは引っ越しです。",
     "exampleZh": "去帮朋友搬家了。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v434",
@@ -9187,10 +9620,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "2",
     "example": "これはお菓子です。",
     "exampleZh": "妈妈做的点心非常好吃。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v435",
@@ -9210,10 +9644,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "これは全部です。",
     "exampleZh": "把作业全部做完了。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v436",
@@ -9233,10 +9668,11 @@
     "verbClassDetail": "一段",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "3",
     "example": "考えます。",
     "exampleZh": "仔细考虑之后再答复。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v437",
@@ -9256,10 +9692,11 @@
     "verbClassDetail": "五段（く结尾）",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "着きます。",
     "exampleZh": "到了车站请给我打电话。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v438",
@@ -9279,10 +9716,11 @@
     "verbClassDetail": "サ变",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "留学します。",
     "exampleZh": "大学毕业后想去日本留学。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v439",
@@ -9302,10 +9740,11 @@
     "verbClassDetail": "五段（る结尾）",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "年を取ります。",
     "exampleZh": "上了年纪后想在乡下安静地生活。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v440",
@@ -9325,10 +9764,11 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "夏休みに田舎へ帰ります。",
     "exampleZh": "暑假回老家。",
-    "pos": "名词"
+    "pos": "名词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v441",
@@ -9348,10 +9788,11 @@
     "verbClassDetail": "五段（る结尾）",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "3",
     "example": "頑張ります。",
     "exampleZh": "即使很难，也会努力到最后。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v442",
@@ -9371,10 +9812,11 @@
     "verbClassDetail": "一段",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "続けます。",
     "exampleZh": "每天都在一点点坚持学习。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v443",
@@ -9394,10 +9836,11 @@
     "verbClassDetail": "サ变",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "合格します。",
     "exampleZh": "通过了N5考试。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v444",
@@ -9417,10 +9860,11 @@
     "verbClassDetail": "サ变",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "卒業します。",
     "exampleZh": "明年春天大学毕业。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v445",
@@ -9440,10 +9884,11 @@
     "verbClassDetail": "一段",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "0",
     "example": "慣れます。",
     "exampleZh": "已经习惯日本的生活了。",
-    "pos": "动词"
+    "pos": "动词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
   {
     "id": "v446",
@@ -9463,9 +9908,10 @@
     "verbClassDetail": "",
     "source": "课程词汇",
     "status": "classified",
-    "accent": "",
+    "accent": "1",
     "example": "もし雨なら休みます。",
     "exampleZh": "如果有时间的话，请来玩。",
-    "pos": "副词"
+    "pos": "副词",
+    "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   }
 ]

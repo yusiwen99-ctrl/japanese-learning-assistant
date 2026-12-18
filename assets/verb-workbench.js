@@ -7,7 +7,7 @@ const verbs = [
 ].map(x=>({word:x[0],kana:x[1],meaning:x[2],type:x[3]}));
 const traps=['帰る','走る','切る','入る','知る','取る','乗る','作る','要る','減る','滑る','握る','焦る','喋る','参る','限る','蹴る','散る'];
 const tips=[
-['为什么「は」写 ha，却读 wa？','明明看到「は」，为什么句子里听到的却是 wa？','它在句子里当“主题提示牌”时，读音会特别读成 wa。普通单词里的「は」仍读 ha。','助词读 wa，单词里读 ha。','私わ学生です。','わたしわ がくせいです。','（错误）把主题助词「は」写成了「わ」。','私は学生です。','わたしは がくせいです。','（正确）主题助词写「は」，在这里读 wa。'],
+['为什么「は」写 ha，却读 wa？','明明看到「は」，为什么句子里听到的却是 wa？','它在句子里当“话题提示牌”时，读音会特别读成 wa。普通单词里的「は」仍读 ha。','助词读 wa，单词里读 ha。','私わ学生です。','わたしわ がくせいです。','（错误）把话题助词「は」写成了「わ」。','私は学生です。','わたしは がくせいです。','（正确）话题助词写「は」，在这里读 wa。'],
 ['「は」和「が」是不是都表示“是”？','两个都常出现在句子里，究竟什么时候用哪个？','「は」像把话题放到桌面上；「が」像手指着“就是这个”。先介绍、对比常用 は；回答谁/什么时常用 が。','は摆话题，が指出主角。','だれは来ますか。','だれは きますか。','（错误）询问“谁来”时，不用「は」来标出未知主语。','だれが来ますか。田中さんが来ます。','だれが きますか。たなかさんが きます。','（正确）用「が」指出来的人。'],
 ['「これ」和「この」为什么不能乱换？','想说“这本书”，为什么不能说「これ本」？','これ/それ/あれ自己就能代表东西；この/その/あの后面必须牵着名词。','これ能独站，这の要带名词。','これ本は新しいです。','これ ほんは あたらしいです。','（错误）「これ」不能直接放在名词前。','この本は新しいです。','このほんは あたらしいです。','（正确）「この」后面必须接名词。'],
 ['时间后面到底加不加「に」？','「七点」后面有时有に，有时没有，越看越糊涂。','具体钟点像日历上的一个钉子，常加に；今天、明天、每天这种时间范围通常不加。','具体时刻加に，日期通常不加。','七時起きます。','しちじ おきます。','（错误）具体时刻「七時」后漏了「に」。','七時に起きます。','しちじに おきます。','（正确）具体时刻后加「に」。'],
@@ -41,23 +41,7 @@ function forms(v){
  return {stem:s,masu:s+row[0]+'ます',nai:s+(last==='う'?'わ':row[1])+'ない',te,ta,note};
 }
 function say(t,b,immediate){if(immediate&&window.KotonohaAudio)return window.KotonohaAudio.playText(String(t),null,b);if(typeof window.speak==='function')return window.speak(t,b);else if(window.KotonohaAudio)return window.KotonohaAudio.playText(t,null,b);return false;}
-function playPositiveCue(){
- try{
-  const AudioCtx=window.AudioContext||window.webkitAudioContext;
-  if(!AudioCtx)return;
-  const ctx=new AudioCtx();ctx.resume().catch(()=>{});const now=ctx.currentTime,gain=ctx.createGain();
-  gain.gain.setValueAtTime(0.0001,now);
-  gain.gain.exponentialRampToValueAtTime(0.11,now+0.025);
-  gain.gain.exponentialRampToValueAtTime(0.0001,now+0.42);
-  gain.connect(ctx.destination);
-  [659.25,880].forEach((hz,i)=>{
-   const osc=ctx.createOscillator(),at=now+i*0.105;
-   osc.type='sine';osc.frequency.setValueAtTime(hz,at);
-   osc.connect(gain);osc.start(at);osc.stop(at+0.19);
-  });
-  setTimeout(()=>ctx.close().catch(()=>{}),650);
- }catch(_){}
-}
+function playPositiveCue(){if(window.KotonohaSfx)return window.KotonohaSfx.playAnswer(true);}
 let diagnosisAnswers={},diagnosisResults={};
 function resetDiagnosis(){diagnosisStep=0;diagnosisAnswers={};diagnosisResults={};}
 function stepButton(key,label,step,enabled){
@@ -108,7 +92,7 @@ function answer(key){
   if(ok)diagnosisStep=4;
   msg=traps.includes(v.word)?(ok?'音段判断正确！但「'+v.word+'」是伪二类例外，最终仍属于一类。':'看清红色假名对应的音段，再选一次。记住它是伪二类例外。'):ok?(key==='ie'?'漂亮！这是 i/e 段，常规情况归二类。':'正确！这是 a/u/o 段，归一类。'):'看清「る」前面的假名，再选一次。';
  }
- if(ok)playPositiveCue();
+ if(ok){if(diagnosisStep>=3&&window.KotonohaSfx)window.KotonohaSfx.playPraise();else playPositiveCue();}else if(window.KotonohaSfx)window.KotonohaSfx.playAnswer(false);
  if(diagnosisStep===4)msg+=' 三步诊断完成！';
  renderVerb();
  showFeedback((ok?'✓ ':'再想想：')+msg,ok);
@@ -142,7 +126,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('[data-back]')){back();return;}
  x=e.target.closest('[data-pick]');if(x){current=Number(x.dataset.pick);resetDiagnosis();renderVerb();return;}
  x=e.target.closest('[data-answer]');if(x){answer(x.dataset.answer);return;}
- x=e.target.closest('[data-form]');if(x){form=x.dataset.form;renderVerb();return;}
+ x=e.target.closest('[data-form]');if(x){form=x.dataset.form;if(window.KotonohaSfx)window.KotonohaSfx.playTap();renderVerb();return;}
  x=e.target.closest('[data-say]');if(x){say(x.dataset.say,x);return;}
  if(e.target.closest('#vw-random')){let pool=verbs.map((v,i)=>i).filter(i=>filter==='全部'||(filterKind(filter)==='特殊'?(kind(verbs[i])==='カ変'||kind(verbs[i])==='サ変'):kind(verbs[i])===filterKind(filter)));current=pool[Math.floor(Math.random()*pool.length)];resetDiagnosis();renderVerb();return;}
  x=e.target.closest('.vw-tip-heading');if(x){const card=x.closest('.vw-tip'),opened=!card.classList.contains('is-open');card.classList.toggle('is-open',opened);card.querySelector('.vw-tip-body').style.display=opened?'block':'none';x.setAttribute('aria-expanded',String(opened));return;}

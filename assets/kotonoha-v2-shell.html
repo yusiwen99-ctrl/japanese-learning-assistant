@@ -1,0 +1,152 @@
+<!-- =========================================================
+     言和・ことのは / KOTONOHA 全站改版 v2 主外壳
+     挂载于独立分支 index.html；旧版核心模块保留在隐藏的 .app 中
+     ========================================================= -->
+<div class="koto-shell" id="koto-v2-root">
+  <header class="koto-topbar">
+    <span class="koto-brand">言和・ことのは</span>
+    <div class="koto-top-actions">
+    </div>
+  </header>
+  <div id="koto-v2-bridge-notice" class="koto-bridge-notice" role="status" aria-live="polite" hidden></div>
+
+  <section class="koto-view" data-koto-view="home">
+    <div class="koto-greeting-block">
+      <div class="koto-greeting-main">
+        <div id="koto-hero-greeting">こんにちは。</div>
+        <div id="koto-hero-date"></div>
+        <div id="koto-hero-weather"></div>
+        <div class="koto-home-tools">
+          <button type="button" id="koto-btn-search">⌕ 検索</button>
+          <button type="button" id="koto-btn-furigana" aria-pressed="true">あ 振假名 · 开</button>
+        </div>
+      </div>
+      <div class="koto-greeting-vertical" aria-hidden="true"><i>毎日の、</i><i>ことばの</i><i>時間。</i><span></span></div>
+    </div>
+    <figure class="koto-hero-figure">
+      <div id="koto-hero-box">
+        <img id="koto-hero-img" src="./images/hero/hero-day.svg" alt="晴天の住宅街" fetchpriority="high" decoding="async" />
+      </div>
+    </figure>
+    <div class="koto-continue" id="koto-continue-entry">
+      <p class="koto-eyebrow">前回の学習</p>
+      <p class="koto-continue-title" id="koto-continue-title">N5 第1课｜名词判断句</p>
+      <p class="koto-continue-meta" id="koto-continue-meta"></p>
+      <div class="koto-progress-track"><i id="koto-continue-progress"></i></div>
+      <div class="koto-continue-foot"><span id="koto-continue-pos"></span><span class="koto-continue-btn">ツヅキ →</span></div>
+    </div>
+    <div class="koto-section-head"><h2>学習ツール</h2></div>
+    <div class="koto-row-list koto-tools-list">
+      <div class="koto-row koto-row--cover" data-koto-open="tool-demonstrative">
+        <figure class="koto-tool-fig"><img class="koto-cover" src="./images/thumbs/tool-demonstrative.svg" alt="" loading="eager" decoding="async"><figcaption>これ / それ / あれ</figcaption></figure>
+        <div class="koto-row-main"><p class="koto-row-title">指示词拆解工作台 <span class="koto-tag koto-tag--terracotta">商店街で使う</span></p><p class="koto-row-jp">これ・それ・あれ</p><p class="koto-row-sub">这・那・那三个，一看就懂。</p></div>
+      </div>
+      <div class="koto-row koto-row--cover" data-koto-open="tool-verb">
+        <figure class="koto-tool-fig"><img class="koto-cover" src="./images/thumbs/tool-verb.svg" alt="" loading="eager" decoding="async"><figcaption>たべる・いく・かえる</figcaption></figure>
+        <div class="koto-row-main"><p class="koto-row-title">动词拆解工作台 <span class="koto-tag koto-tag--leaf">厨房与日常</span></p><p class="koto-row-jp">ます / ない / て形</p><p class="koto-row-sub">动词变形，用场景记牢。</p></div>
+      </div>
+      <div class="koto-row koto-row--cover" data-koto-open="tool-guide">
+        <figure class="koto-tool-fig"><img class="koto-cover" src="./images/thumbs/tool-guide.svg" alt="" loading="eager" decoding="async"><figcaption>ひとりで、迷わない。</figcaption></figure>
+        <div class="koto-row-main"><p class="koto-row-title">自学防懵锦囊 <span class="koto-tag koto-tag--amber">自学锦囊</span></p><p class="koto-row-jp">ひとりで、迷わない。</p><p class="koto-row-sub">卡住时这样查，慢慢来。</p></div>
+      </div>
+    </div>
+    <p class="koto-footer-line">— ことばは、毎日の景色のなかに。 —</p>
+  </section>
+
+  <section class="koto-view" data-koto-view="learn" hidden>
+    <h1 class="koto-page-title">学習の目次</h1><p class="koto-eyebrow">きょうも、ことばの時間。</p><div class="koto-learn-search"><input id="koto-learn-search" type="search" placeholder="⌕ 搜索课程、工具、短文…"></div>
+    <div class="koto-section-head"><h2>課程</h2></div>
+    <div class="koto-row-list">
+<div class="koto-row koto-row--cover koto-row--kana" data-koto-open="kana"><img class="koto-cover" src="./images/thumbs/kana-classroom.svg" alt="" loading="eager" decoding="async"><div class="koto-row-main"><p class="koto-row-title">基礎仮名 · 五十音</p><p class="koto-row-sub">清音・濁音・半濁音・拗音，点读发音</p></div><span class="koto-tag koto-tag--terracotta">五十音 ›</span></div><div class="koto-row koto-row--cover" data-koto-open="course-n5"><img class="koto-cover" src="./images/thumbs/cover-n5.svg" alt="" loading="eager" decoding="async"><div class="koto-row-main"><p class="koto-row-title">N5・基礎入門</p><p class="koto-row-sub">入門・ひらがなから · 共25课</p></div><span class="koto-tag koto-tag--leaf">进行中</span></div><div class="koto-row koto-row--cover" data-koto-open="course-n4"><img class="koto-cover" src="./images/thumbs/cover-n4.svg" alt="" loading="eager" decoding="async"><div class="koto-row-main"><p class="koto-row-title">N4・基礎進階</p><p class="koto-row-sub">日常会話・文法の土台 · 首批5课</p></div><span class="koto-tag koto-tag--terracotta">首批5课</span></div><div class="koto-row koto-row--cover koto-row--preparing" aria-disabled="true"><img class="koto-cover" src="./images/thumbs/cover-n3.svg" alt="" loading="eager" decoding="async"><div class="koto-row-main"><p class="koto-row-title">N3・中級進階</p><p class="koto-row-sub">中級への橋渡し</p></div><span class="koto-tag koto-tag--ink">準備中</span></div><div class="koto-row koto-row--cover koto-row--preparing" aria-disabled="true"><img class="koto-cover" src="./images/thumbs/cover-n2.svg" alt="" loading="eager" decoding="async"><div class="koto-row-main"><p class="koto-row-title">N2・高級進階</p><p class="koto-row-sub">上級への一歩</p></div><span class="koto-tag koto-tag--ink">準備中</span></div><div class="koto-row koto-row--cover koto-row--preparing" aria-disabled="true"><img class="koto-cover" src="./images/thumbs/cover-n1.svg" alt="" loading="eager" decoding="async"><div class="koto-row-main"><p class="koto-row-title">N1・精通進階</p><p class="koto-row-sub">精読・高度な表現</p></div><span class="koto-tag koto-tag--ink">準備中</span></div>
+    </div>
+    <div class="koto-section-head"><h2>テーマ</h2></div>
+    <div class="koto-row-list"><div class="koto-row koto-row--cover" data-koto-open="theme-food"><img class="koto-cover" src="./images/thumbs/cover-food.svg" alt="" loading="eager" decoding="async"><div class="koto-row-main"><p class="koto-row-title">食品製造業</p><p class="koto-row-sub">衛生・安全・包装・現場会話</p></div><span class="koto-tag koto-tag--terracotta">特定技能</span></div></div>
+    <div class="koto-section-head"><h2>短文</h2><button type="button" class="koto-more-link" data-koto-open="reading-library">すべて見る ›</button></div>
+    <div class="koto-row-list"><div class="koto-row koto-row--cover" data-koto-open="essay-01-osaka"><img class="koto-cover" src="./images/thumbs/cover-osaka.svg" alt="" loading="eager" decoding="async"><div class="koto-row-main"><p class="koto-row-title">01 JR大阪駅・車内アナウンス</p><p class="koto-row-sub">大阪駅・ホーム · 約3分</p></div><span class="koto-tag koto-tag--leaf">N5</span></div><div class="koto-row koto-row--cover" data-koto-open="essay-02-tokyo"><img class="koto-cover" src="./images/thumbs/cover-tokyo.svg" alt="" loading="eager" decoding="async"><div class="koto-row-main"><p class="koto-row-title">02 JR東京駅・車内アナウンス</p><p class="koto-row-sub">東京駅・山手線 · 約4分</p></div><span class="koto-tag koto-tag--leaf">N5</span></div></div>
+    <p class="koto-footer-line">— ことばは、毎日の景色のなかに。 —</p>
+  </section>
+
+  <section class="koto-view" data-koto-view="practice" hidden>
+    <div class="koto-tabs" id="koto-practice-tabs">
+      <button type="button" class="koto-tab" data-ptab="trio">听力</button>
+      <button type="button" class="koto-tab" data-ptab="vocab">词汇</button>
+      <button type="button" class="koto-tab is-active" data-ptab="particles">助词</button>
+    </div>
+    <div id="koto-practice-panel">
+      <div id="koto-practice-content"></div>
+      <div id="koto-trio-panel" hidden></div>
+      <div id="koto-particle-panel">
+        <div class="koto-particle-heading"><h1>助词图鉴</h1><span>12个常用助词 · 一图速览</span></div>
+        <p class="koto-particle-eyebrow">じょし図鑑<span></span></p>
+        <div class="koto-particle-searchrow"><input id="koto-particle-search" class="koto-particle-search" type="search" placeholder="⌕ 搜索助词，如 は / が / を …"><button type="button" id="koto-particle-filter-toggle" class="koto-filter-btn" aria-label="筛选"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2" fill="#B9C9A8"/><circle cx="9" cy="17" r="2.2" fill="#B9C9A8"/></svg><span>筛选</span></button></div><div class="koto-particle-filters" hidden role="group" aria-label="助词分类筛选"><button type="button" data-particle-filter="all" aria-pressed="true">全部</button><button type="button" data-particle-filter="topic" aria-pressed="false">话题</button><button type="button" data-particle-filter="relation" aria-pressed="false">关系</button><button type="button" data-particle-filter="place" aria-pressed="false">时间・地点</button></div>
+        <div id="koto-particle-wall-mount"></div>
+        <div id="koto-particle-detail-mount"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="koto-view" data-koto-view="me" hidden>
+    <h1 class="koto-page-title">マイページ</h1><p class="koto-eyebrow">きょうの、学びの記録。</p>
+    <div class="koto-me-stats">
+      <div><small>已掌握词汇</small><strong id="koto-me-mastered">--</strong></div>
+      <div><small>待復習</small><strong id="koto-me-due">--</strong><span>回</span></div>
+    </div>
+    <div class="koto-me-progress"><div class="koto-me-progress-track" role="progressbar" aria-label="已掌握词汇进度" aria-valuemin="0" aria-valuemax="446" aria-valuenow="0" id="koto-me-progress-track"><i id="koto-me-progress-fill"></i></div><span id="koto-me-progress-text">0 / 446 · 0%</span></div>
+    <div class="koto-section-head"><h2>今日の復習</h2></div>
+    <div id="koto-review-queue-mount" style="padding:12px 0;color:var(--ink-muted);font-size:14px;">复习项目会在完成课程与练习后逐步汇总；已记录的错题收在下方「学習記録」里。</div>
+    <div class="koto-row-list">
+      <div class="koto-row koto-row--cover" data-koto-open="me-records"><img class="koto-cover koto-cover--sm" src="./images/thumbs/tool-guide.svg" alt="" loading="eager" decoding="async"><div class="koto-row-main"><p class="koto-row-title">学習記録</p><p class="koto-row-sub">課程と練習の記録</p></div><span class="koto-chevron">›</span></div>
+      <div class="koto-row koto-row--cover" data-koto-open="me-food"><img class="koto-cover koto-cover--sm" src="./images/thumbs/cover-food.svg" alt="" loading="eager" decoding="async"><div class="koto-row-main"><p class="koto-row-title">食品製造業の記録</p><p class="koto-row-sub">現場会話・語彙・試験の成績</p></div><span class="koto-chevron">›</span></div>
+      <div class="koto-row koto-row--cover" data-koto-open="me-datacenter"><img class="koto-cover koto-cover--sm" src="./images/thumbs/cover-n1.svg" alt="" loading="eager" decoding="async"><div class="koto-row-main"><p class="koto-row-title">データセンター</p><p class="koto-row-sub">バックアップと復元</p></div><span class="koto-chevron">›</span></div>
+    </div>
+  </section>
+
+  <section class="koto-view" data-koto-view="library" hidden>
+    <button type="button" class="koto-back-btn" id="koto-library-back">← 返回学習</button>
+    <h1 class="koto-page-title">短文の図書館</h1><p class="koto-eyebrow">短い文章を、毎日少しずつ。</p>
+    <div class="koto-learn-search"><input id="koto-library-search" type="search" placeholder="⌕ 搜索短文、关键词…"></div>
+    <div class="koto-lib-filters" id="koto-library-types">
+      <button type="button" data-lib-type="all" class="is-active">すべて</button>
+      <button type="button" data-lib-type="announce">車内アナウンス</button>
+      <button type="button" data-lib-type="daily">日常会話</button>
+      <button type="button" data-lib-type="work">仕事・現場</button>
+      <button type="button" data-lib-type="culture">文化・美食</button>
+      <button type="button" data-lib-type="story">物語</button>
+    </div>
+    <div class="koto-lib-filters koto-lib-levels" id="koto-library-levels">
+      <button type="button" data-lib-level="all" class="is-active">全部等级</button>
+      <button type="button" data-lib-level="N5">N5</button>
+      <button type="button" data-lib-level="N4">N4</button>
+      <button type="button" data-lib-level="N3">N3</button>
+    </div>
+    <div class="koto-row-list" id="koto-library-list"></div>
+    <p class="koto-footer-line">— ことばは、毎日の景色のなかに。 —</p>
+  </section>
+
+  <section class="koto-view" data-koto-view="course" hidden><button type="button" class="koto-tag koto-tag--ink" id="koto-course-back" style="border:none;cursor:pointer;margin-bottom:12px;">← 返回学習</button><h1 class="koto-page-title">课程</h1><div id="koto-course-status" class="koto-row-sub">N5 · 25课 / N4 · 5课</div><div id="koto-course-mount"></div><div id="koto-course-detail-mount"></div></section>
+
+  <section class="koto-view" data-koto-view="reading" hidden><button type="button" class="koto-tag koto-tag--ink" id="koto-reading-back">← 返回学習</button><div id="koto-reading-mount"></div></section>
+
+  <section class="koto-view" data-koto-view="legacy" hidden><button type="button" class="koto-back-btn" id="koto-legacy-back">← 返回</button><div id="koto-legacy-mount"></div></section>
+  <section class="koto-view" data-koto-view="tool-guide" hidden>
+    <button type="button" class="koto-back-btn" id="koto-back-home">← 返回</button>
+    <figure class="koto-guide-hero"><img src="./images/thumbs/tool-guide.svg" alt="窗边书桌"><figcaption>ひとりで、迷わない。</figcaption></figure>
+    <h1 class="koto-guide-pagetitle">自学防懵锦囊 <span class="koto-tag koto-tag--amber">自学锦囊</span></h1>
+    <p class="koto-guide-pagesub">卡住时这样查，慢慢来。N5 · 25课，一课一个最容易卡住的点。</p>
+    <div id="koto-guide-n5-mount"></div>
+    <p class="koto-footer-line">— ことばは、毎日の景色のなかに。 —</p>
+  </section>
+</div>
+<div id="koto-search-overlay" hidden>
+  <div class="koto-search-box">
+    <div class="koto-search-head"><h2>検索</h2><button type="button" id="koto-search-close">关闭</button></div>
+    <input id="koto-search-input" type="search" placeholder="搜单词、假名、中文、短文、课程…" autocomplete="off">
+    <div id="koto-search-results"><p class="koto-row-sub">输入关键词，单词 / 假名 / 短文 / 课程都能找。</p></div>
+  </div>
+</div>
+<nav class="koto-bottom-nav" aria-label="主导航">
+  <button type="button" class="koto-nav-btn is-active" data-koto-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>ホーム</button>
+  <button type="button" class="koto-nav-btn" data-koto-nav="learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H4zM20 4h-3a3 3 0 0 0-3 3v13a3 3 0 0 1 3-3h3z"/></svg>学習</button>
+  <button type="button" class="koto-nav-btn" data-koto-nav="practice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19zM14.5 6.5l3 3"/></svg>練習</button>
+  <button type="button" class="koto-nav-btn" data-koto-nav="me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>マイページ</button>
+</nav>
