@@ -53,7 +53,7 @@ assert((markup + appJs).includes('class="speaker-icon"'), 'Unified SVG speaker c
 assert(markup.includes('data-action="review"') && markup.includes('data-action="course-records"') && markup.includes('class="tile data-center-card"'), 'My-page review, course-record, or data-management entries are missing');
 assert(['home-brand-card','home-resume-card','home-vocab-card','home-industry-card'].every(name=>markup.includes(name)) && !markup.includes('home-reading-card') && markup.includes('単語トレーニング'), 'The restored four full-width homepage cards are incomplete');
 assert(markup.includes('id="shortReading"') && markup.includes('id="readingDetail"') && markup.includes('short-reading.css'), 'Short-reading list, detail route, or stylesheet is missing');
-assert(readingJs.includes('readingChapterTabs') && readingJs.includes('renderInteraction') && readingJs.includes('playEntry'), 'Four-tab reading UI and interactive voice choices are missing');
+assert(readingJs.includes('readingChapterTabs') && readingJs.includes('renderInteraction') && readingJs.includes('playDirect'), 'Four-tab reading UI and interactive voice choices are missing');
 const readingSources = [chapter1Data, chapter2Data, chapter3Data, freeCultureData];
 const missingReadingAudio = [];
 readingSources.forEach(source => (source.articles || []).forEach(article => {
@@ -1239,7 +1239,7 @@ assert(audioJs.includes('function ensureAudio(){if(!state.audio){state.audio=new
 assert(appJs.includes('function chooseFlashcardJapaneseVoice(){if(!flashcardJapaneseVoiceCacheChecked)refreshFlashcardJapaneseVoiceCache();return flashcardJapaneseVoiceCache;}'),'Japanese voice selection must use its cached ja-JP result instead of rescanning voices per play');
 assert(sceneDialogueJs.includes('await praise();if(token!==state.session)return;'),'Dialogue progression must still wait for complete Shinnosuke praise playback');
 assert(sceneDialogueJs.includes('recognition.abort()')&&sceneDialogueJs.includes('stream.getTracks().forEach(t=>{try{t.stop();}catch(e){}})'),'Scene recorder cleanup must abort recognition and release microphone tracks synchronously, not wait for recorder.onstop');
-assert(bootJs.includes('scene-dialogues.js?v=20261218-reading-audio-1')&&bootJs.includes('app.js?v=20261218-reading-audio-1'),'The Batch 3 module and app bundle must load with the current iOS response cache version');
+assert(bootJs.includes('scene-dialogues.js?v=20261218-reading-direct-1')&&bootJs.includes('app.js?v=20261218-reading-direct-1'),'The Batch 3 module and app bundle must load with the current iOS response cache version');
 assert(sceneDialogueJs.includes('function injectCourseButtons(root)')&&sceneDialogueJs.includes('⏹ 停止并判分')&&sceneDialogueJs.includes('✅ 已通关')&&!sceneDialogueJs.includes('courseShadowPanel')&&!sceneDialogueJs.includes('scrollIntoView'),'Course-example shadowing must remain in-card with no shared bottom panel or automatic scrolling');
 assert(sceneDialogueJs.includes('await praise();if(token!==state.session)return;'),'Course-example pass state must wait for the Shinnosuke encouragement audio to finish');
 assert(appJs.includes("String(section[0]||'').replace(/^[一二三四五六七八九十]+、/,String(index+1)+'. ')"),'N4 teaching subsection headings must use Arabic-numbered hierarchy');
