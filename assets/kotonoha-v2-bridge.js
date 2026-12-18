@@ -369,6 +369,27 @@ async function boot() {
     });
   });
 
+  const openEssayInsideShell = async articleId => {
+    const ready = await waitFor(() => typeof window.openReadingSource === 'function' && typeof window.openReadingArticle === 'function', 30000);
+    if (!ready) { notify('短文模块尚未加载，未打开旧版页面。'); return; }
+    try {
+      window.openReadingSource('free_culture');
+      window.openReadingArticle(articleId);
+      await waitFor(() => !!document.querySelector('#readingArticle .reading-sentence-card'), 8000);
+      document.getElementById('readingDetail')?.classList.remove('hide');
+      v2Api?.showView('reading');
+    } catch (error) {
+      notify('短文内页加载失败：' + (error?.message || '未知错误'));
+    }
+  };
+  document.querySelectorAll('[data-koto-open="essay-01-osaka"],[data-koto-open="essay-02-tokyo"]').forEach(el => {
+    el.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      openEssayInsideShell(el.dataset.kotoOpen === 'essay-01-osaka' ? 'free-osaka-01' : 'free-tokyo-02');
+    }, true);
+  });
+
   const readingBack = document.getElementById('koto-reading-back');
   readingBack?.addEventListener('click',()=>v2Api?.showView('learn'));
 
