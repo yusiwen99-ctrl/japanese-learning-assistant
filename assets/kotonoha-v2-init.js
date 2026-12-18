@@ -31,6 +31,8 @@ export async function initKotonohaV2(adapters = {}) {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
+  showView('home');
+  window.addEventListener('pageshow', e => { if (e.persisted) showView('home'); });
   navBtns.forEach(btn => {
     btn.addEventListener('click', () => showView(btn.dataset.kotoNav));
   });

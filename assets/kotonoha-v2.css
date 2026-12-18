@@ -2059,3 +2059,18 @@ body.koto-v2 #koto-hero-greeting{line-height:1.35!important;margin:0!important}
 body.koto-v2 .koto-greeting-vertical{flex:0 0 auto!important;gap:15px!important;padding-top:3px!important;letter-spacing:.26em!important}
 body.koto-v2 .koto-greeting-vertical i{line-height:1!important}
 body.koto-v2 .koto-greeting-vertical span{align-self:flex-end!important;margin:0 0 1px!important}
+
+/* ===== 练习页新版化 (Quinn 20:15): 听力/跟读/模拟考试去老版本.
+   卡融底细线 #FBF2E4/#E3D5BE, 蓝链接清零, 胶囊统一, 字深,
+   选项开放行. 防抖: 纯色无滤镜动画. */
+body.koto-v2 #koto-practice-content .card,body.koto-v2 #koto-practice-content .notice{background:#FBF2E4!important;border:1px solid #E3D5BE!important;box-shadow:none!important;border-radius:16px!important;color:#1C3D2E!important}
+body.koto-v2 #koto-practice-content .card .card,body.koto-v2 #koto-practice-content .card .notice{background:transparent!important;border:0!important;border-top:1px solid #E3D5BE!important;border-radius:0!important}
+body.koto-v2 #koto-practice-content a,body.koto-v2 #koto-practice-content .link,body.koto-v2 #koto-practice-content [class*="speed"],body.koto-v2 #koto-practice-content [class*="scene"] button{color:#274C3D!important}
+body.koto-v2 #koto-practice-content p,body.koto-v2 #koto-practice-content .sub{color:#2A4A3A!important;font-weight:600!important}
+body.koto-v2 #koto-practice-content b,body.koto-v2 #koto-practice-content h3,body.koto-v2 #koto-practice-content h4{color:#122E21!important;font-weight:700!important}
+body.koto-v2 #koto-practice-content button{border-radius:999px!important;font-weight:600!important;box-shadow:none!important}
+body.koto-v2 #koto-practice-content .btn{background:#274C3D!important;color:#FFF9F0!important;border:1px solid #274C3D!important}
+body.koto-v2 #koto-practice-content .secondary,body.koto-v2 #koto-practice-content .pill{background:#FFF9F0!important;color:#274C3D!important;border:1px solid #E3D5BE!important}
+body.koto-v2 #koto-practice-content .option,body.koto-v2 #koto-practice-content [class*="option"]{background:transparent!important;border:0!important;border-bottom:1px solid #E3D5BE!important;border-radius:0!important;color:#1C3D2E!important;text-align:left!important;box-shadow:none!important}
+body.koto-v2 #koto-practice-content .row{flex-wrap:wrap!important;gap:8px!important}
+body.koto-v2 #koto-practice-content .pill{white-space:nowrap!important;padding:6px 12px!important}
