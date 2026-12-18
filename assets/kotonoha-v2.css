@@ -408,3 +408,101 @@ body.koto-v2 #koto-v2-shell-host {
   .koto-shell { padding-left:16px; padding-right:16px; }
   .koto-particle-wall { gap:9px; }
 }
+
+
+/* ===== Third-round final visual specification ===== */
+:root {
+ --koto-paper:#F6F0E4; --koto-card:#FFFDF8; --koto-ink:#2F4A3E;
+ --koto-muted:#6B7A6E; --koto-line:#E4DCCB; --koto-clay:#B85C38;
+ --koto-peach:#E9B18C; --koto-sage:#C9D2B8; --koto-sage-deep:#7A8B74;
+ --koto-blue:#B9CBD1; --koto-selected:#33523F;
+ --bg-rice:#F6F0E4; --ink-green:#2F4A3E; --ink-sub:#6B7A6E;
+ --ink-muted:#6B7A6E; --hairline:#E4DCCB; --surface-warm:#FFFDF8;
+ --accent-terracotta:#B85C38; --accent-leaf:#7A8B74;
+ --font-serif:"Hiragino Mincho ProN","YuMincho","Noto Serif JP","Hiragino Mincho Pro",serif;
+ --font-jp:"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;
+}
+html,body,body.koto-v2 { background:var(--koto-paper)!important;color:var(--koto-ink)!important; }
+body.koto-v2 {font-family:var(--font-jp)!important;font-size:16px!important;padding-bottom:calc(92px + env(safe-area-inset-bottom))!important;}
+body.koto-v2 .app,body.koto-v2 .tabs,body.koto-v2 .hero {display:none!important;}
+body.koto-v2 #koto-v2-shell-host {display:block!important;background:var(--koto-paper)!important;}
+.koto-shell {max-width:520px;margin:0 auto;padding:12px 20px calc(92px + env(safe-area-inset-bottom))!important;background:var(--koto-paper)!important;min-height:100dvh;}
+.koto-brand {font-family:var(--font-serif)!important;font-size:22px!important;color:var(--koto-ink)!important;}
+.koto-topbar {min-height:40px!important;margin-bottom:22px!important;}
+.koto-timer-pill {height:34px!important;border-radius:999px!important;border:1px solid var(--koto-line)!important;background:var(--koto-card)!important;color:var(--koto-ink)!important;padding:0 12px!important;}
+.koto-row-title {font-size:17px!important;color:var(--koto-ink)!important;}
+.koto-row-sub {font-size:13px!important;color:var(--koto-muted)!important;}
+.koto-section-label {font-size:19px!important;color:var(--koto-ink)!important;font-weight:600!important;margin:24px 0 12px!important;}
+.koto-row-list {display:flex;flex-direction:column;gap:12px;}
+.koto-row {min-height:76px!important;padding:12px!important;border:1px solid var(--koto-line)!important;border-radius:16px!important;background:var(--koto-card)!important;gap:12px!important;}
+.koto-row-thumb,.koto-thumb-placeholder {width:56px!important;height:56px!important;flex-basis:56px!important;border-radius:12px!important;}
+.koto-tag {font-size:13px!important;padding:6px 10px!important;}
+.koto-tag--leaf {background:var(--koto-sage)!important;color:var(--koto-ink)!important;}
+.koto-tag--terracotta {background:var(--koto-peach)!important;color:var(--koto-ink)!important;}
+.koto-tag--ink {background:var(--koto-sage)!important;color:var(--koto-ink)!important;}
+.koto-view[hidden] {display:none!important;}
+.koto-view {min-width:0;}
+.koto-bottom-nav {bottom:0!important;width:100%!important;max-width:520px!important;left:50%!important;transform:translateX(-50%)!important;height:calc(64px + env(safe-area-inset-bottom))!important;padding:6px 14px calc(6px + env(safe-area-inset-bottom))!important;border-radius:18px 18px 0 0!important;background:rgba(255,253,248,.90)!important;border:1px solid var(--koto-line)!important;box-shadow:0 -4px 22px rgba(47,74,62,.08)!important;backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;z-index:1000!important;}
+.koto-nav-btn {font-size:12px!important;color:var(--koto-muted)!important;position:relative;}
+.koto-nav-btn.is-active {color:var(--koto-selected)!important;}
+.koto-nav-btn.is-active:after {content:"";width:5px;height:5px;border-radius:50%;background:var(--koto-clay);position:absolute;bottom:0;}
+.koto-tabs {display:flex;gap:8px;overflow-x:auto;margin:12px 0 18px;border:0;}
+.koto-tab {height:40px;min-width:64px;padding:0 16px!important;border:1px solid var(--koto-line)!important;border-radius:999px!important;background:var(--koto-card)!important;color:var(--koto-ink)!important;font-size:15px!important;}
+.koto-tab.is-active {background:var(--koto-selected)!important;color:#fff!important;}
+.koto-tab.is-active:after {display:none!important;}
+.koto-particle-wall {grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important;}
+.koto-particle-tile {height:112px!important;min-height:112px!important;border-radius:16px!important;padding:10px 5px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;}
+.koto-particle-char {font-family:var(--font-serif)!important;font-size:50px!important;line-height:1.15!important;margin:0 0 5px!important;color:var(--koto-ink)!important;}
+.koto-particle-hint {font-size:16px!important;line-height:1.2!important;color:var(--koto-ink)!important;}
+.koto-particle-tile[data-particle="は"] {background:#B85C38!important;color:white!important;}
+.koto-particle-tile[data-particle="が"] {background:#E9B18C!important;}
+.koto-particle-tile[data-particle="を"],.koto-particle-tile[data-particle="で"],.koto-particle-tile[data-particle="から"] {background:#C9D2B8!important;}
+.koto-particle-tile[data-particle="に"] {background:#E9B18C!important;color:white!important;}
+.koto-particle-tile[data-particle="へ"] {background:#DFA07A!important;}
+.koto-particle-tile[data-particle="と"] {background:#F0DCC4!important;}
+.koto-particle-tile[data-particle="まで"] {background:#B9CBD1!important;}
+.koto-particle-tile[data-particle="も"] {background:#DFA07A!important;color:white!important;}
+.koto-particle-tile[data-particle="の"] {background:#E9B18C!important;}
+.koto-particle-tile[data-particle="か"] {background:#7A8B74!important;color:white!important;}
+.koto-particle-tile[data-particle="は"] .koto-particle-char,.koto-particle-tile[data-particle="は"] .koto-particle-hint,
+.koto-particle-tile[data-particle="に"] .koto-particle-char,.koto-particle-tile[data-particle="に"] .koto-particle-hint,
+.koto-particle-tile[data-particle="も"] .koto-particle-char,.koto-particle-tile[data-particle="も"] .koto-particle-hint,
+.koto-particle-tile[data-particle="か"] .koto-particle-char,.koto-particle-tile[data-particle="か"] .koto-particle-hint {color:#fff!important;}
+.koto-particle-tile.is-selected {background:var(--koto-selected)!important;color:#fff!important;outline:3px solid var(--koto-selected)!important;}
+.koto-particle-tile.is-selected * {color:#fff!important;}
+#koto-hero-box {height:200px!important;aspect-ratio:auto!important;border-radius:20px!important;background:#E9B18C!important;}
+#koto-hero-greeting {font-family:var(--font-serif)!important;font-size:28px!important;color:#fff!important;}
+#koto-continue-entry {background:var(--koto-card)!important;border:1px solid var(--koto-line)!important;border-radius:18px!important;min-height:112px;margin-bottom:24px!important;}
+#koto-course-mount #courses {display:block!important;padding:0!important;}
+#koto-course-mount #courses > .section,
+#koto-course-mount #courses > .course-stage-overview,
+#koto-course-mount #courses > p.sub,
+#koto-course-mount #courses .course-level-upcoming {display:none!important;}
+#koto-course-mount #courses .course-level-card {border:0!important;background:transparent!important;box-shadow:none!important;margin:0 0 12px!important;}
+#koto-course-mount #courses .course-level-trigger {height:40px!important;border-radius:999px!important;background:var(--koto-card)!important;color:var(--koto-ink)!important;border:1px solid var(--koto-line)!important;padding:0 16px!important;}
+#koto-course-mount #courses .course-level-content {padding:0!important;}
+#koto-course-mount #courses .lesson {border:0!important;border-bottom:1px solid var(--koto-line)!important;border-radius:0!important;background:transparent!important;padding:14px 4px!important;margin:0!important;}
+#koto-course-mount #courses .lesson h3 {font-size:17px!important;color:var(--koto-ink)!important;}
+#koto-course-mount #courses .lesson p {font-size:13px!important;color:var(--koto-muted)!important;}
+#koto-course-detail-mount #modal {position:static!important;display:block!important;background:transparent!important;inset:auto!important;padding:0!important;}
+#koto-course-detail-mount #modal.hide {display:none!important;}
+#koto-course-detail-mount .modal-sheet {width:100%!important;max-width:none!important;max-height:none!important;overflow:visible!important;border:0!important;border-radius:18px!important;background:var(--koto-card)!important;padding:16px!important;box-shadow:none!important;}
+#koto-course-detail-mount #modalContent {font-size:16px!important;line-height:1.7!important;}
+#koto-course-detail-mount #modalContent p {font-size:16px!important;line-height:1.7!important;}
+#koto-course-detail-mount #modalContent h2,#koto-course-detail-mount #modalContent h3 {font-family:var(--font-serif)!important;color:var(--koto-ink)!important;}
+#koto-practice-content > .page {display:none;}
+#koto-practice-content > .page.is-v2-active {display:block!important;padding:0!important;}
+#koto-practice-content > .page > h2,#koto-practice-content > .page > p.sub:first-of-type {display:none!important;}
+#koto-reading-mount #readingDetail {display:block!important;padding:0!important;}
+#koto-reading-mount .reading-back {display:none!important;}
+#koto-reading-mount .reading-scene-banner {height:180px!important;border-radius:20px!important;overflow:hidden;}
+#koto-reading-mount .reading-sentence-card {border-radius:16px!important;background:var(--koto-card)!important;border:1px solid var(--koto-line)!important;}
+#koto-reading-mount .reading-jp {font-size:19px!important;line-height:1.7!important;}
+#koto-reading-mount .reading-zh {font-size:15px!important;}
+#koto-reading-mount .reading-article-title {font-family:var(--font-serif)!important;font-size:36px!important;color:var(--koto-ink)!important;}
+.koto-course-tabs {display:flex;gap:8px;overflow:auto;margin:14px 0;}
+.koto-course-tabs button {height:40px;padding:0 14px;border:1px solid var(--koto-line);border-radius:999px;background:var(--koto-card);color:var(--koto-ink);white-space:nowrap;font-size:15px;}
+.koto-course-tabs button[aria-selected="true"] {background:var(--koto-selected);color:#fff;}
+.koto-course-tab-panel[hidden] {display:none!important;}
+.koto-reading-title {font:36px var(--font-serif);color:var(--koto-ink);}
+@media(max-width:480px){.koto-shell{padding-left:20px!important;padding-right:20px!important;}}
