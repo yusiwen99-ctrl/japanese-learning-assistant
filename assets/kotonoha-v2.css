@@ -1983,3 +1983,6 @@ body.koto-v2 #koto-particle-detail-mount .koto-pd-block b ruby rt{font-size:8.5p
 body.koto-v2 #koto-particle-detail-mount .koto-pd-block small{font-size:10px!important;line-height:1.35!important;text-align:center!important;white-space:nowrap!important;overflow:visible!important;max-width:none!important}
 body.koto-v2 #koto-reading-mount .reading-lego-chip{white-space:nowrap!important;letter-spacing:0!important;word-break:normal!important}
 body.koto-v2 #koto-reading-mount .reading-lego-label{white-space:nowrap!important;word-break:normal!important}
+/* reading title deepen */
+body.koto-v2 #koto-reading-mount .reading-article-title,body.koto-v2 #koto-reading-mount .reading-title-rest,body.koto-v2 #koto-reading-mount .reading-title-line2{color:#122E21!important;font-weight:700!important}
+body.koto-v2 #koto-reading-mount .reading-title-num{color:#7E9A7C!important}
