@@ -246,13 +246,17 @@ export function renderLegoSentence(item, { onPlay, onShadow, index } = {}) {
   shadowBtn.style.border = 'none';
   shadowBtn.style.cursor = 'pointer';
   shadowBtn.textContent = '跟读';
-  shadowBtn.onclick = () => onShadow && onShadow(item.jp);
+  const shadowStatus = document.createElement('p');
+  shadowStatus.className = 'koto-lego-shadow-status';
+  shadowStatus.setAttribute('role', 'status');
+  shadowStatus.setAttribute('aria-live', 'polite');
+  shadowBtn.onclick = () => onShadow && onShadow(item.jp, shadowBtn, shadowStatus);
 
   actions.append(playBtn, shadowBtn);
   const foot = document.createElement('div');
   foot.className = 'koto-lego-foot';
   foot.append(cn, actions);
-  wrap.append(blocksRow, jp, foot);
+  wrap.append(blocksRow, jp, foot, shadowStatus);
   return wrap;
 }
 
@@ -372,6 +376,8 @@ export function mountParticleWall(container, detailContainer, allLegoData, handl
     const matched = particleExamples(allLegoData, item.p);
     let idx = 0;
     const draw = () => {
+      // 切句/切助词先释放麦克风, 不让识别对着旧句继续听
+      try { window.__kotoStopShadowMic?.(); } catch (_) {}
       const m = matched[idx];
       const blocks = pdSplitBlocks((m?.blocks || []).filter(b => b.text !== '。'));
       const pdChars = blocks.reduce((n,b)=>n+[...b.text].length,0);
@@ -407,6 +413,7 @@ export function mountParticleWall(container, detailContainer, allLegoData, handl
                 <button type="button" data-act="next" ${idx>=matched.length-1?'disabled':''}>下一句 ›</button>
                 <button type="button" data-act="shadow">跟读</button>
               </div>
+              <p class="koto-pd-shadow-status" role="status" aria-live="polite"></p>
             </div>
           </div>
         </div>`;
@@ -415,7 +422,7 @@ export function mountParticleWall(container, detailContainer, allLegoData, handl
         btn.onclick = () => {
           const act = btn.dataset.act;
           if (act === 'play' && m) handlers?.onPlay && handlers.onPlay(m.jp);
-          if (act === 'shadow' && m) handlers?.onShadow && handlers.onShadow(m.jp);
+          if (act === 'shadow' && m) handlers?.onShadow && handlers.onShadow(m.jp, btn, detailContainer.querySelector('.koto-pd-shadow-status'));
           if (act === 'prev' && idx > 0) { idx--; draw(); }
           if (act === 'next' && idx < matched.length - 1) { idx++; draw(); }
         };
