@@ -47,6 +47,9 @@ export function renderLegoSentence(item, { onPlay, onShadow } = {}) {
     blocksRow.appendChild(block);
   });
 
+  const jp = document.createElement('p');
+  jp.className = 'koto-lego-jp';
+  jp.textContent = item.jp || '';
   const cn = document.createElement('p');
   cn.className = 'koto-lego-cn';
   cn.textContent = item.cn || '';
@@ -56,10 +59,10 @@ export function renderLegoSentence(item, { onPlay, onShadow } = {}) {
 
   const playBtn = document.createElement('button');
   playBtn.type = 'button';
-  playBtn.className = 'koto-tag koto-tag--leaf';
+  playBtn.className = 'koto-icon-btn koto-lego-play';
   playBtn.style.border = 'none';
   playBtn.style.cursor = 'pointer';
-  playBtn.textContent = '播放';
+  playBtn.textContent = '▶';
   playBtn.onclick = () => onPlay && onPlay(item.jp);
 
   const shadowBtn = document.createElement('button');
@@ -71,7 +74,7 @@ export function renderLegoSentence(item, { onPlay, onShadow } = {}) {
   shadowBtn.onclick = () => onShadow && onShadow(item.jp);
 
   actions.append(playBtn, shadowBtn);
-  wrap.append(blocksRow, cn, actions);
+  wrap.append(blocksRow, jp, cn, actions);
   return wrap;
 }
 
