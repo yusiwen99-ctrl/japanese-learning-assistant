@@ -1482,3 +1482,13 @@ body.koto-v2:has([data-koto-view="tool-guide"]:not([hidden])) #audioSpeedControl
 .koto-tools-list .koto-row-title{font-size:16.5px!important;gap:6px;flex-wrap:nowrap;white-space:nowrap}
 .koto-tools-list .koto-tag{font-size:10px!important;padding:3px 8px!important}
 @media(max-width:380px){.koto-tool-fig{flex-basis:132px}.koto-tools-list .koto-cover{width:132px!important;height:92px!important;flex-basis:132px!important}.koto-tools-list .koto-row-title{flex-wrap:wrap;white-space:normal}}
+
+/* home continue: no rectangle block, sits on rice-paper texture like hero */
+#koto-continue-entry{background:transparent!important;background-image:none!important;border:0!important;border-bottom:1px solid var(--koto-line-soft)!important;border-radius:0!important;box-shadow:none!important;padding:16px 2px 14px!important}
+#koto-continue-entry .koto-eyebrow{color:#6B7A6E!important;font-weight:400}
+#koto-continue-entry .koto-continue-title{font-family:var(--font-serif);font-weight:400!important;font-synthesis:none;color:#24402F!important;letter-spacing:.01em}
+#koto-continue-entry .koto-continue-meta{color:#6B7A6E!important;font-weight:400;line-height:1.65}
+#koto-continue-entry .koto-progress-track{background:rgba(122,139,116,.28)}
+#koto-continue-entry .koto-progress-track i{background:#7A8B74}
+#koto-continue-entry .koto-continue-foot{color:#6B7A6E!important;font-weight:400}
+#koto-continue-entry .koto-continue-btn{background:#33523F;color:#FFFDF8;font-weight:400}
