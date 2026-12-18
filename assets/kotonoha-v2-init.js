@@ -27,7 +27,19 @@ export async function initKotonohaV2(adapters = {}) {
     onStopAudio();
     document.body.classList.remove('koto-course-embedded');
     views.forEach(v => { v.hidden = v.dataset.kotoView !== viewName; });
-    navBtns.forEach(b => b.classList.toggle('is-active', b.dataset.kotoNav === (['course','reading','legacy'].includes(viewName) ? (b.dataset.kotoNav==='learn'&&viewName!=='legacy'?'learn':b.dataset.kotoNav) : viewName)));
+    // 子页归属其父栏: 课程/短文/图书馆->学習, 工具->ホーム;
+    // legacy 从各栏进入, 保持进入前唯一选中栏. 保证永远只有一个墨绿胶囊.
+    const navForView = {home:'home',learn:'learn',course:'learn',reading:'learn',library:'learn',practice:'practice',me:'me','tool-guide':'home'};
+    let activeNav = navForView[viewName];
+    if (!activeNav) {
+      const current = [...navBtns].filter(b => b.classList.contains('is-active'));
+      activeNav = current.length === 1 ? current[0].dataset.kotoNav : 'home';
+    }
+    navBtns.forEach(b => {
+      const on = b.dataset.kotoNav === activeNav;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', String(on));
+    });
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 

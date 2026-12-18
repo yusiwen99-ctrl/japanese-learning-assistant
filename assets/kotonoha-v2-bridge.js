@@ -1,4 +1,4 @@
-import { initKotonohaV2 } from './kotonoha-v2-init.js?v=20261218-lego-merge-1';
+import { initKotonohaV2 } from './kotonoha-v2-init.js?v=20261219-bottomnav-active-1';
 import { annotateFurigana } from './kotonoha-v2-renderers.js?v=20261218-lego-merge-1';
 
 const waitFor = (test, timeout = 25000) => new Promise(resolve => {
@@ -40,7 +40,7 @@ const trioNormalizeText = value => String(value ?? '').normalize('NFKC').replace
 const loadTrioManifest = () => {
   if (trioManifest) return Promise.resolve(trioManifest);
   if (!trioManifestPromise) {
-    trioManifestPromise = fetch('./audio-manifest.json?v=20261219-yaoya-duovoice-3', { cache: 'no-cache' })
+    trioManifestPromise = fetch('./audio-manifest.json?v=20261219-bottomnav-active-1', { cache: 'no-cache' })
       .then(r => r.ok ? r.json() : null)
       .then(manifest => {
         trioManifest = manifest;
@@ -881,7 +881,7 @@ async function boot() {
       const wanted = (Array.isArray(ids) ? ids : []).map(String).filter(id => id && !prefetched.has(id));
       if (!wanted.length) return Promise.resolve(0);
       wanted.forEach(id => prefetched.add(id));
-      if (!manifestPromise) manifestPromise = fetch('./audio-manifest.json?v=20261219-yaoya-duovoice-3', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
+      if (!manifestPromise) manifestPromise = fetch('./audio-manifest.json?v=20261219-bottomnav-active-1', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
       return manifestPromise.then(manifest => {
         const entries = manifest?.entries || {};
         const urls = wanted.map(id => entries[id]?.src).filter(Boolean)
