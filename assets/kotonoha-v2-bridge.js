@@ -40,6 +40,7 @@ const showLegacy = async page => {
 let v2Api = null;
 
 const returnToV2 = () => {
+  if (!v2Api) return;
   try { window.KotonohaAudio?.stop(); } catch (_) {}
   document.body.classList.remove('koto-legacy-active');
   const returnButton = document.getElementById('koto-v2-return');
@@ -173,7 +174,13 @@ async function boot() {
     window.KOTONOHA_V2 = v2Api;
   } else {
     console.error('KOTONOHA v2 初始化失败：', apiResult.reason);
-    notify('新版数据未能完整加载：' + (apiResult.reason?.message || '未知错误') + '。旧版学习页面仍保留，可点击「返回旧版」继续使用。');
+    const oldNotice = document.getElementById('storageNotice');
+    if (oldNotice) {
+      oldNotice.textContent = '新版数据未能完整加载：' + (apiResult.reason?.message || '未知错误') + '。当前已切回旧版页面，原有学习记录保持不变。';
+      oldNotice.classList.remove('hide');
+    }
+    const fallbackReturn = document.getElementById('koto-v2-return');
+    if (fallbackReturn) { fallbackReturn.hidden = true; fallbackReturn.disabled = true; }
     document.body.classList.add('koto-v2', 'koto-legacy-active');
   }
 
@@ -244,6 +251,8 @@ async function boot() {
 boot().catch(error => {
   console.error('KOTONOHA v2 shell boot failed:', error);
   document.body.classList.add('koto-v2', 'koto-legacy-active');
+  const fallbackReturn = document.getElementById('koto-v2-return');
+  if (fallbackReturn) { fallbackReturn.hidden = true; fallbackReturn.disabled = true; }
   const notice = document.getElementById('storageNotice');
   if (notice) {
     notice.textContent = '新版外壳启动失败：' + (error?.message || '未知错误') + '。已保留旧版页面与原学习数据。';
