@@ -4,8 +4,8 @@
  *       四栏导航切换 + 振假名开关 + 防懵锦囊 25 课 + 助词墙
  *       原有 timer.js / storage.js / backup.js 通过 adapters 回调接入
  * ========================================================= */
-import { KOTONOHA_CONFIG, loadKotonohaDatasets, resolveHeroWeather } from './kotonoha-v2-config.js?v=20261218-guide-accordion-1';
-import { mountGuideN5, mountParticleWall, mountLessonLego } from './kotonoha-v2-renderers.js?v=20261218-guide-accordion-1';
+import { KOTONOHA_CONFIG, loadKotonohaDatasets, resolveHeroWeather } from './kotonoha-v2-config.js?v=20261218-furigana-1';
+import { mountGuideN5, mountParticleWall, mountLessonLego } from './kotonoha-v2-renderers.js?v=20261218-furigana-1';
 
 export async function initKotonohaV2(adapters = {}) {
   const {
@@ -39,9 +39,19 @@ export async function initKotonohaV2(adapters = {}) {
 
   // 2. 顶栏按钮：搜索 / 振假名开关 / 计时小胶囊
   document.getElementById('koto-btn-search')?.addEventListener('click', onOpenSearch);
-  document.getElementById('koto-btn-furigana')?.addEventListener('click', () => {
+  const furiganaBtn = document.getElementById('koto-btn-furigana');
+  const syncFuriganaBtn = () => {
+    if (!furiganaBtn) return;
+    const on = !document.body.classList.contains('koto-hide-furigana');
+    furiganaBtn.textContent = on ? 'あ 振假名 · 开' : 'あ 振假名 · 关';
+    furiganaBtn.setAttribute('aria-pressed', String(on));
+    furiganaBtn.classList.toggle('is-off', !on);
+  };
+  furiganaBtn?.addEventListener('click', () => {
     document.body.classList.toggle('koto-hide-furigana');
+    syncFuriganaBtn();
   });
+  syncFuriganaBtn();
   document.getElementById('koto-timer-pill')?.addEventListener('click', onToggleTimer);
 
   // 3. 首页时段与天气层：问候语先按时段显示，天气异步补，

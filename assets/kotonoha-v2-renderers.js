@@ -76,6 +76,111 @@ export function escapeHtml(str) {
     .replaceAll("'", '&#39;');
 }
 
+
+// ---------- 振假名：用现有假名数据生成 ruby，不编造读音 ----------
+// 数据来源：短文 sentences 的 jp/kana 全文对齐；乐高/锦囊例句无整句读音，
+// 用词汇表 window.KOTONOHA_WORDS 与跟读词块 tokens 的 text/ruby 做词典最长匹配，
+// 词典里没有的汉字不加标注。
+const KANJI_RE = /[一-鿿々ヶ]/;
+const toHira = s => String(s || '').replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
+
+// jp 与 kana 全文对齐 -> [{text, reading?}]；对不齐返回 null
+export function alignFurigana(jp, kana) {
+  const src = String(jp || ''), read = toHira(kana);
+  if (!src || !read || !KANJI_RE.test(src)) return null;
+  const runs = src.match(/[一-鿿々ヶ]+|[^一-鿿々ヶ]+/g) || [];
+  const segs = []; let pos = 0;
+  for (let i = 0; i < runs.length; i++) {
+    const run = runs[i];
+    if (KANJI_RE.test(run[0])) {
+      const next = runs[i + 1];
+      if (!next) { segs.push({ text: run, reading: read.slice(pos) }); pos = read.length; }
+      else {
+        const anchor = toHira(next).replace(/は/g, 'わ').replace(/へ/g, 'え');
+        const idx = read.indexOf(anchor, pos);
+        const idxRaw = read.indexOf(toHira(next), pos);
+        const at = idxRaw >= 0 && (idx < 0 || idxRaw <= idx) ? idxRaw : idx;
+        if (at < pos) return null;
+        segs.push({ text: run, reading: read.slice(pos, at) }); pos = at;
+      }
+    } else {
+      const anchor = toHira(run);
+      if (read.startsWith(anchor, pos)) pos += anchor.length;
+      else if (read.startsWith(anchor.replace(/は/g, 'わ').replace(/へ/g, 'え'), pos)) pos += anchor.length;
+      else if (/^[、。！？・\s]+$/.test(run)) { /* 标点读音可缺 */ }
+      else return null;
+      segs.push({ text: run });
+    }
+  }
+  if (pos < read.length && read.slice(pos).replace(/[、。！？・\s]/g, '')) return null;
+  return segs.some(s => s.reading) ? segs : null;
+}
+
+let furiDict = null;
+function furiganaDict() {
+  if (furiDict) return furiDict;
+  const map = new Map();
+  const add = (jp, kana) => {
+    if (!jp || !kana || !KANJI_RE.test(jp) || map.has(jp)) return;
+    const segs = alignFurigana(jp, kana);
+    if (segs) map.set(jp, segs);
+  };
+  (window.KOTONOHA_WORDS || []).forEach(w => add(w.jp, w.kana));
+  (window.KOTONOHA_SHADOW_LINES || []).forEach(line => (line.tokens || []).forEach(t => add(t.text, t.ruby)));
+  const sources = window.KOTONOHA_READING_SOURCES || {};
+  Object.values(sources).forEach(src => (src.articles || []).forEach(a =>
+    (a.vocabulary || []).forEach(w => add(w.jp || w.word, w.kana))));
+  const entries = [...map.entries()].sort((a, b) => b[0].length - a[0].length);
+  if (entries.length) furiDict = entries;
+  return furiDict || entries;
+}
+
+function dictSegments(text) {
+  const dict = furiganaDict(); const segs = []; let buf = '', i = 0;
+  const flush = () => { if (buf) { segs.push({ text: buf }); buf = ''; } };
+  while (i < text.length) {
+    let hit = null;
+    if (KANJI_RE.test(text[i])) {
+      for (const [word, wordSegs] of dict) {
+        if (word.length <= text.length - i && text.startsWith(word, i)) { hit = [word, wordSegs]; break; }
+      }
+    }
+    if (hit) { flush(); segs.push(...hit[1]); i += hit[0].length; }
+    else { buf += text[i]; i++; }
+  }
+  flush();
+  return segs;
+}
+
+// 把 el 内容替换为带 ruby 的标注；kana 给定时全文对齐，否则词典匹配。
+// charSpans=true 时每个原文字符包 .reading-char（短文卡拉OK高亮用）。
+export function annotateFurigana(el, jp, kana, { charSpans = false } = {}) {
+  const text = String(jp ?? el?.textContent ?? '');
+  if (!el || !text) return false;
+  const segs = (kana && alignFurigana(text, kana)) || dictSegments(text);
+  if (!segs.some(s => s.reading)) { el.textContent = text; return false; }
+  el.replaceChildren();
+  let charIndex = 0;
+  const appendText = (parent, str) => {
+    if (!charSpans) { parent.append(document.createTextNode(str)); return; }
+    for (const ch of str) {
+      const span = document.createElement('span');
+      span.className = 'reading-char'; span.dataset.charIndex = String(charIndex++);
+      span.textContent = ch; parent.append(span);
+    }
+  };
+  segs.forEach(seg => {
+    if (seg.reading) {
+      const ruby = document.createElement('ruby');
+      appendText(ruby, seg.text);
+      const rt = document.createElement('rt'); rt.textContent = seg.reading;
+      ruby.append(rt); el.append(ruby);
+    } else appendText(el, seg.text);
+  });
+  el.dataset.furigana = '1';
+  return true;
+}
+
 // 渲染单条乐高例句（课程内页 / 短文内页 / 助词页 / 工作台共用）
 export function renderLegoSentence(item, { onPlay, onShadow } = {}) {
   const wrap = document.createElement('div');
@@ -92,7 +197,7 @@ export function renderLegoSentence(item, { onPlay, onShadow } = {}) {
 
     const chip = document.createElement('span');
     chip.className = 'koto-block-chip';
-    chip.textContent = b.text || '';
+    annotateFurigana(chip, b.text || '');
 
     const label = document.createElement('span');
     label.className = 'koto-block-label';
@@ -104,7 +209,7 @@ export function renderLegoSentence(item, { onPlay, onShadow } = {}) {
 
   const jp = document.createElement('p');
   jp.className = 'koto-lego-jp';
-  jp.textContent = item.jp || '';
+  annotateFurigana(jp, item.jp || '', item.kana);
   const cn = document.createElement('p');
   cn.className = 'koto-lego-cn';
   cn.textContent = item.cn || '';
@@ -190,6 +295,7 @@ export function mountGuideN5(container, guideList, { onPlay } = {}) {
       items.forEach(it => { it.classList.remove('is-open'); it.querySelector('.koto-guide-body').hidden = true; it.querySelector('.koto-guide-head').setAttribute('aria-expanded', 'false'); });
       if (!wasOpen) { item.classList.add('is-open'); item.querySelector('.koto-guide-body').hidden = false; item.querySelector('.koto-guide-head').setAttribute('aria-expanded', 'true'); }
     });
+    item.querySelectorAll('.koto-guide-exjp').forEach(el => annotateFurigana(el, el.textContent));
     item.querySelectorAll('[data-say]').forEach(btn => btn.addEventListener('click', () => onPlay && onPlay(btn.dataset.say)));
     list.appendChild(item);
     return item;
@@ -291,6 +397,7 @@ export function mountParticleWall(container, detailContainer, allLegoData, handl
             </div>
           </div>
         </div>`;
+      detailContainer.querySelectorAll('.koto-pd-block b').forEach(el => annotateFurigana(el, el.textContent));
       detailContainer.querySelectorAll('[data-act]').forEach(btn => {
         btn.onclick = () => {
           const act = btn.dataset.act;

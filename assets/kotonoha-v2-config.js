@@ -30,10 +30,13 @@ export const KOTONOHA_CONFIG = {
 
 // 加载两份现成 JSON（原样返回，不做数据改写或编造）
 export async function loadKotonohaDatasets() {
-  const [legoRes, guideRes] = await Promise.all([
+  const [legoRes, guideRes, vocabWords] = await Promise.all([
     fetch(KOTONOHA_CONFIG.dataUrls.legoExamples),
-    fetch(KOTONOHA_CONFIG.dataUrls.guideN5)
+    fetch(KOTONOHA_CONFIG.dataUrls.guideN5),
+    // 振假名词典来源；失败不阻塞启动（无词典时例句不加标注）
+    fetch('./vocabulary.json').then(r => r.ok ? r.json() : []).catch(() => [])
   ]);
+  if (!window.KOTONOHA_WORDS && Array.isArray(vocabWords)) window.KOTONOHA_WORDS = vocabWords;
 
   if (!legoRes.ok) throw new Error('例句乐高标注.json 加载失败');
   if (!guideRes.ok) throw new Error('防懵锦囊-N5-25课.json 加载失败');

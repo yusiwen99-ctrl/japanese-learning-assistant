@@ -1,4 +1,5 @@
-import { initKotonohaV2 } from './kotonoha-v2-init.js?v=20261218-guide-accordion-1';
+import { initKotonohaV2 } from './kotonoha-v2-init.js?v=20261218-furigana-1';
+import { annotateFurigana } from './kotonoha-v2-renderers.js?v=20261218-furigana-1';
 
 const waitFor = (test, timeout = 25000) => new Promise(resolve => {
   const started = Date.now();
@@ -439,9 +440,24 @@ const enhanceReading = (articleId) => {
   const title=host.querySelector('.reading-article-title')||host.querySelector('h2.section'); if(title)title.classList.add('reading-article-title');
   if(title&&articleId)title.textContent=articleId==='free-tokyo-02'?'02 JR東京駅・車内アナウンス':'01 JR大阪駅・車内アナウンス';
   host.querySelectorAll('*').forEach(n=>{if(n.children.length===0&&n.textContent)n.textContent=n.textContent.replace(/自由・文化美食\s*·\s*\d+/g,'短文 · 車内アナウンス');});
+  // 振假名：按短文数据 jp/kana 全文对齐标注（原生渲染与 fallback 共用）
+  const furiArticleId = articleId || (host.querySelector('.reading-article-title')?.textContent?.includes('東京') ? 'free-tokyo-02' : 'free-osaka-01');
+  const furiSentences = window.KOTONOHA_READING_SOURCES?.free_culture?.articles?.find(a => a.id === furiArticleId)?.sentences || [];
+  host.querySelectorAll('.reading-sentence-card').forEach((card, i) => {
+    const sentence = furiSentences[i]; if (!sentence) return;
+    const jpLine = card.querySelector('.reading-japanese .reading-char-line') || card.querySelector('.reading-jp');
+    if (jpLine && !jpLine.dataset.furigana) annotateFurigana(jpLine, sentence.jp, sentence.kana, { charSpans: jpLine.classList.contains('reading-char-line') });
+  });
+  if(!host.dataset.furiganaObserver){
+    host.dataset.furiganaObserver='1';
+    let pending=false;
+    new MutationObserver(()=>{ if(pending)return; pending=true;
+      requestAnimationFrame(()=>{ pending=false; enhanceReading(furiArticleId); }); })
+      .observe(host,{childList:true,subtree:true});
+  }
   if(!host.querySelector('.koto-reading-fullplay')){
     const btn=document.createElement('button');btn.type='button';btn.className='koto-reading-fullplay';btn.textContent='▶ 全文连播';
-    btn.addEventListener('click',()=>{const texts=[...host.querySelectorAll('.reading-char-line')].map(n=>n.textContent.trim()).filter(Boolean);
+    btn.addEventListener('click',()=>{const texts=[...host.querySelectorAll('.reading-char-line')].map(n=>{const c=n.cloneNode(true);c.querySelectorAll('rt').forEach(r=>r.remove());return c.textContent.trim();}).filter(Boolean);
       if(window.KotonohaAudio?.playSequence)window.KotonohaAudio.playSequence(texts);else if(texts[0])window.KotonohaAudio?.playText(texts[0]);});
     const controls=host.querySelector('.reading-speed-control')||host.querySelector('.reading-display-controls');
     if(controls)controls.after(btn);else host.append(btn);
@@ -778,7 +794,7 @@ async function boot() {
     host.append(eyebrow,title,intro,banner,full,list);
     sentences.forEach((sentence,index)=>{
       const card=document.createElement('article');card.className='reading-sentence-card';
-      const jp=document.createElement('p');jp.className='reading-jp';jp.textContent=sentence.jp||'';
+      const jp=document.createElement('p');jp.className='reading-jp';annotateFurigana(jp,sentence.jp||'',sentence.kana);
       const kana=document.createElement('p');kana.className='reading-zh';kana.textContent=sentence.kana||'';
       const zh=document.createElement('p');zh.className='reading-zh';zh.textContent=sentence.zh||'';
       const play=document.createElement('button');play.type='button';play.className='reading-play-button';play.textContent='▶ 朗读';

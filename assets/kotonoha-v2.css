@@ -1492,3 +1492,13 @@ body.koto-v2:has([data-koto-view="tool-guide"]:not([hidden])) #audioSpeedControl
 #koto-continue-entry .koto-progress-track i{background:#7A8B74}
 #koto-continue-entry .koto-continue-foot{color:#6B7A6E!important;font-weight:400}
 #koto-continue-entry .koto-continue-btn{background:#33523F;color:#FFFDF8;font-weight:400}
+
+/* 振假名 ruby + 开关状态 */
+ruby rt{font-size:.52em;line-height:1.1;color:var(--accent-terracotta,#B85C38);font-weight:400}
+body.koto-hide-furigana rt{visibility:hidden}
+.koto-home-tools button#koto-btn-furigana.is-off{opacity:.55;background:transparent}
+.koto-lego-jp ruby rt,.koto-block-chip ruby rt{font-size:.5em}
+.reading-char-line ruby rt{font-size:.5em}
+.koto-pd-block b:has(ruby),.koto-block-chip:has(ruby){line-height:1.5}
+.koto-pd-block b ruby rt{color:rgba(255,255,255,.95)}
+.koto-pd-block--object b ruby rt,.koto-pd-block--other b ruby rt,.koto-pd-block--modifier b ruby rt,.koto-pd-block--place b ruby rt,.koto-pd-block--time b ruby rt,.koto-pd-block--adverb b ruby rt{color:#9A4A28}
