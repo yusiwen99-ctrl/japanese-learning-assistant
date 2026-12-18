@@ -1920,3 +1920,51 @@ body.koto-v2 #koto-course-detail-mount .koto-lego-actions{display:flex!important
 body.koto-v2 #koto-course-detail-mount .koto-lego-actions button{height:32px!important;min-height:32px!important;width:auto!important;min-width:0!important;padding:0 13px!important;border-radius:999px!important;font-size:12.5px!important;white-space:nowrap!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
 body.koto-v2 #koto-course-detail-mount .koto-lego-actions .koto-lego-play{background:#DCE5D2!important;color:#2C4A38!important;border:0!important}
 body.koto-v2 #koto-course-detail-mount .koto-lego-actions .koto-tag{background:#FFF9F0!important;color:#2C4A38!important;border:1px solid #E3D5BE!important}
+
+/* ===== 全站颜色加深 (Quinn 19:20): 字体按效果图加深, 乐高颜色对应加深,
+   看加深后是否还迷雾. 防抖: 纯色, 无动画/滤镜/backdrop/纹理. */
+:root{--koto-ink:#1C3D2E!important;--koto-ink-deep:#17382A!important;--ink-green:#1C3D2E!important;--ink-sub:#3E5546!important;--ink-muted:#3E5546!important;--koto-muted:#3E5546!important;--koto-selected:#274C3D!important;--accent-terracotta:#C96F4A!important;--accent-leaf:#7E9A78!important}
+body.koto-v2{color:#1C3D2E!important;font-weight:600}
+body.koto-v2 h1,body.koto-v2 h2,body.koto-v2 h3,body.koto-v2 .koto-brand,body.koto-v2 .koto-continue-title,body.koto-v2 .koto-section-head h2{color:#17382A!important;font-weight:700!important}
+body.koto-v2 .sub,body.koto-v2 small,body.koto-v2 .koto-section-label,body.koto-v2 .koto-eyebrow,body.koto-v2 .koto-chevron{color:#3E5546!important}
+/* 选中胶囊统一墨绿 */
+body.koto-v2 .is-on,body.koto-v2 .is-active,body.koto-v2 [aria-selected="true"],body.koto-v2 .reading-toggle.is-on,body.koto-v2 .reading-fullplay,body.koto-v2 .koto-continue-btn{background-color:#274C3D!important;color:#FFF9F0!important}
+/* 乐高统一配色: 短文 reading / 课程 koto-block / 助词 koto-pd / 指示词 dem */
+body.koto-v2 #koto-reading-mount .reading-lego--topic .reading-lego-chip,body.koto-v2 #koto-reading-mount .reading-lego--subject .reading-lego-chip,
+body.koto-v2 #koto-course-detail-mount .koto-block--topic .koto-block-chip,body.koto-v2 #koto-course-detail-mount .koto-block--subject .koto-block-chip,
+body.koto-v2 #koto-particle-detail-mount .koto-pd-block--topic b,body.koto-v2 #koto-particle-detail-mount .koto-pd-block--subject b,
+body.koto-v2 #dw-workbench .koto-dem-block.blk-ha b{background-color:#9DB89A!important;color:#17382A!important}
+body.koto-v2 #koto-reading-mount .reading-lego--place .reading-lego-chip,body.koto-v2 #koto-reading-mount .reading-lego--object .reading-lego-chip,
+body.koto-v2 #koto-course-detail-mount .koto-block--place .koto-block-chip,body.koto-v2 #koto-course-detail-mount .koto-block--object .koto-block-chip,
+body.koto-v2 #koto-particle-detail-mount .koto-pd-block--place b,body.koto-v2 #koto-particle-detail-mount .koto-pd-block--object b,body.koto-v2 #koto-particle-detail-mount .koto-pd-block--modifier b,body.koto-v2 #koto-particle-detail-mount .koto-pd-block--other b,
+body.koto-v2 #koto-course-detail-mount .koto-block--modifier .koto-block-chip,body.koto-v2 #koto-course-detail-mount .koto-block--other .koto-block-chip,
+body.koto-v2 #dw-workbench .koto-dem-block.blk-noun b{background-color:#E39A6B!important;color:#17382A!important}
+body.koto-v2 #koto-reading-mount .reading-lego--particle .reading-lego-chip,
+body.koto-v2 #koto-course-detail-mount .koto-block--particle .koto-block-chip,
+body.koto-v2 #koto-particle-detail-mount .koto-pd-block--particle b,
+body.koto-v2 #dw-workbench .koto-dem-block.blk-dem b{background-color:#C96F4A!important;color:#FFF9F0!important}
+body.koto-v2 #koto-reading-mount .reading-lego--predicate .reading-lego-chip,
+body.koto-v2 #koto-course-detail-mount .koto-block--predicate .koto-block-chip,
+body.koto-v2 #koto-particle-detail-mount .koto-pd-block--predicate b,
+body.koto-v2 #dw-workbench .koto-dem-block.blk-desu b{background-color:#274C3D!important;color:#FFF9F0!important}
+body.koto-v2 #koto-reading-mount .reading-lego--adverb .reading-lego-chip,
+body.koto-v2 #koto-course-detail-mount .koto-block--adverb .koto-block-chip,
+body.koto-v2 #koto-particle-detail-mount .koto-pd-block--adverb b{background-color:#B7C9AE!important;color:#17382A!important}
+body.koto-v2 #koto-reading-mount .reading-lego--time .reading-lego-chip,
+body.koto-v2 #koto-course-detail-mount .koto-block--time .koto-block-chip,
+body.koto-v2 #koto-particle-detail-mount .koto-pd-block--time b{background-color:#EAD9A8!important;color:#17382A!important}
+body.koto-v2 .reading-lego-chip,body.koto-v2 .koto-block-chip,body.koto-v2 .koto-pd-block b,body.koto-v2 .koto-dem-block b{font-weight:700!important;background-image:none!important;box-shadow:none!important}
+body.koto-v2 .reading-lego-label,body.koto-v2 .koto-block-label,body.koto-v2 .koto-pd-block small,body.koto-v2 .koto-dem-block small{color:#3E5546!important;font-weight:600}
+body.koto-v2 .reading-lego-reading{color:#3E5546!important}
+/* 短文/课程正文加深 */
+body.koto-v2 #koto-reading-mount .reading-article-title,body.koto-v2 #koto-reading-mount .reading-title-rest,body.koto-v2 #koto-reading-mount .reading-title-line2{color:#17382A!important}
+body.koto-v2 #koto-reading-mount .reading-dimension.reading-japanese p{color:#1C3D2E!important;font-weight:700!important}
+body.koto-v2 #koto-reading-mount .reading-chinese p{color:#3E5546!important}
+body.koto-v2 #koto-course-detail-mount .koto-course-title-head h2{color:#17382A!important}
+body.koto-v2 #koto-course-detail-mount .koto-lego-jp{color:#1C3D2E!important;font-weight:700!important}
+body.koto-v2 #koto-course-detail-mount .koto-lego-cn{color:#3E5546!important}
+body.koto-v2 #koto-course-detail-mount .koto-course-tabs button{color:#1C3D2E!important}
+body.koto-v2 #koto-course-detail-mount .koto-course-tabs button[aria-selected="true"]{background-color:#274C3D!important;color:#FFF9F0!important}
+body.koto-v2 .koto-bottom-nav .is-active,body.koto-v2 .koto-bottom-nav [aria-selected="true"],body.koto-v2 .tabs .is-active{background-color:transparent!important;color:#274C3D!important}
+body.koto-v2 #koto-reading-mount .reading-toggle.is-on,body.koto-v2 #koto-reading-mount .reading-fullplay,body.koto-v2 #koto-reading-mount .reading-play-button.is-queue-playing{background-color:#274C3D!important;color:#FFF9F0!important}
+body.koto-v2 #koto-reading-mount .reading-article-title{color:#17382A!important;font-weight:700!important}
