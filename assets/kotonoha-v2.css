@@ -2372,3 +2372,11 @@ body.koto-v2 .audio-speed-controls{bottom:calc(90px + env(safe-area-inset-bottom
 #dw-workbench .dw-options button:nth-child(4)::before{background:#C96A45}
 #dw-workbench .koto-dem-bar button.is-active b{color:#17382A!important}
 #dw-workbench .koto-dem-bar button.is-active small{color:#3E5546!important}
+
+/* 指示词场景图换鲜艳版 (2026-12-18 Quinn): 红白遮阳棚八百屋,圆点位置适配新图,去图片滤镜防抖 */
+#dw-workbench .koto-dem-scene>img{filter:none}
+#dw-workbench .koto-dem-pin.pin-near{left:16%;top:46%}
+#dw-workbench .koto-dem-pin.pin-mid{left:46%;top:34%}
+#dw-workbench .koto-dem-pin.pin-far{left:79%;top:13%}
+#dw-workbench .koto-dem-pin-dot{flex:0 0 auto}
+#dw-workbench .koto-dem-pin.pin-near{left:18%}

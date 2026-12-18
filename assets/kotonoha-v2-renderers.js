@@ -433,8 +433,7 @@ export function mountParticleWall(container, detailContainer, allLegoData, handl
     tile.setAttribute('aria-pressed', 'false');
     tile.innerHTML = `<span class="koto-particle-check" aria-hidden="true">✓</span>
       <span class="koto-particle-char">${escapeHtml(item.p)}</span>
-      <span class="koto-particle-hint">${escapeHtml(item.hint)}</span>
-      <span class="koto-particle-icon">${particleIcon(item.icon)}</span>`;
+      <span class="koto-particle-hint">${escapeHtml(item.hint)}</span>`;
     tile.onclick = () => {
       grid.querySelectorAll('.koto-particle-tile').forEach(node => { node.classList.toggle('is-selected', node === tile); node.setAttribute('aria-pressed', String(node === tile)); });
       renderDetail(item);
