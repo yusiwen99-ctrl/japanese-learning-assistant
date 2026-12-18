@@ -155,6 +155,8 @@ async function visitPracticeSection(page, name) {
       await page.locator('#koto-course-mount #lessonList .lesson').first().click();
       await page.locator('#koto-course-detail-mount .koto-course-tabs button').first().waitFor({state:'visible'});
       assert(await page.locator('#koto-course-detail-mount .koto-course-tabs button').count() === 4, 'Course detail must expose four tabs');
+      assert(await page.locator('#koto-course-detail-mount [data-course-panel="vocab"] .word, #koto-course-detail-mount [data-course-panel="vocab"] .koto-course-vocab-row').count() > 0, 'Course vocabulary tab must contain actual lesson vocabulary');
+      assert(await page.locator('#koto-course-detail-mount [data-course-panel="grammar"] .koto-lego-item').count() > 0, 'Course grammar tab must contain Lego examples');
       await page.locator('#koto-course-detail-mount #modal .modal-sheet > .row button').click();
       await page.locator('#koto-v2-root [data-koto-view="learn"]').waitFor({state:'visible'});
 
