@@ -361,6 +361,7 @@ async function boot() {
     if (typeof originalCloseModal==='function') originalCloseModal();
     lessonBackToLearn();
   };
+  document.querySelector('#koto-course-detail-mount #modal .modal-sheet > .row button')?.addEventListener('click', lessonBackToLearn);
 
   const installCourseTabs = (lessonId) => {
     const content = document.getElementById('modalContent');
