@@ -1392,3 +1392,21 @@ body.koto-v2 #dw-workbench.dw-workbench-page:not(.hide).koto-dem-page{background
 #dw-workbench .koto-dem-block small{font-size:10.5px;white-space:nowrap}
 #dw-workbench .koto-dem-blocks em{padding-top:26px}
 #dw-workbench .koto-dem-build-cn{text-align:center;font-size:16px;margin-top:12px}
+
+/* fix3b: 话题助词统一 / 小测验注释 / 主页工具行 */
+:root{--font-serif:"Hiragino Mincho ProN","Songti SC","STSong","YuMincho","Noto Serif JP",serif}
+.koto-dem-quiz-opts button small{display:block;font-size:10.5px;letter-spacing:.14em;color:#8A7B5C;margin-top:1px;font-family:var(--font-jp)}
+.koto-dem-quiz-opts button.is-right small{color:rgba(255,252,244,.85)}
+.koto-tools-list .koto-row{padding:14px 2px!important;align-items:center}
+.koto-tool-fig{position:relative;margin:0;flex:0 0 128px}
+.koto-tools-list .koto-cover{width:128px!important;height:86px!important;flex-basis:128px!important;border-radius:12px!important;display:block}
+.koto-tool-fig figcaption{position:absolute;left:9px;bottom:7px;color:rgba(255,252,244,.92);font-family:var(--font-serif);font-size:11px;letter-spacing:.06em;text-shadow:0 1px 6px rgba(40,30,10,.55)}
+.koto-tools-list .koto-row-title{font-size:17px!important;font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.koto-tools-list .koto-tag{font-family:var(--font-jp);font-weight:400}
+.koto-tag--amber{background:#D9A441!important;color:#fff8ec!important}
+.koto-row-jp{font-size:11px;letter-spacing:.14em;color:#8A7B5C;margin:5px 0 0;font-family:var(--font-serif)}
+.koto-tools-list .koto-row-sub{font-size:12.5px!important;margin-top:7px!important;color:#6B7A6E!important}
+@media(max-width:380px){.koto-tool-fig{flex-basis:108px}.koto-tools-list .koto-cover{width:108px!important;flex-basis:108px!important}}
+.koto-tool-fig{border-radius:12px;overflow:hidden}
+.koto-tool-fig::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;background:linear-gradient(transparent,rgba(35,28,12,.38));pointer-events:none}
+.koto-tool-fig figcaption{z-index:1}

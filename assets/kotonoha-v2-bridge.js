@@ -317,7 +317,7 @@ const enhanceDemonstrative = () => {
   bar.after(build);
   const quiz=document.createElement('div'); quiz.className='koto-dem-quiz';
   quiz.innerHTML='<p class="koto-dem-quiz-q">小测验 · 远处的店，用哪个？</p><div class="koto-dem-quiz-opts">'
-    +'<button type="button" data-quiz="これ">これ</button><button type="button" data-quiz="それ">それ</button><button type="button" data-quiz="あれ">あれ</button></div>'
+    +'<button type="button" data-quiz="これ">これ<small>近</small></button><button type="button" data-quiz="それ">それ<small>对方</small></button><button type="button" data-quiz="あれ">あれ<small>远处</small></button></div>'
     +'<p class="koto-dem-quiz-fb" aria-live="polite"></p>';
   build.after(quiz);
   const words={ 'これ':['これはりんごです。','这是苹果。'], 'それ':['それはりんごです。','那是苹果（你那边的）。'], 'あれ':['あれはりんごです。','那是苹果（远处的）。'],
