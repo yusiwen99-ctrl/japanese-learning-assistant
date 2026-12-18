@@ -304,10 +304,11 @@ const enhanceDemonstrative = () => {
   tabs.innerHTML='<button type="button" data-dem-tab="obj" class="is-active">指示代词</button><button type="button" data-dem-tab="place">地点指示词</button><button type="button" data-dem-tab="build">句子拼装</button>';
   head.after(tabs);
   const scene=document.createElement('div'); scene.className='koto-dem-scene';
+  const pin=(cls,word,jp,cn)=>'<button type="button" class="koto-dem-pin '+cls+'" data-dem-word="'+word+'"><span class="koto-dem-pin-dot"><b>'+word+'</b></span><span class="koto-dem-pin-card"><strong>'+jp+'</strong><small>'+cn+'</small></span></button>';
   scene.innerHTML='<img src="./images/tools/tool-demonstrative.svg" alt="商店街">'
-    +'<button type="button" class="koto-dem-pin pin-near" data-dem-word="これ"><b>これ</b><small>我这里 · 近</small></button>'
-    +'<button type="button" class="koto-dem-pin pin-mid" data-dem-word="それ"><b>それ</b><small>你那里 · 中</small></button>'
-    +'<button type="button" class="koto-dem-pin pin-far" data-dem-word="あれ"><b>あれ</b><small>远处 · 远</small></button>';
+    +pin('pin-near','これ','これ・近く（話し手）','这个（我这里）')
+    +pin('pin-mid','それ','それ・相手の近く','那个（你那里）')
+    +pin('pin-far','あれ','あれ・遠く','那个（远处）');
   tabs.after(scene);
   const bar=document.createElement('div'); bar.className='koto-dem-bar';
   bar.innerHTML='<button type="button" data-dem-word="これ" class="bar-near"><b>これ</b><small>我这里</small></button><button type="button" data-dem-word="それ" class="bar-mid"><b>それ</b><small>你那里</small></button><button type="button" data-dem-word="あれ" class="bar-far"><b>あれ</b><small>远处</small></button>';
@@ -324,12 +325,13 @@ const enhanceDemonstrative = () => {
   const renderBuild=word=>{
     const [jp,cn]=words[word]||words['これ'];
     const noun=jp.replace(word+'は','').replace('です。','');
-    build.innerHTML='<p class="koto-dem-build-label">句子拼装</p><div class="koto-dem-blocks">'
-      +'<span class="koto-dem-block blk-dem"><i></i><b>'+word+'</b><small>指示词</small></span><em>→</em>'
-      +'<span class="koto-dem-block blk-ha"><i></i><b>は</b><small>话题助词</small></span><em>→</em>'
-      +'<span class="koto-dem-block blk-noun"><i></i><b>'+noun+'</b><small>名词</small></span><em>→</em>'
-      +'<span class="koto-dem-block blk-desu"><i></i><b>です</b><small>判断</small></span>'
-      +'<button type="button" class="koto-dem-play" aria-label="播放例句">▶</button></div>'
+    const demCn={'これ':'这个','それ':'那个','あれ':'那个','ここ':'这里','そこ':'那里','あそこ':'那里'}[word]||'';
+    const nounCn=noun==='りんご'?'苹果':noun==='商店街'?'商店街':'';
+    build.innerHTML='<div class="koto-dem-build-head"><p class="koto-dem-build-label">句子拼装</p><button type="button" class="koto-dem-play" aria-label="播放例句">▶ 播放</button></div><div class="koto-dem-blocks">'
+      +'<span class="koto-dem-block blk-dem"><i></i><b>'+word+'</b><small>指示词·'+demCn+'</small></span><em>→</em>'
+      +'<span class="koto-dem-block blk-ha"><i></i><b>は</b><small>话题助词·是~</small></span><em>→</em>'
+      +'<span class="koto-dem-block blk-noun"><i></i><b>'+noun+'</b><small>名词·'+nounCn+'</small></span><em>→</em>'
+      +'<span class="koto-dem-block blk-desu"><i></i><b>です</b><small>判断·是</small></span></div>'
       +'<p class="koto-dem-build-cn">'+cn+'</p>';
     build.querySelector('.koto-dem-play')?.addEventListener('click',()=>{try{window.KotonohaAudio?.playText(jp);}catch(_){}});
   };
@@ -355,12 +357,14 @@ const enhanceDemonstrative = () => {
     const mode=t.dataset.demTab;
     scene.hidden=mode==='build'; bar.hidden=mode==='build';
     if(mode==='place'){
-      scene.querySelectorAll('.koto-dem-pin').forEach((pin,i)=>{pin.dataset.demWord=placeWords[i];pin.querySelector('b').textContent=placeWords[i];});
+      const placeCards=[['ここ・近く（話し手）','这里（我这里）'],['そこ・相手の近く','那里（你那里）'],['あそこ・遠く','那里（远处）']];
+      scene.querySelectorAll('.koto-dem-pin').forEach((pin,i)=>{pin.dataset.demWord=placeWords[i];pin.querySelector('b').textContent=placeWords[i];pin.querySelector('.koto-dem-pin-card strong').textContent=placeCards[i][0];pin.querySelector('.koto-dem-pin-card small').textContent=placeCards[i][1];});
       bar.querySelectorAll('button').forEach((b,i)=>{b.dataset.demWord=placeWords[i];b.querySelector('b').textContent=placeWords[i];});
       renderBuild('ここ');
     }else if(mode==='obj'){
       const ow=['これ','それ','あれ'];
-      scene.querySelectorAll('.koto-dem-pin').forEach((pin,i)=>{pin.dataset.demWord=ow[i];pin.querySelector('b').textContent=ow[i];});
+      const objCards=[['これ・近く（話し手）','这个（我这里）'],['それ・相手の近く','那个（你那里）'],['あれ・遠く','那个（远处）']];
+      scene.querySelectorAll('.koto-dem-pin').forEach((pin,i)=>{pin.dataset.demWord=ow[i];pin.querySelector('b').textContent=ow[i];pin.querySelector('.koto-dem-pin-card strong').textContent=objCards[i][0];pin.querySelector('.koto-dem-pin-card small').textContent=objCards[i][1];});
       bar.querySelectorAll('button').forEach((b,i)=>{b.dataset.demWord=ow[i];b.querySelector('b').textContent=ow[i];});
       renderBuild('これ');
     }else{
@@ -369,6 +373,7 @@ const enhanceDemonstrative = () => {
     stopAllAudio();
   }));
   // hide legacy selector/three-step UI (kept in DOM for data wiring)
+  page.querySelectorAll('.dw-section>h3').forEach(h=>{h.textContent=h.textContent.replace(/^[\u26A0\uFE0F\u270D\uFE0F\s]+/,'');});
   page.querySelectorAll('.dw-panel,.dw-result,.dw-steps,.dw-judge,.dw-answer').forEach(n=>{n.hidden=true;n.classList.add('koto-dem-legacy-hidden');});
 };
 
