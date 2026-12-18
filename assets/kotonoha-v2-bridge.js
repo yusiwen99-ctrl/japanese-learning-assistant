@@ -499,7 +499,7 @@ const enhanceVocab=()=>{
   if(search&&!document.querySelector('.koto-vocab-search-row')){
     const row=document.createElement('div');row.className='koto-vocab-search-row';search.before(row);row.append(search);
     const fb=document.createElement('button');fb.type='button';fb.className='koto-vocab-filter-btn';fb.setAttribute('aria-label','筛选');
-    fb.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>';
+    fb.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>筛选</span>';
     fb.onclick=()=>document.getElementById('vocabStatusTabs')?.classList.toggle('is-open');
     row.append(fb);
   }
