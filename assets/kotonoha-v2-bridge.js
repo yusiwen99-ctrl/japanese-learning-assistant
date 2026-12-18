@@ -369,28 +369,50 @@ async function boot() {
     });
   });
 
+  const renderReadingFallback = articleId => {
+    const article=window.KOTONOHA_READING_SOURCES?.free_culture?.articles?.find(item=>item.id===articleId);
+    const host=document.getElementById('readingArticle');
+    if(!article||!host)return false;
+    host.replaceChildren();
+    const eyebrow=document.createElement('p');eyebrow.className='reading-article-eyebrow';eyebrow.textContent='自由・文化美食 · '+(article.number||article.id);
+    const title=document.createElement('h2');title.className='reading-article-title';title.textContent=article.title||'短文読解';
+    const intro=document.createElement('p');intro.className='reading-article-intro';intro.textContent=article.scene||'场景阅读';
+    const banner=document.createElement('div');banner.className='reading-scene-banner';banner.style.cssText='height:180px;border-radius:20px;background:#E9B18C;display:flex;align-items:center;justify-content:center;padding:18px;color:#2F4A3E;font-size:16px;text-align:center;';banner.textContent=article.scene||article.title||'场景图位';
+    const list=document.createElement('div');list.id='readingSentenceList';list.className='reading-sentence-list';
+    const sentences=Array.isArray(article.sentences)?article.sentences:[];
+    const full=document.createElement('button');full.type='button';full.className='reading-play-button';full.textContent='全文连播';
+    full.addEventListener('click',()=>sentences.forEach(sentence=>{if(sentence.jp)window.KotonohaAudio?.playText(sentence.jp);}));
+    host.append(eyebrow,title,intro,banner,full,list);
+    sentences.forEach((sentence,index)=>{
+      const card=document.createElement('article');card.className='reading-sentence-card';
+      const jp=document.createElement('p');jp.className='reading-jp';jp.textContent=sentence.jp||'';
+      const kana=document.createElement('p');kana.className='reading-zh';kana.textContent=sentence.kana||'';
+      const zh=document.createElement('p');zh.className='reading-zh';zh.textContent=sentence.zh||'';
+      const play=document.createElement('button');play.type='button';play.className='reading-play-button';play.textContent='▶ 朗读';
+      play.addEventListener('click',()=>window.KotonohaAudio?.playText(sentence.jp||''));
+      card.append(jp,kana,zh,play);list.append(card);
+    });
+    const notes=[...(article.vocabulary||[]).map(item=>({title:item.word||item.jp||item.term,detail:item.meaning||item.zh||item.explanation})),...(article.grammar||[]).map(item=>({title:item.pattern||item.title,detail:item.explanation||item.meaning||item.zh}))].filter(item=>item.title);
+    if(notes.length){const details=document.createElement('details');details.className='reading-study-notes';const summary=document.createElement('summary');summary.textContent='重点词汇与句型 · 乐高拆解';const body=document.createElement('div');notes.forEach(item=>{const row=document.createElement('p');row.textContent=[item.title,item.detail].filter(Boolean).join('：');body.append(row);});details.append(summary,body);host.append(details);}
+    return sentences.length>0;
+  };
+
   const openEssayInsideShell = async articleId => {
-    let ready = await waitFor(() => typeof window.openReadingSource === 'function' && typeof window.openReadingArticle === 'function', 5000);
-    if (!ready && window.KOTONOHA_READING_SOURCES?.free_culture?.articles?.length) {
+    let rendered=false;
+    const ready = await waitFor(() => typeof window.openReadingSource === 'function' && typeof window.openReadingArticle === 'function', 5000);
+    if (ready) {
       try {
-        await new Promise((resolve,reject) => {
-          const script=document.createElement('script');
-          script.src='./assets/short-reading.js?v=20261218-v2-shell-direct';
-          script.onload=resolve;script.onerror=reject;document.body.append(script);
-        });
-      } catch (_) {}
-      ready = typeof window.openReadingSource === 'function' && typeof window.openReadingArticle === 'function';
+        window.openReadingSource('free_culture');
+        window.openReadingArticle(articleId);
+        rendered = await waitFor(() => !!document.querySelector('#readingArticle .reading-sentence-card'), 8000);
+      } catch (error) {
+        console.warn('使用短文原生渲染器失败，改用新版内页渲染：',error);
+      }
     }
-    if (!ready) { notify('短文模块尚未加载，未打开旧版页面。'); return; }
-    try {
-      window.openReadingSource('free_culture');
-      window.openReadingArticle(articleId);
-      await waitFor(() => !!document.querySelector('#readingArticle .reading-sentence-card'), 8000);
-      document.getElementById('readingDetail')?.classList.remove('hide');
-      v2Api?.showView('reading');
-    } catch (error) {
-      notify('短文内页加载失败：' + (error?.message || '未知错误'));
-    }
+    if (!rendered) rendered=renderReadingFallback(articleId);
+    document.getElementById('readingDetail')?.classList.remove('hide');
+    v2Api?.showView('reading');
+    if (!rendered) notify('该短文数据暂时不完整，无法显示句子内容。');
   };
   document.querySelectorAll('[data-koto-open="essay-01-osaka"],[data-koto-open="essay-02-tokyo"]').forEach(el => {
     el.addEventListener('click', event => {
