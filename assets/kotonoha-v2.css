@@ -506,3 +506,44 @@ body.koto-v2 #koto-v2-shell-host {display:block!important;background:var(--koto-
 .koto-course-tab-panel[hidden] {display:none!important;}
 .koto-reading-title {font:36px var(--font-serif);color:var(--koto-ink);}
 @media(max-width:480px){.koto-shell{padding-left:20px!important;padding-right:20px!important;}}
+
+
+/* Third-round component sizing and reading/course details */
+.koto-nav-btn svg {width:24px!important;height:24px!important;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.koto-particle-heading {display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin:8px 0 0;}
+.koto-particle-heading h1 {font:40px/1.15 var(--font-serif);color:var(--koto-ink);margin:0;}
+.koto-particle-heading span {font-size:13px;color:var(--koto-muted);padding-bottom:5px;white-space:nowrap;}
+.koto-particle-eyebrow {font-size:11px!important;letter-spacing:.12em;text-transform:uppercase;color:var(--koto-muted);margin:8px 0 14px!important;}
+.koto-particle-search {width:100%;height:48px;border:1px solid var(--koto-line);border-radius:14px;background:var(--koto-card);padding:0 14px;font:16px var(--font-jp);color:var(--koto-ink);margin-bottom:14px;}
+.koto-particle-search::placeholder {color:var(--koto-muted);}
+.koto-particle-tile[hidden] {display:none!important;}
+.koto-particle-detail-mount .koto-lego-jp {font:18px/1.6 var(--font-serif);color:var(--koto-ink);margin:8px 0 4px;}
+.koto-particle-detail-mount .koto-lego-cn {font-size:12px!important;color:var(--koto-muted)!important;margin-bottom:10px;}
+.koto-lego-play {width:48px!important;height:48px!important;min-width:48px;border-radius:50%!important;background:var(--koto-selected)!important;color:#fff!important;border:0!important;font-size:17px!important;display:grid;place-items:center;}
+.koto-lego-blocks {gap:8px!important;margin-bottom:8px!important;}
+.koto-block-chip {font-size:16px!important;border-radius:8px!important;padding:7px 11px!important;}
+.koto-block-label {font-size:12px!important;color:var(--koto-muted)!important;}
+.koto-lego-item {background:transparent!important;border-bottom:1px solid var(--koto-line)!important;padding:16px 0!important;}
+.koto-course-tabs {margin:12px 0 18px!important;}
+#koto-course-mount #courses .lesson p {display:none!important;}
+#koto-course-mount #courses .lesson h3 {margin:0!important;font-size:17px!important;}
+#koto-course-mount #courses.koto-course-n5 .course-level-n4 {display:none!important;}
+#koto-course-mount #courses.koto-course-n4 .course-level-n5 {display:none!important;}
+#koto-course-mount #courses .course-level-trigger {font-size:16px!important;}
+#koto-course-detail-mount .modal-overlay {box-shadow:none!important;}
+#koto-course-detail-mount .modal-sheet > .row {margin-bottom:10px!important;}
+#koto-course-detail-mount .modal-sheet > .row b {font:22px var(--font-serif)!important;color:var(--koto-ink)!important;}
+#koto-course-detail-mount .modal-sheet > .row button {height:40px!important;border-radius:999px!important;}
+#koto-reading-mount #readingArticle > h2 {font:36px/1.2 var(--font-serif)!important;color:var(--koto-ink)!important;margin:14px 0!important;}
+#koto-reading-mount .reading-scene-banner svg {width:100%!important;height:180px!important;display:block;}
+#koto-reading-mount .reading-dimension.reading-japanese p {font:19px/1.7 var(--font-serif)!important;color:var(--koto-ink)!important;}
+#koto-reading-mount .reading-dimension.reading-chinese p {font-size:15px!important;color:var(--koto-muted)!important;}
+#koto-reading-mount .reading-sentence-card {padding:16px!important;margin:12px 0!important;}
+#koto-reading-mount .reading-play-button {background:var(--koto-selected)!important;color:white!important;border-radius:999px!important;min-height:44px!important;}
+#koto-reading-mount .reading-char.is-current {background:#E9B18C!important;border-radius:3px;}
+#koto-reading-mount .reading-char.is-read {color:var(--koto-clay)!important;}
+#koto-practice-content .page {background:transparent!important;}
+#koto-practice-content .card {background:var(--koto-card)!important;border:1px solid var(--koto-line)!important;border-radius:18px!important;box-shadow:none!important;padding:16px!important;margin:12px 0!important;}
+#koto-practice-content button {font-size:15px!important;min-height:44px;}
+#koto-practice-content p,#koto-practice-content label,#koto-practice-content li {font-size:15px!important;line-height:1.65;}
+#koto-practice-content h2,#koto-practice-content h3 {font-family:var(--font-serif)!important;color:var(--koto-ink)!important;}
