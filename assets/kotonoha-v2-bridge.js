@@ -944,38 +944,38 @@ async function boot() {
     });
   };
 
-  // Lesson hero banners: reuse existing scene images, mapped by lesson theme.
+  // Lesson hero banners: one unique scene image per lesson (images/lessons/).
   const LESSON_HERO = {
-    'n5-l01':'covers/kana-classroom', // 名词判断句: classroom self-introduction
-    'n5-l02':'tools/tool-guide', // 疑问词与助词: desk, asking/checking
-    'n5-l03':'tools/tool-demonstrative', // 物品指示词: shopping street pointing
-    'n5-l04':'hero/hero-day', // 地点指示词: town street places
-    'n5-l05':'hero/hero-morning', // 存在表达: houses in the morning
-    'n5-l06':'tools/tool-verb', // 日常动作: kitchen daily actions
-    'n5-l07':'covers/cover-n5', // 助词与て形: classroom basics
-    'n5-l08':'covers/vocab-yaoya', // 形容词: describing vegetables
-    'n5-l09':'covers/cover-n4', // 好き・から: bakery, liked food
-    'n5-l10':'tools/tool-demonstrative', // 数量词: counting at shops
-    'n5-l11':'hero/hero-morning', // 时间日程: morning schedule
-    'n5-l12':'hero/hero-day', // 频率习惯: everyday street
-    'n5-l13':'hero/hero-cloudy', // 位置方位: neighbourhood layout
-    'n5-l14':'covers/cover-osaka', // 交通路线: Osaka station
-    'n5-l15':'tools/tool-verb', // 正在进行: cooking in progress
-    'n5-l16':'covers/cover-food', // 状态职业: factory work
-    'n5-l17':'tools/tool-guide', // 动作先后: desk routine order
-    'n5-l18':'covers/cover-tokyo', // 经验经历: Tokyo trip
-    'n5-l19':'covers/cover-n3', // 请求委托: library asking
-    'n5-l20':'covers/cover-n2', // 许可禁止: lecture hall rules
-    'n5-l21':'covers/cover-food', // 义务不必: workplace duties
-    'n5-l22':'covers/cover-n1', // 能力: study room
-    'n5-l23':'covers/cover-osaka', // 过去经验: Osaka trip
-    'n5-l24':'covers/vocab-yaoya', // 给予接受: shop exchange
-    'n5-l25':'hero/hero-rain', // 条件假设: if it rains
-    'n4-l01':'tools/tool-guide', // 说明原因: desk explaining
-    'n4-l02':'covers/cover-n4', // 尝试样态: bakery tasting
-    'n4-l03':'tools/tool-verb', // 同时准备: kitchen preparation
-    'n4-l04':'covers/cover-n1', // 能力变化习惯: study room
-    'n4-l05':'hero/hero-evening', // 计划打算: evening planning
+    'n5-l01':'lessons/n5-l01', // 名词判断句: classroom self-introduction
+    'n5-l02':'lessons/n5-l02', // 疑问词与助词: desk, asking/checking
+    'n5-l03':'lessons/n5-l03', // 物品指示词: shopping street pointing
+    'n5-l04':'lessons/n5-l04', // 地点指示词: town street places
+    'n5-l05':'lessons/n5-l05', // 存在表达: houses in the morning
+    'n5-l06':'lessons/n5-l06', // 日常动作: kitchen daily actions
+    'n5-l07':'lessons/n5-l07', // 助词与て形: classroom basics
+    'n5-l08':'lessons/n5-l08', // 形容词: describing vegetables
+    'n5-l09':'lessons/n5-l09', // 好き・から: bakery, liked food
+    'n5-l10':'lessons/n5-l10', // 数量词: counting at shops
+    'n5-l11':'lessons/n5-l11', // 时间日程: morning schedule
+    'n5-l12':'lessons/n5-l12', // 频率习惯: everyday street
+    'n5-l13':'lessons/n5-l13', // 位置方位: neighbourhood layout
+    'n5-l14':'lessons/n5-l14', // 交通路线: Osaka station
+    'n5-l15':'lessons/n5-l15', // 正在进行: cooking in progress
+    'n5-l16':'lessons/n5-l16', // 状态职业: factory work
+    'n5-l17':'lessons/n5-l17', // 动作先后: desk routine order
+    'n5-l18':'lessons/n5-l18', // 经验经历: Tokyo trip
+    'n5-l19':'lessons/n5-l19', // 请求委托: library asking
+    'n5-l20':'lessons/n5-l20', // 许可禁止: lecture hall rules
+    'n5-l21':'lessons/n5-l21', // 义务不必: workplace duties
+    'n5-l22':'lessons/n5-l22', // 能力: study room
+    'n5-l23':'lessons/n5-l23', // 过去经验: Osaka trip
+    'n5-l24':'lessons/n5-l24', // 给予接受: shop exchange
+    'n5-l25':'lessons/n5-l25', // 条件假设: if it rains
+    'n4-l01':'lessons/n4-l01', // 说明原因: desk explaining
+    'n4-l02':'lessons/n4-l02', // 尝试样态: bakery tasting
+    'n4-l03':'lessons/n4-l03', // 同时准备: kitchen preparation
+    'n4-l04':'lessons/n4-l04', // 能力变化习惯: study room
+    'n4-l05':'lessons/n4-l05', // 计划打算: evening planning
   };
   const openLessonOriginal = window.openLesson;
   window.openLesson = function(lessonId,...args) {

@@ -1553,3 +1553,20 @@ body.is-kana-page .koto-bottom-nav{backdrop-filter:none!important;-webkit-backdr
 /* course detail: drop duplicate 关闭 capsule (返回学習 remains) + lesson hero */
 #koto-course-detail-mount #modal .modal-sheet>.row{display:none!important}
 .koto-lesson-hero-img{display:block;width:100%;height:168px;object-fit:cover;border-radius:16px;margin:0 0 14px}
+
+/* lesson hero v2 (Quinn 17:56): unique per-lesson scene, wide short banner.
+   150px tall at content width (~382px on 430 viewport) ~= 2.55:1, matching
+   the 960x360 source crop so object-fit barely crops. */
+.koto-lesson-hero-img{height:150px;border-radius:14px;margin:0 0 12px;object-position:center 42%}
+
+/* kana tab-switch ghosting (Quinn 17:56): contain:paint + translateZ(0) put
+   the grid on its own composited layer; on iOS Safari toggling [hidden]
+   between groups can leave the old group's layer composited for a beat
+   (residual image). Drop paint containment / forced layer, hard-hide
+   inactive groups, and kill every transition/animation inside the page so
+   switching is an instant swap with no fade. */
+#kanaArea{contain:none;transform:none}
+#kana .kana-grid,#kana .kana-cell{contain:none}
+#kana .kana-card[hidden],#kana .kana-sokuon-note[hidden]{display:none!important}
+#kana .kana-card,#kana .kana-grid,#kana .kana-cell,#kana .koto-kana-tabs button{animation:none!important;transition:none!important;opacity:1!important}
+#kana .koto-kana-tabs button:active{transform:none!important}
