@@ -48,7 +48,7 @@ export async function initKotonohaV2(adapters = {}) {
   const heroImg = document.getElementById('koto-hero-img');
   if (greetEl) greetEl.textContent = heroState.greeting;
   if (weatherEl) weatherEl.textContent = heroState.weatherLine;
-  if (heroImg && heroState.key) heroImg.src = \`./images/hero/\${heroState.key}.webp\`;
+  if (heroImg && heroState.key) heroImg.src = `./images/hero/${heroState.key}.webp`;
 
   // 4. 加载两份现成 JSON（176 条例句 + 防懵锦囊 N5 25 课）
   const { legoExamples, guideN5 } = await loadKotonohaDatasets();
