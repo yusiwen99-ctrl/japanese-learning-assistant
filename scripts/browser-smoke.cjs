@@ -139,6 +139,57 @@ async function visitPracticeSection(page, name) {
 
   try {
     await page.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'domcontentloaded' });
+
+    if (await page.locator('#koto-v2-root').count()) {
+      await page.locator('#koto-v2-root [data-koto-view="home"]').waitFor({state:'visible',timeout:30000});
+      await page.waitForFunction(() => !!window.KOTONOHA_V2 && typeof window.go === 'function');
+      assert(await page.locator('.app').evaluate(node => getComputedStyle(node).display === 'none'), 'Legacy app frame must remain hidden in v2');
+      assert(await page.locator('.tabs').evaluate(node => getComputedStyle(node).display === 'none'), 'Legacy five-tab navigation must never appear in v2');
+      assert(await page.locator('.koto-bottom-nav [data-koto-nav]').count() === 4, 'V2 must expose exactly four persistent navigation tabs');
+      assert(await page.evaluate(() => getComputedStyle(document.body).backgroundColor) === 'rgb(246, 240, 228)', 'V2 paper background must match #F6F0E4');
+
+      await page.locator('[data-koto-nav="learn"]').click();
+      await page.locator('[data-koto-open="course-n5"]').click();
+      await page.locator('#koto-course-mount #lessonList .lesson').first().waitFor({state:'visible'});
+      assert(await page.locator('#koto-course-mount #lessonList .lesson').count() === 25, 'N5 shell directory must show exactly 25 lesson rows');
+      await page.locator('#koto-course-mount #lessonList .lesson').first().click();
+      await page.locator('#koto-course-detail-mount .koto-course-tabs button').first().waitFor({state:'visible'});
+      assert(await page.locator('#koto-course-detail-mount .koto-course-tabs button').count() === 4, 'Course detail must expose four tabs');
+      await page.locator('#koto-course-detail-mount #modal .modal-sheet > .row button').click();
+      await page.locator('#koto-v2-root [data-koto-view="learn"]').waitFor({state:'visible'});
+
+      await page.locator('[data-koto-open="course-n4"]').click();
+      await page.locator('#koto-course-mount #n4LessonList .lesson').first().waitFor({state:'visible'});
+      assert(await page.locator('#koto-course-mount #n4LessonList .lesson').count() === 5, 'N4 shell directory must show exactly five lesson rows');
+
+      await page.locator('[data-koto-nav="practice"]').click();
+      for (const [tab,id] of [['listening','listening'],['shadowing','shadowing'],['vocab','vocab'],['exam','exam']]) {
+        await page.locator(`[data-ptab="${tab}"]`).click();
+        await page.locator(`#koto-practice-content > #${id}.is-v2-active`).waitFor({state:'visible'});
+        assert(await page.locator('.koto-bottom-nav [data-koto-nav]').count() === 4, 'Four-tab navigation must persist on practice page ' + tab);
+      }
+      await page.locator('[data-ptab="particles"]').click();
+      assert(await page.locator('#koto-particle-wall-mount .koto-particle-tile').count() === 12, 'Particle atlas must contain 12 tiles');
+      await page.locator('#koto-particle-wall-mount .koto-particle-tile[data-particle="は"]').click();
+      assert(await page.locator('#koto-particle-detail-mount .koto-lego-item').count() > 0, 'Particle selection must expand Lego examples');
+      await page.locator('[data-particle-filter="topic"]').click();
+      assert(await page.locator('#koto-particle-wall-mount .koto-particle-tile:not([hidden])').count() === 3, 'Particle topic filter must show three matching particles');
+      await page.locator('[data-particle-filter="all"]').click();
+
+      await page.locator('[data-koto-nav="learn"]').click();
+      await page.locator('[data-koto-open="essay-01-osaka"]').click();
+      await page.locator('#koto-v2-root [data-koto-view="reading"]').waitFor({state:'visible'});
+      assert(await page.locator('#koto-reading-mount #readingSentenceList .reading-sentence-card').count() > 0, 'Osaka article must open directly in the v2 reading detail');
+      assert(await page.locator('#koto-reading-mount .reading-scene-banner').count() === 1, 'Reading detail must include its existing scene illustration');
+      await page.locator('#koto-reading-back').click();
+      await page.locator('#koto-v2-root [data-koto-view="learn"]').waitFor({state:'visible'});
+
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'V2 shell must not overflow horizontally on iPhone width');
+      assert(pageErrors.length === 0, 'V2 browser runtime errors: ' + pageErrors.join(' | '));
+      console.log('V2 Browser E2E passed: legacy frame hidden; four-tab shell; 25 N5 and five N4 lesson rows; four course tabs; all five practice tabs; particle examples and filters; direct Osaka reading detail; iPhone-width overflow.');
+      return;
+    }
+
     await page.locator('#home').waitFor({ state: 'visible' });
     await page.waitForFunction(() => !!window.KotonohaVerbWorkbench && !!document.querySelector('.vw-entry-grid'));
     const verbModuleChecks = await page.evaluate(() => ({
