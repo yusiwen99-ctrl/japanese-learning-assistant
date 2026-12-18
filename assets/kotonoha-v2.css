@@ -2396,6 +2396,12 @@ body.koto-v2 #progress.koto-records-dedup .profile-group{display:flex;flex-direc
 body.koto-v2 #progress.koto-records-dedup .card.koto-records-keep{background:#FBF2E4!important;background-image:none!important;border:1px solid #E3D5BE!important;border-radius:14px!important;box-shadow:none!important;padding:16px!important;margin:0 0 12px!important;color:#1C3D2E}
 body.koto-v2 #progress.koto-records-dedup .card[data-action="course-records"]{order:1}
 body.koto-v2 #progress.koto-records-dedup .card[data-action="review"]{order:2}
+body.koto-v2 #progress.koto-records-dedup .card[data-action="mistakes"]{order:3}
+body.koto-v2 #progress.koto-records-dedup .card[data-action="bookmark"]{order:4}
+body.koto-v2 #progress.koto-records-dedup #wrongReviewArea{margin-top:10px}
+body.koto-v2 #progress.koto-records-dedup #wrongReviewArea .lesson{background:#FFF9F0;border:1px solid #E3D5BE;border-radius:12px;padding:12px 14px;margin:0 0 10px;color:#1C3D2E}
+body.koto-v2 #progress.koto-records-dedup #wrongReviewArea .lesson b{font-size:15px;color:#122E21}
+body.koto-v2 #progress.koto-records-dedup #wrongReviewArea .lesson p{font-size:13.5px;font-weight:600;color:#2A4A3A;line-height:1.7;margin:6px 0}
 body.koto-v2 #progress.koto-records-dedup .card.koto-records-keep>b{font-size:17px;font-weight:700;color:#122E21}
 body.koto-v2 #progress.koto-records-dedup .card.koto-records-keep .sub{font-size:13.5px;font-weight:600;color:#2A4A3A;line-height:1.7}
 body.koto-v2 #progress.koto-records-dedup .card.koto-records-keep button{border:1px solid #E3D5BE;background:#FFF9F0;border-radius:999px;padding:8px 18px;font-size:13.5px;font-weight:600;color:#1C3D2E;cursor:pointer}

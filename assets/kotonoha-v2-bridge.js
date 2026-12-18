@@ -160,8 +160,8 @@ const openLegacyRoute = async target => {
     return;
   }
   if (target === 'reading-library') { await waitBridgeReady(); openReadingLibrary(); return; }
-  const embedMap = { kana:'kana', 'theme-food':'industry', 'me-records':'progress', 'me-mistakes':'review', 'me-datacenter':'backup', 'tool-demonstrative':'dw-workbench', 'tool-verb':'vw-workbench' };
-  if (target==='me-bookmark'||target==='me-food') { await openCustomMePage(target); return; }
+  const embedMap = { kana:'kana', 'theme-food':'industry', 'me-records':'progress', 'me-mistakes':'progress', 'me-bookmark':'progress', 'me-datacenter':'backup', 'tool-demonstrative':'dw-workbench', 'tool-verb':'vw-workbench' };
+  if (target==='me-food') { await openCustomMePage(target); return; }
   if (embedMap[target]) { await openEmbeddedPage(embedMap[target], target); return; }
 };
 
@@ -256,14 +256,41 @@ const enhanceMeInner=(pageId)=>{
   });
   page.classList.add('koto-me-inner');
   if(pageId==='progress'){
-    // 学習記録去重复: 词汇概览/今日时间/错题/食品记录/数据管理与マイページ目录重复,只留课程练习记录+復習重点.
+    // 学習記録去重复: 词汇概览/今日时间/食品记录/数据管理与マイページ目录重复,只留课程练习记录+復習重点+錯題復習.
     // 重复卡只隐藏不删 DOM: myKnown/myWrong/industryProgressSummary/progressTimer 仍被我的页与计时读取.
     page.classList.add('koto-records-dedup');
     const title=page.querySelector('.profile-title'); if(title)title.textContent='学習記録';
     const sub=page.querySelector('.profile-subtitle'); if(sub)sub.textContent='課程と練習の記録';
     page.querySelectorAll('.profile-group-title').forEach(n=>n.classList.add('koto-records-hide'));
+    // 錯題整合(2026-12-18 Quinn): 錯題復習并入学習記録作第三张卡,マイページ目录删錯題行.
+    const mistakesCard=[...page.querySelectorAll('.card')].find(c=>!c.dataset.action&&/錯題復習|错题复习/.test(c.querySelector('b')?.textContent||''));
+    if(mistakesCard){
+      mistakesCard.dataset.action='mistakes';
+      const t=mistakesCard.querySelector('b'); if(t)t.textContent='錯題復習';
+      const sub=mistakesCard.querySelector('.sub'); if(sub)sub.textContent='間違えた問題をもう一度。标记已复习后会保留记录，并从待复习数量中扣除。';
+      mistakesCard.querySelector('button')?.remove();
+      const area=document.getElementById('wrongReviewArea');
+      if(area&&area.parentElement!==mistakesCard)mistakesCard.appendChild(area);
+      try{ window.renderWrongReview?.(); }catch(_){}
+    }
+    // しおり整合(2026-12-18 Quinn): 并入学習記録作第四张卡,マイページ目录删しおり行.
+    // 暂无收藏数据接口,保持空状态不编造.
+    if(!page.querySelector('.card[data-action="bookmark"]')){
+      const bm=document.createElement('div');
+      bm.className='card'; bm.dataset.action='bookmark';
+      bm.innerHTML='<b>しおり</b><p class="sub">保存した短文と課程。</p><p class="sub">还没有收藏。读短文、学课程时收藏的内容会收在这里，像书里夹的书签。</p>';
+      (mistakesCard?.parentElement||page.querySelector('.profile-group')||page).appendChild(bm);
+    }
+    // 復習重点不再跳旧错题页,改为滚到本页錯題卡.
+    const focusCard=page.querySelector('.card[data-action="review"]');
+    if(focusCard&&mistakesCard&&!focusCard.dataset.kotoMistakesBound){
+      focusCard.dataset.kotoMistakesBound='1';
+      focusCard.removeAttribute('onclick'); focusCard.removeAttribute('onkeydown');
+      focusCard.querySelector('button')?.removeAttribute('onclick');
+      focusCard.addEventListener('click',()=>mistakesCard.scrollIntoView({behavior:'instant',block:'start'}));
+    }
     page.querySelectorAll('.card').forEach(card=>{
-      const keep=['review','course-records'].includes(card.dataset.action);
+      const keep=['review','course-records','mistakes','bookmark'].includes(card.dataset.action);
       card.classList.toggle('koto-records-keep',keep);
       card.classList.toggle('koto-records-hide',!keep);
     });
