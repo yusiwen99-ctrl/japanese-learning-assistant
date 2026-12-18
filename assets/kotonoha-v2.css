@@ -2010,3 +2010,23 @@ body.koto-v2 .sub,body.koto-v2 small,body.koto-v2 .koto-eyebrow,body.koto-v2 .ko
 /* 标题700, 其余600; 乐高块字700保留(块面字) */
 body.koto-v2 h1,body.koto-v2 h2,body.koto-v2 h3,body.koto-v2 h4{font-weight:700!important;color:#17382A!important}
 body.koto-v2 #koto-reading-mount .reading-article-title,body.koto-v2 #koto-reading-mount .reading-title-rest,body.koto-v2 #koto-reading-mount .reading-title-line2{color:#122E21!important;font-weight:700!important}
+
+/* ===== 乐高振假名变形修复 (Quinn 19:35): 勉強被振假名撑开、好きす错位.
+   根因: ruby 默认 distribute, rt(べんきょう)比基字(勉強)宽时把基字
+   两字拉开. 修: ruby-align:center 基字居中不拉伸, rt 缩到 .45em,
+   letter-spacing:0, 块内 nowrap. 原文行同样. 防抖: 纯样式. */
+body.koto-v2 ruby{letter-spacing:0!important;ruby-align:center!important;ruby-position:over;white-space:nowrap}
+body.koto-v2 ruby rt{font-size:.45em!important;letter-spacing:0!important;line-height:1.05!important;text-align:center}
+body.koto-v2 .koto-block-chip,body.koto-v2 .reading-lego-chip,body.koto-v2 .koto-pd-block b{letter-spacing:0!important;white-space:nowrap!important}
+body.koto-v2 .koto-block-chip ruby,body.koto-v2 .reading-lego-chip ruby,body.koto-v2 .koto-pd-block b ruby{white-space:nowrap!important;ruby-align:center!important}
+body.koto-v2 #koto-course-detail-mount .koto-block-chip ruby rt,body.koto-v2 #koto-reading-mount .reading-lego-chip ruby rt,body.koto-v2 #koto-particle-detail-mount .koto-pd-block b ruby rt{font-size:.45em!important}
+body.koto-v2 .koto-lego-jp,body.koto-v2 #koto-reading-mount .reading-dimension.reading-japanese p{letter-spacing:0!important}
+body.koto-v2 .koto-lego-jp ruby,body.koto-v2 #koto-reading-mount .reading-dimension.reading-japanese p ruby{ruby-align:center!important;letter-spacing:0!important}
+
+/* 时间胶囊暂停/继续反馈 (Quinn 19:40): 点击无反应感, 实为无视觉状态.
+   运行=墨绿底奶白字+⏸, 暂停=奶白底+▶. 防抖: 纯色无动画. */
+body.koto-v2 .koto-timer-pill{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body.koto-v2 .koto-timer-pill.is-running{background-color:#274C3D!important;color:#FFF9F0!important;border-color:#274C3D!important}
+body.koto-v2 .koto-timer-pill.is-running::after{content:'⏸';font-size:11px;margin-left:5px}
+body.koto-v2 .koto-timer-pill.is-paused{opacity:.8}
+body.koto-v2 .koto-timer-pill.is-paused::after{content:'▶';font-size:10px;margin-left:5px;color:#C96F4A}

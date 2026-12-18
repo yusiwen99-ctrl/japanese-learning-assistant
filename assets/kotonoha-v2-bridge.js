@@ -205,9 +205,19 @@ const shadowText = async text => {
   notify('任意例句注入录音识别队列尚未完成；为避免跳入旧版整页，本次不打开旧跟读页。');
 };
 
+const syncTimerPill = () => {
+  const pill = document.getElementById('koto-timer-pill');
+  const button = document.getElementById('toggleTimer');
+  if (!pill || !button) return;
+  const running = /終了|结束/.test(button.textContent || '');
+  pill.classList.toggle('is-running', running);
+  pill.classList.toggle('is-paused', !running);
+  pill.setAttribute('aria-label', running ? '学习计时进行中，点击暂停' : '学习计时已暂停，点击继续');
+  pill.setAttribute('aria-pressed', String(running));
+};
 const toggleTimer = () => {
   const button = document.getElementById('toggleTimer');
-  if (button) button.click();
+  if (button) { button.click(); syncTimerPill(); }
   else notify('旧版计时按钮尚未加载，未启动计时。');
 };
 
@@ -1077,6 +1087,7 @@ async function boot() {
     const setText = (id, value) => { const el = document.getElementById(id); if (el && value && el.textContent !== value) el.textContent = value; };
     const hm = timer ? timer.replace(/^(\d+):(\d+):\d+$/,'$1:$2') : '';
     setText('koto-timer-display', hm);
+    syncTimerPill();
     setText('koto-me-today', hm);
     setText('koto-me-mastered', mastered);
     setText('koto-me-due', due);
