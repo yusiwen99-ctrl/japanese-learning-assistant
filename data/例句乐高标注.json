@@ -997,8 +997,7 @@
     "type": "predicate",
     "label": "谓语"
    }
-  ]
- },
+  ] },
  {
   "lesson": "n5-l08",
   "grammar_point": "い形容词去い＋くない／かった／くなかった",
@@ -1997,8 +1996,7 @@
    {
     "text": "に",
     "type": "particle",
-    "label": "助词·に"
-   },
+    "label": "助词·に"   },
    {
     "text": "あります。",
     "type": "predicate",
@@ -2997,8 +2995,7 @@
    },
    {
     "text": "本",
-    "type": "object",
-    "label": "对象"
+    "type": "object",    "label": "对象"
    },
    {
     "text": "を",
@@ -3997,8 +3994,7 @@
     "label": "对象"
    },
    {
-    "text": "に",
-    "type": "particle",
+    "text": "に",    "type": "particle",
     "label": "助词·に"
    },
    {
@@ -4997,8 +4993,7 @@
    {
     "text": "歩くことにしました。",
     "type": "predicate",
-    "label": "谓语"
-   }
+    "label": "谓语"   }
   ]
  },
  {
