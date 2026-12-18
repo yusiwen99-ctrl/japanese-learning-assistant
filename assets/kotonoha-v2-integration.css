@@ -54,3 +54,4 @@ body.koto-v2.koto-legacy-active .ios-status-bar-shield { display: block; }
     left: 8px;
   }
 }
+#koto-v2-root .koto-row-thumb[src=""] { display: none; }
