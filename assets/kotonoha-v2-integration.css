@@ -1,0 +1,56 @@
+/* KOTONOHA v2 integration layer: keep the existing application mounted,
+   but show it only when a legacy module is opened from the new shell. */
+body.koto-v2 #koto-v2-shell-host { display: block; }
+body.koto-v2 .app { display: none; }
+body.koto-v2.koto-legacy-active #koto-v2-shell-host,
+body.koto-v2.koto-legacy-active .koto-bottom-nav { display: none; }
+body.koto-v2.koto-legacy-active .app { display: block; }
+body.koto-v2.koto-legacy-active #koto-v2-return { display: inline-flex; }
+body.koto-v2:not(.koto-legacy-active) #koto-v2-return { display: none; }
+
+body.koto-hide-furigana rt { visibility: hidden; }
+
+.koto-bridge-notice {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(201, 138, 91, 0.12);
+  color: #4D5B4F;
+  font-size: 12px;
+  line-height: 1.55;
+}
+.koto-bridge-notice[hidden] { display: none !important; }
+
+#koto-v2-return {
+  position: fixed;
+  z-index: 1000;
+  top: max(12px, env(safe-area-inset-top));
+  left: 12px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 8px 13px;
+  border: 1px solid rgba(77, 91, 79, 0.16);
+  border-radius: 999px;
+  background: rgba(244, 242, 236, 0.94);
+  color: #4D5B4F;
+  box-shadow: 0 4px 16px rgba(77, 91, 79, 0.12);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+body.koto-v2.koto-legacy-active .ios-status-bar-shield { display: block; }
+
+#koto-v2-root .koto-row[data-koto-open],
+#koto-v2-root #koto-continue-entry { cursor: pointer; }
+
+#koto-v2-root #koto-hero-img[src=""] { visibility: hidden; }
+
+@media (max-width: 480px) {
+  body.koto-v2.koto-legacy-active #koto-v2-return {
+    top: max(8px, env(safe-area-inset-top));
+    left: 8px;
+  }
+}
