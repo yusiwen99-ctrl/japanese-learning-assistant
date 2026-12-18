@@ -2030,3 +2030,11 @@ body.koto-v2 .koto-timer-pill.is-running{background-color:#274C3D!important;colo
 body.koto-v2 .koto-timer-pill.is-running::after{content:'⏸';font-size:11px;margin-left:5px}
 body.koto-v2 .koto-timer-pill.is-paused{opacity:.8}
 body.koto-v2 .koto-timer-pill.is-paused::after{content:'▶';font-size:10px;margin-left:5px;color:#C96F4A}
+
+/* ===== 首页三工具文字加深 (Quinn 19:45): 三板块副文棕灰浅不对劲.
+   日语小字/中文说明/继续学习副文统一 #3E5546 600, 底栏未选中
+   #4A5A4E, 标题保持. 防抖: 纯色无动画/滤镜/backdrop. */
+body.koto-v2 .koto-tools-list .koto-row-jp{color:#3E5546!important;font-weight:600!important}
+body.koto-v2 .koto-tools-list .koto-row-sub{color:#3E5546!important;font-weight:600!important}
+body.koto-v2 #koto-continue-entry .koto-eyebrow,body.koto-v2 #koto-continue-entry .koto-continue-meta,body.koto-v2 #koto-continue-entry .koto-continue-foot{color:#3E5546!important;font-weight:600!important}
+body.koto-v2 .koto-bottom-nav .koto-nav-btn:not(.is-active){color:#4A5A4E!important}
