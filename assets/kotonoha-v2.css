@@ -1472,3 +1472,13 @@ body.koto-v2 #dw-workbench.dw-workbench-page:not(.hide).koto-dem-page{background
 .koto-guide-play{flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--koto-line-soft,#E4DCCB);background:rgba(248,241,226,.85);background-image:var(--koto-texture-layers);color:#33523F;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .koto-guide-empty{font-size:14px;color:#6B7A6E;padding:18px 2px}
 body.koto-v2:has([data-koto-view="tool-guide"]:not([hidden])) #audioSpeedControls{display:none!important;visibility:hidden!important;pointer-events:none!important}
+
+/* home tools: widen cover images toward mockup (~40% row width) */
+.koto-tools-list .koto-row{gap:14px!important}
+.koto-tool-fig{flex:0 0 154px}
+.koto-tools-list .koto-cover{width:154px!important;height:104px!important;flex-basis:154px!important;border-radius:14px!important;object-fit:cover}
+.koto-tool-fig{border-radius:14px}
+.koto-tools-list .koto-row-main{min-width:0}
+.koto-tools-list .koto-row-title{font-size:16.5px!important;gap:6px;flex-wrap:nowrap;white-space:nowrap}
+.koto-tools-list .koto-tag{font-size:10px!important;padding:3px 8px!important}
+@media(max-width:380px){.koto-tool-fig{flex-basis:132px}.koto-tools-list .koto-cover{width:132px!important;height:92px!important;flex-basis:132px!important}.koto-tools-list .koto-row-title{flex-wrap:wrap;white-space:normal}}
