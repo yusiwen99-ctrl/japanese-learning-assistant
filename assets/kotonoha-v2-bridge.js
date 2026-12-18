@@ -437,9 +437,9 @@ async function boot() {
       const mount=document.createElement('div');mount.className='koto-lesson-lego-mount';
       section.append(heading,mount);
       v2Api?.mountLessonLegoInto(mount,lessonId);
-      const host=modalContent.firstElementChild||modalContent;
-      host.append(section);
       installCourseTabs(lessonId);
+      const grammarPanel=modalContent.querySelector('[data-course-panel="grammar"]');
+      (grammarPanel||modalContent).append(section);
     }
     const detailModal=document.getElementById('modal');
     detailModal?.classList.add('koto-v2-course-modal');
