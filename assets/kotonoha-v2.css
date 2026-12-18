@@ -1986,3 +1986,27 @@ body.koto-v2 #koto-reading-mount .reading-lego-label{white-space:nowrap!importan
 /* reading title deepen */
 body.koto-v2 #koto-reading-mount .reading-article-title,body.koto-v2 #koto-reading-mount .reading-title-rest,body.koto-v2 #koto-reading-mount .reading-title-line2{color:#122E21!important;font-weight:700!important}
 body.koto-v2 #koto-reading-mount .reading-title-num{color:#7E9A7C!important}
+
+/* ===== 全站文字深浅统一 (Quinn 19:30): 有的深有的浅.
+   根因: 衬线栈 Hiragino Mincho 缺简体字(欢/纳/语/学), 个别字掉到
+   宋体/苹方显深, 共用汉字在明朝里显浅; ruby/span/strong 字重不一,
+   合成加粗再放大差异. 统一: 正文同色同重, 中文走苹方一族,
+   关合成加粗. 防抖: 纯样式无动画/滤镜. */
+body.koto-v2{font-synthesis:none!important;-webkit-font-smoothing:antialiased}
+body.koto-v2 p,body.koto-v2 span,body.koto-v2 div,body.koto-v2 li,body.koto-v2 td{font-weight:inherit}
+body.koto-v2 strong,body.koto-v2 b{font-weight:600}
+body.koto-v2 ruby{color:inherit!important;font-weight:inherit!important}
+body.koto-v2 ruby rt{color:#A85A38!important;font-weight:600!important}
+body.koto-v2 .koto-block--particle .koto-block-chip ruby rt,body.koto-v2 .koto-block--predicate .koto-block-chip ruby rt,
+body.koto-v2 .reading-lego--particle .reading-lego-chip ruby rt,body.koto-v2 .reading-lego--predicate .reading-lego-chip ruby rt,
+body.koto-v2 .koto-pd-block--particle b ruby rt,body.koto-v2 .koto-pd-block--predicate b ruby rt{color:#FFF3E4!important}
+/* 原文/译文同色同重; 译文中文统一苹方, 不再明朝混排 */
+body.koto-v2 #koto-course-detail-mount .koto-lego-jp,body.koto-v2 #koto-reading-mount .reading-dimension.reading-japanese p{color:#1C3D2E!important;font-weight:600!important}
+body.koto-v2 #koto-course-detail-mount .koto-lego-cn,body.koto-v2 #koto-reading-mount .reading-chinese p{color:#1C3D2E!important;font-weight:600!important;font-family:var(--font-cn)!important}
+body.koto-v2 .koto-lego-cn,body.koto-v2 .reading-chinese,body.koto-v2 .sub,body.koto-v2 .koto-row-sub{font-family:var(--font-cn)!important}
+/* 标签/次文字统一 */
+body.koto-v2 .reading-lego-label,body.koto-v2 .koto-block-label,body.koto-v2 .koto-pd-block small,body.koto-v2 .koto-dem-block small,
+body.koto-v2 .sub,body.koto-v2 small,body.koto-v2 .koto-eyebrow,body.koto-v2 .koto-section-label{color:#3E5546!important;font-weight:600!important}
+/* 标题700, 其余600; 乐高块字700保留(块面字) */
+body.koto-v2 h1,body.koto-v2 h2,body.koto-v2 h3,body.koto-v2 h4{font-weight:700!important;color:#17382A!important}
+body.koto-v2 #koto-reading-mount .reading-article-title,body.koto-v2 #koto-reading-mount .reading-title-rest,body.koto-v2 #koto-reading-mount .reading-title-line2{color:#122E21!important;font-weight:700!important}
