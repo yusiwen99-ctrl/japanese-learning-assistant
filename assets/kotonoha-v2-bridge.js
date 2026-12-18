@@ -904,11 +904,20 @@ async function boot() {
     const head = trioEl('div','koto-trio-head');
     head.append(trioEl('h1','koto-trio-title','听力'), trioEl('span','koto-trio-count',`第${(trioState.index%data.length)+1}句 / ${data.length} · ${item.lesson.toUpperCase()}`));
     trioPanel.append(head);
-    trioPanel.append(trioEl('p','koto-trio-sub','同一句，先听、再跟读、最后小测。答完自动下一步。'));
+    trioPanel.append(trioEl('p','koto-trio-sub','同一句听、跟读、小测，三步可直接点，不必按顺序。'));
 
     const bar = trioEl('div','koto-trio-bar');
     ['1 听','2 跟读','3 小测'].forEach((label,i)=>{
-      const seg = trioEl('span','koto-trio-seg'+(i+1===step?' is-on':i+1<step?' is-done':''),label);
+      const seg = trioEl('button','koto-trio-seg'+(i+1===step?' is-on':i+1<step?' is-done':''),label);
+      seg.type='button';
+      seg.setAttribute('aria-pressed', i+1===step ? 'true' : 'false');
+      seg.addEventListener('click',()=>{
+        if (i+1===step) return;
+        trioClearTimer(); stopAllAudio();
+        try { trioState.recognition?.abort?.(); } catch(_){}
+        trioState.recognition = null;
+        trioState.step = i+1; trioState.answered = false; trioRender();
+      });
       bar.append(seg);
     });
     trioPanel.append(bar);
