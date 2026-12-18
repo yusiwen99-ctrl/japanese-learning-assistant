@@ -133,6 +133,7 @@ export function mountParticleWall(container, detailContainer, allLegoData, handl
     tile.type = 'button';
     tile.className = 'koto-particle-tile';
     tile.dataset.particle = item.p;
+    tile.dataset.group = ['は','が','も'].includes(item.p) ? 'topic' : ['を','と','の','か'].includes(item.p) ? 'relation' : 'place';
     tile.setAttribute('aria-pressed', 'false');
 
     const ch = document.createElement('span');
