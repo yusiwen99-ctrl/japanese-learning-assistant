@@ -131,35 +131,42 @@ async function boot() {
   if (!response.ok) throw new Error('新版主外壳加载失败：HTTP ' + response.status);
   host.innerHTML = await response.text();
 
-  // Do not debounce or cancel legitimate taps: serialize every audio request in order.
+  // Preserve every tap in FIFO order. Wait for the real engine completion event; never debounce clicks.
   if (window.KotonohaAudio && !window.__kotoAudioQueueInstalled) {
     const engine = window.KotonohaAudio;
     const queue = [];
     let busy = false;
+    let pollTimer = null;
     const runNext = () => {
       if (busy || !queue.length) return;
       busy = true;
       const job = queue.shift();
-      let settled = false;
-      const finish = () => {
-        if (settled) return;
-        settled = true;
-        const delay = Math.max(180, Math.min(900, Array.from(job.text || '').length * 55));
-        window.setTimeout(() => { busy = false; runNext(); }, delay);
-      };
-      try {
-        const result = job.invoke();
-        if (result && typeof result.then === 'function') result.finally(finish);
-        else finish();
-      } catch (_) { finish(); }
+      const started = Date.now();
+      try { job.invoke(); } catch (_) {}
+      const maxWait = Math.max(5000, Math.min(20000, Array.from(job.text || '').length * 420));
+      pollTimer = window.setInterval(() => {
+        let status = '';
+        try { status = engine.getDiagnostics?.().lastPlaybackEvent || ''; } catch (_) {}
+        if (['ended','error','missing','idle'].includes(status) || Date.now()-started > maxWait) {
+          window.clearInterval(pollTimer); pollTimer = null; busy = false; runNext();
+        }
+      }, 90);
     };
     window.KotonohaAudio = new Proxy(engine, {
       get(target, property) {
         const value = Reflect.get(target, property, target);
-        if (['playText', 'playEntry', 'playDictionary'].includes(property) && typeof value === 'function') {
+        if (property === 'stop' && typeof value === 'function') {
+          return (...args) => {
+            queue.length = 0;
+            if (pollTimer) { window.clearInterval(pollTimer); pollTimer = null; }
+            busy = false;
+            return value.apply(target,args);
+          };
+        }
+        if (['playText','playEntry','playDictionary'].includes(property) && typeof value === 'function') {
           return (...args) => {
             const text = property === 'playText' || property === 'playDictionary' ? String(args[0] || '') : String(args[3] || '');
-            queue.push({ text, invoke: () => value.apply(target, args) });
+            queue.push({text,invoke:()=>value.apply(target,args)});
             runNext();
             return true;
           };
@@ -168,6 +175,31 @@ async function boot() {
       }
     });
     window.__kotoAudioQueueInstalled = true;
+  }
+
+  // Delay TTS only after cancel() has actually been called; do not enqueue silent unlock utterances.
+  if (window.speechSynthesis && !window.__kotoSpeechCancelGapInstalled) {
+    const synth = window.speechSynthesis;
+    const nativeCancel = synth.cancel.bind(synth);
+    const nativeSpeak = synth.speak.bind(synth);
+    let lastCancelAt = 0;
+    try {
+      synth.cancel = function(...args) { lastCancelAt = Date.now(); return nativeCancel(...args); };
+      synth.speak = function(utterance) {
+        const wait = Math.max(0, 130 - (Date.now() - lastCancelAt));
+        if (wait) window.setTimeout(() => { try { nativeSpeak(utterance); } catch (_) {} }, wait);
+        else nativeSpeak(utterance);
+      };
+      window.__kotoSpeechCancelGapInstalled = true;
+    } catch (_) {}
+  }
+
+  // Keep the actual user gesture synchronous for MP3/TTS playback; no silent speech unlock.
+  if (typeof window.speak === 'function' && !window.__kotoSpeakGestureInstalled) {
+    window.speak = function(text,button) { return window.KotonohaAudio?.playText(String(text ?? ''),null,button) ?? false; };
+    if (typeof window.speakEntry === 'function') window.speakEntry = function(id,text,button) { return window.KotonohaAudio?.playEntry(String(id),null,button,String(text||'')) ?? false; };
+    if (typeof window.playVerbDictionaryAudio === 'function') window.playVerbDictionaryAudio = function(text,button) { return window.KotonohaAudio?.playDictionary(String(text),null,button) ?? false; };
+    window.__kotoSpeakGestureInstalled = true;
   }
   const heroImage = document.getElementById('koto-hero-img');
   heroImage?.addEventListener('error', () => { heroImage.style.display = 'none'; });
@@ -285,7 +317,7 @@ async function boot() {
       button.setAttribute('aria-selected',String(button.dataset.ptab===tab));
     });
     const page = map[tab];
-    const particleWall = document.getElementById('koto-particle-wall-mount')?.parentElement;
+    const particleWall = document.getElementById('koto-particle-panel');
     const practiceContent = document.getElementById('koto-practice-content');
     if (practiceContent) practiceContent.hidden = tab==='particles';
     if (particleWall) particleWall.hidden = tab!=='particles';
@@ -298,6 +330,14 @@ async function boot() {
     button.addEventListener('click', () => {
       v2Api?.showView('practice');
       selectPracticeTab(button.dataset.ptab);
+    });
+  });
+
+  const particleSearch = document.getElementById('koto-particle-search');
+  particleSearch?.addEventListener('input', () => {
+    const query = particleSearch.value.trim().toLowerCase();
+    document.querySelectorAll('#koto-particle-wall-mount .koto-particle-tile').forEach(tile => {
+      tile.hidden = !!query && !(tile.textContent||'').toLowerCase().includes(query);
     });
   });
 
