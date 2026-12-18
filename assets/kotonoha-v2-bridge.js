@@ -1,5 +1,5 @@
 import { initKotonohaV2 } from './kotonoha-v2-init.js?v=20261218-furigana-1';
-import { annotateFurigana } from './kotonoha-v2-renderers.js?v=20261218-reading-fix-2';
+import { annotateFurigana } from './kotonoha-v2-renderers.js?v=20261218-reading-fix-3';
 
 const waitFor = (test, timeout = 25000) => new Promise(resolve => {
   const started = Date.now();

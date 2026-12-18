@@ -1776,3 +1776,29 @@ body.koto-v2 .page{animation:none!important;transform:none!important}
 #koto-reading-mount .reading-lego--particle .reading-lego-chip{background-color:#CD7A52;color:#FFFDF8}
 #koto-reading-mount .reading-lego--predicate .reading-lego-chip{background-color:#33523F;color:#FFFDF8}
 #koto-reading-mount .reading-vocab-chip{background-image:var(--koto-texture-layers)!important;background-size:var(--koto-texture-size)!important;border:1px solid var(--koto-line-soft,#E4DCCB)!important}
+
+/* 短文页去雾对效果图 (Quinn 18:49): 句卡干净奶白无斑驳云纹, 字色加深字重600,
+   比例按效果图缩小一圈, 标题01同基线不下沉. 防抖: 无动画/滤镜/backdrop. */
+#koto-reading-mount{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+#koto-reading-mount .reading-article-title{display:flex;flex-wrap:wrap;align-items:baseline;font-size:30px!important;line-height:1.34;color:#1E3A2C!important}
+#koto-reading-mount .reading-title-num{flex:0 0 54px;width:54px;color:#9DB29A}
+#koto-reading-mount .reading-title-rest{flex:1 1 auto;white-space:nowrap}
+#koto-reading-mount .reading-title-line2{flex:0 0 100%;padding-left:54px;box-sizing:border-box;white-space:nowrap}
+#koto-reading-mount .reading-scene-banner{height:180px!important;margin-bottom:14px}
+#koto-reading-mount .reading-display-controls{gap:6px;margin-bottom:10px}
+#koto-reading-mount .reading-toggle{height:36px;padding:0 2px!important;font-size:14px!important;background-color:#FFFCF4!important;background-image:none!important;color:#33523F!important}
+#koto-reading-mount .reading-toggle.is-on{background-color:#2C4A38!important;color:#FFFDF8!important}
+#koto-reading-mount .reading-speed-control{margin-bottom:14px;gap:8px}
+#koto-reading-mount .reading-speed-group{height:44px;align-items:stretch;background-color:#FFFCF4;background-image:none}
+#koto-reading-mount .reading-speed-button{padding:0 16px!important;font-size:14px!important}
+#koto-reading-mount .reading-fullplay{min-height:44px;padding:5px 18px 5px 14px!important;background:#2C4A38!important}
+#koto-reading-mount .reading-fullplay-text b{font-size:15px}
+#koto-reading-mount .reading-sentence-card{background-color:#FFFCF4!important;background-image:none!important;border:1px solid #E7DEC9!important;border-radius:15px!important;padding:14px!important;margin-bottom:10px;gap:9px 10px}
+#koto-reading-mount .reading-sentence-number{width:34px;height:34px;font-size:14px;background:#A9B99B}
+#koto-reading-mount .reading-dimension.reading-japanese p{font-size:17.5px!important;line-height:1.95!important;color:#1E3A2C!important;font-weight:600}
+#koto-reading-mount .reading-chinese p{font-size:13.5px!important;color:#4A5D50!important}
+#koto-reading-mount .reading-kana p,#koto-reading-mount .reading-romaji p{color:#5C6E60!important}
+#koto-reading-mount .reading-play-button{min-height:32px!important;padding:4px 10px!important;font-size:12.5px!important;background-color:#FFFCF4!important;background-image:none!important;color:#2C4A38!important}
+#koto-reading-mount .reading-play-button.is-queue-playing{background-color:#2C4A38!important;color:#FFFDF8!important}
+#koto-reading-mount .reading-lego-chip{background-image:none;box-shadow:none;color:#1E3A2C;font-weight:600}
+#koto-reading-mount .reading-vocab-chip{background-image:none!important}
