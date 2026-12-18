@@ -951,3 +951,25 @@ body.koto-v2::before{content:"";position:fixed;inset:0;pointer-events:none;opaci
 .koto-pd-foot button{border:1px solid #E4DCCB;background:#FBF6E9!important;border-radius:999px;padding:5px 12px;font-size:12px;color:#24402F;cursor:pointer}
 .koto-pd-foot button:disabled{opacity:.4}
 .koto-pd-foot button[data-act="shadow"]{margin-left:auto;background:#C9D2B8!important;border-color:transparent}
+
+/* ===== 助词打样修正（Quinn 14:16）：牛皮纸纹理/暖底/去英文/面板不变形 ===== */
+:root{--koto-paper:#F3EAD8;--koto-paper-warm:rgba(239,229,208,.72);--koto-paper-line:#DCCFB2;--koto-ink-deep:#24402F;--koto-paper-texture:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27240%27%20height%3D%27240%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%270.9%27%20numOctaves%3D%272%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20type%3D%27matrix%27%20values%3D%270%200%200%200%200.45%200%200%200%200%200.36%200%200%200%200%200.22%200%200%200%200.55%200%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27240%27%20height%3D%27240%27%20filter%3D%27url%28%2523n%29%27%20opacity%3D%270.8%27%2F%3E%3C%2Fsvg%3E")}
+body.koto-v2{background-color:var(--koto-paper)!important;background-image:var(--koto-paper-texture),repeating-linear-gradient(0deg,rgba(120,95,55,.025) 0 1px,transparent 1px 5px),repeating-linear-gradient(90deg,rgba(120,95,55,.02) 0 1px,transparent 1px 7px),linear-gradient(180deg,#F6EEDC,#F1E6D0)!important;background-size:240px 240px,auto,auto,auto}
+.koto-brand{color:var(--koto-ink-deep)!important;font-weight:600}
+#koto-practice-tabs .koto-tab{background:var(--koto-paper-warm)!important;border-color:var(--koto-paper-line)!important;color:var(--koto-ink-deep)}
+#koto-practice-tabs .koto-tab.is-active{background:#33523F!important;color:#fff!important}
+#koto-particle-panel .koto-particle-search{background:var(--koto-paper-warm)!important;border-color:var(--koto-paper-line)!important}
+#koto-particle-panel .koto-particle-eyebrow{letter-spacing:.08em}
+#koto-particle-panel .koto-particle-tile{height:96px!important;min-height:96px!important}
+#koto-particle-panel .koto-particle-char{font-size:37px!important}
+#koto-particle-panel .koto-particle-icon{bottom:8px}
+.koto-pd-panel{background:rgba(246,238,220,.82)!important;border-color:var(--koto-paper-line)!important}
+.koto-pd-body{align-items:flex-start}
+.koto-pd-card{flex-basis:88px}
+.koto-pd-blocks{gap:7px 6px;row-gap:10px;align-items:flex-start}
+.koto-pd-block{max-width:100%}
+.koto-pd-block b{max-width:100%;overflow-wrap:anywhere;text-align:center}
+.koto-pd-block--long b{font-size:15.5px;padding:8px 9px}
+.koto-pd-block small{white-space:normal;text-align:center;line-height:1.25}
+.koto-pd-foot{flex-wrap:wrap}
+.koto-pd-topic,.koto-pd-play,.koto-pd-foot button{background:var(--koto-paper-warm)!important}

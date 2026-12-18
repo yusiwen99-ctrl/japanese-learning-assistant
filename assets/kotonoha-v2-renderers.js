@@ -193,8 +193,7 @@ export function mountParticleWall(container, detailContainer, allLegoData, handl
           <div class="koto-pd-head">
             <span class="koto-pd-leaf" aria-hidden="true">✿</span>
             <span class="koto-pd-title">展开 · ${escapeHtml(item.p)}</span>
-            <span class="koto-pd-detail">DETAIL</span>
-            <span class="koto-pd-topic">${escapeHtml(item.hint.split('').slice(0,2).join(''))} · ${escapeHtml(item.en.split(' ·')[0])}</span>
+            <span class="koto-pd-topic">${escapeHtml(item.hint)}</span>
           </div>
           <div class="koto-pd-body">
             <div class="koto-pd-card" data-particle="${escapeHtml(item.p)}">
@@ -204,10 +203,10 @@ export function mountParticleWall(container, detailContainer, allLegoData, handl
             </div>
             <div class="koto-pd-main">
               <div class="koto-pd-main-head">
-                <span>✿ 句子拼装 · SENTENCE BLOCKS</span>
+                <span>✿ 句子拼装</span>
                 <button type="button" class="koto-pd-play" data-act="play">♪ 播放 ▶</button>
               </div>
-              ${m ? `<div class="koto-pd-blocks">${blocks.map((b,i)=>`${i?'<span class="koto-pd-arrow">→</span>':''}<span class="koto-pd-block koto-pd-block--${escapeHtml(b.type||'other')}"><i></i><b>${escapeHtml(b.text)}</b><small>${escapeHtml(b.label||'')}</small></span>`).join('')}<button type="button" class="koto-pd-round" data-act="play" aria-label="播放例句">▶</button></div>
+              ${m ? `<div class="koto-pd-blocks">${blocks.map(b=>`<span class="koto-pd-block koto-pd-block--${escapeHtml(b.type||'other')}${b.text.length>=5?' koto-pd-block--long':''}"><i></i><b>${escapeHtml(b.text)}</b><small>${escapeHtml(b.label||'')}</small></span>`).join('')}</div>
               <p class="koto-pd-cn">${escapeHtml(m.cn || '')}</p>
               <p class="koto-pd-jp">${escapeHtml(m.jp || '')}</p>` : '<p class="koto-pd-cn">这个助词的例句正在整理中。</p>'}
               <div class="koto-pd-foot">
@@ -242,7 +241,6 @@ export function mountParticleWall(container, detailContainer, allLegoData, handl
     tile.innerHTML = `<span class="koto-particle-check" aria-hidden="true">✓</span>
       <span class="koto-particle-char">${escapeHtml(item.p)}</span>
       <span class="koto-particle-hint">${escapeHtml(item.hint)}</span>
-      <span class="koto-particle-en">${escapeHtml(item.en)}</span>
       <span class="koto-particle-icon">${particleIcon(item.icon)}</span>`;
     tile.onclick = () => {
       grid.querySelectorAll('.koto-particle-tile').forEach(node => { node.classList.toggle('is-selected', node === tile); node.setAttribute('aria-pressed', String(node === tile)); });
