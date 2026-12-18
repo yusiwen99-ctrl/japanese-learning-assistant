@@ -18,8 +18,8 @@
 
   <section class="koto-view" data-koto-view="home">
     <figure style="margin:0 0 22px;">
-      <div id="koto-hero-box" style="width:100%;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:#ECE8DE;position:relative;">
-        <img id="koto-hero-img" src="" alt="今日小镇街景" style="width:100%;height:100%;object-fit:cover;display:block;" />
+      <div id="koto-hero-box" style="width:100%;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#C98A5B 0%,#D9B49A 48%,#A9B9A1 100%);position:relative;">
+        <img id="koto-hero-img" src="" alt="" aria-hidden="true" style="width:100%;height:100%;object-fit:cover;display:none;" />
         <div style="position:absolute;left:16px;bottom:14px;color:#F4F2EC;text-shadow:0 1px 6px rgba(0,0,0,0.35);">
           <div id="koto-hero-greeting" style="font-family:var(--font-serif);font-size:20px;">こんにちは</div>
           <div id="koto-hero-weather" style="font-size:12px;opacity:0.92;"></div>
@@ -30,24 +30,24 @@
       <div class="koto-row-main">
         <p class="koto-section-label" style="margin:0 0 4px;">前回の学習</p>
         <p class="koto-row-title" id="koto-continue-title">N5 第1课｜名词判断句</p>
-        <p class="koto-row-sub">ツヅキ（继续阅读）</p>
+        <p class="koto-row-sub">つづきから（继续学习）</p>
       </div>
       <span class="koto-tag koto-tag--leaf">继续</span>
     </div>
     <p class="koto-section-label">学習ツール</p>
     <div class="koto-row-list">
       <div class="koto-row" data-koto-open="tool-demonstrative">
-        <img class="koto-row-thumb" src="" alt="指示词拆解工作台" />
+        <span class="koto-thumb-placeholder" aria-hidden="true"></span>
         <div class="koto-row-main"><p class="koto-row-title">指示词拆解工作台</p><p class="koto-row-sub">これ・それ・あれ / ここ・そこ・あそこ</p></div>
         <span class="koto-tag koto-tag--terracotta">场景</span>
       </div>
       <div class="koto-row" data-koto-open="tool-verb">
-        <img class="koto-row-thumb" src="" alt="动词拆解工作台" />
+        <span class="koto-thumb-placeholder" aria-hidden="true"></span>
         <div class="koto-row-main"><p class="koto-row-title">动词拆解工作台</p><p class="koto-row-sub">三步判断 · 乐高拼装</p></div>
         <span class="koto-tag koto-tag--leaf">拼装</span>
       </div>
       <div class="koto-row" data-koto-open="tool-guide">
-        <img class="koto-row-thumb" src="" alt="自学防懵锦囊" />
+        <span class="koto-thumb-placeholder" aria-hidden="true"></span>
         <div class="koto-row-main"><p class="koto-row-title">自学防懵锦囊</p><p class="koto-row-sub">N5 完整 25 课 · 卡壳即查</p></div>
         <span class="koto-tag koto-tag--terracotta">25课</span>
       </div>
@@ -98,7 +98,7 @@
       <span>待复习 <strong id="koto-me-due">--</strong></span>
     </div>
     <p class="koto-section-label">今日の復習</p>
-    <div id="koto-review-queue-mount" style="padding:12px 0;color:var(--ink-muted);font-size:13px;">统一复习队列挂载位（待接原 storage 数据）</div>
+    <div id="koto-review-queue-mount" style="padding:12px 0;color:var(--ink-muted);font-size:14px;">复习项目会在完成课程与练习后逐步汇总；目前可从下方「錯題復習」查看已记录的错题。</div>
     <div class="koto-row-list">
       <div class="koto-row" data-koto-open="me-records"><div class="koto-row-main"><p class="koto-row-title">学習記録</p></div></div>
       <div class="koto-row" data-koto-open="me-mistakes"><div class="koto-row-main"><p class="koto-row-title">錯題復習</p></div></div>
@@ -107,6 +107,8 @@
       <div class="koto-row" data-koto-open="me-datacenter"><div class="koto-row-main"><p class="koto-row-title">データセンター</p></div></div>
     </div>
   </section>
+
+  <section class="koto-view" data-koto-view="course" hidden><button type="button" class="koto-tag koto-tag--ink" id="koto-course-back" style="border:none;cursor:pointer;margin-bottom:12px;">← 返回学習</button><p class="koto-section-label">课程学习 · N5 / N4</p><div id="koto-course-status" class="koto-row-sub">课程内容正在载入…</div></section>
 
   <section class="koto-view" data-koto-view="tool-guide" hidden>
     <button type="button" class="koto-tag koto-tag--ink" id="koto-back-home" style="border:none;cursor:pointer;margin-bottom:12px;">← 返回首页</button>
