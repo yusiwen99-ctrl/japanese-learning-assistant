@@ -477,10 +477,10 @@ const syncVocabScene=()=>{
   const sp=document.querySelector('#flashcardSpeech span');if(sp&&sp.textContent!=='跟读')sp.textContent='跟读';
   const kanaEl=document.getElementById('flashcardKana');
   if(kanaEl&&word){
-    // 声调划线: accent 数字小标保留, 假名上方陶土高低线 (东京音)
+    // 声调线简化: 只画高拍一条线+落点小竖线, 低拍不画, 无数字标 (东京音)
     let pitchEl=kanaEl.parentElement.querySelector('.koto-pitch-line');
     if(!pitchEl){pitchEl=document.createElement('div');pitchEl.className='koto-pitch-line';kanaEl.before(pitchEl);}
-    const accent=(window.KOTONOHA_PITCH_ACCENTS||new Map()).get(String(word.jp||'')+'\u0000'+String(word.kana||''));
+    const accent=/^[0-5]$/.test(String(word.accent))?Number(word.accent):(window.KOTONOHA_PITCH_ACCENTS||new Map()).get(String(word.jp||'')+'\u0000'+String(word.kana||''));
     const key=word.jp+'|'+word.kana+'|'+accent;
     if(pitchEl.dataset.key!==key){
       pitchEl.dataset.key=key;pitchEl.replaceChildren();
@@ -495,7 +495,6 @@ const syncVocabScene=()=>{
           const cell=document.createElement('span');
           cell.className='koto-pitch-mora is-'+level(i);
           cell.style.width=(m.length)+'em';
-          if(i<morae.length-1&&level(i)!==level(i+1))cell.classList.add('has-step');
           if(accent>=1&&i===accent-1&&i<morae.length-1)cell.classList.add('is-drop');
           pitchEl.append(cell);
         });

@@ -104,7 +104,7 @@ assert(appCss.includes('.vocab-illustration--list') && appCss.includes('.vocab-i
 assert(appJs.includes('function formatQuestionHtml(value)') && appJs.includes("replace(/\\\\n/g,'<br>')") && appJs.includes('formatQuestionHtml(q.question)'), 'Literal \\n question-stem normalization is missing');
 
 assert(vocabulary.every(word => typeof word.accent === 'string' && typeof word.example === 'string' && typeof word.exampleZh === 'string'), 'All vocabulary entries must carry explicit accent/example fields');
-assert(vocabulary.every(word => !word.accent || ['⓪','①','②','③'].includes(word.accent)), 'Only verified Tokyo accent nucleus markers ⓪①②③ may be stored');
+assert(vocabulary.every(word => ['0','1','2','3','4','5'].includes(word.accent) && typeof word.accentSource === 'string' && word.accentSource.length > 0), 'All 446 words must carry Tokyo accent 0-5 with source note');
 assert(vocabulary.every(word => word.example.length >= 5 && word.example.length <= 12), 'Every vocabulary example must stay within 5–12 Japanese characters');
 const allowedVocabularyCategories = ['demonstratives','people','food_items','places','time_numbers','verbs','adj_adv','expressions'];
 assert(vocabulary.every(word => typeof word.pos === 'string' && word.pos.length > 0 && allowedVocabularyCategories.includes(word.category)), 'Every vocabulary entry must preserve pos and use one of the eight semantic categories');
