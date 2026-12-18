@@ -284,7 +284,7 @@ async function boot() {
     document.querySelectorAll('#lessonList .lesson[data-lesson-id], #n4LessonList .lesson[data-lesson-id]').forEach(row => {
       if (row.querySelector('.koto-lesson-cover')) return;
       const lessonId=row.dataset.lessonId||'';
-      const match=lessonId.match(/^(n5|n4)-l(\\d{2})$/);
+      const match=lessonId.match(/^(n5|n4)-l(\d{2})$/);
       const cover=document.createElement('span');
       cover.className='koto-lesson-cover';
       cover.textContent=match ? match[1].toUpperCase()+' · '+match[2] : 'LESSON';
