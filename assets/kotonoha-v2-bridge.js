@@ -446,12 +446,22 @@ const enhanceDemonstrative = () => {
 
 const kanaToRomaji=(k)=>{const m={'きゃ':'kya','きゅ':'kyu','きょ':'kyo','しゃ':'sha','しゅ':'shu','しょ':'sho','ちゃ':'cha','ちゅ':'chu','ちょ':'cho','にゃ':'nya','にゅ':'nyu','にょ':'nyo','ひゃ':'hya','ひゅ':'hyu','ひょ':'hyo','みゃ':'mya','みゅ':'myu','みょ':'myo','りゃ':'rya','りゅ':'ryu','りょ':'ryo','ぎゃ':'gya','ぎゅ':'gyu','ぎょ':'gyo','じゃ':'ja','じゅ':'ju','じょ':'jo','ぢゃ':'ja','ぢゅ':'ju','ぢょ':'jo','びゃ':'bya','びゅ':'byu','びょ':'byo','ぴゃ':'pya','ぴゅ':'pyu','ぴょ':'pyo','あ':'a','い':'i','う':'u','え':'e','お':'o','か':'ka','き':'ki','く':'ku','け':'ke','こ':'ko','さ':'sa','し':'shi','す':'su','せ':'se','そ':'so','た':'ta','ち':'chi','つ':'tsu','て':'te','と':'to','な':'na','に':'ni','ぬ':'nu','ね':'ne','の':'no','は':'ha','ひ':'hi','ふ':'fu','へ':'he','ほ':'ho','ま':'ma','み':'mi','む':'mu','め':'me','も':'mo','や':'ya','ゆ':'yu','よ':'yo','ら':'ra','り':'ri','る':'ru','れ':'re','ろ':'ro','わ':'wa','を':'wo','ん':'n','が':'ga','ぎ':'gi','ぐ':'gu','げ':'ge','ご':'go','ざ':'za','じ':'ji','ず':'zu','ぜ':'ze','ぞ':'zo','だ':'da','ぢ':'ji','づ':'zu','で':'de','ど':'do','ば':'ba','び':'bi','ぶ':'bu','べ':'be','ぼ':'bo','ぱ':'pa','ぴ':'pi','ぷ':'pu','ぺ':'pe','ぽ':'po','ぁ':'a','ぃ':'i','ぅ':'u','ぇ':'e','ぉ':'o','ー':'-'};
 let out='';for(let i=0;i<k.length;i++){const two=k.slice(i,i+2);if(m[two]){out+=m[two];i++;continue;}const c=k[i];if(c==='っ'){const n=m[k.slice(i+1,i+3)]||m[k[i+1]]||'';out+=n[0]||'';continue;}out+=m[c]||c;}return out;};
-const VOCAB_SCENES={food_items:'./images/covers/vocab-yaoya.svg',places:'./images/tools/tool-demonstrative.svg',people:'./images/covers/cover-n5.svg',demonstratives:'./images/tools/tool-demonstrative.svg',verbs:'./images/tools/tool-verb.svg',time_numbers:'./images/covers/cover-osaka.svg',adj_adv:'./images/tools/tool-guide.svg',expressions:'./images/covers/kana-classroom.svg'};
+const VOCAB_SCENE_DIR='./images/words-cat/';
+const VOCAB_KEYWORD_SCENES=[[/頑張|努力|勉強|目標|上達|発音|試験|宿題/,'ganbaru'],[/走|運動|スポーツ|泳|散歩/,'running'],[/山|景色|自然|森/,'yama'],[/海|温泉|旅行|観光|飛行機|暑|夏/,'umi'],[/雨|傘/,'ame'],[/雪|寒|冬/,'yuki'],[/魚|寿司|サーモン/,'sakana-ichiba'],[/野菜|納豆|食品|原材料|包装|衛生|検品|殺菌|加熱|冷却|混合|計量|充填|密封|洗浄|製造|作業|安全|受入れ/,'yaoya'],[/ご飯|料理|食べ|納豆/,'gohan'],[/コーヒー|お茶|飲/,'cafe'],[/買い物|スーパー|お金|雑誌|新聞|かばん|時計|安い|高い/,'supermarket'],[/本|辞書|読|書|図書館/,'toshokan'],[/駅|電車|新幹線|交通|乗/,'eki'],[/バス/,'basu'],[/自転車/,'jitensha'],[/空港|東京|大阪|都会|町|市/,'toshi'],[/会社|会議|仕事|働|エンジニア|研究/,'shigoto'],[/病院|医者|健康|病気/,'byoin'],[/銀行/,'ginko'],[/ホテル|予約|滞在|部屋/,'hotel'],[/郵便|手紙|連絡|確認/,'post'],[/公園|猫|犬|遊/,'koen'],[/家|自宅|帰|玄関|家族|母|父|独身/,'genkan'],[/学校|教室|先生|学生|授業|日本語|英語|会話|説明|質問|聞|話/,'kyoshitsu'],[/掃除|清掃|洗|片付/,'souji'],[/映画|音楽|写真/,'cafe'],[/朝|夜|今日|明日|昨日|毎日|時間|曜日|午前|午後|来週|月|日|午前/,'desk'],[/静か|きれい|便利|有名|元気|好き|大切|若い|強い/,'midori'],[/大きい|小さい|新しい|古い|路地/,'roji'],[/眠|休|寝/,'fuyu-heya'],[/水/,'gohan'],[/机|椅子|ノート|鉛筆|ペン/,'desk'],[/テレビ/,'kazoku'],[/食堂|レストラン/,'cafe'],[/海外|中国|日本/,'umi'],[/行|来|歩|出|入/,'gakko-michi'],[/作|買|売/,'kitchen'],[/見|会|知|分|思|考/,'desk']];
+const VOCAB_CATEGORY_POOLS={food_items:['yaoya','gohan','sakana-ichiba','supermarket','cafe','kitchen'],places:['eki','basu','koen','toshokan','byoin','hotel','toshi','roji','post','ginko'],people:['kyoshitsu','kazoku','shigoto','gakko-michi','genkan'],demonstratives:['jitensha','roji','koen','toshi','midori'],verbs:['ganbaru','running','kitchen','souji','gakko-michi','desk','shigoto','koen'],time_numbers:['desk','kyoshitsu','eki','midori','fuyu-heya'],adj_adv:['koen','midori','umi','cafe','yuki','ame','roji'],expressions:['ganbaru','kyoshitsu','cafe','umi','koen','kazoku','desk','toshi']};
+const vocabSceneFor=(word)=>{
+  if(!word)return VOCAB_SCENE_DIR+'yaoya.svg';
+  const jp=word.jp||'';
+  for(const [re,name] of VOCAB_KEYWORD_SCENES)if(re.test(jp))return VOCAB_SCENE_DIR+name+'.svg';
+  const pool=VOCAB_CATEGORY_POOLS[word.category]||['yaoya'];
+  const n=parseInt(String(word.id||'').replace(/\D/g,''),10)||0;
+  return VOCAB_SCENE_DIR+pool[n%pool.length]+'.svg';
+};
 const syncVocabScene=()=>{
   const img=document.querySelector('#flashcardIllustration img.koto-vocab-scene'); if(!img)return;
   const jp=document.getElementById('flashcardJapanese')?.textContent?.replace(/[⓪①②③④⑤⑥⑦⑧⑨]/g,'').replace(/N5$/,'').trim();
   const word=(window.KOTONOHA_WORDS||[]).find(w=>w.jp===jp);
-  const src=VOCAB_SCENES[word?.category]||'./images/covers/vocab-yaoya.svg';
+  const src=vocabSceneFor(word);
   if(!img.src.endsWith(src.replace('./','')))img.src=src;
   img.alt=word?('分类场景图 · '+(word.zh||word.jp)):'';
   const ill=document.getElementById('flashcardIllustration');
@@ -516,11 +526,15 @@ const enhanceVocab=()=>{
     if(row.querySelector('.koto-vocab-thumb'))return;
     const w=(window.KOTONOHA_WORDS||[]).find(x=>x.id===row.dataset.vocabId);
     const img=document.createElement('img');img.className='koto-vocab-thumb';img.loading='lazy';img.alt='';
-    img.src=VOCAB_SCENES[w?.category]||'./images/covers/vocab-yaoya.svg';
+    img.src=vocabSceneFor(w);
     row.querySelector('.vocab-word-layout')?.prepend(img);});};
   addThumbs();
   const wl=document.getElementById('wordList');
   if(wl)new MutationObserver(addThumbs).observe(wl,{childList:true});
+  const navPrev=document.getElementById('flashcardPrevious'),navNext=document.getElementById('flashcardNext'),navShuffle=document.getElementById('flashcardShuffle');
+  if(navPrev)navPrev.textContent='‹ 上一张';
+  if(navNext)navNext.textContent='下一张 ›';
+  if(navShuffle)navShuffle.textContent='⇄ 随机';
   syncVocabScene();setTimeout(syncVocabScene,600);setTimeout(syncVocabScene,1800);
 };
 
