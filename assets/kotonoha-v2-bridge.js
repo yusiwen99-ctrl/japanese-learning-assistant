@@ -963,8 +963,6 @@ async function boot() {
   const weekdays=['日曜日','月曜日','火曜日','水曜日','木曜日','金曜日','土曜日'];
   const dateEl=document.getElementById('koto-hero-date');
   if(dateEl)dateEl.textContent=(now.getMonth()+1)+'月'+now.getDate()+'日・'+weekdays[now.getDay()];
-  const clockEl=document.getElementById('koto-hero-clock');
-  if(clockEl)clockEl.textContent=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
 
 
   const learnSearch=document.getElementById('koto-learn-search');

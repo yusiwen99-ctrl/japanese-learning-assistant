@@ -1283,3 +1283,36 @@ body.koto-v2 .koto-me-inner .card,body.koto-v2 .koto-me-inner .profile-group,bod
 .koto-greeting-vertical{display:flex;flex-direction:column;align-items:center;gap:7px;writing-mode:horizontal-tb;letter-spacing:.18em;line-height:1}
 .koto-greeting-vertical i{writing-mode:vertical-rl;font-style:normal}
 .koto-greeting-vertical span{width:6px;height:6px;border-radius:50%;background:var(--accent-terracotta,#B85C38)}
+
+/* fix3: greeting horizontal three segments (three vertical columns side by side, right-to-left) */
+.koto-greeting-vertical{display:flex;flex-direction:row-reverse;align-items:flex-start;gap:9px;writing-mode:horizontal-tb;letter-spacing:.22em;line-height:1}
+.koto-greeting-vertical i{writing-mode:vertical-rl;font-style:normal}
+.koto-greeting-vertical span{align-self:flex-end;margin-bottom:2px}
+/* fix3: no numbers overlaid on hero image */
+#koto-hero-box figcaption{display:none!important}
+
+/* fix3: verb workbench font/color unified with site (structure unchanged) */
+#vw-workbench,body.koto-v2 #vw-workbench{font-family:"Hiragino Sans","PingFang SC","Noto Sans JP",sans-serif;color:#24402F}
+#vw-workbench h1,#vw-workbench h2,#vw-workbench h3,#vw-workbench .vw-entry span,#vw-workbench .vw-target-main>strong,#vw-workbench .vw-highlight,#vw-workbench .vw-highlight-word,#vw-workbench .vw-highlight-kana,#vw-workbench .vw-core,#vw-workbench .vw-ending,#vw-workbench .vw-result,#vw-workbench .vw-example strong{font-family:var(--font-serif)}
+#vw-workbench .vw-panel,#vw-workbench .vw-build,#vw-workbench .vw-diagnosis,#vw-workbench .vw-target-main,#vw-workbench .vw-trap,#vw-workbench .vw-tip{background-color:rgba(248,241,226,.6)!important;background-image:var(--koto-texture-layers)!important;border:1px solid var(--koto-line-soft,#E4DCCB)!important;box-shadow:none!important;color:#24402F}
+#vw-workbench .vw-entry{background-color:rgba(201,210,184,.45)!important;background-image:var(--koto-texture-layers)!important;border-color:var(--koto-line-soft,#E4DCCB)!important;color:#24402F;box-shadow:none!important}
+#vw-workbench .vw-entry-tips{background-color:rgba(239,195,166,.4)!important}
+#vw-workbench .vw-entry small,#vw-workbench .vw-pick small,#vw-workbench .vw-diagnosis>small,#vw-workbench .vw-example small,#vw-workbench .vw-example span{color:#6B7A6E!important}
+#vw-workbench .vw-pick,#vw-workbench .vw-actions button,#vw-workbench .vw-tabs button,#vw-workbench .vw-tip-filter button,#vw-workbench .vw-example{background-color:rgba(255,253,248,.75)!important;background-image:var(--koto-texture-layers)!important;border-color:var(--koto-line-soft,#E4DCCB)!important;color:#24402F}
+#vw-workbench .vw-pick.active,#vw-workbench .vw-tabs button.active{background-color:rgba(201,210,184,.65)!important;border-color:#7A8B74!important;color:#24402F!important}
+#vw-workbench .vw-tip-filter button.active{background:#33523F!important;border-color:#33523F!important;color:#FFFDF8!important}
+#vw-workbench .vw-level{background:rgba(201,210,184,.7)!important;color:#33523F!important}
+#vw-workbench .vw-highlight b,#vw-workbench .vw-highlight-word b,#vw-workbench .vw-highlight-kana b{color:#B85C38!important}
+#vw-workbench .vw-core{background-color:#C9D2B8!important;background-image:var(--koto-texture-layers)!important;color:#24402F!important}
+#vw-workbench .vw-ending{background-color:#EFC3A6!important;background-image:var(--koto-texture-layers)!important;color:#8A3B1E!important}
+#vw-workbench .vw-feedback{background:rgba(248,241,226,.8)!important;color:#24402F}
+#vw-workbench .vw-feedback.good{background:rgba(201,210,184,.55)!important;color:#33523F!important}
+#vw-workbench .vw-feedback.bad{background:rgba(239,195,166,.5)!important;color:#8A3B1E!important}
+#vw-workbench .vw-rule,#vw-workbench .vw-step-note,#vw-workbench .vw-step-lock{background:rgba(248,241,226,.7)!important;border-color:var(--koto-line-soft,#E4DCCB)!important;color:#4A5D50!important}
+#vw-workbench .vw-tip summary span,#vw-workbench .vw-tip-heading span,#vw-workbench .vw-tip-body .vw-tip-section>b{color:#B85C38!important}
+#vw-workbench .vw-tip .vw-tip-arrow{border-color:#7A8B74!important}
+#vw-workbench .vw-actions button.is-correct{background:rgba(201,210,184,.8)!important;border-color:#33523F!important;color:#24402F!important}
+#vw-workbench .vw-actions button.is-wrong{background:rgba(239,195,166,.75)!important;border-color:#B85C38!important;color:#8A3B1E!important}
+#vw-workbench .vw-actions button:disabled{background:rgba(246,240,228,.7)!important;border-color:var(--koto-line-soft,#E4DCCB)!important;color:#A79B83!important}
+#vw-workbench .vw-example .vw-example-label.wrong{color:#B85C38!important}
+#vw-workbench .vw-example .vw-example-label.correct{color:#33523F!important}
