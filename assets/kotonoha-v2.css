@@ -1968,3 +1968,18 @@ body.koto-v2 #koto-course-detail-mount .koto-course-tabs button[aria-selected="t
 body.koto-v2 .koto-bottom-nav .is-active,body.koto-v2 .koto-bottom-nav [aria-selected="true"],body.koto-v2 .tabs .is-active{background-color:transparent!important;color:#274C3D!important}
 body.koto-v2 #koto-reading-mount .reading-toggle.is-on,body.koto-v2 #koto-reading-mount .reading-fullplay,body.koto-v2 #koto-reading-mount .reading-play-button.is-queue-playing{background-color:#274C3D!important;color:#FFF9F0!important}
 body.koto-v2 #koto-reading-mount .reading-article-title{color:#17382A!important;font-weight:700!important}
+
+/* ===== 乐高谓语合并 (Quinn 19:25): 好きです 一块谓语, 前面的字不挤.
+   标注缩短不截断, 块宽按字数+余量. 防抖: 纯色无动画/滤镜. */
+body.koto-v2 #koto-course-detail-mount .koto-block-label{overflow:visible!important;text-overflow:clip!important;white-space:nowrap!important}
+body.koto-v2 #koto-course-detail-mount .koto-block-chip{letter-spacing:0!important}
+body.koto-v2 #koto-particle-detail-mount .koto-pd-blocks{display:flex!important;flex-wrap:nowrap!important;gap:3px!important;align-items:stretch!important;width:100%!important;box-sizing:border-box!important}
+body.koto-v2 #koto-particle-detail-mount .koto-pd-arrow{flex:0 0 auto!important;align-self:center!important;font-size:11px!important;color:#C4B491!important}
+body.koto-v2 #koto-particle-detail-mount .koto-pd-block{flex-basis:0!important;flex-shrink:1!important;min-width:0!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;overflow:visible!important}
+body.koto-v2 #koto-particle-detail-mount .koto-pd-block i{display:none!important}
+body.koto-v2 #koto-particle-detail-mount .koto-pd-block b{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:44px!important;min-height:44px!important;box-sizing:border-box!important;padding:0 3px!important;border-radius:9px!important;font-size:var(--lego-font,16px)!important;font-weight:700!important;line-height:1.25!important;white-space:nowrap!important;overflow:hidden!important;letter-spacing:0!important}
+body.koto-v2 #koto-particle-detail-mount .koto-pd-block b ruby{white-space:nowrap!important}
+body.koto-v2 #koto-particle-detail-mount .koto-pd-block b ruby rt{font-size:8.5px!important;line-height:1.1!important}
+body.koto-v2 #koto-particle-detail-mount .koto-pd-block small{font-size:10px!important;line-height:1.35!important;text-align:center!important;white-space:nowrap!important;overflow:visible!important;max-width:none!important}
+body.koto-v2 #koto-reading-mount .reading-lego-chip{white-space:nowrap!important;letter-spacing:0!important;word-break:normal!important}
+body.koto-v2 #koto-reading-mount .reading-lego-label{white-space:nowrap!important;word-break:normal!important}

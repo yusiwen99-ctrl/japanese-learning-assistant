@@ -208,7 +208,7 @@ export function renderLegoSentence(item, { onPlay, onShadow, index } = {}) {
     const block = document.createElement('div');
     const safeType = escapeHtml(b.type || 'other');
     block.className = `koto-block koto-block--${safeType}`;
-    block.style.setProperty('flex-grow',String(Math.max(1,[...String(b.text||'')].length)),'important');
+    block.style.setProperty('flex-grow',String([...String(b.text||'')].length+1.4),'important');
 
     const chip = document.createElement('span');
     chip.className = 'koto-block-chip';
@@ -328,42 +328,35 @@ export function mountGuideN5(container, guideList, { onPlay } = {}) {
 }
 
 
-// 展开面板展示层拆分（Quinn 对比效果图）：谓语含句尾时拆成 名词+です 等，
-// 块间箭头、成分·释义标注。只拆展示，不改原始标注数据。
-const PD_GLOSS = { '私':'我','あなた':'你','彼':'他','彼女':'她','私たち':'我们','これ':'这','それ':'那','あれ':'那（远）','ここ':'这里','そこ':'那里','あそこ':'那里（远）','何':'什么','どこ':'哪里','だれ':'谁','いつ':'什么时候','学生':'学生','先生':'老师','会社員':'公司职员','中国人':'中国人','日本人':'日本人','本':'书','車':'车','教室':'教室','部屋':'房间' };
-const PD_PARTICLE_ROLE = { 'は':'话题助词','が':'主语助词','を':'宾语助词','に':'落脚助词','へ':'方向助词','で':'舞台助词','と':'同伴助词','から':'起点助词','まで':'终点助词','も':'也助词','の':'所属助词','か':'疑问助词' };
-function pdLabel(b) {
-  const t = b.text.replace(/[。？?]$/,'');
-  if (b.type === 'particle') return `${PD_PARTICLE_ROLE[t] || '助词'}·——`;
-  if (b.type === 'topic') return PD_GLOSS[t] && ['私','あなた','彼','彼女','私たち','これ','それ','あれ'].includes(t) ? `代词·${PD_GLOSS[t]}` : `话题·${PD_GLOSS[t] || t}`;
-  const names = { subject:'主语', object:'宾语', place:'地点', time:'时间', adverb:'副词', modifier:'修饰', other:'名词', predicate:'谓语' };
-  return `${names[b.type] || '成分'}·${PD_GLOSS[t] || t}`;
+// 乐高展示层 (Quinn 19:25): 谓语整块不拆, 好きです/学生です/わかります
+// 一块墨绿标注「谓语」; 句尾纯句尾块 (です/ます等) 与前一实词块合并;
+// 其余标注缩短为 主语/话题/对象/助词/副词/地点 等, 不截断. 只改展示, 不改数据.
+const PD_PURE_ENDING = /^(です|でした|ではありません|じゃありません|ます|ません|ました|ませんでした|ください|ですか|ますか)$/;
+function pdShortLabel(b) {
+  if (b.type === 'predicate') return '谓语';
+  if (b.type === 'particle') return '助词';
+  const raw = String(b.label || '');
+  const head = raw.split('·')[0];
+  const map = { '对象主语':'对象', '疑问对象':'对象', '疑问主语':'主语', '疑问副词':'副词', '数量疑问':'数量', '疑问时间':'时间', '话题':'话题', '主语':'主语', '对象':'对象', '地点':'地点', '目的地':'地点', '时间':'时间', '副词':'副词', '数量':'数量', '时长':'时间', '交通工具':'地点', '来源':'地点', '起点':'地点', '终点':'地点', '目的':'对象', '修饰':'修饰', '应答':'应答', '感叹':'感叹' };
+  if (map[head]) return map[head];
+  const names = { topic:'话题', subject:'主语', object:'对象', place:'地点', time:'时间', adverb:'副词', modifier:'修饰', other:'名词' };
+  return names[b.type] || head || '成分';
 }
 function pdSplitBlocks(blocks) {
   const out = [];
   for (const b of blocks) {
-    if (b.type !== 'predicate') { out.push({ ...b, label: pdLabel(b) }); continue; }
-    let t = b.text.replace(/[。？?]$/,'');
-    let tailKa = null;
-    if (/(です|ます)か$/.test(t)) { tailKa = 'か'; t = t.slice(0,-1); }
-    const rules = [
-      ['ではありません','判断·不是'],['じゃありません','判断·不是'],
-      ['しませんでした','动词·没做'],['しません','动词·不做'],['しました','动词·做了'],['します','动词·做'],
-      ['ませんでした','句尾·没…'],['ません','句尾·不…'],['ました','句尾·…了'],['ます','句尾·礼貌'],
-      ['でした','判断·是（过去）'],['です','判断·是'],['ください','请求·请']
-    ];
-    let done = false;
-    for (const [suf, lab] of rules) {
-      if (t.length > suf.length && t.endsWith(suf)) {
-        const head = t.slice(0, -suf.length);
-        const headType = suf.startsWith('し') || suf === 'ください' ? 'other' : (/(です|でした|ではありません|じゃありません)$/.test(suf) ? 'other' : 'predicate');
-        out.push({ text: head, type: headType, label: headType === 'other' ? `名词·${PD_GLOSS[head] || head}` : `动词·${head}` });
-        out.push({ text: suf, type: 'predicate', label: lab });
-        done = true; break;
-      }
+    const text = String(b.text || '').replace(/[。？?]$/, '');
+    if (!text) continue;
+    const prev = out[out.length - 1];
+    // 句尾纯句尾块与前一实词块合并成谓语 (右側+です -> 右側です)
+    if (b.type === 'predicate' && PD_PURE_ENDING.test(text) && prev && prev.type !== 'particle' && prev.type !== 'predicate') {
+      prev.text += text; prev.type = 'predicate'; prev.label = '谓语'; continue;
     }
-    if (!done) out.push({ text: t, type: 'predicate', label: '谓语' });
-    if (tailKa) out.push({ text: 'か', type: 'particle', label: pdLabel({type:'particle',text:'か'}) });
+    // 连续谓语块合并 (ご利用くださいまして+ありがとうございました)
+    if (b.type === 'predicate' && prev && prev.type === 'predicate' && !/[、,]$/.test(prev.text)) {
+      prev.text += text; prev.label = '谓语'; continue;
+    }
+    out.push({ text, type: b.type || 'other', label: pdShortLabel(b) });
   }
   return out;
 }
@@ -381,6 +374,8 @@ export function mountParticleWall(container, detailContainer, allLegoData, handl
     const draw = () => {
       const m = matched[idx];
       const blocks = pdSplitBlocks((m?.blocks || []).filter(b => b.text !== '。'));
+      const pdChars = blocks.reduce((n,b)=>n+[...b.text].length,0);
+      const pdFont = pdChars<=9?19:pdChars<=12?17:pdChars<=15?15:pdChars<=18?13.5:12;
       detailContainer.innerHTML = `
         <div class="koto-pd-panel">
           <div class="koto-pd-head">
@@ -401,7 +396,7 @@ export function mountParticleWall(container, detailContainer, allLegoData, handl
               <div class="koto-pd-main-head">
                 <span>✿ 句子拼装</span>
               </div>
-              ${m ? `<div class="koto-pd-blocks">${blocks.map((b,i)=>`${i?'<span class="koto-pd-arrow" aria-hidden="true">→</span>':''}<span class="koto-pd-block koto-pd-block--${escapeHtml(b.type||'other')}${b.text.length>=5?' koto-pd-block--long':''}"><i></i><b>${escapeHtml(b.text)}</b><small>${escapeHtml(b.label||'')}</small></span>`).join('')}</div>
+              ${m ? `<div class="koto-pd-blocks" style="--lego-font:${pdFont}px">${blocks.map((b,i)=>`${i?'<span class="koto-pd-arrow" aria-hidden="true">→</span>':''}<span class="koto-pd-block koto-pd-block--${escapeHtml(b.type||'other')}" style="flex-grow:${[...b.text].length+1.4}"><i></i><b>${escapeHtml(b.text)}</b><small>${escapeHtml(b.label||'')}</small></span>`).join('')}</div>
               <div class="koto-pd-trans">
                 <div><p class="koto-pd-cn">${escapeHtml(m.cn || '')}</p>${m.romaji ? `<p class="koto-pd-romaji">${escapeHtml(m.romaji)}</p>` : ''}</div>
                 <button type="button" class="koto-pd-round" data-act="play" aria-label="播放">▶</button>

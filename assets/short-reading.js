@@ -46,12 +46,23 @@ const READING_LEGO={
 };
 const SPEAKER_SVG='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18 6a8.5 8.5 0 0 1 0 12"/></svg>';
 function renderLego(sentence){
- const blocks=READING_LEGO[sentence.jp];if(!blocks)return null;
+ const raw=READING_LEGO[sentence.jp];if(!raw)return null;
+ // 谓语合并 (Quinn 19:25): 右側+です -> 右側です 一块谓语; 连续谓语合并; 标注缩短
+ const blocks=[];
+ raw.forEach(([text,reading,label,type])=>{
+  const prev=blocks[blocks.length-1];
+  const pureEnding=/^(です|でした|ではありません|じゃありません|ます|ません|ました|ませんでした|ください)$/.test(text);
+  if(type==='predicate'&&prev&&((pureEnding&&prev[3]!=='particle'&&prev[3]!=='predicate')||(prev[3]==='predicate'&&!/[、,]$/.test(prev[0])))){
+   prev[0]+=text;prev[1]=(prev[1]===prev[0].slice(0,-text.length)?prev[0]:prev[1]+reading);prev[2]='谓语';prev[3]='predicate';return;
+  }
+  const short=type==='predicate'?'谓语':type==='particle'?'助词':String(label).split('・')[0];
+  blocks.push([text,reading,short,type]);
+ });
  const wrap=document.createElement('div');wrap.className='reading-lego';wrap.hidden=true;
- const row=document.createElement('div');row.className='reading-lego-blocks';const totalChars=blocks.reduce((n,b)=>n+String(b[0]).length,0);row.style.setProperty('--lego-font',(totalChars<=14?18:totalChars<=20?16:totalChars<=27?13.5:totalChars<=34?11.5:10.5)+'px');row.dataset.count=String(blocks.length);
+ const row=document.createElement('div');row.className='reading-lego-blocks';const totalChars=blocks.reduce((n,b)=>n+String(b[0]).length,0);row.style.setProperty('--lego-font',(totalChars<=12?18:totalChars<=16?16:totalChars<=22?14:totalChars<=30?12:10.5)+'px');row.dataset.count=String(blocks.length);
  blocks.forEach(([text,reading,label,type],i)=>{
   if(i>0){const arrow=document.createElement('span');arrow.className='reading-lego-arrow';arrow.textContent='›';row.append(arrow);}
-  const item=document.createElement('span');item.className='reading-lego-item reading-lego--'+type;item.style.flexGrow=String(Math.max(2,text.length));
+  const item=document.createElement('span');item.className='reading-lego-item reading-lego--'+type;item.style.flexGrow=String(text.length+1.4);
   const rd=document.createElement('small');rd.className='reading-lego-reading';rd.textContent=reading===text?'':reading;
   const chip=document.createElement('b');chip.className='reading-lego-chip'+(text.length>10?' reading-lego-chip--long':'');chip.textContent=text;
   const lb=document.createElement('small');lb.className='reading-lego-label';lb.textContent=label;

@@ -1,5 +1,5 @@
-import { initKotonohaV2 } from './kotonoha-v2-init.js?v=20261218-color-deep-1';
-import { annotateFurigana } from './kotonoha-v2-renderers.js?v=20261218-color-deep-1';
+import { initKotonohaV2 } from './kotonoha-v2-init.js?v=20261218-lego-merge-1';
+import { annotateFurigana } from './kotonoha-v2-renderers.js?v=20261218-lego-merge-1';
 
 const waitFor = (test, timeout = 25000) => new Promise(resolve => {
   const started = Date.now();
