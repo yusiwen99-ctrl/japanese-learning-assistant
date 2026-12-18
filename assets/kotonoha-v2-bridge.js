@@ -147,27 +147,28 @@ async function boot() {
         }
       }, 90);
     };
-    window.KotonohaAudio = new Proxy(engine, {
-      get(target, property) {
-        const value = Reflect.get(target, property, target);
+    window.KotonohaAudio = new Proxy({}, {
+      get(_facade, property) {
+        const value = Reflect.get(engine, property, engine);
         if (property === 'stop' && typeof value === 'function') {
           return (...args) => {
             queue.length = 0;
             if (pollTimer) { window.clearInterval(pollTimer); pollTimer = null; }
             busy = false;
-            return value.apply(target,args);
+            return value.apply(engine,args);
           };
         }
         if (['playText','playEntry','playDictionary'].includes(property) && typeof value === 'function') {
           return (...args) => {
             const text = property === 'playText' || property === 'playDictionary' ? String(args[0] || '') : String(args[3] || '');
-            queue.push({text,invoke:()=>value.apply(target,args)});
+            queue.push({text,invoke:()=>value.apply(engine,args)});
             runNext();
             return true;
           };
         }
-        return typeof value === 'function' ? value.bind(target) : value;
-      }
+        return typeof value === 'function' ? value.bind(engine) : value;
+      },
+      has(_facade, property) { return property in engine; }
     });
     window.__kotoAudioQueueInstalled = true;
   }
