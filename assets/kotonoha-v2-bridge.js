@@ -1,4 +1,4 @@
-import { initKotonohaV2 } from './kotonoha-v2-init.js?v=20261218-v2-3';
+import { initKotonohaV2 } from './kotonoha-v2-init.js?v=20261218-v2-4';
 
 const waitFor = (test, timeout = 25000) => new Promise(resolve => {
   const started = Date.now();
