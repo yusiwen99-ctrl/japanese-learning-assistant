@@ -5,7 +5,7 @@
  *       原有 timer.js / storage.js / backup.js 通过 adapters 回调接入
  * ========================================================= */
 import { loadKotonohaDatasets, resolveHeroWeather } from './kotonoha-v2-config.js?v=20261218-v2';
-import { mountGuideN5, mountParticleWall, mountLessonLego } from './kotonoha-v2-renderers.js?v=20261218-v2-1';
+import { mountGuideN5, mountParticleWall, mountLessonLego } from './kotonoha-v2-renderers.js?v=20261218-v2-2';
 
 export async function initKotonohaV2(adapters = {}) {
   const {
@@ -25,7 +25,7 @@ export async function initKotonohaV2(adapters = {}) {
   function showView(viewName) {
     document.body.classList.remove('koto-course-embedded');
     views.forEach(v => { v.hidden = v.dataset.kotoView !== viewName; });
-    navBtns.forEach(b => b.classList.toggle('is-active', b.dataset.kotoNav === viewName));
+    navBtns.forEach(b => b.classList.toggle('is-active', b.dataset.kotoNav === (viewName === 'course' ? 'learn' : viewName)));
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
