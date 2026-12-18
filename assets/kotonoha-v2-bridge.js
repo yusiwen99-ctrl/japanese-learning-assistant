@@ -444,14 +444,29 @@ const enhanceDemonstrative = () => {
 };
 
 
-const VOCAB_SCENES={food_items:'./images/covers/vocab-yaoya.svg',places:'./images/tools/tool-demonstrative.svg',people:'./images/hero/hero-day.svg',demonstratives:'./images/tools/tool-demonstrative.svg',verbs:'./images/tools/tool-verb.svg',time_numbers:'./images/covers/cover-osaka.svg',adj_adv:'./images/hero/hero-morning.svg',expressions:'./images/covers/kana-classroom.svg'};
+const kanaToRomaji=(k)=>{const m={'きゃ':'kya','きゅ':'kyu','きょ':'kyo','しゃ':'sha','しゅ':'shu','しょ':'sho','ちゃ':'cha','ちゅ':'chu','ちょ':'cho','にゃ':'nya','にゅ':'nyu','にょ':'nyo','ひゃ':'hya','ひゅ':'hyu','ひょ':'hyo','みゃ':'mya','みゅ':'myu','みょ':'myo','りゃ':'rya','りゅ':'ryu','りょ':'ryo','ぎゃ':'gya','ぎゅ':'gyu','ぎょ':'gyo','じゃ':'ja','じゅ':'ju','じょ':'jo','ぢゃ':'ja','ぢゅ':'ju','ぢょ':'jo','びゃ':'bya','びゅ':'byu','びょ':'byo','ぴゃ':'pya','ぴゅ':'pyu','ぴょ':'pyo','あ':'a','い':'i','う':'u','え':'e','お':'o','か':'ka','き':'ki','く':'ku','け':'ke','こ':'ko','さ':'sa','し':'shi','す':'su','せ':'se','そ':'so','た':'ta','ち':'chi','つ':'tsu','て':'te','と':'to','な':'na','に':'ni','ぬ':'nu','ね':'ne','の':'no','は':'ha','ひ':'hi','ふ':'fu','へ':'he','ほ':'ho','ま':'ma','み':'mi','む':'mu','め':'me','も':'mo','や':'ya','ゆ':'yu','よ':'yo','ら':'ra','り':'ri','る':'ru','れ':'re','ろ':'ro','わ':'wa','を':'wo','ん':'n','が':'ga','ぎ':'gi','ぐ':'gu','げ':'ge','ご':'go','ざ':'za','じ':'ji','ず':'zu','ぜ':'ze','ぞ':'zo','だ':'da','ぢ':'ji','づ':'zu','で':'de','ど':'do','ば':'ba','び':'bi','ぶ':'bu','べ':'be','ぼ':'bo','ぱ':'pa','ぴ':'pi','ぷ':'pu','ぺ':'pe','ぽ':'po','ぁ':'a','ぃ':'i','ぅ':'u','ぇ':'e','ぉ':'o','ー':'-'};
+let out='';for(let i=0;i<k.length;i++){const two=k.slice(i,i+2);if(m[two]){out+=m[two];i++;continue;}const c=k[i];if(c==='っ'){const n=m[k.slice(i+1,i+3)]||m[k[i+1]]||'';out+=n[0]||'';continue;}out+=m[c]||c;}return out;};
+const VOCAB_SCENES={food_items:'./images/covers/vocab-yaoya.svg',places:'./images/tools/tool-demonstrative.svg',people:'./images/covers/cover-n5.svg',demonstratives:'./images/tools/tool-demonstrative.svg',verbs:'./images/tools/tool-verb.svg',time_numbers:'./images/covers/cover-osaka.svg',adj_adv:'./images/tools/tool-guide.svg',expressions:'./images/covers/kana-classroom.svg'};
 const syncVocabScene=()=>{
   const img=document.querySelector('#flashcardIllustration img.koto-vocab-scene'); if(!img)return;
-  const jp=document.getElementById('flashcardJapanese')?.textContent?.replace(/[⓪①②③④⑤⑥⑦⑧⑨]/g,'').trim();
+  const jp=document.getElementById('flashcardJapanese')?.textContent?.replace(/[⓪①②③④⑤⑥⑦⑧⑨]/g,'').replace(/N5$/,'').trim();
   const word=(window.KOTONOHA_WORDS||[]).find(w=>w.jp===jp);
   const src=VOCAB_SCENES[word?.category]||'./images/covers/vocab-yaoya.svg';
   if(!img.src.endsWith(src.replace('./','')))img.src=src;
   img.alt=word?('分类场景图 · '+(word.zh||word.jp)):'';
+  const ill=document.getElementById('flashcardIllustration');
+  if(ill&&!ill.querySelector('.koto-vocab-caption')){const c=document.createElement('span');c.className='koto-vocab-caption';c.textContent='分類シーン';ill.append(c);}
+  const ex=document.getElementById('flashcardExtra');
+  if(word&&ex){const t=word.example?('例：'+word.example+(word.exampleZh?'　'+word.exampleZh:'')):'';if(ex.textContent!==t)ex.textContent=t;}
+  const jpBox=document.getElementById('flashcardJapanese');
+  if(word&&jpBox&&!jpBox.querySelector('.koto-vocab-level')){const lv=document.createElement('span');lv.className='koto-vocab-level';lv.textContent='N5';jpBox.append(lv);}
+  const knownCount=(()=>{try{return (JSON.parse(localStorage.getItem('jpStudyApp_v1')||'{}').known||[]).length;}catch(e){return 0;}})();
+  const total=(window.KOTONOHA_WORDS||[]).length||446;
+  const bar=document.querySelector('.koto-vocab-progress-fill');if(bar)bar.style.width=Math.round(knownCount/total*100)+'%';
+  const ptxt=document.querySelector('.koto-vocab-progress-text');if(ptxt)ptxt.textContent=knownCount+' / '+total;
+  const sp=document.querySelector('#flashcardSpeech span');if(sp&&sp.textContent!=='跟读')sp.textContent='跟读';
+  const kanaEl=document.getElementById('flashcardKana');
+  if(kanaEl&&word){let r=kanaEl.parentElement.querySelector('.koto-vocab-romaji');if(!r){r=document.createElement('div');r.className='koto-vocab-romaji';kanaEl.after(r);}const roma=kanaToRomaji(word.kana||'');if(r.textContent!==roma)r.textContent=roma;}
 };
 const enhanceVocab=()=>{
   const page=document.getElementById('vocab'); if(!page||page.dataset.kotoEnhanced)return;
@@ -469,7 +484,44 @@ const enhanceVocab=()=>{
   }
   const jpEl=document.getElementById('flashcardJapanese');
   if(jpEl)new MutationObserver(syncVocabScene).observe(jpEl,{childList:true,characterData:true,subtree:true});
-  syncVocabScene();
+  // 效果图重建: 搜索+筛选图标, 分类改名排序, 已掌握+进度行, 列表小图
+  const search=document.getElementById('search');
+  if(search&&!document.querySelector('.koto-vocab-search-row')){
+    const row=document.createElement('div');row.className='koto-vocab-search-row';search.before(row);row.append(search);
+    const fb=document.createElement('button');fb.type='button';fb.className='koto-vocab-filter-btn';fb.setAttribute('aria-label','筛选');
+    fb.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>';
+    fb.onclick=()=>document.getElementById('vocabStatusTabs')?.classList.toggle('is-open');
+    row.append(fb);
+  }
+  const LABELS={'全部':'全部','饮食与日常物品':'食物','地点与场所设施':'交通','时间、日期与数字':'数字','寒暄与高频表达':'日常','人物、身份与国家':'人物','核心动词':'动词','形容词与副词':'形容词','指示词与疑问词（重点）':'指示词'};
+  const ORDER=['全部','食物','交通','数字','日常','人物','动词','形容词','指示词'];
+  const renameChips=()=>{const host=document.getElementById('vocabCategoryTabs');if(!host)return;
+    host.querySelectorAll('button').forEach(b=>{const m=b.textContent.trim().match(/^(.*?)\s+(\d+)$/);if(m&&LABELS[m[1]])b.textContent=LABELS[m[1]];});
+    [...host.children].sort((a,b)=>ORDER.indexOf(a.textContent.trim())-ORDER.indexOf(b.textContent.trim())).forEach(n=>host.append(n));};
+  renameChips();
+  const chipHost=document.getElementById('vocabCategoryTabs');
+  if(chipHost)new MutationObserver(()=>{if([...chipHost.children].some(b=>/\d/.test(b.textContent)))renameChips();}).observe(chipHost,{childList:true});
+  const actions=document.querySelector('#flashcardCard .flashcard-actions-grid');
+  const knownBtn=document.getElementById('flashcardKnown');
+  if(actions&&knownBtn&&!document.querySelector('.koto-vocab-progress-row')){
+    const row=document.createElement('div');row.className='koto-vocab-progress-row';
+    const track=document.createElement('div');track.className='koto-vocab-progress-track';
+    const fill=document.createElement('div');fill.className='koto-vocab-progress-fill';track.append(fill);
+    const txt=document.createElement('span');txt.className='koto-vocab-progress-text';
+    actions.after(row);row.append(knownBtn,track,txt);
+  }
+  const speechBtn=document.getElementById('flashcardSpeech');
+  if(speechBtn){const sp=speechBtn.querySelector('span');if(sp)sp.textContent='跟读';}
+  const addThumbs=()=>{document.querySelectorAll('#wordList .word').forEach(row=>{
+    if(row.querySelector('.koto-vocab-thumb'))return;
+    const w=(window.KOTONOHA_WORDS||[]).find(x=>x.id===row.dataset.vocabId);
+    const img=document.createElement('img');img.className='koto-vocab-thumb';img.loading='lazy';img.alt='';
+    img.src=VOCAB_SCENES[w?.category]||'./images/covers/vocab-yaoya.svg';
+    row.querySelector('.vocab-word-layout')?.prepend(img);});};
+  addThumbs();
+  const wl=document.getElementById('wordList');
+  if(wl)new MutationObserver(addThumbs).observe(wl,{childList:true});
+  syncVocabScene();setTimeout(syncVocabScene,600);setTimeout(syncVocabScene,1800);
 };
 
 const enhanceReading = (articleId) => {

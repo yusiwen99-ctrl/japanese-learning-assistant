@@ -2074,3 +2074,85 @@ body.koto-v2 #koto-practice-content .secondary,body.koto-v2 #koto-practice-conte
 body.koto-v2 #koto-practice-content .option,body.koto-v2 #koto-practice-content [class*="option"]{background:transparent!important;border:0!important;border-bottom:1px solid #E3D5BE!important;border-radius:0!important;color:#1C3D2E!important;text-align:left!important;box-shadow:none!important}
 body.koto-v2 #koto-practice-content .row{flex-wrap:wrap!important;gap:8px!important}
 body.koto-v2 #koto-practice-content .pill{white-space:nowrap!important;padding:6px 12px!important}
+
+/* ===== 词汇页完善 (Quinn 20:21): 照效果图 场景图上/单词大字/
+   假名罗马音/释义例句/听发音跟读已掌握/筛选横滑/卡融底细线/字深.
+   分类图兜底: 图注明示分类场景图, 非一词一图. 防抖纯色. */
+body.koto-v2 #vocab #search{height:40px!important;border-radius:999px!important;background:#FFF9F0!important;border:1px solid #E3D5BE!important;color:#1C3D2E!important;font-weight:600!important}
+body.koto-v2 #vocabCategoryTabs,body.koto-v2 #vocabStatusTabs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;gap:7px!important;scrollbar-width:none!important;padding:8px 0 2px!important}
+body.koto-v2 #vocabCategoryTabs::-webkit-scrollbar,body.koto-v2 #vocabStatusTabs::-webkit-scrollbar{display:none!important}
+body.koto-v2 #vocabCategoryTabs button,body.koto-v2 #vocabStatusTabs button{flex:0 0 auto!important;white-space:nowrap!important;height:32px!important;padding:0 14px!important;border-radius:999px!important;background:#FFF9F0!important;border:1px solid #E3D5BE!important;color:#2A4A3A!important;font-size:13px!important;font-weight:600!important}
+body.koto-v2 #vocabCategoryTabs button.is-active,body.koto-v2 #vocabStatusTabs button.is-active{background:#274C3D!important;color:#FFF9F0!important;border-color:#274C3D!important}
+body.koto-v2 #flashcardCard{background:#FBF2E4!important;border:1px solid #E3D5BE!important;border-radius:18px!important;padding:14px!important;box-shadow:none!important}
+body.koto-v2 #flashcardIllustration{order:-1!important;margin:0 0 14px!important;border-radius:14px!important;overflow:hidden!important;position:relative!important}
+body.koto-v2 #flashcardIllustration img.koto-vocab-scene{width:100%!important;height:190px!important;object-fit:cover!important;display:block!important}
+body.koto-v2 .koto-vocab-caption{position:absolute!important;right:10px!important;bottom:8px!important;background:rgba(18,46,33,.72)!important;color:#FFF9F0!important;font-size:11px!important;font-weight:600!important;padding:3px 9px!important;border-radius:999px!important}
+body.koto-v2 #flashcardJapanese{font-size:44px!important;line-height:1.15!important;color:#122E21!important;font-weight:700!important}
+body.koto-v2 #flashcardKana{font-size:15px!important;color:#2A4A3A!important;font-weight:600!important;margin-top:4px!important}
+body.koto-v2 .koto-vocab-romaji{font-size:12.5px!important;color:#5A6E5E!important;font-weight:600!important;letter-spacing:.04em!important}
+body.koto-v2 #flashcardMeaning{font-size:19px!important;color:#122E21!important;font-weight:700!important;margin:8px 0 2px!important}
+body.koto-v2 #flashcardMeta,body.koto-v2 #flashcardExtra{font-size:13.5px!important;color:#2A4A3A!important;font-weight:600!important;line-height:1.65!important}
+body.koto-v2 #flashcardCard .flashcard-actions-grid{display:flex!important;gap:8px!important;margin-top:14px!important}
+body.koto-v2 #flashcardCard .flashcard-actions-grid button{flex:1!important;height:44px!important;border-radius:999px!important;font-size:14.5px!important;font-weight:700!important}
+body.koto-v2 #flashcardAudio{background:#274C3D!important;color:#FFF9F0!important;border:1px solid #274C3D!important}
+body.koto-v2 #flashcardSpeech,body.koto-v2 #flashcardKnown{background:#FFF9F0!important;color:#274C3D!important;border:1px solid #E3D5BE!important}
+body.koto-v2 #flashcardCard .flashcard-nav-grid{display:flex!important;gap:8px!important;margin-top:9px!important}
+body.koto-v2 #flashcardCard .flashcard-nav-grid button{flex:1!important;height:36px!important;border-radius:999px!important;background:transparent!important;border:1px solid #E3D5BE!important;color:#2A4A3A!important;font-weight:600!important;font-size:13px!important}
+body.koto-v2 .koto-vocab-next-label{color:#122E21!important;font-weight:700!important;font-size:13px!important;letter-spacing:.1em!important;border-bottom:1px solid #E3D5BE!important}
+body.koto-v2 #wordList .card,body.koto-v2 #wordList>div{background:#FBF2E4!important;border:1px solid #E3D5BE!important;box-shadow:none!important;color:#1C3D2E!important}
+body.koto-v2 #flashcardFront{display:flex!important;flex-direction:column!important}
+body.koto-v2 #flashcardIllustration{order:0!important;background:transparent!important;padding:0!important}
+body.koto-v2 #flashcardJapanese{order:1!important}body.koto-v2 #flashcardKana{order:2!important}
+body.koto-v2 .koto-vocab-romaji{order:3!important}body.koto-v2 #flashcardMeaning{order:4!important}
+body.koto-v2 #flashcardMeta{order:5!important}body.koto-v2 #flashcardExtra{order:6!important}
+body.koto-v2 #flashcardKnown{background:#FFF9F0!important;color:#274C3D!important;border:1px solid #E3D5BE!important}
+body.koto-v2 .flashcard-speech-wrap{flex:1!important}body.koto-v2 #flashcardSpeech{width:100%!important}
+body.koto-v2 #koto-practice-content #flashcardIllustration{background:transparent!important;order:0!important}
+body.koto-v2 #koto-practice-content #flashcardJapanese{order:1!important}
+body.koto-v2 #koto-practice-content #flashcardKana{order:2!important}
+body.koto-v2 #koto-practice-content .koto-vocab-romaji{order:3!important}
+body.koto-v2 #koto-practice-content #flashcardMeaning{order:4!important}
+body.koto-v2 #koto-practice-content #flashcardMeta{order:5!important}
+body.koto-v2 #koto-practice-content #flashcardExtra{order:6!important}
+body.koto-v2 #koto-practice-content #flashcardCard #flashcardKnown{background:#FFF9F0!important;color:#274C3D!important;border:1px solid #E3D5BE!important}
+
+/* ===== 词汇照效果图重建2: 五标签文字行/搜索筛选/左对齐/N5右/
+   听发音+跟读/已掌握+进度/接下来小图行. 去英文. */
+body.koto-v2 .koto-practice-tabs{display:flex!important;justify-content:space-between!important;gap:4px!important;background:transparent!important;border:0!important;padding:2px 2px 10px!important}
+body.koto-v2 .koto-practice-tabs .koto-tab{flex:0 0 auto!important;background:transparent!important;border:0!important;color:#2A4A3A!important;font-size:14px!important;font-weight:600!important;padding:6px 12px!important;border-radius:999px!important}
+body.koto-v2 .koto-practice-tabs .koto-tab.is-active,body.koto-v2 .koto-practice-tabs .koto-tab[aria-selected="true"]{background:#274C3D!important;color:#FFF9F0!important}
+body.koto-v2 .koto-vocab-search-row{display:flex!important;gap:8px!important;align-items:center!important}
+body.koto-v2 .koto-vocab-search-row #search{flex:1!important}
+body.koto-v2 .koto-vocab-filter-btn{flex:0 0 40px!important;height:40px!important;border-radius:50%!important;background:#FFF9F0!important;border:1px solid #E3D5BE!important;color:#274C3D!important;display:flex!important;align-items:center!important;justify-content:center!important}
+body.koto-v2 #vocabStatusTabs{display:none!important}
+body.koto-v2 #vocabStatusTabs.is-open{display:flex!important}
+body.koto-v2 #flashcardCard{background:transparent!important;border:0!important;padding:6px 0 0!important}
+body.koto-v2 #flashcardCard>.row{display:none!important}
+body.koto-v2 #flashcardFront{text-align:left!important;align-items:flex-start!important}
+body.koto-v2 #flashcardIllustration{width:100%!important}
+body.koto-v2 #flashcardIllustration img.koto-vocab-scene{height:200px!important;border-radius:16px!important}
+body.koto-v2 .koto-vocab-caption{display:none!important}
+body.koto-v2 #flashcardJapanese{font-size:40px!important;width:100%!important;display:flex!important;justify-content:space-between!important;align-items:flex-start!important}
+body.koto-v2 .koto-vocab-level{font-size:12px!important;color:#5A6E5E!important;font-weight:700!important;letter-spacing:.08em!important;padding-top:8px!important}
+body.koto-v2 #flashcardMeta{display:none!important}
+body.koto-v2 #flashcardCard .flashcard-actions-grid button{height:46px!important}
+body.koto-v2 .koto-vocab-progress-row{display:flex!important;align-items:center!important;gap:12px!important;margin-top:12px!important}
+body.koto-v2 .koto-vocab-progress-row #flashcardKnown{flex:0 0 auto!important;height:38px!important;padding:0 18px!important;border-radius:999px!important;font-weight:700!important}
+body.koto-v2 .koto-vocab-progress-track{flex:1!important;height:4px!important;background:#E7DCC4!important;border-radius:99px!important;overflow:hidden!important}
+body.koto-v2 .koto-vocab-progress-fill{height:100%!important;background:#7E9A7C!important;border-radius:99px!important}
+body.koto-v2 .koto-vocab-progress-text{font-size:12.5px!important;color:#2A4A3A!important;font-weight:700!important;white-space:nowrap!important}
+body.koto-v2 #flashcardCard .flashcard-nav-grid{margin-top:14px!important}
+body.koto-v2 #wordList .word{background:transparent!important;border:0!important;border-bottom:1px solid #E3D5BE!important;border-radius:0!important;padding:10px 0!important;display:flex!important;align-items:center!important;gap:10px!important}
+body.koto-v2 #wordList .vocab-word-layout{display:flex!important;align-items:center!important;gap:12px!important;flex:1!important}
+body.koto-v2 .koto-vocab-thumb{width:52px!important;height:52px!important;object-fit:cover!important;border-radius:10px!important;flex:0 0 52px!important}
+body.koto-v2 #wordList .jp{font-size:19px!important;color:#122E21!important;font-weight:700!important}
+body.koto-v2 #wordList .kana{font-size:12px!important;color:#2A4A3A!important;font-weight:600!important}
+body.koto-v2 #wordList .meaning{font-size:12.5px!important;color:#2A4A3A!important;font-weight:600!important}
+body.koto-v2 #wordList .pill{display:none!important}
+body.koto-v2 #wordList .word>button{background:transparent!important;border:0!important;color:#274C3D!important}
+body.koto-v2 #koto-practice-content #vocab #flashcardFront{display:flex!important;flex-direction:column!important;align-items:stretch!important;text-align:left!important}
+body.koto-v2 #koto-practice-content #vocab #flashcardJapanese,body.koto-v2 #koto-practice-content #vocab #flashcardKana,body.koto-v2 #koto-practice-content #vocab .koto-vocab-romaji,body.koto-v2 #koto-practice-content #vocab #flashcardMeaning,body.koto-v2 #koto-practice-content #vocab #flashcardExtra{text-align:left!important;width:100%!important}
+body.koto-v2 #koto-practice-content #vocab #flashcardMeta{display:none!important}
+body.koto-v2 #koto-practice-tabs{display:flex!important;justify-content:space-between!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:2px 0 10px!important}
+body.koto-v2 #koto-practice-tabs .koto-tab{background:transparent!important;border:0!important;box-shadow:none!important;color:#2A4A3A!important;font-size:14px!important;font-weight:600!important;padding:6px 13px!important;border-radius:999px!important;flex:0 0 auto!important}
+body.koto-v2 #koto-practice-tabs .koto-tab.is-active{background:#274C3D!important;color:#FFF9F0!important}
