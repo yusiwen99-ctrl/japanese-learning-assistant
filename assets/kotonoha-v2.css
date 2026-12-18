@@ -2078,7 +2078,7 @@ body.koto-v2 #koto-practice-content .pill{white-space:nowrap!important;padding:6
 /* ===== 词汇页完善 (Quinn 20:21): 照效果图 场景图上/单词大字/
    假名罗马音/释义例句/听发音跟读已掌握/筛选横滑/卡融底细线/字深.
    分类图兜底: 图注明示分类场景图, 非一词一图. 防抖纯色. */
-body.koto-v2 #vocab #search{height:40px!important;border-radius:999px!important;background:#FFF9F0!important;border:1px solid #E3D5BE!important;color:#1C3D2E!important;font-weight:600!important}
+body.koto-v2 #vocab #search{height:40px!important;border-radius:999px!important;background:#FBF2E4!important;border:1px solid #E3D5BE!important;color:#1C3D2E!important;font-weight:600!important}
 body.koto-v2 #vocabCategoryTabs,body.koto-v2 #vocabStatusTabs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;gap:7px!important;scrollbar-width:none!important;padding:8px 0 2px!important}
 body.koto-v2 #vocabCategoryTabs::-webkit-scrollbar,body.koto-v2 #vocabStatusTabs::-webkit-scrollbar{display:none!important}
 body.koto-v2 #vocabCategoryTabs button,body.koto-v2 #vocabStatusTabs button{flex:0 0 auto!important;white-space:nowrap!important;height:32px!important;padding:0 14px!important;border-radius:999px!important;background:#FFF9F0!important;border:1px solid #E3D5BE!important;color:#2A4A3A!important;font-size:13px!important;font-weight:600!important}
