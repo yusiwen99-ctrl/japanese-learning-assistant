@@ -5,7 +5,7 @@
  *       原有 timer.js / storage.js / backup.js 通过 adapters 回调接入
  * ========================================================= */
 import { KOTONOHA_CONFIG, loadKotonohaDatasets, resolveHeroWeather } from './kotonoha-v2-config.js?v=20261218-lego-merge-1';
-import { mountGuideN5, mountParticleWall, mountLessonLego } from './kotonoha-v2-renderers.js?v=20261219-particle-shadow-1';
+import { mountGuideN5, mountParticleWall, mountLessonLego } from './kotonoha-v2-renderers.js?v=20261219-vocab-one-image-1';
 
 export async function initKotonohaV2(adapters = {}) {
   const {
