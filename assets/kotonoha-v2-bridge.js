@@ -280,10 +280,26 @@ async function boot() {
   const detailMount = document.getElementById('koto-course-detail-mount');
   if (modal && detailMount) detailMount.appendChild(modal);
 
+  const decorateCourseRows = () => {
+    document.querySelectorAll('#lessonList .lesson[data-lesson-id], #n4LessonList .lesson[data-lesson-id]').forEach(row => {
+      if (row.querySelector('.koto-lesson-cover')) return;
+      const lessonId=row.dataset.lessonId||'';
+      const match=lessonId.match(/^(n5|n4)-l(\\d{2})$/);
+      const cover=document.createElement('span');
+      cover.className='koto-lesson-cover';
+      cover.textContent=match ? match[1].toUpperCase()+' · '+match[2] : 'LESSON';
+      const copy=document.createElement('div');
+      copy.className='koto-lesson-row-copy';
+      while(row.firstChild)copy.append(row.firstChild);
+      row.append(cover,copy);
+      row.classList.add('koto-course-lesson-row');
+    });
+  };
+
   const originalGo = window.go;
   window.go = function(page) {
     if (page === 'home') { v2Api?.showView('home'); return; }
-    if (page === 'courses') { v2Api?.showView('course'); originalGo.call(this,page); document.getElementById('n5-review-shortcut')?.remove(); return; }
+    if (page === 'courses') { v2Api?.showView('course'); originalGo.call(this,page); document.getElementById('n5-review-shortcut')?.remove(); decorateCourseRows(); return; }
     if (page === 'shortReading') { v2Api?.showView('learn'); return; }
     if (page === 'readingDetail') {
       v2Api?.showView('reading');
@@ -297,6 +313,7 @@ async function boot() {
       originalGo.call(this,page);
       document.querySelectorAll('#koto-practice-content > .page').forEach(node => node.classList.toggle('is-v2-active',node.id===page));
       document.getElementById('n5-review-shortcut')?.remove();
+      decorateCourseRows();
       return;
     }
     if (page === 'grammar') {
