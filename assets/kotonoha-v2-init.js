@@ -39,7 +39,7 @@ export async function initKotonohaV2(adapters = {}) {
 
   document.getElementById('koto-back-home')?.addEventListener('click', () => showView('home'));
 
-  // 2. 顶栏按钮：搜索 / 振假名开关 / 计时小胶囊
+  // 2. 顶栏按钮：搜索 / 振假名开关
   document.getElementById('koto-btn-search')?.addEventListener('click', onOpenSearch);
   const furiganaBtn = document.getElementById('koto-btn-furigana');
   const syncFuriganaBtn = () => {
@@ -54,7 +54,6 @@ export async function initKotonohaV2(adapters = {}) {
     syncFuriganaBtn();
   });
   syncFuriganaBtn();
-  document.getElementById('koto-timer-pill')?.addEventListener('click', onToggleTimer);
 
   // 3. 首页时段与天气层：问候语先按时段显示，天气异步补，
   // 绝不让定位/天气请求阻塞外壳启动（iPhone Safari 定位弹窗会卡住初始化）。

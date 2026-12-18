@@ -2399,3 +2399,6 @@ body.koto-v2 #progress.koto-records-dedup .card[data-action="review"]{order:2}
 body.koto-v2 #progress.koto-records-dedup .card.koto-records-keep>b{font-size:17px;font-weight:700;color:#122E21}
 body.koto-v2 #progress.koto-records-dedup .card.koto-records-keep .sub{font-size:13.5px;font-weight:600;color:#2A4A3A;line-height:1.7}
 body.koto-v2 #progress.koto-records-dedup .card.koto-records-keep button{border:1px solid #E3D5BE;background:#FFF9F0;border-radius:999px;padding:8px 18px;font-size:13.5px;font-weight:600;color:#1C3D2E;cursor:pointer}
+
+/* 计时胶囊已去除(2026-12-18 Quinn): 计时数据后台保留, 全站不显示胶囊 */
+body.koto-v2 .koto-timer-pill{display:none!important}
