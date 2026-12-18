@@ -1,5 +1,5 @@
 import { initKotonohaV2 } from './kotonoha-v2-init.js?v=20261218-furigana-1';
-import { annotateFurigana } from './kotonoha-v2-renderers.js?v=20261218-reading-mockup-1';
+import { annotateFurigana } from './kotonoha-v2-renderers.js?v=20261218-reading-fix-1';
 
 const waitFor = (test, timeout = 25000) => new Promise(resolve => {
   const started = Date.now();
@@ -477,9 +477,13 @@ const enhanceReading = (articleId) => {
   host.dataset.readingArticleId=furiArticleId;
   const furiSentences = window.KOTONOHA_READING_SOURCES?.free_culture?.articles?.find(a => a.id === furiArticleId)?.sentences || [];
   host.querySelectorAll('.reading-sentence-card').forEach((card, i) => {
-    const sentence = furiSentences[i]; if (!sentence) return;
     const jpLine = card.querySelector('.reading-japanese .reading-char-line') || card.querySelector('.reading-jp');
-    if (jpLine && !jpLine.dataset.furigana) annotateFurigana(jpLine, sentence.jp, sentence.kana, { charSpans: jpLine.classList.contains('reading-char-line'), keywordEnd: Array.from(sentence.jp||'').indexOf('、') });
+    if (!jpLine || jpLine.dataset.furigana) return;
+    const clone = jpLine.cloneNode(true); clone.querySelectorAll('rt').forEach(r => r.remove());
+    const lineText = clone.textContent.trim();
+    const sentence = furiSentences.find(x => x.jp === lineText) || (furiSentences[i]?.jp === lineText ? furiSentences[i] : null);
+    if (!sentence) return;
+    annotateFurigana(jpLine, sentence.jp, sentence.kana, { charSpans: jpLine.classList.contains('reading-char-line'), keywordEnd: Array.from(sentence.jp||'').indexOf('、') });
   });
   if(!host.dataset.furiganaObserver){
     host.dataset.furiganaObserver='1';

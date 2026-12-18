@@ -1730,3 +1730,28 @@ body.koto-v2 .page{animation:none!important;transform:none!important}
 #koto-reading-mount .reading-fullplay-text small{color:rgba(255,253,248,.82)!important}
 #koto-reading-mount .reading-dimension{border:0!important;padding:0!important;margin:0!important;background:none!important}
 #koto-reading-mount .reading-vocab-chip{padding:7px 28px 9px!important;min-width:118px}
+
+/* 短文页对照修复 (Quinn 18:28 录屏): 标题编号不重叠, 乐高整卡宽一排横排不换行,
+   原文行高放宽振假名不挤, 播放钮缩小, 拆解入口小图标. 防抖: 无动画/滤镜. */
+#koto-reading-mount .reading-article-title{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:8px;align-items:baseline;font-size:32px!important;line-height:1.34}
+#koto-reading-mount .reading-title-num{margin-right:0;white-space:nowrap}
+#koto-reading-mount .reading-title-rest{white-space:nowrap}
+#koto-reading-mount .reading-title-line2{grid-column:2;padding-left:0;white-space:nowrap}
+#koto-reading-mount .reading-sentence-card{flex-wrap:wrap;gap:10px 11px;padding:15px 14px!important}
+#koto-reading-mount .reading-sentence-number{width:33px;height:33px;font-size:14px}
+#koto-reading-mount .reading-dimension.reading-japanese p{font-size:19.5px!important;line-height:2.05!important}
+#koto-reading-mount .reading-japanese ruby rt{font-size:.48em;line-height:1.1}
+#koto-reading-mount .reading-chinese p{margin-top:2px}
+#koto-reading-mount .reading-play-button{min-height:34px!important;padding:5px 11px!important;font-size:13px!important;gap:4px}
+#koto-reading-mount .reading-play-button svg{width:14px;height:14px}
+#koto-reading-mount .reading-lego-hint{display:inline-flex;margin-top:7px;color:#B9A888;line-height:0}
+#koto-reading-mount .reading-lego{flex:0 0 100%;margin-top:2px;padding-top:13px}
+#koto-reading-mount .reading-lego-blocks{flex-wrap:nowrap;gap:3px;align-items:stretch}
+#koto-reading-mount .reading-lego-arrow{flex:0 0 auto;align-self:center;font-size:12px;color:#C4B491;margin:0 -1px}
+#koto-reading-mount .reading-lego-item{flex:1 1 0;min-width:0;display:grid;grid-template-rows:minmax(15px,auto) 1fr auto;justify-items:stretch;gap:3px}
+#koto-reading-mount .reading-lego-reading{font-size:9.5px;line-height:1.3;min-height:15px;word-break:break-all}
+#koto-reading-mount .reading-lego-chip{display:grid;place-items:center;width:100%;box-sizing:border-box;font-size:var(--lego-font,16px);line-height:1.38;padding:8px 4px;border-radius:9px;word-break:break-all}
+#koto-reading-mount .reading-lego-chip--long{font-size:var(--lego-font,13px);padding:8px 4px}
+#koto-reading-mount .reading-lego-label{font-size:10.5px;line-height:1.35;text-align:center;word-break:break-all}
+#koto-reading-mount .reading-lego-blocks{width:100%;box-sizing:border-box}
+#koto-reading-mount .reading-lego-item{overflow:hidden}

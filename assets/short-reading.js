@@ -48,10 +48,10 @@ const SPEAKER_SVG='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" s
 function renderLego(sentence){
  const blocks=READING_LEGO[sentence.jp];if(!blocks)return null;
  const wrap=document.createElement('div');wrap.className='reading-lego';wrap.hidden=true;
- const row=document.createElement('div');row.className='reading-lego-blocks';
+ const row=document.createElement('div');row.className='reading-lego-blocks';const totalChars=blocks.reduce((n,b)=>n+String(b[0]).length,0);row.style.setProperty('--lego-font',(totalChars<=14?18:totalChars<=20?16:totalChars<=27?13.5:totalChars<=34?11.5:10.5)+'px');row.dataset.count=String(blocks.length);
  blocks.forEach(([text,reading,label,type],i)=>{
   if(i>0){const arrow=document.createElement('span');arrow.className='reading-lego-arrow';arrow.textContent='›';row.append(arrow);}
-  const item=document.createElement('span');item.className='reading-lego-item reading-lego--'+type;
+  const item=document.createElement('span');item.className='reading-lego-item reading-lego--'+type;item.style.flexGrow=String(Math.max(2,text.length));
   const rd=document.createElement('small');rd.className='reading-lego-reading';rd.textContent=reading===text?'':reading;
   const chip=document.createElement('b');chip.className='reading-lego-chip'+(text.length>10?' reading-lego-chip--long':'');chip.textContent=text;
   const lb=document.createElement('small');lb.className='reading-lego-label';lb.textContent=label;
@@ -83,16 +83,19 @@ function renderSentence(sentence,index,singlePlayback=false){
   line.append(text);body.append(line);
  });
  const lego=renderLego(sentence);
+ let hint=null;
  if(lego){
-  const hint=document.createElement('span');hint.className='reading-lego-hint';hint.textContent='拆解 ›';
-  body.append(hint,lego);
+  hint=document.createElement('span');hint.className='reading-lego-hint';hint.setAttribute('aria-hidden','true');
+  hint.innerHTML='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="9" width="7" height="7" rx="2"/><rect x="14" y="9" width="7" height="7" rx="2"/><path d="M10 12.5h4"/></svg>';
+  body.append(hint);
   card.classList.add('has-lego');
   card.addEventListener('click',()=>{
    const open=lego.hidden;lego.hidden=!open;card.classList.toggle('is-open',open);
-   hint.textContent=open?'收起 ‹':'拆解 ›';
   });
  }
- card.append(number,body,playButton);return card;
+ card.append(number,body,playButton);
+ if(lego)card.append(lego);
+ return card;
 }
 function renderSentences(article){const host=document.getElementById('readingSentenceList');if(!host)return;host.replaceChildren();(article.sentences||[]).forEach((sentence,index)=>host.append(renderSentence(sentence,index)));if(article.interaction)host.append(renderInteraction(article.interaction,(article.sentences||[]).length+1));}
 function renderInteraction(interaction,index){
