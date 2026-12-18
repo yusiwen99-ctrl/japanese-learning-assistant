@@ -1502,3 +1502,23 @@ body.koto-hide-furigana rt{visibility:hidden}
 .koto-pd-block b:has(ruby),.koto-block-chip:has(ruby){line-height:1.5}
 .koto-pd-block b ruby rt{color:rgba(255,255,255,.95)}
 .koto-pd-block--object b ruby rt,.koto-pd-block--other b ruby rt,.koto-pd-block--modifier b ruby rt,.koto-pd-block--place b ruby rt,.koto-pd-block--time b ruby rt,.koto-pd-block--adverb b ruby rt{color:#9A4A28}
+
+/* kana fix: yoon ghosting + tap jumping (Quinn 17:45)
+   Root causes: v2 forced every group to 5 columns and app.css pinned cells
+   to 68px, so two-char yoon + meta + speaker icon overflowed and the icon
+   sat on the second char (ghosting). Jumping: 100dvh shell resizes with
+   Safari chrome, group heights differ, audio speed pill toggles. */
+.koto-shell{min-height:100svh}
+html,body,#kana,#kanaArea,#kana .kana-grid,#kana .kana-cell{overflow-anchor:none}
+body:has(#kana:not(.hide)){scroll-behavior:auto}
+body:has(#kana:not(.hide)) #audioSpeedControls{display:none!important;visibility:hidden!important;pointer-events:none!important}
+#kana .koto-kana-tabs button{height:38px;padding:0!important;transform:none!important;transition:background-color .12s ease,color .12s ease!important}
+#kana .kana-grid{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:2px 4px!important}
+#kana .kana-grid--yoon{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:2px 8px!important}
+#kana .kana-cell{position:relative;display:flex!important;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box!important;height:78px!important;min-height:78px!important;max-height:78px!important;padding:8px 2px!important;overflow:hidden;background:transparent!important;border:0!important;border-bottom:1px solid rgba(160,140,100,.18)!important;border-radius:0!important;box-shadow:none!important;outline:none!important;transform:none!important;transition:background-color .12s ease!important;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;cursor:pointer}
+#kana .kana-grid--yoon .kana-cell{height:88px!important;min-height:88px!important;max-height:88px!important}
+#kana .kana-cell:active,#kana .kana-cell.is-loading,#kana .kana-cell.is-playing,#kana .kana-cell[aria-pressed="true"]{background:rgba(122,139,116,.16)!important;transform:none!important;box-shadow:none!important}
+#kana .kana-main{font-family:var(--font-serif);font-size:30px!important;line-height:1.15!important;font-weight:400;white-space:nowrap;text-shadow:none!important}
+#kana .kana-grid--yoon .kana-main{font-size:32px!important}
+#kana .kana-meta{font-size:11.5px!important;line-height:1.3!important;color:#8A7B5C!important;white-space:nowrap;margin-top:3px;text-shadow:none!important}
+#kana .kana-audio-icon{position:absolute!important;right:5px;top:6px;width:12px!important;height:12px!important;flex:none;margin:0!important;opacity:.35;pointer-events:none}

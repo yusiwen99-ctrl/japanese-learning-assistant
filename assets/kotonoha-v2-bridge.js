@@ -248,15 +248,31 @@ const enhanceMeInner=(pageId)=>{
 };
 
 const enhanceKana = () => {
-  const page=document.getElementById('kana'); if(!page||page.dataset.kotoEnhanced) return;
+  const page=document.getElementById('kana'); if(!page) return;
   const cards=[...page.querySelectorAll('.kana-card')]; if(!cards.length) return;
-  page.dataset.kotoEnhanced='1';
-  const tabs=document.createElement('div'); tabs.className='koto-kana-tabs';
   const names=['清音','濁音','半濁音','拗音'];
-  cards.forEach((card,i)=>{card.dataset.kanaGroup=names[i]||'';card.hidden=i!==0;const h=card.querySelector('h3');if(h)h.hidden=true;});
+  let tabs=page.querySelector(':scope .koto-kana-tabs');
+  // legacy render() rebuilds cards on every open; reapply tab state to fresh cards
+  const activeIdx=Math.max(0,[...(tabs?.querySelectorAll('button')||[])].findIndex(b=>b.classList.contains('is-active')));
+  cards.forEach((card,i)=>{card.dataset.kanaGroup=names[i]||'';card.hidden=i!==activeIdx;const h=card.querySelector('h3');if(h)h.hidden=true;});
+  if(tabs) return;
+  page.dataset.kotoEnhanced='1';
+  tabs=document.createElement('div'); tabs.className='koto-kana-tabs';
   names.forEach((name,i)=>{
     const b=document.createElement('button');b.type='button';b.textContent=name;b.className=i===0?'is-active':'';
-    b.addEventListener('click',()=>{tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('is-active',x===b));cards.forEach((c,j)=>c.hidden=j!==i);});
+    b.addEventListener('pointerdown',e=>e.preventDefault(),{passive:false});
+    b.addEventListener('click',e=>{
+      e.preventDefault();
+      // keep the tab bar at the same viewport position: group heights differ
+      // (半濁音 is one row), and iOS clamps scrollY when content shrinks,
+      // which reads as the whole window jumping.
+      const topBefore=tabs.getBoundingClientRect().top;
+      tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('is-active',x===b));
+      [...page.querySelectorAll('.kana-card')].forEach((c,j)=>c.hidden=j!==i);
+      const delta=tabs.getBoundingClientRect().top-topBefore;
+      if(delta) window.scrollBy({top:delta,behavior:'instant'});
+      if(document.activeElement===b) b.blur();
+    });
     tabs.append(b);
   });
   const area=document.getElementById('kanaArea'); area?.before(tabs);

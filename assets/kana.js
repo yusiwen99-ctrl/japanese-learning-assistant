@@ -35,6 +35,12 @@
     cardButton.addEventListener('click',event=>{
      event.preventDefault();
      event.stopPropagation();
+     // iOS Safari may focus-scroll the tapped tile / resize the visual
+     // viewport when audio starts; pin scrollY across the tap.
+     const pinnedY=window.scrollY;
+     const restore=()=>{if(Math.abs(window.scrollY-pinnedY)>1)window.scrollTo({top:pinnedY,behavior:'instant'});};
+     requestAnimationFrame(restore);global.setTimeout(restore,60);global.setTimeout(restore,180);
+     if(document.activeElement&&document.activeElement!==document.body)document.activeElement.blur();
      if(global.KotonohaAudio)global.KotonohaAudio.playEntry('kana_'+romaji,null,event.currentTarget,kana);
      else{cardButton.classList.add('is-audio-error');global.setTimeout(()=>cardButton.classList.remove('is-audio-error'),650);}
     });
