@@ -1,5 +1,5 @@
 import { initKotonohaV2 } from './kotonoha-v2-init.js?v=20261218-furigana-1';
-import { annotateFurigana } from './kotonoha-v2-renderers.js?v=20261218-furigana-1';
+import { annotateFurigana } from './kotonoha-v2-renderers.js?v=20261218-reading-mockup-1';
 
 const waitFor = (test, timeout = 25000) => new Promise(resolve => {
   const started = Date.now();
@@ -465,29 +465,30 @@ const enhanceVocab=()=>{
 const enhanceReading = (articleId) => {
   const host=document.getElementById('readingArticle'); if(!host) return;
   const banner=host.querySelector('.reading-scene-banner');
-  if(banner){banner.querySelectorAll(':scope > :not(img)').forEach(n=>n.remove());host.prepend(banner);}
+  if(banner&&!banner.querySelector('.reading-banner-caption')){banner.querySelectorAll(':scope > :not(img)').forEach(n=>n.remove());}
   host.querySelectorAll('.reading-diagram,.reading-route,.reading-visual').forEach(n=>n.remove());
   const eyebrow=host.querySelector('.reading-article-eyebrow');
-  if(eyebrow)eyebrow.textContent='短文 · 車内アナウンス';
+  if(eyebrow&&!eyebrow.querySelector('.reading-level-pill'))eyebrow.textContent='短文 · 車内アナウンス';
   const title=host.querySelector('.reading-article-title')||host.querySelector('h2.section'); if(title)title.classList.add('reading-article-title');
-  if(title&&articleId)title.textContent=articleId==='free-tokyo-02'?'02 JR東京駅・車内アナウンス':'01 JR大阪駅・車内アナウンス';
+  if(title&&articleId&&!title.querySelector('.reading-title-num'))title.textContent=articleId==='free-tokyo-02'?'02 JR東京駅・車内アナウンス':'01 JR大阪駅・車内アナウンス';
   host.querySelectorAll('*').forEach(n=>{if(n.children.length===0&&n.textContent)n.textContent=n.textContent.replace(/自由・文化美食\s*·\s*\d+/g,'短文 · 車内アナウンス');});
   // 振假名：按短文数据 jp/kana 全文对齐标注（原生渲染与 fallback 共用）
-  const furiArticleId = articleId || (host.querySelector('.reading-article-title')?.textContent?.includes('東京') ? 'free-tokyo-02' : 'free-osaka-01');
+  const furiArticleId = articleId || host.dataset.readingArticleId || (host.querySelector('.reading-article-title')?.textContent?.includes('東京') ? 'free-tokyo-02' : 'free-osaka-01');
+  host.dataset.readingArticleId=furiArticleId;
   const furiSentences = window.KOTONOHA_READING_SOURCES?.free_culture?.articles?.find(a => a.id === furiArticleId)?.sentences || [];
   host.querySelectorAll('.reading-sentence-card').forEach((card, i) => {
     const sentence = furiSentences[i]; if (!sentence) return;
     const jpLine = card.querySelector('.reading-japanese .reading-char-line') || card.querySelector('.reading-jp');
-    if (jpLine && !jpLine.dataset.furigana) annotateFurigana(jpLine, sentence.jp, sentence.kana, { charSpans: jpLine.classList.contains('reading-char-line') });
+    if (jpLine && !jpLine.dataset.furigana) annotateFurigana(jpLine, sentence.jp, sentence.kana, { charSpans: jpLine.classList.contains('reading-char-line'), keywordEnd: Array.from(sentence.jp||'').indexOf('、') });
   });
   if(!host.dataset.furiganaObserver){
     host.dataset.furiganaObserver='1';
     let pending=false;
     new MutationObserver(()=>{ if(pending)return; pending=true;
-      requestAnimationFrame(()=>{ pending=false; enhanceReading(furiArticleId); }); })
+      requestAnimationFrame(()=>{ pending=false; enhanceReading(host.dataset.readingArticleId); }); })
       .observe(host,{childList:true,subtree:true});
   }
-  if(!host.querySelector('.koto-reading-fullplay')){
+  if(!host.querySelector('.koto-reading-fullplay')&&!host.querySelector('.reading-fullplay')){
     const btn=document.createElement('button');btn.type='button';btn.className='koto-reading-fullplay';btn.textContent='▶ 全文连播';
     btn.addEventListener('click',()=>{const texts=[...host.querySelectorAll('.reading-char-line')].map(n=>{const c=n.cloneNode(true);c.querySelectorAll('rt').forEach(r=>r.remove());return c.textContent.trim();}).filter(Boolean);
       if(window.KotonohaAudio?.playSequence)window.KotonohaAudio.playSequence(texts);else if(texts[0])window.KotonohaAudio?.playText(texts[0]);});
@@ -854,7 +855,7 @@ async function boot() {
     document.getElementById('readingDetail')?.classList.remove('hide');
     const banner=document.querySelector('#readingArticle .reading-scene-banner');
     if(banner&&!banner.querySelector('img.koto-reading-hero')){const im=document.createElement('img');im.className='koto-reading-hero';im.src=articleId==='free-tokyo-02'?'./images/covers/cover-tokyo.svg':'./images/covers/cover-osaka.svg';im.alt='';banner.append(im);}
-    enhanceReading();
+    enhanceReading(articleId);
     v2Api?.showView('reading');
     if (!rendered) notify('该短文数据暂时不完整，无法显示句子内容。');
   };

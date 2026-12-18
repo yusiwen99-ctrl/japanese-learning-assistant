@@ -154,7 +154,7 @@ function dictSegments(text) {
 
 // 把 el 内容替换为带 ruby 的标注；kana 给定时全文对齐，否则词典匹配。
 // charSpans=true 时每个原文字符包 .reading-char（短文卡拉OK高亮用）。
-export function annotateFurigana(el, jp, kana, { charSpans = false } = {}) {
+export function annotateFurigana(el, jp, kana, { charSpans = false, keywordEnd = -1 } = {}) {
   const text = String(jp ?? el?.textContent ?? '');
   if (!el || !text) return false;
   const segs = (kana && alignFurigana(text, kana)) || dictSegments(text);
@@ -165,7 +165,7 @@ export function annotateFurigana(el, jp, kana, { charSpans = false } = {}) {
     if (!charSpans) { parent.append(document.createTextNode(str)); return; }
     for (const ch of str) {
       const span = document.createElement('span');
-      span.className = 'reading-char'; span.dataset.charIndex = String(charIndex++);
+      span.className = 'reading-char' + (keywordEnd > 0 && charIndex < keywordEnd ? ' is-keyword' : ''); span.dataset.charIndex = String(charIndex++);
       span.textContent = ch; parent.append(span);
     }
   };

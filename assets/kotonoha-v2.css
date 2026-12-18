@@ -1663,3 +1663,70 @@ body.koto-v2 .page{animation:none!important;transform:none!important}
 .koto-food-tabs button.is-active{background-color:#33523F!important;background-image:none!important;color:#FFFDF8!important;border-color:#33523F!important}
 .koto-food-panel[hidden]{display:none!important}
 .koto-food-panel{animation:none!important;transition:none!important;opacity:1!important}
+
+/* 短文内页照效果图 (Quinn 18:20 最喜欢板块):
+   N5胶囊+大编号标题两行, 图在标题下带图注, 显示/速度行,
+   逐句编号圆+关键词淡黄+播放胶囊, 点句乐高拆解, 本课词汇彩色胶囊.
+   防抖: 无 backdrop/动画/实时滤镜, 纹理用预渲染平铺变量. */
+#koto-reading-mount .reading-article-eyebrow{display:flex;align-items:center;gap:8px;font-size:13px;color:#6B7A6E;letter-spacing:.08em;margin:2px 0 8px}
+#koto-reading-mount .reading-level-pill{background:#DCE5D2;color:#33523F;border-radius:7px;padding:2px 9px;font-size:12.5px;font-weight:700;letter-spacing:.04em}
+#koto-reading-mount .reading-article-title{font-family:var(--font-serif);font-size:34px!important;line-height:1.32;color:#24402F!important;margin:0 0 16px!important;font-weight:600}
+#koto-reading-mount .reading-title-num{color:#9DB29A;margin-right:12px}
+#koto-reading-mount .reading-title-line2{display:block;padding-left:64px}
+#koto-reading-mount .reading-scene-banner{height:196px!important;border-radius:16px;margin-bottom:16px}
+#koto-reading-mount .reading-banner-caption{position:absolute;left:14px;bottom:12px;color:#FFFDF8;font-size:13px;text-shadow:0 1px 6px rgba(20,35,25,.55);z-index:1}
+#koto-reading-mount .reading-banner-duration{position:absolute;right:12px;bottom:12px;background:rgba(255,253,248,.92);color:#33523F;font-size:12px;padding:4px 11px;border-radius:999px;z-index:1}
+#koto-reading-mount .reading-display-controls{display:flex;align-items:center;gap:7px;margin:0 0 12px;flex-wrap:nowrap}
+#koto-reading-mount .reading-controls-label{font-size:13px;color:#6B7A6E;white-space:nowrap;margin-right:2px}
+#koto-reading-mount .reading-toggle{flex:1;padding:8px 2px!important;font-size:14px!important;border-radius:999px!important;background-color:rgba(248,241,226,.9)!important;background-image:var(--koto-texture-layers)!important;background-size:var(--koto-texture-size)!important;border:1px solid var(--koto-line-soft,#E4DCCB)!important;color:#33523F!important;cursor:pointer;white-space:nowrap}
+#koto-reading-mount .reading-toggle.is-on{background-color:#33523F!important;background-image:none!important;color:#FFFDF8!important;border-color:#33523F!important}
+#koto-reading-mount .reading-speed-control{display:flex;align-items:center;gap:10px;margin:0 0 18px}
+#koto-reading-mount .reading-speed-group{display:inline-flex;border:1px solid var(--koto-line-soft,#E4DCCB);border-radius:999px;overflow:hidden;background-color:rgba(248,241,226,.9);background-image:var(--koto-texture-layers);background-size:var(--koto-texture-size)}
+#koto-reading-mount .reading-speed-button{border:0!important;background:transparent!important;padding:9px 15px!important;font-size:14px!important;color:#33523F!important;border-radius:999px!important;cursor:pointer}
+#koto-reading-mount .reading-speed-button.active{background:#33523F!important;color:#FFFDF8!important}
+#koto-reading-mount .reading-fullplay{margin-left:auto;display:inline-flex;align-items:center;gap:10px;background:#33523F!important;color:#FFFDF8!important;border:0!important;border-radius:999px!important;padding:8px 20px 8px 16px!important;cursor:pointer;min-height:48px}
+#koto-reading-mount .reading-fullplay-icon{font-size:15px}
+#koto-reading-mount .reading-fullplay-text{display:flex;flex-direction:column;align-items:flex-start;line-height:1.25}
+#koto-reading-mount .reading-fullplay-text b{font-family:var(--font-serif);font-size:16px;font-weight:600}
+#koto-reading-mount .reading-fullplay-text small{font-size:11px;opacity:.82}
+#koto-reading-mount .reading-sentence-card{display:flex;gap:12px;align-items:flex-start;background:rgba(255,253,248,.55)!important;background-image:var(--koto-grain)!important;background-size:180px 180px!important;border:1px solid var(--koto-line-soft,#E4DCCB)!important;border-radius:16px!important;padding:16px 14px!important;margin-bottom:12px;box-shadow:none!important}
+#koto-reading-mount .reading-sentence-number{flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:#A9B99B;color:#FFFDF8;display:grid;place-items:center;font-family:var(--font-serif);font-size:15px;margin-top:2px}
+#koto-reading-mount .reading-sentence-body{flex:1;min-width:0}
+#koto-reading-mount .reading-dimension p{margin:0}
+#koto-reading-mount .reading-japanese p{font-family:var(--font-serif);font-size:20px!important;line-height:1.75;color:#24402F!important}
+#koto-reading-mount .reading-char.is-keyword{background:#F3E3B3;border-radius:4px;padding:1px 0}
+#koto-reading-mount .reading-char.is-current{background:#E9B18C!important;border-radius:3px}
+#koto-reading-mount .reading-char.is-read{color:#B85C38!important}
+#koto-reading-mount .reading-chinese p{font-size:14.5px!important;color:#6B7A6E!important;margin-top:5px;line-height:1.65}
+#koto-reading-mount .reading-kana p,#koto-reading-mount .reading-romaji p{font-size:14px!important;color:#8A9A8C!important;margin-top:4px;line-height:1.6}
+#koto-reading-mount .reading-play-button{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;background-color:rgba(248,241,226,.95)!important;background-image:var(--koto-texture-layers)!important;background-size:var(--koto-texture-size)!important;color:#33523F!important;border:1px solid var(--koto-line-soft,#E4DCCB)!important;border-radius:999px!important;min-height:38px!important;padding:7px 14px!important;font-size:14px!important;cursor:pointer;margin-top:2px}
+#koto-reading-mount .reading-play-button.is-queue-playing{background-color:#33523F!important;background-image:none!important;color:#FFFDF8!important;border-color:#33523F!important}
+#koto-reading-mount .reading-lego-hint{display:inline-block;margin-top:9px;font-size:12.5px;color:#B85C38;letter-spacing:.06em}
+#koto-reading-mount .reading-lego{margin-top:12px;padding-top:14px;border-top:1px dashed var(--koto-line-soft,#E4DCCB)}
+#koto-reading-mount .reading-lego[hidden]{display:none!important}
+#koto-reading-mount .reading-lego-blocks{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end}
+#koto-reading-mount .reading-lego-arrow{align-self:center;color:#B9A888;font-size:16px}
+#koto-reading-mount .reading-lego-item{display:inline-flex;flex-direction:column;align-items:center;gap:3px;max-width:100%}
+#koto-reading-mount .reading-lego-reading{font-size:10.5px;color:#8A9A8C;min-height:14px;word-break:break-all;text-align:center}
+#koto-reading-mount .reading-lego-chip{font-family:var(--font-serif);font-size:19px;font-weight:600;line-height:1.45;padding:8px 14px;border-radius:10px;color:#24402F;word-break:break-all;text-align:center}
+#koto-reading-mount .reading-lego-chip--long{font-size:15px;padding:8px 10px}
+#koto-reading-mount .reading-lego-label{font-size:11.5px;color:#6B7A6E}
+#koto-reading-mount .reading-lego--topic .reading-lego-chip,#koto-reading-mount .reading-lego--subject .reading-lego-chip{background:#DCE5D2}
+#koto-reading-mount .reading-lego--place .reading-lego-chip,#koto-reading-mount .reading-lego--object .reading-lego-chip{background:#EFC3A6}
+#koto-reading-mount .reading-lego--adverb .reading-lego-chip,#koto-reading-mount .reading-lego--time .reading-lego-chip{background:#E9E4C8}
+#koto-reading-mount .reading-lego--particle .reading-lego-chip{background:#C96A45;color:#FFFDF8}
+#koto-reading-mount .reading-lego--predicate .reading-lego-chip{background:#33523F;color:#FFFDF8}
+#koto-reading-mount .reading-vocab{margin-top:22px}
+#koto-reading-mount .reading-vocab-title{font-size:14px;color:#33523F;margin:0 0 12px;font-weight:600;letter-spacing:.06em}
+#koto-reading-mount .reading-vocab-row{display:flex;flex-wrap:wrap;gap:10px}
+#koto-reading-mount .reading-vocab-chip{display:inline-flex;flex-direction:column;align-items:center;gap:1px;border:0!important;border-radius:999px!important;padding:9px 22px 11px!important;cursor:pointer;color:#24402F!important}
+#koto-reading-mount .reading-vocab-chip small{font-size:10.5px;color:#6B7A6E}
+#koto-reading-mount .reading-vocab-chip b{font-family:var(--font-serif);font-size:19px;font-weight:600;line-height:1.3}
+#koto-reading-mount .reading-vocab-chip span{font-size:11.5px;color:#6B7A6E}
+#koto-reading-mount .reading-vocab-chip--0{background:#DCE5D2!important}
+#koto-reading-mount .reading-vocab-chip--1{background:#F3DCCB!important}
+#koto-reading-mount .reading-vocab-chip--2{background:#D8E2E4!important}
+#koto-reading-mount .reading-footer{text-align:center;font-family:var(--font-serif);font-size:14.5px;color:#6B7A6E;margin:30px 0 8px;letter-spacing:.1em}
+#koto-reading-mount .reading-fullplay-text small{color:rgba(255,253,248,.82)!important}
+#koto-reading-mount .reading-dimension{border:0!important;padding:0!important;margin:0!important;background:none!important}
+#koto-reading-mount .reading-vocab-chip{padding:7px 28px 9px!important;min-width:118px}
