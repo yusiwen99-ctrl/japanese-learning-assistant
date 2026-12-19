@@ -82,14 +82,14 @@ assert(['reading02_1','reading02_2','reading02_3','reading02_4','reading02_5','r
 assert(freeCultureData.articles[1].sentences.length===3 && freeCultureData.articles[1].scene==='JR山手线（JY01）列车即将抵达东京站，播报左侧车门开启及新干线、各条JR干线与丸之内线换乘提示。', 'Tokyo pinned announcement must contain exactly three Japanese sentences and the approved synopsis');
 assert(freeCultureData.articles.every(article=>article.sentences.every(sentence=>audioManifest.entries[sentence.audioId] && audioManifest.entries[sentence.audioId].text===sentence.jp && audioManifest.entries[sentence.audioId].reading===sentence.kana)), 'Every free-culture sentence must map to matching Japanese text, kana, and a unique audio entry');
 const shippedAudioEntries=Object.entries(audioManifest.entries);
-assert(shippedAudioEntries.length===1127 && new Set(shippedAudioEntries.map(([,entry])=>entry.src)).size===1127, 'The audio manifest must contain exactly 1127 unique shipped audio paths');
+assert(shippedAudioEntries.length===1157 && new Set(shippedAudioEntries.map(([,entry])=>entry.src)).size===1157, 'The audio manifest must contain exactly 1157 unique shipped audio paths');
 // 2026-12-19 audio fill: course 11-25 (105), trio listening gaps (32) and
 // the 240 words without audio ship as .mp3.b64; every manifest src must
 // exist on disk so a missing file can never hide behind TTS again.
 const missingAudioFiles=shippedAudioEntries.filter(([,entry])=>!entry.src||!fs.existsSync(entry.src)).map(([id,entry])=>id+':'+entry.src);
 assert(missingAudioFiles.length===0, 'Audio manifest entries point at missing files: '+missingAudioFiles.join(', '));
 assert(vocabulary.every(word=>audioManifest.entries[word.id]&&audioManifest.entries[word.id].src), 'All 446 vocabulary words must have a dedicated audio entry');
-assert(Object.keys(audioManifest.entries).filter(id=>/^trio_(n4_l(0[1-9]|10)|n5_l0[78])_/.test(id)).length===62, 'All 62 trio listening entries are required');
+assert(Object.keys(audioManifest.entries).filter(id=>/^trio_(n4_l(0[1-9]|1[0-5])|n5_l0[78])_/.test(id)).length===92, 'All 92 trio listening entries are required');
 assert(!Object.keys(audioManifest.entries).some(id=>/^reading01_[1-5]$/.test(id)), 'Legacy JR Tokyo audio manifest IDs must be removed');
 assert(!audioManifest.entries.reading03_4 && !freeCultureData.articles[1].sentences.some(sentence=>sentence.audioId==='reading03_4'), 'Tokyo English announcement and its audio mapping must be removed');
 assert(Object.keys(audioManifest.entries).filter(id=>/^ch1_0[1-3]_(?:s[1-4]|q|a|b)$/.test(id)).length===21, 'All 21 Chapter 1 multi-role VOICEVOX manifest entries are required');
@@ -1536,8 +1536,8 @@ console.log('Validated timer service runtime behavior: midnight splitting, idemp
 
 // N4 Batch 1: Single Source of Truth, lesson completeness, and unique curriculum IDs.
 const n4Curriculum = JSON.parse(fs.readFileSync('curriculum_n4.json', 'utf8'));
-assert(Array.isArray(n4Curriculum) && n4Curriculum.length === 10, 'N4 must contain exactly ten lessons');
-assert(JSON.stringify(n4Curriculum.map(item => item.id)) === JSON.stringify(['n4-l01','n4-l02','n4-l03','n4-l04','n4-l05','n4-l06','n4-l07','n4-l08','n4-l09','n4-l10']), 'N4 lesson IDs/order must be n4-l01 through n4-l10');
+assert(Array.isArray(n4Curriculum) && n4Curriculum.length === 15, 'N4 must contain exactly fifteen lessons');
+assert(JSON.stringify(n4Curriculum.map(item => item.id)) === JSON.stringify(['n4-l01','n4-l02','n4-l03','n4-l04','n4-l05','n4-l06','n4-l07','n4-l08','n4-l09','n4-l10','n4-l11','n4-l12','n4-l13','n4-l14','n4-l15']), 'N4 lesson IDs/order must be n4-l01 through n4-l15');
 const n4VocabIds = [], n4GrammarIds = [], n4QuestionIds = [];
 for (const lesson of n4Curriculum) {
   assert(lesson.level === 'N4' && lesson.levelTag === 'N4' && lesson.overallLessonNumber === 25 + Number(lesson.id.slice(-2)), lesson.id + ': N4 level metadata missing');
@@ -1555,11 +1555,11 @@ for (const lesson of n4Curriculum) {
 for (const [name, ids] of [['vocabulary', n4VocabIds], ['grammar', n4GrammarIds], ['questions', n4QuestionIds]]) assert(new Set(ids).size === ids.length, 'N4 ' + name + ' IDs must be unique');
 assert(appJs.includes('N4_CURRICULUM.forEach(lesson=>{const target=LESSONS.find(item=>item.id===lesson.id);const metadata='), 'N4 lesson index must be generated from curriculum_n4.json');
 assert(!appJs.includes("{id:'g24',lessonId:'n4-l01'") && !appJs.includes("'n4-l01':{"), 'Legacy hardcoded N4 lesson/grammar content must be removed from app.js');
-assert(bootJs.includes("n4Curriculum.length!==10") && appJs.includes('checkN4Question') && appJs.includes('n5Comparison'), 'N4 five-lesson loader, quiz interaction, or N5 comparison renderer is missing');
-assert(n4Curriculum.reduce((sum, lesson) => sum + lesson.grammar.length, 0) === 30 && appJs.includes('let n4GrammarLibraryId=78;') && appJs.includes('N4_CURRICULUM.forEach(lesson=>(lesson.grammar||[]).forEach(item=>GRAMMAR_ITEMS.push('), 'N4 grammar reference library must be generated from the 30 canonical curriculum grammar points');
+assert(bootJs.includes("n4Curriculum.length!==15") && appJs.includes('checkN4Question') && appJs.includes('n5Comparison'), 'N4 five-lesson loader, quiz interaction, or N5 comparison renderer is missing');
+assert(n4Curriculum.reduce((sum, lesson) => sum + lesson.grammar.length, 0) === 45 && appJs.includes('let n4GrammarLibraryId=78;') && appJs.includes('N4_CURRICULUM.forEach(lesson=>(lesson.grammar||[]).forEach(item=>GRAMMAR_ITEMS.push('), 'N4 grammar reference library must be generated from the 45 canonical curriculum grammar points');
 const n5Directory = curriculum.filter(item => /^n5-l(1[5-9]|2[0-5])$/.test(item.id));
 assert(n5Directory.length === 11 && n5Directory.every(item => item.title && Array.isArray(item.topics) && item.topics.length >= 2), 'N5 lessons 15–25 directory metadata must remain complete');
-console.log('Validated N4: ten lessons, vocabulary/grammar/question ID uniqueness, golden lesson template, bilingual teacher scripts, N5 comparison modules, and single-source runtime loading.');
+console.log('Validated N4: fifteen lessons, vocabulary/grammar/question ID uniqueness, golden lesson template, bilingual teacher scripts, N5 comparison modules, and single-source runtime loading.');
 
 
 // Verb workbench and self-study tips: content integrity, safe loading, and core conjugation rules.
