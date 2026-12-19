@@ -865,34 +865,70 @@ const enhanceDemonstrative = () => {
   page.querySelector(':scope > .sub')?.remove();
   page.querySelector('.dw-back')?.remove();
   const head=document.createElement('div'); head.className='koto-dem-head';
-  head.innerHTML='<p class="koto-dem-badge"><span>N5</span> 指示词</p><h2 class="koto-custom-title">指示词拆解工作台</h2>';
+  head.innerHTML='<p class="koto-dem-badge"><span>N5</span> 指示词 · こそあど</p><h2 class="koto-custom-title">指示词拆解工作台</h2>';
   page.prepend(head);
   const tabs=document.createElement('div'); tabs.className='koto-dem-tabs';
-  tabs.innerHTML='<button type="button" data-dem-tab="obj" class="is-active">指示代词</button><button type="button" data-dem-tab="place">地点指示词</button><button type="button" data-dem-tab="build">句子拼装</button>';
+  tabs.innerHTML='<button type="button" data-dem-tab="obj" class="is-active">指示代词</button><button type="button" data-dem-tab="kono">この系列</button><button type="button" data-dem-tab="place">地点指示词</button><button type="button" data-dem-tab="build">句子拼装</button>';
   head.after(tabs);
   const scene=document.createElement('div'); scene.className='koto-dem-scene';
   const pin=(cls,word,jp,cn)=>'<button type="button" class="koto-dem-pin '+cls+'" data-dem-word="'+word+'"><span class="koto-dem-pin-dot"><b>'+word+'</b></span><span class="koto-dem-pin-card"><strong>'+jp+'</strong><small>'+cn+'</small></span></button>';
-  scene.innerHTML='<img src="./images/tools/tool-demonstrative.svg" alt="商店街">'
-    +pin('pin-near','これ','これ・近く（話し手）','这个（我这里）')
-    +pin('pin-mid','それ','それ・相手の近く','那个（你那里）')
-    +pin('pin-far','あれ','あれ・遠く','那个（远处）');
+  scene.innerHTML='<img src="./images/tools/tool-demonstrative.svg" alt="商店街">';
   tabs.after(scene);
   const bar=document.createElement('div'); bar.className='koto-dem-bar';
-  bar.innerHTML='<button type="button" data-dem-word="これ" class="bar-near"><b>これ</b><small>我这里</small></button><button type="button" data-dem-word="それ" class="bar-mid"><b>それ</b><small>你那里</small></button><button type="button" data-dem-word="あれ" class="bar-far"><b>あれ</b><small>远处</small></button>';
   scene.after(bar);
+  const note=document.createElement('p'); note.className='koto-dem-note';
+  bar.after(note);
   const build=document.createElement('div'); build.className='koto-dem-build'; build.id='koto-dem-build';
-  bar.after(build);
+  note.after(build);
   const quiz=document.createElement('div'); quiz.className='koto-dem-quiz';
   build.after(quiz);
+  // こ(我这里)・そ(你那里)・あ(远处)・ど(问哪个/哪里) 四兄弟齐全
+  const MODES={
+    obj:{legacy:0,note:'大白话：これ／それ／あれ自己就能代表东西，能单独站；どれ是提问的那个——「哪一个？」',
+      words:[['これ','我这里','near','これ・近く（話し手）','这个（我这里）'],['それ','你那里','mid','それ・相手の近く','那个（你那里）'],['あれ','远处','far','あれ・遠く','那个（远处）'],['どれ','哪一个','ask','','']]},
+    kono:{legacy:0,note:'大白话：この／その／あの／どの后面必须牵着名词（この＋りんご），不能单独站，也不能说「このは…」。どの是问「哪个～？」',
+      words:[['この','这个＋名词','near','この・近く（話し手）','这个～（我这里）'],['その','那个＋名词','mid','その・相手の近く','那个～（你那里）'],['あの','远处＋名词','far','あの・遠く','那个～（远处）'],['どの','哪个＋名词','ask','','']]},
+    place:{legacy:1,note:'大白话：ここ／そこ／あそこ说的是地点；どこ是提问的那个——「哪里？」。礼貌说法：こちら／そちら／あちら／どちら。',
+      words:[['ここ','我这里','near','ここ・近く（話し手）','这里（我这里）'],['そこ','你那里','mid','そこ・相手の近く','那里（你那里）'],['あそこ','远处','far','あそこ・遠く','那里（远处）'],['どこ','哪里','ask','','']]}
+  };
   const QUIZZES={
-    obj:{q:'小测验 · 远处的店，用哪个？',opts:[['これ','近'],['それ','对方'],['あれ','远处']],answer:'あれ',fbOk:'对了，远处用「あれ」。',fbNo:'再想想：离说话人和听话人都远，用「あれ」。'},
-    place:{q:'小测验 · 远处的地方，用哪个？',opts:[['ここ','近'],['そこ','对方'],['あそこ','远处']],answer:'あそこ',fbOk:'对了，远处的地方用「あそこ」。',fbNo:'再想想：离说话人和听话人都远的地方，用「あそこ」。'},
-    build:{q:'小测验 · 拼「那是苹果（远处的）」，先选哪个？',opts:[['これ','这个·近'],['それ','那个·对方'],['あれ','那个·远处']],answer:'あれ',fbOk:'对了，先放「あれ」，再接は・りんご・です。',fbNo:'再想想：远处的那一个，先放「あれ」。'}
+    obj:{q:'小测验 · 几个苹果里问「哪一个是你的？」，用哪个？',opts:[['これ','近'],['それ','对方'],['あれ','远处'],['どれ','哪一个']],answer:'どれ',fbOk:'对了，提问用ど系列「どれ」。',fbNo:'再想想：こ・そ・あ是指东西，问「哪一个」要用ど系列「どれ」。'},
+    kono:{q:'小测验 · 「（　）りんごがあまいですか」问哪个苹果甜，填哪个？',opts:[['この','这个~'],['その','那个~'],['あの','远处~'],['どの','哪个~']],answer:'どの',fbOk:'对了，后面跟着名词りんご，提问用「どの」。',fbNo:'再想想：后面有名词、又是提问，用「どの＋名词」。'},
+    place:{q:'小测验 · 问「商店街在哪里？」，用哪个？',opts:[['ここ','近'],['そこ','对方'],['あそこ','远处'],['どこ','哪里']],answer:'どこ',fbOk:'对了，问地点用ど系列「どこ」。',fbNo:'再想想：こ・そ・あ是指地点，问「哪里」要用ど系列「どこ」。'},
+    build:{q:'小测验 · 拼「那是苹果（远处的）」，先选哪个？',opts:[['これ','这个·近'],['それ','那个·对方'],['あれ','那个·远处'],['どれ','哪一个']],answer:'あれ',fbOk:'对了，先放「あれ」，再接は・りんご・です。',fbNo:'再想想：远处的那一个，先放「あれ」；「どれ」是提问用的。'}
+  };
+  const SENTENCES={
+    'これ':['これはりんごです。','这是苹果。',[['これ','指示词·这个','blk-dem'],['は','话题助词·是~','blk-ha'],['りんご','名词·苹果','blk-noun'],['です','谓语·是','blk-desu']]],
+    'それ':['それはりんごです。','那是苹果（你那边的）。',[['それ','指示词·那个','blk-dem'],['は','话题助词·是~','blk-ha'],['りんご','名词·苹果','blk-noun'],['です','谓语·是','blk-desu']]],
+    'あれ':['あれはりんごです。','那是苹果（远处的）。',[['あれ','指示词·那个','blk-dem'],['は','话题助词·是~','blk-ha'],['りんご','名词·苹果','blk-noun'],['です','谓语·是','blk-desu']]],
+    'どれ':['どれがあなたのりんごですか。','哪一个是你的苹果？',[['どれ','疑问·哪一个','blk-dem'],['が','助词·主角','blk-ha'],['あなたのりんご','名词·你的苹果','blk-noun'],['ですか','谓语·是吗','blk-desu']]],
+    'この':['このりんごはあまいです。','这个苹果很甜。',[['この','连体词·这个~','blk-dem'],['りんご','名词·苹果','blk-noun'],['は','话题助词','blk-ha'],['あまいです','谓语·甜','blk-desu']]],
+    'その':['そのりんごはあまいです。','那个苹果很甜（你那边的）。',[['その','连体词·那个~','blk-dem'],['りんご','名词·苹果','blk-noun'],['は','话题助词','blk-ha'],['あまいです','谓语·甜','blk-desu']]],
+    'あの':['あのりんごはあまいです。','那个苹果很甜（远处的）。',[['あの','连体词·那个~','blk-dem'],['りんご','名词·苹果','blk-noun'],['は','话题助词','blk-ha'],['あまいです','谓语·甜','blk-desu']]],
+    'どの':['どのりんごがあまいですか。','哪个苹果甜？',[['どの','疑问·哪个~','blk-dem'],['りんご','名词·苹果','blk-noun'],['が','助词·主角','blk-ha'],['あまいですか','谓语·甜吗','blk-desu']]],
+    'ここ':['ここは商店街です。','这里是商店街。',[['ここ','地点·这里','blk-dem'],['は','话题助词·是~','blk-ha'],['商店街','名词·商店街','blk-noun'],['です','谓语·是','blk-desu']]],
+    'そこ':['そこは商店街です。','那里是商店街（你那边的）。',[['そこ','地点·那里','blk-dem'],['は','话题助词·是~','blk-ha'],['商店街','名词·商店街','blk-noun'],['です','谓语·是','blk-desu']]],
+    'あそこ':['あそこは商店街です。','那里是商店街（远处的）。',[['あそこ','地点·那里','blk-dem'],['は','话题助词·是~','blk-ha'],['商店街','名词·商店街','blk-noun'],['です','谓语·是','blk-desu']]],
+    'どこ':['商店街はどこですか。','商店街在哪里？',[['商店街','名词·商店街','blk-noun'],['は','话题助词','blk-ha'],['どこ','疑问·哪里','blk-dem'],['ですか','谓语·是吗','blk-desu']]]
+  };
+  const renderBuild=word=>{
+    const [jp,cn,blocks]=SENTENCES[word]||SENTENCES['これ'];
+    build.innerHTML='<div class="koto-dem-build-head"><p class="koto-dem-build-label">句子拼装</p><button type="button" class="koto-dem-play" aria-label="播放例句">▶ 播放</button></div><div class="koto-dem-blocks">'
+      +blocks.map(([t,label,cls])=>'<span class="koto-dem-block '+cls+'"><i></i><b>'+t+'</b><small>'+label+'</small></span>').join('<em>→</em>')
+      +'</div><p class="koto-dem-build-cn">'+cn+'</p>';
+    build.querySelector('.koto-dem-play')?.addEventListener('click',()=>{try{window.KotonohaAudio?.playText(jp);}catch(_){}});
+  };
+  const pick=word=>{
+    try{window.KotonohaAudio?.playText(word);}catch(_){}
+    page.querySelectorAll('[data-dem-word]').forEach(x=>x.classList.toggle('is-active',x.dataset.demWord===word));
+    renderBuild(word);
+    const sel=document.getElementById('dw-item-select');
+    if(sel){const opt=[...sel.options].find(o=>o.textContent.startsWith(word));if(opt){sel.value=opt.value;sel.dispatchEvent(new Event('change',{bubbles:true}));}}
   };
   const renderQuiz=mode=>{
     const z=QUIZZES[mode]||QUIZZES.obj;
     quiz.innerHTML='<p class="koto-dem-quiz-q">'+z.q+'</p><div class="koto-dem-quiz-opts">'
-      +z.opts.map(([w,note],i)=>'<button type="button" class="opt-'+['near','mid','far'][i]+'" data-quiz="'+w+'"><span class="koto-dem-opt-word">'+w+'</span><small>'+note+'</small></button>').join('')
+      +z.opts.map(([w,noteTxt],i)=>'<button type="button" class="opt-'+['near','mid','far','ask'][i]+'" data-quiz="'+w+'"><span class="koto-dem-opt-word">'+w+'</span><small>'+noteTxt+'</small></button>').join('')
       +'</div><p class="koto-dem-quiz-fb" aria-live="polite"></p>';
     quiz.querySelectorAll('[data-quiz]').forEach(b=>b.addEventListener('click',()=>{
       const ok=b.dataset.quiz===z.answer;
@@ -902,55 +938,29 @@ const enhanceDemonstrative = () => {
       if(ok){pick(z.answer);window.KotonohaSfx?.playPraise?.();}else window.KotonohaSfx?.playAnswer?.(false);
     }));
   };
-  const words={ 'これ':['これはりんごです。','这是苹果。'], 'それ':['それはりんごです。','那是苹果（你那边的）。'], 'あれ':['あれはりんごです。','那是苹果（远处的）。'],
-    'ここ':['ここは商店街です。','这里是商店街。'], 'そこ':['そこは商店街です。','那里是商店街（你那边的）。'], 'あそこ':['あそこは商店街です。','那里是商店街（远处的）。'] };
-  const renderBuild=word=>{
-    const [jp,cn]=words[word]||words['これ'];
-    const noun=jp.replace(word+'は','').replace('です。','');
-    const demCn={'これ':'这个','それ':'那个','あれ':'那个','ここ':'这里','そこ':'那里','あそこ':'那里'}[word]||'';
-    const nounCn=noun==='りんご'?'苹果':noun==='商店街'?'商店街':'';
-    build.innerHTML='<div class="koto-dem-build-head"><p class="koto-dem-build-label">句子拼装</p><button type="button" class="koto-dem-play" aria-label="播放例句">▶ 播放</button></div><div class="koto-dem-blocks">'
-      +'<span class="koto-dem-block blk-dem"><i></i><b>'+word+'</b><small>指示词·'+demCn+'</small></span><em>→</em>'
-      +'<span class="koto-dem-block blk-ha"><i></i><b>は</b><small>话题助词·是~</small></span><em>→</em>'
-      +'<span class="koto-dem-block blk-noun"><i></i><b>'+noun+'</b><small>名词·'+nounCn+'</small></span><em>→</em>'
-      +'<span class="koto-dem-block blk-desu"><i></i><b>です</b><small>判断·是</small></span></div>'
-      +'<p class="koto-dem-build-cn">'+cn+'</p>';
-    build.querySelector('.koto-dem-play')?.addEventListener('click',()=>{try{window.KotonohaAudio?.playText(jp);}catch(_){}});
+  const renderMode=mode=>{
+    const m=MODES[mode]; if(!m)return;
+    scene.querySelectorAll('.koto-dem-pin').forEach(n=>n.remove());
+    m.words.slice(0,3).forEach(([w,,cls,jp,cn])=>scene.insertAdjacentHTML('beforeend',pin('pin-'+cls,w,jp,cn)));
+    bar.innerHTML=m.words.map(([w,sub,cls])=>'<button type="button" data-dem-word="'+w+'" class="bar-'+cls+'"><b>'+w+'</b><small>'+sub+'</small></button>').join('');
+    note.textContent=m.note;
+    page.querySelectorAll('[data-dem-word]').forEach(el=>el.addEventListener('click',()=>pick(el.dataset.demWord)));
+    page.querySelector('[data-dw-module="'+m.legacy+'"]')?.click();
+    renderBuild(m.words[0][0]);
+    page.querySelectorAll('[data-dem-word]').forEach(x=>x.classList.toggle('is-active',x.dataset.demWord===m.words[0][0]));
   };
-  renderBuild('これ');
-  const pick=word=>{
-    try{window.KotonohaAudio?.playText(word);}catch(_){}
-    page.querySelectorAll('[data-dem-word]').forEach(x=>x.classList.toggle('is-active',x.dataset.demWord===word));
-    renderBuild(word);
-    const sel=document.getElementById('dw-item-select');
-    if(sel){const opt=[...sel.options].find(o=>o.textContent.startsWith(word));if(opt){sel.value=opt.value;sel.dispatchEvent(new Event('change',{bubbles:true}));}}
-  };
-  page.querySelectorAll('[data-dem-word]').forEach(el=>el.addEventListener('click',()=>pick(el.dataset.demWord)));
-  renderQuiz('obj');
-  const placeWords=['ここ','そこ','あそこ'];
   tabs.querySelectorAll('[data-dem-tab]').forEach(t=>t.addEventListener('click',()=>{
     tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('is-active',x===t));
     const mode=t.dataset.demTab;
-    page.querySelector('[data-dw-module="'+(mode==='place'?1:0)+'"]')?.click();
-    scene.hidden=mode==='build'; bar.hidden=mode==='build';
+    const isBuild=mode==='build';
+    scene.hidden=isBuild; bar.hidden=isBuild; note.hidden=isBuild;
+    if(isBuild){renderBuild('これ');build.scrollIntoView({behavior:'smooth',block:'center'});}
+    else renderMode(mode);
     renderQuiz(mode);
-    if(mode==='place'){
-      const placeCards=[['ここ・近く（話し手）','这里（我这里）'],['そこ・相手の近く','那里（你那里）'],['あそこ・遠く','那里（远处）']];
-      scene.querySelectorAll('.koto-dem-pin').forEach((pin,i)=>{pin.dataset.demWord=placeWords[i];pin.querySelector('b').textContent=placeWords[i];pin.querySelector('.koto-dem-pin-card strong').textContent=placeCards[i][0];pin.querySelector('.koto-dem-pin-card small').textContent=placeCards[i][1];});
-      bar.querySelectorAll('button').forEach((b,i)=>{b.dataset.demWord=placeWords[i];b.querySelector('b').textContent=placeWords[i];});
-      renderBuild('ここ');
-    }else if(mode==='obj'){
-      const ow=['これ','それ','あれ'];
-      const objCards=[['これ・近く（話し手）','这个（我这里）'],['それ・相手の近く','那个（你那里）'],['あれ・遠く','那个（远处）']];
-      scene.querySelectorAll('.koto-dem-pin').forEach((pin,i)=>{pin.dataset.demWord=ow[i];pin.querySelector('b').textContent=ow[i];pin.querySelector('.koto-dem-pin-card strong').textContent=objCards[i][0];pin.querySelector('.koto-dem-pin-card small').textContent=objCards[i][1];});
-      bar.querySelectorAll('button').forEach((b,i)=>{b.dataset.demWord=ow[i];b.querySelector('b').textContent=ow[i];});
-      renderBuild('これ');
-    }else{
-      renderBuild('これ');
-      build.scrollIntoView({behavior:'smooth',block:'center'});
-    }
     stopAllAudio();
   }));
+  renderMode('obj');
+  renderQuiz('obj');
   // hide legacy selector/three-step UI (kept in DOM for data wiring)
   page.querySelectorAll('.dw-section>h3').forEach(h=>{h.textContent=h.textContent.replace(/^[\u26A0\uFE0F\u270D\uFE0F\s]+/,'');});
   page.querySelectorAll('.dw-panel,.dw-result,.dw-steps,.dw-judge,.dw-answer').forEach(n=>{n.hidden=true;n.classList.add('koto-dem-legacy-hidden');});
@@ -958,15 +968,14 @@ const enhanceDemonstrative = () => {
   const annotateLegacyQuiz=()=>{
     page.querySelectorAll('#dw-quizzes .dw-options button').forEach(b=>{
       if(b.querySelector('small'))return;
-      const word=b.textContent.trim(); const note=NOTE_MAP[word];
-      if(note){const sm=document.createElement('small');sm.textContent=note;b.append(sm);}
+      const word=b.textContent.trim(); const noteTxt=NOTE_MAP[word];
+      if(noteTxt){const sm=document.createElement('small');sm.textContent=noteTxt;b.append(sm);}
     });
   };
   annotateLegacyQuiz();
   const dwQuizzes=page.querySelector('#dw-quizzes');
   if(dwQuizzes)new MutationObserver(annotateLegacyQuiz).observe(dwQuizzes,{childList:true,subtree:true});
 };
-
 
 const kanaToRomaji=(k)=>{const m={'きゃ':'kya','きゅ':'kyu','きょ':'kyo','しゃ':'sha','しゅ':'shu','しょ':'sho','ちゃ':'cha','ちゅ':'chu','ちょ':'cho','にゃ':'nya','にゅ':'nyu','にょ':'nyo','ひゃ':'hya','ひゅ':'hyu','ひょ':'hyo','みゃ':'mya','みゅ':'myu','みょ':'myo','りゃ':'rya','りゅ':'ryu','りょ':'ryo','ぎゃ':'gya','ぎゅ':'gyu','ぎょ':'gyo','じゃ':'ja','じゅ':'ju','じょ':'jo','ぢゃ':'ja','ぢゅ':'ju','ぢょ':'jo','びゃ':'bya','びゅ':'byu','びょ':'byo','ぴゃ':'pya','ぴゅ':'pyu','ぴょ':'pyo','あ':'a','い':'i','う':'u','え':'e','お':'o','か':'ka','き':'ki','く':'ku','け':'ke','こ':'ko','さ':'sa','し':'shi','す':'su','せ':'se','そ':'so','た':'ta','ち':'chi','つ':'tsu','て':'te','と':'to','な':'na','に':'ni','ぬ':'nu','ね':'ne','の':'no','は':'ha','ひ':'hi','ふ':'fu','へ':'he','ほ':'ho','ま':'ma','み':'mi','む':'mu','め':'me','も':'mo','や':'ya','ゆ':'yu','よ':'yo','ら':'ra','り':'ri','る':'ru','れ':'re','ろ':'ro','わ':'wa','を':'wo','ん':'n','が':'ga','ぎ':'gi','ぐ':'gu','げ':'ge','ご':'go','ざ':'za','じ':'ji','ず':'zu','ぜ':'ze','ぞ':'zo','だ':'da','ぢ':'ji','づ':'zu','で':'de','ど':'do','ば':'ba','び':'bi','ぶ':'bu','べ':'be','ぼ':'bo','ぱ':'pa','ぴ':'pi','ぷ':'pu','ぺ':'pe','ぽ':'po','ぁ':'a','ぃ':'i','ぅ':'u','ぇ':'e','ぉ':'o','ー':'-'};
 let out='';for(let i=0;i<k.length;i++){const two=k.slice(i,i+2);if(m[two]){out+=m[two];i++;continue;}const c=k[i];if(c==='っ'){const n=m[k.slice(i+1,i+3)]||m[k[i+1]]||'';out+=n[0]||'';continue;}out+=m[c]||c;}return out;};

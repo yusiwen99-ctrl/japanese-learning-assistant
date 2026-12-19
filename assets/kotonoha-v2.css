@@ -2614,3 +2614,14 @@ body.koto-v2 #koto-course-detail-mount .n4-dialogue-content .kana,
 body.koto-v2 #koto-course-detail-mount .n4-dialogue-content .sub{text-align:left!important;line-height:1.65!important}
 body.koto-v2 #koto-course-detail-mount .n4-grammar-card .lesson b,
 body.koto-v2 #koto-course-detail-mount [data-course-panel="grammar"] .lesson b{display:block!important;text-align:left!important;line-height:1.7!important}
+/* 2026-12-20 指示词补齐こそあど: この系列页签 + ど系列(どれ/どの/どこ)第四格, 纯色无滤镜无动画 */
+#dw-workbench .koto-dem-tabs button{font-size:12px;padding:7px 0;white-space:nowrap}
+#dw-workbench .koto-dem-bar .bar-ask{background-color:#F0E2B6}
+#dw-workbench .koto-dem-bar .bar-ask b::before{background:#C9A227}
+#dw-workbench .koto-dem-bar small{white-space:nowrap}
+#dw-workbench .koto-dem-note{margin:9px 2px 0;font-size:12.5px;line-height:1.65;color:#3E5546}
+#dw-workbench .koto-dem-note[hidden]{display:none!important}
+#dw-workbench .koto-dem-quiz-opts{gap:6px}
+#dw-workbench .koto-dem-quiz-opts button{font-size:15px;padding:8px 0}
+#dw-workbench .koto-dem-quiz-opts .opt-ask .koto-dem-opt-word::before{background:#C9A227}
+#dw-workbench .koto-dem-quiz-opts button.opt-ask.is-right{background:#C9A227;border-color:#C9A227}
