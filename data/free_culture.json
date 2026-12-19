@@ -653,8 +653,103 @@
       ]
     },
     {
-      "id": "free-conbini-03",
+      "id": "free-curry-09",
       "number": "09",
+      "pinned": true,
+      "pinnedOrder": 9,
+      "title": "洋食屋・カツカレーとサラダ",
+      "subtitle": "昼の洋食屋・食事",
+      "scene": "昼、駅の近くの洋食屋でカツカレーとサラダを食べます。",
+      "sentences": [
+        {
+          "jp": "昼十二時半、駅の近くの洋食屋へ昼ごはんを食べに行きます。",
+          "kana": "ひるじゅうにじはん、えきのちかくのようしょくやへひるごはんをたべにいきます。",
+          "romaji": "Hiru jūni-ji han, eki no chikaku no yōshoku'ya e hiru-gohan o tabe ni ikimasu.",
+          "zh": "中午十二点半，我去车站附近的洋食店吃午饭。",
+          "audioId": "reading16_1"
+        },
+        {
+          "jp": "店の中は明るくて、木のテーブルと椅子がたくさんあります。",
+          "kana": "みせのなかはあかるくて、きのテーブルといすがたくさんあります。",
+          "romaji": "Mise no naka wa akarukute, ki no tēburu to isu ga takusan arimasu.",
+          "zh": "店里很明亮，有很多木桌子和椅子。",
+          "audioId": "reading16_2"
+        },
+        {
+          "jp": "私はテーブルに座って、メニューを見ます。カツカレーは九百円です。",
+          "kana": "わたしはテーブルにすわって、メニューをみます。カツカレーはきゅうひゃくえんです。",
+          "romaji": "Watashi wa tēburu ni suwatte, menyū o mimasu. Katsu-karē wa kyūhyaku-en desu.",
+          "zh": "我坐在桌边看菜单。炸猪排咖喱饭九百日元。",
+          "audioId": "reading16_3"
+        },
+        {
+          "jp": "店員さんは「いらっしゃいませ。何にしますか」と聞きます。",
+          "kana": "てんいんさんは「いらっしゃいませ。なににしますか」とききます。",
+          "romaji": "Ten'in-san wa “Irasshaimase. Nani ni shimasu ka” to kikimasu.",
+          "zh": "店员问：“欢迎光临。您要什么？”",
+          "audioId": "reading16_4"
+        },
+        {
+          "jp": "私は「カツカレーを一つください。辛さは普通でお願いします」と言います。",
+          "kana": "わたしは「カツカレーをひとつください。からさはふつうでおねがいします」といいます。",
+          "romaji": "Watashi wa “Katsu-karē o hitotsu kudasai. Karasa wa futsū de onegaishimasu” to iimasu.",
+          "zh": "我说：“请给我一份炸猪排咖喱饭。辣度普通就可以。”",
+          "audioId": "reading16_5"
+        },
+        {
+          "jp": "店員さんは「はい。サラダも付けますか。サラダは二百円です」と聞きます。",
+          "kana": "てんいんさんは「はい。サラダもつけますか。サラダはにひゃくえんです」とききます。",
+          "romaji": "Ten'in-san wa “Hai. Sarada mo tsukemasu ka. Sarada wa nihyaku-en desu” to kikimasu.",
+          "zh": "店员问：“好的。要加沙拉吗？沙拉二百日元。”",
+          "audioId": "reading16_6"
+        },
+        {
+          "jp": "私は「サラダもお願いします」と答えます。",
+          "kana": "わたしは「サラダもおねがいします」とこたえます。",
+          "romaji": "Watashi wa “Sarada mo onegaishimasu” to kotaemasu.",
+          "zh": "我回答：“沙拉也请给我。”",
+          "audioId": "reading16_7"
+        },
+        {
+          "jp": "店員さんは「かしこまりました。全部で千百円です。少々お待ちください」と言います。",
+          "kana": "てんいんさんは「かしこまりました。ぜんぶでせんひゃくえんです。しょうしょうおまちください」といいます。",
+          "romaji": "Ten'in-san wa “Kashikomarimashita. Zenbu de sen-hyaku-en desu. Shōshō omachi kudasai” to iimasu.",
+          "zh": "店员说：“好的。一共一千一百日元。请稍等。”",
+          "audioId": "reading16_8"
+        },
+        {
+          "jp": "少し待つと、温かいカツカレーが来ます。いい匂いがします。",
+          "kana": "すこしまつと、あたたかいカツカレーがきます。いいにおいがします。",
+          "romaji": "Sukoshi matsu to, atatakai katsu-karē ga kimasu. Ii nioi ga shimasu.",
+          "zh": "等了一会儿，热乎乎的炸猪排咖喱饭来了。香味很好闻。",
+          "audioId": "reading16_9"
+        },
+        {
+          "jp": "店員さんは「お待たせしました。カツカレーとサラダです。どうぞ」と言います。",
+          "kana": "てんいんさんは「おまたせしました。カツカレーとサラダです。どうぞ」といいます。",
+          "romaji": "Ten'in-san wa “Omatase shimashita. Katsu-karē to sarada desu. Dōzo” to iimasu.",
+          "zh": "店员说：“让您久等了。这是炸猪排咖喱饭和沙拉，请用。”",
+          "audioId": "reading16_10"
+        },
+        {
+          "jp": "私はカツカレーを食べます。カツは熱くて、サクサクで、とてもおいしいです。",
+          "kana": "わたしはカツカレーをたべます。カツはあつくて、サクサクで、とてもおいしいです。",
+          "romaji": "Watashi wa katsu-karē o tabemasu. Katsu wa atsukute, sakusaku de, totemo oishii desu.",
+          "zh": "我吃炸猪排咖喱饭。炸猪排很烫，酥酥脆脆，非常好吃。",
+          "audioId": "reading16_11"
+        },
+        {
+          "jp": "食べ終わって、千百円を払います。お腹がいっぱいで、とてもうれしいです。",
+          "kana": "たべおわって、せんひゃくえんをはらいます。おなかがいっぱいで、とてもうれしいです。",
+          "romaji": "Tabe-owatte, sen-hyaku-en o haraimasu. Onaka ga ippai de, totemo ureshii desu.",
+          "zh": "吃完后，我付一千一百日元。肚子饱饱的，非常开心。",
+          "audioId": "reading16_12"
+        }
+      ]
+    },
+    {
+      "id": "free-conbini-03",
+      "number": "10",
       "title": "コンビニのレジ・温めと袋の確認",
       "subtitle": "日常の買い物・日本のコンビニ文化",
       "scene": "在日本便利店买便当和咖啡时，店员必定会询问的微波炉加热、购物袋及积分卡经典对话。",
@@ -697,11 +792,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 9
+      "pinnedOrder": 10
     },
     {
       "id": "free-asakusa-04",
-      "number": "10",
+      "number": "11",
       "title": "浅草の商店街・食べ歩きマナー",
       "subtitle": "街歩き・浅草仲見世通りの楽しみ方",
       "scene": "游览东京浅草寺仲见世商业街时，购买人形烧与抹茶冰淇淋，体验日本独特的定点品尝礼仪。",
@@ -744,11 +839,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 10
+      "pinnedOrder": 11
     },
     {
       "id": "free-ramen-05",
-      "number": "11",
+      "number": "12",
       "title": "ラーメン屋の食券機と好みを伝える",
       "subtitle": "食べ物・食券機と麺の硬さの注文",
       "scene": "走进日本街头拉面店，在食券机购买餐券，并向店员准确传达面条硬度与汤底浓淡的偏好。",
@@ -791,11 +886,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 11
+      "pinnedOrder": 12
     },
     {
       "id": "free-onsen-06",
-      "number": "12",
+      "number": "13",
       "title": "銭湯と温泉の基本ルール",
       "subtitle": "日本の文化・お風呂の正しい入り方",
       "scene": "体验日本传统钱汤与温泉文化，了解进浴池前先冲洗身体、毛巾不入水等核心泡汤礼仪。",
@@ -838,11 +933,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 12
+      "pinnedOrder": 13
     },
     {
       "id": "free-izakaya-07",
-      "number": "13",
+      "number": "14",
       "title": "金曜夜の居酒屋・焼き鳥と生ビール",
       "subtitle": "食べ物・日本の居酒屋文化",
       "scene": "周五下班推开居酒屋暖帘，点一杯冰镇生啤配盐烤与酱烤鸡肉串，感受地道日式夜生活。",
@@ -885,11 +980,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 13
+      "pinnedOrder": 14
     },
     {
       "id": "free-katsu-08",
-      "number": "14",
+      "number": "15",
       "title": "街の洋食屋・ひとりで食べるカツカレー",
       "subtitle": "食べ物・街歩きとひとりご飯",
       "scene": "走进昭和风街头洋食店，一个人坐在吧台前点一份外酥里嫩的刚炸猪排咖喱饭，体验日本一人食日常。",
@@ -932,7 +1027,7 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 14
+      "pinnedOrder": 15
     }
   ]
 }

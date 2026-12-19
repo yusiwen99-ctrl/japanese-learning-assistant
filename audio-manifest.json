@@ -4811,6 +4811,102 @@
       "lesson": "短文読解",
       "category": "読解文",
       "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading16_1": {
+      "src": "audio/reading/curry_01.mp3.b64",
+      "text": "昼十二時半、駅の近くの洋食屋へ昼ごはんを食べに行きます。",
+      "reading": "ひるじゅうにじはん、えきのちかくのようしょくやへひるごはんをたべにいきます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading16_2": {
+      "src": "audio/reading/curry_02.mp3.b64",
+      "text": "店の中は明るくて、木のテーブルと椅子がたくさんあります。",
+      "reading": "みせのなかはあかるくて、きのテーブルといすがたくさんあります。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading16_3": {
+      "src": "audio/reading/curry_03.mp3.b64",
+      "text": "私はテーブルに座って、メニューを見ます。カツカレーは九百円です。",
+      "reading": "わたしはテーブルにすわって、メニューをみます。カツカレーはきゅうひゃくえんです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading16_4": {
+      "src": "audio/reading/curry_04.mp3.b64",
+      "text": "店員さんは「いらっしゃいませ。何にしますか」と聞きます。",
+      "reading": "てんいんさんは「いらっしゃいませ。なににしますか」とききます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading16_5": {
+      "src": "audio/reading/curry_05.mp3.b64",
+      "text": "私は「カツカレーを一つください。辛さは普通でお願いします」と言います。",
+      "reading": "わたしは「カツカレーをひとつください。からさはふつうでおねがいします」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading16_6": {
+      "src": "audio/reading/curry_06.mp3.b64",
+      "text": "店員さんは「はい。サラダも付けますか。サラダは二百円です」と聞きます。",
+      "reading": "てんいんさんは「はい。サラダもつけますか。サラダはにひゃくえんです」とききます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading16_7": {
+      "src": "audio/reading/curry_07.mp3.b64",
+      "text": "私は「サラダもお願いします」と答えます。",
+      "reading": "わたしは「サラダもおねがいします」とこたえます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading16_8": {
+      "src": "audio/reading/curry_08.mp3.b64",
+      "text": "店員さんは「かしこまりました。全部で千百円です。少々お待ちください」と言います。",
+      "reading": "てんいんさんは「かしこまりました。ぜんぶでせんひゃくえんです。しょうしょうおまちください」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading16_9": {
+      "src": "audio/reading/curry_09.mp3.b64",
+      "text": "少し待つと、温かいカツカレーが来ます。いい匂いがします。",
+      "reading": "すこしまつと、あたたかいカツカレーがきます。いいにおいがします。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading16_10": {
+      "src": "audio/reading/curry_10.mp3.b64",
+      "text": "店員さんは「お待たせしました。カツカレーとサラダです。どうぞ」と言います。",
+      "reading": "てんいんさんは「おまたせしました。カツカレーとサラダです。どうぞ」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading16_11": {
+      "src": "audio/reading/curry_11.mp3.b64",
+      "text": "私はカツカレーを食べます。カツは熱くて、サクサクで、とてもおいしいです。",
+      "reading": "わたしはカツカレーをたべます。カツはあつくて、サクサクで、とてもおいしいです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading16_12": {
+      "src": "audio/reading/curry_12.mp3.b64",
+      "text": "食べ終わって、千百円を払います。お腹がいっぱいで、とてもうれしいです。",
+      "reading": "たべおわって、せんひゃくえんをはらいます。おなかがいっぱいで、とてもうれしいです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
     }
   },
   "textToEntry": {
@@ -5468,7 +5564,19 @@
     "少し待つと、温かいチャーハンと餃子が来ます。いい匂いがします。": "reading15_9",
     "店員さんは「お待たせしました。チャーハンと餃子です。どうぞ」と言います。": "reading15_10",
     "私はチャーハンと餃子を食べます。餃子は熱くて、とてもおいしいです。": "reading15_11",
-    "食べ終わって、千二百円を払います。お腹がいっぱいで、とてもうれしいです。": "reading15_12"
+    "食べ終わって、千二百円を払います。お腹がいっぱいで、とてもうれしいです。": "reading15_12",
+    "昼十二時半、駅の近くの洋食屋へ昼ごはんを食べに行きます。": "reading16_1",
+    "店の中は明るくて、木のテーブルと椅子がたくさんあります。": "reading16_2",
+    "私はテーブルに座って、メニューを見ます。カツカレーは九百円です。": "reading16_3",
+    "店員さんは「いらっしゃいませ。何にしますか」と聞きます。": "reading16_4",
+    "私は「カツカレーを一つください。辛さは普通でお願いします」と言います。": "reading16_5",
+    "店員さんは「はい。サラダも付けますか。サラダは二百円です」と聞きます。": "reading16_6",
+    "私は「サラダもお願いします」と答えます。": "reading16_7",
+    "店員さんは「かしこまりました。全部で千百円です。少々お待ちください」と言います。": "reading16_8",
+    "少し待つと、温かいカツカレーが来ます。いい匂いがします。": "reading16_9",
+    "店員さんは「お待たせしました。カツカレーとサラダです。どうぞ」と言います。": "reading16_10",
+    "私はカツカレーを食べます。カツは熱くて、サクサクで、とてもおいしいです。": "reading16_11",
+    "食べ終わって、千百円を払います。お腹がいっぱいで、とてもうれしいです。": "reading16_12"
   },
   "dictionaryToEntry": {
     "ある": "verb_v060",
