@@ -2661,3 +2661,56 @@ body.koto-v2 #koto-course-detail-mount [data-course-panel="grammar"] .lesson b{d
 #dw-workbench .dw-options button{border-radius:12px;background:#FFF9F0;border:1px solid #E3D5BE;min-height:48px;font-size:15px;color:#17382A}
 #dw-workbench .dw-options button small{display:block;font-size:10.5px;color:#3E5546;margin-top:1px}
 #dw-workbench .dw-question .dw-feedback{min-height:0;font-size:13px;line-height:1.65;color:#3E5546;margin:9px 0 0}
+
+/* 2026-12-20 指示词工作台重做 v2 (Quinn批准效果图): 三入口/小金牌ど/大白话一行/例句卡/看图选位置; 纯色无滤镜无动画无纹理 */
+#dw-workbench .koto-dem-tabs button{flex:1;font-size:13px;padding:8px 0;background:#FFF9F0;background-image:none;border:1px solid #E3D5BE;color:#17382A}
+#dw-workbench .koto-dem-tabs button.is-active{background:#274C3D;background-image:none;border-color:#274C3D;color:#FFF9F0}
+#dw-workbench .koto-dem-scene>img{height:232px;filter:none}
+#dw-workbench .koto-dem-pin-dot{background-image:none}
+#dw-workbench .koto-dem-asktag{position:absolute;left:10px;top:10px;display:flex;align-items:center;gap:5px;border:1.5px dashed #C9A227;border-radius:999px;background:rgba(255,249,240,.95);color:#7A5C14;font-family:var(--font-serif);font-size:12.5px;font-weight:700;padding:4px 11px 4px 5px;cursor:pointer;box-shadow:0 2px 8px rgba(60,45,20,.25)}
+#dw-workbench .koto-dem-asktag i{font-style:normal;width:17px;height:17px;border-radius:50%;background:#C9A227;color:#FFF9F0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800}
+#dw-workbench .koto-dem-asktag.is-active{outline:2px solid #274C3D;outline-offset:1px}
+#dw-workbench .koto-dem-bar{border-radius:12px;overflow:hidden}
+#dw-workbench .koto-dem-bar button{background-image:none;color:#17382A;padding:9px 0}
+#dw-workbench .koto-dem-bar .bar-near{background-color:#F2C9AC}
+#dw-workbench .koto-dem-bar .bar-mid{background-color:#CBD8BC}
+#dw-workbench .koto-dem-bar .bar-far{background-color:#BFD2DA}
+#dw-workbench .koto-dem-bar .bar-ask{background-color:#F3E5B8}
+#dw-workbench .koto-dem-bar button small{color:#3E5546}
+#dw-workbench .koto-dem-bar button.is-active{box-shadow:inset 0 0 0 2.5px #274C3D;color:#17382A}
+#dw-workbench .koto-dem-bar button.is-active b,#dw-workbench .koto-dem-bar button.is-active small{color:#17382A;font-weight:800}
+#dw-workbench .koto-dem-note{background:rgba(157,184,154,.20);border:0;border-radius:10px;padding:8px 10px;margin:10px 0 0;font-size:12.5px;line-height:1.55;color:#24402F;text-align:center;white-space:normal}
+#dw-workbench .koto-dem-note-sub{display:block;font-size:11px;color:#6B7A6E;margin-top:2px}
+#dw-workbench .koto-dem-build,#dw-workbench .koto-dem-quiz{background:#FFF9F0;border:1px solid #E3D5BE;border-radius:16px;padding:14px;margin-top:12px}
+#dw-workbench .koto-dem-build-label{font-size:15px;font-weight:700;letter-spacing:0;color:#17382A}
+#dw-workbench .koto-dem-play{background:#FBF2E4;background-image:none;border:1px solid #E3D5BE;color:#24402F}
+#dw-workbench .koto-dem-blocks{flex-wrap:nowrap;gap:3px}
+#dw-workbench .koto-dem-block{flex:1 1 0;min-width:0}
+#dw-workbench .koto-dem-block b{font-size:clamp(14px,4.6vw,20px);padding:12px 1px;white-space:nowrap;overflow:hidden;background-image:none}
+#dw-workbench .koto-dem-block small{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dw-workbench .koto-dem-blocks em{flex:0 0 auto;padding-top:24px}
+#dw-workbench .koto-dem-build-jp{font-size:17px;font-weight:700;color:#17382A;margin:12px 0 0}
+#dw-workbench .koto-dem-build-cn{text-align:left;font-size:14px;color:#3E5546;margin:2px 0 0}
+#dw-workbench .koto-dem-quiz-head{font-size:15px;font-weight:700;color:#17382A;margin:0 0 4px}
+#dw-workbench .koto-dem-quiz-q{font-size:14.5px;font-weight:600;color:#17382A;margin:0 0 10px;line-height:1.6}
+#dw-workbench .koto-dem-quiz-scene{position:relative;border-radius:12px;overflow:hidden;margin-bottom:10px}
+#dw-workbench .koto-dem-quiz-scene img{width:100%;height:118px;object-fit:cover;display:block}
+#dw-workbench .koto-dem-quiz-ring{position:absolute;top:50%;width:64px;height:64px;transform:translate(-50%,-58%);border:2.5px dashed #C96F4A;border-radius:50%;pointer-events:none}
+#dw-workbench .koto-dem-quiz-ring i{position:absolute;right:-7px;top:-7px;width:19px;height:19px;border-radius:50%;background:#C96F4A;color:#FFF9F0;font-style:normal;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+#dw-workbench .target-near .koto-dem-quiz-ring{left:24%;width:96px;height:96px}
+#dw-workbench .target-mid .koto-dem-quiz-ring{left:50%}
+#dw-workbench .target-far .koto-dem-quiz-ring{left:84%;width:44px;height:44px}
+#dw-workbench .target-ask .koto-dem-quiz-ring{left:50%;width:72%;height:78%;border-radius:999px}
+#dw-workbench .koto-dem-quiz-zone{position:absolute;bottom:7px;transform:translateX(-50%);background:rgba(255,249,240,.94);color:#24402F;font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+#dw-workbench .zone-0{left:17%}#dw-workbench .zone-1{left:50%}#dw-workbench .zone-2{left:84%}
+#dw-workbench .koto-dem-quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#dw-workbench .koto-dem-quiz-opts button{border-radius:999px;background:#FFF9F0;background-image:none;border:1px solid #E3D5BE;padding:8px 4px;font-size:15px;color:#17382A;cursor:pointer}
+#dw-workbench .koto-dem-quiz-opts button small{display:inline;font-size:11px;color:#6B7A6E;margin-left:4px;letter-spacing:0}
+#dw-workbench .koto-dem-quiz-opts button.is-right{background:#274C3D;border-color:#274C3D;color:#FFF9F0}
+#dw-workbench .koto-dem-quiz-opts button.is-right small{color:rgba(255,249,240,.85)}
+#dw-workbench .koto-dem-quiz-opts button.is-wrong{background:#F2C9AC;border-color:#C96F4A;color:#7A3B1E}
+#dw-workbench .koto-dem-quiz-fb{font-size:13px;line-height:1.65;color:#3E5546;margin:0}
+#dw-workbench .koto-dem-quiz-fb:not(:empty){margin-top:10px}
+#dw-workbench .koto-dem-quiz-next{margin-top:10px;border:0;border-radius:999px;background:#274C3D;color:#FFF9F0;font-size:13.5px;font-weight:700;padding:8px 18px;cursor:pointer}
+#dw-workbench .koto-dem-quiz-next[hidden]{display:none}
+#dw-workbench .dw-section{display:none!important}
