@@ -7026,5 +7026,1120 @@
         "label": "谓语"
       }
     ]
+  },
+  {
+    "lesson": "n4-l16",
+    "grammar_point": "動詞普通形＋の（好き・上手・楽しい）",
+    "jp": "私は絵を描くのが好きです。",
+    "cn": "我喜欢画画。",
+    "blocks": [
+      {
+        "text": "私",
+        "type": "topic",
+        "label": "话题"
+      },
+      {
+        "text": "は",
+        "type": "particle",
+        "label": "助词·は"
+      },
+      {
+        "text": "絵",
+        "type": "object",
+        "label": "对象"
+      },
+      {
+        "text": "を",
+        "type": "particle",
+        "label": "助词·を"
+      },
+      {
+        "text": "描く",
+        "type": "modifier",
+        "label": "修饰"
+      },
+      {
+        "text": "の",
+        "type": "particle",
+        "label": "助词·の"
+      },
+      {
+        "text": "が",
+        "type": "particle",
+        "label": "助词·が"
+      },
+      {
+        "text": "好きです。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l16",
+    "grammar_point": "動詞普通形＋の（好き・上手・楽しい）",
+    "jp": "音楽を聞くのは楽しいです。",
+    "cn": "听音乐很开心。",
+    "blocks": [
+      {
+        "text": "音楽",
+        "type": "object",
+        "label": "对象"
+      },
+      {
+        "text": "を",
+        "type": "particle",
+        "label": "助词·を"
+      },
+      {
+        "text": "聞く",
+        "type": "modifier",
+        "label": "修饰"
+      },
+      {
+        "text": "の",
+        "type": "particle",
+        "label": "助词·の"
+      },
+      {
+        "text": "は",
+        "type": "particle",
+        "label": "助词·は"
+      },
+      {
+        "text": "楽しいです。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l16",
+    "grammar_point": "動詞普通形＋こと（大切・難しい）",
+    "jp": "約束を守ることは大切です。",
+    "cn": "遵守约定很重要。",
+    "blocks": [
+      {
+        "text": "約束",
+        "type": "object",
+        "label": "对象"
+      },
+      {
+        "text": "を",
+        "type": "particle",
+        "label": "助词·を"
+      },
+      {
+        "text": "守る",
+        "type": "modifier",
+        "label": "修饰"
+      },
+      {
+        "text": "こと",
+        "type": "topic",
+        "label": "话题"
+      },
+      {
+        "text": "は",
+        "type": "particle",
+        "label": "助词·は"
+      },
+      {
+        "text": "大切です。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l16",
+    "grammar_point": "動詞普通形＋こと（大切・難しい）",
+    "jp": "日本語を話すことは難しいです。",
+    "cn": "说日语很难。",
+    "blocks": [
+      {
+        "text": "日本語",
+        "type": "object",
+        "label": "对象"
+      },
+      {
+        "text": "を",
+        "type": "particle",
+        "label": "助词·を"
+      },
+      {
+        "text": "話す",
+        "type": "modifier",
+        "label": "修饰"
+      },
+      {
+        "text": "こと",
+        "type": "topic",
+        "label": "话题"
+      },
+      {
+        "text": "は",
+        "type": "particle",
+        "label": "助词·は"
+      },
+      {
+        "text": "難しいです。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l16",
+    "grammar_point": "のとことの使い分け（趣味は～ことです）",
+    "jp": "私の趣味は写真を撮ることです。",
+    "cn": "我的爱好是拍照。",
+    "blocks": [
+      {
+        "text": "私",
+        "type": "modifier",
+        "label": "修饰"
+      },
+      {
+        "text": "の",
+        "type": "particle",
+        "label": "助词·の"
+      },
+      {
+        "text": "趣味",
+        "type": "topic",
+        "label": "话题"
+      },
+      {
+        "text": "は",
+        "type": "particle",
+        "label": "助词·は"
+      },
+      {
+        "text": "写真",
+        "type": "object",
+        "label": "对象"
+      },
+      {
+        "text": "を",
+        "type": "particle",
+        "label": "助词·を"
+      },
+      {
+        "text": "撮ることです。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l16",
+    "grammar_point": "のとことの使い分け（趣味は～ことです）",
+    "jp": "彼は泳ぐのが上手です。",
+    "cn": "他游泳很擅长。",
+    "blocks": [
+      {
+        "text": "彼",
+        "type": "topic",
+        "label": "话题"
+      },
+      {
+        "text": "は",
+        "type": "particle",
+        "label": "助词·は"
+      },
+      {
+        "text": "泳ぐ",
+        "type": "modifier",
+        "label": "修饰"
+      },
+      {
+        "text": "の",
+        "type": "particle",
+        "label": "助词·の"
+      },
+      {
+        "text": "が",
+        "type": "particle",
+        "label": "助词·が"
+      },
+      {
+        "text": "上手です。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l17",
+    "grammar_point": "場合・とき（その時・その状況）",
+    "jp": "地震の場合は、エレベーターを使わないでください。",
+    "cn": "地震时请不要使用电梯。",
+    "blocks": [
+      {
+        "text": "地震",
+        "type": "modifier",
+        "label": "修饰"
+      },
+      {
+        "text": "の",
+        "type": "particle",
+        "label": "助词·の"
+      },
+      {
+        "text": "場合",
+        "type": "time",
+        "label": "时间"
+      },
+      {
+        "text": "は、",
+        "type": "particle",
+        "label": "助词·は"
+      },
+      {
+        "text": "エレベーター",
+        "type": "object",
+        "label": "对象"
+      },
+      {
+        "text": "を",
+        "type": "particle",
+        "label": "助词·を"
+      },
+      {
+        "text": "使わないでください。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l17",
+    "grammar_point": "場合・とき（その時・その状況）",
+    "jp": "出かけるとき、鍵をかけてください。",
+    "cn": "出门时请锁门。",
+    "blocks": [
+      {
+        "text": "出かける",
+        "type": "modifier",
+        "label": "修饰"
+      },
+      {
+        "text": "とき、",
+        "type": "time",
+        "label": "时间"
+      },
+      {
+        "text": "鍵",
+        "type": "object",
+        "label": "对象"
+      },
+      {
+        "text": "を",
+        "type": "particle",
+        "label": "助词·を"
+      },
+      {
+        "text": "かけてください。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l17",
+    "grammar_point": "間・間に（期間の中）",
+    "jp": "私が寝ている間に、電話がありました。",
+    "cn": "我睡觉期间有电话打来。",
+    "blocks": [
+      {
+        "text": "私",
+        "type": "subject",
+        "label": "主语"
+      },
+      {
+        "text": "が",
+        "type": "particle",
+        "label": "助词·が"
+      },
+      {
+        "text": "寝ている",
+        "type": "modifier",
+        "label": "修饰"
+      },
+      {
+        "text": "間",
+        "type": "time",
+        "label": "时间"
+      },
+      {
+        "text": "に、",
+        "type": "particle",
+        "label": "助词·に"
+      },
+      {
+        "text": "電話",
+        "type": "subject",
+        "label": "主语"
+      },
+      {
+        "text": "が",
+        "type": "particle",
+        "label": "助词·が"
+      },
+      {
+        "text": "ありました。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l17",
+    "grammar_point": "間・間に（期間の中）",
+    "jp": "留守の間、猫の世話をお願いします。",
+    "cn": "我不在家期间，拜托照顾猫。",
+    "blocks": [
+      {
+        "text": "留守",
+        "type": "modifier",
+        "label": "修饰"
+      },
+      {
+        "text": "の",
+        "type": "particle",
+        "label": "助词·の"
+      },
+      {
+        "text": "間、",
+        "type": "time",
+        "label": "时间"
+      },
+      {
+        "text": "猫",
+        "type": "modifier",
+        "label": "修饰"
+      },
+      {
+        "text": "の",
+        "type": "particle",
+        "label": "助词·の"
+      },
+      {
+        "text": "世話",
+        "type": "object",
+        "label": "对象"
+      },
+      {
+        "text": "を",
+        "type": "particle",
+        "label": "助词·を"
+      },
+      {
+        "text": "お願いします。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l17",
+    "grammar_point": "うちに（状態が変わる前に）",
+    "jp": "若いうちに、いろいろな経験をしたいです。",
+    "cn": "想趁年轻有各种经历。",
+    "blocks": [
+      {
+        "text": "若い",
+        "type": "modifier",
+        "label": "修饰"
+      },
+      {
+        "text": "うち",
+        "type": "time",
+        "label": "时间"
+      },
+      {
+        "text": "に、",
+        "type": "particle",
+        "label": "助词·に"
+      },
+      {
+        "text": "いろいろな経験",
+        "type": "object",
+        "label": "对象"
+      },
+      {
+        "text": "を",
+        "type": "particle",
+        "label": "助词·を"
+      },
+      {
+        "text": "したいです。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l17",
+    "grammar_point": "うちに（状態が変わる前に）",
+    "jp": "暗くならないうちに帰りましょう。",
+    "cn": "趁天还没黑回去吧。",
+    "blocks": [
+      {
+        "text": "暗くならない",
+        "type": "modifier",
+        "label": "修饰"
+      },
+      {
+        "text": "うち",
+        "type": "time",
+        "label": "时间"
+      },
+      {
+        "text": "に",
+        "type": "particle",
+        "label": "助词·に"
+      },
+      {
+        "text": "帰りましょう。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l18",
+    "grammar_point": "ために（意志動詞の目的）",
+    "jp": "試験に合格するために、毎日勉強しています。",
+    "cn": "为了通过考试，我每天学习。",
+    "blocks": [
+      {
+        "text": "試験",
+        "type": "place",
+        "label": "地点"
+      },
+      {
+        "text": "に",
+        "type": "particle",
+        "label": "助词·に"
+      },
+      {
+        "text": "合格する",
+        "type": "modifier",
+        "label": "修饰"
+      },
+      {
+        "text": "ために、",
+        "type": "particle",
+        "label": "助词·ために"
+      },
+      {
+        "text": "毎日",
+        "type": "time",
+        "label": "时间"
+      },
+      {
+        "text": "勉強しています。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l18",
+    "grammar_point": "ために（意志動詞の目的）",
+    "jp": "旅行のために貯金しています。",
+    "cn": "为了旅行，我在存钱。",
+    "blocks": [
+      {
+        "text": "旅行",
+        "type": "modifier",
+        "label": "修饰"
+      },
+      {
+        "text": "の",
+        "type": "particle",
+        "label": "助词·の"
+      },
+      {
+        "text": "ために",
+        "type": "particle",
+        "label": "助词·ために"
+      },
+      {
+        "text": "貯金しています。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l18",
+    "grammar_point": "ように（否定・可能・自動詞の目的）",
+    "jp": "忘れないように、メモを書きました。",
+    "cn": "为了不忘记，我写了备忘。",
+    "blocks": [
+      {
+        "text": "忘れない",
+        "type": "modifier",
+        "label": "修饰"
+      },
+      {
+        "text": "ように、",
+        "type": "particle",
+        "label": "助词·ように"
+      },
+      {
+        "text": "メモ",
+        "type": "object",
+        "label": "对象"
+      },
+      {
+        "text": "を",
+        "type": "particle",
+        "label": "助词·を"
+      },
+      {
+        "text": "書きました。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l18",
+    "grammar_point": "ように（否定・可能・自動詞の目的）",
+    "jp": "遅れないように、早く家を出ました。",
+    "cn": "为了不迟到，我早早出门了。",
+    "blocks": [
+      {
+        "text": "遅れない",
+        "type": "modifier",
+        "label": "修饰"
+      },
+      {
+        "text": "ように、",
+        "type": "particle",
+        "label": "助词·ように"
+      },
+      {
+        "text": "早く",
+        "type": "adverb",
+        "label": "副词"
+      },
+      {
+        "text": "家",
+        "type": "object",
+        "label": "对象"
+      },
+      {
+        "text": "を",
+        "type": "particle",
+        "label": "助词·を"
+      },
+      {
+        "text": "出ました。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l18",
+    "grammar_point": "ための・のに（用途）",
+    "jp": "これは旅行のための道具です。",
+    "cn": "这是旅行用的工具。",
+    "blocks": [
+      {
+        "text": "これ",
+        "type": "topic",
+        "label": "话题"
+      },
+      {
+        "text": "は",
+        "type": "particle",
+        "label": "助词·は"
+      },
+      {
+        "text": "旅行",
+        "type": "modifier",
+        "label": "修饰"
+      },
+      {
+        "text": "の",
+        "type": "particle",
+        "label": "助词·の"
+      },
+      {
+        "text": "ための道具です。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l18",
+    "grammar_point": "ための・のに（用途）",
+    "jp": "この道具は魚を切るのに使います。",
+    "cn": "这个工具用来切鱼。",
+    "blocks": [
+      {
+        "text": "この道具",
+        "type": "topic",
+        "label": "话题"
+      },
+      {
+        "text": "は",
+        "type": "particle",
+        "label": "助词·は"
+      },
+      {
+        "text": "魚",
+        "type": "object",
+        "label": "对象"
+      },
+      {
+        "text": "を",
+        "type": "particle",
+        "label": "助词·を"
+      },
+      {
+        "text": "切る",
+        "type": "modifier",
+        "label": "修饰"
+      },
+      {
+        "text": "のに",
+        "type": "particle",
+        "label": "助词·のに"
+      },
+      {
+        "text": "使います。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l19",
+    "grammar_point": "てあげる（私が相手のために）",
+    "jp": "私は隣のおばあさんの荷物を持ってあげました。",
+    "cn": "我帮隔壁老奶奶拿了行李。",
+    "blocks": [
+      {
+        "text": "私",
+        "type": "topic",
+        "label": "话题"
+      },
+      {
+        "text": "は",
+        "type": "particle",
+        "label": "助词·は"
+      },
+      {
+        "text": "隣のおばあさん",
+        "type": "modifier",
+        "label": "修饰"
+      },
+      {
+        "text": "の",
+        "type": "particle",
+        "label": "助词·の"
+      },
+      {
+        "text": "荷物",
+        "type": "object",
+        "label": "对象"
+      },
+      {
+        "text": "を",
+        "type": "particle",
+        "label": "助词·を"
+      },
+      {
+        "text": "持ってあげました。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l19",
+    "grammar_point": "てあげる（私が相手のために）",
+    "jp": "友だちに日本語を教えてあげました。",
+    "cn": "我教了朋友日语。",
+    "blocks": [
+      {
+        "text": "友だち",
+        "type": "object",
+        "label": "对象"
+      },
+      {
+        "text": "に",
+        "type": "particle",
+        "label": "助词·に"
+      },
+      {
+        "text": "日本語",
+        "type": "object",
+        "label": "对象"
+      },
+      {
+        "text": "を",
+        "type": "particle",
+        "label": "助词·を"
+      },
+      {
+        "text": "教えてあげました。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l19",
+    "grammar_point": "てもらう（相手にしてもらう）",
+    "jp": "私は友だちに自転車を直してもらいました。",
+    "cn": "我请朋友帮我修了自行车。",
+    "blocks": [
+      {
+        "text": "私",
+        "type": "topic",
+        "label": "话题"
+      },
+      {
+        "text": "は",
+        "type": "particle",
+        "label": "助词·は"
+      },
+      {
+        "text": "友だち",
+        "type": "object",
+        "label": "对象"
+      },
+      {
+        "text": "に",
+        "type": "particle",
+        "label": "助词·に"
+      },
+      {
+        "text": "自転車",
+        "type": "object",
+        "label": "对象"
+      },
+      {
+        "text": "を",
+        "type": "particle",
+        "label": "助词·を"
+      },
+      {
+        "text": "直してもらいました。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l19",
+    "grammar_point": "てもらう（相手にしてもらう）",
+    "jp": "先生に作文を見てもらいました。",
+    "cn": "请老师帮我看了作文。",
+    "blocks": [
+      {
+        "text": "先生",
+        "type": "object",
+        "label": "对象"
+      },
+      {
+        "text": "に",
+        "type": "particle",
+        "label": "助词·に"
+      },
+      {
+        "text": "作文",
+        "type": "object",
+        "label": "对象"
+      },
+      {
+        "text": "を",
+        "type": "particle",
+        "label": "助词·を"
+      },
+      {
+        "text": "見てもらいました。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l19",
+    "grammar_point": "てくれる（相手が私のために）",
+    "jp": "母は駅まで送ってくれました。",
+    "cn": "妈妈送我到车站。",
+    "blocks": [
+      {
+        "text": "母",
+        "type": "topic",
+        "label": "话题"
+      },
+      {
+        "text": "は",
+        "type": "particle",
+        "label": "助词·は"
+      },
+      {
+        "text": "駅",
+        "type": "place",
+        "label": "地点"
+      },
+      {
+        "text": "まで",
+        "type": "particle",
+        "label": "助词·まで"
+      },
+      {
+        "text": "送ってくれました。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l19",
+    "grammar_point": "てくれる（相手が私のために）",
+    "jp": "友だちが荷物を運んでくれました。",
+    "cn": "朋友帮我搬了行李。",
+    "blocks": [
+      {
+        "text": "友だち",
+        "type": "subject",
+        "label": "主语"
+      },
+      {
+        "text": "が",
+        "type": "particle",
+        "label": "助词·が"
+      },
+      {
+        "text": "荷物",
+        "type": "object",
+        "label": "对象"
+      },
+      {
+        "text": "を",
+        "type": "particle",
+        "label": "助词·を"
+      },
+      {
+        "text": "運んでくれました。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l20",
+    "grammar_point": "より～のほうが（两者比较）",
+    "jp": "りんごよりみかんのほうが安いです。",
+    "cn": "橘子比苹果便宜。",
+    "blocks": [
+      {
+        "text": "りんご",
+        "type": "object",
+        "label": "对象"
+      },
+      {
+        "text": "より",
+        "type": "particle",
+        "label": "助词·より"
+      },
+      {
+        "text": "みかん",
+        "type": "subject",
+        "label": "主语"
+      },
+      {
+        "text": "のほうが",
+        "type": "particle",
+        "label": "助词·のほうが"
+      },
+      {
+        "text": "安いです。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l20",
+    "grammar_point": "より～のほうが（两者比较）",
+    "jp": "今日は昨日より暑いです。",
+    "cn": "今天比昨天热。",
+    "blocks": [
+      {
+        "text": "今日",
+        "type": "topic",
+        "label": "话题"
+      },
+      {
+        "text": "は",
+        "type": "particle",
+        "label": "助词·は"
+      },
+      {
+        "text": "昨日",
+        "type": "object",
+        "label": "对象"
+      },
+      {
+        "text": "より",
+        "type": "particle",
+        "label": "助词·より"
+      },
+      {
+        "text": "暑いです。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l20",
+    "grammar_point": "ほど～ない（否定比较）",
+    "jp": "みかんはりんごほど高くないです。",
+    "cn": "橘子没有苹果那么贵。",
+    "blocks": [
+      {
+        "text": "みかん",
+        "type": "topic",
+        "label": "话题"
+      },
+      {
+        "text": "は",
+        "type": "particle",
+        "label": "助词·は"
+      },
+      {
+        "text": "りんご",
+        "type": "object",
+        "label": "对象"
+      },
+      {
+        "text": "ほど",
+        "type": "particle",
+        "label": "助词·ほど"
+      },
+      {
+        "text": "高くないです。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l20",
+    "grammar_point": "ほど～ない（否定比较）",
+    "jp": "今年の夏は去年の夏ほど暑くないです。",
+    "cn": "今年夏天没有去年夏天那么热。",
+    "blocks": [
+      {
+        "text": "今年の夏",
+        "type": "topic",
+        "label": "话题"
+      },
+      {
+        "text": "は",
+        "type": "particle",
+        "label": "助词·は"
+      },
+      {
+        "text": "去年の夏",
+        "type": "object",
+        "label": "对象"
+      },
+      {
+        "text": "ほど",
+        "type": "particle",
+        "label": "助词·ほど"
+      },
+      {
+        "text": "暑くないです。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l20",
+    "grammar_point": "一番・の中で（最高级）",
+    "jp": "果物の中で、りんごが一番好きです。",
+    "cn": "水果中我最喜欢苹果。",
+    "blocks": [
+      {
+        "text": "果物",
+        "type": "modifier",
+        "label": "修饰"
+      },
+      {
+        "text": "の",
+        "type": "particle",
+        "label": "助词·の"
+      },
+      {
+        "text": "中で、",
+        "type": "place",
+        "label": "地点"
+      },
+      {
+        "text": "りんご",
+        "type": "subject",
+        "label": "主语"
+      },
+      {
+        "text": "が",
+        "type": "particle",
+        "label": "助词·が"
+      },
+      {
+        "text": "一番好きです。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l20",
+    "grammar_point": "一番・の中で（最高级）",
+    "jp": "日本で一番高い山は富士山です。",
+    "cn": "日本最高的山是富士山。",
+    "blocks": [
+      {
+        "text": "日本",
+        "type": "place",
+        "label": "地点"
+      },
+      {
+        "text": "で",
+        "type": "particle",
+        "label": "助词·で"
+      },
+      {
+        "text": "一番高い山",
+        "type": "topic",
+        "label": "话题"
+      },
+      {
+        "text": "は",
+        "type": "particle",
+        "label": "助词·は"
+      },
+      {
+        "text": "富士山です。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
   }
 ]
