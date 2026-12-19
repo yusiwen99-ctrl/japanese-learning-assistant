@@ -5483,6 +5483,102 @@
       "lesson": "短文読解",
       "category": "読解文",
       "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading23_1": {
+      "src": "audio/reading/nara_01.mp3.b64",
+      "text": "秋の朝十時、奈良公園へ観光に行きます。今日は晴れです。",
+      "reading": "あきのあさじゅうじ、ならこうえんへかんこうにいきます。きょうははれです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading23_2": {
+      "src": "audio/reading/nara_02.mp3.b64",
+      "text": "駅から歩いて十五分で、公園が見えます。木は赤くて黄色いです。",
+      "reading": "えきからあるいてじゅうごふんで、こうえんがみえます。きはあかくてきいろいです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading23_3": {
+      "src": "audio/reading/nara_03.mp3.b64",
+      "text": "公園に鹿がたくさんいます。私は写真を撮ります。",
+      "reading": "こうえんにしかがたくさんいます。わたしはしゃしんをとります。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading23_4": {
+      "src": "audio/reading/nara_04.mp3.b64",
+      "text": "店で、店員さんは「いらっしゃいませ。鹿せんべいはいかがですか」と聞きます。",
+      "reading": "みせで、てんいんさんは「いらっしゃいませ。しかせんべいはいかがですか」とききます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading23_5": {
+      "src": "audio/reading/nara_05.mp3.b64",
+      "text": "私は「鹿せんべいを二つください。いくらですか」と言います。",
+      "reading": "わたしは「しかせんべいをふたつください。いくらですか」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading23_6": {
+      "src": "audio/reading/nara_06.mp3.b64",
+      "text": "店員さんは「一つ二百円です。二つで四百円です」と言います。",
+      "reading": "てんいんさんは「ひとつにひゃくえんです。ふたつでよんひゃくえんです」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading23_7": {
+      "src": "audio/reading/nara_07.mp3.b64",
+      "text": "私は「はい、四百円です」と答えます。",
+      "reading": "わたしは「はい、よんひゃくえんです」とこたえます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading23_8": {
+      "src": "audio/reading/nara_08.mp3.b64",
+      "text": "店員さんは「ありがとうございます。鹿は優しいです。どうぞ」と言います。",
+      "reading": "てんいんさんは「ありがとうございます。しかはやさしいです。どうぞ」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading23_9": {
+      "src": "audio/reading/nara_09.mp3.b64",
+      "text": "鹿はせんべいを食べて、頭を下げます。とてもかわいいです。",
+      "reading": "しかはせんべいをたべて、あたまをさげます。とてもかわいいです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading23_10": {
+      "src": "audio/reading/nara_10.mp3.b64",
+      "text": "店員さんは「東大寺は歩いて五分です。大きいお寺ですよ」と言います。",
+      "reading": "てんいんさんは「とうだいじはあるいてごふんです。おおきいおてらですよ」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading23_11": {
+      "src": "audio/reading/nara_11.mp3.b64",
+      "text": "私は公園を歩いて、東大寺へ行きます。紅葉がとてもきれいです。",
+      "reading": "わたしはこうえんをあるいて、とうだいじへいきます。もみじがとてもきれいです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading23_12": {
+      "src": "audio/reading/nara_12.mp3.b64",
+      "text": "夕方、ホテルへ帰ります。今日はとても楽しい一日でした。",
+      "reading": "ゆうがた、ホテルへかえります。きょうはとてもたのしいいちにちでした。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
     }
   },
   "textToEntry": {
@@ -6222,7 +6318,19 @@
     "抹茶は温かくて、とてもおいしいです。ケーキは甘くて柔らかいです。": "reading22_9",
     "店員さんは「清水寺は歩いて十分です。雨ですから、気をつけてどうぞ」と言います。": "reading22_10",
     "私は雨の道を歩いて、お寺へ行きます。お土産の店がたくさんあります。": "reading22_11",
-    "夕方、雨は止みました。ホテルへ帰ります。今日はとても楽しい一日でした。": "reading22_12"
+    "夕方、雨は止みました。ホテルへ帰ります。今日はとても楽しい一日でした。": "reading22_12",
+    "秋の朝十時、奈良公園へ観光に行きます。今日は晴れです。": "reading23_1",
+    "駅から歩いて十五分で、公園が見えます。木は赤くて黄色いです。": "reading23_2",
+    "公園に鹿がたくさんいます。私は写真を撮ります。": "reading23_3",
+    "店で、店員さんは「いらっしゃいませ。鹿せんべいはいかがですか」と聞きます。": "reading23_4",
+    "私は「鹿せんべいを二つください。いくらですか」と言います。": "reading23_5",
+    "店員さんは「一つ二百円です。二つで四百円です」と言います。": "reading23_6",
+    "私は「はい、四百円です」と答えます。": "reading23_7",
+    "店員さんは「ありがとうございます。鹿は優しいです。どうぞ」と言います。": "reading23_8",
+    "鹿はせんべいを食べて、頭を下げます。とてもかわいいです。": "reading23_9",
+    "店員さんは「東大寺は歩いて五分です。大きいお寺ですよ」と言います。": "reading23_10",
+    "私は公園を歩いて、東大寺へ行きます。紅葉がとてもきれいです。": "reading23_11",
+    "夕方、ホテルへ帰ります。今日はとても楽しい一日でした。": "reading23_12"
   },
   "dictionaryToEntry": {
     "ある": "verb_v060",
