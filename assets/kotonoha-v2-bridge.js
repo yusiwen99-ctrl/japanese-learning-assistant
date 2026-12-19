@@ -888,7 +888,7 @@ const enhanceDemonstrative = () => {
       words:[['これ','我这里','near','これ・近く（話し手）','这个（我这里）'],['それ','你那里','mid','それ・相手の近く','那个（你那里）'],['あれ','远处','far','あれ・遠く','那个（远处）'],['どれ','哪一个','ask','どれ・どれですか','哪一个？（提问）']]},
     kono:{legacy:0,note:'大白话：この・その・あの・どの后面必须牵名词，不能单独站',
       words:[['この','这个＋名词','near','この・近く（話し手）','这个～（我这里）'],['その','那个＋名词','mid','その・相手の近く','那个～（你那里）'],['あの','远处＋名词','far','あの・遠く','那个～（远处）'],['どの','哪个＋名词','ask','どの＋名詞','哪个～？后面牵名词']]},
-    place:{legacy:1,note:'<span class="koto-dem-note-label">大白话</span><span class="koto-dem-note-grid"><span>ここ我这里</span><span>そこ你那边</span><span>あそこ远处</span><span>どこ提问</span></span>',
+    place:{legacy:1,note:'<span class="koto-dem-note-label">大白话</span><span class="koto-dem-note-grid"><span>ここ＝我这里</span><span>そこ＝你那边</span><span>あそこ＝远处</span><span>どこ＝提问</span></span>',
       words:[['ここ','我这里','near','ここ・近く（話し手）','这里（我这里）'],['そこ','你那里','mid','そこ・相手の近く','那里（你那里）'],['あそこ','远处','far','あそこ・遠く','那里（远处）'],['どこ','哪里','ask','どこ・どこですか','哪里？（提问）']]}
   };
   // 小测验: 看图选位置, 目标位置轮换(近/对方/远/提问), 场景图与题目对应
@@ -900,7 +900,8 @@ const enhanceDemonstrative = () => {
     place:{img:'./images/tools/dem-quiz-street.svg',zones:['我这里','对方那边','远处'],opts:[['ここ','我这里'],['そこ','对方那边'],['あそこ','远处'],['どこ','哪里']],
       qs:[['我站的这里是商店街，说「___は商店街です」填哪个？','ここ','地点在我这边，こ系列「ここ」。'],['对方站的那边是商店街，说「___は商店街です」填哪个？','そこ','地点在对方那边，そ系列「そこ」。'],['远处那头是商店街，说「___は商店街です」填哪个？','あそこ','地点离咱俩都远，あ系列「あそこ」。'],['不知道商店街在哪，问「商店街は___ですか」填哪个？','どこ','问地点是提问，ど系列「どこ」。']]}
   };
-  const quizIndex={obj:1,kono:1,place:1};
+  const quizIndex=(()=>{try{const v=JSON.parse(localStorage.getItem('kotonoha.demQuiz.v1')||'{}');return{obj:v.obj||1,kono:v.kono||1,place:v.place||1};}catch(_){return{obj:1,kono:1,place:1};}})();
+  const saveQuizIndex=()=>{try{localStorage.setItem('kotonoha.demQuiz.v1',JSON.stringify(quizIndex));}catch(_){}};
   const SENTENCES={
     'これ':['これはりんごです。','这是苹果。',[['これ','指示词·这个','blk-dem'],['は','话题助词·是~','blk-ha'],['りんご','名词·苹果','blk-noun'],['です','谓语·是','blk-desu']]],
     'それ':['それはりんごです。','那是苹果（你那边的）。',[['それ','指示词·那个','blk-dem'],['は','话题助词·是~','blk-ha'],['りんご','名词·苹果','blk-noun'],['です','谓语·是','blk-desu']]],
@@ -941,6 +942,7 @@ const enhanceDemonstrative = () => {
     const hideNotes=raw>=5;
     const [q,answer,why]=sc.qs[idx];
     const targetCls=['target-near','target-mid','target-far','target-ask'][idx];
+    quiz.dataset.hideNotes=hideNotes?'1':'0';
     quiz.innerHTML='<p class="koto-dem-quiz-head">小测验・看图选位置<span class="koto-dem-quiz-round">'+(hideNotes?'进阶轮・注释已藏':'第一轮・带注释')+'</span></p><p class="koto-dem-quiz-q">'+q+'</p>'
       +'<div class="koto-dem-quiz-scene '+targetCls+'"><img src="'+sc.img+'" alt="位置场景" loading="lazy" decoding="async">'
       +'<span class="koto-dem-quiz-ring" aria-hidden="true"><i>?</i></span>'
@@ -959,7 +961,7 @@ const enhanceDemonstrative = () => {
       quiz.querySelector('.koto-dem-quiz-next').hidden=false;
       if(ok)window.KotonohaSfx?.playPraise?.();else window.KotonohaSfx?.playAnswer?.(false);
     }));
-    quiz.querySelector('.koto-dem-quiz-next').addEventListener('click',()=>{quizIndex[mode]=raw+1;renderQuiz(mode);});
+    quiz.querySelector('.koto-dem-quiz-next').addEventListener('click',()=>{quizIndex[mode]=raw+1;saveQuizIndex();renderQuiz(mode);});
   };
   const renderMode=mode=>{
     const m=MODES[mode]; if(!m)return;
