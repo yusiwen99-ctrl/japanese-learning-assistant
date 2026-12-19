@@ -4619,6 +4619,102 @@
       "lesson": "短文読解",
       "category": "読解文",
       "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading14_1": {
+      "src": "audio/reading/gyudon_01.mp3.b64",
+      "text": "昼十二時、駅の近くの牛丼屋へ昼ごはんを食べに行きます。",
+      "reading": "ひるじゅうにじ、えきのちかくのぎゅうどんやへひるごはんをたべにいきます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading14_2": {
+      "src": "audio/reading/gyudon_02.mp3.b64",
+      "text": "店の中は明るくて、カウンターの席がたくさんあります。",
+      "reading": "みせのなかはあかるくて、カウンターのせきがたくさんあります。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading14_3": {
+      "src": "audio/reading/gyudon_03.mp3.b64",
+      "text": "私はカウンターに座って、メニューを見ます。牛丼は五百円です。",
+      "reading": "わたしはカウンターにすわって、メニューをみます。ぎゅうどんはごひゃくえんです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading14_4": {
+      "src": "audio/reading/gyudon_04.mp3.b64",
+      "text": "店員さんは「いらっしゃいませ。ご注文はお決まりですか」と聞きます。",
+      "reading": "てんいんさんは「いらっしゃいませ。ごちゅうもんはおきまりですか」とききます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading14_5": {
+      "src": "audio/reading/gyudon_05.mp3.b64",
+      "text": "私は「牛丼を一つください。並盛りでお願いします」と言います。",
+      "reading": "わたしは「ぎゅうどんをひとつください。なみもりでおねがいします」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading14_6": {
+      "src": "audio/reading/gyudon_06.mp3.b64",
+      "text": "店員さんは「はい。味噌汁と卵も付けますか」と聞きます。",
+      "reading": "てんいんさんは「はい。みそしるとたまごもつけますか」とききます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading14_7": {
+      "src": "audio/reading/gyudon_07.mp3.b64",
+      "text": "私は「味噌汁と卵もお願いします」と答えます。",
+      "reading": "わたしは「みそしるとたまごもおねがいします」とこたえます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading14_8": {
+      "src": "audio/reading/gyudon_08.mp3.b64",
+      "text": "店員さんは「かしこまりました。全部で七百円です。少々お待ちください」と言います。",
+      "reading": "てんいんさんは「かしこまりました。ぜんぶでななひゃくえんです。しょうしょうおまちください」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading14_9": {
+      "src": "audio/reading/gyudon_09.mp3.b64",
+      "text": "少し待つと、温かい牛丼が来ます。牛肉と玉ねぎがたくさんあります。",
+      "reading": "すこしまつと、あたたかいぎゅうどんがきます。ぎゅうにくとたまねぎがたくさんあります。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading14_10": {
+      "src": "audio/reading/gyudon_10.mp3.b64",
+      "text": "店員さんは「お待たせしました。牛丼と味噌汁です。どうぞ」と言います。",
+      "reading": "てんいんさんは「おまたせしました。ぎゅうどんとみそしるです。どうぞ」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading14_11": {
+      "src": "audio/reading/gyudon_11.mp3.b64",
+      "text": "私は卵を入れて、牛丼と味噌汁を食べます。牛肉は柔らかくて、とてもおいしいです。",
+      "reading": "わたしはたまごをいれて、ぎゅうどんとみそしるをたべます。ぎゅうにくはやわらかくて、とてもおいしいです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading14_12": {
+      "src": "audio/reading/gyudon_12.mp3.b64",
+      "text": "食べ終わって、七百円を払います。お腹がいっぱいで、とてもうれしいです。",
+      "reading": "たべおわって、ななひゃくえんをはらいます。おなかがいっぱいで、とてもうれしいです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
     }
   },
   "textToEntry": {
@@ -5253,7 +5349,19 @@
     "私は「袋をお願いします。二千円です」と言います。": "reading13_9",
     "店員さんは「八百円のおつりです。ありがとうございました」と言います。": "reading13_10",
     "家に帰って、刺身を食べます。まぐろは柔らかくて、とてもおいしいです。": "reading13_11",
-    "鮭も新鮮で、ごはんとよく合います。新鮮な刺身で、とてもうれしいです。": "reading13_12"
+    "鮭も新鮮で、ごはんとよく合います。新鮮な刺身で、とてもうれしいです。": "reading13_12",
+    "昼十二時、駅の近くの牛丼屋へ昼ごはんを食べに行きます。": "reading14_1",
+    "店の中は明るくて、カウンターの席がたくさんあります。": "reading14_2",
+    "私はカウンターに座って、メニューを見ます。牛丼は五百円です。": "reading14_3",
+    "店員さんは「いらっしゃいませ。ご注文はお決まりですか」と聞きます。": "reading14_4",
+    "私は「牛丼を一つください。並盛りでお願いします」と言います。": "reading14_5",
+    "店員さんは「はい。味噌汁と卵も付けますか」と聞きます。": "reading14_6",
+    "私は「味噌汁と卵もお願いします」と答えます。": "reading14_7",
+    "店員さんは「かしこまりました。全部で七百円です。少々お待ちください」と言います。": "reading14_8",
+    "少し待つと、温かい牛丼が来ます。牛肉と玉ねぎがたくさんあります。": "reading14_9",
+    "店員さんは「お待たせしました。牛丼と味噌汁です。どうぞ」と言います。": "reading14_10",
+    "私は卵を入れて、牛丼と味噌汁を食べます。牛肉は柔らかくて、とてもおいしいです。": "reading14_11",
+    "食べ終わって、七百円を払います。お腹がいっぱいで、とてもうれしいです。": "reading14_12"
   },
   "dictionaryToEntry": {
     "ある": "verb_v060",
