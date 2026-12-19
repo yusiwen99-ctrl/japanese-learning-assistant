@@ -4331,6 +4331,102 @@
       "lesson": "短文読解",
       "category": "読解文",
       "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading11_1": {
+      "src": "audio/reading/konbini_01.mp3.b64",
+      "text": "夜九時、家の近くのコンビニへ行きます。",
+      "reading": "よるくじ、いえのちかくのコンビニへいきます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading11_2": {
+      "src": "audio/reading/konbini_02.mp3.b64",
+      "text": "店の中は明るくて、おにぎりやパンがたくさんあります。",
+      "reading": "みせのなかはあかるくて、おにぎりやパンがたくさんあります。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading11_3": {
+      "src": "audio/reading/konbini_03.mp3.b64",
+      "text": "私は鮭のおにぎりを一つ取ります。",
+      "reading": "わたしはさけのおにぎりをひとつとります。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading11_4": {
+      "src": "audio/reading/konbini_04.mp3.b64",
+      "text": "店員さんは「いらっしゃいませ。おでんも温かいですよ」と言います。",
+      "reading": "てんいんさんは「いらっしゃいませ。おでんもあたたかいですよ」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading11_5": {
+      "src": "audio/reading/konbini_05.mp3.b64",
+      "text": "私は「大根と卵を一つずつください」と言います。",
+      "reading": "わたしは「だいこんとたまごをひとつずつください」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading11_6": {
+      "src": "audio/reading/konbini_06.mp3.b64",
+      "text": "店員さんは「はい。おにぎりは温めますか」と聞きます。",
+      "reading": "てんいんさんは「はい。おにぎりはあたためますか」とききます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading11_7": {
+      "src": "audio/reading/konbini_07.mp3.b64",
+      "text": "「お願いします。それから、ポテトチップスも買います」と答えます。",
+      "reading": "「おねがいします。それから、ポテトチップスもかいます」とこたえます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading11_8": {
+      "src": "audio/reading/konbini_08.mp3.b64",
+      "text": "店員さんは「全部で六百円です。袋は要りますか」と言います。",
+      "reading": "てんいんさんは「ぜんぶでろっぴゃくえんです。ふくろはいりますか」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading11_9": {
+      "src": "audio/reading/konbini_09.mp3.b64",
+      "text": "私は「袋は大丈夫です」と言って、千円を払います。",
+      "reading": "わたしは「ふくろはだいじょうぶです」といって、せんえんをはらいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading11_10": {
+      "src": "audio/reading/konbini_10.mp3.b64",
+      "text": "店員さんは「四百円のおつりです。温かいので、気をつけてください」と言います。",
+      "reading": "てんいんさんは「よんひゃくえんのおつりです。あたたかいので、きをつけてください」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading11_11": {
+      "src": "audio/reading/konbini_11.mp3.b64",
+      "text": "家に帰って、おでんを食べます。大根は柔らかくて、とてもおいしいです。",
+      "reading": "いえにかえって、おでんをたべます。だいこんはやわらかくて、とてもおいしいです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading11_12": {
+      "src": "audio/reading/konbini_12.mp3.b64",
+      "text": "おにぎりも温かくて、鮭の味がします。夜のコンビニは本当に便利です。",
+      "reading": "おにぎりもあたたかくて、さけのあじがします。よるのコンビニはほんとうにべんりです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
     }
   },
   "textToEntry": {
@@ -4929,7 +5025,19 @@
     "店員さんは野菜と果物を袋に入れます。": "reading10_9",
     "全部で九百円です。私は千円を払います。": "reading10_10",
     "店員さんは「百円のおつりです。ありがとうございました」と言います。": "reading10_11",
-    "家に帰って、りんごを食べます。甘くて、とてもおいしいです。": "reading10_12"
+    "家に帰って、りんごを食べます。甘くて、とてもおいしいです。": "reading10_12",
+    "夜九時、家の近くのコンビニへ行きます。": "reading11_1",
+    "店の中は明るくて、おにぎりやパンがたくさんあります。": "reading11_2",
+    "私は鮭のおにぎりを一つ取ります。": "reading11_3",
+    "店員さんは「いらっしゃいませ。おでんも温かいですよ」と言います。": "reading11_4",
+    "私は「大根と卵を一つずつください」と言います。": "reading11_5",
+    "店員さんは「はい。おにぎりは温めますか」と聞きます。": "reading11_6",
+    "「お願いします。それから、ポテトチップスも買います」と答えます。": "reading11_7",
+    "店員さんは「全部で六百円です。袋は要りますか」と言います。": "reading11_8",
+    "私は「袋は大丈夫です」と言って、千円を払います。": "reading11_9",
+    "店員さんは「四百円のおつりです。温かいので、気をつけてください」と言います。": "reading11_10",
+    "家に帰って、おでんを食べます。大根は柔らかくて、とてもおいしいです。": "reading11_11",
+    "おにぎりも温かくて、鮭の味がします。夜のコンビニは本当に便利です。": "reading11_12"
   },
   "dictionaryToEntry": {
     "ある": "verb_v060",

@@ -312,7 +312,7 @@ const openLegacyRoute = async target => {
     document.getElementById('n5-review-shortcut')?.remove();
     return;
   }
-  const ESSAY_ARTICLES={'essay-01-osaka':'free-osaka-01','essay-02-tokyo':'free-tokyo-02','essay-03-yaoya':'free-yaoya-03'};
+  const ESSAY_ARTICLES={'essay-01-osaka':'free-osaka-01','essay-02-tokyo':'free-tokyo-02','essay-03-yaoya':'free-yaoya-03','essay-04-konbini':'free-konbini-04'};
   if (ESSAY_ARTICLES[target]) {
     const ready = await waitFor(() => typeof window.openReadingSource === 'function' && typeof window.openReadingArticle === 'function', 30000);
     if (!ready) { notify('短文内容模块尚未加载，暂时无法打开文章。'); return; }
@@ -334,7 +334,8 @@ const openLegacyRoute = async target => {
 const LIBRARY_ITEMS=[
   {id:'essay-01-osaka',num:'01',title:'JR大阪駅・車内アナウンス',sub:'大阪駅・ホーム',type:'announce',level:'N5',cover:'./images/covers/cover-osaka.svg'},
   {id:'essay-02-tokyo',num:'02',title:'JR東京駅・車内アナウンス',sub:'東京駅・山手線',type:'announce',level:'N5',cover:'./images/covers/cover-tokyo.svg'},
-  {id:'essay-03-yaoya',num:'03',title:'八百屋・朝の商店街',sub:'商店街・買い物',type:'culture',level:'N5',cover:'./images/covers/cover-yaoya.svg'}
+  {id:'essay-03-yaoya',num:'03',title:'八百屋・朝の商店街',sub:'商店街・買い物',type:'culture',level:'N5',cover:'./images/covers/cover-yaoya.svg'},
+  {id:'essay-04-konbini',num:'04',title:'コンビニ・夜のおにぎりとおでん',sub:'夜のコンビニ・買い物',type:'culture',level:'N5',cover:'./images/covers/cover-konbini.svg'}
 ];
 const openReadingLibrary=()=>{
   stopAllAudio(); unlockDocumentScroll();
@@ -801,10 +802,10 @@ const enhanceReading = (articleId) => {
   if(banner&&!banner.querySelector('.reading-banner-caption')){banner.querySelectorAll(':scope > :not(img)').forEach(n=>n.remove());}
   host.querySelectorAll('.reading-diagram,.reading-route,.reading-visual').forEach(n=>n.remove());
   const eyebrow=host.querySelector('.reading-article-eyebrow');
-  if(eyebrow&&!eyebrow.querySelector('.reading-level-pill'))eyebrow.textContent=articleId==='free-yaoya-03'?'短文 · 文化・美食':'短文 · 車内アナウンス';
+  if(eyebrow&&!eyebrow.querySelector('.reading-level-pill'))eyebrow.textContent=(articleId==='free-yaoya-03'||articleId==='free-konbini-04')?'短文 · 文化・美食':'短文 · 車内アナウンス';
   const title=host.querySelector('.reading-article-title')||host.querySelector('h2.section'); if(title)title.classList.add('reading-article-title');
-  if(title&&articleId&&!title.querySelector('.reading-title-num'))title.textContent=({'free-tokyo-02':'02 JR東京駅・車内アナウンス','free-yaoya-03':'03 八百屋・朝の商店街'}[articleId]||'01 JR大阪駅・車内アナウンス');
-  host.querySelectorAll('*').forEach(n=>{if(n.children.length===0&&n.textContent)n.textContent=n.textContent.replace(/自由・文化美食\s*·\s*\d+/g,articleId==='free-yaoya-03'?'短文 · 文化・美食':'短文 · 車内アナウンス');});
+  if(title&&articleId&&!title.querySelector('.reading-title-num'))title.textContent=({'free-tokyo-02':'02 JR東京駅・車内アナウンス','free-yaoya-03':'03 八百屋・朝の商店街','free-konbini-04':'04 コンビニ・夜のおにぎりとおでん'}[articleId]||'01 JR大阪駅・車内アナウンス');
+  host.querySelectorAll('*').forEach(n=>{if(n.children.length===0&&n.textContent)n.textContent=n.textContent.replace(/自由・文化美食\s*·\s*\d+/g,(articleId==='free-yaoya-03'||articleId==='free-konbini-04')?'短文 · 文化・美食':'短文 · 車内アナウンス');});
   // 振假名：按短文数据 jp/kana 全文对齐标注（原生渲染与 fallback 共用）
   const furiArticleId = articleId || host.dataset.readingArticleId || (host.querySelector('.reading-article-title')?.textContent?.includes('東京') ? 'free-tokyo-02' : 'free-osaka-01');
   host.dataset.readingArticleId=furiArticleId;
@@ -1452,7 +1453,7 @@ async function boot() {
     const eyebrow=document.createElement('p');eyebrow.className='reading-article-eyebrow';eyebrow.textContent='自由・文化美食 · '+(article.number||article.id);
     const title=document.createElement('h2');title.className='reading-article-title';title.textContent=article.title||'短文読解';
     const intro=document.createElement('p');intro.className='reading-article-intro';intro.textContent=article.scene||'场景阅读';
-    const banner=document.createElement('div');banner.className='reading-scene-banner';banner.style.cssText='height:180px;border-radius:20px;background:#E9B18C;display:flex;align-items:center;justify-content:center;padding:18px;color:#2F4A3E;font-size:16px;text-align:center;';const bimg=document.createElement('img');bimg.src=({'free-tokyo-02':'./images/covers/cover-tokyo.svg','free-yaoya-03':'./images/covers/cover-yaoya.svg'}[articleId]||'./images/covers/cover-osaka.svg');bimg.alt='';banner.replaceChildren(bimg);
+    const banner=document.createElement('div');banner.className='reading-scene-banner';banner.style.cssText='height:180px;border-radius:20px;background:#E9B18C;display:flex;align-items:center;justify-content:center;padding:18px;color:#2F4A3E;font-size:16px;text-align:center;';const bimg=document.createElement('img');bimg.src=({'free-tokyo-02':'./images/covers/cover-tokyo.svg','free-yaoya-03':'./images/covers/cover-yaoya.svg','free-konbini-04':'./images/covers/cover-konbini.svg'}[articleId]||'./images/covers/cover-osaka.svg');bimg.alt='';banner.replaceChildren(bimg);
     const list=document.createElement('div');list.id='readingSentenceList';list.className='reading-sentence-list';
     const sentences=Array.isArray(article.sentences)?article.sentences:[];
     const full=document.createElement('button');full.type='button';full.className='reading-play-button';full.textContent='全文连播';
@@ -1487,16 +1488,16 @@ async function boot() {
     if (!rendered) rendered=renderReadingFallback(articleId);
     document.getElementById('readingDetail')?.classList.remove('hide');
     const banner=document.querySelector('#readingArticle .reading-scene-banner');
-    if(banner&&!banner.querySelector('img.koto-reading-hero')){const im=document.createElement('img');im.className='koto-reading-hero';im.src=({'free-tokyo-02':'./images/covers/cover-tokyo.svg','free-yaoya-03':'./images/covers/cover-yaoya.svg'}[articleId]||'./images/covers/cover-osaka.svg');im.alt='';banner.append(im);}
+    if(banner&&!banner.querySelector('img.koto-reading-hero')){const im=document.createElement('img');im.className='koto-reading-hero';im.src=({'free-tokyo-02':'./images/covers/cover-tokyo.svg','free-yaoya-03':'./images/covers/cover-yaoya.svg','free-konbini-04':'./images/covers/cover-konbini.svg'}[articleId]||'./images/covers/cover-osaka.svg');im.alt='';banner.append(im);}
     enhanceReading(articleId);
     v2Api?.showView('reading');
     if (!rendered) notify('该短文数据暂时不完整，无法显示句子内容。');
   };
-  document.querySelectorAll('[data-koto-open="essay-01-osaka"],[data-koto-open="essay-02-tokyo"],[data-koto-open="essay-03-yaoya"]').forEach(el => {
+  document.querySelectorAll('[data-koto-open="essay-01-osaka"],[data-koto-open="essay-02-tokyo"],[data-koto-open="essay-03-yaoya"],[data-koto-open="essay-04-konbini"]').forEach(el => {
     el.addEventListener('click', event => {
       event.preventDefault();
       event.stopImmediatePropagation();
-      openEssayInsideShell({'essay-01-osaka':'free-osaka-01','essay-02-tokyo':'free-tokyo-02','essay-03-yaoya':'free-yaoya-03'}[el.dataset.kotoOpen]);
+      openEssayInsideShell({'essay-01-osaka':'free-osaka-01','essay-02-tokyo':'free-tokyo-02','essay-03-yaoya':'free-yaoya-03','essay-04-konbini':'free-konbini-04'}[el.dataset.kotoOpen]);
     }, true);
   });
 
@@ -1747,7 +1748,7 @@ async function boot() {
     (window.KOTONOHA_WORDS||[]).filter(w=>[w.jp,w.kana,w.zh].some(x=>String(x||'').toLowerCase().includes(q))).slice(0,12).forEach(w=>add('词汇',w.jp+'（'+(w.kana||'')+'）',w.zh||'',()=>{v2Api?.showView('practice');document.querySelector('[data-ptab="vocab"]')?.click();const inp=document.getElementById('search');if(inp){inp.value=w.jp;inp.dispatchEvent(new Event('input',{bubbles:true}));}}));
     kanaIndex.filter(k=>k.includes(q)).slice(0,5).forEach(k=>add('假名',k,'五十音 · 点读发音',()=>openLegacyRoute('kana')));
     document.querySelectorAll('#lessonList .lesson, #n4LessonList .lesson').forEach(row=>{if((row.textContent||'').toLowerCase().includes(q))add('课程',row.textContent.trim().slice(0,40),'课程内页',()=>{v2Api?.showView('course');row.click();});});
-    [['01 JR大阪駅・車内アナウンス','essay-01-osaka','車内アナウンス'],['02 JR東京駅・車内アナウンス','essay-02-tokyo','車内アナウンス'],['03 八百屋・朝の商店街','essay-03-yaoya','文化・美食']].filter(([t])=>t.toLowerCase().includes(q)||'短文'.includes(q)).forEach(([t,target,cat])=>add('短文',t,cat,()=>document.querySelector('[data-koto-open="'+target+'"]')?.click()));
+    [['01 JR大阪駅・車内アナウンス','essay-01-osaka','車内アナウンス'],['02 JR東京駅・車内アナウンス','essay-02-tokyo','車内アナウンス'],['03 八百屋・朝の商店街','essay-03-yaoya','文化・美食'],['04 コンビニ・夜のおにぎりとおでん','essay-04-konbini','文化・美食']].filter(([t])=>t.toLowerCase().includes(q)||'短文'.includes(q)).forEach(([t,target,cat])=>add('短文',t,cat,()=>document.querySelector('[data-koto-open="'+target+'"]')?.click()));
     if(!searchResults.children.length)searchResults.innerHTML='<p class="koto-row-sub">没找到。换个词试试。</p>';
   };
   searchInput?.addEventListener('input',runSearch);
@@ -1758,7 +1759,7 @@ async function boot() {
   // ?open=library -> 短文图书馆, ?open=reading03 -> 03 八百屋.
   // 处理后去掉参数, 之后刷新仍按规矩回首页.
   const deepLink = new URLSearchParams(window.location.search).get('open');
-  const deepRoutes = { library: 'reading-library', reading03: 'essay-03-yaoya' };
+  const deepRoutes = { library: 'reading-library', reading03: 'essay-03-yaoya', reading04: 'essay-04-konbini' };
   if (deepRoutes[deepLink]) {
     const cleanUrl = new URL(window.location.href);
     cleanUrl.searchParams.delete('open');
