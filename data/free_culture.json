@@ -178,8 +178,103 @@
       ]
     },
     {
-      "id": "free-conbini-03",
+      "id": "free-konbini-04",
       "number": "04",
+      "pinned": true,
+      "pinnedOrder": 4,
+      "title": "コンビニ・夜のおにぎりとおでん",
+      "subtitle": "夜のコンビニ・買い物",
+      "scene": "夜九時、家の近くのコンビニで鮭のおにぎりとおでん、ポテトチップスを買います。",
+      "sentences": [
+        {
+          "jp": "夜九時、家の近くのコンビニへ行きます。",
+          "kana": "よるくじ、いえのちかくのコンビニへいきます。",
+          "romaji": "Yoru kuji, ie no chikaku no konbini e ikimasu.",
+          "zh": "晚上九点，我去家附近的便利店。",
+          "audioId": "reading11_1"
+        },
+        {
+          "jp": "店の中は明るくて、おにぎりやパンがたくさんあります。",
+          "kana": "みせのなかはあかるくて、おにぎりやパンがたくさんあります。",
+          "romaji": "Mise no naka wa akarukute, onigiri ya pan ga takusan arimasu.",
+          "zh": "店里很明亮，有很多饭团和面包。",
+          "audioId": "reading11_2"
+        },
+        {
+          "jp": "私は鮭のおにぎりを一つ取ります。",
+          "kana": "わたしはさけのおにぎりをひとつとります。",
+          "romaji": "Watashi wa sake no onigiri o hitotsu torimasu.",
+          "zh": "我拿了一个鲑鱼饭团。",
+          "audioId": "reading11_3"
+        },
+        {
+          "jp": "店員さんは「いらっしゃいませ。おでんも温かいですよ」と言います。",
+          "kana": "てんいんさんは「いらっしゃいませ。おでんもあたたかいですよ」といいます。",
+          "romaji": "Ten'in-san wa “Irasshaimase. Oden mo atatakai desu yo” to iimasu.",
+          "zh": "店员说：“欢迎光临。关东煮也很热乎哦。”",
+          "audioId": "reading11_4"
+        },
+        {
+          "jp": "私は「大根と卵を一つずつください」と言います。",
+          "kana": "わたしは「だいこんとたまごをひとつずつください」といいます。",
+          "romaji": "Watashi wa “Daikon to tamago o hitotsu-zutsu kudasai” to iimasu.",
+          "zh": "我说：“萝卜和鸡蛋各给我一个。”",
+          "audioId": "reading11_5"
+        },
+        {
+          "jp": "店員さんは「はい。おにぎりは温めますか」と聞きます。",
+          "kana": "てんいんさんは「はい。おにぎりはあたためますか」とききます。",
+          "romaji": "Ten'in-san wa “Hai. Onigiri wa atatamemasu ka” to kikimasu.",
+          "zh": "店员问：“好的。饭团要加热吗？”",
+          "audioId": "reading11_6"
+        },
+        {
+          "jp": "「お願いします。それから、ポテトチップスも買います」と答えます。",
+          "kana": "「おねがいします。それから、ポテトチップスもかいます」とこたえます。",
+          "romaji": "“Onegaishimasu. Sorekara, poteto chippusu mo kaimasu” to kotaemasu.",
+          "zh": "我回答：“麻烦了。还有，我也买一包薯片。”",
+          "audioId": "reading11_7"
+        },
+        {
+          "jp": "店員さんは「全部で六百円です。袋は要りますか」と言います。",
+          "kana": "てんいんさんは「ぜんぶでろっぴゃくえんです。ふくろはいりますか」といいます。",
+          "romaji": "Ten'in-san wa “Zenbu de roppyaku-en desu. Fukuro wa irimasu ka” to iimasu.",
+          "zh": "店员说：“一共六百日元。需要袋子吗？”",
+          "audioId": "reading11_8"
+        },
+        {
+          "jp": "私は「袋は大丈夫です」と言って、千円を払います。",
+          "kana": "わたしは「ふくろはだいじょうぶです」といって、せんえんをはらいます。",
+          "romaji": "Watashi wa “Fukuro wa daijōbu desu” to itte, sen-en o haraimasu.",
+          "zh": "我说“不用袋子”，付了一千日元。",
+          "audioId": "reading11_9"
+        },
+        {
+          "jp": "店員さんは「四百円のおつりです。温かいので、気をつけてください」と言います。",
+          "kana": "てんいんさんは「よんひゃくえんのおつりです。あたたかいので、きをつけてください」といいます。",
+          "romaji": "Ten'in-san wa “Yonhyaku-en no otsuri desu. Atatakai node, ki o tsukete kudasai” to iimasu.",
+          "zh": "店员说：“找您四百日元。东西是热的，请小心。”",
+          "audioId": "reading11_10"
+        },
+        {
+          "jp": "家に帰って、おでんを食べます。大根は柔らかくて、とてもおいしいです。",
+          "kana": "いえにかえって、おでんをたべます。だいこんはやわらかくて、とてもおいしいです。",
+          "romaji": "Ie ni kaette, oden o tabemasu. Daikon wa yawarakakute, totemo oishii desu.",
+          "zh": "回到家，我吃关东煮。萝卜很软，非常好吃。",
+          "audioId": "reading11_11"
+        },
+        {
+          "jp": "おにぎりも温かくて、鮭の味がします。夜のコンビニは本当に便利です。",
+          "kana": "おにぎりもあたたかくて、さけのあじがします。よるのコンビニはほんとうにべんりです。",
+          "romaji": "Onigiri mo atatakakute, sake no aji ga shimasu. Yoru no konbini wa hontō ni benri desu.",
+          "zh": "饭团也热乎乎的，有鲑鱼的味道。夜里的便利店真的很方便。",
+          "audioId": "reading11_12"
+        }
+      ]
+    },
+    {
+      "id": "free-conbini-03",
+      "number": "05",
       "title": "コンビニのレジ・温めと袋の確認",
       "subtitle": "日常の買い物・日本のコンビニ文化",
       "scene": "在日本便利店买便当和咖啡时，店员必定会询问的微波炉加热、购物袋及积分卡经典对话。",
@@ -222,11 +317,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 4
+      "pinnedOrder": 5
     },
     {
       "id": "free-asakusa-04",
-      "number": "05",
+      "number": "06",
       "title": "浅草の商店街・食べ歩きマナー",
       "subtitle": "街歩き・浅草仲見世通りの楽しみ方",
       "scene": "游览东京浅草寺仲见世商业街时，购买人形烧与抹茶冰淇淋，体验日本独特的定点品尝礼仪。",
@@ -269,11 +364,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 5
+      "pinnedOrder": 6
     },
     {
       "id": "free-ramen-05",
-      "number": "06",
+      "number": "07",
       "title": "ラーメン屋の食券機と好みを伝える",
       "subtitle": "食べ物・食券機と麺の硬さの注文",
       "scene": "走进日本街头拉面店，在食券机购买餐券，并向店员准确传达面条硬度与汤底浓淡的偏好。",
@@ -316,11 +411,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 6
+      "pinnedOrder": 7
     },
     {
       "id": "free-onsen-06",
-      "number": "07",
+      "number": "08",
       "title": "銭湯と温泉の基本ルール",
       "subtitle": "日本の文化・お風呂の正しい入り方",
       "scene": "体验日本传统钱汤与温泉文化，了解进浴池前先冲洗身体、毛巾不入水等核心泡汤礼仪。",
@@ -363,11 +458,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 7
+      "pinnedOrder": 8
     },
     {
       "id": "free-izakaya-07",
-      "number": "08",
+      "number": "09",
       "title": "金曜夜の居酒屋・焼き鳥と生ビール",
       "subtitle": "食べ物・日本の居酒屋文化",
       "scene": "周五下班推开居酒屋暖帘，点一杯冰镇生啤配盐烤与酱烤鸡肉串，感受地道日式夜生活。",
@@ -410,11 +505,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 8
+      "pinnedOrder": 9
     },
     {
       "id": "free-katsu-08",
-      "number": "09",
+      "number": "10",
       "title": "街の洋食屋・ひとりで食べるカツカレー",
       "subtitle": "食べ物・街歩きとひとりご飯",
       "scene": "走进昭和风街头洋食店，一个人坐在吧台前点一份外酥里嫩的刚炸猪排咖喱饭，体验日本一人食日常。",
@@ -457,7 +552,7 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 9
+      "pinnedOrder": 10
     }
   ]
 }

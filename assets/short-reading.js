@@ -27,7 +27,7 @@ function resetReadingButtons(){document.querySelectorAll('.reading-play-button')
 let directAudio=null,directToken=0,directManifest=null,directManifestPromise=null;
 const directBlobs=new Map(),directLoading=new Map();
 function directPlayer(){if(!directAudio){directAudio=new global.Audio();directAudio.preload='auto';directAudio.playsInline=true;directAudio.volume=1;directAudio.muted=false;try{directAudio.preservesPitch=true;}catch(error){}}return directAudio;}
-function loadDirectManifest(force){if(directManifest&&!force)return Promise.resolve(directManifest);if(force){directManifest=null;directManifestPromise=null;}if(!directManifestPromise)directManifestPromise=fetch('./audio-manifest.json?v=20261219-bottomnav-active-1',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(m=>{directManifest=m;return m;}).catch(()=>null);return directManifestPromise;}
+function loadDirectManifest(force){if(directManifest&&!force)return Promise.resolve(directManifest);if(force){directManifest=null;directManifestPromise=null;}if(!directManifestPromise)directManifestPromise=fetch('./audio-manifest.json?v=20261219-konbini-reading-1',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(m=>{directManifest=m;return m;}).catch(()=>null);return directManifestPromise;}
 function directEntryUrl(entry){const u=new URL(entry.src,document.baseURI);u.searchParams.set('v','20261211-industry-v1');return u.href;}
 function decodeB64Audio(text){const bin=atob(text.trim());const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new Blob([bytes],{type:'audio/mpeg'});}
 function preloadDirect(ids){loadDirectManifest().then(manifest=>{const entries=manifest?.entries||{};let chain=Promise.resolve();(ids||[]).forEach(id=>{const entry=entries[id];if(!entry||directBlobs.has(id)||directLoading.has(id))return;const task=chain.then(()=>fetch(directEntryUrl(entry),{cache:'force-cache'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return entry.src.endsWith('.b64')?r.text().then(decodeB64Audio):r.blob();}).then(blob=>{directBlobs.set(id,URL.createObjectURL(blob));}).catch(()=>{}).finally(()=>directLoading.delete(id)));directLoading.set(id,task);chain=task;});});}
@@ -87,6 +87,18 @@ const READING_LEGO={
 '全部で九百円です。私は千円を払います。':[['全部で九百円です','ぜんぶできゅうひゃくえんです','谓语・一共九百日元','predicate'],['私','わたし','话题・我','topic'],['は','は','话题助词','particle'],['千円','せんえん','对象・一千日元','object'],['を','を','对象助词','particle'],['払います','はらいます','谓语','predicate']],
 '店員さんは「百円のおつりです。ありがとうございました」と言います。':[['店員さん','てんいんさん','话题・店员','topic'],['は','は','话题助词','particle'],['「百円のおつりです」','ひゃくえんのおつりです','引用・找零一百日元','object'],['と','と','引用助词','particle'],['言います','いいます','谓语','predicate']],
 '家に帰って、りんごを食べます。甘くて、とてもおいしいです。':[['家','いえ','地点・家','place'],['に','に','方向助词','particle'],['帰って','かえって','动作・回去','modifier'],['りんご','りんご','对象・苹果','object'],['を','を','对象助词','particle'],['食べます','たべます','谓语','predicate'],['甘くておいしいです','あまくておいしいです','谓语','predicate']],
+'夜九時、家の近くのコンビニへ行きます。':[['夜九時','よるくじ','时间・晚上九点','time'],['家の近くのコンビニ','いえのちかくのコンビニ','地点・家附近的便利店','place'],['へ','へ','方向助词','particle'],['行きます','いきます','谓语','predicate']],
+'店の中は明るくて、おにぎりやパンがたくさんあります。':[['店の中','みせのなか','话题・店里','topic'],['は','は','话题助词','particle'],['明るくて','あかるくて','状态・明亮','modifier'],['おにぎりやパン','おにぎりやパン','主语・饭团和面包','subject'],['が','が','主语助词','particle'],['たくさんあります','たくさんあります','谓语','predicate']],
+'私は鮭のおにぎりを一つ取ります。':[['私','わたし','话题・我','topic'],['は','は','话题助词','particle'],['鮭のおにぎり','さけのおにぎり','对象・鲑鱼饭团','object'],['を','を','对象助词','particle'],['一つ','ひとつ','数量・一个','modifier'],['取ります','とります','谓语','predicate']],
+'店員さんは「いらっしゃいませ。おでんも温かいですよ」と言います。':[['店員さん','てんいんさん','话题・店员','topic'],['は','は','话题助词','particle'],['「おでんも温かいですよ」','おでんもあたたかいですよ','引用・关东煮也热乎','object'],['と','と','引用助词','particle'],['言います','いいます','谓语','predicate']],
+'私は「大根と卵を一つずつください」と言います。':[['私','わたし','话题・我','topic'],['は','は','话题助词','particle'],['「大根と卵を一つずつください」','だいこんとたまごをひとつずつください','引用・各给我一个','object'],['と','と','引用助词','particle'],['言います','いいます','谓语','predicate']],
+'店員さんは「はい。おにぎりは温めますか」と聞きます。':[['店員さん','てんいんさん','话题・店员','topic'],['は','は','话题助词','particle'],['「おにぎりは温めますか」','おにぎりはあたためますか','引用・饭团要加热吗','object'],['と','と','引用助词','particle'],['聞きます','ききます','谓语','predicate']],
+'「お願いします。それから、ポテトチップスも買います」と答えます。':[['「ポテトチップスも買います」','ポテトチップスもかいます','引用・也买薯片','object'],['と','と','引用助词','particle'],['答えます','こたえます','谓语','predicate']],
+'店員さんは「全部で六百円です。袋は要りますか」と言います。':[['店員さん','てんいんさん','话题・店员','topic'],['は','は','话题助词','particle'],['「全部で六百円です」','ぜんぶでろっぴゃくえんです','引用・一共六百日元','object'],['と','と','引用助词','particle'],['言います','いいます','谓语','predicate']],
+'私は「袋は大丈夫です」と言って、千円を払います。':[['私','わたし','话题・我','topic'],['は','は','话题助词','particle'],['「袋は大丈夫です」','ふくろはだいじょうぶです','引用・不用袋子','object'],['と言って','といって','动作・说完','modifier'],['千円','せんえん','对象・一千日元','object'],['を','を','对象助词','particle'],['払います','はらいます','谓语','predicate']],
+'店員さんは「四百円のおつりです。温かいので、気をつけてください」と言います。':[['店員さん','てんいんさん','话题・店员','topic'],['は','は','话题助词','particle'],['「四百円のおつりです」','よんひゃくえんのおつりです','引用・找零四百日元','object'],['と','と','引用助词','particle'],['言います','いいます','谓语','predicate']],
+'家に帰って、おでんを食べます。大根は柔らかくて、とてもおいしいです。':[['家','いえ','地点・家','place'],['に','に','方向助词','particle'],['帰って','かえって','动作・回去','modifier'],['おでん','おでん','对象・关东煮','object'],['を','を','对象助词','particle'],['食べます','たべます','谓语','predicate'],['大根は柔らかくておいしいです','だいこんはやわらかくておいしいです','谓语','predicate']],
+'おにぎりも温かくて、鮭の味がします。夜のコンビニは本当に便利です。':[['おにぎり','おにぎり','话题・饭团','topic'],['も','も','助词・也','particle'],['温かくて','あたたかくて','状态・热乎','modifier'],['鮭の味','さけのあじ','主语・鲑鱼的味道','subject'],['が','が','主语助词','particle'],['します','します','谓语','predicate'],['夜のコンビニは便利です','よるのコンビニはべんりです','谓语','predicate']],
 '新幹線、東海道線、横須賀線、総武快速線、京葉線、地下鉄丸ノ内線はお乗り換えです。':[['新幹線・東海道線・横須賀線・総武快速線・京葉線・地下鉄丸ノ内線','しんかんせん・とうかいどうせん・よこすかせん・そうぶかいそくせん・けいようせん・ちかてつまるのうちせん','话题・各线路','topic'],['は','は','话题助词','particle'],['お乗り換え','おのりかえ','名词・换乘','place'],['です','です','谓语','predicate']]
 };
 const SPEAKER_SVG='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18 6a8.5 8.5 0 0 1 0 12"/></svg>';
@@ -192,13 +204,14 @@ function renderSceneBanner(article){
 const READING_VOCAB={
 'free-osaka-01':[['乗車','じょうしゃ','乘车'],['出口','でぐち','出口'],['右側','みぎがわ','右侧'],['乗り換え','のりかえ','换乘'],['利用','りよう','使用']],
 'free-yaoya-03':[['八百屋','やおや','蔬菜水果店'],['商店街','しょうてんがい','商店街'],['店員','てんいん','店员'],['野菜','やさい','蔬菜'],['果物','くだもの','水果'],['新鮮','しんせん','新鲜'],['袋','ふくろ','袋子'],['おつり','おつり','找零']],
+'free-konbini-04':[['コンビニ','コンビニ','便利店'],['おにぎり','おにぎり','饭团'],['鮭','さけ','鲑鱼'],['おでん','おでん','关东煮'],['大根','だいこん','萝卜'],['卵','たまご','鸡蛋'],['温める','あたためる','加热'],['おつり','おつり','找零']],
 'free-tokyo-02':[['次','つぎ','下一站'],['出口','でぐち','出口'],['左側','ひだりがわ','左侧'],['新幹線','しんかんせん','新干线'],['乗り換え','のりかえ','换乘']]
 };
 function renderArticle(article){
  stopReadingQueue(true);activeArticle=article;
  const host=document.getElementById('readingArticle');if(!host)return;host.replaceChildren();
  const source=currentSource(),chapter=CHAPTERS.find(x=>x.key===activeSource);
- const READING_HERO={'free-osaka-01':['./images/covers/cover-osaka.svg','JR大阪駅・ホーム','车内广播・'],'free-tokyo-02':['./images/covers/cover-tokyo.svg','JR東京駅・山手線ホーム','车内广播・'],'free-yaoya-03':['./images/covers/cover-yaoya.svg','商店街の八百屋・朝','文化・美食・']};const hero=READING_HERO[article.id];const isTrain=!!hero;
+ const READING_HERO={'free-osaka-01':['./images/covers/cover-osaka.svg','JR大阪駅・ホーム','车内广播・'],'free-tokyo-02':['./images/covers/cover-tokyo.svg','JR東京駅・山手線ホーム','车内广播・'],'free-yaoya-03':['./images/covers/cover-yaoya.svg','商店街の八百屋・朝','文化・美食・'],'free-konbini-04':['./images/covers/cover-konbini.svg','夜のコンビニ・おにぎりとおでん','文化・美食・']};const hero=READING_HERO[article.id];const isTrain=!!hero;
  const eyebrow=document.createElement('p');eyebrow.className='reading-article-eyebrow';
  if(isTrain){
   const pill=document.createElement('span');pill.className='reading-level-pill';pill.textContent='N5';
