@@ -1,4 +1,6 @@
 import { initKotonohaV2 } from './kotonoha-v2-init.js?v=20261219-n4-l21-25-1';
+// 与 init.js 用完全相同的 specifier，保证同一模块实例、同一张随机主图
+import { KOTONOHA_CONFIG } from './kotonoha-v2-config.js?v=20261219-hero-random-1';
 import { annotateFurigana } from './kotonoha-v2-renderers.js?v=20261219-vocab-one-image-2';
 
 const waitFor = (test, timeout = 25000) => new Promise(resolve => {
@@ -1131,7 +1133,15 @@ async function boot() {
   if (!host) throw new Error('index.html 缺少新版外壳挂载位');
   const response = await fetch('./assets/kotonoha-v2-shell.html', { cache: 'no-cache' });
   if (!response.ok) throw new Error('新版主外壳加载失败：HTTP ' + response.status);
-  host.innerHTML = await response.text();
+  // 插入 DOM 前先把本次随机抽中的主图填进外壳，第一帧就是随机图，
+  // 不再先闪外壳写死的默认图、init 再换图（Quinn 2026-12-19 反馈）。
+  // init 之后设的是同一张（config 模块级缓存），不会二次换图。
+  const shellHtml = await response.text();
+  const heroKey = KOTONOHA_CONFIG.heroImagesReady
+    ? KOTONOHA_CONFIG.heroByHour(new Date().getHours()).key : null;
+  host.innerHTML = heroKey
+    ? shellHtml.replace('id="koto-hero-img"', `id="koto-hero-img" src="./images/hero/${heroKey}.svg"`)
+    : shellHtml;
 
   // Latest tap wins: rapid clicks replace the current sound instead of
   // stacking a FIFO queue that keeps playing stale taps (freeze/overlap).
