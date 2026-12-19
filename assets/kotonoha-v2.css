@@ -2729,10 +2729,16 @@ body.koto-v2 #koto-course-detail-mount [data-course-panel="grammar"] .lesson b{d
 #dw-workbench .koto-dem-note-label{flex:0 0 auto;font-weight:700;color:#17382A}
 #dw-workbench .koto-dem-note-grid{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:2px 14px}
 #dw-workbench .koto-dem-note-grid span{white-space:nowrap;color:#24402F}
-#dw-workbench .koto-dem-spaced{display:flex;align-items:flex-start;gap:6px;padding:6px 2px 2px}
-#dw-workbench .koto-dem-word{flex:1 1 0;min-width:0;text-align:center}
-#dw-workbench .koto-dem-word b{display:block;font-family:var(--font-serif);font-size:clamp(15px,4.8vw,21px);font-weight:700;white-space:nowrap;line-height:1.4}
-#dw-workbench .koto-dem-word small{display:block;font-family:"PingFang SC","Hiragino Sans",sans-serif;font-size:10px;color:#3E5546;margin-top:5px;white-space:nowrap}
+#dw-workbench .koto-dem-spaced{display:block;padding:6px 2px 2px;line-height:1.5}
+#dw-workbench .koto-dem-word{margin-right:12px}
+#dw-workbench .koto-dem-word:last-child{margin-right:0}
+#dw-workbench .koto-dem-word b{font-family:var(--font-serif);font-size:clamp(17px,5vw,22px);font-weight:700;white-space:nowrap}
+#dw-workbench .koto-dem-spaced-notes{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 0;font-family:"PingFang SC","Hiragino Sans",sans-serif;font-size:11px;color:#3E5546}
+#dw-workbench .koto-dem-spaced-notes b{font-family:var(--font-serif);font-size:12px}
+#dw-workbench .koto-dem-spaced-notes .blk-dem b{color:#C96F4A}
+#dw-workbench .koto-dem-spaced-notes .blk-ha b{color:#5F7A5A}
+#dw-workbench .koto-dem-spaced-notes .blk-noun b{color:#9A5A28}
+#dw-workbench .koto-dem-spaced-notes .blk-desu b{color:#274C3D}
 #dw-workbench .koto-dem-word.blk-dem b{color:#C96F4A}
 #dw-workbench .koto-dem-word.blk-ha b{color:#5F7A5A}
 #dw-workbench .koto-dem-word.blk-noun b{color:#9A5A28}
