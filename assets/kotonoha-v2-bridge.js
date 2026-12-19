@@ -1,5 +1,5 @@
-import { initKotonohaV2 } from './kotonoha-v2-init.js?v=20261219-vocab-one-image-1';
-import { annotateFurigana } from './kotonoha-v2-renderers.js?v=20261219-vocab-one-image-1';
+import { initKotonohaV2 } from './kotonoha-v2-init.js?v=20261219-vocab-one-image-2';
+import { annotateFurigana } from './kotonoha-v2-renderers.js?v=20261219-vocab-one-image-2';
 
 const waitFor = (test, timeout = 25000) => new Promise(resolve => {
   const started = Date.now();
@@ -41,7 +41,7 @@ const trioNormalizeText = value => String(value ?? '').normalize('NFKC').replace
 const loadTrioManifest = () => {
   if (trioManifest) return Promise.resolve(trioManifest);
   if (!trioManifestPromise) {
-    trioManifestPromise = fetch('./audio-manifest.json?v=20261219-vocab-one-image-1', { cache: 'no-cache' })
+    trioManifestPromise = fetch('./audio-manifest.json?v=20261219-vocab-one-image-2', { cache: 'no-cache' })
       .then(r => r.ok ? r.json() : null)
       .then(manifest => {
         trioManifest = manifest;
@@ -707,7 +707,7 @@ const VOCAB_WORD_IMAGES={"v001":"watashi-v001.svg","v002":"anata-v002.svg","v003
 const vocabSceneFor=(word)=>{
   if(!word)return VOCAB_SCENE_DIR+'yaoya.svg';
   const own=VOCAB_WORD_IMAGES[word.id];
-  if(own)return './images/words/'+own;
+  if(own)return './images/words/'+own+'?v=512';
   const jp=word.jp||'';
   for(const [re,name] of VOCAB_KEYWORD_SCENES)if(re.test(jp))return VOCAB_SCENE_DIR+name+'.svg';
   const pool=VOCAB_CATEGORY_POOLS[word.category]||['yaoya'];
@@ -930,7 +930,7 @@ async function boot() {
       const wanted = (Array.isArray(ids) ? ids : []).map(String).filter(id => id && !prefetched.has(id));
       if (!wanted.length) return Promise.resolve(0);
       wanted.forEach(id => prefetched.add(id));
-      if (!manifestPromise) manifestPromise = fetch('./audio-manifest.json?v=20261219-vocab-one-image-1', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
+      if (!manifestPromise) manifestPromise = fetch('./audio-manifest.json?v=20261219-vocab-one-image-2', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
       return manifestPromise.then(manifest => {
         const entries = manifest?.entries || {};
         const urls = wanted.map(id => entries[id]?.src).filter(Boolean)
