@@ -26,7 +26,7 @@
     </div>
     <figure class="koto-hero-figure">
       <div id="koto-hero-box">
-        <img id="koto-hero-img" src="./images/hero/hero-day.svg" alt="日本の日常の景色" fetchpriority="high" decoding="async" />
+        <!-- src 由 bridge 在插入 DOM 前填入本次随机抽中的主图，避免先闪默认图再换图 --><img id="koto-hero-img" alt="日本の日常の景色" fetchpriority="high" decoding="async" />
       </div>
     </figure>
     <div class="koto-continue" id="koto-continue-entry">
