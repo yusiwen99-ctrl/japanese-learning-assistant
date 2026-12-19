@@ -463,8 +463,103 @@
       ]
     },
     {
-      "id": "free-conbini-03",
+      "id": "free-gyudon-07",
       "number": "07",
+      "pinned": true,
+      "pinnedOrder": 7,
+      "title": "牛丼屋・牛丼と味噌汁",
+      "subtitle": "昼の牛丼屋・食事",
+      "scene": "昼、駅の近くの牛丼屋で牛丼と味噌汁を食べます。",
+      "sentences": [
+        {
+          "jp": "昼十二時、駅の近くの牛丼屋へ昼ごはんを食べに行きます。",
+          "kana": "ひるじゅうにじ、えきのちかくのぎゅうどんやへひるごはんをたべにいきます。",
+          "romaji": "Hiru jūni-ji, eki no chikaku no gyūdon'ya e hiru-gohan o tabe ni ikimasu.",
+          "zh": "中午十二点，我去车站附近的牛丼店吃午饭。",
+          "audioId": "reading14_1"
+        },
+        {
+          "jp": "店の中は明るくて、カウンターの席がたくさんあります。",
+          "kana": "みせのなかはあかるくて、カウンターのせきがたくさんあります。",
+          "romaji": "Mise no naka wa akarukute, kauntā no seki ga takusan arimasu.",
+          "zh": "店里很明亮，有很多柜台座位。",
+          "audioId": "reading14_2"
+        },
+        {
+          "jp": "私はカウンターに座って、メニューを見ます。牛丼は五百円です。",
+          "kana": "わたしはカウンターにすわって、メニューをみます。ぎゅうどんはごひゃくえんです。",
+          "romaji": "Watashi wa kauntā ni suwatte, menyū o mimasu. Gyūdon wa gohyaku-en desu.",
+          "zh": "我坐在柜台前看菜单。牛丼五百日元。",
+          "audioId": "reading14_3"
+        },
+        {
+          "jp": "店員さんは「いらっしゃいませ。ご注文はお決まりですか」と聞きます。",
+          "kana": "てんいんさんは「いらっしゃいませ。ごちゅうもんはおきまりですか」とききます。",
+          "romaji": "Ten'in-san wa “Irasshaimase. Go-chūmon wa okimari desu ka” to kikimasu.",
+          "zh": "店员问：“欢迎光临。您决定好点什么了吗？”",
+          "audioId": "reading14_4"
+        },
+        {
+          "jp": "私は「牛丼を一つください。並盛りでお願いします」と言います。",
+          "kana": "わたしは「ぎゅうどんをひとつください。なみもりでおねがいします」といいます。",
+          "romaji": "Watashi wa “Gyūdon o hitotsu kudasai. Namimori de onegaishimasu” to iimasu.",
+          "zh": "我说：“请给我一份牛丼，普通份量。”",
+          "audioId": "reading14_5"
+        },
+        {
+          "jp": "店員さんは「はい。味噌汁と卵も付けますか」と聞きます。",
+          "kana": "てんいんさんは「はい。みそしるとたまごもつけますか」とききます。",
+          "romaji": "Ten'in-san wa “Hai. Miso-shiru to tamago mo tsukemasu ka” to kikimasu.",
+          "zh": "店员问：“好的。要加味噌汤和鸡蛋吗？”",
+          "audioId": "reading14_6"
+        },
+        {
+          "jp": "私は「味噌汁と卵もお願いします」と答えます。",
+          "kana": "わたしは「みそしるとたまごもおねがいします」とこたえます。",
+          "romaji": "Watashi wa “Miso-shiru to tamago mo onegaishimasu” to kotaemasu.",
+          "zh": "我回答：“味噌汤和鸡蛋也请给我。”",
+          "audioId": "reading14_7"
+        },
+        {
+          "jp": "店員さんは「かしこまりました。全部で七百円です。少々お待ちください」と言います。",
+          "kana": "てんいんさんは「かしこまりました。ぜんぶでななひゃくえんです。しょうしょうおまちください」といいます。",
+          "romaji": "Ten'in-san wa “Kashikomarimashita. Zenbu de nanahyaku-en desu. Shōshō omachi kudasai” to iimasu.",
+          "zh": "店员说：“好的。一共七百日元。请稍等。”",
+          "audioId": "reading14_8"
+        },
+        {
+          "jp": "少し待つと、温かい牛丼が来ます。牛肉と玉ねぎがたくさんあります。",
+          "kana": "すこしまつと、あたたかいぎゅうどんがきます。ぎゅうにくとたまねぎがたくさんあります。",
+          "romaji": "Sukoshi matsu to, atatakai gyūdon ga kimasu. Gyūniku to tamanegi ga takusan arimasu.",
+          "zh": "等了一会儿，热乎乎的牛丼来了。牛肉和洋葱很多。",
+          "audioId": "reading14_9"
+        },
+        {
+          "jp": "店員さんは「お待たせしました。牛丼と味噌汁です。どうぞ」と言います。",
+          "kana": "てんいんさんは「おまたせしました。ぎゅうどんとみそしるです。どうぞ」といいます。",
+          "romaji": "Ten'in-san wa “Omatase shimashita. Gyūdon to miso-shiru desu. Dōzo” to iimasu.",
+          "zh": "店员说：“让您久等了。这是牛丼和味噌汤，请用。”",
+          "audioId": "reading14_10"
+        },
+        {
+          "jp": "私は卵を入れて、牛丼と味噌汁を食べます。牛肉は柔らかくて、とてもおいしいです。",
+          "kana": "わたしはたまごをいれて、ぎゅうどんとみそしるをたべます。ぎゅうにくはやわらかくて、とてもおいしいです。",
+          "romaji": "Watashi wa tamago o irete, gyūdon to miso-shiru o tabemasu. Gyūniku wa yawarakakute, totemo oishii desu.",
+          "zh": "我把鸡蛋放进去，吃牛丼和味噌汤。牛肉很软，非常好吃。",
+          "audioId": "reading14_11"
+        },
+        {
+          "jp": "食べ終わって、七百円を払います。お腹がいっぱいで、とてもうれしいです。",
+          "kana": "たべおわって、ななひゃくえんをはらいます。おなかがいっぱいで、とてもうれしいです。",
+          "romaji": "Tabe-owatte, nanahyaku-en o haraimasu. Onaka ga ippai de, totemo ureshii desu.",
+          "zh": "吃完后，我付七百日元。肚子饱饱的，非常开心。",
+          "audioId": "reading14_12"
+        }
+      ]
+    },
+    {
+      "id": "free-conbini-03",
+      "number": "08",
       "title": "コンビニのレジ・温めと袋の確認",
       "subtitle": "日常の買い物・日本のコンビニ文化",
       "scene": "在日本便利店买便当和咖啡时，店员必定会询问的微波炉加热、购物袋及积分卡经典对话。",
@@ -507,11 +602,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 7
+      "pinnedOrder": 8
     },
     {
       "id": "free-asakusa-04",
-      "number": "08",
+      "number": "09",
       "title": "浅草の商店街・食べ歩きマナー",
       "subtitle": "街歩き・浅草仲見世通りの楽しみ方",
       "scene": "游览东京浅草寺仲见世商业街时，购买人形烧与抹茶冰淇淋，体验日本独特的定点品尝礼仪。",
@@ -554,11 +649,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 8
+      "pinnedOrder": 9
     },
     {
       "id": "free-ramen-05",
-      "number": "09",
+      "number": "10",
       "title": "ラーメン屋の食券機と好みを伝える",
       "subtitle": "食べ物・食券機と麺の硬さの注文",
       "scene": "走进日本街头拉面店，在食券机购买餐券，并向店员准确传达面条硬度与汤底浓淡的偏好。",
@@ -601,11 +696,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 9
+      "pinnedOrder": 10
     },
     {
       "id": "free-onsen-06",
-      "number": "10",
+      "number": "11",
       "title": "銭湯と温泉の基本ルール",
       "subtitle": "日本の文化・お風呂の正しい入り方",
       "scene": "体验日本传统钱汤与温泉文化，了解进浴池前先冲洗身体、毛巾不入水等核心泡汤礼仪。",
@@ -648,11 +743,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 10
+      "pinnedOrder": 11
     },
     {
       "id": "free-izakaya-07",
-      "number": "11",
+      "number": "12",
       "title": "金曜夜の居酒屋・焼き鳥と生ビール",
       "subtitle": "食べ物・日本の居酒屋文化",
       "scene": "周五下班推开居酒屋暖帘，点一杯冰镇生啤配盐烤与酱烤鸡肉串，感受地道日式夜生活。",
@@ -695,11 +790,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 11
+      "pinnedOrder": 12
     },
     {
       "id": "free-katsu-08",
-      "number": "12",
+      "number": "13",
       "title": "街の洋食屋・ひとりで食べるカツカレー",
       "subtitle": "食べ物・街歩きとひとりご飯",
       "scene": "走进昭和风街头洋食店，一个人坐在吧台前点一份外酥里嫩的刚炸猪排咖喱饭，体验日本一人食日常。",
@@ -742,7 +837,7 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 12
+      "pinnedOrder": 13
     }
   ]
 }
