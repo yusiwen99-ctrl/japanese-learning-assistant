@@ -81,8 +81,15 @@ assert(readingJs.includes('Number(Boolean(b.pinned))') && readingJs.includes('Nu
 assert(['reading02_1','reading02_2','reading02_3','reading02_4','reading02_5','reading03_1','reading03_2','reading03_3',...Array.from({length:6},(_,i)=>Array.from({length:6},(_,j)=>'reading'+String(i+4).padStart(2,'0')+'_'+(j+1))).flat()].every(id=>audioManifest.entries[id]), 'All 44 free-culture VOICEVOX manifest entries are required');
 assert(freeCultureData.articles[1].sentences.length===3 && freeCultureData.articles[1].scene==='JR山手线（JY01）列车即将抵达东京站，播报左侧车门开启及新干线、各条JR干线与丸之内线换乘提示。', 'Tokyo pinned announcement must contain exactly three Japanese sentences and the approved synopsis');
 assert(freeCultureData.articles.every(article=>article.sentences.every(sentence=>audioManifest.entries[sentence.audioId] && audioManifest.entries[sentence.audioId].text===sentence.jp && audioManifest.entries[sentence.audioId].reading===sentence.kana)), 'Every free-culture sentence must map to matching Japanese text, kana, and a unique audio entry');
-const shippedAudioEntries=Object.entries(audioManifest.entries).filter(([id])=>!/^(example|dialogue)_n5_l(1[1-9]|2[0-5])_/.test(id));
-assert(shippedAudioEntries.length===720 && new Set(shippedAudioEntries.map(([,entry])=>entry.src)).size===720, 'The audio manifest must contain exactly 720 unique shipped audio paths');
+const shippedAudioEntries=Object.entries(audioManifest.entries);
+assert(shippedAudioEntries.length===1097 && new Set(shippedAudioEntries.map(([,entry])=>entry.src)).size===1097, 'The audio manifest must contain exactly 1097 unique shipped audio paths');
+// 2026-12-19 audio fill: course 11-25 (105), trio listening gaps (32) and
+// the 240 words without audio ship as .mp3.b64; every manifest src must
+// exist on disk so a missing file can never hide behind TTS again.
+const missingAudioFiles=shippedAudioEntries.filter(([,entry])=>!entry.src||!fs.existsSync(entry.src)).map(([id,entry])=>id+':'+entry.src);
+assert(missingAudioFiles.length===0, 'Audio manifest entries point at missing files: '+missingAudioFiles.join(', '));
+assert(vocabulary.every(word=>audioManifest.entries[word.id]&&audioManifest.entries[word.id].src), 'All 446 vocabulary words must have a dedicated audio entry');
+assert(Object.keys(audioManifest.entries).filter(id=>/^trio_(n4_l0[1-5]|n5_l0[78])_/.test(id)).length===32, 'All 32 trio listening gap entries are required');
 assert(!Object.keys(audioManifest.entries).some(id=>/^reading01_[1-5]$/.test(id)), 'Legacy JR Tokyo audio manifest IDs must be removed');
 assert(!audioManifest.entries.reading03_4 && !freeCultureData.articles[1].sentences.some(sentence=>sentence.audioId==='reading03_4'), 'Tokyo English announcement and its audio mapping must be removed');
 assert(Object.keys(audioManifest.entries).filter(id=>/^ch1_0[1-3]_(?:s[1-4]|q|a|b)$/.test(id)).length===21, 'All 21 Chapter 1 multi-role VOICEVOX manifest entries are required');

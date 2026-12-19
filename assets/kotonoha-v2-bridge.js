@@ -31,7 +31,7 @@ const releaseMicrophone = () => {
 // The engine+bridge path (2.5s load timeout -> TTS outside the gesture,
 // iOS silently drops it) left 播放原声/听标准朗读 with no reaction at all
 // on Quinn's iPhone while everything else worked. Sentences without an
-// MP3 in the manifest (32/176, mostly N4) fall back to engine TTS, still
+// MP3 in the manifest fall back to engine TTS, still
 // synchronously inside the tap gesture.
 let trioDirectAudio = null, trioDirectToken = 0, trioDirectButton = null;
 let trioManifest = null, trioManifestPromise = null, trioTextToEntry = null;
@@ -41,7 +41,7 @@ const trioNormalizeText = value => String(value ?? '').normalize('NFKC').replace
 const loadTrioManifest = () => {
   if (trioManifest) return Promise.resolve(trioManifest);
   if (!trioManifestPromise) {
-    trioManifestPromise = fetch('./audio-manifest.json?v=20261219-vocab-one-image-2', { cache: 'no-cache' })
+    trioManifestPromise = fetch('./audio-manifest.json?v=20261219-audio-fill-1', { cache: 'no-cache' })
       .then(r => r.ok ? r.json() : null)
       .then(manifest => {
         trioManifest = manifest;
@@ -70,9 +70,10 @@ const trioEntryForText = text => {
 const trioEntryUrl = entry => {
   const base = new URL(trioManifest?.basePath || './', document.baseURI);
   const url = new URL(entry.src, base);
-  url.searchParams.set('v', '20261211-industry-v1');
+  url.searchParams.set('v', entry.src.endsWith('.b64') ? '20261219-audio-fill-1' : '20261211-industry-v1');
   return url.href;
 };
+const decodeTrioB64 = text => { const bin = atob(String(text).trim()); const bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); return new Blob([bytes], { type: 'audio/mpeg' }); };
 const preloadTrioText = text => {
   // Sequential chain: current sentence first, next sentence after it,
   // never parallel downloads competing with the tap on 4G.
@@ -81,7 +82,7 @@ const preloadTrioText = text => {
     if (!found || trioBlobs.has(found.id)) return null;
     if (trioBlobLoading.has(found.id)) return trioBlobLoading.get(found.id);
     const task = fetch(trioEntryUrl(found.entry), { cache: 'force-cache' })
-      .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.blob(); })
+      .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return found.entry.src.endsWith('.b64') ? r.text().then(decodeTrioB64) : r.blob(); })
       .then(blob => {
         trioBlobs.set(found.id, URL.createObjectURL(blob));
         while (trioBlobs.size > 10) {
@@ -141,6 +142,13 @@ const playTrioDirect = (text, button, onError, attempt = 0) => {
     button.classList.add('is-loading');
     button.setAttribute('aria-pressed', 'true');
     button.textContent = '▶ 再生中…';
+  }
+  if (found.entry.src.endsWith('.b64') && !trioBlobs.has(found.id) && !attempt) {
+    // .mp3.b64 must be fetched+decoded to a blob first (same as short
+    // reading); pointing <audio> at the text file just errors to TTS.
+    if (button) { button.classList.add('is-loading'); button.textContent = '▶ 再生中…'; }
+    preloadTrioText(text).then(() => playTrioDirect(text, button, onError, trioBlobs.has(found.id) ? 0 : 1));
+    return true;
   }
   try { audio.pause(); } catch (_) {}
   audio.muted = false;
@@ -1146,11 +1154,11 @@ async function boot() {
       const wanted = (Array.isArray(ids) ? ids : []).map(String).filter(id => id && !prefetched.has(id));
       if (!wanted.length) return Promise.resolve(0);
       wanted.forEach(id => prefetched.add(id));
-      if (!manifestPromise) manifestPromise = fetch('./audio-manifest.json?v=20261219-vocab-one-image-2', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
+      if (!manifestPromise) manifestPromise = fetch('./audio-manifest.json?v=20261219-audio-fill-1', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
       return manifestPromise.then(manifest => {
         const entries = manifest?.entries || {};
         const urls = wanted.map(id => entries[id]?.src).filter(Boolean)
-          .map(src => { const u = new URL(src, document.baseURI); u.searchParams.set('v', '20261211-industry-v1'); return u.href; });
+          .map(src => { const u = new URL(src, document.baseURI); u.searchParams.set('v', src.endsWith('.b64') ? '20261219-audio-fill-1' : '20261211-industry-v1'); return u.href; });
         return Promise.all(urls.map(u => fetch(u, { cache: 'force-cache' }).then(r => r.arrayBuffer()).catch(() => null))).then(() => urls.length);
       }).catch(() => 0);
     };
