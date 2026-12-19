@@ -273,8 +273,103 @@
       ]
     },
     {
-      "id": "free-conbini-03",
+      "id": "free-supermarket-05",
       "number": "05",
+      "pinned": true,
+      "pinnedOrder": 5,
+      "title": "スーパー・半額のお弁当とウーロン茶",
+      "subtitle": "夕方のスーパー・買い物",
+      "scene": "夕方、スーパーで半額の鶏肉弁当と冷たいウーロン茶を買います。",
+      "sentences": [
+        {
+          "jp": "夕方七時、近くのスーパーへ晩ごはんを買いに行きます。",
+          "kana": "ゆうがたしちじ、ちかくのスーパーへばんごはんをかいにいきます。",
+          "romaji": "Yūgata shichi-ji, chikaku no sūpā e bangohan o kai ni ikimasu.",
+          "zh": "傍晚七点，我去附近的超市买晚饭。",
+          "audioId": "reading12_1"
+        },
+        {
+          "jp": "お弁当の棚には、魚や肉のお弁当がたくさんあります。",
+          "kana": "おべんとうのたなには、さかなやにくのおべんとうがたくさんあります。",
+          "romaji": "Obentō no tana ni wa, sakana ya niku no obentō ga takusan arimasu.",
+          "zh": "便当货架上有很多鱼肉便当。",
+          "audioId": "reading12_2"
+        },
+        {
+          "jp": "鶏肉のお弁当に赤いシールがあります。六百円が半額で三百円です。",
+          "kana": "とりにくのおべんとうにあかいシールがあります。ろっぴゃくえんがはんがくでさんびゃくえんです。",
+          "romaji": "Toriniku no obentō ni akai shīru ga arimasu. Roppyaku-en ga hangaku de sanbyaku-en desu.",
+          "zh": "鸡肉便当上有红色贴纸。六百日元半价，变成三百日元。",
+          "audioId": "reading12_3"
+        },
+        {
+          "jp": "店員さんは「いらっしゃいませ。今日のお弁当は半額ですよ」と言います。",
+          "kana": "てんいんさんは「いらっしゃいませ。きょうのおべんとうははんがくですよ」といいます。",
+          "romaji": "Ten'in-san wa “Irasshaimase. Kyō no obentō wa hangaku desu yo” to iimasu.",
+          "zh": "店员说：“欢迎光临。今天的便当半价哦。”",
+          "audioId": "reading12_4"
+        },
+        {
+          "jp": "私は「すみません。冷たいウーロン茶はどこですか」と聞きます。",
+          "kana": "わたしは「すみません。つめたいウーロンちゃはどこですか」とききます。",
+          "romaji": "Watashi wa “Sumimasen. Tsumetai ūroncha wa doko desu ka” to kikimasu.",
+          "zh": "我问：“不好意思，冰乌龙茶在哪里？”",
+          "audioId": "reading12_5"
+        },
+        {
+          "jp": "店員さんは「飲み物はあちらです。冷たいお茶もありますよ」と言います。",
+          "kana": "てんいんさんは「のみものはあちらです。つめたいおちゃもありますよ」といいます。",
+          "romaji": "Ten'in-san wa “Nomimono wa achira desu. Tsumetai ocha mo arimasu yo” to iimasu.",
+          "zh": "店员说：“饮料在那边，也有冰茶哦。”",
+          "audioId": "reading12_6"
+        },
+        {
+          "jp": "私はお弁当と、百五十円のウーロン茶を一本取ります。",
+          "kana": "わたしはおべんとうと、ひゃくごじゅうえんのウーロンちゃをいっぽんとります。",
+          "romaji": "Watashi wa obentō to, hyaku-gojū-en no ūroncha o ippon torimasu.",
+          "zh": "我拿了便当和一瓶一百五十日元的乌龙茶。",
+          "audioId": "reading12_7"
+        },
+        {
+          "jp": "店員さんは「全部で四百五十円です。袋は要りますか」と聞きます。",
+          "kana": "てんいんさんは「ぜんぶでよんひゃくごじゅうえんです。ふくろはいりますか」とききます。",
+          "romaji": "Ten'in-san wa “Zenbu de yonhyaku-gojū-en desu. Fukuro wa irimasu ka” to kikimasu.",
+          "zh": "店员问：“一共四百五十日元。需要袋子吗？”",
+          "audioId": "reading12_8"
+        },
+        {
+          "jp": "私は「袋は大丈夫です。千円でお願いします」と言います。",
+          "kana": "わたしは「ふくろはだいじょうぶです。せんえんでおねがいします」といいます。",
+          "romaji": "Watashi wa “Fukuro wa daijōbu desu. Sen-en de onegaishimasu” to iimasu.",
+          "zh": "我说：“不用袋子，给您一千日元。”",
+          "audioId": "reading12_9"
+        },
+        {
+          "jp": "店員さんは「五百五十円のおつりです。ありがとうございました」と言います。",
+          "kana": "てんいんさんは「ごひゃくごじゅうえんのおつりです。ありがとうございました」といいます。",
+          "romaji": "Ten'in-san wa “Gohyaku-gojū-en no otsuri desu. Arigatō gozaimashita” to iimasu.",
+          "zh": "店员说：“找您五百五十日元。谢谢光临。”",
+          "audioId": "reading12_10"
+        },
+        {
+          "jp": "家に帰って、お弁当を温めて食べます。鶏肉は柔らかくて、おいしいです。",
+          "kana": "いえにかえって、おべんとうをあたためてたべます。とりにくはやわらかくて、おいしいです。",
+          "romaji": "Ie ni kaette, obentō o atatamete tabemasu. Toriniku wa yawarakakute, oishii desu.",
+          "zh": "回到家，我加热便当来吃。鸡肉很软，很好吃。",
+          "audioId": "reading12_11"
+        },
+        {
+          "jp": "冷たいウーロン茶もおいしいです。半額のお弁当で、とてもうれしいです。",
+          "kana": "つめたいウーロンちゃもおいしいです。はんがくのおべんとうで、とてもうれしいです。",
+          "romaji": "Tsumetai ūroncha mo oishii desu. Hangaku no obentō de, totemo ureshii desu.",
+          "zh": "冰乌龙茶也很好喝。买到半价便当，我非常开心。",
+          "audioId": "reading12_12"
+        }
+      ]
+    },
+    {
+      "id": "free-conbini-03",
+      "number": "06",
       "title": "コンビニのレジ・温めと袋の確認",
       "subtitle": "日常の買い物・日本のコンビニ文化",
       "scene": "在日本便利店买便当和咖啡时，店员必定会询问的微波炉加热、购物袋及积分卡经典对话。",
@@ -317,11 +412,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 5
+      "pinnedOrder": 6
     },
     {
       "id": "free-asakusa-04",
-      "number": "06",
+      "number": "07",
       "title": "浅草の商店街・食べ歩きマナー",
       "subtitle": "街歩き・浅草仲見世通りの楽しみ方",
       "scene": "游览东京浅草寺仲见世商业街时，购买人形烧与抹茶冰淇淋，体验日本独特的定点品尝礼仪。",
@@ -364,11 +459,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 6
+      "pinnedOrder": 7
     },
     {
       "id": "free-ramen-05",
-      "number": "07",
+      "number": "08",
       "title": "ラーメン屋の食券機と好みを伝える",
       "subtitle": "食べ物・食券機と麺の硬さの注文",
       "scene": "走进日本街头拉面店，在食券机购买餐券，并向店员准确传达面条硬度与汤底浓淡的偏好。",
@@ -411,11 +506,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 7
+      "pinnedOrder": 8
     },
     {
       "id": "free-onsen-06",
-      "number": "08",
+      "number": "09",
       "title": "銭湯と温泉の基本ルール",
       "subtitle": "日本の文化・お風呂の正しい入り方",
       "scene": "体验日本传统钱汤与温泉文化，了解进浴池前先冲洗身体、毛巾不入水等核心泡汤礼仪。",
@@ -458,11 +553,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 8
+      "pinnedOrder": 9
     },
     {
       "id": "free-izakaya-07",
-      "number": "09",
+      "number": "10",
       "title": "金曜夜の居酒屋・焼き鳥と生ビール",
       "subtitle": "食べ物・日本の居酒屋文化",
       "scene": "周五下班推开居酒屋暖帘，点一杯冰镇生啤配盐烤与酱烤鸡肉串，感受地道日式夜生活。",
@@ -505,11 +600,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 9
+      "pinnedOrder": 10
     },
     {
       "id": "free-katsu-08",
-      "number": "10",
+      "number": "11",
       "title": "街の洋食屋・ひとりで食べるカツカレー",
       "subtitle": "食べ物・街歩きとひとりご飯",
       "scene": "走进昭和风街头洋食店，一个人坐在吧台前点一份外酥里嫩的刚炸猪排咖喱饭，体验日本一人食日常。",
@@ -552,7 +647,7 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 10
+      "pinnedOrder": 11
     }
   ]
 }
