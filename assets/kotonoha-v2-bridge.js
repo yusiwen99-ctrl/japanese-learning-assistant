@@ -917,10 +917,11 @@ const enhanceDemonstrative = () => {
   };
   const renderBuild=word=>{
     const [jp,cn,blocks]=SENTENCES[word]||SENTENCES['これ'];
-    // 长句(>4块或单块>=6字)不用乐高框: 整句词间留空格+颜色区分+下方备注, 防溢出(Quinn建议)
-    const isLong=blocks.length>4||blocks.some(([t])=>t.length>=6);
+    // 长句(>4块或单块>=5字)不用乐高框: 整句词间留空格+颜色区分, 备注另起一行可换行。
+    // 旧版等宽分列+大字nowrap, あまいですか六字塞不进一列照样溢出(Quinn真机), 故改行内排布。
+    const isLong=blocks.length>4||blocks.some(([t])=>t.length>=5);
     const body=isLong
-      ?'<div class="koto-dem-spaced">'+blocks.map(([t,label,cls])=>'<span class="koto-dem-word '+cls+'"><b>'+t+'</b><small>'+label+'</small></span>').join('')+'</div><p class="koto-dem-build-cn">'+cn+'</p>'
+      ?'<div class="koto-dem-spaced">'+blocks.map(([t,label,cls])=>'<span class="koto-dem-word '+cls+'"><b>'+t+'</b></span>').join('')+'</div><p class="koto-dem-spaced-notes">'+blocks.map(([t,label,cls])=>'<span class="'+cls+'"><b>'+t+'</b> '+label+'</span>').join('')+'</p><p class="koto-dem-build-cn">'+cn+'</p>'
       :'<div class="koto-dem-blocks">'+blocks.map(([t,label,cls])=>'<span class="koto-dem-block '+cls+'"><i></i><b>'+t+'</b><small>'+label+'</small></span>').join('<em>→</em>')+'</div><p class="koto-dem-build-jp">'+jp+'</p><p class="koto-dem-build-cn">'+cn+'</p>';
     build.innerHTML='<div class="koto-dem-build-head"><p class="koto-dem-build-label">例句・看懂怎么用</p><button type="button" class="koto-dem-play" aria-label="播放例句">▶ 播放</button></div>'+body;
     build.querySelector('.koto-dem-play')?.addEventListener('click',()=>{try{window.KotonohaAudio?.playText(jp);}catch(_){}});
