@@ -2625,3 +2625,8 @@ body.koto-v2 #koto-course-detail-mount [data-course-panel="grammar"] .lesson b{d
 #dw-workbench .koto-dem-quiz-opts button{font-size:15px;padding:8px 0}
 #dw-workbench .koto-dem-quiz-opts .opt-ask .koto-dem-opt-word::before{background:#C9A227}
 #dw-workbench .koto-dem-quiz-opts button.opt-ask.is-right{background:#C9A227;border-color:#C9A227}
+/* 2026-12-20 指示词图内ど系列标记: どれ/どの/どこ不是位置,是提问,做成左上角金色问号横牌,与こ/そ/あ三圆点区分;纯色无滤镜无动画 */
+#dw-workbench .koto-dem-pin.pin-ask{left:4%;top:5%;transform:none;flex-direction:row;align-items:center;gap:6px}
+#dw-workbench .pin-ask .koto-dem-pin-dot{background-color:#C9A227;outline:2px dashed rgba(255,253,248,.95);outline-offset:2px}
+#dw-workbench .pin-ask .koto-dem-pin-dot::after{content:"?";left:auto;right:-7px;bottom:auto;top:-7px;transform:none;width:17px;height:17px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#24402F;color:#FFFDF8;font-size:11px;font-weight:800;box-shadow:0 1px 4px rgba(60,45,20,.45)}
+#dw-workbench .koto-dem-pin.pin-ask.is-active .koto-dem-pin-dot{outline:2px solid #24402F;outline-offset:2px}

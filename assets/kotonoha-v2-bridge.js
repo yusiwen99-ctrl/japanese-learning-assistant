@@ -885,11 +885,11 @@ const enhanceDemonstrative = () => {
   // こ(我这里)・そ(你那里)・あ(远处)・ど(问哪个/哪里) 四兄弟齐全
   const MODES={
     obj:{legacy:0,note:'大白话：これ／それ／あれ自己就能代表东西，能单独站；どれ是提问的那个——「哪一个？」',
-      words:[['これ','我这里','near','これ・近く（話し手）','这个（我这里）'],['それ','你那里','mid','それ・相手の近く','那个（你那里）'],['あれ','远处','far','あれ・遠く','那个（远处）'],['どれ','哪一个','ask','','']]},
+      words:[['これ','我这里','near','これ・近く（話し手）','这个（我这里）'],['それ','你那里','mid','それ・相手の近く','那个（你那里）'],['あれ','远处','far','あれ・遠く','那个（远处）'],['どれ','哪一个','ask','どれ・どれですか','哪一个？（提问）']]},
     kono:{legacy:0,note:'大白话：この／その／あの／どの后面必须牵着名词（この＋りんご），不能单独站，也不能说「このは…」。どの是问「哪个～？」',
-      words:[['この','这个＋名词','near','この・近く（話し手）','这个～（我这里）'],['その','那个＋名词','mid','その・相手の近く','那个～（你那里）'],['あの','远处＋名词','far','あの・遠く','那个～（远处）'],['どの','哪个＋名词','ask','','']]},
+      words:[['この','这个＋名词','near','この・近く（話し手）','这个～（我这里）'],['その','那个＋名词','mid','その・相手の近く','那个～（你那里）'],['あの','远处＋名词','far','あの・遠く','那个～（远处）'],['どの','哪个＋名词','ask','どの＋名詞','哪个～？后面牵名词']]},
     place:{legacy:1,note:'大白话：ここ／そこ／あそこ说的是地点；どこ是提问的那个——「哪里？」。礼貌说法：こちら／そちら／あちら／どちら。',
-      words:[['ここ','我这里','near','ここ・近く（話し手）','这里（我这里）'],['そこ','你那里','mid','そこ・相手の近く','那里（你那里）'],['あそこ','远处','far','あそこ・遠く','那里（远处）'],['どこ','哪里','ask','','']]}
+      words:[['ここ','我这里','near','ここ・近く（話し手）','这里（我这里）'],['そこ','你那里','mid','そこ・相手の近く','那里（你那里）'],['あそこ','远处','far','あそこ・遠く','那里（远处）'],['どこ','哪里','ask','どこ・どこですか','哪里？（提问）']]}
   };
   const QUIZZES={
     obj:{q:'小测验 · 几个苹果里问「哪一个是你的？」，用哪个？',opts:[['これ','近'],['それ','对方'],['あれ','远处'],['どれ','哪一个']],answer:'どれ',fbOk:'对了，提问用ど系列「どれ」。',fbNo:'再想想：こ・そ・あ是指东西，问「哪一个」要用ど系列「どれ」。'},
@@ -941,7 +941,7 @@ const enhanceDemonstrative = () => {
   const renderMode=mode=>{
     const m=MODES[mode]; if(!m)return;
     scene.querySelectorAll('.koto-dem-pin').forEach(n=>n.remove());
-    m.words.slice(0,3).forEach(([w,,cls,jp,cn])=>scene.insertAdjacentHTML('beforeend',pin('pin-'+cls,w,jp,cn)));
+    m.words.forEach(([w,,cls,jp,cn])=>scene.insertAdjacentHTML('beforeend',pin('pin-'+cls,w,jp,cn)));
     bar.innerHTML=m.words.map(([w,sub,cls])=>'<button type="button" data-dem-word="'+w+'" class="bar-'+cls+'"><b>'+w+'</b><small>'+sub+'</small></button>').join('');
     note.textContent=m.note;
     page.querySelectorAll('[data-dem-word]').forEach(el=>el.addEventListener('click',()=>pick(el.dataset.demWord)));
