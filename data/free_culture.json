@@ -1508,8 +1508,103 @@
       ]
     },
     {
-      "id": "free-conbini-03",
+      "id": "free-nagoya-18",
       "number": "18",
+      "pinned": true,
+      "pinnedOrder": 18,
+      "title": "名古屋・冬の名古屋城と味噌うどん",
+      "subtitle": "冬の名古屋城・観光",
+      "scene": "冬の曇りの朝、名古屋城へ観光に行きます。温かい味噌うどんを食べて、金色の魚を見ます。",
+      "sentences": [
+        {
+          "jp": "冬の朝十時、名古屋城へ観光に行きます。今日は曇りです。",
+          "kana": "ふゆのあさじゅうじ、なごやじょうへかんこうにいきます。きょうはくもりです。",
+          "romaji": "Fuyu no asa jū-ji, Nagoya-jō e kankō ni ikimasu. Kyō wa kumori desu.",
+          "zh": "冬天的早上十点，我去名古屋城观光。今天是阴天。",
+          "audioId": "reading25_1"
+        },
+        {
+          "jp": "駅から歩いて十分で、大きいお城が見えます。雲がたくさんあります。",
+          "kana": "えきからあるいてじゅっぷんで、おおきいおしろがみえます。くもがたくさんあります。",
+          "romaji": "Eki kara aruite juppun de, ōkii oshiro ga miemasu. Kumo ga takusan arimasu.",
+          "zh": "从车站走路十分钟，就能看到大大的城堡。天上有很多云。",
+          "audioId": "reading25_2"
+        },
+        {
+          "jp": "私はお城の前で写真を撮ります。冬の風は冷たいです。",
+          "kana": "わたしはおしろのまえでしゃしんをとります。ふゆのかぜはつめたいです。",
+          "romaji": "Watashi wa oshiro no mae de shashin o torimasu. Fuyu no kaze wa tsumetai desu.",
+          "zh": "我在城堡前面拍照。冬天的风很冷。",
+          "audioId": "reading25_3"
+        },
+        {
+          "jp": "店で、店員さんは「いらっしゃいませ。温かいうどんはいかがですか」と聞きます。",
+          "kana": "みせで、てんいんさんは「いらっしゃいませ。あたたかいうどんはいかがですか」とききます。",
+          "romaji": "Mise de, ten'in-san wa “Irasshaimase. Atatakai udon wa ikaga desu ka” to kikimasu.",
+          "zh": "在店里，店员问：“欢迎光临。要来一碗热乌冬面吗？”",
+          "audioId": "reading25_4"
+        },
+        {
+          "jp": "私は「味噌うどんを一つください。いくらですか」と言います。",
+          "kana": "わたしは「みそうどんをひとつください。いくらですか」といいます。",
+          "romaji": "Watashi wa “Miso udon o hitotsu kudasai. Ikura desu ka” to iimasu.",
+          "zh": "我说：“请给我一碗味噌乌冬面。多少钱？”",
+          "audioId": "reading25_5"
+        },
+        {
+          "jp": "店員さんは「一つ九百円です。お茶も二百円です」と言います。",
+          "kana": "てんいんさんは「ひとつきゅうひゃくえんです。おちゃもにひゃくえんです」といいます。",
+          "romaji": "Ten'in-san wa “Hitotsu kyūhyaku-en desu. Ocha mo nihyaku-en desu” to iimasu.",
+          "zh": "店员说：“一碗九百日元。茶是二百日元。”",
+          "audioId": "reading25_6"
+        },
+        {
+          "jp": "私は「お茶もお願いします」と答えます。",
+          "kana": "わたしは「おちゃもおねがいします」とこたえます。",
+          "romaji": "Watashi wa “Ocha mo onegai shimasu” to kotaemasu.",
+          "zh": "我回答：“茶也请给我。”",
+          "audioId": "reading25_7"
+        },
+        {
+          "jp": "店員さんは「かしこまりました。全部で千百円です。どうぞ」と言います。",
+          "kana": "てんいんさんは「かしこまりました。ぜんぶでせんひゃくえんです。どうぞ」といいます。",
+          "romaji": "Ten'in-san wa “Kashikomarimashita. Zenbu de sen-hyaku-en desu. Dōzo” to iimasu.",
+          "zh": "店员说：“好的。一共一千一百日元。请慢用。”",
+          "audioId": "reading25_8"
+        },
+        {
+          "jp": "うどんは温かくて、とてもおいしいです。体が温かくなります。",
+          "kana": "うどんはあたたかくて、とてもおいしいです。からだがあたたかくなります。",
+          "romaji": "Udon wa atatakakute, totemo oishii desu. Karada ga atatakaku narimasu.",
+          "zh": "乌冬面暖暖的，非常好吃。身体也暖和起来了。",
+          "audioId": "reading25_9"
+        },
+        {
+          "jp": "店員さんは「名古屋城は歩いて五分です。金色の魚が有名ですよ」と言います。",
+          "kana": "てんいんさんは「なごやじょうはあるいてごふんです。きんいろのさかながゆうめいですよ」といいます。",
+          "romaji": "Ten'in-san wa “Nagoya-jō wa aruite go-fun desu. Kin'iro no sakana ga yūmei desu yo” to iimasu.",
+          "zh": "店员说：“名古屋城走路五分钟。金色的鱼很有名哦。”",
+          "audioId": "reading25_10"
+        },
+        {
+          "jp": "私はお城を歩いて、金色の魚を見ます。冬のお城は静かです。",
+          "kana": "わたしはおしろをあるいて、きんいろのさかなをみます。ふゆのおしろはしずかです。",
+          "romaji": "Watashi wa oshiro o aruite, kin'iro no sakana o mimasu. Fuyu no oshiro wa shizuka desu.",
+          "zh": "我走在城堡里，看金色的鱼。冬天的城堡很安静。",
+          "audioId": "reading25_11"
+        },
+        {
+          "jp": "夕方、お城を見て、ホテルへ帰ります。今日はとても楽しい一日でした。",
+          "kana": "ゆうがた、おしろをみて、ホテルへかえります。きょうはとてもたのしいいちにちでした。",
+          "romaji": "Yūgata, oshiro o mite, hoteru e kaerimasu. Kyō wa totemo tanoshii ichinichi deshita.",
+          "zh": "傍晚，我看着城堡，回到酒店。今天是非常开心的一天。",
+          "audioId": "reading25_12"
+        }
+      ]
+    },
+    {
+      "id": "free-conbini-03",
+      "number": "19",
       "title": "コンビニのレジ・温めと袋の確認",
       "subtitle": "日常の買い物・日本のコンビニ文化",
       "scene": "在日本便利店买便当和咖啡时，店员必定会询问的微波炉加热、购物袋及积分卡经典对话。",
@@ -1552,11 +1647,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 18
+      "pinnedOrder": 19
     },
     {
       "id": "free-asakusa-04",
-      "number": "19",
+      "number": "20",
       "title": "浅草の商店街・食べ歩きマナー",
       "subtitle": "街歩き・浅草仲見世通りの楽しみ方",
       "scene": "游览东京浅草寺仲见世商业街时，购买人形烧与抹茶冰淇淋，体验日本独特的定点品尝礼仪。",
@@ -1599,11 +1694,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 19
+      "pinnedOrder": 20
     },
     {
       "id": "free-ramen-05",
-      "number": "20",
+      "number": "21",
       "title": "ラーメン屋の食券機と好みを伝える",
       "subtitle": "食べ物・食券機と麺の硬さの注文",
       "scene": "走进日本街头拉面店，在食券机购买餐券，并向店员准确传达面条硬度与汤底浓淡的偏好。",
@@ -1646,11 +1741,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 20
+      "pinnedOrder": 21
     },
     {
       "id": "free-onsen-06",
-      "number": "21",
+      "number": "22",
       "title": "銭湯と温泉の基本ルール",
       "subtitle": "日本の文化・お風呂の正しい入り方",
       "scene": "体验日本传统钱汤与温泉文化，了解进浴池前先冲洗身体、毛巾不入水等核心泡汤礼仪。",
@@ -1693,11 +1788,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 21
+      "pinnedOrder": 22
     },
     {
       "id": "free-izakaya-07",
-      "number": "22",
+      "number": "23",
       "title": "金曜夜の居酒屋・焼き鳥と生ビール",
       "subtitle": "食べ物・日本の居酒屋文化",
       "scene": "周五下班推开居酒屋暖帘，点一杯冰镇生啤配盐烤与酱烤鸡肉串，感受地道日式夜生活。",
@@ -1740,11 +1835,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 22
+      "pinnedOrder": 23
     },
     {
       "id": "free-katsu-08",
-      "number": "23",
+      "number": "24",
       "title": "街の洋食屋・ひとりで食べるカツカレー",
       "subtitle": "食べ物・街歩きとひとりご飯",
       "scene": "走进昭和风街头洋食店，一个人坐在吧台前点一份外酥里嫩的刚炸猪排咖喱饭，体验日本一人食日常。",
@@ -1787,7 +1882,7 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 23
+      "pinnedOrder": 24
     }
   ]
 }

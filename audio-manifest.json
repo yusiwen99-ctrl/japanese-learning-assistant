@@ -5675,6 +5675,102 @@
       "lesson": "短文読解",
       "category": "読解文",
       "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading25_1": {
+      "src": "audio/reading/nagoya_01.mp3.b64",
+      "text": "冬の朝十時、名古屋城へ観光に行きます。今日は曇りです。",
+      "reading": "ふゆのあさじゅうじ、なごやじょうへかんこうにいきます。きょうはくもりです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading25_2": {
+      "src": "audio/reading/nagoya_02.mp3.b64",
+      "text": "駅から歩いて十分で、大きいお城が見えます。雲がたくさんあります。",
+      "reading": "えきからあるいてじゅっぷんで、おおきいおしろがみえます。くもがたくさんあります。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading25_3": {
+      "src": "audio/reading/nagoya_03.mp3.b64",
+      "text": "私はお城の前で写真を撮ります。冬の風は冷たいです。",
+      "reading": "わたしはおしろのまえでしゃしんをとります。ふゆのかぜはつめたいです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading25_4": {
+      "src": "audio/reading/nagoya_04.mp3.b64",
+      "text": "店で、店員さんは「いらっしゃいませ。温かいうどんはいかがですか」と聞きます。",
+      "reading": "みせで、てんいんさんは「いらっしゃいませ。あたたかいうどんはいかがですか」とききます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading25_5": {
+      "src": "audio/reading/nagoya_05.mp3.b64",
+      "text": "私は「味噌うどんを一つください。いくらですか」と言います。",
+      "reading": "わたしは「みそうどんをひとつください。いくらですか」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading25_6": {
+      "src": "audio/reading/nagoya_06.mp3.b64",
+      "text": "店員さんは「一つ九百円です。お茶も二百円です」と言います。",
+      "reading": "てんいんさんは「ひとつきゅうひゃくえんです。おちゃもにひゃくえんです」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading25_7": {
+      "src": "audio/reading/nagoya_07.mp3.b64",
+      "text": "私は「お茶もお願いします」と答えます。",
+      "reading": "わたしは「おちゃもおねがいします」とこたえます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading25_8": {
+      "src": "audio/reading/nagoya_08.mp3.b64",
+      "text": "店員さんは「かしこまりました。全部で千百円です。どうぞ」と言います。",
+      "reading": "てんいんさんは「かしこまりました。ぜんぶでせんひゃくえんです。どうぞ」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading25_9": {
+      "src": "audio/reading/nagoya_09.mp3.b64",
+      "text": "うどんは温かくて、とてもおいしいです。体が温かくなります。",
+      "reading": "うどんはあたたかくて、とてもおいしいです。からだがあたたかくなります。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading25_10": {
+      "src": "audio/reading/nagoya_10.mp3.b64",
+      "text": "店員さんは「名古屋城は歩いて五分です。金色の魚が有名ですよ」と言います。",
+      "reading": "てんいんさんは「なごやじょうはあるいてごふんです。きんいろのさかながゆうめいですよ」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading25_11": {
+      "src": "audio/reading/nagoya_11.mp3.b64",
+      "text": "私はお城を歩いて、金色の魚を見ます。冬のお城は静かです。",
+      "reading": "わたしはおしろをあるいて、きんいろのさかなをみます。ふゆのおしろはしずかです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading25_12": {
+      "src": "audio/reading/nagoya_12.mp3.b64",
+      "text": "夕方、お城を見て、ホテルへ帰ります。今日はとても楽しい一日でした。",
+      "reading": "ゆうがた、おしろをみて、ホテルへかえります。きょうはとてもたのしいいちにちでした。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
     }
   },
   "textToEntry": {
@@ -6410,7 +6506,7 @@
     "私は「抹茶を一つください。いくらですか」と言います。": "reading22_5",
     "店員さんは「一つ六百円です。抹茶のケーキも五百円です」と言います。": "reading22_6",
     "私は「ケーキもお願いします」と答えます。": "reading22_7",
-    "店員さんは「かしこまりました。全部で千百円です。どうぞ」と言います。": "reading22_8",
+    "店員さんは「かしこまりました。全部で千百円です。どうぞ」と言います。": "reading25_8",
     "抹茶は温かくて、とてもおいしいです。ケーキは甘くて柔らかいです。": "reading22_9",
     "店員さんは「清水寺は歩いて十分です。雨ですから、気をつけてどうぞ」と言います。": "reading22_10",
     "私は雨の道を歩いて、お寺へ行きます。お土産の店がたくさんあります。": "reading22_11",
@@ -6438,7 +6534,18 @@
     "ジュースは冷たくて、とてもおいしいです。プリンは甘くて柔らかいです。": "reading24_9",
     "店員さんは「船は三十分に一回です。海の風は気持ちがいいですよ」と言います。": "reading24_10",
     "私は港を歩いて、船を見ます。夏の海はとてもきれいです。": "reading24_11",
-    "夕方、船を見て、ホテルへ帰ります。今日はとても楽しい一日でした。": "reading24_12"
+    "夕方、船を見て、ホテルへ帰ります。今日はとても楽しい一日でした。": "reading24_12",
+    "冬の朝十時、名古屋城へ観光に行きます。今日は曇りです。": "reading25_1",
+    "駅から歩いて十分で、大きいお城が見えます。雲がたくさんあります。": "reading25_2",
+    "私はお城の前で写真を撮ります。冬の風は冷たいです。": "reading25_3",
+    "店で、店員さんは「いらっしゃいませ。温かいうどんはいかがですか」と聞きます。": "reading25_4",
+    "私は「味噌うどんを一つください。いくらですか」と言います。": "reading25_5",
+    "店員さんは「一つ九百円です。お茶も二百円です」と言います。": "reading25_6",
+    "私は「お茶もお願いします」と答えます。": "reading25_7",
+    "うどんは温かくて、とてもおいしいです。体が温かくなります。": "reading25_9",
+    "店員さんは「名古屋城は歩いて五分です。金色の魚が有名ですよ」と言います。": "reading25_10",
+    "私はお城を歩いて、金色の魚を見ます。冬のお城は静かです。": "reading25_11",
+    "夕方、お城を見て、ホテルへ帰ります。今日はとても楽しい一日でした。": "reading25_12"
   },
   "dictionaryToEntry": {
     "ある": "verb_v060",
