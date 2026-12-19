@@ -1,4 +1,4 @@
-import { initKotonohaV2 } from './kotonoha-v2-init.js?v=20261219-deeplink-1';
+import { initKotonohaV2 } from './kotonoha-v2-init.js?v=20261219-hero-osaka-1';
 import { annotateFurigana } from './kotonoha-v2-renderers.js?v=20261219-vocab-one-image-2';
 
 const waitFor = (test, timeout = 25000) => new Promise(resolve => {
