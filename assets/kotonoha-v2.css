@@ -2752,3 +2752,6 @@ body.koto-v2 #koto-course-detail-mount [data-course-panel="grammar"] .lesson b{d
 #dw-workbench .koto-dem-quiz-opts button.is-right small{color:rgba(255,249,240,.92)}
 #dw-workbench .koto-dem-quiz-opts button.is-wrong small{color:#7A3B1E}
 #dw-workbench .koto-dem-quiz-round{margin-left:8px;font-family:"PingFang SC","Hiragino Sans",sans-serif;font-size:11px;font-weight:700;color:#7A5C14;background:#F3E5B8;border-radius:999px;padding:2px 9px;vertical-align:2px;white-space:nowrap}
+
+/* dem-v2-fix5: 进阶轮注释双保险, 即使旧DOM残留small也不显示 */
+#dw-workbench .koto-dem-quiz[data-hide-notes="1"] .koto-dem-quiz-opts button small{display:none!important}
