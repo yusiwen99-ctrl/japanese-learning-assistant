@@ -1487,7 +1487,7 @@ async function boot() {
       continueBtn.disabled = true;
       foot.append(continueBtn);
     };
-    const optionBtn = (text, correct, onDone) => {
+    const optionBtn = (text, correct, onDone, stepName) => {
       const b = trioEl('button','koto-trio-option',text); b.type='button';
       b.addEventListener('click',()=>{
         if (trioState.answered) return;
@@ -1497,6 +1497,7 @@ async function boot() {
         if (!correct) b.classList.add('is-wrong');
         feedback.textContent = correct ? '答对了。' : '不对，正确答案已标出。';
         if (correct) window.KotonohaSfx?.playPraise?.(); else window.KotonohaSfx?.playAnswer?.(false);
+        if (stepName) recordTrioResult(item, stepName, correct);
         onDone();
       });
       b.dataset.correct = correct ? '1' : '0';
@@ -1512,7 +1513,7 @@ async function boot() {
       const list = trioEl('div','koto-trio-options');
       opts.forEach(cn=>list.append(optionBtn(cn, cn===item.cn, ()=>{
         armContinue('继续 · 跟读',()=>{ trioState.step=2; trioState.answered=false; trioRender(); }, 1100);
-      })));
+      }, 'listen')));
       body.append(list);
     } else if (step === 2) {
       body.append(trioEl('p','koto-trio-ask','看着原文，跟读一遍。'));
@@ -1536,6 +1537,7 @@ async function boot() {
           heard.textContent = (alts[0]?`听到：${alts[0]}　`:'') + (ok?'读对了，自动下一步。':'再对照原文读一次，也可以点下面继续。');
           // 读对了给兴奋夸奖（提示音+日语女生夸奖，Quinn 2026-12-18）；
           // 自动下一步延到 2.3s，等夸奖播完再切，免得 stopAllAudio 掐掉。
+          recordTrioResult(item, 'shadow', ok);
           if (ok && !trioState.praised) { trioState.praised = true; window.KotonohaSfx?.playPraise?.(); }
           if (ok) toQuiz(true);
         };
@@ -1561,7 +1563,7 @@ async function boot() {
       opts.forEach(t=>list.append(optionBtn(t, t===blank.text, ()=>{
         sentence.textContent = item.jp;
         armContinue('继续 · 下一句',()=>{ trioState.index=(trioState.index+1)%data.length; trioState.step=1; trioState.answered=false; trioRender(); }, 1300);
-      })));
+      }, 'quiz')));
       body.append(list);
     }
 
@@ -1897,10 +1899,271 @@ async function boot() {
   };
   try { if (window.__KOTONOHA_TEST__) window.__KOTONOHA_TEST__.openLesson = window.openLesson; } catch (_) {}
 
+
+  // ---- 统一复习队列 + 三练落盘 (2026-12-19) ----
+  // 数据都在 jpStudyApp_v1 里 (跟备份走): trioResults 记三练每步对错,
+  // reviewSchedule 记间隔重复排期。写入必须走 app.js 的 commitState
+  // (window.KotonohaCommitState), 直接写 localStorage 会被下一次 save 覆盖。
+  const REVIEW_DAY = 86400000;
+  const REVIEW_CAP = 20;      // 每日队列上限, 不一次堆几百条吓人
+  const REVIEW_WORD_FILL = 10; // 未掌握词汇每日最多补进队列的条数
+  let reviewSession = null;    // {items, index, revealed, done}
+  let reviewSignature = '';
+
+  function readStudyState() {
+    try { return JSON.parse(localStorage.getItem('jpStudyApp_v1') || '{}') || {}; } catch (_) { return {}; }
+  }
+  function commitStudy(mutator) {
+    if (typeof window.KotonohaCommitState === 'function') return window.KotonohaCommitState(mutator);
+    return false;
+  }
+  // 三练落盘: 每步 attempts/correct/lastCorrect, 答错的句子进复习队列,
+  // 三步最近一次都对了就自动出队 (排期保留, 以后再错再回来)。
+  function recordTrioResult(item, stepName, correct) {
+    if (!item?.jp || !['listen','shadow','quiz'].includes(stepName)) return;
+    const key = (item.lesson || '') + '|' + item.jp;
+    commitStudy(state => {
+      if (!state.trioResults || typeof state.trioResults !== 'object' || Array.isArray(state.trioResults)) state.trioResults = {};
+      const rec = state.trioResults[key] || { jp: item.jp, cn: item.cn || '', lesson: item.lesson || '' };
+      const step = rec[stepName] || { attempts: 0, correct: 0 };
+      step.attempts += 1;
+      if (correct) step.correct += 1;
+      step.lastCorrect = !!correct;
+      step.lastAt = new Date().toISOString();
+      rec[stepName] = step;
+      rec.updatedAt = step.lastAt;
+      state.trioResults[key] = rec;
+    });
+    reviewSignature = '';
+  }
+  function reviewScheduleOf(state, id) {
+    const sch = state.reviewSchedule?.[id];
+    return sch && typeof sch === 'object' ? sch : null;
+  }
+  function reviewIsDue(state, id, now) {
+    const sch = reviewScheduleOf(state, id);
+    if (!sch || !sch.dueAt) return true; // 没排过期的错题/三练: 立即到期
+    return Date.parse(sch.dueAt) <= now;
+  }
+  // 汇总四路: 课程错题 / 食品错题 / 三练答错句 / 词汇 (到期已掌握 + 未掌握补位)
+  function buildReviewQueue() {
+    const state = readStudyState();
+    const now = Date.now();
+    const items = [];
+    Object.entries(state.courseWrong || {}).forEach(([key, x]) => {
+      const id = 'course:' + key;
+      if (reviewIsDue(state, id, now)) items.push({ id, kind: 'course', tag: '课程错题', title: x.question || '未命名题目', sub: x.selected ? '你的答案：' + x.selected : '', answer: x.answer || '', why: x.why || '' });
+    });
+    (state.industryWrong || []).filter(x => !x.reviewed).forEach(x => {
+      const id = 'industry:' + x.id;
+      if (reviewIsDue(state, id, now)) items.push({ id, kind: 'industry', tag: '食品错题', title: x.question || '未命名题目', sub: x.selected ? '你的答案：' + x.selected : '', answer: x.answer || '', why: x.why || '' });
+    });
+    (state.industryKnowledgeWrong || []).filter(x => !x.reviewed).forEach((x, i) => {
+      const id = 'knowledge:' + (x.id || (x.session + ':' + x.q + ':' + i));
+      if (reviewIsDue(state, id, now)) items.push({ id, kind: 'knowledge', tag: '食品知识', title: x.q || '未命名题目', sub: x.selected ? '你的答案：' + x.selected : '', answer: x.answer || '', why: x.why || '' });
+    });
+    const stepLabel = { listen: '听', shadow: '跟读', quiz: '小测' };
+    Object.entries(state.trioResults || {}).forEach(([key, rec]) => {
+      const failed = ['listen','shadow','quiz'].filter(k => rec?.[k] && rec[k].lastCorrect === false);
+      if (!failed.length) return;
+      const id = 'trio:' + key;
+      if (reviewIsDue(state, id, now)) items.push({ id, kind: 'trio', tag: '听力三练', title: rec.jp || '', sub: '上次没过：' + failed.map(k => stepLabel[k]).join('、'), answer: rec.cn || '', why: '', jp: rec.jp || '', hideTitle: failed.includes('listen') });
+    });
+    const known = new Set(Array.isArray(state.known) ? state.known : []);
+    const words = Array.isArray(window.KOTONOHA_WORDS) ? window.KOTONOHA_WORDS : [];
+    // 已掌握但排期到期的词回来抽查
+    words.forEach(w => {
+      const id = 'word:' + w.id;
+      const sch = reviewScheduleOf(state, id);
+      if (known.has(w.id) && sch?.dueAt && Date.parse(sch.dueAt) <= now) {
+        items.push({ id, kind: 'word', tag: '词汇抽查', title: w.jp, sub: w.kana || '', answer: w.zh || '', why: '', jp: w.ttsText || w.kana || w.jp, wordId: w.id });
+      }
+    });
+    // 未掌握词补位: 按日期轮换起点, 每天换一批, 不永远是前十个
+    const unknown = words.filter(w => !known.has(w.id) && reviewIsDue(state, 'word:' + w.id, now));
+    const room = Math.max(0, Math.min(REVIEW_WORD_FILL, REVIEW_CAP - items.length));
+    if (unknown.length && room > 0) {
+      const daySeed = Math.floor(now / REVIEW_DAY);
+      const start = unknown.length ? (daySeed * REVIEW_WORD_FILL) % unknown.length : 0;
+      for (let i = 0; i < Math.min(room, unknown.length); i++) {
+        const w = unknown[(start + i) % unknown.length];
+        items.push({ id: 'word:' + w.id, kind: 'word', tag: '未掌握词汇', title: w.jp, sub: w.kana || '', answer: w.zh || '', why: '', jp: w.ttsText || w.kana || w.jp, wordId: w.id });
+      }
+    }
+    return items.slice(0, REVIEW_CAP);
+  }
+  function reviewDueCount() {
+    try { return buildReviewQueue().length; } catch (_) { return 0; }
+  }
+  function reviewNextDueText(state) {
+    const future = Object.values(state.reviewSchedule || {}).map(s => Date.parse(s?.dueAt || '')).filter(t => t > Date.now()).sort((a, b) => a - b)[0];
+    if (!future) return '';
+    const d = new Date(future);
+    return '下一次复习：' + (d.getMonth() + 1) + '月' + d.getDate() + '日。';
+  }
+  // 复习判定落盘: 记住了间隔翻倍 (1→3→7→14→30天), 还不熟明天再来。
+  // 错题记住了同时清掉原错题记录 (同「标记已复习」), 词汇记住了进已掌握。
+  function gradeReviewItem(item, remembered) {
+    commitStudy(state => {
+      if (!state.reviewSchedule || typeof state.reviewSchedule !== 'object' || Array.isArray(state.reviewSchedule)) state.reviewSchedule = {};
+      const prev = state.reviewSchedule[item.id] || { intervalDays: 0, reps: 0, lapses: 0 };
+      const interval = remembered ? Math.min(30, prev.intervalDays ? prev.intervalDays * 2 + 1 : 1) : 1;
+      state.reviewSchedule[item.id] = {
+        intervalDays: interval,
+        reps: (prev.reps || 0) + (remembered ? 1 : 0),
+        lapses: (prev.lapses || 0) + (remembered ? 0 : 1),
+        lastResult: remembered ? 'remembered' : 'forgot',
+        lastAt: new Date().toISOString(),
+        dueAt: new Date(Date.now() + interval * REVIEW_DAY).toISOString()
+      };
+      if (!remembered) return;
+      if (item.kind === 'course') {
+        const key = item.id.slice('course:'.length);
+        if (state.courseWrong) delete state.courseWrong[key];
+        if (!state.courseWrongTombstones || typeof state.courseWrongTombstones !== 'object') state.courseWrongTombstones = {};
+        state.courseWrongTombstones[key] = new Date().toISOString();
+      } else if (item.kind === 'industry') {
+        const rec = (state.industryWrong || []).find(x => 'industry:' + x.id === item.id);
+        if (rec) rec.reviewed = true;
+      } else if (item.kind === 'knowledge') {
+        const rec = (state.industryKnowledgeWrong || []).find((x, i) => 'knowledge:' + (x.id || (x.session + ':' + x.q + ':' + i)) === item.id);
+        if (rec) rec.reviewed = true;
+      } else if (item.kind === 'word' && item.wordId) {
+        if (!Array.isArray(state.known)) state.known = [];
+        if (!state.known.includes(item.wordId)) state.known.push(item.wordId);
+      }
+    });
+    reviewSignature = '';
+  }
+  function renderReviewQueue() {
+    const mount = document.getElementById('koto-review-queue-mount');
+    if (!mount || reviewSession) return;
+    const items = buildReviewQueue();
+    const signature = items.map(i => i.id).join(',') + '|' + reviewNextDueText(readStudyState());
+    if (signature === reviewSignature && mount.dataset.rendered) return;
+    reviewSignature = signature;
+    mount.dataset.rendered = '1';
+    mount.replaceChildren();
+    if (!items.length) {
+      const p = document.createElement('p');
+      p.className = 'koto-review-empty';
+      p.textContent = '今日の復習は完了です。' + reviewNextDueText(readStudyState());
+      mount.append(p);
+      return;
+    }
+    const counts = {};
+    items.forEach(i => { counts[i.tag] = (counts[i.tag] || 0) + 1; });
+    const summary = document.createElement('p');
+    summary.className = 'koto-review-summary';
+    summary.textContent = '今日到期 ' + items.length + ' 条：' + Object.entries(counts).map(([k, v]) => k + ' ' + v).join(' · ');
+    const start = document.createElement('button');
+    start.type = 'button';
+    start.className = 'koto-review-start';
+    start.textContent = '復習を始める';
+    start.addEventListener('click', () => {
+      reviewSession = { items: buildReviewQueue(), index: 0, revealed: false, remembered: 0 };
+      renderReviewCard();
+    });
+    mount.append(summary, start);
+  }
+  function renderReviewCard() {
+    const mount = document.getElementById('koto-review-queue-mount');
+    if (!mount || !reviewSession) return;
+    const { items, index } = reviewSession;
+    mount.replaceChildren();
+    if (index >= items.length) {
+      const p = document.createElement('p');
+      p.className = 'koto-review-empty';
+      p.textContent = '復習完了：' + items.length + ' 条，记住 ' + reviewSession.remembered + ' 条。' + reviewNextDueText(readStudyState());
+      const back = document.createElement('button');
+      back.type = 'button';
+      back.className = 'koto-review-start is-ghost';
+      back.textContent = '閉じる';
+      back.addEventListener('click', () => { reviewSession = null; reviewSignature = ''; renderReviewQueue(); });
+      mount.append(p, back);
+      return;
+    }
+    const item = items[index];
+    const card = document.createElement('div');
+    card.className = 'koto-review-card';
+    const head = document.createElement('div');
+    head.className = 'koto-review-head';
+    const tag = document.createElement('span');
+    tag.className = 'koto-review-tag';
+    tag.textContent = item.tag;
+    const pos = document.createElement('span');
+    pos.className = 'koto-review-pos';
+    pos.textContent = (index + 1) + ' / ' + items.length;
+    head.append(tag, pos);
+    card.append(head);
+    const title = document.createElement('p');
+    title.className = 'koto-review-title';
+    title.textContent = (item.hideTitle && !reviewSession.revealed) ? '先听一遍，这句话是什么意思？' : item.title;
+    card.append(title);
+    if (item.sub) {
+      const sub = document.createElement('p');
+      sub.className = 'koto-review-sub';
+      sub.textContent = item.sub;
+      card.append(sub);
+    }
+    if (item.jp) {
+      const play = document.createElement('button');
+      play.type = 'button';
+      play.className = 'koto-review-play';
+      play.textContent = '▶ 播放原声';
+      play.dataset.trioLabel = '▶ 播放原声';
+      play.addEventListener('click', () => {
+        loadTrioManifest().then(() => playTrioDirect(item.jp, play, () => { play.textContent = '音频没播出来，再点一次。'; }));
+      });
+      card.append(play);
+    }
+    if (!reviewSession.revealed) {
+      const reveal = document.createElement('button');
+      reveal.type = 'button';
+      reveal.className = 'koto-review-start';
+      reveal.textContent = '答えを見る';
+      reveal.addEventListener('click', () => { reviewSession.revealed = true; renderReviewCard(); });
+      card.append(reveal);
+    } else {
+      const answer = document.createElement('p');
+      answer.className = 'koto-review-answer';
+      answer.textContent = item.answer || '（无答案记录）';
+      card.append(answer);
+      if (item.why) {
+        const why = document.createElement('p');
+        why.className = 'koto-review-why';
+        why.textContent = item.why;
+        card.append(why);
+      }
+      const row = document.createElement('div');
+      row.className = 'koto-review-grade';
+      const forgot = document.createElement('button');
+      forgot.type = 'button';
+      forgot.className = 'koto-review-forgot';
+      forgot.textContent = 'まだ · 明天再来';
+      forgot.addEventListener('click', () => { gradeReviewItem(item, false); reviewSession.index += 1; reviewSession.revealed = false; renderReviewCard(); });
+      const remembered = document.createElement('button');
+      remembered.type = 'button';
+      remembered.className = 'koto-review-remembered';
+      remembered.textContent = '覚えた';
+      remembered.addEventListener('click', () => { gradeReviewItem(item, true); reviewSession.remembered += 1; reviewSession.index += 1; reviewSession.revealed = false; renderReviewCard(); });
+      row.append(forgot, remembered);
+      card.append(row);
+    }
+    const quit = document.createElement('button');
+    quit.type = 'button';
+    quit.className = 'koto-review-quit';
+    quit.textContent = '先停一下';
+    quit.addEventListener('click', () => { stopTrioDirectAudio(); reviewSession = null; reviewSignature = ''; renderReviewQueue(); });
+    card.append(quit);
+    mount.append(card);
+  }
+
   const syncShellSummary = () => {
     const timer = document.getElementById('timer')?.textContent?.trim();
     const mastered = document.getElementById('myKnown')?.textContent?.trim();
-    const due = document.getElementById('myWrong')?.textContent?.trim();
+    const due = String(reviewDueCount());
+    renderReviewQueue();
     const resume = document.getElementById('homeResumeTitle')?.textContent?.trim();
     // 只在文本真变时写 DOM: 每秒无条件 textContent 会让计时胶囊逐秒重绘
     const setText = (id, value) => { const el = document.getElementById(id); if (el && value && el.textContent !== value) el.textContent = value; };
