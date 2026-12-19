@@ -5387,6 +5387,102 @@
       "lesson": "短文読解",
       "category": "読解文",
       "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading22_1": {
+      "src": "audio/reading/kyoto_01.mp3.b64",
+      "text": "朝九時、京都の祇園へ観光に行きます。今日は雨です。",
+      "reading": "あさくじ、きょうとのぎおんへかんこうにいきます。きょうはあめです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading22_2": {
+      "src": "audio/reading/kyoto_02.mp3.b64",
+      "text": "駅からバスで十五分で、古い町が見えます。道は雨で光っています。",
+      "reading": "えきからバスでじゅうごふんで、ふるいまちがみえます。みちはあめでひかっています。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading22_3": {
+      "src": "audio/reading/kyoto_03.mp3.b64",
+      "text": "私は傘を持って、写真を撮ります。五重塔は雨の中でとてもきれいです。",
+      "reading": "わたしはかさをもって、しゃしんをとります。ごじゅうのとうはあめのなかでとてもきれいです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading22_4": {
+      "src": "audio/reading/kyoto_04.mp3.b64",
+      "text": "祇園の店で、店員さんは「いらっしゃいませ。温かい抹茶はいかがですか」と聞きます。",
+      "reading": "ぎおんのみせで、てんいんさんは「いらっしゃいませ。あたたかいまっちゃはいかがですか」とききます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading22_5": {
+      "src": "audio/reading/kyoto_05.mp3.b64",
+      "text": "私は「抹茶を一つください。いくらですか」と言います。",
+      "reading": "わたしは「まっちゃをひとつください。いくらですか」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading22_6": {
+      "src": "audio/reading/kyoto_06.mp3.b64",
+      "text": "店員さんは「一つ六百円です。抹茶のケーキも五百円です」と言います。",
+      "reading": "てんいんさんは「ひとつろっぴゃくえんです。まっちゃのケーキもごひゃくえんです」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading22_7": {
+      "src": "audio/reading/kyoto_07.mp3.b64",
+      "text": "私は「ケーキもお願いします」と答えます。",
+      "reading": "わたしは「ケーキもおねがいします」とこたえます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading22_8": {
+      "src": "audio/reading/kyoto_08.mp3.b64",
+      "text": "店員さんは「かしこまりました。全部で千百円です。どうぞ」と言います。",
+      "reading": "てんいんさんは「かしこまりました。ぜんぶでせんひゃくえんです。どうぞ」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading22_9": {
+      "src": "audio/reading/kyoto_09.mp3.b64",
+      "text": "抹茶は温かくて、とてもおいしいです。ケーキは甘くて柔らかいです。",
+      "reading": "まっちゃはあたたかくて、とてもおいしいです。ケーキはあまくてやわらかいです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading22_10": {
+      "src": "audio/reading/kyoto_10.mp3.b64",
+      "text": "店員さんは「清水寺は歩いて十分です。雨ですから、気をつけてどうぞ」と言います。",
+      "reading": "てんいんさんは「きよみずでらはあるいてじゅっぷんです。あめですから、きをつけてどうぞ」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading22_11": {
+      "src": "audio/reading/kyoto_11.mp3.b64",
+      "text": "私は雨の道を歩いて、お寺へ行きます。お土産の店がたくさんあります。",
+      "reading": "わたしはあめのみちをあるいて、おてらへいきます。おみやげのみせがたくさんあります。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading22_12": {
+      "src": "audio/reading/kyoto_12.mp3.b64",
+      "text": "夕方、雨は止みました。ホテルへ帰ります。今日はとても楽しい一日でした。",
+      "reading": "ゆうがた、あめはやみました。ホテルへかえります。きょうはとてもたのしいいちにちでした。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
     }
   },
   "textToEntry": {
@@ -6114,7 +6210,19 @@
     "たこ焼きは熱くて柔らかいです。お好み焼きは大きくて、とてもおいしいです。": "reading21_9",
     "店員さんは「大阪城は電車で十五分です。気をつけてどうぞ」と言います。": "reading21_10",
     "私は商店街を歩いて、駅へ行きます。お土産の店がたくさんあります。": "reading21_11",
-    "夕方、大阪城を見て、ホテルへ帰ります。今日はとても楽しい一日でした。": "reading21_12"
+    "夕方、大阪城を見て、ホテルへ帰ります。今日はとても楽しい一日でした。": "reading21_12",
+    "朝九時、京都の祇園へ観光に行きます。今日は雨です。": "reading22_1",
+    "駅からバスで十五分で、古い町が見えます。道は雨で光っています。": "reading22_2",
+    "私は傘を持って、写真を撮ります。五重塔は雨の中でとてもきれいです。": "reading22_3",
+    "祇園の店で、店員さんは「いらっしゃいませ。温かい抹茶はいかがですか」と聞きます。": "reading22_4",
+    "私は「抹茶を一つください。いくらですか」と言います。": "reading22_5",
+    "店員さんは「一つ六百円です。抹茶のケーキも五百円です」と言います。": "reading22_6",
+    "私は「ケーキもお願いします」と答えます。": "reading22_7",
+    "店員さんは「かしこまりました。全部で千百円です。どうぞ」と言います。": "reading22_8",
+    "抹茶は温かくて、とてもおいしいです。ケーキは甘くて柔らかいです。": "reading22_9",
+    "店員さんは「清水寺は歩いて十分です。雨ですから、気をつけてどうぞ」と言います。": "reading22_10",
+    "私は雨の道を歩いて、お寺へ行きます。お土産の店がたくさんあります。": "reading22_11",
+    "夕方、雨は止みました。ホテルへ帰ります。今日はとても楽しい一日でした。": "reading22_12"
   },
   "dictionaryToEntry": {
     "ある": "verb_v060",

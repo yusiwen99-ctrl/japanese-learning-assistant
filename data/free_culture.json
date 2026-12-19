@@ -1223,8 +1223,103 @@
       ]
     },
     {
-      "id": "free-conbini-03",
+      "id": "free-kyoto-15",
       "number": "15",
+      "pinned": true,
+      "pinnedOrder": 15,
+      "title": "京都・雨の祇園と抹茶",
+      "subtitle": "雨の祇園・観光",
+      "scene": "雨の朝、京都の祇園へ観光に行きます。傘を持って古い町を歩き、温かい抹茶を飲みます。",
+      "sentences": [
+        {
+          "jp": "朝九時、京都の祇園へ観光に行きます。今日は雨です。",
+          "kana": "あさくじ、きょうとのぎおんへかんこうにいきます。きょうはあめです。",
+          "romaji": "Asa ku-ji, Kyōto no Gion e kankō ni ikimasu. Kyō wa ame desu.",
+          "zh": "早上九点，我去京都祇园观光。今天下雨。",
+          "audioId": "reading22_1"
+        },
+        {
+          "jp": "駅からバスで十五分で、古い町が見えます。道は雨で光っています。",
+          "kana": "えきからバスでじゅうごふんで、ふるいまちがみえます。みちはあめでひかっています。",
+          "romaji": "Eki kara basu de jūgo-fun de, furui machi ga miemasu. Michi wa ame de hikatte imasu.",
+          "zh": "从车站坐巴士十五分钟，就能看到古老的街道。道路被雨水映得发亮。",
+          "audioId": "reading22_2"
+        },
+        {
+          "jp": "私は傘を持って、写真を撮ります。五重塔は雨の中でとてもきれいです。",
+          "kana": "わたしはかさをもって、しゃしんをとります。ごじゅうのとうはあめのなかでとてもきれいです。",
+          "romaji": "Watashi wa kasa o motte, shashin o torimasu. Gojū-no-tō wa ame no naka de totemo kirei desu.",
+          "zh": "我撑着伞拍照。五重塔在雨中非常漂亮。",
+          "audioId": "reading22_3"
+        },
+        {
+          "jp": "祇園の店で、店員さんは「いらっしゃいませ。温かい抹茶はいかがですか」と聞きます。",
+          "kana": "ぎおんのみせで、てんいんさんは「いらっしゃいませ。あたたかいまっちゃはいかがですか」とききます。",
+          "romaji": "Gion no mise de, ten'in-san wa “Irasshaimase. Atatakai matcha wa ikaga desu ka” to kikimasu.",
+          "zh": "在祇园的店里，店员问：“欢迎光临。要来一杯热抹茶吗？”",
+          "audioId": "reading22_4"
+        },
+        {
+          "jp": "私は「抹茶を一つください。いくらですか」と言います。",
+          "kana": "わたしは「まっちゃをひとつください。いくらですか」といいます。",
+          "romaji": "Watashi wa “Matcha o hitotsu kudasai. Ikura desu ka” to iimasu.",
+          "zh": "我说：“请给我一杯抹茶。多少钱？”",
+          "audioId": "reading22_5"
+        },
+        {
+          "jp": "店員さんは「一つ六百円です。抹茶のケーキも五百円です」と言います。",
+          "kana": "てんいんさんは「ひとつろっぴゃくえんです。まっちゃのケーキもごひゃくえんです」といいます。",
+          "romaji": "Ten'in-san wa “Hitotsu roppyaku-en desu. Matcha no kēki mo gohyaku-en desu” to iimasu.",
+          "zh": "店员说：“一杯六百日元。抹茶蛋糕是五百日元。”",
+          "audioId": "reading22_6"
+        },
+        {
+          "jp": "私は「ケーキもお願いします」と答えます。",
+          "kana": "わたしは「ケーキもおねがいします」とこたえます。",
+          "romaji": "Watashi wa “Kēki mo onegaishimasu” to kotaemasu.",
+          "zh": "我回答：“蛋糕也请给我。”",
+          "audioId": "reading22_7"
+        },
+        {
+          "jp": "店員さんは「かしこまりました。全部で千百円です。どうぞ」と言います。",
+          "kana": "てんいんさんは「かしこまりました。ぜんぶでせんひゃくえんです。どうぞ」といいます。",
+          "romaji": "Ten'in-san wa “Kashikomarimashita. Zenbu de sen-hyaku-en desu. Dōzo” to iimasu.",
+          "zh": "店员说：“好的。一共一千一百日元。请慢用。”",
+          "audioId": "reading22_8"
+        },
+        {
+          "jp": "抹茶は温かくて、とてもおいしいです。ケーキは甘くて柔らかいです。",
+          "kana": "まっちゃはあたたかくて、とてもおいしいです。ケーキはあまくてやわらかいです。",
+          "romaji": "Matcha wa atatakakute, totemo oishii desu. Kēki wa amakute yawarakai desu.",
+          "zh": "抹茶暖暖的，非常好喝。蛋糕又甜又软。",
+          "audioId": "reading22_9"
+        },
+        {
+          "jp": "店員さんは「清水寺は歩いて十分です。雨ですから、気をつけてどうぞ」と言います。",
+          "kana": "てんいんさんは「きよみずでらはあるいてじゅっぷんです。あめですから、きをつけてどうぞ」といいます。",
+          "romaji": "Ten'in-san wa “Kiyomizu-dera wa aruite juppun desu. Ame desu kara, ki o tsukete dōzo” to iimasu.",
+          "zh": "店员说：“清水寺走路十分钟。因为下雨，路上小心。”",
+          "audioId": "reading22_10"
+        },
+        {
+          "jp": "私は雨の道を歩いて、お寺へ行きます。お土産の店がたくさんあります。",
+          "kana": "わたしはあめのみちをあるいて、おてらへいきます。おみやげのみせがたくさんあります。",
+          "romaji": "Watashi wa ame no michi o aruite, otera e ikimasu. Omiyage no mise ga takusan arimasu.",
+          "zh": "我走在雨中的路上，去寺庙。那里有很多卖纪念品的店。",
+          "audioId": "reading22_11"
+        },
+        {
+          "jp": "夕方、雨は止みました。ホテルへ帰ります。今日はとても楽しい一日でした。",
+          "kana": "ゆうがた、あめはやみました。ホテルへかえります。きょうはとてもたのしいいちにちでした。",
+          "romaji": "Yūgata, ame wa yamimashita. Hoteru e kaerimasu. Kyō wa totemo tanoshii ichinichi deshita.",
+          "zh": "傍晚，雨停了。我回到酒店。今天是非常开心的一天。",
+          "audioId": "reading22_12"
+        }
+      ]
+    },
+    {
+      "id": "free-conbini-03",
+      "number": "16",
       "title": "コンビニのレジ・温めと袋の確認",
       "subtitle": "日常の買い物・日本のコンビニ文化",
       "scene": "在日本便利店买便当和咖啡时，店员必定会询问的微波炉加热、购物袋及积分卡经典对话。",
@@ -1267,11 +1362,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 15
+      "pinnedOrder": 16
     },
     {
       "id": "free-asakusa-04",
-      "number": "16",
+      "number": "17",
       "title": "浅草の商店街・食べ歩きマナー",
       "subtitle": "街歩き・浅草仲見世通りの楽しみ方",
       "scene": "游览东京浅草寺仲见世商业街时，购买人形烧与抹茶冰淇淋，体验日本独特的定点品尝礼仪。",
@@ -1314,11 +1409,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 16
+      "pinnedOrder": 17
     },
     {
       "id": "free-ramen-05",
-      "number": "17",
+      "number": "18",
       "title": "ラーメン屋の食券機と好みを伝える",
       "subtitle": "食べ物・食券機と麺の硬さの注文",
       "scene": "走进日本街头拉面店，在食券机购买餐券，并向店员准确传达面条硬度与汤底浓淡的偏好。",
@@ -1361,11 +1456,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 17
+      "pinnedOrder": 18
     },
     {
       "id": "free-onsen-06",
-      "number": "18",
+      "number": "19",
       "title": "銭湯と温泉の基本ルール",
       "subtitle": "日本の文化・お風呂の正しい入り方",
       "scene": "体验日本传统钱汤与温泉文化，了解进浴池前先冲洗身体、毛巾不入水等核心泡汤礼仪。",
@@ -1408,11 +1503,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 18
+      "pinnedOrder": 19
     },
     {
       "id": "free-izakaya-07",
-      "number": "19",
+      "number": "20",
       "title": "金曜夜の居酒屋・焼き鳥と生ビール",
       "subtitle": "食べ物・日本の居酒屋文化",
       "scene": "周五下班推开居酒屋暖帘，点一杯冰镇生啤配盐烤与酱烤鸡肉串，感受地道日式夜生活。",
@@ -1455,11 +1550,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 19
+      "pinnedOrder": 20
     },
     {
       "id": "free-katsu-08",
-      "number": "20",
+      "number": "21",
       "title": "街の洋食屋・ひとりで食べるカツカレー",
       "subtitle": "食べ物・街歩きとひとりご飯",
       "scene": "走进昭和风街头洋食店，一个人坐在吧台前点一份外酥里嫩的刚炸猪排咖喱饭，体验日本一人食日常。",
@@ -1502,7 +1597,7 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 20
+      "pinnedOrder": 21
     }
   ]
 }
