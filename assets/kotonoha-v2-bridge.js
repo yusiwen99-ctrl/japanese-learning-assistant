@@ -884,11 +884,11 @@ const enhanceDemonstrative = () => {
   build.after(quiz);
   // こ(我这里)・そ(你那里)・あ(远处)・ど(问哪个/哪里) 四兄弟齐全
   const MODES={
-    obj:{legacy:0,note:'大白话：これ／それ／あれ自己就能代表东西，能单独站；どれ是提问的那个——「哪一个？」',
+    obj:{legacy:0,note:'大白话こそあど：こ＝我这边（これ这个）、そ＝你那边（それ那个）、あ＝离咱俩都远（あれ那个）、ど＝提问（どれ哪一个？）。これ／それ／あれ自己就能代表东西，能单独站。',
       words:[['これ','我这里','near','これ・近く（話し手）','这个（我这里）'],['それ','你那里','mid','それ・相手の近く','那个（你那里）'],['あれ','远处','far','あれ・遠く','那个（远处）'],['どれ','哪一个','ask','どれ・どれですか','哪一个？（提问）']]},
-    kono:{legacy:0,note:'大白话：この／その／あの／どの后面必须牵着名词（この＋りんご），不能单独站，也不能说「このは…」。どの是问「哪个～？」',
+    kono:{legacy:0,note:'大白话こそあど：こ＝我这边（この这个～）、そ＝你那边（その那个～）、あ＝远处（あの那个～）、ど＝提问（どの哪个～？）。这一组后面必须牵着名词（この＋りんご），不能单独站，也不能说「このは…」。',
       words:[['この','这个＋名词','near','この・近く（話し手）','这个～（我这里）'],['その','那个＋名词','mid','その・相手の近く','那个～（你那里）'],['あの','远处＋名词','far','あの・遠く','那个～（远处）'],['どの','哪个＋名词','ask','どの＋名詞','哪个～？后面牵名词']]},
-    place:{legacy:1,note:'大白话：ここ／そこ／あそこ说的是地点；どこ是提问的那个——「哪里？」。礼貌说法：こちら／そちら／あちら／どちら。',
+    place:{legacy:1,note:'大白话こそあど：こ＝我这边（ここ这里）、そ＝你那边（そこ那里）、あ＝远处（あそこ那里）、ど＝提问（どこ哪里？）。礼貌说法：こちら／そちら／あちら／どちら。',
       words:[['ここ','我这里','near','ここ・近く（話し手）','这里（我这里）'],['そこ','你那里','mid','そこ・相手の近く','那里（你那里）'],['あそこ','远处','far','あそこ・遠く','那里（远处）'],['どこ','哪里','ask','どこ・どこですか','哪里？（提问）']]}
   };
   const QUIZZES={
@@ -915,7 +915,7 @@ const enhanceDemonstrative = () => {
     const [jp,cn,blocks]=SENTENCES[word]||SENTENCES['これ'];
     build.innerHTML='<div class="koto-dem-build-head"><p class="koto-dem-build-label">句子拼装</p><button type="button" class="koto-dem-play" aria-label="播放例句">▶ 播放</button></div><div class="koto-dem-blocks">'
       +blocks.map(([t,label,cls])=>'<span class="koto-dem-block '+cls+'"><i></i><b>'+t+'</b><small>'+label+'</small></span>').join('<em>→</em>')
-      +'</div><p class="koto-dem-build-cn">'+cn+'</p>';
+      +'</div><p class="koto-dem-build-jp">'+jp+'</p><p class="koto-dem-build-cn">'+cn+'</p>';
     build.querySelector('.koto-dem-play')?.addEventListener('click',()=>{try{window.KotonohaAudio?.playText(jp);}catch(_){}});
   };
   const pick=word=>{
@@ -953,7 +953,7 @@ const enhanceDemonstrative = () => {
     tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('is-active',x===t));
     const mode=t.dataset.demTab;
     const isBuild=mode==='build';
-    scene.hidden=isBuild; bar.hidden=isBuild; note.hidden=isBuild;
+    scene.hidden=isBuild; bar.hidden=isBuild; note.hidden=false; if(isBuild)note.textContent='大白话こそあど：こ＝我这边、そ＝你那边、あ＝远处、ど＝提问。拼句子先选对距离，再接は＋名词＋です；提问时把ど系列放进去，句尾用ですか。';
     if(isBuild){renderBuild('これ');build.scrollIntoView({behavior:'smooth',block:'center'});}
     else renderMode(mode);
     renderQuiz(mode);
