@@ -934,10 +934,13 @@ const enhanceDemonstrative = () => {
   };
   const renderQuiz=mode=>{
     const sc=QUIZ_SCENES[mode]||QUIZ_SCENES.obj;
-    const idx=((quizIndex[mode]||0)%sc.qs.length+sc.qs.length)%sc.qs.length;
+    const raw=quizIndex[mode]||0;
+    const idx=((raw%sc.qs.length)+sc.qs.length)%sc.qs.length;
+    // 第一轮4题带注释, 做完自动进阶轮藏注释只剩词本身(起始raw=1, raw>=5即第二轮起)
+    const hideNotes=raw>=5;
     const [q,answer,why]=sc.qs[idx];
     const targetCls=['target-near','target-mid','target-far','target-ask'][idx];
-    quiz.innerHTML='<p class="koto-dem-quiz-head">小测验・看图选位置</p><p class="koto-dem-quiz-q">'+q+'</p>'
+    quiz.innerHTML='<p class="koto-dem-quiz-head">小测验・看图选位置<span class="koto-dem-quiz-round">'+(hideNotes?'进阶轮・注释已藏':'第一轮・带注释')+'</span></p><p class="koto-dem-quiz-q">'+q+'</p>'
       +'<div class="koto-dem-quiz-scene '+targetCls+'"><img src="'+sc.img+'" alt="位置场景" loading="lazy" decoding="async">'
       +'<span class="koto-dem-quiz-ring" aria-hidden="true"><i>?</i></span>'
       +sc.zones.map((z,i)=>'<span class="koto-dem-quiz-zone zone-'+i+'">'+z+'</span>').join('')+'</div>'
@@ -950,11 +953,12 @@ const enhanceDemonstrative = () => {
       if(answered)return; answered=true;
       const ok=b.dataset.quiz===answer;
       quiz.querySelectorAll('[data-quiz]').forEach(x=>{x.classList.toggle('is-right',x.dataset.quiz===answer);x.classList.toggle('is-wrong',x===b&&!ok);});
-      quiz.querySelector('.koto-dem-quiz-fb').textContent=(ok?'对了！':'不对，答案是「'+answer+'」。')+why;
+      const ansNote=(sc.opts.find(([w])=>w===answer)||[])[1]||'';
+      quiz.querySelector('.koto-dem-quiz-fb').textContent=(ok?'对了！':'不对，答案是「'+answer+'」。')+why+(hideNotes&&ansNote?'「'+answer+'」是'+ansNote+'。':'');
       quiz.querySelector('.koto-dem-quiz-next').hidden=false;
       if(ok)window.KotonohaSfx?.playPraise?.();else window.KotonohaSfx?.playAnswer?.(false);
     }));
-    quiz.querySelector('.koto-dem-quiz-next').addEventListener('click',()=>{quizIndex[mode]=idx+1;renderQuiz(mode);});
+    quiz.querySelector('.koto-dem-quiz-next').addEventListener('click',()=>{quizIndex[mode]=raw+1;renderQuiz(mode);});
   };
   const renderMode=mode=>{
     const m=MODES[mode]; if(!m)return;
