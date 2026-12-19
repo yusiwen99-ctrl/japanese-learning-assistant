@@ -1,4 +1,4 @@
-import { initKotonohaV2 } from './kotonoha-v2-init.js?v=20261219-hero-random-1';
+import { initKotonohaV2 } from './kotonoha-v2-init.js?v=20261219-n4-l06-10-1';
 import { annotateFurigana } from './kotonoha-v2-renderers.js?v=20261219-vocab-one-image-2';
 
 const waitFor = (test, timeout = 25000) => new Promise(resolve => {
@@ -41,7 +41,7 @@ const trioNormalizeText = value => String(value ?? '').normalize('NFKC').replace
 const loadTrioManifest = () => {
   if (trioManifest) return Promise.resolve(trioManifest);
   if (!trioManifestPromise) {
-    trioManifestPromise = fetch('./audio-manifest.json?v=20261219-audio-fill-1', { cache: 'no-cache' })
+    trioManifestPromise = fetch('./audio-manifest.json?v=20261219-n4-l06-10-1', { cache: 'no-cache' })
       .then(r => r.ok ? r.json() : null)
       .then(manifest => {
         trioManifest = manifest;
@@ -70,7 +70,7 @@ const trioEntryForText = text => {
 const trioEntryUrl = entry => {
   const base = new URL(trioManifest?.basePath || './', document.baseURI);
   const url = new URL(entry.src, base);
-  url.searchParams.set('v', entry.src.endsWith('.b64') ? '20261219-audio-fill-1' : '20261211-industry-v1');
+  url.searchParams.set('v', entry.src.endsWith('.b64') ? '20261219-n4-l06-10-1' : '20261211-industry-v1');
   return url.href;
 };
 const decodeTrioB64 = text => { const bin = atob(String(text).trim()); const bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); return new Blob([bytes], { type: 'audio/mpeg' }); };
@@ -1202,11 +1202,11 @@ async function boot() {
       const wanted = (Array.isArray(ids) ? ids : []).map(String).filter(id => id && !prefetched.has(id));
       if (!wanted.length) return Promise.resolve(0);
       wanted.forEach(id => prefetched.add(id));
-      if (!manifestPromise) manifestPromise = fetch('./audio-manifest.json?v=20261219-audio-fill-1', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
+      if (!manifestPromise) manifestPromise = fetch('./audio-manifest.json?v=20261219-n4-l06-10-1', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
       return manifestPromise.then(manifest => {
         const entries = manifest?.entries || {};
         const urls = wanted.map(id => entries[id]?.src).filter(Boolean)
-          .map(src => { const u = new URL(src, document.baseURI); u.searchParams.set('v', src.endsWith('.b64') ? '20261219-audio-fill-1' : '20261211-industry-v1'); return u.href; });
+          .map(src => { const u = new URL(src, document.baseURI); u.searchParams.set('v', src.endsWith('.b64') ? '20261219-n4-l06-10-1' : '20261211-industry-v1'); return u.href; });
         return Promise.all(urls.map(u => fetch(u, { cache: 'force-cache' }).then(r => r.arrayBuffer()).catch(() => null))).then(() => urls.length);
       }).catch(() => 0);
     };
@@ -1895,6 +1895,11 @@ async function boot() {
     'n4-l03':'lessons/n4-l03', // 同时准备: kitchen preparation
     'n4-l04':'lessons/n4-l04', // 能力变化习惯: study room
     'n4-l05':'lessons/n4-l05', // 计划打算: evening planning
+    'n4-l06':'lessons/n4-l06', // 可能形: classroom speaking
+    'n4-l07':'lessons/n4-l07', // 被动: rainy street splash
+    'n4-l08':'lessons/n4-l08', // 使役: factory leader directing
+    'n4-l09':'lessons/n4-l09', // 使役被动: late-night report
+    'n4-l10':'lessons/n4-l10', // 条件: sunny vs rainy street
   };
   const openLessonOriginal = window.openLesson;
   window.openLesson = function(lessonId,...args) {

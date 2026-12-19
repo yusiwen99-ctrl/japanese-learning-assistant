@@ -7883,6 +7883,186 @@
       "category": "副词",
       "reading": "もし",
       "zh": "如果；假如"
+    },
+    "trio_n4_l06_01": {
+      "src": "audio/listening/trio_n4_l06_01.mp3.b64",
+      "text": "私は漢字が少し読めます。",
+      "lesson": "N4第6课",
+      "category": "听力例句"
+    },
+    "trio_n4_l06_02": {
+      "src": "audio/listening/trio_n4_l06_02.mp3.b64",
+      "text": "明日は忙しいので、行けません。",
+      "lesson": "N4第6课",
+      "category": "听力例句"
+    },
+    "trio_n4_l06_03": {
+      "src": "audio/listening/trio_n4_l06_03.mp3.b64",
+      "text": "私は辛い物が食べられません。",
+      "lesson": "N4第6课",
+      "category": "听力例句"
+    },
+    "trio_n4_l06_04": {
+      "src": "audio/listening/trio_n4_l06_04.mp3.b64",
+      "text": "彼はピアノが弾けます。",
+      "lesson": "N4第6课",
+      "category": "听力例句"
+    },
+    "trio_n4_l06_05": {
+      "src": "audio/listening/trio_n4_l06_05.mp3.b64",
+      "text": "窓から海が見えます。",
+      "lesson": "N4第6课",
+      "category": "听力例句"
+    },
+    "trio_n4_l06_06": {
+      "src": "audio/listening/trio_n4_l06_06.mp3.b64",
+      "text": "隣の部屋から音楽が聞こえます。",
+      "lesson": "N4第6课",
+      "category": "听力例句"
+    },
+    "trio_n4_l07_01": {
+      "src": "audio/listening/trio_n4_l07_01.mp3.b64",
+      "text": "私は先生に褒められました。",
+      "lesson": "N4第7课",
+      "category": "听力例句"
+    },
+    "trio_n4_l07_02": {
+      "src": "audio/listening/trio_n4_l07_02.mp3.b64",
+      "text": "この本は多くの人に読まれています。",
+      "lesson": "N4第7课",
+      "category": "听力例句"
+    },
+    "trio_n4_l07_03": {
+      "src": "audio/listening/trio_n4_l07_03.mp3.b64",
+      "text": "新しいビルが駅の前に建てられました。",
+      "lesson": "N4第7课",
+      "category": "听力例句"
+    },
+    "trio_n4_l07_04": {
+      "src": "audio/listening/trio_n4_l07_04.mp3.b64",
+      "text": "私は友達に食事に誘われました。",
+      "lesson": "N4第7课",
+      "category": "听力例句"
+    },
+    "trio_n4_l07_05": {
+      "src": "audio/listening/trio_n4_l07_05.mp3.b64",
+      "text": "泥棒に財布を盗まれました。",
+      "lesson": "N4第7课",
+      "category": "听力例句"
+    },
+    "trio_n4_l07_06": {
+      "src": "audio/listening/trio_n4_l07_06.mp3.b64",
+      "text": "雨に降られて、服が濡れてしまいました。",
+      "lesson": "N4第7课",
+      "category": "听力例句"
+    },
+    "trio_n4_l08_01": {
+      "src": "audio/listening/trio_n4_l08_01.mp3.b64",
+      "text": "先生は学生に本を読ませました。",
+      "lesson": "N4第8课",
+      "category": "听力例句"
+    },
+    "trio_n4_l08_02": {
+      "src": "audio/listening/trio_n4_l08_02.mp3.b64",
+      "text": "母は子供に野菜を食べさせます。",
+      "lesson": "N4第8课",
+      "category": "听力例句"
+    },
+    "trio_n4_l08_03": {
+      "src": "audio/listening/trio_n4_l08_03.mp3.b64",
+      "text": "子供を自由に遊ばせます。",
+      "lesson": "N4第8课",
+      "category": "听力例句"
+    },
+    "trio_n4_l08_04": {
+      "src": "audio/listening/trio_n4_l08_04.mp3.b64",
+      "text": "部下に資料を作らせました。",
+      "lesson": "N4第8课",
+      "category": "听力例句"
+    },
+    "trio_n4_l08_05": {
+      "src": "audio/listening/trio_n4_l08_05.mp3.b64",
+      "text": "今日は少し休ませてください。",
+      "lesson": "N4第8课",
+      "category": "听力例句"
+    },
+    "trio_n4_l08_06": {
+      "src": "audio/listening/trio_n4_l08_06.mp3.b64",
+      "text": "内容を確認させてください。",
+      "lesson": "N4第8课",
+      "category": "听力例句"
+    },
+    "trio_n4_l09_01": {
+      "src": "audio/listening/trio_n4_l09_01.mp3.b64",
+      "text": "昨日は残業させられました。",
+      "lesson": "N4第9课",
+      "category": "听力例句"
+    },
+    "trio_n4_l09_02": {
+      "src": "audio/listening/trio_n4_l09_02.mp3.b64",
+      "text": "子供の時、ピアノを習わされました。",
+      "lesson": "N4第9课",
+      "category": "听力例句"
+    },
+    "trio_n4_l09_03": {
+      "src": "audio/listening/trio_n4_l09_03.mp3.b64",
+      "text": "長いレポートを書かされました。",
+      "lesson": "N4第9课",
+      "category": "听力例句"
+    },
+    "trio_n4_l09_04": {
+      "src": "audio/listening/trio_n4_l09_04.mp3.b64",
+      "text": "駅で一時間待たされました。",
+      "lesson": "N4第9课",
+      "category": "听力例句"
+    },
+    "trio_n4_l09_05": {
+      "src": "audio/listening/trio_n4_l09_05.mp3.b64",
+      "text": "残業させられて、とても疲れました。",
+      "lesson": "N4第9课",
+      "category": "听力例句"
+    },
+    "trio_n4_l09_06": {
+      "src": "audio/listening/trio_n4_l09_06.mp3.b64",
+      "text": "無理やり食べさせられて、おなかが痛くなりました。",
+      "lesson": "N4第9课",
+      "category": "听力例句"
+    },
+    "trio_n4_l10_01": {
+      "src": "audio/listening/trio_n4_l10_01.mp3.b64",
+      "text": "天気がよければ、公園へ行きます。",
+      "lesson": "N4第10课",
+      "category": "听力例句"
+    },
+    "trio_n4_l10_02": {
+      "src": "audio/listening/trio_n4_l10_02.mp3.b64",
+      "text": "安ければ買いますが、高ければ買いません。",
+      "lesson": "N4第10课",
+      "category": "听力例句"
+    },
+    "trio_n4_l10_03": {
+      "src": "audio/listening/trio_n4_l10_03.mp3.b64",
+      "text": "日本へ行くなら、春がいいですよ。",
+      "lesson": "N4第10课",
+      "category": "听力例句"
+    },
+    "trio_n4_l10_04": {
+      "src": "audio/listening/trio_n4_l10_04.mp3.b64",
+      "text": "学生なら割引があります。",
+      "lesson": "N4第10课",
+      "category": "听力例句"
+    },
+    "trio_n4_l10_05": {
+      "src": "audio/listening/trio_n4_l10_05.mp3.b64",
+      "text": "春になると、桜が咲きます。",
+      "lesson": "N4第10课",
+      "category": "听力例句"
+    },
+    "trio_n4_l10_06": {
+      "src": "audio/listening/trio_n4_l10_06.mp3.b64",
+      "text": "このボタンを押すと、ドアが開きます。",
+      "lesson": "N4第10课",
+      "category": "听力例句"
     }
   },
   "textToEntry": {
@@ -9070,7 +9250,37 @@
     "そつぎょうする": "v444",
     "慣れる": "v445",
     "なれる": "v445",
-    "もし": "v446"
+    "もし": "v446",
+    "私は漢字が少し読めます。": "trio_n4_l06_01",
+    "明日は忙しいので、行けません。": "trio_n4_l06_02",
+    "私は辛い物が食べられません。": "trio_n4_l06_03",
+    "彼はピアノが弾けます。": "trio_n4_l06_04",
+    "窓から海が見えます。": "trio_n4_l06_05",
+    "隣の部屋から音楽が聞こえます。": "trio_n4_l06_06",
+    "私は先生に褒められました。": "trio_n4_l07_01",
+    "この本は多くの人に読まれています。": "trio_n4_l07_02",
+    "新しいビルが駅の前に建てられました。": "trio_n4_l07_03",
+    "私は友達に食事に誘われました。": "trio_n4_l07_04",
+    "泥棒に財布を盗まれました。": "trio_n4_l07_05",
+    "雨に降られて、服が濡れてしまいました。": "trio_n4_l07_06",
+    "先生は学生に本を読ませました。": "trio_n4_l08_01",
+    "母は子供に野菜を食べさせます。": "trio_n4_l08_02",
+    "子供を自由に遊ばせます。": "trio_n4_l08_03",
+    "部下に資料を作らせました。": "trio_n4_l08_04",
+    "今日は少し休ませてください。": "trio_n4_l08_05",
+    "内容を確認させてください。": "trio_n4_l08_06",
+    "昨日は残業させられました。": "trio_n4_l09_01",
+    "子供の時、ピアノを習わされました。": "trio_n4_l09_02",
+    "長いレポートを書かされました。": "trio_n4_l09_03",
+    "駅で一時間待たされました。": "trio_n4_l09_04",
+    "残業させられて、とても疲れました。": "trio_n4_l09_05",
+    "無理やり食べさせられて、おなかが痛くなりました。": "trio_n4_l09_06",
+    "天気がよければ、公園へ行きます。": "trio_n4_l10_01",
+    "安ければ買いますが、高ければ買いません。": "trio_n4_l10_02",
+    "日本へ行くなら、春がいいですよ。": "trio_n4_l10_03",
+    "学生なら割引があります。": "trio_n4_l10_04",
+    "春になると、桜が咲きます。": "trio_n4_l10_05",
+    "このボタンを押すと、ドアが開きます。": "trio_n4_l10_06"
   },
   "dictionaryToEntry": {
     "ある": "verb_v060",
