@@ -44,7 +44,8 @@ export async function initKotonohaV2(adapters = {}) {
   }
 
   showView('home');
-  window.addEventListener('pageshow', e => { if (e.persisted) showView('home'); });
+  // 直达链接 (?open=...) 打开时不被 pageshow 拉回首页, 由 bridge 接管跳转
+  window.addEventListener('pageshow', e => { if (e.persisted && !new URLSearchParams(window.location.search).has('open')) showView('home'); });
   navBtns.forEach(btn => {
     btn.addEventListener('click', () => showView(btn.dataset.kotoNav));
   });
