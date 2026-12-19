@@ -27,7 +27,7 @@ function resetReadingButtons(){document.querySelectorAll('.reading-play-button')
 let directAudio=null,directToken=0,directManifest=null,directManifestPromise=null;
 const directBlobs=new Map(),directLoading=new Map();
 function directPlayer(){if(!directAudio){directAudio=new global.Audio();directAudio.preload='auto';directAudio.playsInline=true;directAudio.volume=1;directAudio.muted=false;try{directAudio.preservesPitch=true;}catch(error){}}return directAudio;}
-function loadDirectManifest(force){if(directManifest&&!force)return Promise.resolve(directManifest);if(force){directManifest=null;directManifestPromise=null;}if(!directManifestPromise)directManifestPromise=fetch('./audio-manifest.json?v=20261219-supermarket-reading-1',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(m=>{directManifest=m;return m;}).catch(()=>null);return directManifestPromise;}
+function loadDirectManifest(force){if(directManifest&&!force)return Promise.resolve(directManifest);if(force){directManifest=null;directManifestPromise=null;}if(!directManifestPromise)directManifestPromise=fetch('./audio-manifest.json?v=20261219-sakana-reading-1',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(m=>{directManifest=m;return m;}).catch(()=>null);return directManifestPromise;}
 function directEntryUrl(entry){const u=new URL(entry.src,document.baseURI);u.searchParams.set('v','20261211-industry-v1');return u.href;}
 function decodeB64Audio(text){const bin=atob(text.trim());const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new Blob([bytes],{type:'audio/mpeg'});}
 function preloadDirect(ids){loadDirectManifest().then(manifest=>{const entries=manifest?.entries||{};let chain=Promise.resolve();(ids||[]).forEach(id=>{const entry=entries[id];if(!entry||directBlobs.has(id)||directLoading.has(id))return;const task=chain.then(()=>fetch(directEntryUrl(entry),{cache:'force-cache'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return entry.src.endsWith('.b64')?r.text().then(decodeB64Audio):r.blob();}).then(blob=>{directBlobs.set(id,URL.createObjectURL(blob));}).catch(()=>{}).finally(()=>directLoading.delete(id)));directLoading.set(id,task);chain=task;});});}
@@ -111,6 +111,18 @@ const READING_LEGO={
 '店員さんは「五百五十円のおつりです。ありがとうございました」と言います。':[['店員さん','てんいんさん','话题・店员','topic'],['は','は','话题助词','particle'],['「五百五十円のおつりです」','ごひゃくごじゅうえんのおつりです','引用・找零五百五十日元','object'],['と','と','引用助词','particle'],['言います','いいます','谓语','predicate']],
 '家に帰って、お弁当を温めて食べます。鶏肉は柔らかくて、おいしいです。':[['家','いえ','地点・家','place'],['に','に','方向助词','particle'],['帰って','かえって','动作・回去','modifier'],['お弁当','おべんとう','对象・便当','object'],['を','を','对象助词','particle'],['温めて食べます','あたためてたべます','谓语','predicate'],['鶏肉は柔らかくておいしいです','とりにくはやわらかくておいしいです','谓语','predicate']],
 '冷たいウーロン茶もおいしいです。半額のお弁当で、とてもうれしいです。':[['冷たいウーロン茶','つめたいウーロンちゃ','话题・冰乌龙茶','topic'],['も','も','助词・也','particle'],['おいしいです','おいしいです','谓语','predicate'],['半額のお弁当でうれしいです','はんがくのおべんとうでうれしいです','谓语','predicate']],
+'朝十時、商店街の魚屋へ刺身を買いに行きます。':[['朝十時','あさじゅうじ','时间・早上十点','time'],['商店街の魚屋','しょうてんがいのさかなや','地点・商店街的鱼店','place'],['へ','へ','方向助词','particle'],['刺身を買いに行きます','さしみをかいにいきます','谓语','predicate']],
+'店の前には、新鮮な魚がたくさんあります。氷の上に鮭やまぐろがあります。':[['店の前','みせのまえ','地点・店前','place'],['には','には','助词・在','particle'],['新鮮な魚','しんせんなさかな','主语・新鲜的鱼','subject'],['が','が','主语助词','particle'],['たくさんあります','たくさんあります','谓语','predicate'],['氷の上に鮭やまぐろがあります','こおりのうえにさけやまぐろがあります','谓语','predicate']],
+'私はまぐろの刺身を見ます。赤くて、とてもきれいです。':[['私','わたし','话题・我','topic'],['は','は','话题助词','particle'],['まぐろの刺身','まぐろのさしみ','对象・金枪鱼刺身','object'],['を','を','对象助词','particle'],['見ます','みます','谓语','predicate'],['赤くてきれいです','あかくてきれいです','谓语','predicate']],
+'店員さんは「いらっしゃいませ。今日のまぐろは新鮮ですよ」と言います。':[['店員さん','てんいんさん','话题・店员','topic'],['は','は','话题助词','particle'],['「今日のまぐろは新鮮ですよ」','きょうのまぐろはしんせんですよ','引用・今天的金枪鱼新鲜','object'],['と','と','引用助词','particle'],['言います','いいます','谓语','predicate']],
+'私は「すみません。まぐろの刺身を一つください」と言います。':[['私','わたし','话题・我','topic'],['は','は','话题助词','particle'],['「まぐろの刺身を一つください」','まぐろのさしみをひとつください','引用・请给一份金枪鱼刺身','object'],['と','と','引用助词','particle'],['言います','いいます','谓语','predicate']],
+'店員さんは「はい。鮭の刺身もおいしいですよ」と言います。':[['店員さん','てんいんさん','话题・店员','topic'],['は','は','话题助词','particle'],['「鮭の刺身もおいしいですよ」','さけのさしみもおいしいですよ','引用・三文鱼刺身也好吃','object'],['と','と','引用助词','particle'],['言います','いいます','谓语','predicate']],
+'私は鮭の刺身も一つ取ります。まぐろは七百円、鮭は五百円です。':[['私','わたし','话题・我','topic'],['は','は','话题助词','particle'],['鮭の刺身','さけのさしみ','对象・三文鱼刺身','object'],['も','も','助词・也','particle'],['一つ','ひとつ','数量・一份','modifier'],['取ります','とります','谓语','predicate'],['まぐろは七百円、鮭は五百円です','まぐろはななひゃくえん、さけはごひゃくえんです','谓语','predicate']],
+'店員さんは「全部で千二百円です。袋は要りますか」と聞きます。':[['店員さん','てんいんさん','话题・店员','topic'],['は','は','话题助词','particle'],['「全部で千二百円です」','ぜんぶでせんにひゃくえんです','引用・一共一千二百日元','object'],['と','と','引用助词','particle'],['聞きます','ききます','谓语','predicate']],
+'私は「袋をお願いします。二千円です」と言います。':[['私','わたし','话题・我','topic'],['は','は','话题助词','particle'],['「袋をお願いします」','ふくろをおねがいします','引用・请给我袋子','object'],['と','と','引用助词','particle'],['言います','いいます','谓语','predicate']],
+'店員さんは「八百円のおつりです。ありがとうございました」と言います。':[['店員さん','てんいんさん','话题・店员','topic'],['は','は','话题助词','particle'],['「八百円のおつりです」','はっぴゃくえんのおつりです','引用・找零八百日元','object'],['と','と','引用助词','particle'],['言います','いいます','谓语','predicate']],
+'家に帰って、刺身を食べます。まぐろは柔らかくて、とてもおいしいです。':[['家','いえ','地点・家','place'],['に','に','方向助词','particle'],['帰って','かえって','动作・回去','modifier'],['刺身','さしみ','对象・刺身','object'],['を','を','对象助词','particle'],['食べます','たべます','谓语','predicate'],['まぐろは柔らかくておいしいです','まぐろはやわらかくておいしいです','谓语','predicate']],
+'鮭も新鮮で、ごはんとよく合います。新鮮な刺身で、とてもうれしいです。':[['鮭','さけ','话题・三文鱼','topic'],['も','も','助词・也','particle'],['新鮮で','しんせんで','状态・新鲜','modifier'],['ごはんとよく合います','ごはんとよくあいます','谓语','predicate'],['新鮮な刺身でうれしいです','しんせんなさしみでうれしいです','谓语','predicate']],
 '新幹線、東海道線、横須賀線、総武快速線、京葉線、地下鉄丸ノ内線はお乗り換えです。':[['新幹線・東海道線・横須賀線・総武快速線・京葉線・地下鉄丸ノ内線','しんかんせん・とうかいどうせん・よこすかせん・そうぶかいそくせん・けいようせん・ちかてつまるのうちせん','话题・各线路','topic'],['は','は','话题助词','particle'],['お乗り換え','おのりかえ','名词・换乘','place'],['です','です','谓语','predicate']]
 };
 const SPEAKER_SVG='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18 6a8.5 8.5 0 0 1 0 12"/></svg>';
@@ -216,6 +228,7 @@ function renderSceneBanner(article){
 const READING_VOCAB={
 'free-osaka-01':[['乗車','じょうしゃ','乘车'],['出口','でぐち','出口'],['右側','みぎがわ','右侧'],['乗り換え','のりかえ','换乘'],['利用','りよう','使用']],
 'free-yaoya-03':[['八百屋','やおや','蔬菜水果店'],['商店街','しょうてんがい','商店街'],['店員','てんいん','店员'],['野菜','やさい','蔬菜'],['果物','くだもの','水果'],['新鮮','しんせん','新鲜'],['袋','ふくろ','袋子'],['おつり','おつり','找零']],
+'free-sakana-06':[['魚屋','さかなや','鱼店'],['刺身','さしみ','刺身'],['まぐろ','まぐろ','金枪鱼'],['鮭','さけ','三文鱼'],['新鮮','しんせん','新鲜'],['氷','こおり','冰'],['商店街','しょうてんがい','商店街'],['おつり','おつり','找零']],
 'free-supermarket-05':[['スーパー','スーパー','超市'],['お弁当','おべんとう','便当'],['半額','はんがく','半价'],['シール','シール','贴纸'],['鶏肉','とりにく','鸡肉'],['ウーロン茶','ウーロンちゃ','乌龙茶'],['冷たい','つめたい','冰凉的'],['おつり','おつり','找零']],
 'free-konbini-04':[['コンビニ','コンビニ','便利店'],['おにぎり','おにぎり','饭团'],['鮭','さけ','鲑鱼'],['おでん','おでん','关东煮'],['大根','だいこん','萝卜'],['卵','たまご','鸡蛋'],['温める','あたためる','加热'],['おつり','おつり','找零']],
 'free-tokyo-02':[['次','つぎ','下一站'],['出口','でぐち','出口'],['左側','ひだりがわ','左侧'],['新幹線','しんかんせん','新干线'],['乗り換え','のりかえ','换乘']]
@@ -224,7 +237,7 @@ function renderArticle(article){
  stopReadingQueue(true);activeArticle=article;
  const host=document.getElementById('readingArticle');if(!host)return;host.replaceChildren();
  const source=currentSource(),chapter=CHAPTERS.find(x=>x.key===activeSource);
- const READING_HERO={'free-osaka-01':['./images/covers/cover-osaka.svg','JR大阪駅・ホーム','车内广播・'],'free-tokyo-02':['./images/covers/cover-tokyo.svg','JR東京駅・山手線ホーム','车内广播・'],'free-yaoya-03':['./images/covers/cover-yaoya.svg','商店街の八百屋・朝','文化・美食・'],'free-konbini-04':['./images/covers/cover-konbini.svg','夜のコンビニ・おにぎりとおでん','文化・美食・'],'free-supermarket-05':['./images/covers/cover-supermarket.svg','夕方のスーパー・半額のお弁当','文化・美食・']};const hero=READING_HERO[article.id];const isTrain=!!hero;
+ const READING_HERO={'free-osaka-01':['./images/covers/cover-osaka.svg','JR大阪駅・ホーム','车内广播・'],'free-tokyo-02':['./images/covers/cover-tokyo.svg','JR東京駅・山手線ホーム','车内广播・'],'free-yaoya-03':['./images/covers/cover-yaoya.svg','商店街の八百屋・朝','文化・美食・'],'free-konbini-04':['./images/covers/cover-konbini.svg','夜のコンビニ・おにぎりとおでん','文化・美食・'],'free-supermarket-05':['./images/covers/cover-supermarket.svg','夕方のスーパー・半額のお弁当','文化・美食・'],'free-sakana-06':['./images/covers/cover-sakana.svg','朝の魚屋・まぐろと鮭の刺身','文化・美食・']};const hero=READING_HERO[article.id];const isTrain=!!hero;
  const eyebrow=document.createElement('p');eyebrow.className='reading-article-eyebrow';
  if(isTrain){
   const pill=document.createElement('span');pill.className='reading-level-pill';pill.textContent='N5';

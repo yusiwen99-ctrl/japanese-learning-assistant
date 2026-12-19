@@ -368,8 +368,103 @@
       ]
     },
     {
-      "id": "free-conbini-03",
+      "id": "free-sakana-06",
       "number": "06",
+      "pinned": true,
+      "pinnedOrder": 6,
+      "title": "魚屋・新鮮なまぐろと鮭の刺身",
+      "subtitle": "朝の魚屋・買い物",
+      "scene": "朝、商店街の魚屋でまぐろと鮭の刺身を買います。",
+      "sentences": [
+        {
+          "jp": "朝十時、商店街の魚屋へ刺身を買いに行きます。",
+          "kana": "あさじゅうじ、しょうてんがいのさかなやへさしみをかいにいきます。",
+          "romaji": "Asa jū-ji, shōtengai no sakanaya e sashimi o kai ni ikimasu.",
+          "zh": "早上十点，我去商店街的鱼店买刺身。",
+          "audioId": "reading13_1"
+        },
+        {
+          "jp": "店の前には、新鮮な魚がたくさんあります。氷の上に鮭やまぐろがあります。",
+          "kana": "みせのまえには、しんせんなさかながたくさんあります。こおりのうえにさけやまぐろがあります。",
+          "romaji": "Mise no mae ni wa, shinsen na sakana ga takusan arimasu. Kōri no ue ni sake ya maguro ga arimasu.",
+          "zh": "店前有很多新鲜的鱼。冰上有三文鱼和金枪鱼。",
+          "audioId": "reading13_2"
+        },
+        {
+          "jp": "私はまぐろの刺身を見ます。赤くて、とてもきれいです。",
+          "kana": "わたしはまぐろのさしみをみます。あかくて、とてもきれいです。",
+          "romaji": "Watashi wa maguro no sashimi o mimasu. Akakute, totemo kirei desu.",
+          "zh": "我看金枪鱼刺身。红红的，非常漂亮。",
+          "audioId": "reading13_3"
+        },
+        {
+          "jp": "店員さんは「いらっしゃいませ。今日のまぐろは新鮮ですよ」と言います。",
+          "kana": "てんいんさんは「いらっしゃいませ。きょうのまぐろはしんせんですよ」といいます。",
+          "romaji": "Ten'in-san wa “Irasshaimase. Kyō no maguro wa shinsen desu yo” to iimasu.",
+          "zh": "店员说：“欢迎光临。今天的金枪鱼很新鲜哦。”",
+          "audioId": "reading13_4"
+        },
+        {
+          "jp": "私は「すみません。まぐろの刺身を一つください」と言います。",
+          "kana": "わたしは「すみません。まぐろのさしみをひとつください」といいます。",
+          "romaji": "Watashi wa “Sumimasen. Maguro no sashimi o hitotsu kudasai” to iimasu.",
+          "zh": "我说：“不好意思，请给我一份金枪鱼刺身。”",
+          "audioId": "reading13_5"
+        },
+        {
+          "jp": "店員さんは「はい。鮭の刺身もおいしいですよ」と言います。",
+          "kana": "てんいんさんは「はい。さけのさしみもおいしいですよ」といいます。",
+          "romaji": "Ten'in-san wa “Hai. Sake no sashimi mo oishii desu yo” to iimasu.",
+          "zh": "店员说：“好的。三文鱼刺身也很好吃哦。”",
+          "audioId": "reading13_6"
+        },
+        {
+          "jp": "私は鮭の刺身も一つ取ります。まぐろは七百円、鮭は五百円です。",
+          "kana": "わたしはさけのさしみもひとつとります。まぐろはななひゃくえん、さけはごひゃくえんです。",
+          "romaji": "Watashi wa sake no sashimi mo hitotsu torimasu. Maguro wa nanahyaku-en, sake wa gohyaku-en desu.",
+          "zh": "我也拿一份三文鱼刺身。金枪鱼七百日元，三文鱼五百日元。",
+          "audioId": "reading13_7"
+        },
+        {
+          "jp": "店員さんは「全部で千二百円です。袋は要りますか」と聞きます。",
+          "kana": "てんいんさんは「ぜんぶでせんにひゃくえんです。ふくろはいりますか」とききます。",
+          "romaji": "Ten'in-san wa “Zenbu de sen-nihyaku-en desu. Fukuro wa irimasu ka” to kikimasu.",
+          "zh": "店员问：“一共一千二百日元。需要袋子吗？”",
+          "audioId": "reading13_8"
+        },
+        {
+          "jp": "私は「袋をお願いします。二千円です」と言います。",
+          "kana": "わたしは「ふくろをおねがいします。にせんえんです」といいます。",
+          "romaji": "Watashi wa “Fukuro o onegaishimasu. Nisen-en desu” to iimasu.",
+          "zh": "我说：“请给我袋子。这是两千日元。”",
+          "audioId": "reading13_9"
+        },
+        {
+          "jp": "店員さんは「八百円のおつりです。ありがとうございました」と言います。",
+          "kana": "てんいんさんは「はっぴゃくえんのおつりです。ありがとうございました」といいます。",
+          "romaji": "Ten'in-san wa “Happyaku-en no otsuri desu. Arigatō gozaimashita” to iimasu.",
+          "zh": "店员说：“找您八百日元。谢谢光临。”",
+          "audioId": "reading13_10"
+        },
+        {
+          "jp": "家に帰って、刺身を食べます。まぐろは柔らかくて、とてもおいしいです。",
+          "kana": "いえにかえって、さしみをたべます。まぐろはやわらかくて、とてもおいしいです。",
+          "romaji": "Ie ni kaette, sashimi o tabemasu. Maguro wa yawarakakute, totemo oishii desu.",
+          "zh": "回到家，我吃刺身。金枪鱼很软，非常好吃。",
+          "audioId": "reading13_11"
+        },
+        {
+          "jp": "鮭も新鮮で、ごはんとよく合います。新鮮な刺身で、とてもうれしいです。",
+          "kana": "さけもしんせんで、ごはんとよくあいます。しんせんなさしみで、とてもうれしいです。",
+          "romaji": "Sake mo shinsen de, gohan to yoku aimasu. Shinsen na sashimi de, totemo ureshii desu.",
+          "zh": "三文鱼也很新鲜，和米饭很配。买到新鲜刺身，我非常开心。",
+          "audioId": "reading13_12"
+        }
+      ]
+    },
+    {
+      "id": "free-conbini-03",
+      "number": "07",
       "title": "コンビニのレジ・温めと袋の確認",
       "subtitle": "日常の買い物・日本のコンビニ文化",
       "scene": "在日本便利店买便当和咖啡时，店员必定会询问的微波炉加热、购物袋及积分卡经典对话。",
@@ -412,11 +507,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 6
+      "pinnedOrder": 7
     },
     {
       "id": "free-asakusa-04",
-      "number": "07",
+      "number": "08",
       "title": "浅草の商店街・食べ歩きマナー",
       "subtitle": "街歩き・浅草仲見世通りの楽しみ方",
       "scene": "游览东京浅草寺仲见世商业街时，购买人形烧与抹茶冰淇淋，体验日本独特的定点品尝礼仪。",
@@ -459,11 +554,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 7
+      "pinnedOrder": 8
     },
     {
       "id": "free-ramen-05",
-      "number": "08",
+      "number": "09",
       "title": "ラーメン屋の食券機と好みを伝える",
       "subtitle": "食べ物・食券機と麺の硬さの注文",
       "scene": "走进日本街头拉面店，在食券机购买餐券，并向店员准确传达面条硬度与汤底浓淡的偏好。",
@@ -506,11 +601,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 8
+      "pinnedOrder": 9
     },
     {
       "id": "free-onsen-06",
-      "number": "09",
+      "number": "10",
       "title": "銭湯と温泉の基本ルール",
       "subtitle": "日本の文化・お風呂の正しい入り方",
       "scene": "体验日本传统钱汤与温泉文化，了解进浴池前先冲洗身体、毛巾不入水等核心泡汤礼仪。",
@@ -553,11 +648,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 9
+      "pinnedOrder": 10
     },
     {
       "id": "free-izakaya-07",
-      "number": "10",
+      "number": "11",
       "title": "金曜夜の居酒屋・焼き鳥と生ビール",
       "subtitle": "食べ物・日本の居酒屋文化",
       "scene": "周五下班推开居酒屋暖帘，点一杯冰镇生啤配盐烤与酱烤鸡肉串，感受地道日式夜生活。",
@@ -600,11 +695,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 10
+      "pinnedOrder": 11
     },
     {
       "id": "free-katsu-08",
-      "number": "11",
+      "number": "12",
       "title": "街の洋食屋・ひとりで食べるカツカレー",
       "subtitle": "食べ物・街歩きとひとりご飯",
       "scene": "走进昭和风街头洋食店，一个人坐在吧台前点一份外酥里嫩的刚炸猪排咖喱饭，体验日本一人食日常。",
@@ -647,7 +742,7 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 11
+      "pinnedOrder": 12
     }
   ]
 }
