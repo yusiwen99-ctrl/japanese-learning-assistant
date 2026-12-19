@@ -49,5 +49,5 @@
   });
   const note=document.createElement('p');note.className='sub kana-sokuon-note';note.textContent='促音「っ」和长音「ー」不单独发音，需放在单词中练习。';host.append(note);
  }
- global.KotonohaKana=Object.freeze({render});
+ global.KotonohaKana=Object.freeze({render,groups});
 })(window);

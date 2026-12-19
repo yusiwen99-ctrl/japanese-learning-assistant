@@ -1,0 +1,47 @@
+/* 词典 + 假名练习: 暖粉奶油底/奶白卡, 无毛玻璃无纹理(防抖+去雾规矩) */
+#koto-dictkana-overlay{position:fixed;inset:0;z-index:1300;background:rgba(36,50,40,.55)}
+.dk-box{max-width:480px;margin:0 auto;height:100%;background:#FAEFE0;padding:max(18px,env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));overflow:auto;box-sizing:border-box;color:#1C3D2E}
+.dk-head{display:flex;justify-content:space-between;align-items:center}
+.dk-head h2{font-size:30px;margin:8px 0;color:#17382A}
+.dk-head button{border:1px solid #E3D5BE;background:#FFF9F0;border-radius:999px;padding:7px 14px;font-size:15px;color:#1C3D2E}
+.dk-tabs{display:flex;gap:8px;margin:6px 0 14px}
+.dk-tabs button{flex:1;border:1px solid #E3D5BE;background:#FFF9F0;border-radius:999px;padding:10px 0;font-size:16px;font-weight:600;color:#3E5546}
+.dk-tabs button.is-active{background:#274C3D;color:#FFF9F0;border-color:#274C3D}
+#dk-input{width:100%;box-sizing:border-box;font-size:16px;padding:14px 16px;border-radius:14px;border:1px solid #E3D5BE;background:#F6E3CE;color:#1C3D2E;margin-bottom:14px}
+.dk-hint{color:#3E5546;font-size:14px;line-height:1.6}
+.dk-recent{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.dk-recent span{font-size:13px;color:#3E5546}
+.dk-recent button{border:1px solid #E3D5BE;background:#FFF9F0;border-radius:999px;padding:6px 13px;font-size:15px;color:#1C3D2E}
+.dk-card{background:#FFF9F0;border:1px solid #EDE0C8;border-radius:16px;margin-bottom:10px;overflow:hidden}
+.dk-card-head{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:none;padding:14px 16px;cursor:pointer;color:#1C3D2E}
+.dk-word{flex:0 1 auto;min-width:0}
+.dk-word b{display:block;font-size:22px;color:#122E21}
+.dk-word small{color:#3E5546;font-size:13px}
+.dk-zh{flex:1;font-size:16px;font-weight:600}
+.dk-level{font-size:11px;color:#FFF9F0;background:#7A9B76;border-radius:99px;padding:3px 9px}
+.dk-detail{padding:0 16px 16px;border-top:1px solid #F0E4CC}
+.dk-meta{color:#3E5546;font-size:13px;margin:10px 0 4px}
+.dk-forms{font-size:15px;margin:4px 0}
+.dk-example{font-size:17px;margin:10px 0 2px;color:#122E21}
+.dk-example-zh{color:#3E5546;font-size:14px;margin:0 0 10px}
+.dk-actions{display:flex;gap:8px}
+.dk-actions button{border:1px solid #C9D6BE;background:#EDF2E4;border-radius:999px;padding:9px 16px;font-size:15px;font-weight:600;color:#274C3D}
+.dk-modes{display:grid;gap:10px;margin:12px 0}
+.dk-modes button{text-align:left;border:1px solid #EDE0C8;background:#FFF9F0;border-radius:16px;padding:16px;color:#1C3D2E}
+.dk-modes b{display:block;font-size:18px;color:#122E21}
+.dk-modes small{color:#3E5546;font-size:14px}
+.dk-groups{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.dk-groups button{border:1px solid #E3D5BE;background:#FFF9F0;border-radius:999px;padding:7px 15px;font-size:15px;color:#3E5546}
+.dk-groups button.is-active{background:#9DB89A;color:#122E21;border-color:#9DB89A;font-weight:700}
+.dk-progress{color:#3E5546;font-size:14px;text-align:center}
+.dk-prompt{font-size:84px;text-align:center;margin:10px 0;color:#122E21;line-height:1.15}
+.dk-listen{display:block;margin:18px auto 6px;width:96px;height:96px;border-radius:50%;border:1px solid #C9D6BE;background:#EDF2E4;font-size:42px}
+#dk-kana .dk-hint{text-align:center}
+.dk-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.dk-options button{border:1px solid #EDE0C8;background:#FFF9F0;border-radius:16px;padding:18px 0;font-size:24px;font-weight:600;color:#1C3D2E;min-height:64px}
+.dk-options button.is-correct{background:#274C3D;color:#FFF9F0;border-color:#274C3D}
+.dk-options button.is-wrong{background:#F3D9C8;color:#8A4A2B;border-color:#E39A6B}
+.dk-feedback{text-align:center;font-size:16px;min-height:24px;margin-top:14px}
+.dk-result{text-align:center;padding:24px 0}
+.dk-score{font-size:52px;font-weight:700;color:#122E21;margin:8px 0}
+.dk-result button{border:none;background:#274C3D;color:#FFF9F0;border-radius:999px;padding:12px 28px;font-size:16px;font-weight:600;margin-top:12px}
