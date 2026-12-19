@@ -561,45 +561,242 @@ const enhanceKana = () => {
 const enhanceFood = () => {
   const page=document.getElementById('industry'); if(!page||page.dataset.kotoEnhanced) return;
   page.dataset.kotoEnhanced='1';
+  page.classList.add('koto-food-v2');
+  // 食品製造業内页照效果图 (Quinn 2026-12-19 拍板): 主入口一行不动,
+  // 只改点进去的内页。总览=主图+真实进度+三标签+场景卡片;
+  // 详情=横幅图+气泡对话+乐高拆解+重点词汇图。数据仍走旧
+  // INDUSTRY_SCENES 渲染结果 (点场景卡触发旧场景标签后解析 DOM),
+  // 角色扮演/指令/語彙/試験原功能保留。
+  const SCENES=[
+    {id:'arrival',title:'入厂与早会',core:'おはようございます',img:'food-arrival',cap:'朝の工場・入厂与早会'},
+    {id:'hygiene',title:'卫生检查',core:'手を洗ってください',img:'food-hygiene',cap:'衛生チェック・卫生检查'},
+    {id:'receiving',title:'原料接收与检品',core:'数量を確認してください',img:'food-receiving',cap:'受入れ・原料接收'},
+    {id:'processing',title:'清洗与加工',core:'決められた大きさに切ってください',img:'food-processing',cap:'洗浄と加工・清洗与加工'},
+    {id:'packaging',title:'包装与标签',core:'ラベルの日付も確認しますか',img:'food-packaging',cap:'包装ライン・包装与标签'},
+    {id:'incident',title:'发现异常并报告',core:'異物が入っているようです',img:'food-incident',cap:'異常報告・发现异常'},
+    {id:'machine',title:'设备异常',core:'機械からいつもと違う音がします',img:'food-machine',cap:'機械の異常・设备异常'}
+  ];
+  const LEGO={
+    'おはようございます。今日もよろしくお願いします。':[['おはようございます。','predicate','谓语'],['今日','time','时间'],['も','particle','助词'],['よろしくお願いします。','predicate','谓语']],
+    'おはようございます。よろしくお願いします。':[['おはようございます。','predicate','谓语'],['よろしくお願いします。','predicate','谓语']],
+    '今日は包装ラインを担当してください。':[['今日','time','时间'],['は','particle','话题助词'],['包装ライン','object','对象'],['を','particle','助词'],['担当してください。','predicate','谓语']],
+    'はい、わかりました。':[['はい、','other','应答'],['わかりました。','predicate','谓语']],
+    '作業場に入る前に、手を洗ってください。':[['作業場','place','地点'],['に','particle','助词'],['入る前','time','时间'],['に、','particle','助词'],['手','object','对象'],['を','particle','助词'],['洗ってください。','predicate','谓语']],
+    'はい。手洗いの後、消毒しますか。':[['はい。','other','应答'],['手洗い','object','名词'],['の','particle','助词'],['後、','time','时间'],['消毒しますか。','predicate','谓语']],
+    'はい。手指を消毒して、手袋を着用してください。':[['はい。','other','应答'],['手指','object','对象'],['を','particle','助词'],['消毒して、','predicate','动作'],['手袋','object','对象'],['を','particle','助词'],['着用してください。','predicate','谓语']],
+    'わかりました。':[['わかりました。','predicate','谓语']],
+    '届いた原材料の数量を確認してください。':[['届いた原材料','object','对象'],['の','particle','助词'],['数量','object','对象'],['を','particle','助词'],['確認してください。','predicate','谓语']],
+    'はい。伝票に記載された数量と一致しています。':[['はい。','other','应答'],['伝票','place','地点'],['に','particle','助词'],['記載された数量','object','对象'],['と','particle','助词'],['一致しています。','predicate','谓语']],
+    '袋に破れや汚れがないか、検品してください。':[['袋','place','地点'],['に','particle','助词'],['破れや汚れ','subject','主语'],['が','particle','助词'],['ないか、','predicate','状态'],['検品してください。','predicate','谓语']],
+    '袋が一つ破れています。報告します。':[['袋','subject','主语'],['が','particle','助词'],['一つ','adverb','数量'],['破れています。','predicate','谓语'],['報告します。','predicate','谓语']],
+    '野菜を洗浄してから、決められた大きさに切ってください。':[['野菜','object','对象'],['を','particle','助词'],['洗浄してから、','predicate','动作'],['決められた大きさ','object','对象'],['に','particle','助词'],['切ってください。','predicate','谓语']],
+    'わかりました。洗浄が終わったら確認をお願いします。':[['わかりました。','predicate','谓语'],['洗浄','subject','主语'],['が','particle','助词'],['終わったら','time','时间'],['確認','object','对象'],['を','particle','助词'],['お願いします。','predicate','谓语']],
+    'はい。作業手順書を見ながら進めてください。':[['はい。','other','应答'],['作業手順書','object','对象'],['を','particle','助词'],['見ながら','adverb','方式'],['進めてください。','predicate','谓语']],
+    'はい、手順を確認します。':[['はい、','other','应答'],['手順','object','对象'],['を','particle','助词'],['確認します。','predicate','谓语']],
+    '商品を決められた量ずつ袋に入れてください。':[['商品','object','对象'],['を','particle','助词'],['決められた量ずつ','adverb','数量'],['袋','place','地点'],['に','particle','助词'],['入れてください。','predicate','谓语']],
+    'はい。ラベルの日付も確認しますか。':[['はい。','other','应答'],['ラベル','object','名词'],['の','particle','助词'],['日付','object','对象'],['も','particle','助词'],['確認しますか。','predicate','谓语']],
+    'はい。賞味期限と表示に間違いがないか確認してください。':[['はい。','other','应答'],['賞味期限と表示','object','对象'],['に','particle','助词'],['間違い','subject','主语'],['が','particle','助词'],['ないか','predicate','状态'],['確認してください。','predicate','谓语']],
+    '確認しました。問題ありません。':[['確認しました。','predicate','谓语'],['問題ありません。','predicate','谓语']],
+    'すみません。この商品に異物が入っているようです。':[['すみません。','other','招呼'],['この商品','place','地点'],['に','particle','助词'],['異物','subject','主语'],['が','particle','助词'],['入っているようです。','predicate','谓语']],
+    'わかりました。作業を止めて、すぐに知らせてください。':[['わかりました。','predicate','谓语'],['作業','object','对象'],['を','particle','助词'],['止めて、','predicate','动作'],['すぐに','adverb','副词'],['知らせてください。','predicate','谓语']],
+    'はい。該当する商品を分けておきます。':[['はい。','other','应答'],['該当する商品','object','对象'],['を','particle','助词'],['分けておきます。','predicate','谓语']],
+    '自分で判断せず、指示を待ってください。':[['自分で','adverb','方式'],['判断せず、','predicate','动作'],['指示','object','对象'],['を','particle','助词'],['待ってください。','predicate','谓语']],
+    '機械からいつもと違う音がします。':[['機械','place','起点'],['から','particle','助词'],['いつもと違う音','subject','主语'],['が','particle','助词'],['します。','predicate','谓语']],
+    '知らせてくれてありがとう。機械に触らず、ここで待ってください。':[['知らせてくれてありがとう。','predicate','谓语'],['機械','object','对象'],['に','particle','助词'],['触らず、','predicate','动作'],['ここ','place','地点'],['で','particle','助词'],['待ってください。','predicate','谓语']],
+    'はい。機械には触らず、ここで待ちます。':[['はい。','other','应答'],['機械','object','对象'],['には','particle','助词'],['触らず、','predicate','动作'],['ここ','place','地点'],['で','particle','助词'],['待ちます。','predicate','谓语']],
+    '担当者が確認します。指示があるまで操作しないでください。':[['担当者','subject','主语'],['が','particle','助词'],['確認します。','predicate','谓语'],['指示','subject','主语'],['が','particle','助词'],['あるまで','time','时间'],['操作しないでください。','predicate','谓语']]
+  };
+  const WORD_IMG={'担当する':'sagyou-v168.svg','包装ライン':'berutokonbea-v188.svg','よろしくお願いします':'anata-v002.svg','作業場':'sagyou-v168.svg','消毒する':'shoudoku-v184.svg','着用する':'sagyougi-v185.svg','手袋':'tebukuro-v186.svg','原材料':'genzairyou-v166.svg','数量':'keiryou-v176.svg','伝票':'kiroku-v193.svg','破れる':'furyouhin-v191.svg','検品':'kenpin-v170.svg','洗浄する':'senjou-v171.svg','決められた':'tejun-v194.svg','大きさ':'keiryou-v176.svg','作業手順書':'tejun-v194.svg','決められた量':'keiryou-v176.svg','袋':'housou-v165.svg','ラベル':'housou-v165.svg','賞味期限':'shoumikigen-v180.svg','表示':'kiroku-v193.svg','異物':'ibutsukonnyuu-v179.svg','作業を止める':'sagyou-v168.svg','該当する':'kensa-v207.svg','分ける':'furyouhin-v191.svg','指示':'houkoku-v210.svg','機械':'kikai-v189.svg','いつもと違う':'ijou-v209.svg','触る':'tebukuro-v186.svg','担当者':'sagyougi-v185.svg','操作する':'kikai-v189.svg'};
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const visited=()=>{try{return new Set(JSON.parse(localStorage.getItem('koto-food-scenes-v1')||'[]'));}catch(_){return new Set();}};
+  const markVisited=id=>{try{const s=visited();s.add(id);localStorage.setItem('koto-food-scenes-v1',JSON.stringify([...s]));}catch(_){}};
+  const progressData=()=>{
+    let st={};try{st=JSON.parse(localStorage.getItem('jpStudyApp_v1')||'{}');}catch(_){}
+    const known=new Set(Array.isArray(st.known)?st.known:[]);
+    const wordDone=[...known].filter(id=>/^v(1[6-9]\d|20\d|210)$/.test(id)).length;
+    const examKeys=['industryKnowledgeSessions','industrySafetySessions','industryQuizSessions','industryLanguageSessions','industryPracticalSessions','industryListeningSessions'];
+    const examDone=examKeys.filter(k=>Array.isArray(st[k])&&st[k].length).length;
+    const talkDone=visited().size;
+    const pct=Math.round((talkDone/SCENES.length+wordDone/50+examDone/6)/3*100);
+    return {talkDone,wordDone,examDone,pct};
+  };
   const head=document.createElement('div'); head.className='koto-food-head';
-  head.innerHTML='<p class="koto-eyebrow">工場の現場で使う日本語。</p><h2 class="koto-custom-title">食品製造業 <span class="koto-food-badge">特定技能1号</span></h2><p class="koto-row-sub">工場で働くための、現場で使える日本語を学びましょう。</p>';
   const hero=page.querySelector(':scope > .koto-legacy-hero');
-  if(hero) hero.after(head); else page.prepend(head);
+  const heroWrap=document.createElement('div'); heroWrap.className='koto-food-hero';
+  const heroImg=document.createElement('img');
+  heroImg.src='./images/covers/food-line.svg'; heroImg.alt='食品工場の包装ライン'; heroImg.loading='eager'; heroImg.decoding='async';
+  heroWrap.innerHTML='<span class="koto-food-hero-badge"><i></i>特定技能1号</span>';
+  heroWrap.prepend(heroImg);
+  if(hero) hero.replaceWith(heroWrap); else page.prepend(heroWrap);
+  head.innerHTML='<h2 class="koto-custom-title">食品製造業</h2><p class="koto-food-sub">工場で働くための、現場で使える日本語。</p><span class="koto-food-rule"></span>';
+  heroWrap.after(head);
+  const progress=document.createElement('section'); progress.className='koto-food-progress';
+  const renderProgress=()=>{
+    const p=progressData();
+    progress.innerHTML='<div class="koto-food-progress-top"><span class="koto-food-progress-icon" aria-hidden="true">▤</span><h3>今週の進み具合</h3><strong>'+p.pct+'<small>%</small></strong></div>'
+      +'<div class="koto-food-progress-bar"><i style="width:'+p.pct+'%"></i></div>'
+      +'<div class="koto-food-progress-grid">'
+      +'<div><span class="koto-food-stat-icon is-talk" aria-hidden="true">◉</span><p>会話<b>'+p.talkDone+'<small>/'+SCENES.length+'</small></b></p></div>'
+      +'<div><span class="koto-food-stat-icon is-words" aria-hidden="true">▤</span><p>語彙<b>'+p.wordDone+'<small>/50</small></b></p></div>'
+      +'<div><span class="koto-food-stat-icon is-exam" aria-hidden="true">✓</span><p>試験<b>'+p.examDone+'<small>/6</small></b></p></div>'
+      +'</div>';
+  };
+  renderProgress(); head.after(progress);
   const tabs=document.createElement('div'); tabs.className='koto-food-tabs';
   const panels={}; const labels=[['talk','現場会話'],['words','語彙'],['exam','試験対策']];
   labels.forEach(([key,label],i)=>{
     const b=document.createElement('button');b.type='button';b.textContent=label;b.className=i===0?'is-active':'';
-    b.addEventListener('click',()=>{tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('is-active',x===b));Object.entries(panels).forEach(([k,pn])=>pn.hidden=k!==key);stopAllAudio();});
+    b.addEventListener('click',()=>{tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('is-active',x===b));Object.entries(panels).forEach(([k,pn])=>pn.hidden=k!==key);stopAllAudio();releaseMicrophone();renderProgress();});
     tabs.append(b);
     const pn=document.createElement('section');pn.className='koto-food-panel';pn.hidden=i!==0;panels[key]=pn;
   });
-  head.after(tabs); tabs.after(panels.talk,panels.words,panels.exam);
+  progress.after(tabs); tabs.after(panels.talk,panels.words,panels.exam);
   [...page.children].forEach(node=>{
-    if(node===hero||node===head||node===tabs||Object.values(panels).includes(node))return;
+    if(node===heroWrap||node===head||node===progress||node===tabs||Object.values(panels).includes(node))return;
     const txt=node.textContent||'';
     if(node.classList?.contains('section')||node.tagName==='H2'){node.remove();return;}
     let key='talk';
     if(node.classList?.contains('industry-hero-card')||node.classList?.contains('industry-roleplay-card'))key='talk';
-    else
-    if(/分主题词汇|配对训练|生产流程/.test(txt))key='words';
+    else if(/分主题词汇|配对训练|生产流程/.test(txt))key='words';
     else if(/工厂常用指令/.test(txt))key='talk';
     else if(/听力|考核|考试|测验|小测|情景考试|综合/.test(txt))key='exam';
     panels[key].append(node);
   });
-  // chip active state: scene tabs re-render with inline bg (active != #fff);
-  // mirror it into .is-active for the open-layout CSS, strip leading emoji.
-  const syncChips=()=>{
-    page.querySelectorAll('#industrySceneTabs button').forEach(b=>{
-      b.classList.toggle('is-active',!!b.style.background&&b.style.background!=='rgb(255, 255, 255)'&&b.style.background!=='#fff');
-      b.textContent=b.textContent.replace(/^[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F\s]+/u,'');
+  // ---- 现场会話总览: 今日の現場场景卡片 ----
+  const talkPanel=panels.talk;
+  const sceneCard=[...talkPanel.children].find(n=>n.querySelector?.('#industrySceneTabs'));
+  const heroCard=talkPanel.querySelector('.industry-hero-card'); if(heroCard)heroCard.hidden=true;
+  const roleplayCard=talkPanel.querySelector('.industry-roleplay-card');
+  const overview=document.createElement('div'); overview.className='koto-food-overview';
+  overview.innerHTML='<div class="koto-food-section-head"><h3><i></i>今日の現場</h3><span>すべて見る ›</span></div><div class="koto-food-scene-grid"></div>';
+  talkPanel.prepend(overview);
+  const grid=overview.querySelector('.koto-food-scene-grid');
+  const detail=document.createElement('div'); detail.className='koto-food-detail'; detail.hidden=true;
+  overview.after(detail);
+  if(sceneCard)sceneCard.hidden=true;
+  const renderSceneCards=()=>{
+    const done=visited(); const next=SCENES.find(s=>!done.has(s.id))?.id;
+    grid.innerHTML='';
+    SCENES.forEach((s,i)=>{
+      const card=document.createElement('button'); card.type='button'; card.className='koto-food-scene-card';
+      const state=done.has(s.id)?'done':(s.id===next?'next':'todo');
+      card.innerHTML='<span class="koto-food-scene-img"><img src="./images/thumbs/'+s.img+'.svg" alt="" loading="lazy" decoding="async"><span class="koto-food-scene-state is-'+state+'" aria-hidden="true">'+(state==='done'?'✓':state==='next'?'▶':'')+'</span></span>'
+        +'<span class="koto-food-scene-title">'+esc(s.title)+'</span><span class="koto-food-scene-core" lang="ja">'+esc(s.core)+'</span>';
+      card.addEventListener('click',()=>openScene(i));
+      grid.append(card);
     });
   };
-  syncChips();
-  const sceneTabs=document.getElementById('industrySceneTabs');
-  if(sceneTabs)new MutationObserver(syncChips).observe(sceneTabs,{childList:true});
+  const legoHtml=jp=>{
+    const blocks=LEGO[jp]||[[jp,'predicate','谓语']];
+    const total=blocks.reduce((n,b)=>n+b[0].length,0);
+    const fs=total<=14?17:total<=20?15:total<=27?13:11.5;
+    return '<div class="koto-food-lego-blocks" style="--lego-font:'+fs+'px">'
+      +blocks.map(([text,type,label])=>'<span class="koto-food-lego-item" style="flex-grow:'+(text.length+1.2)+'"><b class="koto-food-lego-chip is-'+type+'">'+esc(text)+'</b><small>'+esc(label)+'</small></span>').join('')
+      +'</div>';
+  };
+  const openScene=index=>{
+    const meta=SCENES[index]; if(!meta)return;
+    const tabButtons=[...page.querySelectorAll('#industrySceneTabs button')];
+    if(tabButtons[index])tabButtons[index].click();
+    const host=document.getElementById('industrySceneContent'); if(!host)return;
+    const lines=[...host.querySelectorAll(':scope > .lesson')].map(card=>{
+      const ps=card.querySelectorAll('p');
+      return {who:card.querySelector('b')?.textContent?.trim()||'',jp:ps[0]?.textContent?.trim()||'',zh:ps[1]?.textContent?.trim()||''};
+    }).filter(l=>l.jp);
+    const vocabCard=[...host.querySelectorAll(':scope > .card')].pop();
+    const vocab=vocabCard?[...vocabCard.querySelectorAll(':scope > div > div')].map(item=>({
+      jp:item.querySelector('b')?.textContent?.trim()||'',
+      kana:item.querySelector('.kana')?.textContent?.trim()||'',
+      zh:item.querySelector('.meaning')?.textContent?.trim()||''
+    })).filter(w=>w.jp):[];
+    const note=host.querySelector(':scope > .notice')?.textContent?.trim()||'';
+    markVisited(meta.id);
+    overview.hidden=true; if(roleplayCard)roleplayCard.hidden=true;
+    [...talkPanel.children].forEach(n=>{if(n!==overview&&n!==detail&&n!==sceneCard&&n!==heroCard)n.hidden=true;});
+    detail.hidden=false;
+    detail.innerHTML='<div class="koto-food-detail-top"><button type="button" class="koto-food-back">‹ 戻る</button><h3>'+esc(meta.title)+'</h3><span class="koto-food-count">'+(index+1)+' / '+SCENES.length+'<i></i></span></div>'
+      +'<img class="koto-food-detail-banner" src="./images/covers/'+meta.img+'.svg" alt="" decoding="async">'
+      +'<p class="koto-food-detail-cap">'+esc(meta.cap)+'</p><span class="koto-food-rule is-center"></span>'
+      +'<div class="koto-food-bubbles"></div>'
+      +'<section class="koto-food-lego-card"><h4><span aria-hidden="true">▦</span> 文の組み立て・乐高拆解</h4><div class="koto-food-lego-host"></div><p class="koto-food-shadow-status" aria-live="polite"></p></section>'
+      +(vocab.length?'<section class="koto-food-vocab"><h4><span aria-hidden="true">◐</span> 本場の重点</h4><div class="koto-food-vocab-grid">'
+        +vocab.map(w=>'<button type="button" class="koto-food-vocab-card" data-word="'+esc(w.kana||w.jp)+'"><img src="./images/words/'+(WORD_IMG[w.jp]||'sagyou-v168.svg')+'" alt="" loading="lazy" decoding="async"><b lang="ja">'+esc(w.jp)+'</b><small>'+esc(w.zh)+'</small></button>').join('')
+        +'</div></section>':'')
+      +'<div class="koto-food-detail-actions"><button type="button" class="koto-food-replay">↻ もう一度聞く</button><button type="button" class="koto-food-roleplay-start">角色扮演を始める ›</button></div>'
+      +(note?'<p class="koto-food-note">'+esc(note)+'</p>':'');
+    const bubbles=detail.querySelector('.koto-food-bubbles');
+    const legoHost=detail.querySelector('.koto-food-lego-host');
+    const status=detail.querySelector('.koto-food-shadow-status');
+    const selectLine=i=>{
+      bubbles.querySelectorAll('.koto-food-bubble').forEach((b,j)=>b.classList.toggle('is-selected',j===i));
+      legoHost.innerHTML=legoHtml(lines[i].jp);
+      status.textContent='';
+    };
+    lines.forEach((line,i)=>{
+      const mine=line.who==='あなた';
+      const bubble=document.createElement('article');
+      bubble.className='koto-food-bubble'+(mine?' is-mine':'');
+      bubble.innerHTML='<span class="koto-food-avatar" aria-hidden="true">'+esc(mine?'あ':(line.who[0]||'リ'))+'</span>'
+        +'<div class="koto-food-bubble-main"><span class="koto-food-who">'+esc(line.who)+'</span>'
+        +'<p class="koto-food-jp" lang="ja">'+esc(line.jp)+'</p><p class="koto-food-zh">'+esc(line.zh)+'</p></div>'
+        +'<span class="koto-food-bubble-actions"><button type="button" class="koto-food-play" aria-label="播放这句话">▶</button>'
+        +(mine?'<button type="button" class="koto-food-mic" aria-label="跟读这句话"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>':'')
+        +'</span>';
+      bubble.addEventListener('click',e=>{if(!e.target.closest('button'))selectLine(i);});
+      bubble.querySelector('.koto-food-play').addEventListener('click',()=>{selectLine(i);playText(line.jp);});
+      bubble.querySelector('.koto-food-mic')?.addEventListener('click',e=>{selectLine(i);shadowText(line.jp,e.currentTarget,status);});
+      bubbles.append(bubble);
+    });
+    selectLine(Math.min(2,lines.length-1));
+    detail.querySelectorAll('.koto-food-vocab-card').forEach(card=>card.addEventListener('click',()=>playText(card.dataset.word)));
+    detail.querySelector('.koto-food-back').addEventListener('click',()=>{
+      stopAllAudio(); releaseMicrophone();
+      detail.hidden=true; overview.hidden=false;
+      [...talkPanel.children].forEach(n=>{if(n!==detail&&n!==sceneCard&&n!==heroCard)n.hidden=false;});
+      renderSceneCards(); renderProgress();
+      window.scrollTo({top:0,behavior:'instant'});
+    });
+    detail.querySelector('.koto-food-replay').addEventListener('click',()=>{
+      const texts=lines.map(l=>l.jp);
+      if(window.KotonohaAudio?.playSequence)window.KotonohaAudio.playSequence(texts);
+      else if(texts[0])playText(texts[0]);
+    });
+    detail.querySelector('.koto-food-roleplay-start').addEventListener('click',()=>{
+      detail.querySelector('.koto-food-back').click();
+      const start=document.querySelector('#industryRoleplay button');
+      if(start)start.click();
+      roleplayCard?.scrollIntoView({behavior:'instant',block:'start'});
+    });
+    renderProgress();
+    window.scrollTo({top:0,behavior:'instant'});
+  };
+  renderSceneCards();
+  // ---- 語彙: 词行补一词一图 (manifest 映射, 重渲染后自动补) ----
+  let wordManifest=null;
+  const decorateWords=()=>{
+    if(!wordManifest)return;
+    const words=Array.isArray(window.KOTONOHA_WORDS)?window.KOTONOHA_WORDS:[];
+    page.querySelectorAll('#industryWordList .word').forEach(row=>{
+      if(row.querySelector('.koto-food-word-img'))return;
+      const jp=row.querySelector('.jp')?.textContent?.trim();
+      const word=words.find(w=>w.jp===jp&&w.pos==='行业词汇');
+      const file=word&&wordManifest[word.id];
+      if(!file)return;
+      const img=document.createElement('img');
+      img.className='koto-food-word-img'; img.src='./images/words/'+file; img.alt=''; img.loading='lazy'; img.decoding='async';
+      row.prepend(img);
+    });
+  };
+  fetch('./images/words/manifest.json',{cache:'force-cache'}).then(r=>r.ok?r.json():null).then(m=>{wordManifest=m;decorateWords();}).catch(()=>{});
+  const wordList=document.getElementById('industryWordList');
+  if(wordList)new MutationObserver(decorateWords).observe(wordList,{childList:true});
   page.querySelectorAll('.industry-chip-row button[onclick*="renderIndustryWords"]').forEach(b=>{
     b.addEventListener('click',()=>{b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('is-active',x===b));});
   });
+  // ---- 試験対策: 顶部温度确认横幅图 ----
+  const examBanner=document.createElement('div'); examBanner.className='koto-food-exam-banner';
+  examBanner.innerHTML='<img src="./images/covers/food-temperature.svg" alt="" loading="lazy" decoding="async"><span>温度を確認します</span>';
+  panels.exam.prepend(examBanner);
 };
 
 const enhanceDemonstrative = () => {

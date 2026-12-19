@@ -2444,3 +2444,115 @@ body.koto-v2 #koto-reading-mount .reading-autonext-row{display:flex;align-items:
 body.koto-v2 #koto-reading-mount .reading-autonext-label{font-size:12.5px;color:#4A5D50}
 body.koto-v2 #koto-reading-mount .reading-autonext-toggle{min-height:0!important;height:30px!important;padding:0 16px!important;border-radius:999px!important;border:1px solid #E7DEC9!important;background-color:#FFF9F0!important;color:#4A5D50!important;font-size:13px!important;cursor:pointer}
 body.koto-v2 #koto-reading-mount .reading-autonext-toggle.is-on{background-color:#2C4A38!important;border-color:#2C4A38!important;color:#FFFDF8!important}
+
+/* ===== 食品製造業内页照效果图 (Quinn 2026-12-19 拍板) =====
+   主入口学習页テーマ区一行不动,只改点进去的内页。
+   总览: 主图+大标题+进度卡+三标签+今日の現場两列场景卡;
+   详情: 横幅图+气泡对话+乐高拆解+重点词汇图。
+   防抖/去雾: 纯色卡面 #FFF9F0, 无 backdrop/动画/纹理/滤镜. */
+body.koto-v2 #industry.koto-food-v2{color:#1C3D2E}
+body.koto-v2 #industry.koto-food-v2 .koto-food-hero{position:relative;border-radius:18px;overflow:hidden;margin-bottom:16px}
+body.koto-v2 #industry.koto-food-v2 .koto-food-hero img{display:block;width:100%;height:218px;object-fit:cover}
+body.koto-v2 #industry.koto-food-v2 .koto-food-hero-badge{position:absolute;right:14px;bottom:14px;display:inline-flex;align-items:center;gap:7px;background:#FFF9F0;color:#274C3D;font-size:13px;font-weight:700;padding:7px 14px;border-radius:999px}
+body.koto-v2 #industry.koto-food-v2 .koto-food-hero-badge i{width:8px;height:8px;border-radius:50%;background:#E07B4C}
+body.koto-v2 #industry.koto-food-v2 .koto-food-head .koto-custom-title{font-family:var(--font-serif);font-size:40px!important;font-weight:700;color:#17382A!important;line-height:1.2;margin:0 0 6px!important;letter-spacing:.02em}
+body.koto-v2 #industry.koto-food-v2 .koto-food-sub{font-size:16px!important;font-weight:600;color:#24402F!important;margin:0!important;line-height:1.6}
+body.koto-v2 #industry.koto-food-v2 .koto-food-rule{display:block;width:44px;height:3px;border-radius:2px;background:#E07B4C;margin:12px 0 16px}
+body.koto-v2 #industry.koto-food-v2 .koto-food-rule.is-center{margin:10px auto 16px}
+body.koto-v2 #industry.koto-food-v2 .koto-food-progress{background:#FFF9F0;border:1px solid #EFE3CC;border-radius:20px;padding:18px 18px 14px;margin-bottom:16px}
+body.koto-v2 #industry.koto-food-v2 .koto-food-progress-top{display:flex;align-items:center;gap:12px}
+body.koto-v2 #industry.koto-food-v2 .koto-food-progress-icon{width:44px;height:44px;border-radius:50%;background:#E3EBD8;color:#5F7D4F;display:grid;place-items:center;font-size:20px;flex:0 0 auto}
+body.koto-v2 #industry.koto-food-v2 .koto-food-progress-top h3{font-size:17px;font-weight:700;color:#1C3D2E;margin:0;flex:1}
+body.koto-v2 #industry.koto-food-v2 .koto-food-progress-top strong{font-family:var(--font-serif);font-size:38px;line-height:1;color:#274C3D;border-bottom:3px solid #E07B4C;padding-bottom:3px}
+body.koto-v2 #industry.koto-food-v2 .koto-food-progress-top strong small{font-size:20px}
+body.koto-v2 #industry.koto-food-v2 .koto-food-progress-bar{height:14px;border-radius:999px;background:#EFE6D2;margin:16px 0 14px;overflow:hidden}
+body.koto-v2 #industry.koto-food-v2 .koto-food-progress-bar i{display:block;height:100%;border-radius:999px;background:#8FAE7E}
+body.koto-v2 #industry.koto-food-v2 .koto-food-progress-grid{display:flex;border-top:1px solid #EFE3CC;padding-top:14px}
+body.koto-v2 #industry.koto-food-v2 .koto-food-progress-grid>div{flex:1;display:flex;align-items:center;gap:10px;justify-content:center}
+body.koto-v2 #industry.koto-food-v2 .koto-food-progress-grid>div+div{border-left:1px solid #EFE3CC}
+body.koto-v2 #industry.koto-food-v2 .koto-food-stat-icon{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:17px;flex:0 0 auto;background:#E3EBD8;color:#5F7D4F}
+body.koto-v2 #industry.koto-food-v2 .koto-food-stat-icon.is-words{background:#F7E3D3;color:#C96F4A}
+body.koto-v2 #industry.koto-food-v2 .koto-food-progress-grid p{margin:0!important;font-size:13px!important;font-weight:600;color:#3E5546!important;line-height:1.35!important}
+body.koto-v2 #industry.koto-food-v2 .koto-food-progress-grid b{display:block;font-family:var(--font-serif);font-size:24px;color:#274C3D;line-height:1.2}
+body.koto-v2 #industry.koto-food-v2 .koto-food-progress-grid b small{font-size:14px;color:#7A8B7E;font-weight:600}
+body.koto-v2 #industry.koto-food-v2 .koto-food-tabs{display:flex;gap:10px;margin:0 0 20px}
+body.koto-v2 #industry.koto-food-v2 .koto-food-tabs button{flex:1;height:48px;border-radius:999px!important;border:1px solid #E7DEC9!important;background-color:#FFF9F0!important;background-image:none!important;color:#33523F!important;font-family:var(--font-serif);font-size:16px;font-weight:700;cursor:pointer;box-shadow:none!important;margin:0!important;padding:0 6px}
+body.koto-v2 #industry.koto-food-v2 .koto-food-tabs button.is-active{background-color:#274C3D!important;border-color:#274C3D!important;color:#FFF9F0!important}
+body.koto-v2 #industry.koto-food-v2 .koto-food-section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+body.koto-v2 #industry.koto-food-v2 .koto-food-section-head h3{display:flex;align-items:center;gap:9px;font-family:var(--font-serif);font-size:21px;font-weight:700;color:#17382A;margin:0}
+body.koto-v2 #industry.koto-food-v2 .koto-food-section-head h3 i{width:5px;height:22px;border-radius:3px;background:#E07B4C}
+body.koto-v2 #industry.koto-food-v2 .koto-food-section-head span{font-size:14px;font-weight:600;color:#5F7263}
+body.koto-v2 #industry.koto-food-v2 .koto-food-scene-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+body.koto-v2 #industry.koto-food-v2 .koto-food-scene-card{display:flex;flex-direction:column;align-items:stretch;text-align:left;background:#FFF9F0;border:1px solid #EFE3CC;border-radius:16px;padding:0 0 13px;overflow:hidden;cursor:pointer;box-shadow:none!important;font-family:inherit}
+body.koto-v2 #industry.koto-food-v2 .koto-food-scene-img{position:relative;display:block}
+body.koto-v2 #industry.koto-food-v2 .koto-food-scene-img img{display:block;width:100%;height:104px;object-fit:cover}
+body.koto-v2 #industry.koto-food-v2 .koto-food-scene-state{position:absolute;top:9px;right:9px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:700;color:#FFF9F0;background:rgba(255,249,240,.88);border:2px solid rgba(255,249,240,.95)}
+body.koto-v2 #industry.koto-food-v2 .koto-food-scene-state.is-done{background:#6E9A5B}
+body.koto-v2 #industry.koto-food-v2 .koto-food-scene-state.is-next{background:#E07B4C;font-size:12px}
+body.koto-v2 #industry.koto-food-v2 .koto-food-scene-title{font-size:17px;font-weight:700;color:#1C3D2E;padding:11px 13px 2px;line-height:1.4}
+body.koto-v2 #industry.koto-food-v2 .koto-food-scene-core{font-size:13px;font-weight:600;color:#5F7263;padding:0 13px;line-height:1.5}
+/* 详情 */
+body.koto-v2 #industry.koto-food-v2 .koto-food-detail-top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+body.koto-v2 #industry.koto-food-v2 .koto-food-back{flex:0 0 auto;min-height:42px!important;padding:0 17px;border-radius:999px!important;border:1px solid #E7DEC9!important;background:#FFF9F0!important;color:#274C3D!important;font-size:15px;font-weight:700;cursor:pointer;box-shadow:none!important}
+body.koto-v2 #industry.koto-food-v2 .koto-food-detail-top h3{flex:1;text-align:center;font-size:18px;font-weight:700;color:#17382A;margin:0}
+body.koto-v2 #industry.koto-food-v2 .koto-food-count{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;background:#E9EFE0;color:#33523F;font-size:14px;font-weight:700;padding:8px 14px;border-radius:999px}
+body.koto-v2 #industry.koto-food-v2 .koto-food-count i{width:8px;height:8px;border-radius:50%;background:#E07B4C}
+body.koto-v2 #industry.koto-food-v2 .koto-food-detail-banner{display:block;width:100%;height:190px;object-fit:cover;border-radius:18px}
+body.koto-v2 #industry.koto-food-v2 .koto-food-detail-cap{text-align:center;font-size:15px!important;font-weight:700;color:#33523F!important;margin:13px 0 0!important}
+body.koto-v2 #industry.koto-food-v2 .koto-food-bubbles{display:flex;flex-direction:column;gap:14px;margin-bottom:16px}
+body.koto-v2 #industry.koto-food-v2 .koto-food-bubble{display:flex;gap:12px;align-items:flex-start;background:#FFF9F0;border:1.5px solid transparent;border-radius:22px;padding:17px 16px;width:94%;box-sizing:border-box;cursor:pointer}
+body.koto-v2 #industry.koto-food-v2 .koto-food-bubble.is-mine{align-self:flex-end;flex-direction:row-reverse;background:#DCE8CF}
+body.koto-v2 #industry.koto-food-v2 .koto-food-bubble.is-selected{border-color:#E39A6B}
+body.koto-v2 #industry.koto-food-v2 .koto-food-avatar{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:#E9EFE0;color:#5F7D4F;display:grid;place-items:center;font-family:var(--font-serif);font-size:18px;font-weight:700}
+body.koto-v2 #industry.koto-food-v2 .koto-food-bubble.is-mine .koto-food-avatar{background:#FFF9F0}
+body.koto-v2 #industry.koto-food-v2 .koto-food-bubble-main{flex:1;min-width:0}
+body.koto-v2 #industry.koto-food-v2 .koto-food-bubble.is-mine .koto-food-bubble-main{text-align:left}
+body.koto-v2 #industry.koto-food-v2 .koto-food-who{display:inline-block;background:#DCE8CF;color:#33523F;font-size:12px;font-weight:700;padding:3px 11px;border-radius:999px;margin-bottom:8px}
+body.koto-v2 #industry.koto-food-v2 .koto-food-bubble.is-mine .koto-food-who{background:#FFF9F0}
+body.koto-v2 #industry.koto-food-v2 .koto-food-jp{font-family:var(--font-serif);font-size:21px!important;font-weight:700;color:#17382A!important;line-height:1.55!important;margin:0!important}
+body.koto-v2 #industry.koto-food-v2 .koto-food-zh{font-size:14.5px!important;font-weight:600;color:#5F7263!important;line-height:1.6!important;margin:7px 0 0!important}
+body.koto-v2 #industry.koto-food-v2 .koto-food-bubble-actions{display:flex;gap:9px;align-self:flex-end;flex:0 0 auto}
+body.koto-v2 #industry.koto-food-v2 .koto-food-play,body.koto-v2 #industry.koto-food-v2 .koto-food-mic{width:46px;height:46px;min-height:46px!important;border-radius:50%!important;border:0!important;display:grid;place-items:center;cursor:pointer;box-shadow:none!important;padding:0!important}
+body.koto-v2 #industry.koto-food-v2 .koto-food-play{background:#274C3D!important;color:#FFF9F0!important;font-size:15px}
+body.koto-v2 #industry.koto-food-v2 .koto-food-mic{background:#FFF9F0!important;color:#274C3D!important;border:1.5px solid #9DB89A!important}
+body.koto-v2 #industry.koto-food-v2 .koto-food-mic svg{width:21px;height:21px;fill:none;stroke:#274C3D;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body.koto-v2 #industry.koto-food-v2 .koto-food-mic:disabled{opacity:.65;font-size:11px;font-weight:700}
+/* 乐高拆解: 一排横排不换行, 谓语整块合并, 全站统一颜色 */
+body.koto-v2 #industry.koto-food-v2 .koto-food-lego-card,body.koto-v2 #industry.koto-food-v2 .koto-food-vocab{background:#FFF9F0;border:1px solid #EFE3CC;border-radius:20px;padding:17px 15px 15px;margin-bottom:16px}
+body.koto-v2 #industry.koto-food-v2 .koto-food-lego-card h4,body.koto-v2 #industry.koto-food-v2 .koto-food-vocab h4{font-size:16px;font-weight:700;color:#274C3D;margin:0 0 14px}
+body.koto-v2 #industry.koto-food-v2 .koto-food-lego-card h4 span{color:#E07B4C}
+body.koto-v2 #industry.koto-food-v2 .koto-food-lego-blocks{display:flex;flex-wrap:nowrap;gap:6px;align-items:flex-start}
+body.koto-v2 #industry.koto-food-v2 .koto-food-lego-item{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
+body.koto-v2 #industry.koto-food-v2 .koto-food-lego-chip{position:relative;display:block;width:100%;box-sizing:border-box;text-align:center;font-family:var(--font-serif);font-size:var(--lego-font,15px);font-weight:700;line-height:1.4;padding:13px 3px 9px;border-radius:9px;color:#1C3D2E;white-space:nowrap;overflow:hidden}
+body.koto-v2 #industry.koto-food-v2 .koto-food-lego-chip::before{content:"";position:absolute;top:4px;left:12%;right:12%;height:5px;border-radius:3px;background:rgba(255,255,255,.4)}
+body.koto-v2 #industry.koto-food-v2 .koto-food-lego-chip.is-time{background:#EAD9A8}
+body.koto-v2 #industry.koto-food-v2 .koto-food-lego-chip.is-topic,body.koto-v2 #industry.koto-food-v2 .koto-food-lego-chip.is-subject{background:#9DB89A}
+body.koto-v2 #industry.koto-food-v2 .koto-food-lego-chip.is-object,body.koto-v2 #industry.koto-food-v2 .koto-food-lego-chip.is-place{background:#E39A6B}
+body.koto-v2 #industry.koto-food-v2 .koto-food-lego-chip.is-particle{background:#C96F4A;color:#FFF9F0}
+body.koto-v2 #industry.koto-food-v2 .koto-food-lego-chip.is-predicate{background:#274C3D;color:#FFF9F0}
+body.koto-v2 #industry.koto-food-v2 .koto-food-lego-chip.is-adverb{background:#B7C9AE}
+body.koto-v2 #industry.koto-food-v2 .koto-food-lego-chip.is-other{background:#F1E4C8}
+body.koto-v2 #industry.koto-food-v2 .koto-food-lego-item small{font-size:12px;font-weight:600;color:#5F7263;white-space:nowrap}
+body.koto-v2 #industry.koto-food-v2 .koto-food-shadow-status{margin:10px 2px 0!important;font-size:13px!important;font-weight:600;color:#3E5546!important;line-height:1.5!important}
+body.koto-v2 #industry.koto-food-v2 .koto-food-shadow-status:empty{display:none}
+body.koto-v2 #industry.koto-food-v2 .koto-food-vocab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+body.koto-v2 #industry.koto-food-v2 .koto-food-vocab-card{display:flex;flex-direction:column;align-items:center;background:#FFFCF4;border:1px solid #EFE3CC;border-radius:16px;padding:10px 6px 11px;cursor:pointer;box-shadow:none!important;font-family:inherit;min-width:0}
+body.koto-v2 #industry.koto-food-v2 .koto-food-vocab-card img{width:100%;height:72px;object-fit:cover;border-radius:11px;margin-bottom:9px}
+body.koto-v2 #industry.koto-food-v2 .koto-food-vocab-card b{font-family:var(--font-serif);font-size:16px;color:#17382A;line-height:1.4;text-align:center}
+body.koto-v2 #industry.koto-food-v2 .koto-food-vocab-card small{font-size:12.5px;font-weight:600;color:#5F7263;margin-top:2px;text-align:center}
+body.koto-v2 #industry.koto-food-v2 .koto-food-detail-actions{display:flex;gap:12px;margin-bottom:14px}
+body.koto-v2 #industry.koto-food-v2 .koto-food-replay{flex:1;min-height:54px!important;border-radius:16px!important;border:1px solid #E7DEC9!important;background:#FFF9F0!important;color:#274C3D!important;font-size:16px;font-weight:700;cursor:pointer;box-shadow:none!important}
+body.koto-v2 #industry.koto-food-v2 .koto-food-roleplay-start{flex:1.25;min-height:54px!important;border-radius:16px!important;border:0!important;background:#274C3D!important;color:#FFF9F0!important;font-size:16px;font-weight:700;cursor:pointer;box-shadow:none!important}
+body.koto-v2 #industry.koto-food-v2 .koto-food-note{font-size:13px!important;font-weight:600;color:#7A8B7E!important;line-height:1.7!important;margin:0 2px 18px!important}
+/* 語彙词行一词一图 + 試験横幅; 旧卡片统一奶白实底 */
+body.koto-v2 #industry.koto-food-v2 .industry-word-list .word{display:flex;align-items:center;gap:14px}
+body.koto-v2 #industry.koto-food-v2 .koto-food-word-img{width:64px;height:64px;border-radius:14px;object-fit:cover;flex:0 0 auto}
+body.koto-v2 #industry.koto-food-v2 .industry-word-list .word>div{flex:1;min-width:0}
+body.koto-v2 #industry.koto-food-v2 .koto-food-exam-banner{position:relative;border-radius:18px;overflow:hidden;margin-bottom:16px}
+body.koto-v2 #industry.koto-food-v2 .koto-food-exam-banner img{display:block;width:100%;height:170px;object-fit:cover}
+body.koto-v2 #industry.koto-food-v2 .koto-food-exam-banner span{position:absolute;right:14px;bottom:14px;background:#FFF9F0;color:#274C3D;font-family:var(--font-serif);font-size:14px;font-weight:700;padding:7px 14px;border-radius:999px}
+body.koto-v2 #industry.koto-food-v2 .card{background:#FFF9F0!important;background-image:none!important;border:1px solid #EFE3CC!important;border-radius:18px!important;box-shadow:none!important;padding:18px!important;margin:0 0 14px!important}
+body.koto-v2 #industry.koto-food-v2 .card>b{font-size:18px;color:#17382A}
+body.koto-v2 #industry.koto-food-v2 .industry-chip-row button{background-color:#FFF9F0!important;background-image:none!important;border:1px solid #E7DEC9!important;color:#33523F!important}
+body.koto-v2 #industry.koto-food-v2 .industry-chip-row button.is-active{background-color:#274C3D!important;border-color:#274C3D!important;color:#FFF9F0!important}
+body.koto-v2 #industry.koto-food-v2 .btn{background:#274C3D!important;color:#FFF9F0!important}
