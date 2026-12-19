@@ -5195,6 +5195,102 @@
       "lesson": "短文読解",
       "category": "読解文",
       "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading20_1": {
+      "src": "audio/reading/tokyo_01.mp3.b64",
+      "text": "朝九時、東京の浅草へ観光に行きます。電車は人がたくさんです。",
+      "reading": "あさくじ、とうきょうのあさくさへかんこうにいきます。でんしゃはひとがたくさんです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading20_2": {
+      "src": "audio/reading/tokyo_02.mp3.b64",
+      "text": "浅草駅から歩いて五分で、赤い雷門が見えます。大きな提灯が有名です。",
+      "reading": "あさくさえきからあるいてごふんで、あかいかみなりもんがみえます。おおきなちょうちんがゆうめいです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading20_3": {
+      "src": "audio/reading/tokyo_03.mp3.b64",
+      "text": "私は雷門の前で写真を撮ります。空は青くて、天気はとてもいいです。",
+      "reading": "わたしはかみなりもんのまえでしゃしんをとります。そらはあおくて、てんきはとてもいいです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading20_4": {
+      "src": "audio/reading/tokyo_04.mp3.b64",
+      "text": "仲見世通りの店で、店員さんは「いらっしゃいませ。人形焼きはいかがですか」と聞きます。",
+      "reading": "なかみせどおりのみせで、てんいんさんは「いらっしゃいませ。にんぎょうやきはいかがですか」とききます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading20_5": {
+      "src": "audio/reading/tokyo_05.mp3.b64",
+      "text": "私は「人形焼きを一つください。いくらですか」と言います。",
+      "reading": "わたしは「にんぎょうやきをひとつください。いくらですか」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading20_6": {
+      "src": "audio/reading/tokyo_06.mp3.b64",
+      "text": "店員さんは「一つ三百円です。抹茶のアイスも五百円です」と言います。",
+      "reading": "てんいんさんは「ひとつさんびゃくえんです。まっちゃのアイスもごひゃくえんです」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading20_7": {
+      "src": "audio/reading/tokyo_07.mp3.b64",
+      "text": "私は「アイスもお願いします」と答えます。",
+      "reading": "わたしは「アイスもおねがいします」とこたえます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading20_8": {
+      "src": "audio/reading/tokyo_08.mp3.b64",
+      "text": "店員さんは「かしこまりました。全部で八百円です。どうぞ」と言います。",
+      "reading": "てんいんさんは「かしこまりました。ぜんぶではっぴゃくえんです。どうぞ」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading20_9": {
+      "src": "audio/reading/tokyo_09.mp3.b64",
+      "text": "人形焼きは熱くて甘いです。抹茶のアイスは冷たくて、とてもおいしいです。",
+      "reading": "にんぎょうやきはあつくてあまいです。まっちゃのアイスはつめたくて、とてもおいしいです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading20_10": {
+      "src": "audio/reading/tokyo_10.mp3.b64",
+      "text": "店員さんは「浅草寺はこの道の先です。気をつけてどうぞ」と言います。",
+      "reading": "てんいんさんは「せんそうじはこのみちのさきです。きをつけてどうぞ」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading20_11": {
+      "src": "audio/reading/tokyo_11.mp3.b64",
+      "text": "私は仲見世通りを歩いて、お寺へ行きます。お土産の店がたくさんあります。",
+      "reading": "わたしはなかみせどおりをあるいて、おてらへいきます。おみやげのみせがたくさんあります。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading20_12": {
+      "src": "audio/reading/tokyo_12.mp3.b64",
+      "text": "夕方、東京タワーを見て、ホテルへ帰ります。今日はとても楽しい一日でした。",
+      "reading": "ゆうがた、とうきょうタワーをみて、ホテルへかえります。きょうはとてもたのしいいちにちでした。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
     }
   },
   "textToEntry": {
@@ -5898,7 +5994,19 @@
     "少し待つと、冷たい生ビールと枝豆が来ます。ビールは泡がたくさんで、とてもきれいです。": "reading19_9",
     "店員さんは「お待たせしました。焼き鳥です。熱いので、気をつけてください」と言います。": "reading19_10",
     "私は焼き鳥を食べます。肉は柔らかくて、とてもおいしいです。": "reading19_11",
-    "食べ終わって、千三百五十円を払います。お腹がいっぱいで、とてもうれしいです。": "reading19_12"
+    "食べ終わって、千三百五十円を払います。お腹がいっぱいで、とてもうれしいです。": "reading19_12",
+    "朝九時、東京の浅草へ観光に行きます。電車は人がたくさんです。": "reading20_1",
+    "浅草駅から歩いて五分で、赤い雷門が見えます。大きな提灯が有名です。": "reading20_2",
+    "私は雷門の前で写真を撮ります。空は青くて、天気はとてもいいです。": "reading20_3",
+    "仲見世通りの店で、店員さんは「いらっしゃいませ。人形焼きはいかがですか」と聞きます。": "reading20_4",
+    "私は「人形焼きを一つください。いくらですか」と言います。": "reading20_5",
+    "店員さんは「一つ三百円です。抹茶のアイスも五百円です」と言います。": "reading20_6",
+    "私は「アイスもお願いします」と答えます。": "reading20_7",
+    "店員さんは「かしこまりました。全部で八百円です。どうぞ」と言います。": "reading20_8",
+    "人形焼きは熱くて甘いです。抹茶のアイスは冷たくて、とてもおいしいです。": "reading20_9",
+    "店員さんは「浅草寺はこの道の先です。気をつけてどうぞ」と言います。": "reading20_10",
+    "私は仲見世通りを歩いて、お寺へ行きます。お土産の店がたくさんあります。": "reading20_11",
+    "夕方、東京タワーを見て、ホテルへ帰ります。今日はとても楽しい一日でした。": "reading20_12"
   },
   "dictionaryToEntry": {
     "ある": "verb_v060",

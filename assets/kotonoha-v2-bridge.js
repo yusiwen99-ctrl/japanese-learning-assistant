@@ -312,7 +312,7 @@ const openLegacyRoute = async target => {
     document.getElementById('n5-review-shortcut')?.remove();
     return;
   }
-  const ESSAY_ARTICLES={'essay-01-osaka':'free-osaka-01','essay-02-tokyo':'free-tokyo-02','essay-03-yaoya':'free-yaoya-03','essay-04-konbini':'free-konbini-04','essay-05-supermarket':'free-supermarket-05','essay-06-sakana':'free-sakana-06','essay-07-gyudon':'free-gyudon-07','essay-08-chuka':'free-chuka-08','essay-09-curry':'free-curry-09','essay-10-sushi':'free-sushi-10','essay-11-ramen':'free-ramen-11','essay-12-izakaya':'free-izakaya-12'};
+  const ESSAY_ARTICLES={'essay-01-osaka':'free-osaka-01','essay-02-tokyo':'free-tokyo-02','essay-03-yaoya':'free-yaoya-03','essay-04-konbini':'free-konbini-04','essay-05-supermarket':'free-supermarket-05','essay-06-sakana':'free-sakana-06','essay-07-gyudon':'free-gyudon-07','essay-08-chuka':'free-chuka-08','essay-09-curry':'free-curry-09','essay-10-sushi':'free-sushi-10','essay-11-ramen':'free-ramen-11','essay-12-izakaya':'free-izakaya-12','essay-13-tokyo':'free-tokyo-13'};
   if (ESSAY_ARTICLES[target]) {
     const ready = await waitFor(() => typeof window.openReadingSource === 'function' && typeof window.openReadingArticle === 'function', 30000);
     if (!ready) { notify('短文内容模块尚未加载，暂时无法打开文章。'); return; }
@@ -343,7 +343,8 @@ const LIBRARY_ITEMS=[
   {id:'essay-09-curry',num:'09',title:'洋食屋・カツカレーとサラダ',sub:'昼の洋食屋・食事',type:'culture',level:'N5',cover:'./images/covers/cover-curry.svg'},
   {id:'essay-10-sushi',num:'10',title:'寿司屋・まぐろとえびの寿司',sub:'夕方の寿司屋・食事',type:'culture',level:'N5',cover:'./images/covers/cover-sushi.svg'},
   {id:'essay-11-ramen',num:'11',title:'ラーメン屋・しょうゆラーメンと味玉',sub:'夜のラーメン屋・食事',type:'culture',level:'N5',cover:'./images/covers/cover-ramen.svg'},
-  {id:'essay-12-izakaya',num:'12',title:'居酒屋・焼き鳥と生ビール',sub:'夜の居酒屋・食事',type:'culture',level:'N5',cover:'./images/covers/cover-izakaya.svg'}
+  {id:'essay-12-izakaya',num:'12',title:'居酒屋・焼き鳥と生ビール',sub:'夜の居酒屋・食事',type:'culture',level:'N5',cover:'./images/covers/cover-izakaya.svg'},
+  {id:'essay-13-tokyo',num:'13',title:'東京・浅草と雷門',sub:'朝の浅草・観光',type:'travel',level:'N5',cover:'./images/covers/cover-asakusa.svg'}
 ];
 const openReadingLibrary=()=>{
   stopAllAudio(); unlockDocumentScroll();
@@ -810,10 +811,10 @@ const enhanceReading = (articleId) => {
   if(banner&&!banner.querySelector('.reading-banner-caption')){banner.querySelectorAll(':scope > :not(img)').forEach(n=>n.remove());}
   host.querySelectorAll('.reading-diagram,.reading-route,.reading-visual').forEach(n=>n.remove());
   const eyebrow=host.querySelector('.reading-article-eyebrow');
-  if(eyebrow&&!eyebrow.querySelector('.reading-level-pill'))eyebrow.textContent=(articleId==='free-yaoya-03'||articleId==='free-konbini-04'||articleId==='free-supermarket-05'||articleId==='free-sakana-06'||articleId==='free-gyudon-07'||articleId==='free-chuka-08'||articleId==='free-curry-09'||articleId==='free-sushi-10'||articleId==='free-ramen-11'||articleId==='free-izakaya-12')?'短文 · 文化・美食':'短文 · 車内アナウンス';
+  if(eyebrow&&!eyebrow.querySelector('.reading-level-pill'))eyebrow.textContent=articleId==='free-tokyo-13'?'短文 · 旅行・街歩き':(articleId==='free-yaoya-03'||articleId==='free-konbini-04'||articleId==='free-supermarket-05'||articleId==='free-sakana-06'||articleId==='free-gyudon-07'||articleId==='free-chuka-08'||articleId==='free-curry-09'||articleId==='free-sushi-10'||articleId==='free-ramen-11'||articleId==='free-izakaya-12')?'短文 · 文化・美食':'短文 · 車内アナウンス';
   const title=host.querySelector('.reading-article-title')||host.querySelector('h2.section'); if(title)title.classList.add('reading-article-title');
-  if(title&&articleId&&!title.querySelector('.reading-title-num'))title.textContent=({'free-tokyo-02':'02 JR東京駅・車内アナウンス','free-yaoya-03':'03 八百屋・朝の商店街','free-konbini-04':'04 コンビニ・夜のおにぎりとおでん','free-supermarket-05':'05 スーパー・半額のお弁当とウーロン茶','free-sakana-06':'06 魚屋・新鮮なまぐろと鮭の刺身','free-gyudon-07':'07 牛丼屋・牛丼と味噌汁','free-chuka-08':'08 中華料理屋・チャーハンと餃子','free-curry-09':'09 洋食屋・カツカレーとサラダ','free-sushi-10':'10 寿司屋・まぐろとえびの寿司','free-ramen-11':'11 ラーメン屋・しょうゆラーメンと味玉','free-izakaya-12':'12 居酒屋・焼き鳥と生ビール'}[articleId]||'01 JR大阪駅・車内アナウンス');
-  host.querySelectorAll('*').forEach(n=>{if(n.children.length===0&&n.textContent)n.textContent=n.textContent.replace(/自由・文化美食\s*·\s*\d+/g,(articleId==='free-yaoya-03'||articleId==='free-konbini-04'||articleId==='free-supermarket-05'||articleId==='free-sakana-06'||articleId==='free-gyudon-07'||articleId==='free-chuka-08'||articleId==='free-curry-09'||articleId==='free-sushi-10'||articleId==='free-ramen-11'||articleId==='free-izakaya-12')?'短文 · 文化・美食':'短文 · 車内アナウンス');});
+  if(title&&articleId&&!title.querySelector('.reading-title-num'))title.textContent=({'free-tokyo-02':'02 JR東京駅・車内アナウンス','free-yaoya-03':'03 八百屋・朝の商店街','free-konbini-04':'04 コンビニ・夜のおにぎりとおでん','free-supermarket-05':'05 スーパー・半額のお弁当とウーロン茶','free-sakana-06':'06 魚屋・新鮮なまぐろと鮭の刺身','free-gyudon-07':'07 牛丼屋・牛丼と味噌汁','free-chuka-08':'08 中華料理屋・チャーハンと餃子','free-curry-09':'09 洋食屋・カツカレーとサラダ','free-sushi-10':'10 寿司屋・まぐろとえびの寿司','free-ramen-11':'11 ラーメン屋・しょうゆラーメンと味玉','free-izakaya-12':'12 居酒屋・焼き鳥と生ビール','free-tokyo-13':'13 東京・浅草と雷門'}[articleId]||'01 JR大阪駅・車内アナウンス');
+  host.querySelectorAll('*').forEach(n=>{if(n.children.length===0&&n.textContent)n.textContent=n.textContent.replace(/自由・文化美食\s*·\s*\d+/g,articleId==='free-tokyo-13'?'短文 · 旅行・街歩き':(articleId==='free-yaoya-03'||articleId==='free-konbini-04'||articleId==='free-supermarket-05'||articleId==='free-sakana-06'||articleId==='free-gyudon-07'||articleId==='free-chuka-08'||articleId==='free-curry-09'||articleId==='free-sushi-10'||articleId==='free-ramen-11'||articleId==='free-izakaya-12')?'短文 · 文化・美食':'短文 · 車内アナウンス');});
   // 振假名：按短文数据 jp/kana 全文对齐标注（原生渲染与 fallback 共用）
   const furiArticleId = articleId || host.dataset.readingArticleId || (host.querySelector('.reading-article-title')?.textContent?.includes('東京') ? 'free-tokyo-02' : 'free-osaka-01');
   host.dataset.readingArticleId=furiArticleId;
@@ -1461,7 +1462,7 @@ async function boot() {
     const eyebrow=document.createElement('p');eyebrow.className='reading-article-eyebrow';eyebrow.textContent='自由・文化美食 · '+(article.number||article.id);
     const title=document.createElement('h2');title.className='reading-article-title';title.textContent=article.title||'短文読解';
     const intro=document.createElement('p');intro.className='reading-article-intro';intro.textContent=article.scene||'场景阅读';
-    const banner=document.createElement('div');banner.className='reading-scene-banner';banner.style.cssText='height:180px;border-radius:20px;background:#E9B18C;display:flex;align-items:center;justify-content:center;padding:18px;color:#2F4A3E;font-size:16px;text-align:center;';const bimg=document.createElement('img');bimg.src=({'free-tokyo-02':'./images/covers/cover-tokyo.svg','free-yaoya-03':'./images/covers/cover-yaoya.svg','free-konbini-04':'./images/covers/cover-konbini.svg','free-supermarket-05':'./images/covers/cover-supermarket.svg','free-sakana-06':'./images/covers/cover-sakana.svg','free-gyudon-07':'./images/covers/cover-gyudon.svg','free-chuka-08':'./images/covers/cover-chuka.svg','free-curry-09':'./images/covers/cover-curry.svg','free-sushi-10':'./images/covers/cover-sushi.svg','free-ramen-11':'./images/covers/cover-ramen.svg','free-izakaya-12':'./images/covers/cover-izakaya.svg'}[articleId]||'./images/covers/cover-osaka.svg');bimg.alt='';banner.replaceChildren(bimg);
+    const banner=document.createElement('div');banner.className='reading-scene-banner';banner.style.cssText='height:180px;border-radius:20px;background:#E9B18C;display:flex;align-items:center;justify-content:center;padding:18px;color:#2F4A3E;font-size:16px;text-align:center;';const bimg=document.createElement('img');bimg.src=({'free-tokyo-02':'./images/covers/cover-tokyo.svg','free-yaoya-03':'./images/covers/cover-yaoya.svg','free-konbini-04':'./images/covers/cover-konbini.svg','free-supermarket-05':'./images/covers/cover-supermarket.svg','free-sakana-06':'./images/covers/cover-sakana.svg','free-gyudon-07':'./images/covers/cover-gyudon.svg','free-chuka-08':'./images/covers/cover-chuka.svg','free-curry-09':'./images/covers/cover-curry.svg','free-sushi-10':'./images/covers/cover-sushi.svg','free-ramen-11':'./images/covers/cover-ramen.svg','free-izakaya-12':'./images/covers/cover-izakaya.svg','free-tokyo-13':'./images/covers/cover-asakusa.svg'}[articleId]||'./images/covers/cover-osaka.svg');bimg.alt='';banner.replaceChildren(bimg);
     const list=document.createElement('div');list.id='readingSentenceList';list.className='reading-sentence-list';
     const sentences=Array.isArray(article.sentences)?article.sentences:[];
     const full=document.createElement('button');full.type='button';full.className='reading-play-button';full.textContent='全文连播';
@@ -1501,11 +1502,11 @@ async function boot() {
     v2Api?.showView('reading');
     if (!rendered) notify('该短文数据暂时不完整，无法显示句子内容。');
   };
-  document.querySelectorAll('[data-koto-open="essay-01-osaka"],[data-koto-open="essay-02-tokyo"],[data-koto-open="essay-03-yaoya"],[data-koto-open="essay-04-konbini"],[data-koto-open="essay-05-supermarket"],[data-koto-open="essay-06-sakana"],[data-koto-open="essay-07-gyudon"],[data-koto-open="essay-08-chuka"],[data-koto-open="essay-09-curry"],[data-koto-open="essay-10-sushi"],[data-koto-open="essay-11-ramen"],[data-koto-open="essay-12-izakaya"]').forEach(el => {
+  document.querySelectorAll('[data-koto-open="essay-01-osaka"],[data-koto-open="essay-02-tokyo"],[data-koto-open="essay-03-yaoya"],[data-koto-open="essay-04-konbini"],[data-koto-open="essay-05-supermarket"],[data-koto-open="essay-06-sakana"],[data-koto-open="essay-07-gyudon"],[data-koto-open="essay-08-chuka"],[data-koto-open="essay-09-curry"],[data-koto-open="essay-10-sushi"],[data-koto-open="essay-11-ramen"],[data-koto-open="essay-12-izakaya"],[data-koto-open="essay-13-tokyo"]').forEach(el => {
     el.addEventListener('click', event => {
       event.preventDefault();
       event.stopImmediatePropagation();
-      openEssayInsideShell({'essay-01-osaka':'free-osaka-01','essay-02-tokyo':'free-tokyo-02','essay-03-yaoya':'free-yaoya-03','essay-04-konbini':'free-konbini-04','essay-05-supermarket':'free-supermarket-05','essay-06-sakana':'free-sakana-06','essay-07-gyudon':'free-gyudon-07','essay-08-chuka':'free-chuka-08','essay-09-curry':'free-curry-09','essay-10-sushi':'free-sushi-10','essay-11-ramen':'free-ramen-11','essay-12-izakaya':'free-izakaya-12'}[el.dataset.kotoOpen]);
+      openEssayInsideShell({'essay-01-osaka':'free-osaka-01','essay-02-tokyo':'free-tokyo-02','essay-03-yaoya':'free-yaoya-03','essay-04-konbini':'free-konbini-04','essay-05-supermarket':'free-supermarket-05','essay-06-sakana':'free-sakana-06','essay-07-gyudon':'free-gyudon-07','essay-08-chuka':'free-chuka-08','essay-09-curry':'free-curry-09','essay-10-sushi':'free-sushi-10','essay-11-ramen':'free-ramen-11','essay-12-izakaya':'free-izakaya-12','essay-13-tokyo':'free-tokyo-13'}[el.dataset.kotoOpen]);
     }, true);
   });
 
@@ -1756,7 +1757,7 @@ async function boot() {
     (window.KOTONOHA_WORDS||[]).filter(w=>[w.jp,w.kana,w.zh].some(x=>String(x||'').toLowerCase().includes(q))).slice(0,12).forEach(w=>add('词汇',w.jp+'（'+(w.kana||'')+'）',w.zh||'',()=>{v2Api?.showView('practice');document.querySelector('[data-ptab="vocab"]')?.click();const inp=document.getElementById('search');if(inp){inp.value=w.jp;inp.dispatchEvent(new Event('input',{bubbles:true}));}}));
     kanaIndex.filter(k=>k.includes(q)).slice(0,5).forEach(k=>add('假名',k,'五十音 · 点读发音',()=>openLegacyRoute('kana')));
     document.querySelectorAll('#lessonList .lesson, #n4LessonList .lesson').forEach(row=>{if((row.textContent||'').toLowerCase().includes(q))add('课程',row.textContent.trim().slice(0,40),'课程内页',()=>{v2Api?.showView('course');row.click();});});
-    [['01 JR大阪駅・車内アナウンス','essay-01-osaka','車内アナウンス'],['02 JR東京駅・車内アナウンス','essay-02-tokyo','車内アナウンス'],['03 八百屋・朝の商店街','essay-03-yaoya','文化・美食'],['04 コンビニ・夜のおにぎりとおでん','essay-04-konbini','文化・美食'],['05 スーパー・半額のお弁当とウーロン茶','essay-05-supermarket','文化・美食'],['06 魚屋・新鮮なまぐろと鮭の刺身','essay-06-sakana','文化・美食'],['07 牛丼屋・牛丼と味噌汁','essay-07-gyudon','文化・美食'],['08 中華料理屋・チャーハンと餃子','essay-08-chuka','文化・美食'],['09 洋食屋・カツカレーとサラダ','essay-09-curry','文化・美食'],['10 寿司屋・まぐろとえびの寿司','essay-10-sushi','文化・美食'],['11 ラーメン屋・しょうゆラーメンと味玉','essay-11-ramen','文化・美食'],['12 居酒屋・焼き鳥と生ビール','essay-12-izakaya','文化・美食']].filter(([t])=>t.toLowerCase().includes(q)||'短文'.includes(q)).forEach(([t,target,cat])=>add('短文',t,cat,()=>document.querySelector('[data-koto-open="'+target+'"]')?.click()));
+    [['01 JR大阪駅・車内アナウンス','essay-01-osaka','車内アナウンス'],['02 JR東京駅・車内アナウンス','essay-02-tokyo','車内アナウンス'],['03 八百屋・朝の商店街','essay-03-yaoya','文化・美食'],['04 コンビニ・夜のおにぎりとおでん','essay-04-konbini','文化・美食'],['05 スーパー・半額のお弁当とウーロン茶','essay-05-supermarket','文化・美食'],['06 魚屋・新鮮なまぐろと鮭の刺身','essay-06-sakana','文化・美食'],['07 牛丼屋・牛丼と味噌汁','essay-07-gyudon','文化・美食'],['08 中華料理屋・チャーハンと餃子','essay-08-chuka','文化・美食'],['09 洋食屋・カツカレーとサラダ','essay-09-curry','文化・美食'],['10 寿司屋・まぐろとえびの寿司','essay-10-sushi','文化・美食'],['11 ラーメン屋・しょうゆラーメンと味玉','essay-11-ramen','文化・美食'],['12 居酒屋・焼き鳥と生ビール','essay-12-izakaya','文化・美食'],['13 東京・浅草と雷門','essay-13-tokyo','旅行・街歩き']].filter(([t])=>t.toLowerCase().includes(q)||'短文'.includes(q)).forEach(([t,target,cat])=>add('短文',t,cat,()=>document.querySelector('[data-koto-open="'+target+'"]')?.click()));
     if(!searchResults.children.length)searchResults.innerHTML='<p class="koto-row-sub">没找到。换个词试试。</p>';
   };
   searchInput?.addEventListener('input',runSearch);
@@ -1767,7 +1768,7 @@ async function boot() {
   // ?open=library -> 短文图书馆, ?open=reading03 -> 03 八百屋.
   // 处理后去掉参数, 之后刷新仍按规矩回首页.
   const deepLink = new URLSearchParams(window.location.search).get('open');
-  const deepRoutes = { library: 'reading-library', reading03: 'essay-03-yaoya', reading04: 'essay-04-konbini', reading05: 'essay-05-supermarket', reading06: 'essay-06-sakana', reading07: 'essay-07-gyudon', reading08: 'essay-08-chuka', reading09: 'essay-09-curry', reading10: 'essay-10-sushi', reading11: 'essay-11-ramen', reading12: 'essay-12-izakaya' };
+  const deepRoutes = { library: 'reading-library', reading03: 'essay-03-yaoya', reading04: 'essay-04-konbini', reading05: 'essay-05-supermarket', reading06: 'essay-06-sakana', reading07: 'essay-07-gyudon', reading08: 'essay-08-chuka', reading09: 'essay-09-curry', reading10: 'essay-10-sushi', reading11: 'essay-11-ramen', reading12: 'essay-12-izakaya', reading13: 'essay-13-tokyo' };
   if (deepRoutes[deepLink]) {
     const cleanUrl = new URL(window.location.href);
     cleanUrl.searchParams.delete('open');
