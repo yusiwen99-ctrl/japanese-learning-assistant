@@ -4523,6 +4523,102 @@
       "lesson": "短文読解",
       "category": "読解文",
       "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading13_1": {
+      "src": "audio/reading/sakana_01.mp3.b64",
+      "text": "朝十時、商店街の魚屋へ刺身を買いに行きます。",
+      "reading": "あさじゅうじ、しょうてんがいのさかなやへさしみをかいにいきます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading13_2": {
+      "src": "audio/reading/sakana_02.mp3.b64",
+      "text": "店の前には、新鮮な魚がたくさんあります。氷の上に鮭やまぐろがあります。",
+      "reading": "みせのまえには、しんせんなさかながたくさんあります。こおりのうえにさけやまぐろがあります。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading13_3": {
+      "src": "audio/reading/sakana_03.mp3.b64",
+      "text": "私はまぐろの刺身を見ます。赤くて、とてもきれいです。",
+      "reading": "わたしはまぐろのさしみをみます。あかくて、とてもきれいです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading13_4": {
+      "src": "audio/reading/sakana_04.mp3.b64",
+      "text": "店員さんは「いらっしゃいませ。今日のまぐろは新鮮ですよ」と言います。",
+      "reading": "てんいんさんは「いらっしゃいませ。きょうのまぐろはしんせんですよ」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading13_5": {
+      "src": "audio/reading/sakana_05.mp3.b64",
+      "text": "私は「すみません。まぐろの刺身を一つください」と言います。",
+      "reading": "わたしは「すみません。まぐろのさしみをひとつください」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading13_6": {
+      "src": "audio/reading/sakana_06.mp3.b64",
+      "text": "店員さんは「はい。鮭の刺身もおいしいですよ」と言います。",
+      "reading": "てんいんさんは「はい。さけのさしみもおいしいですよ」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading13_7": {
+      "src": "audio/reading/sakana_07.mp3.b64",
+      "text": "私は鮭の刺身も一つ取ります。まぐろは七百円、鮭は五百円です。",
+      "reading": "わたしはさけのさしみもひとつとります。まぐろはななひゃくえん、さけはごひゃくえんです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading13_8": {
+      "src": "audio/reading/sakana_08.mp3.b64",
+      "text": "店員さんは「全部で千二百円です。袋は要りますか」と聞きます。",
+      "reading": "てんいんさんは「ぜんぶでせんにひゃくえんです。ふくろはいりますか」とききます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading13_9": {
+      "src": "audio/reading/sakana_09.mp3.b64",
+      "text": "私は「袋をお願いします。二千円です」と言います。",
+      "reading": "わたしは「ふくろをおねがいします。にせんえんです」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading13_10": {
+      "src": "audio/reading/sakana_10.mp3.b64",
+      "text": "店員さんは「八百円のおつりです。ありがとうございました」と言います。",
+      "reading": "てんいんさんは「はっぴゃくえんのおつりです。ありがとうございました」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading13_11": {
+      "src": "audio/reading/sakana_11.mp3.b64",
+      "text": "家に帰って、刺身を食べます。まぐろは柔らかくて、とてもおいしいです。",
+      "reading": "いえにかえって、さしみをたべます。まぐろはやわらかくて、とてもおいしいです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading13_12": {
+      "src": "audio/reading/sakana_12.mp3.b64",
+      "text": "鮭も新鮮で、ごはんとよく合います。新鮮な刺身で、とてもうれしいです。",
+      "reading": "さけもしんせんで、ごはんとよくあいます。しんせんなさしみで、とてもうれしいです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
     }
   },
   "textToEntry": {
@@ -5145,7 +5241,19 @@
     "店員さんは「五百五十円のおつりです。ありがとうございました」と言います。": "reading12_10",
     "家に帰って、お弁当を温めて食べます。鶏肉は柔らかくて、おいしいです。": "reading12_11",
     "冷たいウーロン茶もおいしいです。半額のお弁当で、とてもうれしいです。": "reading12_12",
-    "私は「袋は大丈夫です。千円でお願いします」と言います。": "reading12_9"
+    "私は「袋は大丈夫です。千円でお願いします」と言います。": "reading12_9",
+    "朝十時、商店街の魚屋へ刺身を買いに行きます。": "reading13_1",
+    "店の前には、新鮮な魚がたくさんあります。氷の上に鮭やまぐろがあります。": "reading13_2",
+    "私はまぐろの刺身を見ます。赤くて、とてもきれいです。": "reading13_3",
+    "店員さんは「いらっしゃいませ。今日のまぐろは新鮮ですよ」と言います。": "reading13_4",
+    "私は「すみません。まぐろの刺身を一つください」と言います。": "reading13_5",
+    "店員さんは「はい。鮭の刺身もおいしいですよ」と言います。": "reading13_6",
+    "私は鮭の刺身も一つ取ります。まぐろは七百円、鮭は五百円です。": "reading13_7",
+    "店員さんは「全部で千二百円です。袋は要りますか」と聞きます。": "reading13_8",
+    "私は「袋をお願いします。二千円です」と言います。": "reading13_9",
+    "店員さんは「八百円のおつりです。ありがとうございました」と言います。": "reading13_10",
+    "家に帰って、刺身を食べます。まぐろは柔らかくて、とてもおいしいです。": "reading13_11",
+    "鮭も新鮮で、ごはんとよく合います。新鮮な刺身で、とてもうれしいです。": "reading13_12"
   },
   "dictionaryToEntry": {
     "ある": "verb_v060",
