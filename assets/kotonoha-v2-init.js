@@ -4,7 +4,7 @@
  *       四栏导航切换 + 振假名开关 + 防懵锦囊 25 课 + 助词墙
  *       原有 timer.js / storage.js / backup.js 通过 adapters 回调接入
  * ========================================================= */
-import { KOTONOHA_CONFIG, loadKotonohaDatasets, resolveHeroWeather } from './kotonoha-v2-config.js?v=20261219-hero-osaka-1';
+import { KOTONOHA_CONFIG, loadKotonohaDatasets, resolveHeroWeather } from './kotonoha-v2-config.js?v=20261219-hero-random-1';
 import { mountGuideN5, mountParticleWall, mountLessonLego } from './kotonoha-v2-renderers.js?v=20261219-vocab-one-image-2';
 
 export async function initKotonohaV2(adapters = {}) {
@@ -68,8 +68,8 @@ export async function initKotonohaV2(adapters = {}) {
   });
   syncFuriganaBtn();
 
-  // 3. 首页主图 5 张（晴/阴/雨/雪/夜）：问候语与初始图先按时段显示，
-  // 大阪天气异步补换图；固定大阪不用定位，不阻塞外壳启动。
+  // 3. 首页主图随机池 17 张：问候语按时段、主图每次打开随机一张，
+  // 大阪天气异步补天气行（不换图）；固定大阪不用定位，不阻塞启动。
   const greetEl = document.getElementById('koto-hero-greeting');
   const weatherEl = document.getElementById('koto-hero-weather');
   const heroImg = document.getElementById('koto-hero-img');
