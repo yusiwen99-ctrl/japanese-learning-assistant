@@ -3,12 +3,34 @@
  * 1. 天气固定取大阪（Quinn 2026-12-19 拍板），不请求定位
  * 2. 直接读取两份现成 JSON，不编造填充
  * ========================================================= */
+// 本次打开抽中的主图（模块级缓存，保证初始图与天气回来后是同一张）
+let pickedHeroKey = null;
+function pickRandomHeroKey(pool) {
+  if (pickedHeroKey && pool.includes(pickedHeroKey)) return pickedHeroKey;
+  let last = null;
+  try { last = localStorage.getItem('kotonoha.hero.last.v1'); } catch {}
+  const candidates = pool.filter(k => k !== last);
+  const list = candidates.length ? candidates : pool;
+  pickedHeroKey = list[Math.floor(Math.random() * list.length)];
+  try { localStorage.setItem('kotonoha.hero.last.v1', pickedHeroKey); } catch {}
+  return pickedHeroKey;
+}
+
 export const KOTONOHA_CONFIG = {
   // 天气固定取大阪，不用定位（免弹窗、免定位失败静默回退）
   weatherMode: 'osaka',
-  // 首页主图共 5 张：晴天 hero-day / 阴天 hero-cloudy / 下雨 hero-rain /
-  // 下雪 hero-snow / 晚上 hero-night（同一条住宅街，红邮筒为锚点）
+  // 首页主图随机池共 17 张（Quinn 2026-12-19：一张图看腻了，随机多图）：
+  // 原住宅街 5 张（晴/阴/雨/雪/夜）+ 新 8 张不同地点（商店街/海边/樱花公园/
+  // 车站/稻田/红叶河/河边小镇黄昏/夜晚街道）+ 推荐地点 4 张（镰仓海边列车/
+  // 北海道雪/涩谷十字路口/富士山湖畔）。每次打开随机一张，
+  // 且不与上次重复；天气行仍固定大阪，主图不再绑定天气/时段。
   heroImagesReady: true,
+  heroPool: [
+    'hero-day', 'hero-cloudy', 'hero-rain', 'hero-snow', 'hero-night',
+    'hero-shotengai', 'hero-seaside', 'hero-park', 'hero-station',
+    'hero-ricefield', 'hero-autumn-river', 'hero-riverside-dusk', 'hero-night-street',
+    'hero-kamakura', 'hero-hokkaido-snow', 'hero-shibuya', 'hero-fuji'
+  ],
   osakaCoords: { lat: 34.6937, lon: 135.5023 },
 
   // 两份现成 JSON 路径（由 ChatGPT 直接从交付文件入库）
@@ -20,13 +42,12 @@ export const KOTONOHA_CONFIG = {
   // 短文取舍：只保留 01、02 两篇电车アナウンス
   keptEssays: ['01-osaka', '02-tokyo'],
 
-  // 问候语按时段；主图初始/兜底：晚上（19–5 点）夜景图，白天先晴天图，
-  // 大阪天气回来后再换阴/雨/雪（夜里不换，夜景优先）
+  // 问候语按时段；主图每次打开从随机池抽一张（同一次打开只抽一次，
+  // 天气异步回来不换图，避免闪跳），并避开上次那张。
   heroByHour(hour) {
     const greeting = hour >= 5 && hour < 9 ? 'おはようございます'
       : hour >= 9 && hour < 17 ? 'こんにちは' : 'こんばんは';
-    const key = (hour >= 19 || hour < 5) ? 'hero-night' : 'hero-day';
-    return { key, greeting };
+    return { key: pickRandomHeroKey(this.heroPool), greeting };
   }
 };
 
@@ -49,8 +70,8 @@ export async function loadKotonohaDatasets() {
 }
 
 // 首页天气层：固定大阪（Open-Meteo），不请求定位。
-// 白天按天气换图（晴/阴/雨/雪），夜里保持夜景图、天气行照常显示；
-// 请求失败静默回退到 heroByHour 的初始图，不报错不留空。
+// 只更新天气行，主图保持本次打开随机抽中的那张（不绑定天气）；
+// 请求失败静默回退，天气行留空、不报错。
 export async function resolveHeroWeather(now = new Date()) {
   const base = KOTONOHA_CONFIG.heroByHour(now.getHours());
   try {
@@ -65,19 +86,18 @@ export async function resolveHeroWeather(now = new Date()) {
     const data = await res.json();
     const code = data?.current_weather?.weathercode;
     const temp = Math.round(data?.current_weather?.temperature ?? 0);
-    const isNight = base.key === 'hero-night';
 
-    let weatherKey, weatherLine;
+    let weatherLine;
     if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99].includes(code)) {
-      weatherKey = 'hero-rain';   weatherLine = `大阪は雨ですね・${temp}°C`;
+      weatherLine = `大阪は雨ですね・${temp}°C`;
     } else if ([71, 73, 75, 77, 85, 86].includes(code)) {
-      weatherKey = 'hero-snow';   weatherLine = `大阪は雪ですね・${temp}°C`;
+      weatherLine = `大阪は雪ですね・${temp}°C`;
     } else if ([2, 3, 45, 48].includes(code)) {
-      weatherKey = 'hero-cloudy'; weatherLine = `大阪は曇りですね・${temp}°C`;
+      weatherLine = `大阪は曇りですね・${temp}°C`;
     } else {
-      weatherKey = 'hero-day';    weatherLine = `大阪はいい天気ですね・${temp}°C`;
+      weatherLine = `大阪はいい天気ですね・${temp}°C`;
     }
-    return { key: isNight ? 'hero-night' : weatherKey, greeting: base.greeting, weatherLine };
+    return { key: base.key, greeting: base.greeting, weatherLine };
   } catch {
     return { ...base, weatherLine: '' };
   }
