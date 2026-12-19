@@ -6146,5 +6146,885 @@
         "label": "谓语"
       }
     ]
+  },
+  {
+    "lesson": "n4-l11",
+    "grammar_point": "てある（准备好的状态）",
+    "jp": "会議室に資料が並べてあります。",
+    "cn": "会议室里资料已经摆好了。",
+    "blocks": [
+      {
+        "text": "会議室",
+        "type": "place",
+        "label": "地点"
+      },
+      {
+        "text": "に",
+        "type": "particle",
+        "label": "助词·に"
+      },
+      {
+        "text": "資料",
+        "type": "subject",
+        "label": "主语"
+      },
+      {
+        "text": "が",
+        "type": "particle",
+        "label": "助词·が"
+      },
+      {
+        "text": "並べてあります。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l11",
+    "grammar_point": "てある（准备好的状态）",
+    "jp": "壁に地図が貼ってあります。",
+    "cn": "墙上贴着地图。",
+    "blocks": [
+      {
+        "text": "壁",
+        "type": "place",
+        "label": "地点"
+      },
+      {
+        "text": "に",
+        "type": "particle",
+        "label": "助词·に"
+      },
+      {
+        "text": "地図",
+        "type": "subject",
+        "label": "主语"
+      },
+      {
+        "text": "が",
+        "type": "particle",
+        "label": "助词·が"
+      },
+      {
+        "text": "貼ってあります。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l11",
+    "grammar_point": "ていく（朝未来继续变化）",
+    "jp": "この町の人口は増えていきます。",
+    "cn": "这个城镇的人口会继续增加。",
+    "blocks": [
+      {
+        "text": "この町",
+        "type": "modifier",
+        "label": "修饰"
+      },
+      {
+        "text": "の",
+        "type": "particle",
+        "label": "助词·の"
+      },
+      {
+        "text": "人口",
+        "type": "topic",
+        "label": "话题"
+      },
+      {
+        "text": "は",
+        "type": "particle",
+        "label": "助词·は"
+      },
+      {
+        "text": "増えていきます。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l11",
+    "grammar_point": "ていく（朝未来继续变化）",
+    "jp": "子どもは大きくなっていきます。",
+    "cn": "孩子会慢慢长大。",
+    "blocks": [
+      {
+        "text": "子ども",
+        "type": "topic",
+        "label": "话题"
+      },
+      {
+        "text": "は",
+        "type": "particle",
+        "label": "助词·は"
+      },
+      {
+        "text": "大きくなっていきます。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l11",
+    "grammar_point": "てくる（变到现在／朝自己靠近）",
+    "jp": "春になって、暖かくなってきました。",
+    "cn": "到了春天，天气渐渐暖和起来了。",
+    "blocks": [
+      {
+        "text": "春",
+        "type": "time",
+        "label": "时间"
+      },
+      {
+        "text": "になって、",
+        "type": "predicate",
+        "label": "谓语·之后"
+      },
+      {
+        "text": "暖かくなってきました。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l11",
+    "grammar_point": "てくる（变到现在／朝自己靠近）",
+    "jp": "雨が降ってきました。",
+    "cn": "开始下起雨来了。",
+    "blocks": [
+      {
+        "text": "雨",
+        "type": "subject",
+        "label": "主语"
+      },
+      {
+        "text": "が",
+        "type": "particle",
+        "label": "助词·が"
+      },
+      {
+        "text": "降ってきました。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l12",
+    "grammar_point": "そうです（伝聞）",
+    "jp": "天気予報では、明日は雨だそうです。",
+    "cn": "天气预报说明天有雨。",
+    "blocks": [
+      {
+        "text": "天気予報",
+        "type": "topic",
+        "label": "话题·地点"
+      },
+      {
+        "text": "では、",
+        "type": "particle",
+        "label": "助词·では"
+      },
+      {
+        "text": "明日",
+        "type": "topic",
+        "label": "话题·时间"
+      },
+      {
+        "text": "は",
+        "type": "particle",
+        "label": "助词·は"
+      },
+      {
+        "text": "雨だそうです。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l12",
+    "grammar_point": "そうです（伝聞）",
+    "jp": "田中さんは今日来ないそうです。",
+    "cn": "听说田中先生今天不来。",
+    "blocks": [
+      {
+        "text": "田中さん",
+        "type": "topic",
+        "label": "话题"
+      },
+      {
+        "text": "は",
+        "type": "particle",
+        "label": "助词·は"
+      },
+      {
+        "text": "今日",
+        "type": "time",
+        "label": "时间"
+      },
+      {
+        "text": "来ないそうです。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l12",
+    "grammar_point": "ようです・みたいです（様子からの推測）",
+    "jp": "彼は熱があるようです。",
+    "cn": "他好像发烧了。",
+    "blocks": [
+      {
+        "text": "彼",
+        "type": "topic",
+        "label": "话题"
+      },
+      {
+        "text": "は",
+        "type": "particle",
+        "label": "助词·は"
+      },
+      {
+        "text": "熱",
+        "type": "subject",
+        "label": "对象主语"
+      },
+      {
+        "text": "が",
+        "type": "particle",
+        "label": "助词·が"
+      },
+      {
+        "text": "あるようです。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l12",
+    "grammar_point": "ようです・みたいです（様子からの推測）",
+    "jp": "外は雨みたいです。",
+    "cn": "外面好像在下雨。",
+    "blocks": [
+      {
+        "text": "外",
+        "type": "topic",
+        "label": "话题·地点"
+      },
+      {
+        "text": "は",
+        "type": "particle",
+        "label": "助词·は"
+      },
+      {
+        "text": "雨みたいです。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l12",
+    "grammar_point": "らしいです（伝聞・推測）",
+    "jp": "あの店はおいしいらしいです。",
+    "cn": "听说那家店很好吃。",
+    "blocks": [
+      {
+        "text": "あの店",
+        "type": "topic",
+        "label": "话题"
+      },
+      {
+        "text": "は",
+        "type": "particle",
+        "label": "助词·は"
+      },
+      {
+        "text": "おいしいらしいです。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l12",
+    "grammar_point": "らしいです（伝聞・推測）",
+    "jp": "彼は学生らしいです。",
+    "cn": "他好像是学生。",
+    "blocks": [
+      {
+        "text": "彼",
+        "type": "topic",
+        "label": "话题"
+      },
+      {
+        "text": "は",
+        "type": "particle",
+        "label": "助词·は"
+      },
+      {
+        "text": "学生らしいです。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l13",
+    "grammar_point": "でしょう（推測）",
+    "jp": "明日は晴れるでしょう。",
+    "cn": "明天大概会晴吧。",
+    "blocks": [
+      {
+        "text": "明日",
+        "type": "topic",
+        "label": "话题·时间"
+      },
+      {
+        "text": "は",
+        "type": "particle",
+        "label": "助词·は"
+      },
+      {
+        "text": "晴れるでしょう。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l13",
+    "grammar_point": "でしょう（推測）",
+    "jp": "彼はもう着いたでしょう。",
+    "cn": "他大概已经到了吧。",
+    "blocks": [
+      {
+        "text": "彼",
+        "type": "topic",
+        "label": "话题"
+      },
+      {
+        "text": "は",
+        "type": "particle",
+        "label": "助词·は"
+      },
+      {
+        "text": "もう",
+        "type": "adverb",
+        "label": "副词"
+      },
+      {
+        "text": "着いたでしょう。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l13",
+    "grammar_point": "かもしれません（低い可能性）",
+    "jp": "明日は雨が降るかもしれません。",
+    "cn": "明天也许会下雨。",
+    "blocks": [
+      {
+        "text": "明日",
+        "type": "topic",
+        "label": "话题·时间"
+      },
+      {
+        "text": "は",
+        "type": "particle",
+        "label": "助词·は"
+      },
+      {
+        "text": "雨",
+        "type": "subject",
+        "label": "主语"
+      },
+      {
+        "text": "が",
+        "type": "particle",
+        "label": "助词·が"
+      },
+      {
+        "text": "降るかもしれません。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l13",
+    "grammar_point": "かもしれません（低い可能性）",
+    "jp": "道が混んでいるので、遅れるかもしれません。",
+    "cn": "路上堵车，也许会迟到。",
+    "blocks": [
+      {
+        "text": "道",
+        "type": "subject",
+        "label": "主语"
+      },
+      {
+        "text": "が",
+        "type": "particle",
+        "label": "助词·が"
+      },
+      {
+        "text": "混んでいるので、",
+        "type": "predicate",
+        "label": "原因谓语"
+      },
+      {
+        "text": "遅れるかもしれません。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l13",
+    "grammar_point": "はずです（当然の予想）",
+    "jp": "彼は今日来るはずです。",
+    "cn": "他今天应该会来。",
+    "blocks": [
+      {
+        "text": "彼",
+        "type": "topic",
+        "label": "话题"
+      },
+      {
+        "text": "は",
+        "type": "particle",
+        "label": "助词·は"
+      },
+      {
+        "text": "今日",
+        "type": "time",
+        "label": "时间"
+      },
+      {
+        "text": "来るはずです。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l13",
+    "grammar_point": "はずです（当然の予想）",
+    "jp": "荷物は昨日届いたはずです。",
+    "cn": "包裹昨天应该已经送到了。",
+    "blocks": [
+      {
+        "text": "荷物",
+        "type": "topic",
+        "label": "话题"
+      },
+      {
+        "text": "は",
+        "type": "particle",
+        "label": "助词·は"
+      },
+      {
+        "text": "昨日",
+        "type": "time",
+        "label": "时间"
+      },
+      {
+        "text": "届いたはずです。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l14",
+    "grammar_point": "と思います（自分の考え）",
+    "jp": "私はこの案がいいと思います。",
+    "cn": "我认为这个方案好。",
+    "blocks": [
+      {
+        "text": "私",
+        "type": "topic",
+        "label": "话题"
+      },
+      {
+        "text": "は",
+        "type": "particle",
+        "label": "助词·は"
+      },
+      {
+        "text": "この案",
+        "type": "subject",
+        "label": "对象主语"
+      },
+      {
+        "text": "が",
+        "type": "particle",
+        "label": "助词·が"
+      },
+      {
+        "text": "いいと思います。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l14",
+    "grammar_point": "と思います（自分の考え）",
+    "jp": "明日は雨だと思います。",
+    "cn": "我认为明天有雨。",
+    "blocks": [
+      {
+        "text": "明日",
+        "type": "topic",
+        "label": "话题·时间"
+      },
+      {
+        "text": "は",
+        "type": "particle",
+        "label": "助词·は"
+      },
+      {
+        "text": "雨だと思います。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l14",
+    "grammar_point": "と言います（引用）",
+    "jp": "部長は「明日会議をします」と言いました。",
+    "cn": "部长说：“明天开会。”",
+    "blocks": [
+      {
+        "text": "部長",
+        "type": "topic",
+        "label": "话题"
+      },
+      {
+        "text": "は",
+        "type": "particle",
+        "label": "助词·は"
+      },
+      {
+        "text": "「明日会議をします」",
+        "type": "other",
+        "label": "引用"
+      },
+      {
+        "text": "と",
+        "type": "particle",
+        "label": "助词·と"
+      },
+      {
+        "text": "言いました。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l14",
+    "grammar_point": "と言います（引用）",
+    "jp": "田中さんは忙しいと言いました。",
+    "cn": "田中先生说他很忙。",
+    "blocks": [
+      {
+        "text": "田中さん",
+        "type": "topic",
+        "label": "话题"
+      },
+      {
+        "text": "は",
+        "type": "particle",
+        "label": "助词·は"
+      },
+      {
+        "text": "忙しいと言いました。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l14",
+    "grammar_point": "と聞きました（聞いた情報）",
+    "jp": "田中さんは来週休むと聞きました。",
+    "cn": "我听说田中先生下周休息。",
+    "blocks": [
+      {
+        "text": "田中さん",
+        "type": "topic",
+        "label": "话题"
+      },
+      {
+        "text": "は",
+        "type": "particle",
+        "label": "助词·は"
+      },
+      {
+        "text": "来週",
+        "type": "time",
+        "label": "时间"
+      },
+      {
+        "text": "休むと聞きました。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l14",
+    "grammar_point": "と聞きました（聞いた情報）",
+    "jp": "この店は有名だと聞きました。",
+    "cn": "我听说这家店很有名。",
+    "blocks": [
+      {
+        "text": "この店",
+        "type": "topic",
+        "label": "话题"
+      },
+      {
+        "text": "は",
+        "type": "particle",
+        "label": "助词·は"
+      },
+      {
+        "text": "有名だと聞きました。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l15",
+    "grammar_point": "動詞普通形＋名詞（修飾節）",
+    "jp": "私が昨日買った本を読みます。",
+    "cn": "我读昨天买的书。",
+    "blocks": [
+      {
+        "text": "私",
+        "type": "subject",
+        "label": "主语"
+      },
+      {
+        "text": "が",
+        "type": "particle",
+        "label": "助词·が"
+      },
+      {
+        "text": "昨日",
+        "type": "time",
+        "label": "时间"
+      },
+      {
+        "text": "買った",
+        "type": "modifier",
+        "label": "修饰"
+      },
+      {
+        "text": "本",
+        "type": "object",
+        "label": "对象"
+      },
+      {
+        "text": "を",
+        "type": "particle",
+        "label": "助词·を"
+      },
+      {
+        "text": "読みます。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l15",
+    "grammar_point": "動詞普通形＋名詞（修飾節）",
+    "jp": "母が作ったケーキはおいしいです。",
+    "cn": "妈妈做的蛋糕很好吃。",
+    "blocks": [
+      {
+        "text": "母",
+        "type": "subject",
+        "label": "主语"
+      },
+      {
+        "text": "が",
+        "type": "particle",
+        "label": "助词·が"
+      },
+      {
+        "text": "作った",
+        "type": "modifier",
+        "label": "修饰"
+      },
+      {
+        "text": "ケーキ",
+        "type": "topic",
+        "label": "话题"
+      },
+      {
+        "text": "は",
+        "type": "particle",
+        "label": "助词·は"
+      },
+      {
+        "text": "おいしいです。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l15",
+    "grammar_point": "形容詞・名詞＋名詞（修飾の形）",
+    "jp": "有名な店で買ったケーキです。",
+    "cn": "这是在有名的店买的蛋糕。",
+    "blocks": [
+      {
+        "text": "有名な店",
+        "type": "place",
+        "label": "地点"
+      },
+      {
+        "text": "で",
+        "type": "particle",
+        "label": "助词·で"
+      },
+      {
+        "text": "買った",
+        "type": "modifier",
+        "label": "修饰"
+      },
+      {
+        "text": "ケーキです。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l15",
+    "grammar_point": "形容詞・名詞＋名詞（修飾の形）",
+    "jp": "これは友だちの本です。",
+    "cn": "这是朋友的书。",
+    "blocks": [
+      {
+        "text": "これ",
+        "type": "topic",
+        "label": "话题"
+      },
+      {
+        "text": "は",
+        "type": "particle",
+        "label": "助词·は"
+      },
+      {
+        "text": "友だち",
+        "type": "modifier",
+        "label": "修饰"
+      },
+      {
+        "text": "の",
+        "type": "particle",
+        "label": "助词·の"
+      },
+      {
+        "text": "本です。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l15",
+    "grammar_point": "修飾節の中の主語「が」",
+    "jp": "弟が描いた絵を見てください。",
+    "cn": "请看弟弟画的画。",
+    "blocks": [
+      {
+        "text": "弟",
+        "type": "subject",
+        "label": "主语"
+      },
+      {
+        "text": "が",
+        "type": "particle",
+        "label": "助词·が"
+      },
+      {
+        "text": "描いた",
+        "type": "modifier",
+        "label": "修饰"
+      },
+      {
+        "text": "絵",
+        "type": "object",
+        "label": "对象"
+      },
+      {
+        "text": "を",
+        "type": "particle",
+        "label": "助词·を"
+      },
+      {
+        "text": "見てください。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l15",
+    "grammar_point": "修飾節の中の主語「が」",
+    "jp": "私が住んでいる町は静かです。",
+    "cn": "我住的城镇很安静。",
+    "blocks": [
+      {
+        "text": "私",
+        "type": "subject",
+        "label": "主语"
+      },
+      {
+        "text": "が",
+        "type": "particle",
+        "label": "助词·が"
+      },
+      {
+        "text": "住んでいる",
+        "type": "modifier",
+        "label": "修饰"
+      },
+      {
+        "text": "町",
+        "type": "topic",
+        "label": "话题"
+      },
+      {
+        "text": "は",
+        "type": "particle",
+        "label": "助词·は"
+      },
+      {
+        "text": "静かです。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
   }
 ]
