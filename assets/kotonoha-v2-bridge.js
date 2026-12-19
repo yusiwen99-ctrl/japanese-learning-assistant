@@ -945,7 +945,7 @@ const enhanceDemonstrative = () => {
       +'<span class="koto-dem-quiz-ring" aria-hidden="true"><i>?</i></span>'
       +sc.zones.map((z,i)=>'<span class="koto-dem-quiz-zone zone-'+i+'">'+z+'</span>').join('')+'</div>'
       +'<div class="koto-dem-quiz-opts">'
-      +sc.opts.map(([w,noteTxt],i)=>'<button type="button" class="opt-'+['near','mid','far','ask'][i]+'" data-quiz="'+w+'"><span class="koto-dem-opt-word">'+w+'</span><small>'+noteTxt+'</small></button>').join('')
+      +sc.opts.map(([w,noteTxt],i)=>'<button type="button" class="opt-'+['near','mid','far','ask'][i]+'" data-quiz="'+w+'"><span class="koto-dem-opt-word">'+w+'</span>'+(hideNotes?'':'<small>'+noteTxt+'</small>')+'</button>').join('')
       +'</div><p class="koto-dem-quiz-fb" aria-live="polite"></p>'
       +'<button type="button" class="koto-dem-quiz-next" hidden>下一题 →</button>';
     let answered=false;
