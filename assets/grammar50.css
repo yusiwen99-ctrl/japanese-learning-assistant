@@ -1,0 +1,22 @@
+/* N5 语法 50 条: 暖粉奶油底/奶白卡, 无毛玻璃无纹理(防抖+去雾规矩) */
+#koto-grammar50-overlay{position:fixed;inset:0;z-index:1300;background:rgba(36,50,40,.55)}
+.g50-box{max-width:480px;margin:0 auto;height:100%;background:#FAEFE0;padding:max(18px,env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));overflow:auto;box-sizing:border-box;color:#1C3D2E}
+.g50-head{display:flex;justify-content:space-between;align-items:center}
+.g50-head h2{font-size:30px;margin:8px 0;color:#17382A}
+.g50-head button{border:1px solid #E3D5BE;background:#FFF9F0;border-radius:999px;padding:7px 14px;font-size:15px;color:#1C3D2E}
+.g50-hint{color:#3E5546;font-size:14px;line-height:1.6;margin:2px 0 12px}
+.g50-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.g50-filters button{border:1px solid #E3D5BE;background:#FFF9F0;border-radius:999px;padding:8px 14px;font-size:15px;color:#3E5546}
+.g50-filters button.is-active{background:#274C3D;color:#FFF9F0;border-color:#274C3D;font-weight:700}
+.g50-group h3{font-size:19px;color:#17382A;margin:18px 0 10px}
+.g50-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g50-card{display:flex;gap:8px;background:#FFF9F0;border:1px solid #EDE0C8;border-left:5px solid #9DB89A;border-radius:14px;padding:12px;box-sizing:border-box;min-width:0}
+.g50-no{color:#7A9B76;font-weight:700;font-size:15px;flex:0 0 auto}
+.g50-main{flex:1;min-width:0}
+.g50-pattern{font-size:17px;font-weight:700;color:#122E21;margin:0 0 6px;overflow-wrap:anywhere}
+.g50-example{font-size:15px;color:#122E21;margin:0 0 3px;line-height:1.45;overflow-wrap:anywhere}
+.g50-kana{font-size:12px;color:#3E5546;margin:0 0 3px;line-height:1.45;overflow-wrap:anywhere}
+.g50-zh{font-size:13px;color:#3E5546;margin:0;line-height:1.45}
+.g50-play{flex:0 0 auto;align-self:flex-start;border:1px solid #C9D6BE;background:#EDF2E4;border-radius:999px;width:38px;height:38px;font-size:16px;padding:0}
+.g50-note{color:#3E5546;font-size:13px;line-height:1.6;text-align:center;margin:12px 4px 4px}
+@media (max-width:380px){.g50-grid{grid-template-columns:1fr}}
