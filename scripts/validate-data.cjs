@@ -1609,4 +1609,10 @@ assert(verbWorkbenchJs.includes('错误示例') && verbWorkbenchJs.includes('正
 assert(verbWorkbenchJs.includes('（错误）') && verbWorkbenchJs.includes('（正确）') && verbWorkbenchCss.includes('.vw-example-label.wrong') && verbWorkbenchCss.includes('.vw-example-label.correct'), 'Each contrast example must include a Chinese explanation and distinct visual label');
 assert(verbWorkbenchCss.includes(".vw-actions button.is-correct") && verbWorkbenchCss.includes(".vw-actions button.is-wrong") && verbWorkbenchCss.includes(".vw-tip.is-open>.vw-tip-heading .vw-tip-arrow"), 'Correct/wrong selection and open-card visual states must be styled');
 assert(verbWorkbenchCss.includes('@media(max-width:420px)') && verbWorkbenchCss.includes('min-height:46px') && verbWorkbenchCss.includes('overflow-wrap:anywhere') && verbWorkbenchCss.includes('.vw-tip-filter{display:grid') && !verbWorkbenchCss.includes('.vw-tip-filter{display:flex'), 'Mobile touch targets, wrapped lesson filters, and Japanese line wrapping must be defined');
+const dictKanaJs = fs.readFileSync('assets/dict-kana.js', 'utf8'); const dictKanaCss = fs.readFileSync('assets/dict-kana.css', 'utf8'); const shellHtml = fs.readFileSync('assets/kotonoha-v2-shell.html', 'utf8');
+assert(markup.includes('dict-kana.js?v=20261219-dict-kana-1') && markup.includes('dict-kana.css?v=20261219-dict-kana-1'), 'Dictionary/kana module and stylesheet must load');
+assert(shellHtml.includes('data-koto-open="tool-dict-kana"'), 'Home tools must expose the dictionary/kana entry');
+assert(dictKanaJs.includes('KOTONOHA_WORDS') && dictKanaJs.includes('KOTONOHA_N4_CURRICULUM') && dictKanaJs.includes('kanaToRomaji') && dictKanaJs.includes('playText') && dictKanaJs.includes("playEntry('kana_'"), 'Dictionary search (words+N4, romaji, audio) and kana listening quiz are required');
+assert(!dictKanaCss.includes('backdrop-filter'), 'Dictionary overlay must not use backdrop-filter (anti-jitter rule)');
+console.log('Validated dictionary + kana practice module.');
 console.log('Validated verb workbench: N5–N4 verb bank, sequential diagnosis, conjugation exceptions, ten self-study tip cards, audio hooks, and mobile layout.');
