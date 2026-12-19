@@ -938,8 +938,103 @@
       ]
     },
     {
-      "id": "free-conbini-03",
+      "id": "free-izakaya-12",
       "number": "12",
+      "pinned": true,
+      "pinnedOrder": 12,
+      "title": "居酒屋・焼き鳥と生ビール",
+      "subtitle": "夜の居酒屋・食事",
+      "scene": "夜、駅の近くの居酒屋で焼き鳥と生ビールと枝豆を食べます。",
+      "sentences": [
+        {
+          "jp": "夜七時、駅の近くの居酒屋へ晩ごはんを食べに行きます。",
+          "kana": "よるしちじ、えきのちかくのいざかやへばんごはんをたべにいきます。",
+          "romaji": "Yoru shichi-ji, eki no chikaku no izakaya e ban-gohan o tabe ni ikimasu.",
+          "zh": "夜里七点，我去车站附近的居酒屋吃晚饭。",
+          "audioId": "reading19_1"
+        },
+        {
+          "jp": "店の前には赤い提灯があります。店の中から焼き鳥のいい匂いがします。",
+          "kana": "みせのまえにはあかいちょうちんがあります。みせのなかからやきとりのいいにおいがします。",
+          "romaji": "Mise no mae ni wa akai chōchin ga arimasu. Mise no naka kara yakitori no ii nioi ga shimasu.",
+          "zh": "店门前有红灯笼。店里飘出烤鸡串的好闻香味。",
+          "audioId": "reading19_2"
+        },
+        {
+          "jp": "私はカウンターに座って、メニューを見ます。焼き鳥は一本百五十円で、生ビールは六百円です。",
+          "kana": "わたしはカウンターにすわって、メニューをみます。やきとりはいっぽんひゃくごじゅうえんで、なまビールはろっぴゃくえんです。",
+          "romaji": "Watashi wa kauntā ni suwatte, menyū o mimasu. Yakitori wa ippon hyaku-gojū-en de, nama bīru wa roppyaku-en desu.",
+          "zh": "我坐在柜台边看菜单。烤鸡串一串一百五十日元，生啤酒六百日元。",
+          "audioId": "reading19_3"
+        },
+        {
+          "jp": "店員さんは「いらっしゃいませ。飲み物は何にしますか」と聞きます。",
+          "kana": "てんいんさんは「いらっしゃいませ。のみものはなににしますか」とききます。",
+          "romaji": "Ten'in-san wa “Irasshaimase. Nomimono wa nani ni shimasu ka” to kikimasu.",
+          "zh": "店员问：“欢迎光临。饮料您要什么？”",
+          "audioId": "reading19_4"
+        },
+        {
+          "jp": "私は「生ビールを一つください。焼き鳥も三本お願いします」と言います。",
+          "kana": "わたしは「なまビールをひとつください。やきとりもさんぼんおねがいします」といいます。",
+          "romaji": "Watashi wa “Nama bīru o hitotsu kudasai. Yakitori mo sanbon onegaishimasu” to iimasu.",
+          "zh": "我说：“请给我一杯生啤酒。烤鸡串也请给我三串。”",
+          "audioId": "reading19_5"
+        },
+        {
+          "jp": "店員さんは「はい。枝豆も付けますか。枝豆は三百円です」と聞きます。",
+          "kana": "てんいんさんは「はい。えだまめもつけますか。えだまめはさんびゃくえんです」とききます。",
+          "romaji": "Ten'in-san wa “Hai. Edamame mo tsukemasu ka. Edamame wa sanbyaku-en desu” to kikimasu.",
+          "zh": "店员问：“好的。要加毛豆吗？毛豆三百日元。”",
+          "audioId": "reading19_6"
+        },
+        {
+          "jp": "私は「枝豆もお願いします」と答えます。",
+          "kana": "わたしは「えだまめもおねがいします」とこたえます。",
+          "romaji": "Watashi wa “Edamame mo onegaishimasu” to kotaemasu.",
+          "zh": "我回答：“毛豆也请给我。”",
+          "audioId": "reading19_7"
+        },
+        {
+          "jp": "店員さんは「かしこまりました。全部で千三百五十円です。少々お待ちください」と言います。",
+          "kana": "てんいんさんは「かしこまりました。ぜんぶでせんさんびゃくごじゅうえんです。しょうしょうおまちください」といいます。",
+          "romaji": "Ten'in-san wa “Kashikomarimashita. Zenbu de sen-sanbyaku-gojū-en desu. Shōshō omachi kudasai” to iimasu.",
+          "zh": "店员说：“好的。一共一千三百五十日元。请稍等。”",
+          "audioId": "reading19_8"
+        },
+        {
+          "jp": "少し待つと、冷たい生ビールと枝豆が来ます。ビールは泡がたくさんで、とてもきれいです。",
+          "kana": "すこしまつと、つめたいなまビールとえだまめがきます。ビールはあわがたくさんで、とてもきれいです。",
+          "romaji": "Sukoshi matsu to, tsumetai nama bīru to edamame ga kimasu. Bīru wa awa ga takusan de, totemo kirei desu.",
+          "zh": "等了一会儿，冰凉的生啤酒和毛豆来了。啤酒有很多泡沫，非常好看。",
+          "audioId": "reading19_9"
+        },
+        {
+          "jp": "店員さんは「お待たせしました。焼き鳥です。熱いので、気をつけてください」と言います。",
+          "kana": "てんいんさんは「おまたせしました。やきとりです。あついので、きをつけてください」といいます。",
+          "romaji": "Ten'in-san wa “Omatase shimashita. Yakitori desu. Atsui node, ki o tsukete kudasai” to iimasu.",
+          "zh": "店员说：“让您久等了。这是烤鸡串。很烫，请小心。”",
+          "audioId": "reading19_10"
+        },
+        {
+          "jp": "私は焼き鳥を食べます。肉は柔らかくて、とてもおいしいです。",
+          "kana": "わたしはやきとりをたべます。にくはやわらかくて、とてもおいしいです。",
+          "romaji": "Watashi wa yakitori o tabemasu. Niku wa yawarakakute, totemo oishii desu.",
+          "zh": "我吃烤鸡串。肉很嫩，非常好吃。",
+          "audioId": "reading19_11"
+        },
+        {
+          "jp": "食べ終わって、千三百五十円を払います。お腹がいっぱいで、とてもうれしいです。",
+          "kana": "たべおわって、せんさんびゃくごじゅうえんをはらいます。おなかがいっぱいで、とてもうれしいです。",
+          "romaji": "Tabe-owatte, sen-sanbyaku-gojū-en o haraimasu. Onaka ga ippai de, totemo ureshii desu.",
+          "zh": "吃完后，我付一千三百五十日元。肚子饱饱的，非常开心。",
+          "audioId": "reading19_12"
+        }
+      ]
+    },
+    {
+      "id": "free-conbini-03",
+      "number": "13",
       "title": "コンビニのレジ・温めと袋の確認",
       "subtitle": "日常の買い物・日本のコンビニ文化",
       "scene": "在日本便利店买便当和咖啡时，店员必定会询问的微波炉加热、购物袋及积分卡经典对话。",
@@ -982,11 +1077,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 12
+      "pinnedOrder": 13
     },
     {
       "id": "free-asakusa-04",
-      "number": "13",
+      "number": "14",
       "title": "浅草の商店街・食べ歩きマナー",
       "subtitle": "街歩き・浅草仲見世通りの楽しみ方",
       "scene": "游览东京浅草寺仲见世商业街时，购买人形烧与抹茶冰淇淋，体验日本独特的定点品尝礼仪。",
@@ -1029,11 +1124,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 13
+      "pinnedOrder": 14
     },
     {
       "id": "free-ramen-05",
-      "number": "14",
+      "number": "15",
       "title": "ラーメン屋の食券機と好みを伝える",
       "subtitle": "食べ物・食券機と麺の硬さの注文",
       "scene": "走进日本街头拉面店，在食券机购买餐券，并向店员准确传达面条硬度与汤底浓淡的偏好。",
@@ -1076,11 +1171,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 14
+      "pinnedOrder": 15
     },
     {
       "id": "free-onsen-06",
-      "number": "15",
+      "number": "16",
       "title": "銭湯と温泉の基本ルール",
       "subtitle": "日本の文化・お風呂の正しい入り方",
       "scene": "体验日本传统钱汤与温泉文化，了解进浴池前先冲洗身体、毛巾不入水等核心泡汤礼仪。",
@@ -1123,11 +1218,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 15
+      "pinnedOrder": 16
     },
     {
       "id": "free-izakaya-07",
-      "number": "16",
+      "number": "17",
       "title": "金曜夜の居酒屋・焼き鳥と生ビール",
       "subtitle": "食べ物・日本の居酒屋文化",
       "scene": "周五下班推开居酒屋暖帘，点一杯冰镇生啤配盐烤与酱烤鸡肉串，感受地道日式夜生活。",
@@ -1170,11 +1265,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 16
+      "pinnedOrder": 17
     },
     {
       "id": "free-katsu-08",
-      "number": "17",
+      "number": "18",
       "title": "街の洋食屋・ひとりで食べるカツカレー",
       "subtitle": "食べ物・街歩きとひとりご飯",
       "scene": "走进昭和风街头洋食店，一个人坐在吧台前点一份外酥里嫩的刚炸猪排咖喱饭，体验日本一人食日常。",
@@ -1217,7 +1312,7 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 17
+      "pinnedOrder": 18
     }
   ]
 }

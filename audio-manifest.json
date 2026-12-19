@@ -5099,6 +5099,102 @@
       "lesson": "短文読解",
       "category": "読解文",
       "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading19_1": {
+      "src": "audio/reading/izakaya_01.mp3.b64",
+      "text": "夜七時、駅の近くの居酒屋へ晩ごはんを食べに行きます。",
+      "reading": "よるしちじ、えきのちかくのいざかやへばんごはんをたべにいきます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading19_2": {
+      "src": "audio/reading/izakaya_02.mp3.b64",
+      "text": "店の前には赤い提灯があります。店の中から焼き鳥のいい匂いがします。",
+      "reading": "みせのまえにはあかいちょうちんがあります。みせのなかからやきとりのいいにおいがします。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading19_3": {
+      "src": "audio/reading/izakaya_03.mp3.b64",
+      "text": "私はカウンターに座って、メニューを見ます。焼き鳥は一本百五十円で、生ビールは六百円です。",
+      "reading": "わたしはカウンターにすわって、メニューをみます。やきとりはいっぽんひゃくごじゅうえんで、なまビールはろっぴゃくえんです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading19_4": {
+      "src": "audio/reading/izakaya_04.mp3.b64",
+      "text": "店員さんは「いらっしゃいませ。飲み物は何にしますか」と聞きます。",
+      "reading": "てんいんさんは「いらっしゃいませ。のみものはなににしますか」とききます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading19_5": {
+      "src": "audio/reading/izakaya_05.mp3.b64",
+      "text": "私は「生ビールを一つください。焼き鳥も三本お願いします」と言います。",
+      "reading": "わたしは「なまビールをひとつください。やきとりもさんぼんおねがいします」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading19_6": {
+      "src": "audio/reading/izakaya_06.mp3.b64",
+      "text": "店員さんは「はい。枝豆も付けますか。枝豆は三百円です」と聞きます。",
+      "reading": "てんいんさんは「はい。えだまめもつけますか。えだまめはさんびゃくえんです」とききます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading19_7": {
+      "src": "audio/reading/izakaya_07.mp3.b64",
+      "text": "私は「枝豆もお願いします」と答えます。",
+      "reading": "わたしは「えだまめもおねがいします」とこたえます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading19_8": {
+      "src": "audio/reading/izakaya_08.mp3.b64",
+      "text": "店員さんは「かしこまりました。全部で千三百五十円です。少々お待ちください」と言います。",
+      "reading": "てんいんさんは「かしこまりました。ぜんぶでせんさんびゃくごじゅうえんです。しょうしょうおまちください」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading19_9": {
+      "src": "audio/reading/izakaya_09.mp3.b64",
+      "text": "少し待つと、冷たい生ビールと枝豆が来ます。ビールは泡がたくさんで、とてもきれいです。",
+      "reading": "すこしまつと、つめたいなまビールとえだまめがきます。ビールはあわがたくさんで、とてもきれいです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading19_10": {
+      "src": "audio/reading/izakaya_10.mp3.b64",
+      "text": "店員さんは「お待たせしました。焼き鳥です。熱いので、気をつけてください」と言います。",
+      "reading": "てんいんさんは「おまたせしました。やきとりです。あついので、きをつけてください」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading19_11": {
+      "src": "audio/reading/izakaya_11.mp3.b64",
+      "text": "私は焼き鳥を食べます。肉は柔らかくて、とてもおいしいです。",
+      "reading": "わたしはやきとりをたべます。にくはやわらかくて、とてもおいしいです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading19_12": {
+      "src": "audio/reading/izakaya_12.mp3.b64",
+      "text": "食べ終わって、千三百五十円を払います。お腹がいっぱいで、とてもうれしいです。",
+      "reading": "たべおわって、せんさんびゃくごじゅうえんをはらいます。おなかがいっぱいで、とてもうれしいです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
     }
   },
   "textToEntry": {
@@ -5790,7 +5886,19 @@
     "少し待つと、熱いラーメンが来ます。スープはいい匂いで、湯気がたくさん出ます。": "reading18_9",
     "店員さんは「お待たせしました。しょうゆラーメンと味玉です。どうぞ」と言います。": "reading18_10",
     "私はラーメンを食べます。麺は硬くて、スープはとてもおいしいです。": "reading18_11",
-    "食べ終わって、九百円を払います。お腹がいっぱいで、とてもうれしいです。": "reading18_12"
+    "食べ終わって、九百円を払います。お腹がいっぱいで、とてもうれしいです。": "reading18_12",
+    "夜七時、駅の近くの居酒屋へ晩ごはんを食べに行きます。": "reading19_1",
+    "店の前には赤い提灯があります。店の中から焼き鳥のいい匂いがします。": "reading19_2",
+    "私はカウンターに座って、メニューを見ます。焼き鳥は一本百五十円で、生ビールは六百円です。": "reading19_3",
+    "店員さんは「いらっしゃいませ。飲み物は何にしますか」と聞きます。": "reading19_4",
+    "私は「生ビールを一つください。焼き鳥も三本お願いします」と言います。": "reading19_5",
+    "店員さんは「はい。枝豆も付けますか。枝豆は三百円です」と聞きます。": "reading19_6",
+    "私は「枝豆もお願いします」と答えます。": "reading19_7",
+    "店員さんは「かしこまりました。全部で千三百五十円です。少々お待ちください」と言います。": "reading19_8",
+    "少し待つと、冷たい生ビールと枝豆が来ます。ビールは泡がたくさんで、とてもきれいです。": "reading19_9",
+    "店員さんは「お待たせしました。焼き鳥です。熱いので、気をつけてください」と言います。": "reading19_10",
+    "私は焼き鳥を食べます。肉は柔らかくて、とてもおいしいです。": "reading19_11",
+    "食べ終わって、千三百五十円を払います。お腹がいっぱいで、とてもうれしいです。": "reading19_12"
   },
   "dictionaryToEntry": {
     "ある": "verb_v060",
