@@ -2578,3 +2578,15 @@ body.koto-v2 #industry.koto-food-v2 .btn{background:#274C3D!important;color:#FFF
 #koto-review-queue-mount .koto-review-forgot{background:#FBF2E4;color:#17382A;border:1px solid #E3D5BE}
 #koto-review-queue-mount .koto-review-remembered{background:#274C3D;color:#FFF9F0;border:1px solid #274C3D}
 #koto-review-queue-mount .koto-review-quit{display:block;margin:12px auto 0;background:none;border:0;color:#3E5546;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer}
+
+/* 短文记忆 (2026-12-19): 已听标记/听到第几句/续听, 奶白+墨绿+陶土定版色 */
+.koto-reading-status{display:inline-block;font-size:11px;font-weight:700;color:#B85C38;background:rgba(201,111,74,.12);border-radius:999px;padding:1px 8px;margin-left:2px;vertical-align:1px}
+.koto-reading-status.is-done{color:#274C3D;background:rgba(157,184,154,.28)}
+[data-koto-view="learn"] .koto-row-main .koto-reading-status{display:inline-block;margin:3px 0 0}
+.koto-library-resume-card{display:flex;align-items:center;gap:12px;background:#FFF9F0;border:1px solid #E3D5BE;border-radius:16px;padding:12px;margin:14px 0 4px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.koto-library-resume-card .koto-cover{width:92px!important;height:58px!important;flex:0 0 92px!important;border-radius:8px!important;object-fit:cover}
+.koto-library-resume-play{flex:0 0 auto;background:#274C3D;color:#FFF9F0;font-size:13px;font-weight:700;border-radius:999px;padding:9px 14px}
+#koto-reading-mount .reading-resume-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 2px}
+#koto-reading-mount .reading-memory-status{font-size:12.5px;font-weight:700;color:#B85C38;background:rgba(201,111,74,.12);border-radius:999px;padding:4px 11px}
+#koto-reading-mount .reading-memory-status.is-done{color:#274C3D;background:rgba(157,184,154,.28)}
+#koto-reading-mount .reading-resume-button{background:#274C3D;color:#FFF9F0;border:0;border-radius:999px;padding:9px 18px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}

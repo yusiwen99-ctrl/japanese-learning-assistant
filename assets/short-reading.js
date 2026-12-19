@@ -49,8 +49,8 @@ function playDirect(entryId,handlers,attempt){
  if(promise&&promise.catch)promise.catch(()=>{if(token!==directToken)return;if(!attempt)playDirect(entryId,handlers,1);else if(handlers?.onError)handlers.onError();});
 }
 
-function stopReadingQueue(stopAudio=true){clearReadingTimers();resetCharacterProgress();readingQueue=null;readingQueueMode=null;readingIndex=-1;resetReadingButtons();stopDirect();if(stopAudio&&global.KotonohaAudio)global.KotonohaAudio.stop();}
-function playQueuedSentence(index){if(!readingQueue||!activeArticle)return;const sentences=activeArticle.sentences||[];if(index>=sentences.length){if(readingQueueMode==='full'&&preferences.autoNext&&advanceToNextArticle())return;stopReadingQueue(false);return;}readingIndex=index;resetReadingButtons();const host=document.getElementById('readingSentenceList');const card=host&&host.children[index];if(!card){stopReadingQueue(false);return;}const playButton=card.querySelector('.reading-play-button');card.classList.add('is-speaking');if(playButton){setPlayLabel(playButton,'再生中');playButton.classList.add('is-queue-playing');playButton.setAttribute('aria-pressed','true');}card.scrollIntoView({behavior:'auto',block:'center'});resetCharacterProgress();readingProgressCard=card;playDirect(sentences[index].audioId,{onTime:audio=>{if(audio.duration&&Number.isFinite(audio.duration))paintCharacterProgress(audio.currentTime/audio.duration);},onEnded:()=>{resetCharacterProgress();clearReadingTimers();readingGap=global.setTimeout(()=>{readingGap=null;if(readingQueue)playQueuedSentence(index+1);},400);},onError:()=>stopReadingQueue(true)});}
+function stopReadingQueue(stopAudio=true){clearReadingTimers();resetCharacterProgress();readingQueue=null;readingQueueMode=null;readingIndex=-1;resetReadingButtons();stopDirect();if(stopAudio&&global.KotonohaAudio)global.KotonohaAudio.stop();syncResumeRow();}
+function playQueuedSentence(index){if(!readingQueue||!activeArticle)return;const sentences=activeArticle.sentences||[];if(index>=sentences.length){if(readingQueueMode==='full'&&preferences.autoNext&&advanceToNextArticle())return;markArticleFinished(activeArticle);stopReadingQueue(false);return;}readingIndex=index;markSentenceStarted(activeArticle,index);resetReadingButtons();const host=document.getElementById('readingSentenceList');const card=host&&host.children[index];if(!card){stopReadingQueue(false);return;}const playButton=card.querySelector('.reading-play-button');card.classList.add('is-speaking');if(playButton){setPlayLabel(playButton,'再生中');playButton.classList.add('is-queue-playing');playButton.setAttribute('aria-pressed','true');}card.scrollIntoView({behavior:'auto',block:'center'});resetCharacterProgress();readingProgressCard=card;playDirect(sentences[index].audioId,{onTime:audio=>{if(audio.duration&&Number.isFinite(audio.duration))paintCharacterProgress(audio.currentTime/audio.duration);},onEnded:()=>{markSentenceEnded(activeArticle,index,readingQueueMode);resetCharacterProgress();clearReadingTimers();readingGap=global.setTimeout(()=>{readingGap=null;if(readingQueue)playQueuedSentence(index+1);},400);},onError:()=>stopReadingQueue(true)});}
 function readingPlaylist(){return currentArticles().filter(article=>article.pinned&&(article.sentences||[]).length);}
 function nextPlaylistArticle(){const list=readingPlaylist();const at=list.findIndex(article=>activeArticle&&article.id===activeArticle.id);return at<0||list.length<2?null:list[(at+1)%list.length];}
 function advanceToNextArticle(){const next=nextPlaylistArticle();if(!next)return false;renderArticle(next);try{global.dispatchEvent(new CustomEvent('kotonoha:reading-article-rendered',{detail:{articleId:next.id}}));}catch(error){}readingQueue=true;readingQueueMode='full';const following=nextPlaylistArticle();if(following)preloadDirect((following.sentences||[]).map(x=>x.audioId).filter(Boolean));clearReadingTimers();readingGap=global.setTimeout(()=>{readingGap=null;if(readingQueue&&readingQueueMode==='full')playQueuedSentence(0);},900);return true;}
@@ -58,6 +58,22 @@ function startReadingQueue(index,mode){stopReadingQueue(true);readingQueue=true;
 function toggleReadingQueue(index){if(readingQueue&&readingIndex===index){stopReadingQueue(true);return;}startReadingQueue(index);}
 function loadPreferences(){try{const saved=JSON.parse(global.localStorage.getItem(PREF_KEY)||'null');if(saved&&typeof saved==='object')preferences={...DEFAULTS,...saved};}catch(error){}}
 function savePreferences(){try{global.localStorage.setItem(PREF_KEY,JSON.stringify(preferences));}catch(error){}}
+
+// 短文记忆 (2026-12-19): 每篇最远听到第几句/已听完 + 续听指针,
+// 一个 localStorage 键; 刷牙/睡前听中断后从上次那句继续.
+const MEMORY_KEY='kotonoha.shortReading.memory.v1';
+function loadMemory(){try{const m=JSON.parse(global.localStorage.getItem(MEMORY_KEY)||'null');if(m&&typeof m==='object'&&m.articles&&typeof m.articles==='object')return m;}catch(error){}return{articles:{},last:null};}
+function saveMemory(m){try{global.localStorage.setItem(MEMORY_KEY,JSON.stringify(m));}catch(error){}}
+function memoryEntry(m,article){const total=(article.sentences||[]).length;const e=m.articles[article.id]||(m.articles[article.id]={furthest:0,total:total,done:false,doneCount:0,lastIndex:-1,lastAt:0});e.total=total;return e;}
+function markSentenceStarted(article,index){if(!article)return;const m=loadMemory();const e=memoryEntry(m,article);e.lastIndex=index;e.lastAt=Date.now();m.last={articleId:article.id,index:index,at:e.lastAt};saveMemory(m);syncResumeRow();}
+function markSentenceEnded(article,index,mode){if(!article)return;const m=loadMemory();const e=memoryEntry(m,article);e.furthest=Math.max(e.furthest,index+1);e.lastAt=Date.now();if(e.furthest>=e.total&&e.total>0){e.done=true;e.completedAt=e.lastAt;if(mode==='full'&&index===e.total-1)e.doneCount=(e.doneCount||0)+1;}saveMemory(m);syncResumeRow();}
+function markArticleFinished(article){if(!article)return;const m=loadMemory();const e=memoryEntry(m,article);m.last={articleId:article.id,index:e.total,at:Date.now()};saveMemory(m);syncResumeRow();}
+function resumePoint(article){if(!article)return null;const total=(article.sentences||[]).length;if(!total)return null;const m=loadMemory();const e=m.articles[article.id];if(m.last&&m.last.articleId===article.id&&m.last.index>0&&m.last.index<total)return m.last.index;if(e&&e.furthest>0&&e.furthest<total)return e.furthest;return null;}
+function syncResumeRow(){const row=document.getElementById('readingResumeRow');if(!row||!activeArticle)return;const total=(activeArticle.sentences||[]).length;const m=loadMemory();const e=m.articles[activeArticle.id];const point=resumePoint(activeArticle);row.replaceChildren();let show=false;
+ if(e&&e.done){const t=document.createElement('span');t.className='reading-memory-status is-done';t.textContent=(e.doneCount>1?'听完'+e.doneCount+'次 ✓':'已听完 ✓');row.append(t);show=true;}
+ else if(e&&e.furthest>0){const t=document.createElement('span');t.className='reading-memory-status';t.textContent='已听到第'+e.furthest+'/'+total+'句';row.append(t);show=true;}
+ if(point!==null&&!readingQueue){const b=button('▶ 从第'+(point+1)+'句继续听','reading-resume-button',()=>startReadingQueue(point,'full'));row.append(b);show=true;}
+ row.hidden=!show;}
 function button(label,className,handler){const b=document.createElement('button');b.type='button';b.className=className||'secondary';b.textContent=label;b.addEventListener('click',handler);return b;}
 function currentSource(){return SOURCES[activeSource]||{};}
 function currentArticles(){const articles=currentSource().articles||[];return activeSource==='free_culture'?articles.slice().sort((a,b)=>(Number(Boolean(b.pinned))-Number(Boolean(a.pinned)))||((Number(a.pinnedOrder)||999)-(Number(b.pinnedOrder)||999))):articles;}
@@ -443,7 +459,7 @@ function renderArticle(article){
   host.append(intro);
   const sceneBanner=renderSceneBanner(article);if(sceneBanner)host.append(sceneBanner);
  }
- host.append(controls,speed);if(nextPlaylistArticle())host.append(autoRow);host.append(list);renderControls();renderSentences(article);preloadDirect((article.sentences||[]).map(x=>x.audioId).filter(Boolean));
+ host.append(controls,speed);if(nextPlaylistArticle())host.append(autoRow);const resumeRow=document.createElement('div');resumeRow.id='readingResumeRow';resumeRow.className='reading-resume-row';resumeRow.hidden=true;host.append(resumeRow);host.append(list);syncResumeRow();renderControls();renderSentences(article);preloadDirect((article.sentences||[]).map(x=>x.audioId).filter(Boolean));
  const vocab=READING_VOCAB[article.id];
  if(vocab){
   const sec=document.createElement('section');sec.className='reading-vocab';
@@ -471,7 +487,7 @@ function renderArticle(article){
 }
 function syncSpeed(){document.querySelectorAll('.reading-speed-button').forEach(b=>b.classList.toggle('active',Number(b.dataset.rate)===(slowRate?0.8:1)));}
 function openArticle(id){const article=currentArticles().find(item=>item.id===id);if(!article)return;renderArticle(article);global.go('readingDetail');}
-loadDirectManifest();global.openReadingArticle=openArticle;global.stopReadingQueue=stopReadingQueue;
+loadDirectManifest();global.openReadingArticle=openArticle;global.stopReadingQueue=stopReadingQueue;global.startReadingQueueAt=function(index){startReadingQueue(Math.max(0,Number(index)||0),'full');};global.getReadingMemory=loadMemory;
 global.openReadingSource=function(key){if(!CHAPTERS.some(ch=>ch.key===key))return;activeSource=key;activeArticle=null;global.go('shortReading');renderList();};
 loadPreferences();renderList();
 })(window);

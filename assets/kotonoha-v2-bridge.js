@@ -359,15 +359,63 @@ const LIBRARY_ITEMS=[
   {id:'essay-17-kobe',num:'17',title:'神戸・夏の港と海',sub:'夏の港・観光',type:'travel',level:'N5',cover:'./images/covers/cover-kobe.svg'},
   {id:'essay-18-nagoya',num:'18',title:'名古屋・冬の名古屋城と味噌うどん',sub:'冬の名古屋城・観光',type:'travel',level:'N5',cover:'./images/covers/cover-nagoya.svg'}
 ];
+
+// 短文记忆 (2026-12-19): 与 short-reading.js 共用一个 localStorage 键,
+// 图书馆/学習页显示已听完/听到第几句, 图书馆顶部一键续听.
+const READING_MEMORY_KEY='kotonoha.shortReading.memory.v1';
+const readReadingMemory=()=>{try{const m=JSON.parse(localStorage.getItem(READING_MEMORY_KEY)||'null');if(m&&typeof m==='object'&&m.articles)return m;}catch(_){}return{articles:{},last:null};};
+const essayToArticleId=essayId=>{const m=String(essayId||'').match(/^essay-(\d+)-(.+)$/);return m?'free-'+m[2]+'-'+m[1]:null;};
+const readingStatusLabel=(memory,articleId)=>{
+  const e=memory?.articles?.[articleId]; if(!e||!e.total)return '';
+  if(e.done)return e.doneCount>1?'听完'+e.doneCount+'次 ✓':'已听完 ✓';
+  const last=memory.last;
+  if(last&&last.articleId===articleId&&last.index>0&&last.index<e.total)return '听到第'+(last.index+1)+'/'+e.total+'句';
+  if(e.furthest>0)return '已听到第'+e.furthest+'/'+e.total+'句';
+  return '';
+};
+const resumeReading=(essayId,articleId,index)=>{
+  // 同步链打开+开播, 保住 iOS 点击手势内 play()
+  if(typeof window.openReadingArticle==='function'&&typeof window.startReadingQueueAt==='function'){
+    window.openReadingSource?.('free_culture');
+    window.openReadingArticle(articleId);
+    window.startReadingQueueAt(index);
+    document.getElementById('readingDetail')?.classList.remove('hide');
+    enhanceReading(articleId);
+    v2Api?.showView('reading');
+    return;
+  }
+  openLegacyRoute(essayId).then(()=>window.startReadingQueueAt?.(index));
+};
 const openReadingLibrary=()=>{
   stopAllAudio(); unlockDocumentScroll();
   const list=document.getElementById('koto-library-list'); if(!list)return;
   const render=()=>{
+    const memory=readReadingMemory();
+    const resumeMount=document.getElementById('koto-library-resume');
+    if(resumeMount){
+      resumeMount.innerHTML='';
+      const last=memory.last;
+      const at=last?LIBRARY_ITEMS.findIndex(it=>essayToArticleId(it.id)===last.articleId):-1;
+      if(at>=0){
+        const total=memory.articles[last.articleId]?.total||0;
+        const finished=total>0&&last.index>=total;
+        const item=LIBRARY_ITEMS[finished?(at+1)%LIBRARY_ITEMS.length:at];
+        const index=finished?0:Math.max(0,last.index||0);
+        const card=document.createElement('div');
+        card.className='koto-library-resume-card';
+        card.setAttribute('role','button');card.setAttribute('tabindex','0');
+        card.innerHTML='<img class="koto-cover" src="'+item.cover+'" alt="" loading="lazy"><div class="koto-row-main"><p class="koto-row-title">つづきを聞く · '+item.num+' '+item.title+'</p><p class="koto-row-sub">'+(finished?'下一篇 · 从头听':'上次听到这里 · 从第'+(index+1)+'句继续')+'</p></div><span class="koto-library-resume-play">▶ 续听</span>';
+        const go=()=>resumeReading(item.id,essayToArticleId(item.id),index);
+        card.addEventListener('click',go);
+        card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
+        resumeMount.append(card);
+      }
+    }
     const q=(document.getElementById('koto-library-search')?.value||'').trim().toLowerCase();
     const type=document.querySelector('#koto-library-types .is-active')?.dataset.libType||'all';
     const level=document.querySelector('#koto-library-levels .is-active')?.dataset.libLevel||'all';
     const items=LIBRARY_ITEMS.filter(it=>(type==='all'||it.type===type)&&(level==='all'||it.level===level)&&(!q||(it.title+it.sub).toLowerCase().includes(q)));
-    list.innerHTML=items.length?items.map(it=>'<div class="koto-row koto-row--cover" data-lib-open="'+it.id+'"><img class="koto-cover" src="'+it.cover+'" alt="" loading="lazy"><div class="koto-row-main"><p class="koto-row-title">'+it.num+' '+it.title+'</p><p class="koto-row-sub">'+it.sub+'</p></div><span class="koto-tag koto-tag--leaf">'+it.level+'</span></div>').join('')
+    list.innerHTML=items.length?items.map(it=>{const st=readingStatusLabel(memory,essayToArticleId(it.id));return '<div class="koto-row koto-row--cover" data-lib-open="'+it.id+'"><img class="koto-cover" src="'+it.cover+'" alt="" loading="lazy"><div class="koto-row-main"><p class="koto-row-title">'+it.num+' '+it.title+'</p><p class="koto-row-sub">'+it.sub+(st?' · <span class="koto-reading-status'+(st.includes('✓')?' is-done':'')+'">'+st+'</span>':'')+'</p></div><span class="koto-tag koto-tag--leaf">'+it.level+'</span></div>';}).join('')
       :'<p class="koto-row-sub koto-lib-empty">这个分类还没有短文。新增短文定好类型、等级和场景图后会自动出现在这里。</p>';
     list.querySelectorAll('[data-lib-open]').forEach(el=>el.addEventListener('click',()=>openLegacyRoute(el.dataset.libOpen)));
   };
@@ -2159,11 +2207,28 @@ async function boot() {
     mount.append(card);
   }
 
+  let readingMemorySig='';
+  const decorateReadingMemoryRows=()=>{
+    const memory=readReadingMemory();
+    const sig=JSON.stringify(memory);
+    if(sig===readingMemorySig)return;
+    readingMemorySig=sig;
+    document.querySelectorAll('[data-koto-view="learn"] [data-koto-open^="essay-"]').forEach(row=>{
+      const label=readingStatusLabel(memory,essayToArticleId(row.dataset.kotoOpen));
+      const main=row.querySelector('.koto-row-main'); if(!main)return;
+      let span=main.querySelector('.koto-reading-status');
+      if(!label){span?.remove();return;}
+      if(!span){span=document.createElement('span');main.append(span);}
+      span.className='koto-reading-status'+(label.includes('✓')?' is-done':'');
+      if(span.textContent!==label)span.textContent=label;
+    });
+  };
   const syncShellSummary = () => {
     const timer = document.getElementById('timer')?.textContent?.trim();
     const mastered = document.getElementById('myKnown')?.textContent?.trim();
     const due = String(reviewDueCount());
     renderReviewQueue();
+    decorateReadingMemoryRows();
     const resume = document.getElementById('homeResumeTitle')?.textContent?.trim();
     // 只在文本真变时写 DOM: 每秒无条件 textContent 会让计时胶囊逐秒重绘
     const setText = (id, value) => { const el = document.getElementById(id); if (el && value && el.textContent !== value) el.textContent = value; };
