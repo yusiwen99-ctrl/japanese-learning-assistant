@@ -1497,6 +1497,7 @@ body.koto-v2:has([data-koto-view="tool-guide"]:not([hidden])) #audioSpeedControl
 ruby rt{font-size:.52em;line-height:1.1;color:var(--accent-terracotta,#B85C38);font-weight:400}
 body.koto-hide-furigana rt{visibility:hidden}
 .koto-home-tools button#koto-btn-furigana.is-off{opacity:.55;background:transparent}
+.koto-home-tools button{white-space:nowrap;flex:0 0 auto}
 .koto-lego-jp ruby rt,.koto-block-chip ruby rt{font-size:.5em}
 .reading-char-line ruby rt{font-size:.5em}
 .koto-pd-block b:has(ruby),.koto-block-chip:has(ruby){line-height:1.5}
