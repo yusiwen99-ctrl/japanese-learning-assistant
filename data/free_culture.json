@@ -1413,8 +1413,103 @@
       ]
     },
     {
-      "id": "free-conbini-03",
+      "id": "free-kobe-17",
       "number": "17",
+      "pinned": true,
+      "pinnedOrder": 17,
+      "title": "神戸・夏の港と海",
+      "subtitle": "夏の港・観光",
+      "scene": "夏の朝、神戸の港へ観光に行きます。海と船を見て、冷たいジュースとプリンを楽しみます。",
+      "sentences": [
+        {
+          "jp": "夏の朝十時、神戸の港へ観光に行きます。今日は晴れです。",
+          "kana": "なつのあさじゅうじ、こうべのみなとへかんこうにいきます。きょうははれです。",
+          "romaji": "Natsu no asa jū-ji, Kōbe no minato e kankō ni ikimasu. Kyō wa hare desu.",
+          "zh": "夏天的早上十点，我去神户的港口观光。今天是晴天。",
+          "audioId": "reading24_1"
+        },
+        {
+          "jp": "駅から歩いて十分で、海が見えます。船がたくさんあります。",
+          "kana": "えきからあるいてじゅっぷんで、うみがみえます。ふねがたくさんあります。",
+          "romaji": "Eki kara aruite juppun de, umi ga miemasu. Fune ga takusan arimasu.",
+          "zh": "从车站走路十分钟，就能看到海。有很多船。",
+          "audioId": "reading24_2"
+        },
+        {
+          "jp": "私は港で写真を撮ります。空は青くて、海はきらきらしています。",
+          "kana": "わたしはみなとでしゃしんをとります。そらはあおくて、うみはきらきらしています。",
+          "romaji": "Watashi wa minato de shashin o torimasu. Sora wa aokute, umi wa kirakira shite imasu.",
+          "zh": "我在港口拍照。天空很蓝，海面闪闪发光。",
+          "audioId": "reading24_3"
+        },
+        {
+          "jp": "店で、店員さんは「いらっしゃいませ。冷たいジュースはいかがですか」と聞きます。",
+          "kana": "みせで、てんいんさんは「いらっしゃいませ。つめたいジュースはいかがですか」とききます。",
+          "romaji": "Mise de, ten'in-san wa “Irasshaimase. Tsumetai jūsu wa ikaga desu ka” to kikimasu.",
+          "zh": "在店里，店员问：“欢迎光临。要冰凉的果汁吗？”",
+          "audioId": "reading24_4"
+        },
+        {
+          "jp": "私は「ジュースを一つください。いくらですか」と言います。",
+          "kana": "わたしは「ジュースをひとつください。いくらですか」といいます。",
+          "romaji": "Watashi wa “Jūsu o hitotsu kudasai. Ikura desu ka” to iimasu.",
+          "zh": "我说：“请给我一杯果汁。多少钱？”",
+          "audioId": "reading24_5"
+        },
+        {
+          "jp": "店員さんは「一つ四百円です。プリンも三百円です」と言います。",
+          "kana": "てんいんさんは「ひとつよんひゃくえんです。プリンもさんびゃくえんです」といいます。",
+          "romaji": "Ten'in-san wa “Hitotsu yonhyaku-en desu. Purin mo sanbyaku-en desu” to iimasu.",
+          "zh": "店员说：“一杯四百日元。布丁也三百日元。”",
+          "audioId": "reading24_6"
+        },
+        {
+          "jp": "私は「プリンもお願いします」と答えます。",
+          "kana": "わたしは「プリンもおねがいします」とこたえます。",
+          "romaji": "Watashi wa “Purin mo onegai shimasu” to kotaemasu.",
+          "zh": "我回答：“布丁也请给我。”",
+          "audioId": "reading24_7"
+        },
+        {
+          "jp": "店員さんは「かしこまりました。全部で七百円です。どうぞ」と言います。",
+          "kana": "てんいんさんは「かしこまりました。ぜんぶでななひゃくえんです。どうぞ」といいます。",
+          "romaji": "Ten'in-san wa “Kashikomarimashita. Zenbu de nanahyaku-en desu. Dōzo” to iimasu.",
+          "zh": "店员说：“好的。一共七百日元。请拿好。”",
+          "audioId": "reading24_8"
+        },
+        {
+          "jp": "ジュースは冷たくて、とてもおいしいです。プリンは甘くて柔らかいです。",
+          "kana": "ジュースはつめたくて、とてもおいしいです。プリンはあまくてやわらかいです。",
+          "romaji": "Jūsu wa tsumetakute, totemo oishii desu. Purin wa amakute yawarakai desu.",
+          "zh": "果汁冰凉，非常好喝。布丁又甜又软。",
+          "audioId": "reading24_9"
+        },
+        {
+          "jp": "店員さんは「船は三十分に一回です。海の風は気持ちがいいですよ」と言います。",
+          "kana": "てんいんさんは「ふねはさんじゅっぷんにいっかいです。うみのかぜはきもちがいいですよ」といいます。",
+          "romaji": "Ten'in-san wa “Fune wa sanjuppun ni ikkai desu. Umi no kaze wa kimochi ga ii desu yo” to iimasu.",
+          "zh": "店员说：“船三十分钟一班。海风很舒服哦。”",
+          "audioId": "reading24_10"
+        },
+        {
+          "jp": "私は港を歩いて、船を見ます。夏の海はとてもきれいです。",
+          "kana": "わたしはみなとをあるいて、ふねをみます。なつのうみはとてもきれいです。",
+          "romaji": "Watashi wa minato o aruite, fune o mimasu. Natsu no umi wa totemo kirei desu.",
+          "zh": "我走在港口，看着船。夏天的海非常漂亮。",
+          "audioId": "reading24_11"
+        },
+        {
+          "jp": "夕方、船を見て、ホテルへ帰ります。今日はとても楽しい一日でした。",
+          "kana": "ゆうがた、ふねをみて、ホテルへかえります。きょうはとてもたのしいいちにちでした。",
+          "romaji": "Yūgata, fune o mite, hoteru e kaerimasu. Kyō wa totemo tanoshii ichinichi deshita.",
+          "zh": "傍晚，我看着船，回到酒店。今天是非常开心的一天。",
+          "audioId": "reading24_12"
+        }
+      ]
+    },
+    {
+      "id": "free-conbini-03",
+      "number": "18",
       "title": "コンビニのレジ・温めと袋の確認",
       "subtitle": "日常の買い物・日本のコンビニ文化",
       "scene": "在日本便利店买便当和咖啡时，店员必定会询问的微波炉加热、购物袋及积分卡经典对话。",
@@ -1457,11 +1552,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 17
+      "pinnedOrder": 18
     },
     {
       "id": "free-asakusa-04",
-      "number": "18",
+      "number": "19",
       "title": "浅草の商店街・食べ歩きマナー",
       "subtitle": "街歩き・浅草仲見世通りの楽しみ方",
       "scene": "游览东京浅草寺仲见世商业街时，购买人形烧与抹茶冰淇淋，体验日本独特的定点品尝礼仪。",
@@ -1504,11 +1599,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 18
+      "pinnedOrder": 19
     },
     {
       "id": "free-ramen-05",
-      "number": "19",
+      "number": "20",
       "title": "ラーメン屋の食券機と好みを伝える",
       "subtitle": "食べ物・食券機と麺の硬さの注文",
       "scene": "走进日本街头拉面店，在食券机购买餐券，并向店员准确传达面条硬度与汤底浓淡的偏好。",
@@ -1551,11 +1646,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 19
+      "pinnedOrder": 20
     },
     {
       "id": "free-onsen-06",
-      "number": "20",
+      "number": "21",
       "title": "銭湯と温泉の基本ルール",
       "subtitle": "日本の文化・お風呂の正しい入り方",
       "scene": "体验日本传统钱汤与温泉文化，了解进浴池前先冲洗身体、毛巾不入水等核心泡汤礼仪。",
@@ -1598,11 +1693,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 20
+      "pinnedOrder": 21
     },
     {
       "id": "free-izakaya-07",
-      "number": "21",
+      "number": "22",
       "title": "金曜夜の居酒屋・焼き鳥と生ビール",
       "subtitle": "食べ物・日本の居酒屋文化",
       "scene": "周五下班推开居酒屋暖帘，点一杯冰镇生啤配盐烤与酱烤鸡肉串，感受地道日式夜生活。",
@@ -1645,11 +1740,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 21
+      "pinnedOrder": 22
     },
     {
       "id": "free-katsu-08",
-      "number": "22",
+      "number": "23",
       "title": "街の洋食屋・ひとりで食べるカツカレー",
       "subtitle": "食べ物・街歩きとひとりご飯",
       "scene": "走进昭和风街头洋食店，一个人坐在吧台前点一份外酥里嫩的刚炸猪排咖喱饭，体验日本一人食日常。",
@@ -1692,7 +1787,7 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 22
+      "pinnedOrder": 23
     }
   ]
 }
