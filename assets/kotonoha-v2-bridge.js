@@ -868,7 +868,7 @@ const enhanceDemonstrative = () => {
   head.innerHTML='<p class="koto-dem-badge"><span>N5</span> 指示词 · こそあど</p><h2 class="koto-custom-title">指示词拆解工作台</h2>';
   page.prepend(head);
   const tabs=document.createElement('div'); tabs.className='koto-dem-tabs';
-  tabs.innerHTML='<button type="button" data-dem-tab="obj" class="is-active">指示代词</button><button type="button" data-dem-tab="kono">この系列</button><button type="button" data-dem-tab="place">地点指示词</button><button type="button" data-dem-tab="build">句子拼装</button>';
+  tabs.innerHTML='<button type="button" data-dem-tab="obj" class="is-active">指示代词</button><button type="button" data-dem-tab="kono">この系列</button><button type="button" data-dem-tab="place">地点指示词</button>';
   head.after(tabs);
   const scene=document.createElement('div'); scene.className='koto-dem-scene';
   const pin=(cls,word,jp,cn)=>'<button type="button" class="koto-dem-pin '+cls+'" data-dem-word="'+word+'"><span class="koto-dem-pin-dot"><b>'+word+'</b></span><span class="koto-dem-pin-card"><strong>'+jp+'</strong><small>'+cn+'</small></span></button>';
@@ -884,24 +884,28 @@ const enhanceDemonstrative = () => {
   build.after(quiz);
   // こ(我这里)・そ(你那里)・あ(远处)・ど(问哪个/哪里) 四兄弟齐全
   const MODES={
-    obj:{legacy:0,note:'大白话こそあど：こ＝我这边（これ这个）、そ＝你那边（それ那个）、あ＝离咱俩都远（あれ那个）、ど＝提问（どれ哪一个？）。これ／それ／あれ自己就能代表东西，能单独站。',
+    obj:{legacy:0,note:'大白话：こ＝我这边　そ＝你那边　あ＝离咱俩都远　ど＝提问',
       words:[['これ','我这里','near','これ・近く（話し手）','这个（我这里）'],['それ','你那里','mid','それ・相手の近く','那个（你那里）'],['あれ','远处','far','あれ・遠く','那个（远处）'],['どれ','哪一个','ask','どれ・どれですか','哪一个？（提问）']]},
-    kono:{legacy:0,note:'大白话こそあど：こ＝我这边（この这个～）、そ＝你那边（その那个～）、あ＝远处（あの那个～）、ど＝提问（どの哪个～？）。这一组后面必须牵着名词（この＋りんご），不能单独站，也不能说「このは…」。',
+    kono:{legacy:0,note:'大白话：この・その・あの・どの后面必须牵名词，不能单独站',
       words:[['この','这个＋名词','near','この・近く（話し手）','这个～（我这里）'],['その','那个＋名词','mid','その・相手の近く','那个～（你那里）'],['あの','远处＋名词','far','あの・遠く','那个～（远处）'],['どの','哪个＋名词','ask','どの＋名詞','哪个～？后面牵名词']]},
-    place:{legacy:1,note:'大白话こそあど：こ＝我这边（ここ这里）、そ＝你那边（そこ那里）、あ＝远处（あそこ那里）、ど＝提问（どこ哪里？）。礼貌说法：こちら／そちら／あちら／どちら。',
+    place:{legacy:1,note:'大白话：ここ我这里・そこ你那边・あそこ远处・どこ提问',sub:'礼貌版：こちら・そちら・あちら・どちら',
       words:[['ここ','我这里','near','ここ・近く（話し手）','这里（我这里）'],['そこ','你那里','mid','そこ・相手の近く','那里（你那里）'],['あそこ','远处','far','あそこ・遠く','那里（远处）'],['どこ','哪里','ask','どこ・どこですか','哪里？（提问）']]}
   };
-  const QUIZZES={
-    obj:{q:'小测验 · 几个苹果里问「哪一个是你的？」，用哪个？',opts:[['これ','近'],['それ','对方'],['あれ','远处'],['どれ','哪一个']],answer:'どれ',fbOk:'对了，提问用ど系列「どれ」。',fbNo:'再想想：こ・そ・あ是指东西，问「哪一个」要用ど系列「どれ」。'},
-    kono:{q:'小测验 · 「（　）りんごがあまいですか」问哪个苹果甜，填哪个？',opts:[['この','这个~'],['その','那个~'],['あの','远处~'],['どの','哪个~']],answer:'どの',fbOk:'对了，后面跟着名词りんご，提问用「どの」。',fbNo:'再想想：后面有名词、又是提问，用「どの＋名词」。'},
-    place:{q:'小测验 · 问「商店街在哪里？」，用哪个？',opts:[['ここ','近'],['そこ','对方'],['あそこ','远处'],['どこ','哪里']],answer:'どこ',fbOk:'对了，问地点用ど系列「どこ」。',fbNo:'再想想：こ・そ・あ是指地点，问「哪里」要用ど系列「どこ」。'},
-    build:{q:'小测验 · 拼「那是苹果（远处的）」，先选哪个？',opts:[['これ','这个·近'],['それ','那个·对方'],['あれ','那个·远处'],['どれ','哪一个']],answer:'あれ',fbOk:'对了，先放「あれ」，再接は・りんご・です。',fbNo:'再想想：远处的那一个，先放「あれ」；「どれ」是提问用的。'}
+  // 小测验: 看图选位置, 目标位置轮换(近/对方/远/提问), 场景图与题目对应
+  const QUIZ_SCENES={
+    obj:{img:'./images/tools/dem-quiz-apple.svg',zones:['我手里','店员手里','远处货架'],opts:[['これ','近'],['それ','对方'],['あれ','远处'],['どれ','哪一个']],
+      qs:[['我手里的苹果，用哪个？','これ','苹果在我这边，こ系列「これ」。'],['店员手里的苹果，用哪个？','それ','苹果在对方那边，そ系列「それ」。'],['远处货架上的苹果，用哪个？','あれ','苹果离咱俩都远，あ系列「あれ」。'],['几个苹果里问「哪一个是你的？」，用哪个？','どれ','这是提问，ど系列「どれ」。']]},
+    kono:{img:'./images/tools/dem-quiz-mikan.svg',zones:['我手里','店员手里','远处货架'],opts:[['このみかん','近'],['そのみかん','对方'],['あのみかん','远处'],['どのみかん','哪一个']],
+      qs:[['我手里的橘子，说「___はあまいです」填哪个？','このみかん','橘子在我这边，后面牵名词みかん，用「このみかん」。'],['店员手里的橘子，说「___はあまいですか」填哪个？','そのみかん','橘子在对方那边，后面牵名词，用「そのみかん」。'],['远处货架的橘子，说「___はあまいです」填哪个？','あのみかん','橘子离咱俩都远，后面牵名词，用「あのみかん」。'],['几个橘子里问「哪个甜？」，说「___があまいですか」填哪个？','どのみかん','提问又牵名词，用「どのみかん」。']]},
+    place:{img:'./images/tools/dem-quiz-street.svg',zones:['我这里','对方那边','远处'],opts:[['ここ','我这里'],['そこ','对方那边'],['あそこ','远处'],['どこ','哪里']],
+      qs:[['我站的这里是商店街，说「___は商店街です」填哪个？','ここ','地点在我这边，こ系列「ここ」。'],['对方站的那边是商店街，说「___は商店街です」填哪个？','そこ','地点在对方那边，そ系列「そこ」。'],['远处那头是商店街，说「___は商店街です」填哪个？','あそこ','地点离咱俩都远，あ系列「あそこ」。'],['不知道商店街在哪，问「商店街は___ですか」填哪个？','どこ','问地点是提问，ど系列「どこ」。']]}
   };
+  const quizIndex={obj:1,kono:1,place:1};
   const SENTENCES={
     'これ':['これはりんごです。','这是苹果。',[['これ','指示词·这个','blk-dem'],['は','话题助词·是~','blk-ha'],['りんご','名词·苹果','blk-noun'],['です','谓语·是','blk-desu']]],
     'それ':['それはりんごです。','那是苹果（你那边的）。',[['それ','指示词·那个','blk-dem'],['は','话题助词·是~','blk-ha'],['りんご','名词·苹果','blk-noun'],['です','谓语·是','blk-desu']]],
     'あれ':['あれはりんごです。','那是苹果（远处的）。',[['あれ','指示词·那个','blk-dem'],['は','话题助词·是~','blk-ha'],['りんご','名词·苹果','blk-noun'],['です','谓语·是','blk-desu']]],
-    'どれ':['どれがあなたのりんごですか。','哪一个是你的苹果？',[['どれ','疑问·哪一个','blk-dem'],['が','助词·主角','blk-ha'],['あなたのりんご','名词·你的苹果','blk-noun'],['ですか','谓语·是吗','blk-desu']]],
+    'どれ':['どれがあなたのりんごですか。','哪一个是你的苹果？',[['どれ','疑问·哪一个','blk-dem'],['が','助词·主角','blk-ha'],['あなた','你','blk-noun'],['の','助词·的','blk-ha'],['りんご','名词·苹果','blk-noun'],['ですか','谓语·是吗','blk-desu']]],
     'この':['このりんごはあまいです。','这个苹果很甜。',[['この','连体词·这个~','blk-dem'],['りんご','名词·苹果','blk-noun'],['は','话题助词','blk-ha'],['あまいです','谓语·甜','blk-desu']]],
     'その':['そのりんごはあまいです。','那个苹果很甜（你那边的）。',[['その','连体词·那个~','blk-dem'],['りんご','名词·苹果','blk-noun'],['は','话题助词','blk-ha'],['あまいです','谓语·甜','blk-desu']]],
     'あの':['あのりんごはあまいです。','那个苹果很甜（远处的）。',[['あの','连体词·那个~','blk-dem'],['りんご','名词·苹果','blk-noun'],['は','话题助词','blk-ha'],['あまいです','谓语·甜','blk-desu']]],
@@ -913,7 +917,7 @@ const enhanceDemonstrative = () => {
   };
   const renderBuild=word=>{
     const [jp,cn,blocks]=SENTENCES[word]||SENTENCES['これ'];
-    build.innerHTML='<div class="koto-dem-build-head"><p class="koto-dem-build-label">句子拼装</p><button type="button" class="koto-dem-play" aria-label="播放例句">▶ 播放</button></div><div class="koto-dem-blocks">'
+    build.innerHTML='<div class="koto-dem-build-head"><p class="koto-dem-build-label">例句・看懂怎么用</p><button type="button" class="koto-dem-play" aria-label="播放例句">▶ 播放</button></div><div class="koto-dem-blocks">'
       +blocks.map(([t,label,cls])=>'<span class="koto-dem-block '+cls+'"><i></i><b>'+t+'</b><small>'+label+'</small></span>').join('<em>→</em>')
       +'</div><p class="koto-dem-build-jp">'+jp+'</p><p class="koto-dem-build-cn">'+cn+'</p>';
     build.querySelector('.koto-dem-play')?.addEventListener('click',()=>{try{window.KotonohaAudio?.playText(jp);}catch(_){}});
@@ -926,24 +930,37 @@ const enhanceDemonstrative = () => {
     if(sel){const opt=[...sel.options].find(o=>o.textContent.startsWith(word));if(opt){sel.value=opt.value;sel.dispatchEvent(new Event('change',{bubbles:true}));}}
   };
   const renderQuiz=mode=>{
-    const z=QUIZZES[mode]||QUIZZES.obj;
-    quiz.innerHTML='<p class="koto-dem-quiz-q">'+z.q+'</p><div class="koto-dem-quiz-opts">'
-      +z.opts.map(([w,noteTxt],i)=>'<button type="button" class="opt-'+['near','mid','far','ask'][i]+'" data-quiz="'+w+'"><span class="koto-dem-opt-word">'+w+'</span><small>'+noteTxt+'</small></button>').join('')
-      +'</div><p class="koto-dem-quiz-fb" aria-live="polite"></p>';
+    const sc=QUIZ_SCENES[mode]||QUIZ_SCENES.obj;
+    const idx=((quizIndex[mode]||0)%sc.qs.length+sc.qs.length)%sc.qs.length;
+    const [q,answer,why]=sc.qs[idx];
+    const targetCls=['target-near','target-mid','target-far','target-ask'][idx];
+    quiz.innerHTML='<p class="koto-dem-quiz-head">小测验・看图选位置</p><p class="koto-dem-quiz-q">'+q+'</p>'
+      +'<div class="koto-dem-quiz-scene '+targetCls+'"><img src="'+sc.img+'" alt="位置场景" loading="lazy" decoding="async">'
+      +'<span class="koto-dem-quiz-ring" aria-hidden="true"><i>?</i></span>'
+      +sc.zones.map((z,i)=>'<span class="koto-dem-quiz-zone zone-'+i+'">'+z+'</span>').join('')+'</div>'
+      +'<div class="koto-dem-quiz-opts">'
+      +sc.opts.map(([w,noteTxt],i)=>'<button type="button" class="opt-'+['near','mid','far','ask'][i]+'" data-quiz="'+w+'"><span class="koto-dem-opt-word">'+w+'</span><small>'+noteTxt+'</small></button>').join('')
+      +'</div><p class="koto-dem-quiz-fb" aria-live="polite"></p>'
+      +'<button type="button" class="koto-dem-quiz-next" hidden>下一题 →</button>';
+    let answered=false;
     quiz.querySelectorAll('[data-quiz]').forEach(b=>b.addEventListener('click',()=>{
-      const ok=b.dataset.quiz===z.answer;
-      quiz.querySelectorAll('[data-quiz]').forEach(x=>{x.classList.toggle('is-right',x.dataset.quiz===z.answer);x.classList.remove('is-wrong');});
-      b.classList.toggle('is-wrong',!ok);
-      quiz.querySelector('.koto-dem-quiz-fb').textContent=ok?z.fbOk:z.fbNo;
-      if(ok){pick(z.answer);window.KotonohaSfx?.playPraise?.();}else window.KotonohaSfx?.playAnswer?.(false);
+      if(answered)return; answered=true;
+      const ok=b.dataset.quiz===answer;
+      quiz.querySelectorAll('[data-quiz]').forEach(x=>{x.classList.toggle('is-right',x.dataset.quiz===answer);x.classList.toggle('is-wrong',x===b&&!ok);});
+      quiz.querySelector('.koto-dem-quiz-fb').textContent=(ok?'对了！':'不对，答案是「'+answer+'」。')+why;
+      quiz.querySelector('.koto-dem-quiz-next').hidden=false;
+      if(ok)window.KotonohaSfx?.playPraise?.();else window.KotonohaSfx?.playAnswer?.(false);
     }));
+    quiz.querySelector('.koto-dem-quiz-next').addEventListener('click',()=>{quizIndex[mode]=idx+1;renderQuiz(mode);});
   };
   const renderMode=mode=>{
     const m=MODES[mode]; if(!m)return;
-    scene.querySelectorAll('.koto-dem-pin').forEach(n=>n.remove());
-    m.words.forEach(([w,,cls,jp,cn])=>scene.insertAdjacentHTML('beforeend',pin('pin-'+cls,w,jp,cn)));
+    scene.querySelectorAll('.koto-dem-pin,.koto-dem-asktag').forEach(n=>n.remove());
+    m.words.slice(0,3).forEach(([w,,cls,jp,cn])=>scene.insertAdjacentHTML('beforeend',pin('pin-'+cls,w,jp,cn)));
+    const ask=m.words[3];
+    scene.insertAdjacentHTML('beforeend','<button type="button" class="koto-dem-asktag" data-dem-word="'+ask[0]+'"><i>?</i>'+ask[0]+'・'+ask[1]+'</button>');
     bar.innerHTML=m.words.map(([w,sub,cls])=>'<button type="button" data-dem-word="'+w+'" class="bar-'+cls+'"><b>'+w+'</b><small>'+sub+'</small></button>').join('');
-    note.textContent=m.note;
+    note.innerHTML=m.note+(m.sub?'<small class="koto-dem-note-sub">'+m.sub+'</small>':'');
     page.querySelectorAll('[data-dem-word]').forEach(el=>el.addEventListener('click',()=>pick(el.dataset.demWord)));
     page.querySelector('[data-dw-module="'+m.legacy+'"]')?.click();
     renderBuild(m.words[0][0]);
@@ -951,12 +968,8 @@ const enhanceDemonstrative = () => {
   };
   tabs.querySelectorAll('[data-dem-tab]').forEach(t=>t.addEventListener('click',()=>{
     tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('is-active',x===t));
-    const mode=t.dataset.demTab;
-    const isBuild=mode==='build';
-    scene.hidden=isBuild; bar.hidden=isBuild; note.hidden=false; if(isBuild)note.textContent='大白话こそあど：こ＝我这边、そ＝你那边、あ＝远处、ど＝提问。拼句子先选对距离，再接は＋名词＋です；提问时把ど系列放进去，句尾用ですか。';
-    if(isBuild){renderBuild('これ');build.scrollIntoView({behavior:'smooth',block:'center'});}
-    else renderMode(mode);
-    renderQuiz(mode);
+    renderMode(t.dataset.demTab);
+    renderQuiz(t.dataset.demTab);
     stopAllAudio();
   }));
   renderMode('obj');
