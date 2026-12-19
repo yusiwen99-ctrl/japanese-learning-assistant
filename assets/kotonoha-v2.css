@@ -2590,3 +2590,27 @@ body.koto-v2 #industry.koto-food-v2 .btn{background:#274C3D!important;color:#FFF
 #koto-reading-mount .reading-memory-status{font-size:12.5px;font-weight:700;color:#B85C38;background:rgba(201,111,74,.12);border-radius:999px;padding:4px 11px}
 #koto-reading-mount .reading-memory-status.is-done{color:#274C3D;background:rgba(157,184,154,.28)}
 #koto-reading-mount .reading-resume-button{background:#274C3D;color:#FFF9F0;border:0;border-radius:999px;padding:9px 18px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+
+/* ===== 课程句子字对齐统一 (Quinn 2026-12-19, N4 补完后统一优化) =====
+   问题: 乐高块里带振假名的汉字块, ruby 把基字顶得比纯假名块低,
+   一排句子字底不在一条线上; 箭头按整块(含标签)居中, 比积木低;
+   场景对话角色牌与句子同行, 句子换行后左缘对不齐.
+   修法: 积木内文字一律底对齐(振假名占上方预留区), 箭头与积木同高
+   居中, 标签定高一行, 对话角色牌独占一行、句子整行左对齐.
+   只动课程内页排版, 不改数据/音频/配色; 纯样式无动画/滤镜/backdrop. */
+body.koto-v2 #koto-course-detail-mount .koto-lego-blocks{align-items:flex-start!important}
+body.koto-v2 #koto-course-detail-mount .koto-block{display:grid!important;grid-template-rows:44px auto!important;align-content:start!important}
+body.koto-v2 #koto-course-detail-mount .koto-block-chip{align-items:flex-end!important;padding:0 3px 8px!important;line-height:1.25!important}
+body.koto-v2 #koto-course-detail-mount .koto-block-chip>*{flex:0 0 auto!important}
+body.koto-v2 #koto-course-detail-mount .koto-block-chip ruby{display:inline-block!important;vertical-align:bottom!important}
+body.koto-v2 #koto-course-detail-mount .koto-block-label{display:block!important;height:14px!important;min-height:14px!important;line-height:14px!important;margin-top:4px!important}
+body.koto-v2 #koto-course-detail-mount .koto-lego-arrow{align-self:flex-start!important;height:44px!important;display:flex!important;align-items:center!important}
+body.koto-v2 #koto-course-detail-mount .koto-lego-jp{text-align:left!important;line-height:1.9!important;padding-top:2px!important}
+body.koto-v2 #koto-course-detail-mount .koto-lego-cn{text-align:left!important}
+/* 文法例句 / 场景对话 / 词汇例句: 句子整行左对齐, 假名与中文同左缘 */
+body.koto-v2 #koto-course-detail-mount .n4-dialogue-role{display:inline-block!important;margin:0 0 5px!important}
+body.koto-v2 #koto-course-detail-mount .n4-dialogue-content>b{display:block!important;text-align:left!important;line-height:1.7!important}
+body.koto-v2 #koto-course-detail-mount .n4-dialogue-content .kana,
+body.koto-v2 #koto-course-detail-mount .n4-dialogue-content .sub{text-align:left!important;line-height:1.65!important}
+body.koto-v2 #koto-course-detail-mount .n4-grammar-card .lesson b,
+body.koto-v2 #koto-course-detail-mount [data-course-panel="grammar"] .lesson b{display:block!important;text-align:left!important;line-height:1.7!important}
