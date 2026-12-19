@@ -1246,7 +1246,7 @@ assert(audioJs.includes('function ensureAudio(){if(!state.audio){state.audio=new
 assert(appJs.includes('function chooseFlashcardJapaneseVoice(){if(!flashcardJapaneseVoiceCacheChecked)refreshFlashcardJapaneseVoiceCache();return flashcardJapaneseVoiceCache;}'),'Japanese voice selection must use its cached ja-JP result instead of rescanning voices per play');
 assert(sceneDialogueJs.includes('await praise();if(token!==state.session)return;'),'Dialogue progression must still wait for complete Shinnosuke praise playback');
 assert(sceneDialogueJs.includes('recognition.abort()')&&sceneDialogueJs.includes('stream.getTracks().forEach(t=>{try{t.stop();}catch(e){}})'),'Scene recorder cleanup must abort recognition and release microphone tracks synchronously, not wait for recorder.onstop');
-assert(bootJs.includes('scene-dialogues.js?v=20261219-vocab-one-image-2')&&bootJs.includes('app.js?v=20261219-vocab-one-image-2'),'The Batch 3 module and app bundle must load with the current iOS response cache version');
+assert(bootJs.includes('scene-dialogues.js?v=20261219-vocab-one-image-2')&&bootJs.includes('app.js?v=20261219-review-queue-1'),'The Batch 3 module and app bundle must load with the current iOS response cache version');
 assert(sceneDialogueJs.includes('function injectCourseButtons(root)')&&sceneDialogueJs.includes('⏹ 停止并判分')&&sceneDialogueJs.includes('✅ 已通关')&&!sceneDialogueJs.includes('courseShadowPanel')&&!sceneDialogueJs.includes('scrollIntoView'),'Course-example shadowing must remain in-card with no shared bottom panel or automatic scrolling');
 assert(sceneDialogueJs.includes('await praise();if(token!==state.session)return;'),'Course-example pass state must wait for the Shinnosuke encouragement audio to finish');
 assert(appJs.includes("String(section[0]||'').replace(/^[一二三四五六七八九十]+、/,String(index+1)+'. ')"),'N4 teaching subsection headings must use Arabic-numbered hierarchy');
@@ -1306,7 +1306,7 @@ assert(html.includes('function clearCourseWrong(key){'), 'Clearing a course wron
 assert(html.includes('state.courseWrongTombstones[key]=new Date().toISOString();'), 'Course wrong-answer deletion must be timestamped');
 assert(html.includes('Object.entries(merged.courseWrongTombstones||{}).forEach'), 'Backup merge must apply course wrong-answer deletion tombstones');
 assert(html.includes("if(key==='courseWrongTombstones'){const combined={...(a||{})};"), 'Merging backups must compare tombstone timestamps rather than blindly replacing them');
-assert(html.includes("const objectKeys=['wrong','lessonStatus','lessonStatusUpdatedAt','courseResults','courseWrong','courseWrongTombstones','timer'];"), 'Backup payload validation must validate tombstone maps as objects');
+assert(html.includes("const objectKeys=['wrong','lessonStatus','lessonStatusUpdatedAt','courseResults','courseWrong','courseWrongTombstones','timer','trioResults','reviewSchedule'];"), 'Backup payload validation must validate tombstone maps as objects');
 assert(html.includes("delete state.courseWrongTombstones?.[key];state.courseWrong[key]={"), 'A newly incorrect answer must clear an older deletion tombstone before saving');
 assert(html.includes("if(entry&&Number.isFinite(removed)&&(!Number.isFinite(updated)||removed>=updated))delete merged.courseWrong[key];"), 'An older wrong-answer entry must not override a newer deletion tombstone');
 assert(html.includes("schemaVersion:'1.3.0'"), 'New exports must use schema version 1.3.0');
