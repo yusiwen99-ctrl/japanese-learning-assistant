@@ -854,6 +854,10 @@ const enhanceReading = (articleId) => {
   }
 };
 
+// 短文全文连播自动下一篇: 原生渲染换篇后同步振假名/句尾增强 (dataset 先更新,
+// 免 MutationObserver 拿旧 articleId 标注新篇).
+window.addEventListener('kotonoha:reading-article-rendered',event=>{const id=event.detail?.articleId;if(id)enhanceReading(id);});
+
 async function boot() {
   const host = document.getElementById('koto-v2-shell-host');
   if (!host) throw new Error('index.html 缺少新版外壳挂载位');

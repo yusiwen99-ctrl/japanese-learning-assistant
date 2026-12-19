@@ -2438,3 +2438,9 @@ body.koto-v2 .koto-bottom-nav .koto-nav-btn.is-active{
 /* 助词/乐高跟读反馈行 (2026-12-19): 空时不占高, 有结果才显示 */
 .koto-pd-shadow-status,.koto-lego-shadow-status{margin:8px 2px 0;font-size:13px;font-weight:600;color:#3E5546;line-height:1.5}
 .koto-pd-shadow-status:empty,.koto-lego-shadow-status:empty{display:none}
+
+/* 短文自动下一篇开关 (默认开): 速度行下一行小胶囊, 纯色无动画 */
+body.koto-v2 #koto-reading-mount .reading-autonext-row{display:flex;align-items:center;justify-content:space-between;margin:-4px 0 12px!important}
+body.koto-v2 #koto-reading-mount .reading-autonext-label{font-size:12.5px;color:#4A5D50}
+body.koto-v2 #koto-reading-mount .reading-autonext-toggle{min-height:0!important;height:30px!important;padding:0 16px!important;border-radius:999px!important;border:1px solid #E7DEC9!important;background-color:#FFF9F0!important;color:#4A5D50!important;font-size:13px!important;cursor:pointer}
+body.koto-v2 #koto-reading-mount .reading-autonext-toggle.is-on{background-color:#2C4A38!important;border-color:#2C4A38!important;color:#FFFDF8!important}
