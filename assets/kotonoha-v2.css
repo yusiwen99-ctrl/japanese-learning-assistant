@@ -2714,3 +2714,34 @@ body.koto-v2 #koto-course-detail-mount [data-course-panel="grammar"] .lesson b{d
 #dw-workbench .koto-dem-quiz-next{margin-top:10px;border:0;border-radius:999px;background:#274C3D;color:#FFF9F0;font-size:13.5px;font-weight:700;padding:8px 18px;cursor:pointer}
 #dw-workbench .koto-dem-quiz-next[hidden]{display:none}
 #dw-workbench .dw-section{display:none!important}
+
+/* 2026-12-20 指示词v2真机反馈修复: 全站 body.koto-v2 .is-active 强制墨绿底(1932行)覆盖四格条/金牌,
+   选中只描边保持浅底深字; 长句去框空格句; 大白话2x2; 小测验中文统一苹方深浅一致 */
+#dw-workbench .koto-dem-bar button.is-active{color:#17382A!important;box-shadow:inset 0 0 0 2.5px #274C3D}
+#dw-workbench .koto-dem-bar .bar-near.is-active{background-color:#F2C9AC!important}
+#dw-workbench .koto-dem-bar .bar-mid.is-active{background-color:#CBD8BC!important}
+#dw-workbench .koto-dem-bar .bar-far.is-active{background-color:#BFD2DA!important}
+#dw-workbench .koto-dem-bar .bar-ask.is-active{background-color:#F3E5B8!important}
+#dw-workbench .koto-dem-bar button.is-active b,#dw-workbench .koto-dem-bar button.is-active small{color:#17382A!important;font-weight:800}
+#dw-workbench .koto-dem-asktag.is-active{background:rgba(255,249,240,.95)!important;color:#7A5C14!important;outline:2px solid #C9A227;outline-offset:1px}
+#dw-workbench .koto-dem-pin.is-active{background:transparent!important;color:#24402F!important}
+#dw-workbench .koto-dem-note{display:flex;align-items:center;gap:10px;text-align:left;font-family:"PingFang SC","Hiragino Sans",sans-serif}
+#dw-workbench .koto-dem-note-label{flex:0 0 auto;font-weight:700;color:#17382A}
+#dw-workbench .koto-dem-note-grid{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:2px 14px}
+#dw-workbench .koto-dem-note-grid span{white-space:nowrap;color:#24402F}
+#dw-workbench .koto-dem-spaced{display:flex;align-items:flex-start;gap:6px;padding:6px 2px 2px}
+#dw-workbench .koto-dem-word{flex:1 1 0;min-width:0;text-align:center}
+#dw-workbench .koto-dem-word b{display:block;font-family:var(--font-serif);font-size:clamp(15px,4.8vw,21px);font-weight:700;white-space:nowrap;line-height:1.4}
+#dw-workbench .koto-dem-word small{display:block;font-family:"PingFang SC","Hiragino Sans",sans-serif;font-size:10px;color:#3E5546;margin-top:5px;white-space:nowrap}
+#dw-workbench .koto-dem-word.blk-dem b{color:#C96F4A}
+#dw-workbench .koto-dem-word.blk-ha b{color:#5F7A5A}
+#dw-workbench .koto-dem-word.blk-noun b{color:#9A5A28}
+#dw-workbench .koto-dem-word.blk-desu b{color:#274C3D}
+#dw-workbench .koto-dem-block small{font-family:"PingFang SC","Hiragino Sans",sans-serif;color:#3E5546}
+#dw-workbench .koto-dem-quiz-q,#dw-workbench .koto-dem-quiz-zone,#dw-workbench .koto-dem-quiz-fb{font-family:"PingFang SC","Hiragino Sans",sans-serif;color:#17382A}
+#dw-workbench .koto-dem-quiz-fb{color:#3E5546;font-weight:600}
+#dw-workbench .koto-dem-quiz-opts{grid-auto-rows:1fr}
+#dw-workbench .koto-dem-quiz-opts button{display:flex;align-items:center;justify-content:center;gap:5px;min-height:46px;height:100%;box-sizing:border-box;line-height:1.3}
+#dw-workbench .koto-dem-quiz-opts button small{font-family:"PingFang SC","Hiragino Sans",sans-serif;font-size:11px;font-weight:600;color:#3E5546;margin:0;letter-spacing:0;white-space:nowrap}
+#dw-workbench .koto-dem-quiz-opts button.is-right small{color:rgba(255,249,240,.92)}
+#dw-workbench .koto-dem-quiz-opts button.is-wrong small{color:#7A3B1E}
