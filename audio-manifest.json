@@ -5579,6 +5579,102 @@
       "lesson": "短文読解",
       "category": "読解文",
       "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading24_1": {
+      "src": "audio/reading/kobe_01.mp3.b64",
+      "text": "夏の朝十時、神戸の港へ観光に行きます。今日は晴れです。",
+      "reading": "なつのあさじゅうじ、こうべのみなとへかんこうにいきます。きょうははれです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading24_2": {
+      "src": "audio/reading/kobe_02.mp3.b64",
+      "text": "駅から歩いて十分で、海が見えます。船がたくさんあります。",
+      "reading": "えきからあるいてじゅっぷんで、うみがみえます。ふねがたくさんあります。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading24_3": {
+      "src": "audio/reading/kobe_03.mp3.b64",
+      "text": "私は港で写真を撮ります。空は青くて、海はきらきらしています。",
+      "reading": "わたしはみなとでしゃしんをとります。そらはあおくて、うみはきらきらしています。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading24_4": {
+      "src": "audio/reading/kobe_04.mp3.b64",
+      "text": "店で、店員さんは「いらっしゃいませ。冷たいジュースはいかがですか」と聞きます。",
+      "reading": "みせで、てんいんさんは「いらっしゃいませ。つめたいジュースはいかがですか」とききます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading24_5": {
+      "src": "audio/reading/kobe_05.mp3.b64",
+      "text": "私は「ジュースを一つください。いくらですか」と言います。",
+      "reading": "わたしは「ジュースをひとつください。いくらですか」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading24_6": {
+      "src": "audio/reading/kobe_06.mp3.b64",
+      "text": "店員さんは「一つ四百円です。プリンも三百円です」と言います。",
+      "reading": "てんいんさんは「ひとつよんひゃくえんです。プリンもさんびゃくえんです」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading24_7": {
+      "src": "audio/reading/kobe_07.mp3.b64",
+      "text": "私は「プリンもお願いします」と答えます。",
+      "reading": "わたしは「プリンもおねがいします」とこたえます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading24_8": {
+      "src": "audio/reading/kobe_08.mp3.b64",
+      "text": "店員さんは「かしこまりました。全部で七百円です。どうぞ」と言います。",
+      "reading": "てんいんさんは「かしこまりました。ぜんぶでななひゃくえんです。どうぞ」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading24_9": {
+      "src": "audio/reading/kobe_09.mp3.b64",
+      "text": "ジュースは冷たくて、とてもおいしいです。プリンは甘くて柔らかいです。",
+      "reading": "ジュースはつめたくて、とてもおいしいです。プリンはあまくてやわらかいです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading24_10": {
+      "src": "audio/reading/kobe_10.mp3.b64",
+      "text": "店員さんは「船は三十分に一回です。海の風は気持ちがいいですよ」と言います。",
+      "reading": "てんいんさんは「ふねはさんじゅっぷんにいっかいです。うみのかぜはきもちがいいですよ」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading24_11": {
+      "src": "audio/reading/kobe_11.mp3.b64",
+      "text": "私は港を歩いて、船を見ます。夏の海はとてもきれいです。",
+      "reading": "わたしはみなとをあるいて、ふねをみます。なつのうみはとてもきれいです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading24_12": {
+      "src": "audio/reading/kobe_12.mp3.b64",
+      "text": "夕方、船を見て、ホテルへ帰ります。今日はとても楽しい一日でした。",
+      "reading": "ゆうがた、ふねをみて、ホテルへかえります。きょうはとてもたのしいいちにちでした。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
     }
   },
   "textToEntry": {
@@ -6330,7 +6426,19 @@
     "鹿はせんべいを食べて、頭を下げます。とてもかわいいです。": "reading23_9",
     "店員さんは「東大寺は歩いて五分です。大きいお寺ですよ」と言います。": "reading23_10",
     "私は公園を歩いて、東大寺へ行きます。紅葉がとてもきれいです。": "reading23_11",
-    "夕方、ホテルへ帰ります。今日はとても楽しい一日でした。": "reading23_12"
+    "夕方、ホテルへ帰ります。今日はとても楽しい一日でした。": "reading23_12",
+    "夏の朝十時、神戸の港へ観光に行きます。今日は晴れです。": "reading24_1",
+    "駅から歩いて十分で、海が見えます。船がたくさんあります。": "reading24_2",
+    "私は港で写真を撮ります。空は青くて、海はきらきらしています。": "reading24_3",
+    "店で、店員さんは「いらっしゃいませ。冷たいジュースはいかがですか」と聞きます。": "reading24_4",
+    "私は「ジュースを一つください。いくらですか」と言います。": "reading24_5",
+    "店員さんは「一つ四百円です。プリンも三百円です」と言います。": "reading24_6",
+    "私は「プリンもお願いします」と答えます。": "reading24_7",
+    "店員さんは「かしこまりました。全部で七百円です。どうぞ」と言います。": "reading24_8",
+    "ジュースは冷たくて、とてもおいしいです。プリンは甘くて柔らかいです。": "reading24_9",
+    "店員さんは「船は三十分に一回です。海の風は気持ちがいいですよ」と言います。": "reading24_10",
+    "私は港を歩いて、船を見ます。夏の海はとてもきれいです。": "reading24_11",
+    "夕方、船を見て、ホテルへ帰ります。今日はとても楽しい一日でした。": "reading24_12"
   },
   "dictionaryToEntry": {
     "ある": "verb_v060",
