@@ -5291,6 +5291,102 @@
       "lesson": "短文読解",
       "category": "読解文",
       "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading21_1": {
+      "src": "audio/reading/osaka_01.mp3.b64",
+      "text": "朝十時、大阪の道頓堀へ観光に行きます。川のそばは人がたくさんです。",
+      "reading": "あさじゅうじ、おおさかのどうとんぼりへかんこうにいきます。かわのそばはひとがたくさんです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading21_2": {
+      "src": "audio/reading/osaka_02.mp3.b64",
+      "text": "なんば駅から歩いて五分で、大きな橋が見えます。川の水はきらきらしています。",
+      "reading": "なんばえきからあるいてごふんで、おおきなはしがみえます。かわのみずはきらきらしています。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading21_3": {
+      "src": "audio/reading/osaka_03.mp3.b64",
+      "text": "私は橋の上で写真を撮ります。空は青くて、天気はとてもいいです。",
+      "reading": "わたしははしのうえでしゃしんをとります。そらはあおくて、てんきはとてもいいです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading21_4": {
+      "src": "audio/reading/osaka_04.mp3.b64",
+      "text": "道頓堀の店で、店員さんは「いらっしゃいませ。たこ焼きはいかがですか」と聞きます。",
+      "reading": "どうとんぼりのみせで、てんいんさんは「いらっしゃいませ。たこやきはいかがですか」とききます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading21_5": {
+      "src": "audio/reading/osaka_05.mp3.b64",
+      "text": "私は「たこ焼きを一つください。いくらですか」と言います。",
+      "reading": "わたしは「たこやきをひとつください。いくらですか」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading21_6": {
+      "src": "audio/reading/osaka_06.mp3.b64",
+      "text": "店員さんは「一つ五百円です。お好み焼きも八百円です」と言います。",
+      "reading": "てんいんさんは「ひとつごひゃくえんです。おこのみやきもはっぴゃくえんです」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading21_7": {
+      "src": "audio/reading/osaka_07.mp3.b64",
+      "text": "私は「お好み焼きもお願いします」と答えます。",
+      "reading": "わたしは「おこのみやきもおねがいします」とこたえます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading21_8": {
+      "src": "audio/reading/osaka_08.mp3.b64",
+      "text": "店員さんは「かしこまりました。全部で千三百円です。どうぞ」と言います。",
+      "reading": "てんいんさんは「かしこまりました。ぜんぶでせんさんびゃくえんです。どうぞ」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading21_9": {
+      "src": "audio/reading/osaka_09.mp3.b64",
+      "text": "たこ焼きは熱くて柔らかいです。お好み焼きは大きくて、とてもおいしいです。",
+      "reading": "たこやきはあつくてやわらかいです。おこのみやきはおおきくて、とてもおいしいです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading21_10": {
+      "src": "audio/reading/osaka_10.mp3.b64",
+      "text": "店員さんは「大阪城は電車で十五分です。気をつけてどうぞ」と言います。",
+      "reading": "てんいんさんは「おおさかじょうはでんしゃでじゅうごふんです。きをつけてどうぞ」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading21_11": {
+      "src": "audio/reading/osaka_11.mp3.b64",
+      "text": "私は商店街を歩いて、駅へ行きます。お土産の店がたくさんあります。",
+      "reading": "わたしはしょうてんがいをあるいて、えきへいきます。おみやげのみせがたくさんあります。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading21_12": {
+      "src": "audio/reading/osaka_12.mp3.b64",
+      "text": "夕方、大阪城を見て、ホテルへ帰ります。今日はとても楽しい一日でした。",
+      "reading": "ゆうがた、おおさかじょうをみて、ホテルへかえります。きょうはとてもたのしいいちにちでした。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
     }
   },
   "textToEntry": {
@@ -6006,7 +6102,19 @@
     "人形焼きは熱くて甘いです。抹茶のアイスは冷たくて、とてもおいしいです。": "reading20_9",
     "店員さんは「浅草寺はこの道の先です。気をつけてどうぞ」と言います。": "reading20_10",
     "私は仲見世通りを歩いて、お寺へ行きます。お土産の店がたくさんあります。": "reading20_11",
-    "夕方、東京タワーを見て、ホテルへ帰ります。今日はとても楽しい一日でした。": "reading20_12"
+    "夕方、東京タワーを見て、ホテルへ帰ります。今日はとても楽しい一日でした。": "reading20_12",
+    "朝十時、大阪の道頓堀へ観光に行きます。川のそばは人がたくさんです。": "reading21_1",
+    "なんば駅から歩いて五分で、大きな橋が見えます。川の水はきらきらしています。": "reading21_2",
+    "私は橋の上で写真を撮ります。空は青くて、天気はとてもいいです。": "reading21_3",
+    "道頓堀の店で、店員さんは「いらっしゃいませ。たこ焼きはいかがですか」と聞きます。": "reading21_4",
+    "私は「たこ焼きを一つください。いくらですか」と言います。": "reading21_5",
+    "店員さんは「一つ五百円です。お好み焼きも八百円です」と言います。": "reading21_6",
+    "私は「お好み焼きもお願いします」と答えます。": "reading21_7",
+    "店員さんは「かしこまりました。全部で千三百円です。どうぞ」と言います。": "reading21_8",
+    "たこ焼きは熱くて柔らかいです。お好み焼きは大きくて、とてもおいしいです。": "reading21_9",
+    "店員さんは「大阪城は電車で十五分です。気をつけてどうぞ」と言います。": "reading21_10",
+    "私は商店街を歩いて、駅へ行きます。お土産の店がたくさんあります。": "reading21_11",
+    "夕方、大阪城を見て、ホテルへ帰ります。今日はとても楽しい一日でした。": "reading21_12"
   },
   "dictionaryToEntry": {
     "ある": "verb_v060",

@@ -1128,8 +1128,103 @@
       ]
     },
     {
-      "id": "free-conbini-03",
+      "id": "free-osaka-14",
       "number": "14",
+      "pinned": true,
+      "pinnedOrder": 14,
+      "title": "大阪・道頓堀とたこ焼き",
+      "subtitle": "昼の道頓堀・観光",
+      "scene": "昼、大阪の道頓堀へ観光に行きます。川と橋を見て、たこ焼きとお好み焼きを食べます。",
+      "sentences": [
+        {
+          "jp": "朝十時、大阪の道頓堀へ観光に行きます。川のそばは人がたくさんです。",
+          "kana": "あさじゅうじ、おおさかのどうとんぼりへかんこうにいきます。かわのそばはひとがたくさんです。",
+          "romaji": "Asa jū-ji, Ōsaka no Dōtonbori e kankō ni ikimasu. Kawa no soba wa hito ga takusan desu.",
+          "zh": "早上十点，我去大阪道顿堀观光。河边人很多。",
+          "audioId": "reading21_1"
+        },
+        {
+          "jp": "なんば駅から歩いて五分で、大きな橋が見えます。川の水はきらきらしています。",
+          "kana": "なんばえきからあるいてごふんで、おおきなはしがみえます。かわのみずはきらきらしています。",
+          "romaji": "Nanba-eki kara aruite go-fun de, ōkina hashi ga miemasu. Kawa no mizu wa kirakira shite imasu.",
+          "zh": "从难波站走五分钟，就能看到一座大桥。河水闪闪发光。",
+          "audioId": "reading21_2"
+        },
+        {
+          "jp": "私は橋の上で写真を撮ります。空は青くて、天気はとてもいいです。",
+          "kana": "わたしははしのうえでしゃしんをとります。そらはあおくて、てんきはとてもいいです。",
+          "romaji": "Watashi wa hashi no ue de shashin o torimasu. Sora wa aokute, tenki wa totemo ii desu.",
+          "zh": "我在桥上拍照。天空很蓝，天气非常好。",
+          "audioId": "reading21_3"
+        },
+        {
+          "jp": "道頓堀の店で、店員さんは「いらっしゃいませ。たこ焼きはいかがですか」と聞きます。",
+          "kana": "どうとんぼりのみせで、てんいんさんは「いらっしゃいませ。たこやきはいかがですか」とききます。",
+          "romaji": "Dōtonbori no mise de, ten'in-san wa “Irasshaimase. Takoyaki wa ikaga desu ka” to kikimasu.",
+          "zh": "在道顿堀的店里，店员问：“欢迎光临。要来一份章鱼烧吗？”",
+          "audioId": "reading21_4"
+        },
+        {
+          "jp": "私は「たこ焼きを一つください。いくらですか」と言います。",
+          "kana": "わたしは「たこやきをひとつください。いくらですか」といいます。",
+          "romaji": "Watashi wa “Takoyaki o hitotsu kudasai. Ikura desu ka” to iimasu.",
+          "zh": "我说：“请给我一份章鱼烧。多少钱？”",
+          "audioId": "reading21_5"
+        },
+        {
+          "jp": "店員さんは「一つ五百円です。お好み焼きも八百円です」と言います。",
+          "kana": "てんいんさんは「ひとつごひゃくえんです。おこのみやきもはっぴゃくえんです」といいます。",
+          "romaji": "Ten'in-san wa “Hitotsu gohyaku-en desu. Okonomiyaki mo happyaku-en desu” to iimasu.",
+          "zh": "店员说：“一份五百日元。大阪烧是八百日元。”",
+          "audioId": "reading21_6"
+        },
+        {
+          "jp": "私は「お好み焼きもお願いします」と答えます。",
+          "kana": "わたしは「おこのみやきもおねがいします」とこたえます。",
+          "romaji": "Watashi wa “Okonomiyaki mo onegaishimasu” to kotaemasu.",
+          "zh": "我回答：“大阪烧也请给我。”",
+          "audioId": "reading21_7"
+        },
+        {
+          "jp": "店員さんは「かしこまりました。全部で千三百円です。どうぞ」と言います。",
+          "kana": "てんいんさんは「かしこまりました。ぜんぶでせんさんびゃくえんです。どうぞ」といいます。",
+          "romaji": "Ten'in-san wa “Kashikomarimashita. Zenbu de sen-sanbyaku-en desu. Dōzo” to iimasu.",
+          "zh": "店员说：“好的。一共一千三百日元。请拿好。”",
+          "audioId": "reading21_8"
+        },
+        {
+          "jp": "たこ焼きは熱くて柔らかいです。お好み焼きは大きくて、とてもおいしいです。",
+          "kana": "たこやきはあつくてやわらかいです。おこのみやきはおおきくて、とてもおいしいです。",
+          "romaji": "Takoyaki wa atsukute yawarakai desu. Okonomiyaki wa ōkikute, totemo oishii desu.",
+          "zh": "章鱼烧又热又软。大阪烧很大，非常好吃。",
+          "audioId": "reading21_9"
+        },
+        {
+          "jp": "店員さんは「大阪城は電車で十五分です。気をつけてどうぞ」と言います。",
+          "kana": "てんいんさんは「おおさかじょうはでんしゃでじゅうごふんです。きをつけてどうぞ」といいます。",
+          "romaji": "Ten'in-san wa “Ōsaka-jō wa densha de jūgo-fun desu. Ki o tsukete dōzo” to iimasu.",
+          "zh": "店员说：“大阪城坐电车十五分钟。路上小心。”",
+          "audioId": "reading21_10"
+        },
+        {
+          "jp": "私は商店街を歩いて、駅へ行きます。お土産の店がたくさんあります。",
+          "kana": "わたしはしょうてんがいをあるいて、えきへいきます。おみやげのみせがたくさんあります。",
+          "romaji": "Watashi wa shōtengai o aruite, eki e ikimasu. Omiyage no mise ga takusan arimasu.",
+          "zh": "我走过商店街，去车站。那里有很多卖纪念品的店。",
+          "audioId": "reading21_11"
+        },
+        {
+          "jp": "夕方、大阪城を見て、ホテルへ帰ります。今日はとても楽しい一日でした。",
+          "kana": "ゆうがた、おおさかじょうをみて、ホテルへかえります。きょうはとてもたのしいいちにちでした。",
+          "romaji": "Yūgata, Ōsaka-jō o mite, hoteru e kaerimasu. Kyō wa totemo tanoshii ichinichi deshita.",
+          "zh": "傍晚，我看了大阪城，回到酒店。今天是非常开心的一天。",
+          "audioId": "reading21_12"
+        }
+      ]
+    },
+    {
+      "id": "free-conbini-03",
+      "number": "15",
       "title": "コンビニのレジ・温めと袋の確認",
       "subtitle": "日常の買い物・日本のコンビニ文化",
       "scene": "在日本便利店买便当和咖啡时，店员必定会询问的微波炉加热、购物袋及积分卡经典对话。",
@@ -1172,11 +1267,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 14
+      "pinnedOrder": 15
     },
     {
       "id": "free-asakusa-04",
-      "number": "15",
+      "number": "16",
       "title": "浅草の商店街・食べ歩きマナー",
       "subtitle": "街歩き・浅草仲見世通りの楽しみ方",
       "scene": "游览东京浅草寺仲见世商业街时，购买人形烧与抹茶冰淇淋，体验日本独特的定点品尝礼仪。",
@@ -1219,11 +1314,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 15
+      "pinnedOrder": 16
     },
     {
       "id": "free-ramen-05",
-      "number": "16",
+      "number": "17",
       "title": "ラーメン屋の食券機と好みを伝える",
       "subtitle": "食べ物・食券機と麺の硬さの注文",
       "scene": "走进日本街头拉面店，在食券机购买餐券，并向店员准确传达面条硬度与汤底浓淡的偏好。",
@@ -1266,11 +1361,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 16
+      "pinnedOrder": 17
     },
     {
       "id": "free-onsen-06",
-      "number": "17",
+      "number": "18",
       "title": "銭湯と温泉の基本ルール",
       "subtitle": "日本の文化・お風呂の正しい入り方",
       "scene": "体验日本传统钱汤与温泉文化，了解进浴池前先冲洗身体、毛巾不入水等核心泡汤礼仪。",
@@ -1313,11 +1408,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 17
+      "pinnedOrder": 18
     },
     {
       "id": "free-izakaya-07",
-      "number": "18",
+      "number": "19",
       "title": "金曜夜の居酒屋・焼き鳥と生ビール",
       "subtitle": "食べ物・日本の居酒屋文化",
       "scene": "周五下班推开居酒屋暖帘，点一杯冰镇生啤配盐烤与酱烤鸡肉串，感受地道日式夜生活。",
@@ -1360,11 +1455,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 18
+      "pinnedOrder": 19
     },
     {
       "id": "free-katsu-08",
-      "number": "19",
+      "number": "20",
       "title": "街の洋食屋・ひとりで食べるカツカレー",
       "subtitle": "食べ物・街歩きとひとりご飯",
       "scene": "走进昭和风街头洋食店，一个人坐在吧台前点一份外酥里嫩的刚炸猪排咖喱饭，体验日本一人食日常。",
@@ -1407,7 +1502,7 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 19
+      "pinnedOrder": 20
     }
   ]
 }
