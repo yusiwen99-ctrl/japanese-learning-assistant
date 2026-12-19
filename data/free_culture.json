@@ -843,8 +843,103 @@
       ]
     },
     {
-      "id": "free-conbini-03",
+      "id": "free-ramen-11",
       "number": "11",
+      "pinned": true,
+      "pinnedOrder": 11,
+      "title": "ラーメン屋・しょうゆラーメンと味玉",
+      "subtitle": "夜のラーメン屋・食事",
+      "scene": "夜、駅の近くのラーメン屋でしょうゆラーメンと味玉を食べます。",
+      "sentences": [
+        {
+          "jp": "夜九時、駅の近くのラーメン屋へ晩ごはんを食べに行きます。",
+          "kana": "よるくじ、えきのちかくのラーメンやへばんごはんをたべにいきます。",
+          "romaji": "Yoru ku-ji, eki no chikaku no rāmen'ya e ban-gohan o tabe ni ikimasu.",
+          "zh": "夜里九点，我去车站附近的拉面店吃晚饭。",
+          "audioId": "reading18_1"
+        },
+        {
+          "jp": "店の前には赤い提灯があります。店の中は明るくて、いい匂いがします。",
+          "kana": "みせのまえにはあかいちょうちんがあります。みせのなかはあかるくて、いいにおいがします。",
+          "romaji": "Mise no mae ni wa akai chōchin ga arimasu. Mise no naka wa akarukute, ii nioi ga shimasu.",
+          "zh": "店门前有红灯笼。店里很明亮，有好闻的香味。",
+          "audioId": "reading18_2"
+        },
+        {
+          "jp": "私はカウンターに座って、メニューを見ます。しょうゆラーメンは八百円です。",
+          "kana": "わたしはカウンターにすわって、メニューをみます。しょうゆラーメンははっぴゃくえんです。",
+          "romaji": "Watashi wa kauntā ni suwatte, menyū o mimasu. Shōyu rāmen wa happyaku-en desu.",
+          "zh": "我坐在柜台边看菜单。酱油拉面八百日元。",
+          "audioId": "reading18_3"
+        },
+        {
+          "jp": "店員さんは「いらっしゃいませ。何にしますか」と聞きます。",
+          "kana": "てんいんさんは「いらっしゃいませ。なににしますか」とききます。",
+          "romaji": "Ten'in-san wa “Irasshaimase. Nani ni shimasu ka” to kikimasu.",
+          "zh": "店员问：“欢迎光临。您要什么？”",
+          "audioId": "reading18_4"
+        },
+        {
+          "jp": "私は「しょうゆラーメンを一つください。麺は硬めでお願いします」と言います。",
+          "kana": "わたしは「しょうゆラーメンをひとつください。めんはかためでおねがいします」といいます。",
+          "romaji": "Watashi wa “Shōyu rāmen o hitotsu kudasai. Men wa katame de onegaishimasu” to iimasu.",
+          "zh": "我说：“请给我一份酱油拉面。面条硬一点就可以。”",
+          "audioId": "reading18_5"
+        },
+        {
+          "jp": "店員さんは「はい。味玉も付けますか。味玉は百円です」と聞きます。",
+          "kana": "てんいんさんは「はい。あじたまもつけますか。あじたまはひゃくえんです」とききます。",
+          "romaji": "Ten'in-san wa “Hai. Ajitama mo tsukemasu ka. Ajitama wa hyaku-en desu” to kikimasu.",
+          "zh": "店员问：“好的。要加味玉吗？味玉一百日元。”",
+          "audioId": "reading18_6"
+        },
+        {
+          "jp": "私は「味玉もお願いします」と答えます。",
+          "kana": "わたしは「あじたまもおねがいします」とこたえます。",
+          "romaji": "Watashi wa “Ajitama mo onegaishimasu” to kotaemasu.",
+          "zh": "我回答：“味玉也请给我。”",
+          "audioId": "reading18_7"
+        },
+        {
+          "jp": "店員さんは「かしこまりました。全部で九百円です。少々お待ちください」と言います。",
+          "kana": "てんいんさんは「かしこまりました。ぜんぶできゅうひゃくえんです。しょうしょうおまちください」といいます。",
+          "romaji": "Ten'in-san wa “Kashikomarimashita. Zenbu de kyūhyaku-en desu. Shōshō omachi kudasai” to iimasu.",
+          "zh": "店员说：“好的。一共九百日元。请稍等。”",
+          "audioId": "reading18_8"
+        },
+        {
+          "jp": "少し待つと、熱いラーメンが来ます。スープはいい匂いで、湯気がたくさん出ます。",
+          "kana": "すこしまつと、あついラーメンがきます。スープはいいにおいで、ゆげがたくさんでます。",
+          "romaji": "Sukoshi matsu to, atsui rāmen ga kimasu. Sūpu wa ii nioi de, yuge ga takusan demasu.",
+          "zh": "等了一会儿，热腾腾的拉面来了。汤很香，冒着很多热气。",
+          "audioId": "reading18_9"
+        },
+        {
+          "jp": "店員さんは「お待たせしました。しょうゆラーメンと味玉です。どうぞ」と言います。",
+          "kana": "てんいんさんは「おまたせしました。しょうゆラーメンとあじたまです。どうぞ」といいます。",
+          "romaji": "Ten'in-san wa “Omatase shimashita. Shōyu rāmen to ajitama desu. Dōzo” to iimasu.",
+          "zh": "店员说：“让您久等了。这是酱油拉面和味玉，请用。”",
+          "audioId": "reading18_10"
+        },
+        {
+          "jp": "私はラーメンを食べます。麺は硬くて、スープはとてもおいしいです。",
+          "kana": "わたしはラーメンをたべます。めんはかたくて、スープはとてもおいしいです。",
+          "romaji": "Watashi wa rāmen o tabemasu. Men wa katakute, sūpu wa totemo oishii desu.",
+          "zh": "我吃拉面。面条劲道，汤非常好喝。",
+          "audioId": "reading18_11"
+        },
+        {
+          "jp": "食べ終わって、九百円を払います。お腹がいっぱいで、とてもうれしいです。",
+          "kana": "たべおわって、きゅうひゃくえんをはらいます。おなかがいっぱいで、とてもうれしいです。",
+          "romaji": "Tabe-owatte, kyūhyaku-en o haraimasu. Onaka ga ippai de, totemo ureshii desu.",
+          "zh": "吃完后，我付九百日元。肚子饱饱的，非常开心。",
+          "audioId": "reading18_12"
+        }
+      ]
+    },
+    {
+      "id": "free-conbini-03",
+      "number": "12",
       "title": "コンビニのレジ・温めと袋の確認",
       "subtitle": "日常の買い物・日本のコンビニ文化",
       "scene": "在日本便利店买便当和咖啡时，店员必定会询问的微波炉加热、购物袋及积分卡经典对话。",
@@ -887,11 +982,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 11
+      "pinnedOrder": 12
     },
     {
       "id": "free-asakusa-04",
-      "number": "12",
+      "number": "13",
       "title": "浅草の商店街・食べ歩きマナー",
       "subtitle": "街歩き・浅草仲見世通りの楽しみ方",
       "scene": "游览东京浅草寺仲见世商业街时，购买人形烧与抹茶冰淇淋，体验日本独特的定点品尝礼仪。",
@@ -934,11 +1029,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 12
+      "pinnedOrder": 13
     },
     {
       "id": "free-ramen-05",
-      "number": "13",
+      "number": "14",
       "title": "ラーメン屋の食券機と好みを伝える",
       "subtitle": "食べ物・食券機と麺の硬さの注文",
       "scene": "走进日本街头拉面店，在食券机购买餐券，并向店员准确传达面条硬度与汤底浓淡的偏好。",
@@ -981,11 +1076,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 13
+      "pinnedOrder": 14
     },
     {
       "id": "free-onsen-06",
-      "number": "14",
+      "number": "15",
       "title": "銭湯と温泉の基本ルール",
       "subtitle": "日本の文化・お風呂の正しい入り方",
       "scene": "体验日本传统钱汤与温泉文化，了解进浴池前先冲洗身体、毛巾不入水等核心泡汤礼仪。",
@@ -1028,11 +1123,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 14
+      "pinnedOrder": 15
     },
     {
       "id": "free-izakaya-07",
-      "number": "15",
+      "number": "16",
       "title": "金曜夜の居酒屋・焼き鳥と生ビール",
       "subtitle": "食べ物・日本の居酒屋文化",
       "scene": "周五下班推开居酒屋暖帘，点一杯冰镇生啤配盐烤与酱烤鸡肉串，感受地道日式夜生活。",
@@ -1075,11 +1170,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 15
+      "pinnedOrder": 16
     },
     {
       "id": "free-katsu-08",
-      "number": "16",
+      "number": "17",
       "title": "街の洋食屋・ひとりで食べるカツカレー",
       "subtitle": "食べ物・街歩きとひとりご飯",
       "scene": "走进昭和风街头洋食店，一个人坐在吧台前点一份外酥里嫩的刚炸猪排咖喱饭，体验日本一人食日常。",
@@ -1122,7 +1217,7 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 16
+      "pinnedOrder": 17
     }
   ]
 }
