@@ -8141,5 +8141,745 @@
         "label": "谓语"
       }
     ]
+  },
+  {
+    "lesson": "n4-l21",
+    "grammar_point": "ところ（动作阶段）",
+    "jp": "今、家を出るところです。",
+    "cn": "现在正要出门。",
+    "blocks": [
+      {
+        "text": "今、",
+        "type": "time",
+        "label": "时间"
+      },
+      {
+        "text": "家",
+        "type": "object",
+        "label": "对象"
+      },
+      {
+        "text": "を",
+        "type": "particle",
+        "label": "助词·を"
+      },
+      {
+        "text": "出るところです。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l21",
+    "grammar_point": "ところ（动作阶段）",
+    "jp": "今、ご飯を食べているところです。",
+    "cn": "现在正在吃饭。",
+    "blocks": [
+      {
+        "text": "今、",
+        "type": "time",
+        "label": "时间"
+      },
+      {
+        "text": "ご飯",
+        "type": "object",
+        "label": "对象"
+      },
+      {
+        "text": "を",
+        "type": "particle",
+        "label": "助词·を"
+      },
+      {
+        "text": "食べているところです。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l21",
+    "grammar_point": "ばかり（刚刚）",
+    "jp": "日本に来たばかりです。",
+    "cn": "刚来日本不久。",
+    "blocks": [
+      {
+        "text": "日本",
+        "type": "place",
+        "label": "目的地"
+      },
+      {
+        "text": "に",
+        "type": "particle",
+        "label": "助词·に"
+      },
+      {
+        "text": "来たばかりです。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l21",
+    "grammar_point": "ばかり（刚刚）",
+    "jp": "さっき起きたばかりです。",
+    "cn": "刚才刚起床。",
+    "blocks": [
+      {
+        "text": "さっき",
+        "type": "time",
+        "label": "时间"
+      },
+      {
+        "text": "起きたばかりです。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l21",
+    "grammar_point": "始める・終わる・続ける",
+    "jp": "雨が降り始めました。",
+    "cn": "开始下雨了。",
+    "blocks": [
+      {
+        "text": "雨",
+        "type": "subject",
+        "label": "主语"
+      },
+      {
+        "text": "が",
+        "type": "particle",
+        "label": "助词·が"
+      },
+      {
+        "text": "降り始めました。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l21",
+    "grammar_point": "始める・終わる・続ける",
+    "jp": "本を読み終わりました。",
+    "cn": "读完书了。",
+    "blocks": [
+      {
+        "text": "本",
+        "type": "object",
+        "label": "对象"
+      },
+      {
+        "text": "を",
+        "type": "particle",
+        "label": "助词·を"
+      },
+      {
+        "text": "読み終わりました。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l22",
+    "grammar_point": "意向形（〜よう／〜おう）",
+    "jp": "疲れたから、少し休もう。",
+    "cn": "累了，休息一会儿吧。",
+    "blocks": [
+      {
+        "text": "疲れたから、",
+        "type": "predicate",
+        "label": "原因谓语"
+      },
+      {
+        "text": "少し",
+        "type": "adverb",
+        "label": "副词"
+      },
+      {
+        "text": "休もう。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l22",
+    "grammar_point": "意向形（〜よう／〜おう）",
+    "jp": "明日、早く起きよう。",
+    "cn": "明天早点起床吧。",
+    "blocks": [
+      {
+        "text": "明日、",
+        "type": "time",
+        "label": "时间"
+      },
+      {
+        "text": "早く",
+        "type": "adverb",
+        "label": "副词"
+      },
+      {
+        "text": "起きよう。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l22",
+    "grammar_point": "ようと思います（打算）",
+    "jp": "来年、日本へ行こうと思います。",
+    "cn": "打算明年去日本。",
+    "blocks": [
+      {
+        "text": "来年、",
+        "type": "time",
+        "label": "时间"
+      },
+      {
+        "text": "日本",
+        "type": "place",
+        "label": "目的地"
+      },
+      {
+        "text": "へ",
+        "type": "particle",
+        "label": "助词·へ"
+      },
+      {
+        "text": "行こうと思います。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l22",
+    "grammar_point": "ようと思います（打算）",
+    "jp": "週末、映画を見ようと思います。",
+    "cn": "打算周末看电影。",
+    "blocks": [
+      {
+        "text": "週末、",
+        "type": "time",
+        "label": "时间"
+      },
+      {
+        "text": "映画",
+        "type": "object",
+        "label": "对象"
+      },
+      {
+        "text": "を",
+        "type": "particle",
+        "label": "助词·を"
+      },
+      {
+        "text": "見ようと思います。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l22",
+    "grammar_point": "ようとします（正要／试图）",
+    "jp": "家を出ようとしたとき、電話が鳴りました。",
+    "cn": "正要出门时，电话响了。",
+    "blocks": [
+      {
+        "text": "家",
+        "type": "object",
+        "label": "对象"
+      },
+      {
+        "text": "を",
+        "type": "particle",
+        "label": "助词·を"
+      },
+      {
+        "text": "出ようとしたとき、",
+        "type": "predicate",
+        "label": "谓语"
+      },
+      {
+        "text": "電話",
+        "type": "subject",
+        "label": "主语"
+      },
+      {
+        "text": "が",
+        "type": "particle",
+        "label": "助词·が"
+      },
+      {
+        "text": "鳴りました。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l22",
+    "grammar_point": "ようとします（正要／试图）",
+    "jp": "子どもが寝ようとしています。",
+    "cn": "孩子正要睡觉。",
+    "blocks": [
+      {
+        "text": "子ども",
+        "type": "subject",
+        "label": "主语"
+      },
+      {
+        "text": "が",
+        "type": "particle",
+        "label": "助词·が"
+      },
+      {
+        "text": "寝ようとしています。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l23",
+    "grammar_point": "自動詞・他動詞の区別",
+    "jp": "ドアが開きました。",
+    "cn": "门开了。",
+    "blocks": [
+      {
+        "text": "ドア",
+        "type": "subject",
+        "label": "主语"
+      },
+      {
+        "text": "が",
+        "type": "particle",
+        "label": "助词·が"
+      },
+      {
+        "text": "開きました。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l23",
+    "grammar_point": "自動詞・他動詞の区別",
+    "jp": "私はドアを開けました。",
+    "cn": "我把门打开了。",
+    "blocks": [
+      {
+        "text": "私",
+        "type": "topic",
+        "label": "话题"
+      },
+      {
+        "text": "は",
+        "type": "particle",
+        "label": "助词·は"
+      },
+      {
+        "text": "ドア",
+        "type": "object",
+        "label": "对象"
+      },
+      {
+        "text": "を",
+        "type": "particle",
+        "label": "助词·を"
+      },
+      {
+        "text": "開けました。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l23",
+    "grammar_point": "よく使うペア（开／关／亮／灭）",
+    "jp": "電気をつけてください。",
+    "cn": "请开灯。",
+    "blocks": [
+      {
+        "text": "電気",
+        "type": "object",
+        "label": "对象"
+      },
+      {
+        "text": "を",
+        "type": "particle",
+        "label": "助词·を"
+      },
+      {
+        "text": "つけてください。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l23",
+    "grammar_point": "よく使うペア（开／关／亮／灭）",
+    "jp": "電気が消えました。",
+    "cn": "灯灭了。",
+    "blocks": [
+      {
+        "text": "電気",
+        "type": "subject",
+        "label": "主语"
+      },
+      {
+        "text": "が",
+        "type": "particle",
+        "label": "助词·が"
+      },
+      {
+        "text": "消えました。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l23",
+    "grammar_point": "自動詞＋ている（結果状態）",
+    "jp": "窓が開いています。",
+    "cn": "窗户开着。",
+    "blocks": [
+      {
+        "text": "窓",
+        "type": "subject",
+        "label": "主语"
+      },
+      {
+        "text": "が",
+        "type": "particle",
+        "label": "助词·が"
+      },
+      {
+        "text": "開いています。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l23",
+    "grammar_point": "自動詞＋ている（結果状態）",
+    "jp": "電気がついています。",
+    "cn": "灯亮着。",
+    "blocks": [
+      {
+        "text": "電気",
+        "type": "subject",
+        "label": "主语"
+      },
+      {
+        "text": "が",
+        "type": "particle",
+        "label": "助词·が"
+      },
+      {
+        "text": "ついています。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l24",
+    "grammar_point": "尊敬語（抬高对方）",
+    "jp": "社長は会議室にいらっしゃいます。",
+    "cn": "社长在会议室。",
+    "blocks": [
+      {
+        "text": "社長",
+        "type": "topic",
+        "label": "话题"
+      },
+      {
+        "text": "は",
+        "type": "particle",
+        "label": "助词·は"
+      },
+      {
+        "text": "会議室",
+        "type": "place",
+        "label": "地点"
+      },
+      {
+        "text": "に",
+        "type": "particle",
+        "label": "助词·に"
+      },
+      {
+        "text": "いらっしゃいます。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l24",
+    "grammar_point": "尊敬語（抬高对方）",
+    "jp": "先生がそうおっしゃいました。",
+    "cn": "老师是这样说的。",
+    "blocks": [
+      {
+        "text": "先生",
+        "type": "subject",
+        "label": "主语"
+      },
+      {
+        "text": "が",
+        "type": "particle",
+        "label": "助词·が"
+      },
+      {
+        "text": "そう",
+        "type": "adverb",
+        "label": "副词"
+      },
+      {
+        "text": "おっしゃいました。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l24",
+    "grammar_point": "謙譲語（放低自己）",
+    "jp": "私は田中と申します。",
+    "cn": "我叫田中。",
+    "blocks": [
+      {
+        "text": "私",
+        "type": "topic",
+        "label": "话题"
+      },
+      {
+        "text": "は",
+        "type": "particle",
+        "label": "助词·は"
+      },
+      {
+        "text": "田中と申します。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l24",
+    "grammar_point": "謙譲語（放低自己）",
+    "jp": "書類を拝見しました。",
+    "cn": "文件我看过了。",
+    "blocks": [
+      {
+        "text": "書類",
+        "type": "object",
+        "label": "对象"
+      },
+      {
+        "text": "を",
+        "type": "particle",
+        "label": "助词·を"
+      },
+      {
+        "text": "拝見しました。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l24",
+    "grammar_point": "丁寧な言い方（お／ご・でございます）",
+    "jp": "お名前をこちらにお書きください。",
+    "cn": "请把名字写在这里。",
+    "blocks": [
+      {
+        "text": "お名前",
+        "type": "object",
+        "label": "对象"
+      },
+      {
+        "text": "を",
+        "type": "particle",
+        "label": "助词·を"
+      },
+      {
+        "text": "こちら",
+        "type": "place",
+        "label": "地点"
+      },
+      {
+        "text": "に",
+        "type": "particle",
+        "label": "助词·に"
+      },
+      {
+        "text": "お書きください。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l24",
+    "grammar_point": "丁寧な言い方（お／ご・でございます）",
+    "jp": "席は窓の近くでございます。",
+    "cn": "座位在窗边。",
+    "blocks": [
+      {
+        "text": "席",
+        "type": "topic",
+        "label": "话题"
+      },
+      {
+        "text": "は",
+        "type": "particle",
+        "label": "助词·は"
+      },
+      {
+        "text": "窓の近くでございます。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l25",
+    "grammar_point": "確認（〜てもよろしいですか）",
+    "jp": "この箱を運んでもよろしいですか。",
+    "cn": "可以搬这个箱子吗？",
+    "blocks": [
+      {
+        "text": "この箱",
+        "type": "object",
+        "label": "对象"
+      },
+      {
+        "text": "を",
+        "type": "particle",
+        "label": "助词·を"
+      },
+      {
+        "text": "運んでもよろしいですか。",
+        "type": "predicate",
+        "label": "疑问谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l25",
+    "grammar_point": "確認（〜てもよろしいですか）",
+    "jp": "温度を確認してもよろしいでしょうか。",
+    "cn": "可以确认一下温度吗？",
+    "blocks": [
+      {
+        "text": "温度",
+        "type": "object",
+        "label": "对象"
+      },
+      {
+        "text": "を",
+        "type": "particle",
+        "label": "助词·を"
+      },
+      {
+        "text": "確認してもよろしいでしょうか。",
+        "type": "predicate",
+        "label": "疑问谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l25",
+    "grammar_point": "報告・連絡（終わりました／ておきました）",
+    "jp": "包装が終わりました。",
+    "cn": "包装做完了。",
+    "blocks": [
+      {
+        "text": "包装",
+        "type": "subject",
+        "label": "主语"
+      },
+      {
+        "text": "が",
+        "type": "particle",
+        "label": "助词·が"
+      },
+      {
+        "text": "終わりました。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l25",
+    "grammar_point": "報告・連絡（終わりました／ておきました）",
+    "jp": "機械を止めておきました。",
+    "cn": "机器已经提前停好了。",
+    "blocks": [
+      {
+        "text": "機械",
+        "type": "object",
+        "label": "对象"
+      },
+      {
+        "text": "を",
+        "type": "particle",
+        "label": "助词·を"
+      },
+      {
+        "text": "止めておきました。",
+        "type": "predicate",
+        "label": "谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l25",
+    "grammar_point": "お願い（〜ていただけませんか）",
+    "jp": "手伝っていただけませんか。",
+    "cn": "能请您帮一下忙吗？",
+    "blocks": [
+      {
+        "text": "手伝っていただけませんか。",
+        "type": "predicate",
+        "label": "疑问谓语"
+      }
+    ]
+  },
+  {
+    "lesson": "n4-l25",
+    "grammar_point": "お願い（〜ていただけませんか）",
+    "jp": "もう一度説明していただけませんか。",
+    "cn": "能请您再说明一次吗？",
+    "blocks": [
+      {
+        "text": "もう一度",
+        "type": "adverb",
+        "label": "副词"
+      },
+      {
+        "text": "説明していただけませんか。",
+        "type": "predicate",
+        "label": "疑问谓语"
+      }
+    ]
   }
 ]

@@ -1,4 +1,4 @@
-import { initKotonohaV2 } from './kotonoha-v2-init.js?v=20261219-n4-l16-20-1';
+import { initKotonohaV2 } from './kotonoha-v2-init.js?v=20261219-n4-l21-25-1';
 import { annotateFurigana } from './kotonoha-v2-renderers.js?v=20261219-vocab-one-image-2';
 
 const waitFor = (test, timeout = 25000) => new Promise(resolve => {
@@ -41,7 +41,7 @@ const trioNormalizeText = value => String(value ?? '').normalize('NFKC').replace
 const loadTrioManifest = () => {
   if (trioManifest) return Promise.resolve(trioManifest);
   if (!trioManifestPromise) {
-    trioManifestPromise = fetch('./audio-manifest.json?v=20261219-n4-l16-20-1', { cache: 'no-cache' })
+    trioManifestPromise = fetch('./audio-manifest.json?v=20261219-n4-l21-25-1', { cache: 'no-cache' })
       .then(r => r.ok ? r.json() : null)
       .then(manifest => {
         trioManifest = manifest;
@@ -70,7 +70,7 @@ const trioEntryForText = text => {
 const trioEntryUrl = entry => {
   const base = new URL(trioManifest?.basePath || './', document.baseURI);
   const url = new URL(entry.src, base);
-  url.searchParams.set('v', entry.src.endsWith('.b64') ? '20261219-n4-l16-20-1' : '20261211-industry-v1');
+  url.searchParams.set('v', entry.src.endsWith('.b64') ? '20261219-n4-l21-25-1' : '20261211-industry-v1');
   return url.href;
 };
 const decodeTrioB64 = text => { const bin = atob(String(text).trim()); const bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); return new Blob([bytes], { type: 'audio/mpeg' }); };
@@ -1202,11 +1202,11 @@ async function boot() {
       const wanted = (Array.isArray(ids) ? ids : []).map(String).filter(id => id && !prefetched.has(id));
       if (!wanted.length) return Promise.resolve(0);
       wanted.forEach(id => prefetched.add(id));
-      if (!manifestPromise) manifestPromise = fetch('./audio-manifest.json?v=20261219-n4-l16-20-1', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
+      if (!manifestPromise) manifestPromise = fetch('./audio-manifest.json?v=20261219-n4-l21-25-1', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
       return manifestPromise.then(manifest => {
         const entries = manifest?.entries || {};
         const urls = wanted.map(id => entries[id]?.src).filter(Boolean)
-          .map(src => { const u = new URL(src, document.baseURI); u.searchParams.set('v', src.endsWith('.b64') ? '20261219-n4-l16-20-1' : '20261211-industry-v1'); return u.href; });
+          .map(src => { const u = new URL(src, document.baseURI); u.searchParams.set('v', src.endsWith('.b64') ? '20261219-n4-l21-25-1' : '20261211-industry-v1'); return u.href; });
         return Promise.all(urls.map(u => fetch(u, { cache: 'force-cache' }).then(r => r.arrayBuffer()).catch(() => null))).then(() => urls.length);
       }).catch(() => 0);
     };
@@ -1438,7 +1438,7 @@ async function boot() {
 
   // ---- 一句三练: 听力/跟读/模拟考试融合 (2026-12-18 Quinn) ----
   // 同一句: 先听(原文隐藏听音选义) -> 跟读(原文录音核对) -> 小测(挖空选词)
-  // 数据: 现有课程例句 data/例句乐高标注.json (266条), 不编造; 整卷考试保留旧页入口。
+  // 数据: 现有课程例句 data/例句乐高标注.json (296条), 不编造; 整卷考试保留旧页入口。
   const trioPanel = document.getElementById('koto-trio-panel');
   const trioState = { data:null, index:0, step:1, answered:false, entry:'trio', recognition:null, timer:null, praised:false };
   const trioClearTimer = () => { if (trioState.timer) { clearTimeout(trioState.timer); trioState.timer=null; } };
@@ -1910,6 +1910,11 @@ async function boot() {
     'n4-l18':'lessons/n4-l18', // 目的: sunrise coastal run
     'n4-l19':'lessons/n4-l19', // 恩惠授受: helping neighbor with bags
     'n4-l20':'lessons/n4-l20', // 比较: fruit market apples vs oranges
+    'n4-l21':'lessons/n4-l21', // 动作阶段: bakery fresh bread
+    'n4-l22':'lessons/n4-l22', // 意志: planning trip at desk with map
+    'n4-l23':'lessons/n4-l23', // 自动他动: living room open window curtains
+    'n4-l24':'lessons/n4-l24', // 敬语: office reception bowing
+    'n4-l25':'lessons/n4-l25', // 综合应用: food factory morning meeting
   };
   const openLessonOriginal = window.openLesson;
   window.openLesson = function(lessonId,...args) {
