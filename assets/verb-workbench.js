@@ -1,9 +1,9 @@
 (function () {
 'use strict';
 const verbs = [
-['食べる','たべる','吃','二'],['見る','みる','看','二'],['起きる','おきる','起床','二'],['寝る','ねる','睡觉','二'],['開ける','あける','打开','二'],['閉める','しめる','关闭','二'],['教える','おしえる','教','二'],['借りる','かりる','借入','二'],['浴びる','あびる','淋浴','二'],['降りる','おりる','下车','二'],['いる','いる','在（人或动物）','二'],['できる','できる','能够','二'],
-['行く','いく','去','一'],['飲む','のむ','喝','一'],['読む','よむ','读','一'],['書く','かく','写','一'],['聞く','きく','听；问','一'],['話す','はなす','说话','一'],['買う','かう','买','一'],['待つ','まつ','等待','一'],['帰る','かえる','回家','一'],['走る','はしる','跑','一'],['切る','きる','切；剪','一'],['入る','はいる','进入','一'],['知る','しる','知道','一'],['作る','つくる','制作','一'],['使う','つかう','使用','一'],['会う','あう','见面','一'],['泳ぐ','およぐ','游泳','一'],['遊ぶ','あそぶ','玩','一'],['死ぬ','しぬ','死亡','一'],['取る','とる','拿；取','一'],['働く','はたらく','工作','一'],['住む','すむ','居住','一'],['乗る','のる','乘坐','一'],['洗う','あらう','洗','一'],
-['する','する','做','三'],['勉強する','べんきょうする','学习','三'],['来る','くる','来','三'],['持って来る','もってくる','带来','三']
+['食べる','たべる','吃','二'],['見る','みる','看','二'],['起きる','おきる','起床','二'],['寝る','ねる','睡觉','二'],['開ける','あける','打开；开启','二'],['閉める','しめる','关闭；关上','二'],['教える','おしえる','教','二'],['借りる','かりる','借入','二'],['浴びる','あびる','淋浴','二'],['降りる','おりる','下车；下来','二'],['いる','いる','有；在（人或动物）','二'],['できる','できる','会；能够；完成','二'],['迎える','むかえる','迎接；去接','二'],['乗り換える','のりかえる','换乘；倒车','二'],['つける','つける','打开（电器、灯）','二'],['出る','でる','离开；出来；毕业','二'],['忘れる','わすれる','忘记','二'],['出かける','でかける','外出；出门','二'],['集める','あつめる','收集','二'],['捨てる','すてる','扔掉；丢弃','二'],['調べる','しらべる','调查；查询','二'],['負ける','まける','输；失败','二'],['着る','きる','穿（上衣）','二'],['かける','かける','戴（眼镜）；打电话','二'],['生まれる','うまれる','出生','二'],['変える','かえる','改变；更换','二'],['くれる','くれる','给（我/我方）','二'],['考える','かんがえる','思考；考虑','二'],['続ける','つづける','继续；坚持','二'],['慣れる','なれる','习惯；适应','二'],['あげる','あげる','给（别人）','二'],['始める','はじめる','开始（做）','二'],['疲れる','つかれる','累；疲倦','二'],['消える','きえる','消失；熄灭','二'],['覚える','おぼえる','记住；学会','二'],['答える','こたえる','回答','二'],
+['行く','いく','去','一'],['飲む','のむ','喝','一'],['読む','よむ','读','一'],['書く','かく','写','一'],['聞く','きく','听；询问','一'],['話す','はなす','说话','一'],['買う','かう','买','一'],['待つ','まつ','等待','一'],['帰る','かえる','回去；回家','一'],['走る','はしる','跑步','一'],['切る','きる','切；剪','一'],['入る','はいる','进入','一'],['知る','しる','知道；认识','一'],['作る','つくる','制作；做','一'],['使う','つかう','使用','一'],['会う','あう','见面；会面','一'],['泳ぐ','およぐ','游泳','一'],['遊ぶ','あそぶ','玩；游玩','一'],['死ぬ','しぬ','死亡','一'],['取る','とる','拿取；取得','一'],['働く','はたらく','工作','一'],['住む','すむ','居住','一'],['乗る','のる','乘坐；上车','一'],['洗う','あらう','洗','一'],['ある','ある','有；存在（物品等）','一'],['急ぐ','いそぐ','赶快；着急','一'],['消す','けす','关掉；擦掉','一'],['分かる','わかる','懂；明白','一'],['始まる','はじまる','开始','一'],['歩く','あるく','走路；步行','一'],['持つ','もつ','拿；持有','一'],['手伝う','てつだう','帮忙','一'],['呼ぶ','よぶ','呼叫；叫来','一'],['置く','おく','放置','一'],['売る','うる','卖；出售','一'],['出す','だす','寄出；提交；拿出','一'],['なくす','なくす','丢失；弄丢','一'],['払う','はらう','支付；付款','一'],['返す','かえす','归还','一'],['脱ぐ','ぬぐ','脱（鞋、衣服）','一'],['弾く','ひく','弹奏（琴、吉他）','一'],['歌う','うたう','唱歌','一'],['登る','のぼる','攀登；爬（山）','一'],['泊まる','とまる','住宿；留宿','一'],['なる','なる','变成；成为','一'],['要る','いる','需要（五段动词）','一'],['思う','おもう','认为；想','一'],['言う','いう','说；讲','一'],['勝つ','かつ','获胜；赢','一'],['役に立つ','やくにたつ','有用；派上用场','一'],['はく','はく','穿（裤子、鞋）','一'],['かぶる','かぶる','戴（帽子）','一'],['回す','まわす','转动；旋转','一'],['引く','ひく','拉；牵引','一'],['触る','さわる','触摸；碰','一'],['直す','なおす','修改；治好；修好','一'],['連れて行く','つれていく','带（人）去','一'],['送る','おくる','送（人）；寄送','一'],['着く','つく','到达','一'],['年を取る','としをとる','上年纪；变老','一'],['頑張る','がんばる','加油；努力','一'],['もらう','もらう','得到；收到','一'],['貸す','かす','借出','一'],['止まる','とまる','停下','一'],['並ぶ','ならぶ','排队；排列','一'],['座る','すわる','坐','一'],['立つ','たつ','站立','一'],['笑う','わらう','笑','一'],['泣く','なく','哭','一'],['開く','あく','开（门窗自己开）','一'],['閉まる','しまる','关上（自己关）','一'],['曲がる','まがる','拐弯；弯曲','一'],['渡る','わたる','过（桥、马路）','一'],
+['する','する','做','三'],['勉強する','べんきょうする','学习','三'],['来る','くる','来','三'],['持って来る','もってくる','带来','三'],['散歩する','さんぽする','散步','三'],['研究する','けんきゅうする','研究','三'],['結婚する','けっこんする','结婚','三'],['買い物する','かいものする','购物；买东西','三'],['食事する','しょくじする','吃饭；用餐','三'],['運転する','うんてんする','驾驶；开车','三'],['予約する','よやくする','预约；预订','三'],['掃除する','そうじする','打扫；清扫','三'],['洗濯する','せんたくする','洗衣服','三'],['練習する','れんしゅうする','练习','三'],['修理する','しゅうりする','修理；维修','三'],['連れて来る','つれてくる','带（人）来','三'],['紹介する','しょうかいする','介绍','三'],['案内する','あんないする','带领参观；向导','三'],['説明する','せつめいする','说明；解释','三'],['留学する','りゅうがくする','留学','三'],['合格する','ごうかくする','及格；考上','三'],['卒業する','そつぎょうする','毕业','三'],['質問する','しつもんする','提问','三'],['電話する','でんわする','打电话','三'],['コピーする','こぴーする','复印','三'],['心配する','しんぱいする','担心','三']
 ].map(x=>({word:x[0],kana:x[1],meaning:x[2],type:x[3]}));
 const traps=['帰る','走る','切る','入る','知る','取る','乗る','作る','要る','減る','滑る','握る','焦る','喋る','参る','限る','蹴る','散る'];
 const tips=[
@@ -18,26 +18,27 @@ const tips=[
 ['「から」到底是“因为”还是“从”？','同一个から，怎么一会儿说原因，一会儿又说起点？','「から」的核心感觉是“从这里开始”。接地点/时间是起点；接完整原因句时是“因为”。','地点时间表起点，理由表原因。','九時で働きます。','くじで はたらきます。','（错误）表示开始时间时不能用「で」。','九時から働きます。','くじから はたらきます。','（正确）时间起点用「から」。'],
 ['数量词为什么要放在动词前？','三个苹果、两个人、五本书，数字后面的词总不一样。','日语数东西时先说数量；不同东西用不同计数小标签，像中文的个、只、本。','数量先说，量词跟物品走。','りんごを三人買いました。','りんごを さんにん かいました。','（错误）苹果的计数词不是「人」。','りんごを三つ買いました。','りんごを みっつ かいました。','（正确）苹果等一般物品可用「つ」。']
 ];
-let current=12,filter='全部',form='ます',sourcePage='home',sourceScroll=0,sourceExpandedLevels=['N5'],active=false,diagnosisStep=0;
+let current=Math.max(0,verbs.findIndex(v=>v.word==='行く')),filter='全部',form='ます',sourcePage='home',sourceScroll=0,sourceExpandedLevels=['N5'],active=false,diagnosisStep=0;
 const $=id=>document.getElementById(id);
-function kind(v){if(v.word.endsWith('来る'))return 'カ変';if(v.word.endsWith('する'))return 'サ変';if(traps.includes(v.word))return '五段';return v.word.endsWith('る')?'一段':'五段';}
+function kind(v){if(v.word.endsWith('来る'))return 'カ変';if(v.word.endsWith('する'))return 'サ変';if(v.type==='一')return '五段';if(v.type==='二')return '一段';if(traps.includes(v.word))return '五段';return v.word.endsWith('る')?'一段':'五段';}
 function filterKind(label){return label==='一类'?'五段':label==='二类'?'一段':label==='三类'?'特殊':'全部';}
 function forms(v){
  const t=kind(v),w=v.word,k=v.kana;
  if(t==='カ変'||t==='サ変'){
-  if(w==='来る')return {stem:'来',masu:'きます',nai:'こない',ta:'きた',te:'きて',note:'来る是特殊双雄：ます用「き」，ない用「こ」，て/た用「き」。'};
-  if(w.endsWith('来る'))return {stem:w.slice(0,-2),masu:k.slice(0,-2)+'きます',nai:k.slice(0,-2)+'こない',ta:k.slice(0,-2)+'きた',te:k.slice(0,-2)+'きて',note:'带「来る」的组合沿用特殊变化。'};
+  if(w==='来る')return {stem:'来',stems:{'ない':'こ'},masu:'きます',nai:'こない',ta:'きた',te:'きて',note:'来る是特殊双雄：ます用「き」，ない用「こ」，て/た用「き」。'};
+  if(w.endsWith('来る'))return {stem:k.slice(0,-2)+'き',stems:{'ない':k.slice(0,-2)+'こ'},masu:k.slice(0,-2)+'きます',nai:k.slice(0,-2)+'こない',ta:k.slice(0,-2)+'きた',te:k.slice(0,-2)+'きて',note:'带「来る」的组合沿用特殊变化。'};
   return {stem:w.slice(0,-2)+'し',masu:w.slice(0,-2)+'します',nai:w.slice(0,-2)+'しない',ta:w.slice(0,-2)+'した',te:w.slice(0,-2)+'して',note:'する以及勉強する等组合，统一把する换成します／しない／した／して。'};
  }
  if(t==='一段'){let s=w.slice(0,-1);return {stem:s,masu:s+'ます',nai:s+'ない',ta:s+'た',te:s+'て',note:'把最后的「る」拿掉，再接上需要的尾巴。'};}
  let last=[...k].pop(),s=w.slice(0,-1),row={う:['い','わ'],く:['き','か'],ぐ:['ぎ','が'],す:['し','さ'],つ:['ち','た'],ぬ:['に','な'],ぶ:['び','ば'],む:['み','ま'],る:['り','ら']}[last];
  let te,ta,note='按最后一个假名换队：うつる→って/った；むぶぬ→んで/んだ；く→いて/いた；ぐ→いで/いだ；す→して/した。';
- if(w==='行く'){te=s+'って';ta=s+'った';note='「行く」是小例外：て/た不是「いて/いた」，而是「って/った」。';}
+ if(w.endsWith('行く')){te=s+'って';ta=s+'った';note='「行く」是小例外：て/た不是「いて/いた」，而是「って/った」。';}
  else if(['う','つ','る'].includes(last)){te=s+'って';ta=s+'った';}
  else if(['む','ぶ','ぬ'].includes(last)){te=s+'んで';ta=s+'んだ';}
  else if(last==='く'){te=s+'いて';ta=s+'いた';}
  else if(last==='ぐ'){te=s+'いで';ta=s+'いだ';}
  else {te=s+'して';ta=s+'した';}
+ if(w==='ある')return {stem:s,stems:{'ない':'な'},masu:s+row[0]+'ます',nai:'ない',te,ta,note:'「ある」的否定是特殊说法：不说「あらない」，直接说「ない」。其余变化按五段规矩。'};
  return {stem:s,masu:s+row[0]+'ます',nai:s+(last==='う'?'わ':row[1])+'ない',te,ta,note};
 }
 function say(t,b,immediate){if(immediate&&window.KotonohaAudio)return window.KotonohaAudio.playText(String(t),null,b);if(typeof window.speak==='function')return window.speak(t,b);else if(window.KotonohaAudio)return window.KotonohaAudio.playText(t,null,b);return false;}
@@ -51,7 +52,7 @@ function stepButton(key,label,step,enabled){
  return '<button type="button" data-answer="'+key+'" data-step="'+step+'" class="'+stateClass+'" '+(!enabled?'disabled aria-disabled="true"':'')+'>'+label+(chosen?(result?' ✓':' ✕'):'')+'</button>';
 }
 function renderVerb(){
- let v=verbs[current],t=kind(v),f=forms(v),out=form==='ます'?f.masu:form==='ない'?f.nai:form==='た'?f.ta:f.te;
+ let v=verbs[current],t=kind(v),f=forms(v),out=form==='ます'?f.masu:form==='ない'?f.nai:form==='た'?f.ta:f.te,stem=(f.stems&&f.stems[form])||f.stem;
  const isSpecial=t==='カ変'||t==='サ変',endsRu=v.word.endsWith('る'),canStep2=diagnosisStep>=1&&!isSpecial,canStep3=diagnosisStep>=2&&endsRu&&!isSpecial;
  const wordChars=[...v.word],wordBeforeRu=endsRu?wordChars[wordChars.length-2]:'',kanaStem=endsRu?v.kana.slice(0,-1):v.kana,wordUsesKana=/[ぁ-んァ-ン]/.test(wordBeforeRu),wordPrefix=wordUsesKana?v.word.slice(0,-2):v.word.slice(0,-1),wordHighlight=wordUsesKana?wordBeforeRu:v.word.slice(0,-1),kanaHighlight=wordUsesKana?kanaStem.slice(-1):kanaStem;
  const thirdStep=endsRu&&!isSpecial?'<p>第 3 步：看「る」前面那个音！</p><div class="vw-highlight"><span class="vw-highlight-word">'+wordPrefix+'<b>'+wordHighlight+'</b><i>る</i></span><span class="vw-highlight-kana">'+(wordUsesKana?kanaStem.slice(0,-1):'')+'<b>'+kanaHighlight+'</b><i>る</i></span></div><small>红色标出「る」前面的部分：例如「帰る」看「帰／かえ」，「食べる」看「べ」。</small><div class="vw-actions">'+stepButton('ie','i 段 / e 段',3,canStep3)+stepButton('auo','a 段 / u 段 / o 段',3,canStep3)+'</div>'+(!canStep3?'<p class="vw-step-lock">🔒 请先正确完成第 1、2 步，再判断「る」前面的音。</p>':''):'<p class="vw-step-lock vw-step-note">当前动词不涉及「る」前假名判断，无需执行第 3 步</p>';
@@ -65,7 +66,7 @@ function renderVerb(){
  thirdStep+
  '<p id="vw-feedback" class="vw-feedback" aria-live="polite">按 1 → 2 → 3 的顺序点选。答错可以重新选择。</p></div>'+
  '<div class="vw-build"><h3>乐高拼装台</h3><div class="vw-tabs"><button data-form="ます" class="'+(form==='ます'?'active':'')+'">礼貌体</button><button data-form="ない" class="'+(form==='ない'?'active':'')+'">否定体</button><button data-form="た" class="'+(form==='た'?'active':'')+'">过去式</button><button data-form="て" class="'+(form==='て'?'active':'')+'">请求 / 连接</button></div><p class="vw-rule">'+f.note+'</p><div class="vw-bricks"><span class="vw-core">'+f.stem+'</span><span>＋</span><span class="vw-ending">'+out.slice(f.stem.length)+'</span></div><strong class="vw-result">'+out+'</strong><button class="btn" data-say="'+out+'">朗读变形结果</button></div>'+
- (traps.includes(v.word)?'<div class="vw-trap"><b>⚠️ 小心伪二类陷阱</b><p>它虽然是「る」结尾，前面也像 i/e 段，但它属于一类，不能一刀切。礼貌形是「'+f.masu+'」。</p></div>':'');
+ (traps.includes(v.word)?'<div class="vw-trap"><b>⚠️ 小心伪二类陷阱</b><p>它虽然是「る」结尾，但它属于一类，不能只看词尾一刀切，要整词记住。礼貌形是「'+f.masu+'」。</p></div>':'');
 }
 function answer(key){
  const step=key.startsWith('special-')?1:key.startsWith('ru-')?2:3;
@@ -115,9 +116,9 @@ function open(id){
 function back(){if(!active)return;active=false;document.querySelector('.tabs').classList.remove('vw-nav-hidden');if(typeof window.go==='function')window.go(sourcePage);if(sourcePage==='courses'){['N5','N4','N3'].forEach(level=>{let list=$(level==='N5'?'n5LessonList':level.toLowerCase()+'LessonList'),trigger=$(level.toLowerCase()+'LevelTrigger');if(list){let open=sourceExpandedLevels.includes(level);list.classList.toggle('hide',!open);if(trigger)trigger.setAttribute('aria-expanded',String(open));}});}window.scrollTo(0,sourceScroll);}
 function mount(){
  let home=$('home'),courses=$('courses'),main=document.querySelector('main');if(!home||!courses||!main)return;
- function entries(){let e=document.createElement('div');e.className='vw-entry-grid';e.innerHTML='<button class="vw-entry vw-entry-tool" data-open="vw-workbench"><span>🔧 动词拆解工作台</span><small>三步判断动词类别，顺手掌握常用变形</small></button><button class="vw-entry vw-entry-tips" data-open="vw-tips"><span>💡 自学防懵锦囊</span><small>前十课常见难点，用大白话一次讲清</small></button>';return e;}
+ function entries(){let e=document.createElement('div');e.className='vw-entry-grid';e.innerHTML='<button class="vw-entry vw-entry-tool" data-open="vw-workbench"><span>🔧 动词拆解工作台</span><small>N5 动词全收录（'+verbs.length+' 个），三步判断类别，顺手掌握变形</small></button><button class="vw-entry vw-entry-tips" data-open="vw-tips"><span>💡 自学防懵锦囊</span><small>前十课常见难点，用大白话一次讲清</small></button>';return e;}
  home.insertBefore(entries(),home.firstChild);courses.insertBefore(entries(),courses.firstChild);
- let work=document.createElement('section');work.id='vw-workbench';work.className='page hide';work.innerHTML='<button class="secondary vw-back" data-back>← 返回首页</button><h2 class="section">🔧 动词拆解工作台</h2><p class="sub">跟着三步走，再把词尾像积木一样换掉。</p><div class="vw-panel"><div class="vw-toolbar"><select id="vw-filter" class="field"><option>全部</option><option>一类</option><option>二类</option><option>三类</option></select><button class="btn" id="vw-random">随机换一个</button></div><div id="vw-verb-list" class="vw-verb-list"></div></div><div id="vw-target"></div>';
+ let work=document.createElement('section');work.id='vw-workbench';work.className='page hide';work.innerHTML='<button class="secondary vw-back" data-back>← 返回首页</button><h2 class="section">🔧 动词拆解工作台</h2><p class="sub">N5 动词全部在这里（共 '+verbs.length+' 个：一类 '+verbs.filter(v=>kind(v)==='五段').length+' · 二类 '+verbs.filter(v=>kind(v)==='一段').length+' · 三类 '+verbs.filter(v=>kind(v)==='サ変'||kind(v)==='カ変').length+'）。跟着三步走，再把词尾像积木一样换掉。</p><div class="vw-panel"><div class="vw-toolbar"><select id="vw-filter" class="field"><option>全部</option><option>一类</option><option>二类</option><option>三类</option></select><button class="btn" id="vw-random">随机换一个</button></div><div id="vw-verb-list" class="vw-verb-list"></div></div><div id="vw-target"></div>';
  let tip=document.createElement('section');tip.id='vw-tips';tip.className='page hide';tip.innerHTML='<button class="secondary vw-back" data-back>← 返回首页</button><h2 class="section">💡 自学防懵锦囊</h2><p class="sub">每课一个最容易卡住的点。打开卡片就能看懂。</p><div class="vw-tip-filter"><button class="active" data-tip-filter="全部">全部</button>'+tips.map((x,i)=>'<button data-tip-filter="'+(i+1)+'">第'+(i+1)+'课</button>').join('')+'</div><div id="vw-tips-list"></div>';
  main.append(work,tip);renderVerb();renderTips();
 }
