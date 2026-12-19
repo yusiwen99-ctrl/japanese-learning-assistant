@@ -876,7 +876,7 @@ const enhanceDemonstrative = () => {
   tabs.after(scene);
   const bar=document.createElement('div'); bar.className='koto-dem-bar';
   scene.after(bar);
-  const note=document.createElement('p'); note.className='koto-dem-note';
+  const note=document.createElement('div'); note.className='koto-dem-note';
   bar.after(note);
   const build=document.createElement('div'); build.className='koto-dem-build'; build.id='koto-dem-build';
   note.after(build);
@@ -884,11 +884,11 @@ const enhanceDemonstrative = () => {
   build.after(quiz);
   // こ(我这里)・そ(你那里)・あ(远处)・ど(问哪个/哪里) 四兄弟齐全
   const MODES={
-    obj:{legacy:0,note:'大白话：こ＝我这边　そ＝你那边　あ＝离咱俩都远　ど＝提问',
+    obj:{legacy:0,note:'<span class="koto-dem-note-label">大白话</span><span class="koto-dem-note-grid"><span>こ＝我这边</span><span>そ＝你那边</span><span>あ＝离咱俩都远</span><span>ど＝提问</span></span>',
       words:[['これ','我这里','near','これ・近く（話し手）','这个（我这里）'],['それ','你那里','mid','それ・相手の近く','那个（你那里）'],['あれ','远处','far','あれ・遠く','那个（远处）'],['どれ','哪一个','ask','どれ・どれですか','哪一个？（提问）']]},
     kono:{legacy:0,note:'大白话：この・その・あの・どの后面必须牵名词，不能单独站',
       words:[['この','这个＋名词','near','この・近く（話し手）','这个～（我这里）'],['その','那个＋名词','mid','その・相手の近く','那个～（你那里）'],['あの','远处＋名词','far','あの・遠く','那个～（远处）'],['どの','哪个＋名词','ask','どの＋名詞','哪个～？后面牵名词']]},
-    place:{legacy:1,note:'大白话：ここ我这里・そこ你那边・あそこ远处・どこ提问',sub:'礼貌版：こちら・そちら・あちら・どちら',
+    place:{legacy:1,note:'<span class="koto-dem-note-label">大白话</span><span class="koto-dem-note-grid"><span>ここ我这里</span><span>そこ你那边</span><span>あそこ远处</span><span>どこ提问</span></span>',
       words:[['ここ','我这里','near','ここ・近く（話し手）','这里（我这里）'],['そこ','你那里','mid','そこ・相手の近く','那里（你那里）'],['あそこ','远处','far','あそこ・遠く','那里（远处）'],['どこ','哪里','ask','どこ・どこですか','哪里？（提问）']]}
   };
   // 小测验: 看图选位置, 目标位置轮换(近/对方/远/提问), 场景图与题目对应
@@ -917,9 +917,12 @@ const enhanceDemonstrative = () => {
   };
   const renderBuild=word=>{
     const [jp,cn,blocks]=SENTENCES[word]||SENTENCES['これ'];
-    build.innerHTML='<div class="koto-dem-build-head"><p class="koto-dem-build-label">例句・看懂怎么用</p><button type="button" class="koto-dem-play" aria-label="播放例句">▶ 播放</button></div><div class="koto-dem-blocks">'
-      +blocks.map(([t,label,cls])=>'<span class="koto-dem-block '+cls+'"><i></i><b>'+t+'</b><small>'+label+'</small></span>').join('<em>→</em>')
-      +'</div><p class="koto-dem-build-jp">'+jp+'</p><p class="koto-dem-build-cn">'+cn+'</p>';
+    // 长句(>4块或单块>=6字)不用乐高框: 整句词间留空格+颜色区分+下方备注, 防溢出(Quinn建议)
+    const isLong=blocks.length>4||blocks.some(([t])=>t.length>=6);
+    const body=isLong
+      ?'<div class="koto-dem-spaced">'+blocks.map(([t,label,cls])=>'<span class="koto-dem-word '+cls+'"><b>'+t+'</b><small>'+label+'</small></span>').join('')+'</div><p class="koto-dem-build-cn">'+cn+'</p>'
+      :'<div class="koto-dem-blocks">'+blocks.map(([t,label,cls])=>'<span class="koto-dem-block '+cls+'"><i></i><b>'+t+'</b><small>'+label+'</small></span>').join('<em>→</em>')+'</div><p class="koto-dem-build-jp">'+jp+'</p><p class="koto-dem-build-cn">'+cn+'</p>';
+    build.innerHTML='<div class="koto-dem-build-head"><p class="koto-dem-build-label">例句・看懂怎么用</p><button type="button" class="koto-dem-play" aria-label="播放例句">▶ 播放</button></div>'+body;
     build.querySelector('.koto-dem-play')?.addEventListener('click',()=>{try{window.KotonohaAudio?.playText(jp);}catch(_){}});
   };
   const pick=word=>{
@@ -1891,7 +1894,7 @@ async function boot() {
     if (source===content) content.replaceChildren();
     content.append(tabBar,...Object.values(panels));
     Object.entries(panels).forEach(([key,panel])=>{
-      if(!panel.children.length){const note=document.createElement('p');note.className='koto-row-sub';note.textContent='本课该部分尚未形成独立内容，当前没有可展示的完整模块。';panel.append(note);}
+      if(!panel.children.length){const note=document.createElement('div');note.className='koto-row-sub';note.textContent='本课该部分尚未形成独立内容，当前没有可展示的完整模块。';panel.append(note);}
     });
   };
 
