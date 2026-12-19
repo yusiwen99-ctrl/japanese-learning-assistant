@@ -1033,8 +1033,103 @@
       ]
     },
     {
-      "id": "free-conbini-03",
+      "id": "free-tokyo-13",
       "number": "13",
+      "pinned": true,
+      "pinnedOrder": 13,
+      "title": "東京・浅草と雷門",
+      "subtitle": "朝の浅草・観光",
+      "scene": "朝、東京の浅草へ観光に行きます。雷門と仲見世通りで人形焼きと抹茶のアイスを食べます。",
+      "sentences": [
+        {
+          "jp": "朝九時、東京の浅草へ観光に行きます。電車は人がたくさんです。",
+          "kana": "あさくじ、とうきょうのあさくさへかんこうにいきます。でんしゃはひとがたくさんです。",
+          "romaji": "Asa ku-ji, Tōkyō no Asakusa e kankō ni ikimasu. Densha wa hito ga takusan desu.",
+          "zh": "早上九点，我去东京浅草观光。电车上人很多。",
+          "audioId": "reading20_1"
+        },
+        {
+          "jp": "浅草駅から歩いて五分で、赤い雷門が見えます。大きな提灯が有名です。",
+          "kana": "あさくさえきからあるいてごふんで、あかいかみなりもんがみえます。おおきなちょうちんがゆうめいです。",
+          "romaji": "Asakusa-eki kara aruite go-fun de, akai Kaminarimon ga miemasu. Ōkina chōchin ga yūmei desu.",
+          "zh": "从浅草站走五分钟，就能看到红色的雷门。大灯笼很有名。",
+          "audioId": "reading20_2"
+        },
+        {
+          "jp": "私は雷門の前で写真を撮ります。空は青くて、天気はとてもいいです。",
+          "kana": "わたしはかみなりもんのまえでしゃしんをとります。そらはあおくて、てんきはとてもいいです。",
+          "romaji": "Watashi wa Kaminarimon no mae de shashin o torimasu. Sora wa aokute, tenki wa totemo ii desu.",
+          "zh": "我在雷门前拍照。天空很蓝，天气非常好。",
+          "audioId": "reading20_3"
+        },
+        {
+          "jp": "仲見世通りの店で、店員さんは「いらっしゃいませ。人形焼きはいかがですか」と聞きます。",
+          "kana": "なかみせどおりのみせで、てんいんさんは「いらっしゃいませ。にんぎょうやきはいかがですか」とききます。",
+          "romaji": "Nakamise-dōri no mise de, ten'in-san wa “Irasshaimase. Ningyō-yaki wa ikaga desu ka” to kikimasu.",
+          "zh": "在仲见世通的店里，店员问：“欢迎光临。要来一份人形烧吗？”",
+          "audioId": "reading20_4"
+        },
+        {
+          "jp": "私は「人形焼きを一つください。いくらですか」と言います。",
+          "kana": "わたしは「にんぎょうやきをひとつください。いくらですか」といいます。",
+          "romaji": "Watashi wa “Ningyō-yaki o hitotsu kudasai. Ikura desu ka” to iimasu.",
+          "zh": "我说：“请给我一份人形烧。多少钱？”",
+          "audioId": "reading20_5"
+        },
+        {
+          "jp": "店員さんは「一つ三百円です。抹茶のアイスも五百円です」と言います。",
+          "kana": "てんいんさんは「ひとつさんびゃくえんです。まっちゃのアイスもごひゃくえんです」といいます。",
+          "romaji": "Ten'in-san wa “Hitotsu sanbyaku-en desu. Matcha no aisu mo gohyaku-en desu” to iimasu.",
+          "zh": "店员说：“一份三百日元。抹茶冰淇淋是五百日元。”",
+          "audioId": "reading20_6"
+        },
+        {
+          "jp": "私は「アイスもお願いします」と答えます。",
+          "kana": "わたしは「アイスもおねがいします」とこたえます。",
+          "romaji": "Watashi wa “Aisu mo onegaishimasu” to kotaemasu.",
+          "zh": "我回答：“冰淇淋也请给我。”",
+          "audioId": "reading20_7"
+        },
+        {
+          "jp": "店員さんは「かしこまりました。全部で八百円です。どうぞ」と言います。",
+          "kana": "てんいんさんは「かしこまりました。ぜんぶではっぴゃくえんです。どうぞ」といいます。",
+          "romaji": "Ten'in-san wa “Kashikomarimashita. Zenbu de happyaku-en desu. Dōzo” to iimasu.",
+          "zh": "店员说：“好的。一共八百日元。请拿好。”",
+          "audioId": "reading20_8"
+        },
+        {
+          "jp": "人形焼きは熱くて甘いです。抹茶のアイスは冷たくて、とてもおいしいです。",
+          "kana": "にんぎょうやきはあつくてあまいです。まっちゃのアイスはつめたくて、とてもおいしいです。",
+          "romaji": "Ningyō-yaki wa atsukute amai desu. Matcha no aisu wa tsumetakute, totemo oishii desu.",
+          "zh": "人形烧又热又甜。抹茶冰淇淋冰冰凉凉，非常好吃。",
+          "audioId": "reading20_9"
+        },
+        {
+          "jp": "店員さんは「浅草寺はこの道の先です。気をつけてどうぞ」と言います。",
+          "kana": "てんいんさんは「せんそうじはこのみちのさきです。きをつけてどうぞ」といいます。",
+          "romaji": "Ten'in-san wa “Sensōji wa kono michi no saki desu. Ki o tsukete dōzo” to iimasu.",
+          "zh": "店员说：“浅草寺在这条路的前面。路上小心。”",
+          "audioId": "reading20_10"
+        },
+        {
+          "jp": "私は仲見世通りを歩いて、お寺へ行きます。お土産の店がたくさんあります。",
+          "kana": "わたしはなかみせどおりをあるいて、おてらへいきます。おみやげのみせがたくさんあります。",
+          "romaji": "Watashi wa Nakamise-dōri o aruite, o-tera e ikimasu. Omiyage no mise ga takusan arimasu.",
+          "zh": "我走过仲见世通，去寺庙。那里有很多卖纪念品的店。",
+          "audioId": "reading20_11"
+        },
+        {
+          "jp": "夕方、東京タワーを見て、ホテルへ帰ります。今日はとても楽しい一日でした。",
+          "kana": "ゆうがた、とうきょうタワーをみて、ホテルへかえります。きょうはとてもたのしいいちにちでした。",
+          "romaji": "Yūgata, Tōkyō Tawā o mite, hoteru e kaerimasu. Kyō wa totemo tanoshii ichinichi deshita.",
+          "zh": "傍晚，我看了东京塔，回到酒店。今天是非常开心的一天。",
+          "audioId": "reading20_12"
+        }
+      ]
+    },
+    {
+      "id": "free-conbini-03",
+      "number": "14",
       "title": "コンビニのレジ・温めと袋の確認",
       "subtitle": "日常の買い物・日本のコンビニ文化",
       "scene": "在日本便利店买便当和咖啡时，店员必定会询问的微波炉加热、购物袋及积分卡经典对话。",
@@ -1077,11 +1172,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 13
+      "pinnedOrder": 14
     },
     {
       "id": "free-asakusa-04",
-      "number": "14",
+      "number": "15",
       "title": "浅草の商店街・食べ歩きマナー",
       "subtitle": "街歩き・浅草仲見世通りの楽しみ方",
       "scene": "游览东京浅草寺仲见世商业街时，购买人形烧与抹茶冰淇淋，体验日本独特的定点品尝礼仪。",
@@ -1124,11 +1219,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 14
+      "pinnedOrder": 15
     },
     {
       "id": "free-ramen-05",
-      "number": "15",
+      "number": "16",
       "title": "ラーメン屋の食券機と好みを伝える",
       "subtitle": "食べ物・食券機と麺の硬さの注文",
       "scene": "走进日本街头拉面店，在食券机购买餐券，并向店员准确传达面条硬度与汤底浓淡的偏好。",
@@ -1171,11 +1266,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 15
+      "pinnedOrder": 16
     },
     {
       "id": "free-onsen-06",
-      "number": "16",
+      "number": "17",
       "title": "銭湯と温泉の基本ルール",
       "subtitle": "日本の文化・お風呂の正しい入り方",
       "scene": "体验日本传统钱汤与温泉文化，了解进浴池前先冲洗身体、毛巾不入水等核心泡汤礼仪。",
@@ -1218,11 +1313,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 16
+      "pinnedOrder": 17
     },
     {
       "id": "free-izakaya-07",
-      "number": "17",
+      "number": "18",
       "title": "金曜夜の居酒屋・焼き鳥と生ビール",
       "subtitle": "食べ物・日本の居酒屋文化",
       "scene": "周五下班推开居酒屋暖帘，点一杯冰镇生啤配盐烤与酱烤鸡肉串，感受地道日式夜生活。",
@@ -1265,11 +1360,11 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 17
+      "pinnedOrder": 18
     },
     {
       "id": "free-katsu-08",
-      "number": "18",
+      "number": "19",
       "title": "街の洋食屋・ひとりで食べるカツカレー",
       "subtitle": "食べ物・街歩きとひとりご飯",
       "scene": "走进昭和风街头洋食店，一个人坐在吧台前点一份外酥里嫩的刚炸猪排咖喱饭，体验日本一人食日常。",
@@ -1312,7 +1407,7 @@
         }
       ],
       "pinned": false,
-      "pinnedOrder": 18
+      "pinnedOrder": 19
     }
   ]
 }
