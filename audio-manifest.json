@@ -4427,6 +4427,102 @@
       "lesson": "短文読解",
       "category": "読解文",
       "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading12_1": {
+      "src": "audio/reading/supermarket_01.mp3.b64",
+      "text": "夕方七時、近くのスーパーへ晩ごはんを買いに行きます。",
+      "reading": "ゆうがたしちじ、ちかくのスーパーへばんごはんをかいにいきます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading12_2": {
+      "src": "audio/reading/supermarket_02.mp3.b64",
+      "text": "お弁当の棚には、魚や肉のお弁当がたくさんあります。",
+      "reading": "おべんとうのたなには、さかなやにくのおべんとうがたくさんあります。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading12_3": {
+      "src": "audio/reading/supermarket_03.mp3.b64",
+      "text": "鶏肉のお弁当に赤いシールがあります。六百円が半額で三百円です。",
+      "reading": "とりにくのおべんとうにあかいシールがあります。ろっぴゃくえんがはんがくでさんびゃくえんです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading12_4": {
+      "src": "audio/reading/supermarket_04.mp3.b64",
+      "text": "店員さんは「いらっしゃいませ。今日のお弁当は半額ですよ」と言います。",
+      "reading": "てんいんさんは「いらっしゃいませ。きょうのおべんとうははんがくですよ」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading12_5": {
+      "src": "audio/reading/supermarket_05.mp3.b64",
+      "text": "私は「すみません。冷たいウーロン茶はどこですか」と聞きます。",
+      "reading": "わたしは「すみません。つめたいウーロンちゃはどこですか」とききます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading12_6": {
+      "src": "audio/reading/supermarket_06.mp3.b64",
+      "text": "店員さんは「飲み物はあちらです。冷たいお茶もありますよ」と言います。",
+      "reading": "てんいんさんは「のみものはあちらです。つめたいおちゃもありますよ」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading12_7": {
+      "src": "audio/reading/supermarket_07.mp3.b64",
+      "text": "私はお弁当と、百五十円のウーロン茶を一本取ります。",
+      "reading": "わたしはおべんとうと、ひゃくごじゅうえんのウーロンちゃをいっぽんとります。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading12_8": {
+      "src": "audio/reading/supermarket_08.mp3.b64",
+      "text": "店員さんは「全部で四百五十円です。袋は要りますか」と聞きます。",
+      "reading": "てんいんさんは「ぜんぶでよんひゃくごじゅうえんです。ふくろはいりますか」とききます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading12_9": {
+      "src": "audio/reading/supermarket_09.mp3.b64",
+      "text": "私は「袋は大丈夫です。千円でお願いします」と言います。",
+      "reading": "わたしは「ふくろはだいじょうぶです。せんえんでおねがいします」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading12_10": {
+      "src": "audio/reading/supermarket_10.mp3.b64",
+      "text": "店員さんは「五百五十円のおつりです。ありがとうございました」と言います。",
+      "reading": "てんいんさんは「ごひゃくごじゅうえんのおつりです。ありがとうございました」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）・ja-JP-NanamiNeural（店員）"
+    },
+    "reading12_11": {
+      "src": "audio/reading/supermarket_11.mp3.b64",
+      "text": "家に帰って、お弁当を温めて食べます。鶏肉は柔らかくて、おいしいです。",
+      "reading": "いえにかえって、おべんとうをあたためてたべます。とりにくはやわらかくて、おいしいです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading12_12": {
+      "src": "audio/reading/supermarket_12.mp3.b64",
+      "text": "冷たいウーロン茶もおいしいです。半額のお弁当で、とてもうれしいです。",
+      "reading": "つめたいウーロンちゃもおいしいです。はんがくのおべんとうで、とてもうれしいです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
     }
   },
   "textToEntry": {
@@ -5037,7 +5133,19 @@
     "私は「袋は大丈夫です」と言って、千円を払います。": "reading11_9",
     "店員さんは「四百円のおつりです。温かいので、気をつけてください」と言います。": "reading11_10",
     "家に帰って、おでんを食べます。大根は柔らかくて、とてもおいしいです。": "reading11_11",
-    "おにぎりも温かくて、鮭の味がします。夜のコンビニは本当に便利です。": "reading11_12"
+    "おにぎりも温かくて、鮭の味がします。夜のコンビニは本当に便利です。": "reading11_12",
+    "夕方七時、近くのスーパーへ晩ごはんを買いに行きます。": "reading12_1",
+    "お弁当の棚には、魚や肉のお弁当がたくさんあります。": "reading12_2",
+    "鶏肉のお弁当に赤いシールがあります。六百円が半額で三百円です。": "reading12_3",
+    "店員さんは「いらっしゃいませ。今日のお弁当は半額ですよ」と言います。": "reading12_4",
+    "私は「すみません。冷たいウーロン茶はどこですか」と聞きます。": "reading12_5",
+    "店員さんは「飲み物はあちらです。冷たいお茶もありますよ」と言います。": "reading12_6",
+    "私はお弁当と、百五十円のウーロン茶を一本取ります。": "reading12_7",
+    "店員さんは「全部で四百五十円です。袋は要りますか」と聞きます。": "reading12_8",
+    "店員さんは「五百五十円のおつりです。ありがとうございました」と言います。": "reading12_10",
+    "家に帰って、お弁当を温めて食べます。鶏肉は柔らかくて、おいしいです。": "reading12_11",
+    "冷たいウーロン茶もおいしいです。半額のお弁当で、とてもうれしいです。": "reading12_12",
+    "私は「袋は大丈夫です。千円でお願いします」と言います。": "reading12_9"
   },
   "dictionaryToEntry": {
     "ある": "verb_v060",
