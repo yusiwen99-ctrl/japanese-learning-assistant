@@ -26,20 +26,13 @@ function randomIndex(exclude){
   while(i===exclude)i=Math.floor(Math.random()*CARDS.length);
   return i;
 }
-function openingIndex(){
-  let last=-1;
-  try{last=Number(localStorage.getItem(LAST_KEY));}catch(_){}
-  const i=randomIndex(Number.isInteger(last)&&last>=0&&last<CARDS.length?last:-1);
-  try{localStorage.setItem(LAST_KEY,String(i));}catch(_){}
-  return i;
-}
 /* 直通播放器: 预载 .mp3.b64 解码 blob, 点击时同步 play (iOS 手势内) */
 const blobUrls=new Map(),blobLoading=new Map();
 let directAudio=null;
 function preloadAudio(){
   CARDS.forEach(card=>{
     if(blobUrls.has(card.file)||blobLoading.has(card.file))return;
-    const task=fetch('./audio/hamster/'+card.file+'.mp3.b64?v=20261220-hamster-2',{cache:'force-cache'})
+    const task=fetch('./audio/hamster/'+card.file+'.mp3.b64?v=20261220-hamster-3',{cache:'force-cache'})
       .then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.text();})
       .then(text=>{
         const bin=atob(text.trim());const bytes=new Uint8Array(bin.length);
@@ -113,7 +106,7 @@ function ensureOverlay(){
 function close(){if(overlay)overlay.hidden=true;if(directAudio)directAudio.pause();try{global.KotonohaAudio?.stop();}catch(_){}}
 function open(){
   ensureOverlay();overlay.hidden=false;preloadAudio();
-  requestAnimationFrame(()=>goTo(openingIndex()));
+  requestAnimationFrame(()=>goTo(0)); /* 打开固定第一张, 随机按钮负责换 (Quinn) */
 }
 document.addEventListener('click',e=>{
   const row=e.target.closest?.('[data-koto-open="tool-hamster"]');
