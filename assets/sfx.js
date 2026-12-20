@@ -14,7 +14,7 @@ const PRAISE=[
  {phrase:'さすがだね！',file:'05-sasuga'},
  {phrase:'かわいい発音！',file:'06-kawaii'}
 ];
-const PRAISE_VERSION='20261221-praise-1';
+const PRAISE_VERSION='20261221-praise-2';
 const state={context:null,enabled:true,praiseTimer:null,praiseGeneration:0,lastPhrase:'',praiseAudio:null,praiseUnlocked:false};
 const praiseBlobs=new Map(),praiseLoading=new Map();
 function getContext(){if(state.context)return state.context;const Constructor=global.AudioContext||global.webkitAudioContext;if(!Constructor)return null;try{state.context=new Constructor();}catch(error){return null;}return state.context;}
