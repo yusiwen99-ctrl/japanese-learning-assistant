@@ -82,7 +82,9 @@ assert(['reading02_1','reading02_2','reading02_3','reading02_4','reading02_5','r
 assert(freeCultureData.articles[1].sentences.length===3 && freeCultureData.articles[1].scene==='JR山手线（JY01）列车即将抵达东京站，播报左侧车门开启及新干线、各条JR干线与丸之内线换乘提示。', 'Tokyo pinned announcement must contain exactly three Japanese sentences and the approved synopsis');
 assert(freeCultureData.articles.every(article=>article.sentences.every(sentence=>audioManifest.entries[sentence.audioId] && audioManifest.entries[sentence.audioId].text===sentence.jp && audioManifest.entries[sentence.audioId].reading===sentence.kana)), 'Every free-culture sentence must map to matching Japanese text, kana, and a unique audio entry');
 const shippedAudioEntries=Object.entries(audioManifest.entries);
-assert(shippedAudioEntries.length===1217 && new Set(shippedAudioEntries.map(([,entry])=>entry.src)).size===1217, 'The audio manifest must contain exactly 1217 unique shipped audio paths');
+assert(shippedAudioEntries.length===1229 && new Set(shippedAudioEntries.map(([,entry])=>entry.src)).size===1229, 'The audio manifest must contain exactly 1229 unique shipped audio paths');
+// 2026-12-20 hamster cards: 12 life-state sentences, Nanami .mp3.b64.
+assert(Array.from({length:12},(_,i)=>'hamster'+String(i+1).padStart(2,'0')).every(id=>audioManifest.entries[id]&&audioManifest.entries[id].src.endsWith('.mp3.b64')), 'All 12 hamster card audio entries are required');
 // 2026-12-19 audio fill: course 11-25 (105), trio listening gaps (32) and
 // the 240 words without audio ship as .mp3.b64; every manifest src must
 // exist on disk so a missing file can never hide behind TTS again.

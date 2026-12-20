@@ -1,0 +1,31 @@
+/* 仓鼠日语卡片墙: 暖粉奶油底/奶白卡, 无毛玻璃无纹理(防抖+去雾规矩) */
+#koto-hamster-overlay{position:fixed;inset:0;z-index:1300;background:rgba(36,50,40,.55)}
+.ham-box{max-width:480px;margin:0 auto;height:100%;background:#FAEFE0;padding:max(18px,env(safe-area-inset-top)) 0 calc(18px + env(safe-area-inset-bottom));box-sizing:border-box;color:#1C3D2E;display:flex;flex-direction:column}
+.ham-head{display:flex;justify-content:space-between;align-items:center;padding:0 20px}
+.ham-head h2{font-size:30px;margin:8px 0;color:#17382A}
+.ham-head button{border:1px solid #E3D5BE;background:#FFF9F0;border-radius:999px;padding:7px 14px;font-size:15px;color:#1C3D2E}
+.ham-hint{color:#3E5546;font-size:14px;line-height:1.6;margin:2px 20px 10px}
+#ham-track{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#ham-track::-webkit-scrollbar{display:none}
+.ham-slide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;padding:4px 20px;box-sizing:border-box;display:flex}
+.ham-card{flex:1;background:#FFF9F0;border:1px solid #EDE0C8;border-radius:20px;padding:18px 18px 16px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;overflow-y:auto}
+.ham-img{width:100%;max-width:340px;aspect-ratio:1/1;object-fit:cover;border-radius:14px;background:#FFF9F0}
+.ham-jp{font-size:40px;font-weight:700;color:#122E21;margin:14px 0 2px;line-height:1.25;text-align:center}
+.ham-kana{font-size:16px;color:#3E5546;margin:0;text-align:center}
+.ham-zh{font-size:17px;color:#3E5546;margin:4px 0 12px;text-align:center}
+.ham-play{border:0;background:#274C3D;color:#FFF9F0;border-radius:999px;padding:10px 22px;font-size:16px;font-weight:700}
+.ham-play.is-loading{opacity:.65}
+.ham-lego{display:flex;flex-wrap:nowrap;align-items:flex-start;justify-content:center;gap:6px;margin-top:16px;max-width:100%}
+.ham-block{display:inline-flex;flex-direction:column;align-items:center;border-radius:10px;padding:7px 12px 5px;min-width:0}
+.ham-block b{font-size:19px;line-height:1.3;white-space:nowrap}
+.ham-block small{font-size:11px;line-height:1.3;opacity:.85}
+.ham-block--topic{background:#9DB89A;color:#122E21}
+.ham-block--place{background:#E39A6B;color:#122E21}
+.ham-block--particle{background:#C96F4A;color:#FFF9F0}
+.ham-block--predicate{background:#274C3D;color:#FFF9F0}
+.ham-block--adverb{background:#B7C9AE;color:#122E21}
+.ham-arrow{color:#A79B7E;font-size:14px;padding-top:12px}
+.ham-nav{display:flex;align-items:center;justify-content:space-between;padding:12px 20px 0}
+.ham-nav button{border:1px solid #E3D5BE;background:#FFF9F0;border-radius:999px;padding:9px 18px;font-size:15px;color:#1C3D2E}
+.ham-nav button:disabled{opacity:.4}
+#ham-progress{font-size:15px;color:#3E5546;font-weight:700}

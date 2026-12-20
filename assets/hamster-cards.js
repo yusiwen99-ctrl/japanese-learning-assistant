@@ -1,0 +1,90 @@
+(function(global){'use strict';
+/* 仓鼠日语・今日の一句 (Quinn 2026-12-20 批准)
+   首页学習ツール入口 -> 全屏卡片墙, 12 句生活状态句, 仓鼠演动作.
+   一张卡一句: 图/日语大字/假名/中文/播放/乐高拆解(谓语合并, 话题助词).
+   音频 edge-tts Nanami .mp3.b64 入库, manifest hamster01-12, KotonohaAudio 直通. */
+const CARDS=[
+ {jp:'眠い',kana:'ねむい',zh:'困了',img:'hamster-01',audio:'hamster01',blocks:[['眠い','谓语','predicate']]},
+ {jp:'疲れた',kana:'つかれた',zh:'累了',img:'hamster-02',audio:'hamster02',blocks:[['疲れた','谓语','predicate']]},
+ {jp:'お腹が空いた',kana:'おなかがすいた',zh:'肚子饿了',img:'hamster-03',audio:'hamster03',blocks:[['お腹','主语','topic'],['が','助词','particle'],['空いた','谓语','predicate']]},
+ {jp:'家にいたい',kana:'いえにいたい',zh:'想待在家',img:'hamster-04',audio:'hamster04',blocks:[['家','地点','place'],['に','助词','particle'],['いたい','谓语','predicate']]},
+ {jp:'喉が渇いた',kana:'のどがかわいた',zh:'口渴了',img:'hamster-05',audio:'hamster05',blocks:[['喉','主语','topic'],['が','助词','particle'],['渇いた','谓语','predicate']]},
+ {jp:'暑い',kana:'あつい',zh:'好热',img:'hamster-06',audio:'hamster06',blocks:[['暑い','谓语','predicate']]},
+ {jp:'寒い',kana:'さむい',zh:'好冷',img:'hamster-07',audio:'hamster07',blocks:[['寒い','谓语','predicate']]},
+ {jp:'忙しい',kana:'いそがしい',zh:'好忙',img:'hamster-08',audio:'hamster08',blocks:[['忙しい','谓语','predicate']]},
+ {jp:'暇だ',kana:'ひまだ',zh:'好闲',img:'hamster-09',audio:'hamster09',blocks:[['暇だ','谓语','predicate']]},
+ {jp:'嬉しい',kana:'うれしい',zh:'好开心',img:'hamster-10',audio:'hamster10',blocks:[['嬉しい','谓语','predicate']]},
+ {jp:'悲しい',kana:'かなしい',zh:'好难过',img:'hamster-11',audio:'hamster11',blocks:[['悲しい','谓语','predicate']]},
+ {jp:'もう寝たい',kana:'もうねたい',zh:'想睡觉了',img:'hamster-12',audio:'hamster12',blocks:[['もう','副词','adverb'],['寝たい','谓语','predicate']]}
+];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let overlay=null,current=0;
+function todayIndex(){
+  const now=new Date();
+  const start=new Date(now.getFullYear(),0,0);
+  return Math.floor((now-start)/86400000)%CARDS.length;
+}
+function cardHtml(card,i){
+  const blocks=card.blocks.map(b=>'<span class="ham-block ham-block--'+b[2]+'"><b>'+esc(b[0])+'</b><small>'+esc(b[1])+'</small></span>').join('<span class="ham-arrow">→</span>');
+  return '<article class="ham-slide"><div class="ham-card">'
+    +'<img class="ham-img" src="./images/hamster/'+card.img+'.svg?v=20261220-hamster-1" alt="'+esc(card.zh)+'" loading="'+(i===0?'eager':'lazy')+'" decoding="async" data-ham-play="'+i+'">'
+    +'<p class="ham-jp">'+esc(card.jp)+'</p>'
+    +'<p class="ham-kana">'+esc(card.kana)+'</p>'
+    +'<p class="ham-zh">'+esc(card.zh)+'</p>'
+    +'<button type="button" class="ham-play" data-ham-play="'+i+'" aria-label="听发音">🔊 听一听</button>'
+    +'<div class="ham-lego">'+blocks+'</div>'
+    +'</div></article>';
+}
+function play(i,btn){
+  const card=CARDS[i];if(!card||!global.KotonohaAudio)return;
+  global.KotonohaAudio.playEntry(card.audio,null,btn||null,card.jp);
+}
+function goTo(i){
+  const track=overlay.querySelector('#ham-track');if(!track)return;
+  current=Math.max(0,Math.min(CARDS.length-1,i));
+  track.scrollTo({left:current*track.clientWidth});
+  updateProgress();
+}
+function updateProgress(){
+  const el=overlay.querySelector('#ham-progress');if(el)el.textContent=(current+1)+' / '+CARDS.length;
+  const prev=overlay.querySelector('#ham-prev'),next=overlay.querySelector('#ham-next');
+  if(prev)prev.disabled=current===0;
+  if(next)next.disabled=current===CARDS.length-1;
+}
+function ensureOverlay(){
+  if(overlay)return overlay;
+  overlay=document.createElement('div');overlay.id='koto-hamster-overlay';overlay.hidden=true;
+  overlay.innerHTML='<div class="ham-box"><div class="ham-head"><h2>仓鼠日语</h2><button type="button" id="ham-close">关闭</button></div>'
+    +'<p class="ham-hint">今日の一句，左右滑翻卡，点图或按钮听发音 🐹</p>'
+    +'<div id="ham-track">'+CARDS.map(cardHtml).join('')+'</div>'
+    +'<div class="ham-nav"><button type="button" id="ham-prev">← 上一张</button><span id="ham-progress">1 / '+CARDS.length+'</span><button type="button" id="ham-next">下一张 →</button></div>'
+    +'</div>';
+  document.body.append(overlay);
+  overlay.addEventListener('click',e=>{if(e.target===overlay)close();});
+  overlay.querySelector('#ham-close').addEventListener('click',close);
+  overlay.querySelector('#ham-prev').addEventListener('click',()=>goTo(current-1));
+  overlay.querySelector('#ham-next').addEventListener('click',()=>goTo(current+1));
+  overlay.querySelectorAll('[data-ham-play]').forEach(el=>el.addEventListener('click',()=>play(Number(el.dataset.hamPlay),el.tagName==='BUTTON'?el:null)));
+  const track=overlay.querySelector('#ham-track');
+  let ticking=false;
+  track.addEventListener('scroll',()=>{
+    if(ticking)return;ticking=true;
+    requestAnimationFrame(()=>{
+      ticking=false;
+      const i=Math.round(track.scrollLeft/Math.max(1,track.clientWidth));
+      if(i!==current){current=Math.max(0,Math.min(CARDS.length-1,i));updateProgress();}
+    });
+  },{passive:true});
+  return overlay;
+}
+function close(){if(overlay)overlay.hidden=true;try{global.KotonohaAudio?.stop();}catch(_){}}
+function open(){
+  ensureOverlay();overlay.hidden=false;
+  requestAnimationFrame(()=>goTo(todayIndex()));
+}
+document.addEventListener('click',e=>{
+  const row=e.target.closest?.('[data-koto-open="tool-hamster"]');
+  if(row){e.preventDefault();open();}
+});
+global.KotonohaHamster=Object.freeze({open,cards:CARDS});
+})(window);

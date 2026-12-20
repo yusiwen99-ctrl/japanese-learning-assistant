@@ -8603,6 +8603,102 @@
       "text": "もう一度説明していただけませんか。",
       "lesson": "N4第25课",
       "category": "听力例句"
+    },
+    "hamster01": {
+      "src": "audio/hamster/01-nemui.mp3.b64",
+      "text": "眠い",
+      "reading": "ねむい",
+      "lesson": "仓鼠日语",
+      "category": "生活状态句",
+      "speaker": "Nanami"
+    },
+    "hamster02": {
+      "src": "audio/hamster/02-tsukareta.mp3.b64",
+      "text": "疲れた",
+      "reading": "つかれた",
+      "lesson": "仓鼠日语",
+      "category": "生活状态句",
+      "speaker": "Nanami"
+    },
+    "hamster03": {
+      "src": "audio/hamster/03-onaka.mp3.b64",
+      "text": "お腹が空いた",
+      "reading": "おなかがすいた",
+      "lesson": "仓鼠日语",
+      "category": "生活状态句",
+      "speaker": "Nanami"
+    },
+    "hamster04": {
+      "src": "audio/hamster/04-ie.mp3.b64",
+      "text": "家にいたい",
+      "reading": "いえにいたい",
+      "lesson": "仓鼠日语",
+      "category": "生活状态句",
+      "speaker": "Nanami"
+    },
+    "hamster05": {
+      "src": "audio/hamster/05-nodo.mp3.b64",
+      "text": "喉が渇いた",
+      "reading": "のどがかわいた",
+      "lesson": "仓鼠日语",
+      "category": "生活状态句",
+      "speaker": "Nanami"
+    },
+    "hamster06": {
+      "src": "audio/hamster/06-atsui.mp3.b64",
+      "text": "暑い",
+      "reading": "あつい",
+      "lesson": "仓鼠日语",
+      "category": "生活状态句",
+      "speaker": "Nanami"
+    },
+    "hamster07": {
+      "src": "audio/hamster/07-samui.mp3.b64",
+      "text": "寒い",
+      "reading": "さむい",
+      "lesson": "仓鼠日语",
+      "category": "生活状态句",
+      "speaker": "Nanami"
+    },
+    "hamster08": {
+      "src": "audio/hamster/08-isogashii.mp3.b64",
+      "text": "忙しい",
+      "reading": "いそがしい",
+      "lesson": "仓鼠日语",
+      "category": "生活状态句",
+      "speaker": "Nanami"
+    },
+    "hamster09": {
+      "src": "audio/hamster/09-hima.mp3.b64",
+      "text": "暇だ",
+      "reading": "ひまだ",
+      "lesson": "仓鼠日语",
+      "category": "生活状态句",
+      "speaker": "Nanami"
+    },
+    "hamster10": {
+      "src": "audio/hamster/10-ureshii.mp3.b64",
+      "text": "嬉しい",
+      "reading": "うれしい",
+      "lesson": "仓鼠日语",
+      "category": "生活状态句",
+      "speaker": "Nanami"
+    },
+    "hamster11": {
+      "src": "audio/hamster/11-kanashii.mp3.b64",
+      "text": "悲しい",
+      "reading": "かなしい",
+      "lesson": "仓鼠日语",
+      "category": "生活状态句",
+      "speaker": "Nanami"
+    },
+    "hamster12": {
+      "src": "audio/hamster/12-mou-netai.mp3.b64",
+      "text": "もう寝たい",
+      "reading": "もうねたい",
+      "lesson": "仓鼠日语",
+      "category": "生活状态句",
+      "speaker": "Nanami"
     }
   },
   "textToEntry": {
