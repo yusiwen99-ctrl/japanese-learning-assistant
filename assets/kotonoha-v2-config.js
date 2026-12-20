@@ -19,17 +19,21 @@ function pickRandomHeroKey(pool) {
 export const KOTONOHA_CONFIG = {
   // 天气固定取大阪，不用定位（免弹窗、免定位失败静默回退）
   weatherMode: 'osaka',
-  // 首页主图随机池共 17 张（Quinn 2026-12-19：一张图看腻了，随机多图）：
+  // 首页主图随机池共 23 张（Quinn 2026-12-19：一张图看腻了，随机多图）：
   // 原住宅街 5 张（晴/阴/雨/雪/夜）+ 新 8 张不同地点（商店街/海边/樱花公园/
   // 车站/稻田/红叶河/河边小镇黄昏/夜晚街道）+ 推荐地点 4 张（镰仓海边列车/
-  // 北海道雪/涩谷十字路口/富士山湖畔）。每次打开随机一张，
+  // 北海道雪/涩谷十字路口/富士山湖畔）+ 2026-12-21 地标与大学 6 张
+  // （东京塔/浅草雷门/大阪城/京都五重塔/大学银杏大道/大学图书馆草坪，
+  // 大学借氛围不借名头、无校名校徽）。每次打开随机一张，
   // 且不与上次重复；天气行仍固定大阪，主图不再绑定天气/时段。
   heroImagesReady: true,
   heroPool: [
     'hero-day', 'hero-cloudy', 'hero-rain', 'hero-snow', 'hero-night',
     'hero-shotengai', 'hero-seaside', 'hero-park', 'hero-station',
     'hero-ricefield', 'hero-autumn-river', 'hero-riverside-dusk', 'hero-night-street',
-    'hero-kamakura', 'hero-hokkaido-snow', 'hero-shibuya', 'hero-fuji'
+    'hero-kamakura', 'hero-hokkaido-snow', 'hero-shibuya', 'hero-fuji',
+    'hero-tokyo-tower', 'hero-asakusa', 'hero-osaka-castle', 'hero-kyoto-pagoda',
+    'hero-university-ginkgo', 'hero-university-library'
   ],
   osakaCoords: { lat: 34.6937, lon: 135.5023 },
 

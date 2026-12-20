@@ -1630,4 +1630,8 @@ const speechMatchJs = fs.readFileSync('assets/speech-match.js', 'utf8');
 assert(markup.includes('speech-match.js?v=20261221-speech-match-1') && speechMatchJs.includes('allowedDistance') && speechMatchJs.includes('editDistance'), 'Shadowing tolerant matcher must load with cache version');
 assert(appJs.includes('KotonohaSpeechMatch.matches([transcript],[word.jp') && appJs.includes('KotonohaSpeechMatch.matches([transcript],[line.jp,line.kana])'), 'Vocab and shadow matching must use tolerant matcher');
 console.log('Validated shadowing tolerant speech matching.');
+const heroConfigJs = fs.readFileSync('assets/kotonoha-v2-config.js', 'utf8');
+['hero-tokyo-tower','hero-asakusa','hero-osaka-castle','hero-kyoto-pagoda','hero-university-ginkgo','hero-university-library'].forEach(key=>{assert(heroConfigJs.includes("'"+key+"'"), 'Hero pool must include '+key); const svg=fs.readFileSync('images/hero/'+key+'.svg','utf8'); assert(svg.includes('width="800" height="500"') && svg.includes('data:image/webp;base64,'), 'Hero image '+key+' must be 800x500 embedded WebP SVG');});
+assert(markup.includes('kotonoha-v2-bridge.js?v=20261221-hero-landmark-1'), 'Hero landmark cache version must load');
+console.log('Validated hero landmark + university images (pool 23).');
 console.log('Validated verb workbench: N5–N4 verb bank, sequential diagnosis, conjugation exceptions, ten self-study tip cards, audio hooks, and mobile layout.');
