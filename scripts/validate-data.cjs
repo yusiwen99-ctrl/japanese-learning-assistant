@@ -1617,10 +1617,7 @@ assert(shellHtml.includes('data-koto-open="tool-dict-kana"'), 'Home tools must e
 assert(dictKanaJs.includes('KOTONOHA_WORDS') && dictKanaJs.includes('KOTONOHA_N4_CURRICULUM') && dictKanaJs.includes('kanaToRomaji') && dictKanaJs.includes('playText') && dictKanaJs.includes("playEntry('kana_'"), 'Dictionary search (words+N4, romaji, audio) and kana listening quiz are required');
 assert(!dictKanaCss.includes('backdrop-filter'), 'Dictionary overlay must not use backdrop-filter (anti-jitter rule)');
 console.log('Validated dictionary + kana practice module.');
-const grammar50Js = fs.readFileSync('assets/grammar50.js', 'utf8'); const grammar50Css = fs.readFileSync('assets/grammar50.css', 'utf8');
-assert(markup.includes('grammar50.js?v=20261220-grammar50-1') && markup.includes('grammar50.css?v=20261220-grammar50-1'), 'N5 grammar 50 module and stylesheet must load');
-assert(shellHtml.includes('data-koto-open="tool-grammar50"'), 'Home tools must expose the N5 grammar 50 entry');
-assert((grammar50Js.match(/\['〜/g)||[]).length>=30 && grammar50Js.includes('判断句') && grammar50Js.includes('形容词与て形') && grammar50Js.includes('playText'), 'Grammar 50 groups, items and audio hook are required');
-assert(!grammar50Css.includes('backdrop-filter'), 'Grammar 50 overlay must not use backdrop-filter (anti-jitter rule)');
-console.log('Validated N5 grammar 50 module.');
+assert(!markup.includes('grammar50.js') && !markup.includes('grammar50.css') && !shellHtml.includes('tool-grammar50') && !shellHtml.includes('N5 语法 50 条'), 'N5 grammar 50 section was removed (duplicates the anti-confusion guide) and must not be referenced');
+assert(markup.includes('20261221-remove-grammar50-1'), 'Cache version must bump after removing the grammar 50 section');
+console.log('Validated N5 grammar 50 section removal.');
 console.log('Validated verb workbench: N5–N4 verb bank, sequential diagnosis, conjugation exceptions, ten self-study tip cards, audio hooks, and mobile layout.');
