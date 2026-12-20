@@ -808,7 +808,7 @@ body.koto-v2::before{content:"";position:fixed;inset:0;pointer-events:none;opaci
 /* vocab big card: image top */
 #vocab .flashcard-front{display:flex;flex-direction:column}
 #flashcardIllustration{order:-1;margin:-6px -6px 14px}
-.koto-vocab-scene{width:100%;height:210px;object-fit:cover;border-radius:16px;display:block}
+.koto-vocab-scene{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:16px;display:block}
 #flashcardJapanese{font-size:52px!important;font-family:var(--font-serif)}
 .flashcard-actions-grid button{min-height:52px;font-size:16px;border-radius:14px!important}
 #vocab .vocab-category-tabs,#vocab .vocab-status-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;flex-wrap:nowrap}
@@ -1138,7 +1138,7 @@ body.koto-v2{color:var(--koto-ink-deep)!important}
 #flashcardCard{background:transparent!important;border:0!important;box-shadow:none!important;padding:8px 0 0!important}
 #flashcardCard>.row{font-size:12px;color:#8A7B5C;letter-spacing:.1em}
 #flashcardIllustration{border-radius:14px;overflow:hidden;margin:8px 0 12px}
-#flashcardIllustration img.koto-vocab-scene{width:100%;height:190px;object-fit:cover;display:block}
+#flashcardIllustration img.koto-vocab-scene{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block}
 #flashcardJapanese{font-family:var(--font-serif);font-size:38px!important;color:var(--koto-ink-deep)!important;line-height:1.2}
 #flashcardKana{font-size:14px;color:#8A7B5C}
 #flashcardMeaning{font-family:var(--font-serif);font-size:20px;color:var(--koto-ink-deep);margin:6px 0 2px}
@@ -1263,7 +1263,7 @@ body.koto-v2 .koto-me-inner .card{border-bottom:1px solid rgba(160,140,100,.22)!
 #kana .koto-legacy-hero{height:168px}
 .koto-dem-scene>img{height:262px}
 #industry .koto-legacy-hero{height:218px}
-#flashcardIllustration img.koto-vocab-scene{height:212px}
+#flashcardIllustration img.koto-vocab-scene{height:auto;aspect-ratio:1/1}
 #koto-reading-mount .reading-scene-banner img{height:212px!important}
 .koto-legacy-hero{height:190px}
 #koto-hero-box figcaption{background:none!important;box-shadow:none!important;padding:0!important}
@@ -2086,7 +2086,7 @@ body.koto-v2 #vocabCategoryTabs button,body.koto-v2 #vocabStatusTabs button{flex
 body.koto-v2 #vocabCategoryTabs button.is-active,body.koto-v2 #vocabStatusTabs button.is-active{background:#274C3D!important;color:#FFF9F0!important;border-color:#274C3D!important}
 body.koto-v2 #flashcardCard{background:#FBF2E4!important;border:1px solid #E3D5BE!important;border-radius:18px!important;padding:14px!important;box-shadow:none!important}
 body.koto-v2 #flashcardIllustration{order:-1!important;margin:0 0 14px!important;border-radius:14px!important;overflow:hidden!important;position:relative!important}
-body.koto-v2 #flashcardIllustration img.koto-vocab-scene{width:100%!important;height:190px!important;object-fit:cover!important;display:block!important}
+body.koto-v2 #flashcardIllustration img.koto-vocab-scene{width:100%!important;height:auto!important;aspect-ratio:1/1!important;object-fit:cover!important;display:block!important}
 body.koto-v2 .koto-vocab-caption{position:absolute!important;right:10px!important;bottom:8px!important;background:rgba(18,46,33,.72)!important;color:#FFF9F0!important;font-size:11px!important;font-weight:600!important;padding:3px 9px!important;border-radius:999px!important}
 body.koto-v2 #flashcardJapanese{font-size:44px!important;line-height:1.15!important;color:#122E21!important;font-weight:700!important}
 body.koto-v2 #flashcardKana{font-size:15px!important;color:#2A4A3A!important;font-weight:600!important;margin-top:4px!important}
@@ -2139,7 +2139,7 @@ body.koto-v2 #flashcardCard{background:transparent!important;border:0!important;
 body.koto-v2 #flashcardCard>.row{display:none!important}
 body.koto-v2 #flashcardFront{text-align:left!important;align-items:flex-start!important}
 body.koto-v2 #flashcardIllustration{width:100%!important}
-body.koto-v2 #flashcardIllustration img.koto-vocab-scene{height:200px!important;border-radius:16px!important}
+body.koto-v2 #flashcardIllustration img.koto-vocab-scene{height:auto!important;aspect-ratio:1/1!important;border-radius:16px!important}
 body.koto-v2 .koto-vocab-caption{display:none!important}
 body.koto-v2 #flashcardJapanese{font-size:40px!important;width:100%!important;display:flex!important;justify-content:space-between!important;align-items:flex-start!important}
 body.koto-v2 .koto-vocab-level{font-size:12px!important;color:#5A6E5E!important;font-weight:700!important;letter-spacing:.08em!important;padding-top:8px!important}
@@ -2763,3 +2763,7 @@ body.koto-v2 #koto-course-detail-mount [data-course-panel="grammar"] .lesson b{d
 
 /* dem-v2-fix5: 进阶轮注释双保险, 即使旧DOM残留small也不显示 */
 #dw-workbench .koto-dem-quiz[data-hide-notes="1"] .koto-dem-quiz-opts button small{display:none!important}
+
+/* vocab-square-image-1: 单词图512x512方形原图完整显示, 不再宽幅裁切头脚 */
+body.koto-v2 #flashcardIllustration img.koto-vocab-scene{width:100%!important;height:auto!important;aspect-ratio:1/1!important;object-fit:cover!important;border-radius:16px!important;display:block!important}
+body.koto-v2 #vocab{padding-bottom:28px!important}
