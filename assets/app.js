@@ -1039,13 +1039,19 @@ function refreshFlashcardJapaneseVoiceCache(){
 if('speechSynthesis' in window&&typeof window.speechSynthesis.addEventListener==='function')window.speechSynthesis.addEventListener('voiceschanged',()=>{flashcardJapaneseVoiceCacheChecked=false;refreshFlashcardJapaneseVoiceCache();});
 function chooseFlashcardJapaneseVoice(){if(!flashcardJapaneseVoiceCacheChecked)refreshFlashcardJapaneseVoiceCache();return flashcardJapaneseVoiceCache;}
 function chooseFlashcardEncouragementPhrase(){
- const phrases=['おぉー！すごいゾ！','さすがだゾー！','バッチリだゾ！','ほほーい！完璧だゾ！','やるじゃんー！','その調子だゾ！'];
+ const phrases=(window.KotonohaSfx&&window.KotonohaSfx.praisePhrases)||['すごい！','やったね！','その調子！','バッチリだよ！','さすがだね！','かわいい発音！'];
  let phrase=phrases[Math.floor(Math.random()*phrases.length)];
  if(phrase===flashcardLastEncouragement){const choices=phrases.filter(item=>item!==phrase);phrase=choices[Math.floor(Math.random()*choices.length)];}
  flashcardLastEncouragement=phrase;
  return phrase;
 }
 function speakFlashcardEncouragement(phrase){
+ /* 2026-12-21: 统一走 KotonohaSfx 预载女生夸奖音 (edge-tts .mp3.b64 直通),
+    不再用 iOS 系统 TTS 现场合成 (音质差/易被丢). tone:false 因调用处已响风铃提示音. */
+ if(window.KotonohaSfx&&typeof window.KotonohaSfx.playPraisePhrase==='function'){
+  flashcardEncouragementPlaying=true;
+  return window.KotonohaSfx.playPraisePhrase(phrase,{tone:false}).then(()=>{flashcardEncouragementPlaying=false;}).catch(()=>{flashcardEncouragementPlaying=false;});
+ }
  return new Promise(resolve=>{
   if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined'){resolve();return;}
   flashcardEncouragementPlaying=true;
