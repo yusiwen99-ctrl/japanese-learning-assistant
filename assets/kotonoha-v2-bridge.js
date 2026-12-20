@@ -1048,7 +1048,7 @@ const enhanceVocab=()=>{
   if(head)head.innerHTML='<b>単語カード</b><span class="pill" id="flashcardProgress">'+(document.getElementById('flashcardProgress')?.textContent||'')+'</span>';
   const list=document.getElementById('wordList');
   if(list&&!document.getElementById('koto-vocab-next-label')){
-    const lab=document.createElement('p');lab.id='koto-vocab-next-label';lab.className='koto-vocab-next-label';lab.textContent='接下の単語';
+    const lab=document.createElement('p');lab.id='koto-vocab-next-label';lab.className='koto-vocab-next-label';lab.textContent='次の単語';
     list.before(lab);
   }
   const jpEl=document.getElementById('flashcardJapanese');
