@@ -1248,7 +1248,7 @@ assert(audioJs.includes('function ensureAudio(){if(!state.audio){state.audio=new
 assert(appJs.includes('function chooseFlashcardJapaneseVoice(){if(!flashcardJapaneseVoiceCacheChecked)refreshFlashcardJapaneseVoiceCache();return flashcardJapaneseVoiceCache;}'),'Japanese voice selection must use its cached ja-JP result instead of rescanning voices per play');
 assert(sceneDialogueJs.includes('await praise();if(token!==state.session)return;'),'Dialogue progression must still wait for complete Shinnosuke praise playback');
 assert(sceneDialogueJs.includes('recognition.abort()')&&sceneDialogueJs.includes('stream.getTracks().forEach(t=>{try{t.stop();}catch(e){}})'),'Scene recorder cleanup must abort recognition and release microphone tracks synchronously, not wait for recorder.onstop');
-assert(bootJs.includes('scene-dialogues.js?v=20261221-vocab-audio-1')&&bootJs.includes('app.js?v=20261221-vocab-audio-1'),'The Batch 3 module and app bundle must load with the current iOS response cache version');
+assert(bootJs.includes('scene-dialogues.js?v=20261221-speech-match-1')&&bootJs.includes('app.js?v=20261221-speech-match-1'),'The Batch 3 module and app bundle must load with the current iOS response cache version');
 assert(sceneDialogueJs.includes('function injectCourseButtons(root)')&&sceneDialogueJs.includes('⏹ 停止并判分')&&sceneDialogueJs.includes('✅ 已通关')&&!sceneDialogueJs.includes('courseShadowPanel')&&!sceneDialogueJs.includes('scrollIntoView'),'Course-example shadowing must remain in-card with no shared bottom panel or automatic scrolling');
 assert(sceneDialogueJs.includes('await praise();if(token!==state.session)return;'),'Course-example pass state must wait for the Shinnosuke encouragement audio to finish');
 assert(appJs.includes("String(section[0]||'').replace(/^[一二三四五六七八九十]+、/,String(index+1)+'. ')"),'N4 teaching subsection headings must use Arabic-numbered hierarchy');
@@ -1618,7 +1618,7 @@ assert(dictKanaJs.includes('KOTONOHA_WORDS') && dictKanaJs.includes('KOTONOHA_N4
 assert(!dictKanaCss.includes('backdrop-filter'), 'Dictionary overlay must not use backdrop-filter (anti-jitter rule)');
 console.log('Validated dictionary + kana practice module.');
 assert(!markup.includes('grammar50.js') && !markup.includes('grammar50.css') && !shellHtml.includes('tool-grammar50') && !shellHtml.includes('N5 语法 50 条'), 'N5 grammar 50 section was removed (duplicates the anti-confusion guide) and must not be referenced');
-assert(markup.includes('20261221-vocab-audio-1'), 'Cache version must bump after removing the grammar 50 section');
+assert(markup.includes('20261221-speech-match-1'), 'Cache version must bump after removing the grammar 50 section');
 console.log('Validated N5 grammar 50 section removal.');
 const sfxJs = fs.readFileSync('assets/sfx.js', 'utf8');
 assert(sfxJs.includes('playPraisePhrase') && sfxJs.includes('preloadPraise') && sfxJs.includes('audio/praise/') && sfxJs.includes('playTap') && sfxJs.includes('playAnswer'), 'Praise voice preload, tap tone and answer tone must stay wired');
@@ -1626,4 +1626,8 @@ assert(sfxJs.includes('playPraisePhrase') && sfxJs.includes('preloadPraise') && 
 assert(markup.includes('sfx.js?v=20261221-vocab-audio-1'), 'Sfx module must load with the praise cache version');
 assert(appJs.includes("flashcardFeedbackMode='every'") && markup.includes('女の子の声'), 'Flashcard shadowing must default to girl praise voice, not chime-only');
 console.log('Validated praise voice bank (6 phrases, preloaded direct playback).');
+const speechMatchJs = fs.readFileSync('assets/speech-match.js', 'utf8');
+assert(markup.includes('speech-match.js?v=20261221-speech-match-1') && speechMatchJs.includes('allowedDistance') && speechMatchJs.includes('editDistance'), 'Shadowing tolerant matcher must load with cache version');
+assert(appJs.includes('KotonohaSpeechMatch.matches([transcript],[word.jp') && appJs.includes('KotonohaSpeechMatch.matches([transcript],[line.jp,line.kana])'), 'Vocab and shadow matching must use tolerant matcher');
+console.log('Validated shadowing tolerant speech matching.');
 console.log('Validated verb workbench: N5–N4 verb bank, sequential diagnosis, conjugation exceptions, ten self-study tip cards, audio hooks, and mobile layout.');
