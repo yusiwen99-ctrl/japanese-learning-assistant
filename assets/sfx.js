@@ -7,14 +7,14 @@
    全站跟读答对统一走 playPraise: 听力三练/助词/课程乐高/仓鼠/词卡/情景对话.
    点击提示音 playTap 与答错低音 playAnswer(false) 保持不变. */
 const PRAISE=[
- {phrase:'すごい！',file:'01-sugoi'},
- {phrase:'やったね！',file:'02-yattane'},
- {phrase:'その調子！',file:'03-sonochoushi'},
- {phrase:'バッチリだよ！',file:'04-batchiri'},
- {phrase:'さすがだね！',file:'05-sasuga'},
- {phrase:'かわいい発音！',file:'06-kawaii'}
+ {phrase:'すごい！',file:'01-sugoi',volume:0.80},
+ {phrase:'やったね！',file:'02-yattane',volume:0.76},
+ {phrase:'その調子！',file:'03-sonochoushi',volume:0.80},
+ {phrase:'バッチリだよ！',file:'04-batchiri',volume:0.78},
+ {phrase:'さすがだね！',file:'05-sasuga',volume:0.78},
+ {phrase:'かわいい発音！',file:'06-kawaii',volume:0.78}
 ];
-const PRAISE_VERSION='20261221-praise-2';
+const PRAISE_VERSION='20261221-praise-3';
 const state={context:null,enabled:true,praiseTimer:null,praiseGeneration:0,lastPhrase:'',praiseAudio:null,praiseUnlocked:false};
 const praiseBlobs=new Map(),praiseLoading=new Map();
 function getContext(){if(state.context)return state.context;const Constructor=global.AudioContext||global.webkitAudioContext;if(!Constructor)return null;try{state.context=new Constructor();}catch(error){return null;}return state.context;}
@@ -99,14 +99,14 @@ function playPraisePhrase(phrase,options){
    }
    const audio=getPraiseAudio();
    try{
-    audio.pause();audio.muted=false;audio.src=url;audio.currentTime=0;
+    audio.pause();audio.muted=false;audio.volume=item.volume||0.8;audio.src=url;audio.currentTime=0;
     audio.onended=()=>finish(true);
     const p=audio.play();
     if(p&&p.catch)p.catch(()=>speakPraiseFallback(item.phrase,generation).then(()=>finish(true)));
     setTimeout(()=>finish(true),3500);
    }catch(error){speakPraiseFallback(item.phrase,generation).then(()=>finish(true));}
   };
-  state.praiseTimer=setTimeout(()=>{state.praiseTimer=null;playBlob();},opts.tone===false?60:300);
+  state.praiseTimer=setTimeout(()=>{state.praiseTimer=null;playBlob();},opts.tone===false?220:300);
  });
 }
 function playPraise(){return playPraisePhrase('');}

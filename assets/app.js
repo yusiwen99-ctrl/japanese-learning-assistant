@@ -865,44 +865,19 @@ let currentPlayingAudio=null,lastAudioEndTime=0,flashcardPlaybackAudioContext=nu
  const proto=window.HTMLMediaElement.prototype;
  if(proto.__kotonohaAudioRoutingInstalled)return;
  const nativePlay=proto.play;
- const routedElements=new WeakSet();
+ const trackedElements=new WeakSet();
  const markPlaybackEnded=audio=>{if(currentPlayingAudio===audio)currentPlayingAudio=null;lastAudioEndTime=Date.now();};
- const getContext=()=>{
-  if(flashcardPlaybackAudioContext)return flashcardPlaybackAudioContext;
-  const Context=window.AudioContext||window.webkitAudioContext;
-  if(!Context)return null;
-  try{flashcardPlaybackAudioContext=new Context();}catch(error){return null;}
-  return flashcardPlaybackAudioContext;
- };
- const routeElement=audio=>{
-  if(routedElements.has(audio))return true;
-  const context=getContext();
-  if(!context||typeof context.createMediaElementSource!=='function')return false;
-  try{
-   const source=context.createMediaElementSource(audio);
-   const compressor=context.createDynamicsCompressor();
-   compressor.threshold.value=-20;
-   compressor.knee.value=24;
-   compressor.ratio.value=3;
-   compressor.attack.value=0.003;
-   compressor.release.value=0.25;
-   const gain=context.createGain();
-   gain.gain.value=1.12;
-   source.connect(compressor);
-   compressor.connect(gain);
-   gain.connect(context.destination);
-   routedElements.add(audio);
-   return true;
-  }catch(error){return false;}
- };
+ /* 2026-12-21: 不再把 media 元素路由进 WebAudio 压缩器. 旧路由 threshold-20/ratio3/gain1.12
+    对夸奖音(峰值-4~-6dB)重压, 前置风铃/单词音改变增益衰减量, 听感忽大忽小;
+    麦克风识别后 context 可能 suspended, 起播音量爬升. 文件已 loudnorm, 原生直通最稳. */
  proto.play=function(...args){
   currentPlayingAudio=this;
-  const context=getContext();
-  if(context&&context.state!=='running')context.resume().catch(()=>{});
-  routeElement(this);
-  this.addEventListener('ended',()=>markPlaybackEnded(this),{once:true});
-  this.addEventListener('error',()=>markPlaybackEnded(this),{once:true});
-  this.addEventListener('pause',()=>{if(!this.ended)markPlaybackEnded(this);},{once:true});
+  if(!trackedElements.has(this)){
+   trackedElements.add(this);
+   this.addEventListener('ended',()=>markPlaybackEnded(this));
+   this.addEventListener('error',()=>markPlaybackEnded(this));
+   this.addEventListener('pause',()=>{if(!this.ended)markPlaybackEnded(this);});
+  }
   return nativePlay.apply(this,args);
  };
  Object.defineProperty(proto,'__kotonohaAudioRoutingInstalled',{value:true,configurable:false});
@@ -931,7 +906,7 @@ async function prepareFlashcardRecordingAudio(){
  if(window.KotonohaAudio&&typeof window.KotonohaAudio.stop==='function')window.KotonohaAudio.stop();
  currentPlayingAudio=null;
  if(hadPlayback)lastAudioEndTime=Date.now();
- const remaining=350-(Date.now()-lastAudioEndTime);
+ const remaining=120-(Date.now()-lastAudioEndTime);
  if(remaining>0)await new Promise(resolve=>window.setTimeout(resolve,remaining));
 }
 
@@ -957,8 +932,10 @@ function cancelFlashcardSpeechCheck(clearFeedback=true){
  flashcardSpeechLastTranscript='';flashcardSpeechError='';
  resetFlashcardSpeechUi(clearFeedback);
 }
+let flashcardSpeechUnlocked=false;
 function unlockFlashcardSpeechFromGesture(){
- if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined')return;
+ if(flashcardSpeechUnlocked||!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined')return;
+ flashcardSpeechUnlocked=true;
  try{
   const synthesis=window.speechSynthesis;
   synthesis.cancel();
@@ -1258,6 +1235,7 @@ function renderFlashcard(){
   return;
  }
  root.dataset.wordId=w.id;
+ try{window.KotonohaAudio?.preloadEntry?.(w.id);const nx=flashcardDeck[(flashcardIndex+1)%flashcardDeck.length];if(nx&&nx.id!==w.id)window.KotonohaAudio?.preloadEntry?.(nx.id);}catch(error){}
  write('flashcardProgress',(flashcardIndex+1)+' / '+flashcardDeck.length);
  const japanese=$('flashcardJapanese');
  if(japanese){
@@ -1366,8 +1344,7 @@ let speakToken=0;function speakFallback(){if(window.KotonohaAudio)window.Kotonoh
 async function prepareFlashcardPlayback(){
  unlockFlashcardAudioFromGesture();
  const audioCtx=flashcardAudioContext;
- if(audioCtx&&audioCtx.state!=='running')try{await audioCtx.resume();}catch(error){}
- await new Promise(resolve=>window.setTimeout(resolve,120));
+ if(audioCtx&&audioCtx.state!=='running'){try{await audioCtx.resume();}catch(error){}await new Promise(resolve=>window.setTimeout(resolve,60));}
 }
 async function speakEntry(id,t,button){const word=Array.isArray(WORDS)?WORDS.find(item=>String(item.id)===String(id)):null;const text=word?.ttsText||word?.kana||t;if(!window.KotonohaAudio)return false;await prepareFlashcardPlayback();return window.KotonohaAudio.playEntry(String(id),null,button,String(text||''));}
 async function speak(t,button){if(!window.KotonohaAudio)return false;await prepareFlashcardPlayback();return window.KotonohaAudio.playText(String(t),null,button);}
