@@ -461,6 +461,7 @@ const shadowText = (text, button, status) => {
   const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!Recognition) { setStatus('这台设备不支持语音识别，先点播放听一遍，再自己读一遍。'); return; }
   stopAllAudio();
+  try { window.KotonohaSfx?.activate?.(); window.KotonohaSfx?.preloadPraise?.(); } catch (_) {}
   const rec = new Recognition();
   shadowRecognition = rec; shadowButton = button || null; shadowStatus = status || null;
   rec.lang = 'ja-JP'; rec.interimResults = false; rec.maxAlternatives = 5;
@@ -1617,6 +1618,7 @@ async function boot() {
         const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
         if (!Recognition) { heard.textContent='这台设备不支持语音识别，读完点下面大按钮继续。'; return; }
         stopAllAudio();
+        try { window.KotonohaSfx?.activate?.(); window.KotonohaSfx?.preloadPraise?.(); } catch (_) {}
         const rec = new Recognition(); trioState.recognition = rec;
         rec.lang='ja-JP'; rec.interimResults=false; rec.maxAlternatives=5;
         recBtn.disabled=true; recBtn.textContent='● 正在听…';
