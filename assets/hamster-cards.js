@@ -103,8 +103,8 @@ function shadow(i){
   rec.onresult=e=>{
     if(shadowRec!==rec||token!==shadowToken||done)return;
     const alts=Array.from(e.results?.[0]||[]).map(x=>x.transcript).filter(Boolean);
-    const goals=[shadowNorm(card.jp),shadowNorm(card.kana)];
-    const ok=alts.some(a=>{const n=shadowNorm(a);return goals.some(g=>n===g||n.includes(g)||(g.includes(n)&&n.length>=g.length*0.6));});
+    const ok=global.KotonohaSpeechMatch?global.KotonohaSpeechMatch.matches(alts,[card.jp,card.kana])
+      :alts.some(a=>{const n=shadowNorm(a);return [shadowNorm(card.jp),shadowNorm(card.kana)].some(g=>n===g||n.includes(g));});
     if(ok){
       done=true;
       const last=i===CARDS.length-1;

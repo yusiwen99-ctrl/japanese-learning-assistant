@@ -471,8 +471,8 @@ const shadowText = (text, button, status) => {
   rec.onresult = e => {
     if (shadowRecognition !== rec) return;
     const alts = Array.from(e.results?.[0] || []).map(x => x.transcript).filter(Boolean);
-    const goal = shadowNorm(target);
-    const ok = alts.some(a => { const n = shadowNorm(a); return n === goal || n.includes(goal) || (goal.includes(n) && n.length >= goal.length * 0.6); });
+    const ok = window.KotonohaSpeechMatch ? window.KotonohaSpeechMatch.matches(alts,[target])
+      : alts.some(a => { const n = shadowNorm(a); const goal = shadowNorm(target); return n === goal || n.includes(goal); });
     setStatus((alts[0] ? `听到：${alts[0]}　` : '') + (ok ? '读对了。' : '再对照原文读一次。'));
     if (ok && !praised) { praised = true; window.KotonohaSfx?.playPraise?.(); }
   };
@@ -1624,8 +1624,8 @@ async function boot() {
         recBtn.disabled=true; recBtn.textContent='● 正在听…';
         rec.onresult = e => {
           const alts = Array.from(e.results?.[0]||[]).map(x=>x.transcript).filter(Boolean);
-          const target = trioNorm(item.jp);
-          const ok = alts.some(a=>{ const n=trioNorm(a); return n===target || n.includes(target) || target.includes(n) && n.length>=target.length*0.6; });
+          const ok = window.KotonohaSpeechMatch ? window.KotonohaSpeechMatch.matches(alts,[item.jp,item.kana])
+            : alts.some(a=>{ const n=trioNorm(a); const target=trioNorm(item.jp); return n===target || n.includes(target); });
           heard.textContent = (alts[0]?`听到：${alts[0]}　`:'') + (ok?'读对了，自动下一步。':'再对照原文读一次，也可以点下面继续。');
           // 读对了给兴奋夸奖（提示音+日语女生夸奖，Quinn 2026-12-18）；
           // 自动下一步延到 2.3s，等夸奖播完再切，免得 stopAllAudio 掐掉。
