@@ -2124,6 +2124,14 @@ body.koto-v2 .koto-practice-tabs .koto-tab{flex:0 0 auto!important;background:tr
 body.koto-v2 .koto-practice-tabs .koto-tab.is-active,body.koto-v2 .koto-practice-tabs .koto-tab[aria-selected="true"]{background:#274C3D!important;color:#FFF9F0!important}
 body.koto-v2 .koto-vocab-search-row{display:flex!important;gap:8px!important;align-items:center!important}
 body.koto-v2 .koto-vocab-search-row #search{flex:1!important}
+body.koto-v2 .koto-vocab-lesson-filter{display:flex!important;align-items:center!important;gap:8px!important;margin:10px 0 4px!important;flex-wrap:wrap!important}
+body.koto-v2 .koto-lesson-toggle{display:inline-flex!important;align-items:center!important;gap:7px!important;height:38px!important;padding:0 8px 0 14px!important;border-radius:999px!important;border:1px solid #C9D2B8!important;background:#FFF9F0!important;color:#17382A!important;font-size:13.5px!important;font-weight:700!important;box-shadow:none!important}
+body.koto-v2 .koto-lesson-toggle .koto-lesson-toggle-state{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:30px!important;height:24px!important;padding:0 7px!important;border-radius:999px!important;background:#E7DCC4!important;color:#3E5546!important;font-size:12px!important;font-weight:800!important}
+body.koto-v2 .koto-lesson-toggle.is-on{background:#C9D2B8!important;border-color:#9DB89A!important;color:#17382A!important}
+body.koto-v2 .koto-lesson-toggle.is-on .koto-lesson-toggle-state{background:#274C3D!important;color:#FFF9F0!important}
+body.koto-v2 .koto-lesson-select{height:38px!important;border-radius:999px!important;border:1px solid #C9D2B8!important;background:#FFF9F0!important;color:#17382A!important;font-size:13.5px!important;font-weight:700!important;padding:0 10px!important;box-shadow:none!important}
+body.koto-v2 .koto-lesson-select:disabled{opacity:.45!important}
+body.koto-v2 .koto-lesson-summary{font-size:13px!important;font-weight:700!important;color:#3E5546!important;white-space:nowrap!important}
 body.koto-v2 .koto-vocab-filter-btn{flex:0 0 40px!important;height:40px!important;border-radius:50%!important;background:#FFF9F0!important;border:1px solid #E3D5BE!important;color:#274C3D!important;display:flex!important;align-items:center!important;justify-content:center!important}
 body.koto-v2 #vocabStatusTabs{display:none!important}
 body.koto-v2 #vocabStatusTabs.is-open{display:flex!important}

@@ -791,6 +791,19 @@ const KANJIUM_PITCH_ACCENTS=new Map([
   ["時間\u0000じかん", 0],
 ]);window.KOTONOHA_PITCH_ACCENTS=KANJIUM_PITCH_ACCENTS;const PITCH_CIRCLES=['⓪','①','②','③','④','⑤'];const PITCH_STYLES=[['#eef4ef','#3f5e48'],['#f9efed','#9c4a3e'],['#faf4e8','#8a6526'],['#eef3f7','#3d5a73']];function getWordPitch(word){if(/^[0-5]$/.test(String(word?.accent)))return Number(word.accent);const value=KANJIUM_PITCH_ACCENTS.get(String(word?.jp??'')+'\u0000'+String(word?.kana??''));return Number.isInteger(value)&&value>=0&&value<=5?value:null;}function pitchTypeName(value){return value===0?'平板型':value===1?'頭高型':value===2?'中高型':'尾高型';}function pitchBadgeHtml(word,withLabel=false){return '';const value=getWordPitch(word);if(value===null)return '';const palette=PITCH_STYLES[value===0?0:value===1?1:value===2?2:3];return '<span class="kotonoha-pitch-badge" aria-label="アクセント核 '+value+' '+pitchTypeName(value)+'" style="display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;margin-left:6px;min-width:1.55em;height:1.55em;padding:0 .18em;border-radius:999px;background:'+palette[0]+';color:'+palette[1]+';font-size:.78em;font-weight:700;line-height:1;white-space:nowrap">'+PITCH_CIRCLES[value]+(withLabel?' '+pitchTypeName(value):'')+'</span>';}
 let vocabularyStatusFilter='all',selectedVocabularyCategory='all',vocabVisibleLimit=30;
+const VOCAB_LESSON_FILTER_KEY='kotonoha.vocab.lessonFilter.v1';
+let vocabLessonFilter={enabled:true,lesson:9};
+try{const saved=JSON.parse(localStorage.getItem(VOCAB_LESSON_FILTER_KEY)||'null');if(saved&&typeof saved==='object')vocabLessonFilter={enabled:saved.enabled!==false,lesson:Math.min(25,Math.max(1,parseInt(saved.lesson,10)||9))};}catch(e){}
+function vocabLessonNumber(word){const m=String(word?.lesson||'').match(/^第(\d+)课$/);return m?Number(m[1]):null;}
+function vocabInLessonScope(word){if(!vocabLessonFilter.enabled)return true;const n=vocabLessonNumber(word);return n!==null&&n<=vocabLessonFilter.lesson;}
+function vocabLessonScopeCount(){return WORDS.filter(vocabInLessonScope).length;}
+function saveVocabLessonFilter(){try{localStorage.setItem(VOCAB_LESSON_FILTER_KEY,JSON.stringify(vocabLessonFilter));}catch(e){}}
+function renderVocabLessonFilter(){const toggle=$('vocabLessonToggle'),select=$('vocabLessonSelect'),summary=$('vocabLessonSummary');if(!toggle||!select||!summary)return;
+ if(!select.options.length){for(let i=1;i<=25;i++){const o=document.createElement('option');o.value=String(i);o.textContent='学到第'+i+'课';select.append(o);}}
+ toggle.classList.toggle('is-on',vocabLessonFilter.enabled);toggle.setAttribute('aria-pressed',String(vocabLessonFilter.enabled));
+ toggle.querySelector('.koto-lesson-toggle-state').textContent=vocabLessonFilter.enabled?'开':'关';
+ select.value=String(vocabLessonFilter.lesson);select.disabled=!vocabLessonFilter.enabled;
+ summary.textContent=vocabLessonFilter.enabled?('第1–'+vocabLessonFilter.lesson+'课 · '+vocabLessonScopeCount()+'词'):('全部 · '+WORDS.length+'词');}
 const VOCAB_CATEGORIES=[
  {id:'demonstratives',label:'指示词与疑问词（重点）'},
  {id:'people',label:'人物、身份与国家'},
@@ -804,13 +817,13 @@ const VOCAB_CATEGORIES=[
 function vocabCategoryLabel(id){return VOCAB_CATEGORIES.find(item=>item.id===id)?.label||'未分类';}
 function getFilteredVocabulary(){
  const q=$('search').value.trim().toLowerCase();
- return WORDS.filter(w=>(!q||[w.jp,w.kana,w.zh].join(' ').toLowerCase().includes(q))&&
+ return WORDS.filter(w=>vocabInLessonScope(w)&&(!q||[w.jp,w.kana,w.zh].join(' ').toLowerCase().includes(q))&&
   (selectedVocabularyCategory==='all'||w.category===selectedVocabularyCategory)&&
   (vocabularyStatusFilter==='all'||(vocabularyStatusFilter==='known'?state.known.includes(w.id):!state.known.includes(w.id))));
 }
 function renderVocabularyCategoryTabs(){
  const host=$('vocabCategoryTabs');if(!host)return;
- const counts=Object.fromEntries(VOCAB_CATEGORIES.map(item=>[item.id,WORDS.filter(w=>w.category===item.id).length]));
+ const counts=Object.fromEntries(VOCAB_CATEGORIES.map(item=>[item.id,WORDS.filter(w=>vocabInLessonScope(w)&&w.category===item.id).length]));
  host.replaceChildren();
  const add=(id,label,count)=>{
   const button=document.createElement('button');button.type='button';button.className='vocab-category-chip'+(selectedVocabularyCategory===id?' is-active':'');
@@ -819,7 +832,7 @@ function renderVocabularyCategoryTabs(){
   button.onclick=()=>{selectedVocabularyCategory=id;vocabVisibleLimit=30;$('filter').value=id==='all'?'':id;renderWords();renderFlashcard();};
   host.append(button);
  };
- add('all','全部',WORDS.length);VOCAB_CATEGORIES.forEach(item=>add(item.id,item.label,counts[item.id]||0));
+ add('all','全部',vocabLessonScopeCount());VOCAB_CATEGORIES.forEach(item=>add(item.id,item.label,counts[item.id]||0));
  const status=$('vocabStatusTabs');if(status)status.querySelectorAll('[data-vocab-status]').forEach(button=>{const active=button.dataset.vocabStatus===vocabularyStatusFilter;button.classList.toggle('is-active',active);button.setAttribute('aria-pressed',String(active));});
 }
 function openVocabularyStatus(filter){
@@ -832,8 +845,8 @@ function vocabIllustrationHtml(word,variant){return window.KOTONOHA_VOCAB_ART?wi
 function formatQuestionHtml(value){return escapeAudioHtml(String(value??'')).replace(/\\n/g,'<br>').replace(/\r?\n/g,'<br>');}
 function renderWords(){
  const list=getFilteredVocabulary(),el=$('wordList');if(!el)return;
- renderVocabularyCategoryTabs();el.replaceChildren();
- if(!list.length){el.innerHTML='<div class="empty">没有找到匹配词汇</div>';return;}
+ renderVocabLessonFilter();renderVocabularyCategoryTabs();el.replaceChildren();
+ if(!list.length){el.innerHTML='<div class="empty">没有找到匹配词汇'+(vocabLessonFilter.enabled?'，可关掉「只看学到的课」再找':'')+'</div>';return;}
  list.slice(0,vocabVisibleLimit).forEach(w=>{
   const d=document.createElement('div');d.className='word';
   d.innerHTML=`<div class="vocab-word-layout"><div class="vocab-word-copy"><div class="jp" lang="ja"></div><div class="kana" lang="ja"></div><div class="meaning"></div><span class="pill"></span></div></div><button><svg class="speaker-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4z"/><path d="M16 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"/></svg></button>`;
@@ -1993,7 +2006,9 @@ function renderListeningQuestion(){const host=$('listenArea');if(!host)return;if
 function answerListening(choice,restoring=false){if(listenAnswered&&!restoring)return;const q=getListeningQuestion();if(!q||!Number.isInteger(choice)||choice<0||choice>=q.choices.length)return;listenAnswered=true;const ok=choice===q.a;if(ok&&!restoring)listenScore++;if(!restoring&&!ok)recordIndustryWrong('basicListening',listenOrder[listenIndex]??listenIndex,q,choice,q.choices,q.a);if(!restoring)storeActivePractice({module:'basicListening',index:listenOrder[listenIndex]??listenIndex,score:listenScore,answered:true,selected:choice});applyAnswerFeedback($('listenChoices'),q.a,choice,!restoring);$('listenFeedback').innerHTML='<div class="notice" style="margin-top:12px">'+(ok?'回答正确！':'这题答错了。')+'<br><b>听力原文：</b>'+escapeAudioHtml(q.audio)+'<br><b>假名：</b>'+escapeAudioHtml(q.kana)+'<br><b>整句中文：</b>'+escapeAudioHtml(q.zh)+'<br><b>解题关键：</b>'+escapeAudioHtml(q.clue)+'<br><b>详细解析：</b>'+escapeAudioHtml(q.why)+'</div><button class="secondary" style="margin-top:10px" onclick="playListeningAudio()">重听原声对照</button><button class="btn" style="margin-top:10px;margin-left:8px" onclick="nextListeningQuestion()">'+(listenIndex===LISTENING_QUESTIONS.length-1?'查看成绩':'下一题')+'</button>';}
 function nextListeningQuestion(){if(!listenAnswered)return;listenIndex++;listenAnswered=false;if(listenIndex<LISTENING_QUESTIONS.length)storeActivePractice({module:'basicListening',index:listenOrder[listenIndex]??listenIndex,score:listenScore,answered:false,selected:null});renderListeningQuestion();}
 
-$('search').addEventListener('input',()=>{vocabVisibleLimit=30;renderWords();renderFlashcard()});$('filter').addEventListener('change',()=>{selectedVocabularyCategory=$('filter').value||'all';vocabVisibleLimit=30;renderWords();renderFlashcard()});$('vocabStatusTabs')?.addEventListener('click',event=>{const button=event.target.closest('[data-vocab-status]');if(!button)return;vocabularyStatusFilter=button.dataset.vocabStatus;vocabVisibleLimit=30;renderWords();renderFlashcard();});$('grammarSearch').addEventListener('input',renderGrammar);
+$('search').addEventListener('input',()=>{vocabVisibleLimit=30;renderWords();renderFlashcard()});$('filter').addEventListener('change',()=>{selectedVocabularyCategory=$('filter').value||'all';vocabVisibleLimit=30;renderWords();renderFlashcard()});$('vocabLessonToggle')?.addEventListener('click',()=>{vocabLessonFilter.enabled=!vocabLessonFilter.enabled;saveVocabLessonFilter();vocabVisibleLimit=30;renderWords();renderFlashcard();});
+$('vocabLessonSelect')?.addEventListener('change',event=>{vocabLessonFilter.lesson=Math.min(25,Math.max(1,parseInt(event.target.value,10)||9));vocabLessonFilter.enabled=true;saveVocabLessonFilter();vocabVisibleLimit=30;renderWords();renderFlashcard();});
+$('vocabStatusTabs')?.addEventListener('click',event=>{const button=event.target.closest('[data-vocab-status]');if(!button)return;vocabularyStatusFilter=button.dataset.vocabStatus;vocabVisibleLimit=30;renderWords();renderFlashcard();});$('grammarSearch').addEventListener('input',renderGrammar);
 function today(){let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 $('toggleTimer').onclick=()=>state.timer.active?endTimer():startTimer();
 const kotonohaStartTimer=startTimer,kotonohaEndTimer=endTimer;
