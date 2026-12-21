@@ -2777,3 +2777,10 @@ body.koto-v2 #flashcardIllustration img.koto-vocab-scene{-webkit-user-drag:none;
 /* vocab-swipe-2: 进度旁小字「回到第一张」, 干净不占地方 */
 body.koto-v2 .koto-vocab-head-right{display:inline-flex!important;align-items:center!important;gap:8px!important}
 body.koto-v2 .koto-vocab-first-btn{border:0!important;background:transparent!important;padding:2px 0!important;font-size:12px!important;font-weight:600!important;color:#5A6E5E!important;cursor:pointer!important;white-space:nowrap!important}
+
+/* vocab-swipe-3 (2026-12-21 Quinn 真机): 删「上一张」按钮, 操作行左「回到第一张」
+   右「⇄ 随机」. 溢出根因: app.css 给 .flashcard-nav-grid>button width:100%,
+   flex 行里每个按钮都撑满整行宽, justify:center 把两端推出屏幕贴边被切.
+   这里明确 width:auto + box-sizing, 内边距与卡片内容对齐不贴边. */
+body.koto-v2 #flashcardCard .flashcard-nav-grid.koto-vocab-ops{display:flex!important;justify-content:space-between!important;align-items:center!important;width:100%!important;box-sizing:border-box!important;padding:0 2px!important;margin-top:10px!important;gap:12px!important}
+body.koto-v2 #flashcardCard .flashcard-nav-grid.koto-vocab-ops>button{flex:0 0 auto!important;width:auto!important;min-width:0!important;height:auto!important;min-height:36px!important;border:0!important;background:transparent!important;padding:6px 8px!important;font-size:13px!important;color:#5A6E5E!important;font-weight:700!important;white-space:nowrap!important;cursor:pointer!important}

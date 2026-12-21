@@ -1241,7 +1241,7 @@ function renderFlashcard(){
   write('flashcardJapanese','请调整搜索或分类');
   ['flashcardKana','flashcardMeaning','flashcardMeta','flashcardExtra'].forEach(id=>write(id,''));
   const illustration=$('flashcardIllustration');if(illustration)illustration.replaceChildren();
-  ['flashcardKnown','flashcardAudio','flashcardPrevious','flashcardShuffle','flashcardSpeech'].forEach(id=>{const node=$(id);if(node)node.disabled=true;});
+  ['flashcardKnown','flashcardAudio','flashcardShuffle','flashcardSpeech'].forEach(id=>{const node=$(id);if(node)node.disabled=true;});
   write('flashcardSpeechStatus','');
   const bubble=$('flashcardEncouragementBubble');if(bubble)bubble.hidden=true;
   return;
@@ -1266,7 +1266,7 @@ function renderFlashcard(){
   extra=(w.pos==='动词'||w.pos==='verb')?'动词分类：'+(w.verbType||w.verbClass||'待核验')+' · 辞书形：'+(w.dictionary||w.jp):(w.pos==='い形容词'||w.pos==='な形容词')?'形容词分类：'+w.pos:'主题：'+vocabCategoryLabel(w.category)+'。记住读音、词义和使用场景。';
  }catch(error){extra='主题：'+String(w.category??'')+'。';}
  write('flashcardExtra',extra);
- ['flashcardAudio','flashcardPrevious','flashcardShuffle','flashcardKnown'].forEach(id=>{const node=$(id);if(node)node.disabled=false;});
+ ['flashcardAudio','flashcardShuffle','flashcardKnown'].forEach(id=>{const node=$(id);if(node)node.disabled=false;});
  const known=Array.isArray(state.known)&&state.known.includes(w.id);
  const knownButton=$('flashcardKnown');
  if(knownButton)knownButton.textContent=known?'取消已掌握':'已掌握';
