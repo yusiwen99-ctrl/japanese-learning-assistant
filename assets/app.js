@@ -1218,7 +1218,7 @@ function restoreFlashcardPos(list){const saved=loadFlashcardPos()[flashcardScope
 function syncFlashcardDeck(){const list=getFilteredFlashcardWords(),key=list.map(w=>w.id).join('|');if(key!==flashcardFilterKey){cancelFlashcardSpeechCheck(true);flashcardDeck=list;flashcardFilterKey=key;flashcardIndex=restoreFlashcardPos(list);}}
 function renderFlashcard(){
  const root=$('flashcardCard');if(!root)return;
- try{bindFlashcardSwipe();}catch(error){}
+ try{bindFlashcardSwipe();bindFlashcardOps();}catch(error){}
  const reveal=node=>{
   if(!node)return;
   node.hidden=false;
@@ -1298,13 +1298,51 @@ function bindFlashcardSwipe(){
  },{passive:true});
  card.addEventListener('touchcancel',()=>{tracking=false;},{passive:true});
  card.addEventListener('click',event=>{
-  if(Date.now()<flashcardSwipeSuppressClickUntil){event.preventDefault();event.stopPropagation();}
+  /* 只吞滑动后误触发的卡片点击, 按钮点击 (回到第一张/随机/听发音) 永不误杀 */
+  if(Date.now()<flashcardSwipeSuppressClickUntil&&!(event.target.closest&&event.target.closest('button,select,input,textarea,a'))){event.preventDefault();event.stopPropagation();}
  },true);
 }
-/* 2026-12-21 Quinn: 记住位置后也要能回第一张. 小入口在进度 x/135 旁,
-   回当前筛选范围第一张, renderFlashcard 会同步更新保存位置. */
-function goFirstFlashcard(){if(!flashcardDeck.length)return;cancelFlashcardSpeechCheck(true);flashcardIndex=0;renderFlashcard();}
-function shuffleFlashcards(){cancelFlashcardSpeechCheck(true);syncFlashcardDeck();for(let i=flashcardDeck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[flashcardDeck[i],flashcardDeck[j]]=[flashcardDeck[j],flashcardDeck[i]];}flashcardIndex=0;renderFlashcard();}
+/* 2026-12-21 Quinn 真机: 回到第一张没反应 + 随机老重复那几张.
+   根因: 旧随机把整个牌组洗乱再跳 index=0, 于是「第一张」变成洗乱后的
+   第一张 (进度永远 1/N), 点回到第一张要么已在 index 0 看不出变化,
+   要么回的不是原来第一张; 记住位置也存的是洗乱位置.
+   修法: 牌组永远保持筛选原序; 随机用洗牌袋抽词 (按筛选范围持久化,
+   范围内全部词洗牌轮完才重复, 排除当前词与最近抽过的 10 张),
+   抽中后跳到该词在原序中的位置, 进度/记住位置/回到第一张都对得上. */
+const FLASHCARD_BAG_KEY='kotonoha.vocab.flashcardBag.v1';
+function loadFlashcardBag(){try{const v=JSON.parse(localStorage.getItem(FLASHCARD_BAG_KEY)||'{}');return v&&typeof v==='object'?v:{};}catch(e){return {};}}
+function goFirstFlashcard(){cancelFlashcardSpeechCheck(true);syncFlashcardDeck();if(!flashcardDeck.length)return;flashcardIndex=0;renderFlashcard();}
+function shuffleFlashcards(){
+ cancelFlashcardSpeechCheck(true);syncFlashcardDeck();
+ if(flashcardDeck.length<=1){renderFlashcard();return;}
+ const currentId=flashcardDeck[flashcardIndex]?.id;
+ const scope=flashcardScopeKey(),all=loadFlashcardBag();
+ const saved=all[scope]&&typeof all[scope]==='object'?all[scope]:{};
+ let recent=Array.isArray(saved.recent)?saved.recent.filter(id=>typeof id==='string'):[];
+ if(currentId&&recent[recent.length-1]!==currentId)recent.push(currentId);
+ recent=recent.slice(-10);
+ const deckIds=new Set(flashcardDeck.map(w=>w.id));
+ let bag=(Array.isArray(saved.bag)?saved.bag:[]).filter(id=>deckIds.has(id)&&id!==currentId&&!recent.includes(id));
+ if(!bag.length){
+  const avoid=new Set(recent);avoid.add(currentId);
+  bag=flashcardDeck.map(w=>w.id).filter(id=>!avoid.has(id));
+  if(!bag.length)bag=flashcardDeck.map(w=>w.id).filter(id=>id!==currentId);
+  for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]];}
+ }
+ const pickId=bag.pop();
+ recent.push(pickId);recent=recent.slice(-10);
+ all[scope]={bag,recent};
+ try{localStorage.setItem(FLASHCARD_BAG_KEY,JSON.stringify(all));}catch(e){}
+ const idx=flashcardDeck.findIndex(w=>w.id===pickId);
+ if(idx>=0)flashcardIndex=idx;
+ renderFlashcard();
+}
+/* 操作行按钮每次渲染都重新绑到当前 DOM 元素上 (bridge 重排/替换节点也不丢),
+   并确保不被禁用; 覆盖 inline onclick 避免重复触发. */
+function bindFlashcardOps(){
+ const first=$('flashcardFirst');if(first){first.disabled=false;first.onclick=()=>goFirstFlashcard();}
+ const shuffle=$('flashcardShuffle');if(shuffle){shuffle.disabled=false;shuffle.onclick=()=>shuffleFlashcards();}
+}
 function playFlashcardAudio(){const w=flashcardDeck[flashcardIndex];if(!w)return;try{if('speechSynthesis'in window)window.speechSynthesis.cancel();}catch(error){}speakEntry(w.id,w.jp);}
 function markFlashcardKnown(){const w=flashcardDeck[flashcardIndex];if(!w)return;const saved=commitState(s=>{const index=s.known.indexOf(w.id);if(index>=0)s.known.splice(index,1);else s.known.push(w.id);});if(saved)renderFlashcard();}
 function detail(w){
