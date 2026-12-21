@@ -1046,7 +1046,7 @@ const enhanceVocab=()=>{
   document.querySelector('#flashcardCard .flashcard-feedback-preferences')?.remove();
   document.querySelector('#flashcardCard .flashcard-guidance')?.remove();
   const head=document.querySelector('#flashcardCard > .row');
-  if(head)head.innerHTML='<b>単語カード</b><span class="koto-vocab-head-right"><button type="button" id="flashcardFirst" class="koto-vocab-first-btn" onclick="goFirstFlashcard()">回到第一张</button><span class="pill" id="flashcardProgress">'+(document.getElementById('flashcardProgress')?.textContent||'')+'</span></span>';
+  if(head)head.innerHTML='<b>単語カード</b><span class="koto-vocab-head-right"><span class="pill" id="flashcardProgress">'+(document.getElementById('flashcardProgress')?.textContent||'')+'</span></span>';
   const list=document.getElementById('wordList');
   if(list&&!document.getElementById('koto-vocab-next-label')){
     const lab=document.createElement('p');lab.id='koto-vocab-next-label';lab.className='koto-vocab-next-label';lab.textContent='次の単語';
@@ -1091,9 +1091,14 @@ const enhanceVocab=()=>{
   addThumbs();
   const wl=document.getElementById('wordList');
   if(wl)new MutationObserver(addThumbs).observe(wl,{childList:true});
-  const navPrev=document.getElementById('flashcardPrevious'),navShuffle=document.getElementById('flashcardShuffle');
-  if(navPrev)navPrev.textContent='‹ 上一张';
-  if(navShuffle)navShuffle.textContent='⇄ 随机';
+  // vocab-swipe-3 (Quinn 真机): 删「上一张」按钮(右滑已够), 操作行只留
+  // 左「回到第一张」右「⇄ 随机」; 回到第一张原在被隐藏的页头行里看不见, 移到这里.
+  document.getElementById('flashcardPrevious')?.remove();
+  const nav=document.querySelector('#flashcardCard .flashcard-nav-grid');
+  if(nav){nav.classList.add('koto-vocab-ops');
+    if(!document.getElementById('flashcardFirst')){const fb=document.createElement('button');fb.type='button';fb.id='flashcardFirst';fb.className='koto-vocab-op-btn';fb.textContent='回到第一张';fb.onclick=()=>window.goFirstFlashcard&&goFirstFlashcard();nav.prepend(fb);}
+    const navShuffle=document.getElementById('flashcardShuffle');
+    if(navShuffle){navShuffle.className='koto-vocab-op-btn';navShuffle.textContent='⇄ 随机';}}
   syncVocabScene();setTimeout(syncVocabScene,600);setTimeout(syncVocabScene,1800);
 };
 
