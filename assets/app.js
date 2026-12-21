@@ -1301,6 +1301,9 @@ function bindFlashcardSwipe(){
   if(Date.now()<flashcardSwipeSuppressClickUntil){event.preventDefault();event.stopPropagation();}
  },true);
 }
+/* 2026-12-21 Quinn: 记住位置后也要能回第一张. 小入口在进度 x/135 旁,
+   回当前筛选范围第一张, renderFlashcard 会同步更新保存位置. */
+function goFirstFlashcard(){if(!flashcardDeck.length)return;cancelFlashcardSpeechCheck(true);flashcardIndex=0;renderFlashcard();}
 function shuffleFlashcards(){cancelFlashcardSpeechCheck(true);syncFlashcardDeck();for(let i=flashcardDeck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[flashcardDeck[i],flashcardDeck[j]]=[flashcardDeck[j],flashcardDeck[i]];}flashcardIndex=0;renderFlashcard();}
 function playFlashcardAudio(){const w=flashcardDeck[flashcardIndex];if(!w)return;try{if('speechSynthesis'in window)window.speechSynthesis.cancel();}catch(error){}speakEntry(w.id,w.jp);}
 function markFlashcardKnown(){const w=flashcardDeck[flashcardIndex];if(!w)return;const saved=commitState(s=>{const index=s.known.indexOf(w.id);if(index>=0)s.known.splice(index,1);else s.known.push(w.id);});if(saved)renderFlashcard();}

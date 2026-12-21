@@ -2773,3 +2773,7 @@ body.koto-v2 #vocab{padding-bottom:28px!important}
    pan-y 让竖向滚动照常, 横向滑动交给 JS; 图片不拖拽不选中, 防滑到一半拖图. */
 body.koto-v2 #flashcardCard{touch-action:pan-y}
 body.koto-v2 #flashcardIllustration img.koto-vocab-scene{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+
+/* vocab-swipe-2: 进度旁小字「回到第一张」, 干净不占地方 */
+body.koto-v2 .koto-vocab-head-right{display:inline-flex!important;align-items:center!important;gap:8px!important}
+body.koto-v2 .koto-vocab-first-btn{border:0!important;background:transparent!important;padding:2px 0!important;font-size:12px!important;font-weight:600!important;color:#5A6E5E!important;cursor:pointer!important;white-space:nowrap!important}
