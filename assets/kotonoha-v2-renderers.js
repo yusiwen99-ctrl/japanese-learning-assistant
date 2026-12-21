@@ -327,6 +327,16 @@ function buildGuideMethodCard(onPlay) {
           <p class="koto-method-posex">静かな部屋・便利です・元気です</p>
         </section>
       </div>
+      <h4 class="koto-method-subtitle">帮手们</h4>
+      <div class="koto-method-helpers">
+        <section class="koto-method-helper is-particle"><h5>助词</h5><p>把乐高块粘起来，标明关系。</p><p class="koto-method-posex">は・が・を・に・へ・から</p></section>
+        <section class="koto-method-helper is-adverb"><h5>副词</h5><p>修饰动词和形容词，说程度、频率、快慢。</p><p class="koto-method-posex">とても・よく・早く</p></section>
+        <section class="koto-method-helper is-topic"><h5>指示词</h5><p>指东西和地点，近的、远的。</p><p class="koto-method-posex">これ・それ・あれ・ここ・そこ</p></section>
+        <section class="koto-method-helper is-noun"><h5>代词</h5><p>代替人名，不用每次喊名字。</p><p class="koto-method-posex">私・あなた</p></section>
+        <section class="koto-method-helper is-conj"><h5>接续词</h5><p>连接两句话，转折、因果。</p><p class="koto-method-posex">そして・でも・だから</p></section>
+        <section class="koto-method-helper is-question"><h5>疑问词</h5><p>提问用的，问什么、在哪、谁、哪个。</p><p class="koto-method-posex">何・どこ・だれ・どれ</p></section>
+        <section class="koto-method-helper is-predicate"><h5>助动词</h5><p>跟在后面表礼貌、时态、肯否，就是「小尾巴」。</p><p class="koto-method-posex">です・ます・ません</p></section>
+      </div>
     </div>`;
   const head = card.querySelector('.koto-method-head');
   const body = card.querySelector('.koto-method-body');

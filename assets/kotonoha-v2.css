@@ -2834,3 +2834,17 @@ body.koto-v2 #flashcardCard .flashcard-nav-grid.koto-vocab-ops>button{flex:0 0 a
 .koto-method-pos.is-iadj{background:rgba(183,166,217,.28)}.koto-method-pos.is-iadj h5,.koto-method-pos.is-iadj .koto-method-posex{color:#5F4B8B}
 .koto-method-pos.is-naadj{background:rgba(169,185,155,.35)}.koto-method-pos.is-naadj h5,.koto-method-pos.is-naadj .koto-method-posex{color:#4C6448}
 @media (max-width:360px){.koto-method-block b{font-size:13px}.koto-method-posgrid{grid-template-columns:1fr}}
+.koto-method-helpers{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.koto-method-helper{border-radius:13px;padding:11px 12px}
+.koto-method-helper:last-child{grid-column:1/-1}
+.koto-method-helper h5{margin:0 0 5px;font-size:15.5px;font-weight:800}
+.koto-method-helper p{margin:0;font-size:13px;line-height:1.65;color:#3D4A3F}
+.koto-method-helper .koto-method-posex{font-size:14.5px!important}
+.koto-method-helper.is-particle{background:rgba(201,106,69,.18)}.koto-method-helper.is-particle h5,.koto-method-helper.is-particle .koto-method-posex{color:#9A4A2A}
+.koto-method-helper.is-adverb{background:rgba(183,166,217,.3)}.koto-method-helper.is-adverb h5,.koto-method-helper.is-adverb .koto-method-posex{color:#5F4B8B}
+.koto-method-helper.is-topic{background:rgba(169,185,155,.38)}.koto-method-helper.is-topic h5,.koto-method-helper.is-topic .koto-method-posex{color:#4C6448}
+.koto-method-helper.is-noun{background:rgba(239,195,166,.5)}.koto-method-helper.is-noun h5,.koto-method-helper.is-noun .koto-method-posex{color:#9A5A24}
+.koto-method-helper.is-conj{background:rgba(122,168,190,.28)}.koto-method-helper.is-conj h5,.koto-method-helper.is-conj .koto-method-posex{color:#35617A}
+.koto-method-helper.is-question{background:rgba(217,164,65,.3)}.koto-method-helper.is-question h5,.koto-method-helper.is-question .koto-method-posex{color:#8A5A2B}
+.koto-method-helper.is-predicate{background:#33523F}.koto-method-helper.is-predicate h5{color:#FFF9F0}.koto-method-helper.is-predicate p{color:#DCE8D8}.koto-method-helper.is-predicate .koto-method-posex{color:#FFF9F0}
+@media (max-width:360px){.koto-method-helpers{grid-template-columns:1fr}}
