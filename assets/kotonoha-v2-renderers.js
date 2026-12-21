@@ -294,10 +294,10 @@ function buildGuideMethodCard(onPlay) {
       <div class="koto-method-demo">
         <p class="koto-method-demo-jp">今日は日曜日ですから、学校へ行きません。</p>
         <div class="koto-method-lego" aria-label="例句乐高拆解">
-          <span class="koto-method-block is-topic" style="flex-grow:2"><b>今日は</b><small>话题・今天</small></span><span class="koto-method-arrow" aria-hidden="true">→</span>
-          <span class="koto-method-block is-particle" style="flex-grow:4.6"><b>日曜日ですから</b><small>原因・因为是星期日</small></span><span class="koto-method-arrow" aria-hidden="true">→</span>
-          <span class="koto-method-block is-noun" style="flex-grow:2.4"><b>学校へ</b><small>方向・往学校</small></span><span class="koto-method-arrow" aria-hidden="true">→</span>
-          <span class="koto-method-block is-predicate" style="flex-grow:3.4"><b>行きません</b><small>谓语・不去</small></span>
+          <span class="koto-method-block is-topic" style="flex-grow:2.1"><b>今日は</b><small>话题・今天</small></span><span class="koto-method-arrow" aria-hidden="true">→</span>
+          <span class="koto-method-block is-particle" style="flex-grow:3.55"><b>日曜日ですから</b><small>原因・因为是星期日</small></span><span class="koto-method-arrow" aria-hidden="true">→</span>
+          <span class="koto-method-block is-noun" style="flex-grow:2.5"><b>学校へ</b><small>方向・往学校</small></span><span class="koto-method-arrow" aria-hidden="true">→</span>
+          <span class="koto-method-block is-predicate" style="flex-grow:2.65"><b>行きません</b><small>谓语・不去</small></span>
         </div>
         <div class="koto-method-demo-foot">
           <p class="koto-method-demo-cn">因为今天是星期日，所以不去学校。<small>きょうは にちようびですから、がっこうえ いきません（へ读え）</small></p>
@@ -335,7 +335,7 @@ function buildGuideMethodCard(onPlay) {
         <section class="koto-method-helper is-noun"><h5>代词</h5><p>代替人名，不用每次喊名字。</p><p class="koto-method-posex">私・あなた</p></section>
         <section class="koto-method-helper is-conj"><h5>接续词</h5><p>连接两句话，转折、因果。</p><p class="koto-method-posex">そして・でも・だから</p></section>
         <section class="koto-method-helper is-question"><h5>疑问词</h5><p>提问用的，问什么、在哪、谁、哪个。</p><p class="koto-method-posex">何・どこ・だれ・どれ</p></section>
-        <section class="koto-method-helper is-predicate"><h5>助动词</h5><p>跟在后面表礼貌、时态、肯否，就是「小尾巴」。</p><p class="koto-method-posex">です・ます・ません</p></section>
+        <section class="koto-method-helper is-predicate"><h5>助动词</h5><p>跟在后面表礼貌、时态、肯否，就是「小尾巴」。</p><p class="koto-method-posex">です・ます・ません・ました</p></section>
       </div>
     </div>`;
   const head = card.querySelector('.koto-method-head');
