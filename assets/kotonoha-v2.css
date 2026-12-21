@@ -2784,3 +2784,71 @@ body.koto-v2 .koto-vocab-first-btn{border:0!important;background:transparent!imp
    这里明确 width:auto + box-sizing, 内边距与卡片内容对齐不贴边. */
 body.koto-v2 #flashcardCard .flashcard-nav-grid.koto-vocab-ops{display:flex!important;justify-content:space-between!important;align-items:center!important;width:100%!important;box-sizing:border-box!important;padding:0 2px!important;margin-top:10px!important;gap:12px!important}
 body.koto-v2 #flashcardCard .flashcard-nav-grid.koto-vocab-ops>button{flex:0 0 auto!important;width:auto!important;min-width:0!important;height:auto!important;min-height:36px!important;border:0!important;background:transparent!important;padding:6px 8px!important;font-size:13px!important;color:#5A6E5E!important;font-weight:700!important;white-space:nowrap!important;cursor:pointer!important}
+
+/* 看句四步・分辨词性（Quinn 自己的方法，2026-12-22）：防懵锦囊目录上方方法卡。
+   颜色与乐高色系一致：谓语墨绿 #33523F / 助词陶土 #C96A45 / 话题鼠尾草绿 #A9B99B /
+   名词暖橙 #EFC3A6 / 副词紫 #B7A6D9。无迷雾、无毛玻璃、无入场动画。 */
+.koto-method-card{background:#FFF9F0;border:1px solid var(--koto-line-soft,#E4DCCB);border-radius:18px;margin:8px 0 14px;overflow:hidden}
+.koto-method-head{width:100%;display:flex;align-items:center;gap:11px;padding:15px 14px;background:none;border:0;cursor:pointer;text-align:left;color:#24402F}
+.koto-method-badge{flex:0 0 auto;font-size:11px;font-weight:700;letter-spacing:.06em;color:#FFF9F0;background:#33523F;border-radius:999px;padding:4px 10px}
+.koto-method-headmain{flex:1;min-width:0}
+.koto-method-title{display:block;font-family:var(--font-serif);font-size:18px;font-weight:700;line-height:1.35}
+.koto-method-headmain small{display:block;font-size:12.5px;color:#8A7B5C;margin-top:2px;line-height:1.5}
+.koto-method-card.is-open .koto-guide-chevron{transform:rotate(90deg)}
+.koto-method-body{padding:2px 12px 16px}
+.koto-method-steps{list-style:none;margin:4px 0 14px;padding:0;display:grid;gap:9px}
+.koto-method-steps li{display:flex;align-items:flex-start;gap:10px}
+.koto-method-stepnum{flex:0 0 auto;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#FFF9F0;margin-top:1px}
+.koto-method-stepnum.is-predicate{background:#33523F}
+.koto-method-stepnum.is-particle{background:#C96A45}
+.koto-method-stepnum.is-topic{background:#5F7257}
+.koto-method-stepnum.is-noun{background:#A96A2F}
+.koto-method-steps p{margin:0;font-size:15.5px;line-height:1.65;color:#24402F}
+.koto-hl{font-weight:800;padding:0 3px;border-radius:5px}
+.koto-hl.is-predicate{color:#33523F;background:rgba(51,82,63,.13)}
+.koto-hl.is-particle{color:#9A4A2A;background:rgba(201,106,69,.16)}
+.koto-hl.is-topic{color:#4C6448;background:rgba(122,139,116,.2)}
+.koto-hl.is-noun{color:#9A5A24;background:rgba(239,195,166,.55)}
+.koto-method-demo{background:#FAEFE0;border-radius:14px;padding:13px 10px 11px;margin-bottom:16px}
+.koto-method-demo-jp{font-family:var(--font-serif);font-size:17.5px;font-weight:600;color:#24402F;margin:0 0 11px;line-height:1.5}
+.koto-method-lego{display:flex;align-items:stretch;gap:2px;flex-wrap:nowrap}
+.koto-method-arrow{align-self:center;font-size:10px;color:#B09A72;flex:0 0 auto}
+.koto-method-block{flex:1 1 0;min-width:0;border-radius:10px;padding:8px 3px 7px;text-align:center}
+.koto-method-block b{display:block;font-size:clamp(10.5px,3vw,13px);letter-spacing:-.02em;line-height:1.35;color:#24402F;white-space:nowrap}
+.koto-method-block small{display:block;font-size:clamp(9px,2.5vw,10px);line-height:1.4;margin-top:3px;white-space:nowrap;letter-spacing:-.01em}
+/* 标注色须带 !important：全站 body.koto-v2 small 深绿 !important 会盖掉，
+   谓语深墨绿底上曾因此深底深字看不见（2026-12-22 Quinn 真机截图）。 */
+body.koto-v2 .koto-method-block.is-topic{background:rgba(169,185,155,.4)}body.koto-v2 .koto-method-block.is-topic small{color:#4C6448!important}
+body.koto-v2 .koto-method-block.is-particle{background:rgba(201,106,69,.2)}body.koto-v2 .koto-method-block.is-particle small{color:#9A4A2A!important}
+body.koto-v2 .koto-method-block.is-noun{background:rgba(239,195,166,.65)}body.koto-v2 .koto-method-block.is-noun small{color:#9A5A24!important}
+body.koto-v2 .koto-method-block.is-predicate{background:#33523F}body.koto-v2 .koto-method-block.is-predicate b{color:#FFF9F0}
+body.koto-v2 .koto-method-block.is-predicate small{color:#FFF9F0!important;font-weight:700}
+@media (max-width:380px){.koto-method-arrow{display:none}.koto-method-lego{gap:4px}}
+.koto-method-demo-foot{display:flex;align-items:center;gap:11px;margin-top:11px}
+.koto-method-demo-cn{flex:1;min-width:0;margin:0;font-size:14.5px;line-height:1.6;color:#24402F}
+.koto-method-demo-cn small{display:block;font-size:11.5px;color:#8A7B5C;margin-top:2px}
+.koto-method-subtitle{font-size:12px;font-weight:700;letter-spacing:.14em;color:#B85C38;margin:0 0 10px}
+.koto-method-posgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.koto-method-pos{border-radius:13px;padding:11px 12px}
+.koto-method-pos h5{margin:0 0 5px;font-size:15.5px;font-weight:800}
+.koto-method-pos p{margin:0;font-size:13px;line-height:1.65;color:#3D4A3F}
+.koto-method-posex{margin-top:7px!important;font-family:var(--font-serif);font-size:13.5px!important;font-weight:600}
+.koto-method-pos.is-noun{background:rgba(239,195,166,.45)}.koto-method-pos.is-noun h5,.koto-method-pos.is-noun .koto-method-posex{color:#9A5A24}
+.koto-method-pos.is-predicate{background:rgba(51,82,63,.12)}.koto-method-pos.is-predicate h5,.koto-method-pos.is-predicate .koto-method-posex{color:#33523F}
+.koto-method-pos.is-iadj{background:rgba(183,166,217,.28)}.koto-method-pos.is-iadj h5,.koto-method-pos.is-iadj .koto-method-posex{color:#5F4B8B}
+.koto-method-pos.is-naadj{background:rgba(169,185,155,.35)}.koto-method-pos.is-naadj h5,.koto-method-pos.is-naadj .koto-method-posex{color:#4C6448}
+@media (max-width:360px){.koto-method-block b{font-size:13px}.koto-method-posgrid{grid-template-columns:1fr}}
+.koto-method-helpers{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.koto-method-helper{border-radius:13px;padding:11px 12px}
+.koto-method-helper:last-child{grid-column:1/-1}
+.koto-method-helper h5{margin:0 0 5px;font-size:15.5px;font-weight:800}
+.koto-method-helper p{margin:0;font-size:13px;line-height:1.65;color:#3D4A3F}
+.koto-method-helper .koto-method-posex{font-size:14.5px!important}
+.koto-method-helper.is-particle{background:rgba(201,106,69,.18)}.koto-method-helper.is-particle h5,.koto-method-helper.is-particle .koto-method-posex{color:#9A4A2A}
+.koto-method-helper.is-adverb{background:rgba(183,166,217,.3)}.koto-method-helper.is-adverb h5,.koto-method-helper.is-adverb .koto-method-posex{color:#5F4B8B}
+.koto-method-helper.is-topic{background:rgba(169,185,155,.38)}.koto-method-helper.is-topic h5,.koto-method-helper.is-topic .koto-method-posex{color:#4C6448}
+.koto-method-helper.is-noun{background:rgba(239,195,166,.5)}.koto-method-helper.is-noun h5,.koto-method-helper.is-noun .koto-method-posex{color:#9A5A24}
+.koto-method-helper.is-conj{background:rgba(122,168,190,.28)}.koto-method-helper.is-conj h5,.koto-method-helper.is-conj .koto-method-posex{color:#35617A}
+.koto-method-helper.is-question{background:rgba(217,164,65,.3)}.koto-method-helper.is-question h5,.koto-method-helper.is-question .koto-method-posex{color:#8A5A2B}
+.koto-method-helper.is-predicate{background:#33523F}body.koto-v2 .koto-method-helper.is-predicate h5{color:#FFF9F0}body.koto-v2 .koto-method-helper.is-predicate p{color:#E4EFE0}body.koto-v2 .koto-method-helper.is-predicate .koto-method-posex{color:#FFF9F0}
+@media (max-width:360px){.koto-method-helpers{grid-template-columns:1fr}}

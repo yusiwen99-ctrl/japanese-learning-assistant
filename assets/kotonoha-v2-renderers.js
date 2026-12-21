@@ -268,6 +268,87 @@ export function mountLessonLego(container, allLegoData, lessonId, handlers) {
   list.forEach((item,index) => container.appendChild(renderLegoSentence(item, { ...handlers, index })));
 }
 
+// Quinn 自己总结的看句方法页（2026-12-22）：放在防懵锦囊 25 课目录上方，
+// 默认展开、时不时看一眼；重点词颜色与乐高色系一致（谓语墨绿/助词陶土/
+// 话题鼠尾草绿/名词暖橙/副词紫），不花哨。
+function buildGuideMethodCard(onPlay) {
+  const card = document.createElement('article');
+  card.className = 'koto-method-card is-open';
+  card.dataset.search = '看句四步 分辨词性 句尾 谓语 助词 乐高 标签 中文语序 名词 动词 形容词 小尾巴';
+  card.innerHTML = `
+    <button type="button" class="koto-method-head" aria-expanded="true">
+      <span class="koto-method-badge">我的方法</span>
+      <span class="koto-method-headmain">
+        <span class="koto-method-title">看句四步・分辨词性</span>
+        <small>先看句尾，再找助词拼乐高，贴标签，按中文语序读</small>
+      </span>
+      <span class="koto-guide-chevron" aria-hidden="true">›</span>
+    </button>
+    <div class="koto-method-body">
+      <ol class="koto-method-steps">
+        <li><span class="koto-method-stepnum is-predicate">1</span><p>先看<strong class="koto-hl is-predicate">句尾（谓语）</strong>：定结论、时态、肯否。</p></li>
+        <li><span class="koto-method-stepnum is-particle">2</span><p>再找<strong class="koto-hl is-particle">助词</strong>：は・が・を・に・へ・から 是切口，拼出乐高块。</p></li>
+        <li><span class="koto-method-stepnum is-topic">3</span><p>给每块贴<strong class="koto-hl is-topic">标签</strong>，明确每个块的意思。</p></li>
+        <li><span class="koto-method-stepnum is-noun">4</span><p>按<strong class="koto-hl is-noun">中文语序</strong>拼起来读。</p></li>
+      </ol>
+      <div class="koto-method-demo">
+        <p class="koto-method-demo-jp">今日は日曜日ですから、学校へ行きません。</p>
+        <div class="koto-method-lego" aria-label="例句乐高拆解">
+          <span class="koto-method-block is-topic" style="flex-grow:2.1"><b>今日は</b><small>话题・今天</small></span><span class="koto-method-arrow" aria-hidden="true">→</span>
+          <span class="koto-method-block is-particle" style="flex-grow:3.55"><b>日曜日ですから</b><small>原因・因为是星期日</small></span><span class="koto-method-arrow" aria-hidden="true">→</span>
+          <span class="koto-method-block is-noun" style="flex-grow:2.5"><b>学校へ</b><small>方向・往学校</small></span><span class="koto-method-arrow" aria-hidden="true">→</span>
+          <span class="koto-method-block is-predicate" style="flex-grow:2.65"><b>行きません</b><small>谓语・不去</small></span>
+        </div>
+        <div class="koto-method-demo-foot">
+          <p class="koto-method-demo-cn">因为今天是星期日，所以不去学校。<small>きょうは にちようびですから、がっこうえ いきません（へ读え）</small></p>
+          <button type="button" class="koto-guide-play" data-say="今日は日曜日ですから、学校へ行きません。" aria-label="播放例句">▶</button>
+        </div>
+      </div>
+      <h4 class="koto-method-subtitle">分辨词性・看小尾巴</h4>
+      <div class="koto-method-posgrid">
+        <section class="koto-method-pos is-noun">
+          <h5>名词</h5>
+          <p>叫得出名字的东西：人、东西、地点、时间，本身不动。站在助词和です前面。</p>
+          <p class="koto-method-posex">日曜日・仕事・学校・りんご・水</p>
+        </section>
+        <section class="koto-method-pos is-predicate">
+          <h5>动词</h5>
+          <p>能做出来的动作，吃喝去睡。句尾ます・ません・ました收尾；あります・います表示有、在。</p>
+          <p class="koto-method-posex">食べます・飲みます・行きます・寝ます</p>
+        </section>
+        <section class="koto-method-pos is-iadj">
+          <h5>い形容词</h5>
+          <p>以い结尾，能直接站句尾，い是它身体的一部分。</p>
+          <p class="koto-method-posex">おいしい・高い・暑い</p>
+        </section>
+        <section class="koto-method-pos is-naadj">
+          <h5>な形容词</h5>
+          <p>加な修饰名词，句尾加です；名词修饰名词用的是の。</p>
+          <p class="koto-method-posex">静かな部屋・便利です・元気です</p>
+        </section>
+      </div>
+      <h4 class="koto-method-subtitle">帮手们</h4>
+      <div class="koto-method-helpers">
+        <section class="koto-method-helper is-particle"><h5>助词</h5><p>把乐高块粘起来，标明关系。</p><p class="koto-method-posex">は・が・を・に・へ・から</p></section>
+        <section class="koto-method-helper is-adverb"><h5>副词</h5><p>修饰动词和形容词，说程度、频率、快慢。</p><p class="koto-method-posex">とても・よく・早く</p></section>
+        <section class="koto-method-helper is-topic"><h5>指示词</h5><p>指东西和地点，近的、远的。</p><p class="koto-method-posex">これ・それ・あれ・ここ・そこ</p></section>
+        <section class="koto-method-helper is-noun"><h5>代词</h5><p>代替人名，不用每次喊名字。</p><p class="koto-method-posex">私・あなた</p></section>
+        <section class="koto-method-helper is-conj"><h5>接续词</h5><p>连接两句话，转折、因果。</p><p class="koto-method-posex">そして・でも・だから</p></section>
+        <section class="koto-method-helper is-question"><h5>疑问词</h5><p>提问用的，问什么、在哪、谁、哪个。</p><p class="koto-method-posex">何・どこ・だれ・どれ</p></section>
+        <section class="koto-method-helper is-predicate"><h5>助动词</h5><p>跟在后面表礼貌、时态、肯否，就是「小尾巴」。</p><p class="koto-method-posex">です・ます・ません・ました</p></section>
+      </div>
+    </div>`;
+  const head = card.querySelector('.koto-method-head');
+  const body = card.querySelector('.koto-method-body');
+  head.addEventListener('click', () => {
+    const open = card.classList.toggle('is-open');
+    body.hidden = !open;
+    head.setAttribute('aria-expanded', String(open));
+  });
+  card.querySelectorAll('[data-say]').forEach(btn => btn.addEventListener('click', () => onPlay && onPlay(btn.dataset.say)));
+  return card;
+}
+
 // 渲染新版防懵锦囊 N5 25课：课次目录手风琴，一次展开一课（内容不改）
 export function mountGuideN5(container, guideList, { onPlay } = {}) {
   if (!container) return;
@@ -276,6 +357,8 @@ export function mountGuideN5(container, guideList, { onPlay } = {}) {
   searchWrap.className = 'koto-guide-search';
   searchWrap.innerHTML = '<input type="search" placeholder="⌕ 搜课名、口诀，如 助词 / て形…" aria-label="搜索防懵锦囊">';
   container.appendChild(searchWrap);
+  const methodCard = buildGuideMethodCard(onPlay);
+  container.appendChild(methodCard);
   const list = document.createElement('div');
   list.className = 'koto-guide-list';
   container.appendChild(list);
@@ -326,6 +409,8 @@ export function mountGuideN5(container, guideList, { onPlay } = {}) {
   searchWrap.querySelector('input').addEventListener('input', e => {
     const q = e.target.value.trim().toLowerCase();
     let shown = 0;
+    const methodHit = !q || methodCard.dataset.search.includes(q);
+    methodCard.hidden = !methodHit; if (methodHit) shown++;
     items.forEach(it => { const hit = !q || it.dataset.search.includes(q); it.hidden = !hit; if (hit) shown++; });
     empty.hidden = shown > 0;
   });

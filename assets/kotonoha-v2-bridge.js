@@ -1,7 +1,7 @@
-import { initKotonohaV2 } from './kotonoha-v2-init.js?v=20261221-hero-bag-1';
+import { initKotonohaV2 } from './kotonoha-v2-init.js?v=20261222-guide-method-3';
 // 与 init.js 用完全相同的 specifier，保证同一模块实例、同一张随机主图
 import { KOTONOHA_CONFIG } from './kotonoha-v2-config.js?v=20261221-hero-bag-1';
-import { annotateFurigana } from './kotonoha-v2-renderers.js?v=20261219-vocab-one-image-2';
+import { annotateFurigana } from './kotonoha-v2-renderers.js?v=20261222-guide-method-3';
 
 const waitFor = (test, timeout = 25000) => new Promise(resolve => {
   const started = Date.now();
