@@ -1206,9 +1206,19 @@ async function startFlashcardSpeechCheck(isRetry=false){
 }
 
 function getFilteredFlashcardWords(){return getFilteredVocabulary();}
-function syncFlashcardDeck(){const list=getFilteredFlashcardWords(),key=list.map(w=>w.id).join('|');if(key!==flashcardFilterKey){cancelFlashcardSpeechCheck(true);flashcardDeck=list;flashcardFilterKey=key;flashcardIndex=0;}}
+/* 2026-12-21 Quinn: 记住背到第几张, 刷新/重进接着背, 不再每次从头点.
+   按筛选范围 (课次/分类/掌握状态/搜索词) 分别存 localStorage: {词id, 序号}.
+   恢复优先按词id找 (词表顺序变了也不丢), 词不在当前范围时用序号兜底
+   (如在「未掌握」里标已掌握, 下一词顶到原位置, 不跳回第一张). */
+const FLASHCARD_POS_KEY='kotonoha.vocab.flashcardPos.v1';
+function flashcardScopeKey(){return [vocabLessonFilter.enabled?('L'+vocabLessonFilter.lesson):'all',selectedVocabularyCategory,vocabularyStatusFilter,($('search')?.value||'').trim().toLowerCase()].join('|');}
+function loadFlashcardPos(){try{const v=JSON.parse(localStorage.getItem(FLASHCARD_POS_KEY)||'{}');return v&&typeof v==='object'?v:{};}catch(e){return {};}}
+function saveFlashcardPos(){const w=flashcardDeck[flashcardIndex];if(!w)return;try{const all=loadFlashcardPos();all[flashcardScopeKey()]={id:w.id,index:flashcardIndex};localStorage.setItem(FLASHCARD_POS_KEY,JSON.stringify(all));}catch(e){}}
+function restoreFlashcardPos(list){const saved=loadFlashcardPos()[flashcardScopeKey()];if(!saved||!list.length)return 0;const byId=list.findIndex(w=>w.id===saved.id);if(byId>=0)return byId;const idx=parseInt(saved.index,10);return Number.isInteger(idx)?Math.min(Math.max(idx,0),list.length-1):0;}
+function syncFlashcardDeck(){const list=getFilteredFlashcardWords(),key=list.map(w=>w.id).join('|');if(key!==flashcardFilterKey){cancelFlashcardSpeechCheck(true);flashcardDeck=list;flashcardFilterKey=key;flashcardIndex=restoreFlashcardPos(list);}}
 function renderFlashcard(){
  const root=$('flashcardCard');if(!root)return;
+ try{bindFlashcardSwipe();}catch(error){}
  const reveal=node=>{
   if(!node)return;
   node.hidden=false;
@@ -1231,12 +1241,13 @@ function renderFlashcard(){
   write('flashcardJapanese','请调整搜索或分类');
   ['flashcardKana','flashcardMeaning','flashcardMeta','flashcardExtra'].forEach(id=>write(id,''));
   const illustration=$('flashcardIllustration');if(illustration)illustration.replaceChildren();
-  ['flashcardKnown','flashcardAudio','flashcardPrevious','flashcardNext','flashcardShuffle','flashcardSpeech'].forEach(id=>{const node=$(id);if(node)node.disabled=true;});
+  ['flashcardKnown','flashcardAudio','flashcardPrevious','flashcardShuffle','flashcardSpeech'].forEach(id=>{const node=$(id);if(node)node.disabled=true;});
   write('flashcardSpeechStatus','');
   const bubble=$('flashcardEncouragementBubble');if(bubble)bubble.hidden=true;
   return;
  }
  root.dataset.wordId=w.id;
+ try{saveFlashcardPos();}catch(error){}
  try{window.KotonohaAudio?.preloadEntry?.(w.id);const nx=flashcardDeck[(flashcardIndex+1)%flashcardDeck.length];if(nx&&nx.id!==w.id)window.KotonohaAudio?.preloadEntry?.(nx.id);}catch(error){}
  write('flashcardProgress',(flashcardIndex+1)+' / '+flashcardDeck.length);
  const japanese=$('flashcardJapanese');
@@ -1255,13 +1266,41 @@ function renderFlashcard(){
   extra=(w.pos==='动词'||w.pos==='verb')?'动词分类：'+(w.verbType||w.verbClass||'待核验')+' · 辞书形：'+(w.dictionary||w.jp):(w.pos==='い形容词'||w.pos==='な形容词')?'形容词分类：'+w.pos:'主题：'+vocabCategoryLabel(w.category)+'。记住读音、词义和使用场景。';
  }catch(error){extra='主题：'+String(w.category??'')+'。';}
  write('flashcardExtra',extra);
- ['flashcardAudio','flashcardPrevious','flashcardNext','flashcardShuffle','flashcardKnown'].forEach(id=>{const node=$(id);if(node)node.disabled=false;});
+ ['flashcardAudio','flashcardPrevious','flashcardShuffle','flashcardKnown'].forEach(id=>{const node=$(id);if(node)node.disabled=false;});
  const known=Array.isArray(state.known)&&state.known.includes(w.id);
  const knownButton=$('flashcardKnown');
  if(knownButton)knownButton.textContent=known?'取消已掌握':'已掌握';
 }
 function nextFlashcard(){if(!flashcardDeck.length)return;cancelFlashcardSpeechCheck(true);if(!flashcardDeck.length)return;flashcardIndex=(flashcardIndex+1)%flashcardDeck.length;renderFlashcard();}
 function previousFlashcard(){if(!flashcardDeck.length)return;cancelFlashcardSpeechCheck(true);flashcardIndex=(flashcardIndex-1+flashcardDeck.length)%flashcardDeck.length;renderFlashcard();}
+/* 2026-12-21 Quinn: 词汇卡左右滑切词 (左滑下一张/右滑上一张, 与原按钮一样循环),
+   底部「下一张」按钮已去除. 防误触: 横向位移>=48px 且明显大于纵向才切,
+   竖向滚动 (touch-action:pan-y) 不切; 从按钮/输入框上起手不切;
+   切词后吞掉紧随的 click, 避免误触发发音/跟读. renderFlashcard 会预载新词+下一词音频. */
+let flashcardSwipeBound=false,flashcardSwipeSuppressClickUntil=0;
+function bindFlashcardSwipe(){
+ const card=$('flashcardCard');if(!card||flashcardSwipeBound)return;flashcardSwipeBound=true;
+ let startX=0,startY=0,startT=0,tracking=false;
+ card.addEventListener('touchstart',event=>{
+  tracking=false;
+  if(event.touches.length!==1)return;
+  if(event.target.closest&&event.target.closest('button,select,input,textarea,a,.flashcard-actions-grid,.flashcard-nav-grid,.koto-vocab-progress-row'))return;
+  const t=event.touches[0];startX=t.clientX;startY=t.clientY;startT=Date.now();tracking=true;
+ },{passive:true});
+ card.addEventListener('touchend',event=>{
+  if(!tracking)return;tracking=false;
+  if(event.changedTouches.length!==1)return;
+  const t=event.changedTouches[0],dx=t.clientX-startX,dy=t.clientY-startY;
+  if(Date.now()-startT>1000)return;
+  if(Math.abs(dx)<48||Math.abs(dx)<Math.abs(dy)*1.4)return;
+  flashcardSwipeSuppressClickUntil=Date.now()+400;
+  if(dx<0)nextFlashcard();else previousFlashcard();
+ },{passive:true});
+ card.addEventListener('touchcancel',()=>{tracking=false;},{passive:true});
+ card.addEventListener('click',event=>{
+  if(Date.now()<flashcardSwipeSuppressClickUntil){event.preventDefault();event.stopPropagation();}
+ },true);
+}
 function shuffleFlashcards(){cancelFlashcardSpeechCheck(true);syncFlashcardDeck();for(let i=flashcardDeck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[flashcardDeck[i],flashcardDeck[j]]=[flashcardDeck[j],flashcardDeck[i]];}flashcardIndex=0;renderFlashcard();}
 function playFlashcardAudio(){const w=flashcardDeck[flashcardIndex];if(!w)return;try{if('speechSynthesis'in window)window.speechSynthesis.cancel();}catch(error){}speakEntry(w.id,w.jp);}
 function markFlashcardKnown(){const w=flashcardDeck[flashcardIndex];if(!w)return;const saved=commitState(s=>{const index=s.known.indexOf(w.id);if(index>=0)s.known.splice(index,1);else s.known.push(w.id);});if(saved)renderFlashcard();}
