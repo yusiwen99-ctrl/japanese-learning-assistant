@@ -1091,9 +1091,8 @@ const enhanceVocab=()=>{
   addThumbs();
   const wl=document.getElementById('wordList');
   if(wl)new MutationObserver(addThumbs).observe(wl,{childList:true});
-  const navPrev=document.getElementById('flashcardPrevious'),navNext=document.getElementById('flashcardNext'),navShuffle=document.getElementById('flashcardShuffle');
+  const navPrev=document.getElementById('flashcardPrevious'),navShuffle=document.getElementById('flashcardShuffle');
   if(navPrev)navPrev.textContent='‹ 上一张';
-  if(navNext)navNext.textContent='下一张 ›';
   if(navShuffle)navShuffle.textContent='⇄ 随机';
   syncVocabScene();setTimeout(syncVocabScene,600);setTimeout(syncVocabScene,1800);
 };

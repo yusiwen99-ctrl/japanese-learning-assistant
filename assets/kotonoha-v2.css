@@ -2768,3 +2768,8 @@ body.koto-v2 #koto-course-detail-mount [data-course-panel="grammar"] .lesson b{d
 body.koto-v2 #koto-practice-content #flashcardIllustration{width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:1/1!important;overflow:hidden!important}
 body.koto-v2 #koto-practice-content #flashcardIllustration img.koto-vocab-scene{width:100%!important;height:100%!important;aspect-ratio:1/1!important;object-fit:cover!important;border-radius:16px!important;display:block!important}
 body.koto-v2 #vocab{padding-bottom:28px!important}
+
+/* vocab-swipe-1 (2026-12-21 Quinn): 词汇卡左右滑切词, 去掉「下一张」按钮.
+   pan-y 让竖向滚动照常, 横向滑动交给 JS; 图片不拖拽不选中, 防滑到一半拖图. */
+body.koto-v2 #flashcardCard{touch-action:pan-y}
+body.koto-v2 #flashcardIllustration img.koto-vocab-scene{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
