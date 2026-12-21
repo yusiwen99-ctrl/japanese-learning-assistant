@@ -1046,7 +1046,7 @@ const enhanceVocab=()=>{
   document.querySelector('#flashcardCard .flashcard-feedback-preferences')?.remove();
   document.querySelector('#flashcardCard .flashcard-guidance')?.remove();
   const head=document.querySelector('#flashcardCard > .row');
-  if(head)head.innerHTML='<b>単語カード</b><span class="pill" id="flashcardProgress">'+(document.getElementById('flashcardProgress')?.textContent||'')+'</span>';
+  if(head)head.innerHTML='<b>単語カード</b><span class="koto-vocab-head-right"><button type="button" id="flashcardFirst" class="koto-vocab-first-btn" onclick="goFirstFlashcard()">回到第一张</button><span class="pill" id="flashcardProgress">'+(document.getElementById('flashcardProgress')?.textContent||'')+'</span></span>';
   const list=document.getElementById('wordList');
   if(list&&!document.getElementById('koto-vocab-next-label')){
     const lab=document.createElement('p');lab.id='koto-vocab-next-label';lab.className='koto-vocab-next-label';lab.textContent='次の単語';
