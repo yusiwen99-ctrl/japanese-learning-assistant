@@ -2605,7 +2605,7 @@
     "status": "classified",
     "accent": "2",
     "example": "少し勉強します。",
-    "exampleZh": "好好地学习。",
+    "exampleZh": "稍微学习一下。",
     "pos": "副词",
     "accentSource": "Kanjium-derived dictionary (existing)"
   },
@@ -2623,8 +2623,8 @@
     "source": "课程词汇",
     "status": "classified",
     "accent": "2",
-    "example": "あまり勉強します。",
-    "exampleZh": "好好地学习。",
+    "example": "あまり勉強しません。",
+    "exampleZh": "不太学习。",
     "pos": "副词",
     "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
@@ -2642,8 +2642,8 @@
     "source": "课程词汇",
     "status": "classified",
     "accent": "0",
-    "example": "とても勉強します。",
-    "exampleZh": "好好地学习。",
+    "example": "とても忙しいです。",
+    "exampleZh": "非常忙。",
     "pos": "副词",
     "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
@@ -2662,7 +2662,7 @@
     "status": "classified",
     "accent": "1",
     "example": "よく勉強します。",
-    "exampleZh": "好好地学习。",
+    "exampleZh": "经常好好学习。",
     "pos": "副词",
     "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
@@ -2681,7 +2681,7 @@
     "status": "classified",
     "accent": "3",
     "example": "たくさん勉強します。",
-    "exampleZh": "好好地学习。",
+    "exampleZh": "学很多。",
     "pos": "副词",
     "accentSource": "人工补录（东京音常见N5词表，2026-12-18；不确定者按0型）"
   },
