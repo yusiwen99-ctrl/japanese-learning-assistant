@@ -2887,3 +2887,10 @@ body.koto-v2 .koto-forms-mantra small{display:block;font-size:11px;font-weight:7
 .koto-forms-mantra b{display:block;margin:5px 0 4px;font-size:clamp(16px,4.6vw,20px);color:#24402F;white-space:nowrap}
 .koto-forms-mantra span{display:block;font-size:12px;color:#4C6448}
 @media (max-width:380px){.koto-forms-flow .koto-method-arrow{display:none}.koto-forms-flow{gap:4px}}
+.koto-forms-pitfalls{background:#FAEFE0;border-radius:14px;padding:12px 13px 4px;margin-top:2px}
+.koto-forms-pitfalls p{margin:0 0 9px;font-size:13.5px;line-height:1.65;color:#3D4A3F}
+.koto-forms-pitfalls b{color:#24402F}
+.koto-forms-examples{display:flex;flex-wrap:wrap;gap:6px}
+.koto-forms-examples span{background:#FFF9F0;border-radius:9px;padding:5px 9px;font-family:var(--font-serif);font-size:13.5px;color:#24402F;white-space:nowrap}
+body.koto-v2 .koto-forms-examples span.is-wrong{color:#8A3F22!important}
+.koto-forms-examples s{text-decoration-thickness:2px}
