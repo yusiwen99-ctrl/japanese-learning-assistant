@@ -349,6 +349,103 @@ function buildGuideMethodCard(onPlay) {
   return card;
 }
 
+// 变形顺序卡（2026-12-22 Quinn 确认）：方法卡下面，动词五形一条线+
+// ます四变形+て形音便+形容词/名词四变形，对应言和 N5 1～25 课。
+// 例词点按发音复用防懵锦囊现有 onPlay（与方法卡例句同一条路），不动音频引擎。
+function buildGuideFormsCard(onPlay) {
+  const card = document.createElement('article');
+  card.className = 'koto-method-card koto-forms-card is-open';
+  card.dataset.search = '变形 变形顺序 辞书形 ます形 て形 ない形 た形 音便 形容词 名词 あります います 连接口诀';
+  const verbRows = [
+    ['食べる','食べます','食べて','食べない','食べた','二类・吃'],
+    ['行く','行きます','行って','行かない','行った','一类・去　★行って特殊'],
+    ['飲む','飲みます','飲んで','飲まない','飲んだ','一类・喝'],
+    ['する','します','して','しない','した','三类・做'],
+    ['来る','来ます','来て','来ない','来た','三类・来'],
+  ];
+  const rowsHtml = verbRows.map(r => `
+        <div class="koto-forms-row">
+          ${r.slice(0,5).map((w,i) => `<button type="button" class="koto-forms-word${i===1?' is-masu':''}" data-say="${w}" aria-label="播放 ${w}">${w}</button>`).join('')}
+          <span class="koto-forms-rownote">${r[5]}</span>
+        </div>`).join('');
+  card.innerHTML = `
+    <button type="button" class="koto-method-head" aria-expanded="true">
+      <span class="koto-method-badge">变形</span>
+      <span class="koto-method-headmain">
+        <span class="koto-method-title">变形顺序・小尾巴对照</span>
+        <small>辞书形到た形一条线排过去，先礼貌体，后原形</small>
+      </span>
+      <span class="koto-guide-chevron" aria-hidden="true">›</span>
+    </button>
+    <div class="koto-method-body">
+      <h4 class="koto-method-subtitle">动词・一条线（点词听发音）</h4>
+      <div class="koto-forms-flow" aria-label="动词五形顺序">
+        <span class="koto-forms-step is-dict"><b>辞书形</b><small>原形・查字典</small><small>第22课</small></span><span class="koto-method-arrow" aria-hidden="true">→</span>
+        <span class="koto-forms-step is-masu"><b>ます形</b><small>礼貌体・日常说</small><small>第6课</small></span><span class="koto-method-arrow" aria-hidden="true">→</span>
+        <span class="koto-forms-step is-te"><b>て形</b><small>连接扣</small><small>第7课</small></span><span class="koto-method-arrow" aria-hidden="true">→</span>
+        <span class="koto-forms-step is-nai"><b>ない形</b><small>否定</small><small>第21课*</small></span><span class="koto-method-arrow" aria-hidden="true">→</span>
+        <span class="koto-forms-step is-ta"><b>た形</b><small>过去・经验</small><small>第18/23课</small></span>
+      </div>
+      <p class="koto-forms-note">* ない形在第21课义务表达里正式用，先认脸。</p>
+      <div class="koto-forms-rows">${rowsHtml}
+      </div>
+      <h4 class="koto-method-subtitle">ます形四变形・第6课</h4>
+      <div class="koto-forms-chips">
+        <span><b>ます</b><small>现在肯定</small></span>
+        <span><b>ません</b><small>现在否定</small></span>
+        <span><b>ました</b><small>过去肯定</small></span>
+        <span><b>ませんでした</b><small>过去否定</small></span>
+      </div>
+      <h4 class="koto-method-subtitle">て形音便・第7课</h4>
+      <div class="koto-forms-onbin">
+        <span>く → <b>いて</b></span><span>ぐ → <b>いで</b></span>
+        <span>む・ぶ・ぬ → <b>んで</b></span><span>う・つ・る → <b>って</b></span>
+        <span>す → <b>して</b></span><span>行く → <b>行って</b> ★特殊</span>
+      </div>
+      <p class="koto-forms-note">た形不用另背：把て换た、で换だ（食べて→食べた、飲んで→飲んだ）。</p>
+      <h4 class="koto-method-subtitle">形容词・第8课</h4>
+      <p class="koto-forms-group">い形　おいしい（好吃）</p>
+      <div class="koto-forms-table">
+        <span>现在肯定</span><b>おいしいです</b>
+        <span>现在否定</span><b>おいしくないです</b>
+        <span>过去肯定</span><b>おいしかったです</b>
+        <span>过去否定</span><b>おいしくなかったです</b>
+        <span>连名词</span><b>おいしいりんご（い直贴）</b>
+      </div>
+      <p class="koto-forms-group">な形　静か（安静）　★きれい是卧底、いい→よくない</p>
+      <div class="koto-forms-table">
+        <span>现在肯定</span><b>静かです</b>
+        <span>现在否定</span><b>静かではありません</b>
+        <span>过去肯定</span><b>静かでした</b>
+        <span>过去否定</span><b>静かではありませんでした</b>
+        <span>连名词</span><b>静かな部屋（な加な）</b>
+      </div>
+      <h4 class="koto-method-subtitle">名词・第1课起</h4>
+      <div class="koto-forms-table">
+        <span>现在肯定</span><b>学生です</b>
+        <span>现在否定</span><b>学生ではありません</b>
+        <span>过去肯定</span><b>学生でした</b>
+        <span>过去否定</span><b>学生ではありませんでした</b>
+        <span>连名词</span><b>日本語の本（名加の）</b>
+      </div>
+      <p class="koto-forms-note koto-forms-aru">あります＝东西有、在　・　います＝人/动物有、在（第5课）</p>
+      <div class="koto-forms-mantra">
+        <small>连接口诀</small>
+        <b>动用て，い直贴，な加な，名加の</b>
+        <span>看句四步：先看句尾小尾巴，再找助词拼乐高</span>
+      </div>
+    </div>`;
+  const head = card.querySelector('.koto-method-head');
+  const body = card.querySelector('.koto-method-body');
+  head.addEventListener('click', () => {
+    const open = card.classList.toggle('is-open');
+    body.hidden = !open;
+    head.setAttribute('aria-expanded', String(open));
+  });
+  card.querySelectorAll('[data-say]').forEach(btn => btn.addEventListener('click', () => onPlay && onPlay(btn.dataset.say)));
+  return card;
+}
+
 // 渲染新版防懵锦囊 N5 25课：课次目录手风琴，一次展开一课（内容不改）
 export function mountGuideN5(container, guideList, { onPlay } = {}) {
   if (!container) return;
@@ -359,6 +456,8 @@ export function mountGuideN5(container, guideList, { onPlay } = {}) {
   container.appendChild(searchWrap);
   const methodCard = buildGuideMethodCard(onPlay);
   container.appendChild(methodCard);
+  const formsCard = buildGuideFormsCard(onPlay);
+  container.appendChild(formsCard);
   const list = document.createElement('div');
   list.className = 'koto-guide-list';
   container.appendChild(list);
@@ -411,6 +510,8 @@ export function mountGuideN5(container, guideList, { onPlay } = {}) {
     let shown = 0;
     const methodHit = !q || methodCard.dataset.search.includes(q);
     methodCard.hidden = !methodHit; if (methodHit) shown++;
+    const formsHit = !q || formsCard.dataset.search.includes(q);
+    formsCard.hidden = !formsHit; if (formsHit) shown++;
     items.forEach(it => { const hit = !q || it.dataset.search.includes(q); it.hidden = !hit; if (hit) shown++; });
     empty.hidden = shown > 0;
   });
