@@ -1,7 +1,7 @@
-import { initKotonohaV2 } from './kotonoha-v2-init.js?v=20261222-guide-forms-2';
+import { initKotonohaV2 } from './kotonoha-v2-init.js?v=20261223-date-capsule-1';
 // 与 init.js 用完全相同的 specifier，保证同一模块实例、同一张随机主图
 import { KOTONOHA_CONFIG } from './kotonoha-v2-config.js?v=20261221-hero-bag-1';
-import { annotateFurigana } from './kotonoha-v2-renderers.js?v=20261222-guide-forms-2';
+import { annotateFurigana } from './kotonoha-v2-renderers.js?v=20261223-date-capsule-1';
 
 const waitFor = (test, timeout = 25000) => new Promise(resolve => {
   const started = Date.now();
@@ -2333,11 +2333,34 @@ async function boot() {
   syncShellSummary();
   window.setInterval(syncShellSummary, 1000);
 
-  // greeting date + hero clock
+  // 首页日期胶囊 (Quinn 2026-12-23): 动态当天日期星期+整行读音, 点按同步发声
+  // (iOS 须在点击手势内同步触发 speechSynthesis, 不走异步引擎超时路径)
   const now=new Date();
   const weekdays=['日曜日','月曜日','火曜日','水曜日','木曜日','金曜日','土曜日'];
-  const dateEl=document.getElementById('koto-hero-date');
-  if(dateEl)dateEl.textContent=(now.getMonth()+1)+'月'+now.getDate()+'日・'+weekdays[now.getDay()];
+  const weekdayKana=['にちようび','げつようび','かようび','すいようび','もくようび','きんようび','どようび'];
+  const monthKana=['いちがつ','にがつ','さんがつ','しがつ','ごがつ','ろくがつ','しちがつ','はちがつ','くがつ','じゅうがつ','じゅういちがつ','じゅうにがつ'];
+  const dayKana=['ついたち','ふつか','みっか','よっか','いつか','むいか','なのか','ようか','ここのか','とおか','じゅういちにち','じゅうににち','じゅうさんにち','じゅうよっか','じゅうごにち','じゅうろくにち','じゅうしちにち','じゅうはちにち','じゅうくにち','はつか','にじゅういちにち','にじゅうににち','にじゅうさんにち','にじゅうよっか','にじゅうごにち','にじゅうろくにち','にじゅうしちにち','にじゅうはちにち','にじゅうくにち','さんじゅうにち','さんじゅういちにち'];
+  const dateMain=(now.getMonth()+1)+'月'+now.getDate()+'日・'+weekdays[now.getDay()];
+  const dateKana=monthKana[now.getMonth()]+' '+dayKana[now.getDate()-1]+'・'+weekdayKana[now.getDay()];
+  const dateMainEl=document.getElementById('koto-date-main');
+  const dateKanaEl=document.getElementById('koto-date-kana');
+  if(dateMainEl)dateMainEl.textContent=dateMain;
+  if(dateKanaEl)dateKanaEl.textContent=dateKana;
+  const dateCapsule=document.getElementById('koto-date-capsule');
+  if(dateCapsule){
+    dateCapsule.setAttribute('aria-label',dateMain+' '+dateKana);
+    dateCapsule.addEventListener('click',()=>{
+      try{
+        if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined')return;
+        window.speechSynthesis.cancel();
+        const u=new SpeechSynthesisUtterance(dateKana.replace('・','、'));
+        u.lang='ja-JP'; u.rate=0.9;
+        const voice=(window.speechSynthesis.getVoices()||[]).find(v=>/^ja([-_]|$)/i.test(v.lang||''));
+        if(voice)u.voice=voice;
+        window.speechSynthesis.speak(u);
+      }catch(e){}
+    });
+  }
 
 
   const learnSearch=document.getElementById('koto-learn-search');

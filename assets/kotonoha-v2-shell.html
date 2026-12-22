@@ -13,16 +13,16 @@
   <section class="koto-view" data-koto-view="home">
     <div class="koto-greeting-block">
       <div class="koto-greeting-main">
-        <div id="koto-hero-greeting">こんにちは。</div>
-        <div id="koto-hero-date"></div>
-        <div id="koto-hero-weather"></div>
+        <button type="button" id="koto-date-capsule" class="koto-date-capsule" aria-label="今日の日付を聞く">
+          <span class="koto-date-main" id="koto-date-main"></span>
+          <span class="koto-date-kana" id="koto-date-kana"></span>
+        </button>
         <div class="koto-home-tools">
           <button type="button" id="koto-btn-search">⌕ 検索</button>
           <button type="button" id="koto-btn-furigana" aria-pressed="true">あ 振假名 · 开</button>
           <button type="button" id="koto-btn-library" data-koto-open="reading-library" aria-label="短文の図書館へ">図書館</button>
         </div>
       </div>
-      <div class="koto-greeting-vertical" aria-hidden="true"><i>毎日の、</i><i>ことばの</i><i>時間。</i><span></span></div>
     </div>
     <figure class="koto-hero-figure">
       <div id="koto-hero-box">

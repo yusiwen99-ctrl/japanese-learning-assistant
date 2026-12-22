@@ -4,8 +4,8 @@
  *       四栏导航切换 + 振假名开关 + 防懵锦囊 25 课 + 助词墙
  *       原有 timer.js / storage.js / backup.js 通过 adapters 回调接入
  * ========================================================= */
-import { KOTONOHA_CONFIG, loadKotonohaDatasets, resolveHeroWeather } from './kotonoha-v2-config.js?v=20261221-hero-bag-1';
-import { mountGuideN5, mountParticleWall, mountLessonLego } from './kotonoha-v2-renderers.js?v=20261222-guide-forms-2';
+import { KOTONOHA_CONFIG, loadKotonohaDatasets } from './kotonoha-v2-config.js?v=20261221-hero-bag-1';
+import { mountGuideN5, mountParticleWall, mountLessonLego } from './kotonoha-v2-renderers.js?v=20261223-date-capsule-1';
 
 export async function initKotonohaV2(adapters = {}) {
   const {
@@ -68,19 +68,11 @@ export async function initKotonohaV2(adapters = {}) {
   });
   syncFuriganaBtn();
 
-  // 3. 首页主图随机池 17 张：问候语按时段、主图每次打开随机一张，
-  // 大阪天气异步补天气行（不换图）；固定大阪不用定位，不阻塞启动。
-  const greetEl = document.getElementById('koto-hero-greeting');
-  const weatherEl = document.getElementById('koto-hero-weather');
+  // 3. 首页主图随机池：每次打开抽一张（不绑定天气、不换图）；
+  // 日期胶囊由 bridge 填当天日期星期与读音，点按发声。
   const heroImg = document.getElementById('koto-hero-img');
   const heroNow = KOTONOHA_CONFIG.heroByHour(new Date().getHours());
-  if (greetEl) greetEl.textContent = heroNow.greeting + '。';
   if (heroImg && KOTONOHA_CONFIG.heroImagesReady) { heroImg.src = `./images/hero/${heroNow.key}.svg`; heroImg.style.display='block'; }
-  resolveHeroWeather(new Date()).then(heroState => {
-    if (greetEl) greetEl.textContent = heroState.greeting + '。';
-    if (weatherEl) weatherEl.textContent = heroState.weatherLine;
-    if (heroImg && heroState.key && KOTONOHA_CONFIG.heroImagesReady) { heroImg.src = `./images/hero/${heroState.key}.svg`; heroImg.style.display='block'; }
-  }).catch(() => {});
 
   // 4. 加载两份现成 JSON（176 条例句 + 防懵锦囊 N5 25 课）
   const { legoExamples, guideN5 } = await loadKotonohaDatasets();
