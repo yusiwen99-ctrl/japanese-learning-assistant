@@ -355,7 +355,7 @@ function buildGuideMethodCard(onPlay) {
 function buildGuideFormsCard(onPlay) {
   const card = document.createElement('article');
   card.className = 'koto-method-card koto-forms-card is-open';
-  card.dataset.search = '变形 变形顺序 辞书形 ます形 て形 ない形 た形 音便 形容词 名词 あります います 连接口诀';
+  card.dataset.search = '变形 变形顺序 辞书形 ます形 て形 ない形 た形 音便 形容词 名词 あります います 连接口诀 第八课 易卡点 きれい いい 句尾不加な くて';
   const verbRows = [
     ['食べる','食べます','食べて','食べない','食べた','二类・吃'],
     ['行く','行きます','行って','行かない','行った','一类・去　★行って特殊'],
@@ -433,6 +433,14 @@ function buildGuideFormsCard(onPlay) {
         <small>连接口诀</small>
         <b>动用て，い直贴，な加な，名加の</b>
         <span>看句四步：先看句尾小尾巴，再找助词拼乐高</span>
+      </div>
+      <h4 class="koto-method-subtitle">第八课易卡点</h4>
+      <div class="koto-forms-pitfalls">
+        <p><b>两个卧底死记：</b>きれい是な形（きれいな部屋・きれいで）；いい换よ（よくない・よかった・よくなかった）。</p>
+        <p><b>句尾不加な：</b>修饰名词才加な，站句尾不加。</p>
+        <p class="koto-forms-examples"><span>✅ 静かな部屋</span><span>✅ 部屋は静かです</span><span class="is-wrong">❌ <s>部屋は静かなです</s></span></p>
+        <p><b>连接形「又…又…」：</b>い形去い＋くて，な形＋で。</p>
+        <p class="koto-forms-examples"><span>安くて便利です</span><span>静かできれいです</span></p>
       </div>
     </div>`;
   const head = card.querySelector('.koto-method-head');
