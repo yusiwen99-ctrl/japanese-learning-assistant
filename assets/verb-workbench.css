@@ -50,3 +50,12 @@
 .vw-tip.is-open{border-color:#c9d5c8;box-shadow:0 4px 16px #343b360b}
 .vw-step-note{color:var(--muted)!important;background:#f4f2ed;border:1px solid #e8e4db;border-radius:10px;padding:10px 12px;line-height:1.65}
 @media(max-width:420px){.vw-tip-heading{min-height:64px;padding:14px 44px 14px 14px;align-items:flex-start}}
+
+/* Search + godan sound-change capsules (two columns, five teams) */
+.vw-search{width:100%;margin:0 0 10px;min-height:46px;padding:10px 14px;border-radius:12px;background:#fff9f0}
+.vw-search-empty{grid-column:1/-1;margin:0;padding:14px;border-radius:12px;background:#f5f2eb;color:var(--muted);line-height:1.6;text-align:center}
+.vw-sound-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;margin:12px 0}
+.vw-sound-team,.vw-sound-result{display:flex;align-items:center;justify-content:center;min-height:42px;padding:8px 10px;border:1px solid var(--line);border-radius:99px;background:#fffdf8;color:#8a9186;font-family:var(--font-japanese);font-size:16px;font-weight:700;line-height:1.35;text-align:center;overflow-wrap:anywhere}
+.vw-sound-team.active{background:#596d5c;border-color:#596d5c;color:#fff;box-shadow:0 4px 14px #596d5c33}
+.vw-sound-result.active{background:#f5e5dc;border-color:#d9a184;color:#8b5038;box-shadow:0 4px 14px #d9a18433}
+.vw-sound-note{margin:0 0 10px;padding:9px 12px;border-radius:10px;background:#fff8f2;color:#8b5038;font-size:13px;line-height:1.6}
