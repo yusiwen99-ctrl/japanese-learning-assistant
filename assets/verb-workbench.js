@@ -21,7 +21,7 @@ const tips=[
 let current=Math.max(0,verbs.findIndex(v=>v.word==='行く')),filter='全部',form='ます',sourcePage='home',sourceScroll=0,sourceExpandedLevels=['N5'],active=false,diagnosisStep=0;
 const $=id=>document.getElementById(id);
 function kind(v){if(v.word.endsWith('来る'))return 'カ変';if(v.word.endsWith('する'))return 'サ変';if(v.type==='一')return '五段';if(v.type==='二')return '一段';if(traps.includes(v.word))return '五段';return v.word.endsWith('る')?'一段':'五段';}
-function filterKind(label){return label==='一类'?'五段':label==='二类'?'一段':label==='三类'?'特殊':'全部';}
+function filterKind(label){return label.startsWith('一类')?'五段':label.startsWith('二类')?'一段':label.startsWith('三类')?'特殊':'全部';}
 function forms(v){
  const t=kind(v),w=v.word,k=v.kana;
  if(t==='カ変'||t==='サ変'){
@@ -57,16 +57,16 @@ function renderVerb(){
  const wordChars=[...v.word],wordBeforeRu=endsRu?wordChars[wordChars.length-2]:'',kanaStem=endsRu?v.kana.slice(0,-1):v.kana,wordUsesKana=/[ぁ-んァ-ン]/.test(wordBeforeRu),wordPrefix=wordUsesKana?v.word.slice(0,-2):v.word.slice(0,-1),wordHighlight=wordUsesKana?wordBeforeRu:v.word.slice(0,-1),kanaHighlight=wordUsesKana?kanaStem.slice(-1):kanaStem;
  const thirdStep=endsRu&&!isSpecial?'<p>第 3 步：看「る」前面那个音！</p><div class="vw-highlight"><span class="vw-highlight-word">'+wordPrefix+'<b>'+wordHighlight+'</b><i>る</i></span><span class="vw-highlight-kana">'+(wordUsesKana?kanaStem.slice(0,-1):'')+'<b>'+kanaHighlight+'</b><i>る</i></span></div><small>红色标出「る」前面的部分：例如「帰る」看「帰／かえ」，「食べる」看「べ」。</small><div class="vw-actions">'+stepButton('ie','i 段 / e 段',3,canStep3)+stepButton('auo','a 段 / u 段 / o 段',3,canStep3)+'</div>'+(!canStep3?'<p class="vw-step-lock">🔒 请先正确完成第 1、2 步，再判断「る」前面的音。</p>':''):'<p class="vw-step-lock vw-step-note">当前动词不涉及「る」前假名判断，无需执行第 3 步</p>';
  $('vw-verb-list').innerHTML=verbs.filter(x=>filter==='全部'||(filterKind(filter)==='特殊'?(kind(x)==='カ変'||kind(x)==='サ変'):kind(x)===filterKind(filter))).map(x=>'<button class="vw-pick '+(x.word===v.word?'active':'')+'" data-pick="'+verbs.indexOf(x)+'"><b>'+x.word+'</b><small>'+x.kana+' · '+x.meaning+'</small></button>').join('');
- $('vw-target').innerHTML='<div class="vw-target-main"><span class="vw-level">'+(t==='五段'?'一类・规矩型':t==='一段'?'二类・好拆型':t==='カ変'?'カ変':'サ変')+'</span><strong>'+v.word+'</strong><span>'+v.kana+'　｜　'+v.meaning+'</span><button class="secondary" data-say="'+v.word+'">朗读这个词</button></div>'+
+ $('vw-target').innerHTML='<div class="vw-target-main"><span class="vw-level">'+(t==='五段'?'一类（五段动词）・规矩型':t==='一段'?'二类（一段动词）・好拆型':t==='カ変'?'三类（不规则）・カ変':'三类（不规则）・サ変')+'</span><strong>'+v.word+'</strong><span>'+v.kana+'　｜　'+v.meaning+'</span><button class="secondary" data-say="'+v.word+'">朗读这个词</button></div>'+
  '<div class="vw-diagnosis"><h3>三步拆开看</h3>'+
  '<p>第 1 步：是不是特殊双雄？</p><div class="vw-actions">'+stepButton('special-yes','是，する／来る',1,true)+stepButton('special-no','不是',1,true)+'</div>'+
- (isSpecial?'<p class="vw-step-lock">✓ 这是特殊双雄，分类已提前锁定为三类；第 2、3 步无需判断。</p>':'')+
+ (isSpecial?'<p class="vw-step-lock">✓ 这是特殊双雄，分类已提前锁定为三类（不规则）；第 2、3 步无需判断。</p>':'')+
  '<p>第 2 步：尾巴是不是「る」？</p><div class="vw-actions">'+stepButton('ru-yes','是，最后是る',2,canStep2)+stepButton('ru-no','不是る结尾',2,canStep2)+'</div>'+
  (!canStep2&&!isSpecial?'<p class="vw-step-lock">🔒 请先正确完成第 1 步，再解锁这里。</p>':'')+
  thirdStep+
  '<p id="vw-feedback" class="vw-feedback" aria-live="polite">按 1 → 2 → 3 的顺序点选。答错可以重新选择。</p></div>'+
  '<div class="vw-build"><h3>乐高拼装台</h3><div class="vw-tabs"><button data-form="ます" class="'+(form==='ます'?'active':'')+'">礼貌体</button><button data-form="ない" class="'+(form==='ない'?'active':'')+'">否定体</button><button data-form="た" class="'+(form==='た'?'active':'')+'">过去式</button><button data-form="て" class="'+(form==='て'?'active':'')+'">请求 / 连接</button></div><p class="vw-rule">'+f.note+'</p><div class="vw-bricks"><span class="vw-core">'+f.stem+'</span><span>＋</span><span class="vw-ending">'+out.slice(f.stem.length)+'</span></div><strong class="vw-result">'+out+'</strong><button class="btn" data-say="'+out+'">朗读变形结果</button></div>'+
- (traps.includes(v.word)?'<div class="vw-trap"><b>⚠️ 小心伪二类陷阱</b><p>它虽然是「る」结尾，但它属于一类，不能只看词尾一刀切，要整词记住。礼貌形是「'+f.masu+'」。</p></div>':'');
+ (traps.includes(v.word)?'<div class="vw-trap"><b>⚠️ 小心伪二类（一段动词）陷阱</b><p>它虽然是「る」结尾，但它属于一类（五段动词），不能只看词尾一刀切，要整词记住。礼貌形是「'+f.masu+'」。</p></div>':'');
 }
 function answer(key){
  const step=key.startsWith('special-')?1:key.startsWith('ru-')?2:3;
@@ -80,18 +80,18 @@ function answer(key){
   ok=((t==='カ変'||t==='サ変'))===(key==='special-yes');
   if(ok){diagnosisStep=1;diagnosisAnswers={1:key};diagnosisResults={1:true};}
   else{diagnosisAnswers[1]=key;diagnosisResults[1]=false;msg=(t==='カ変'||t==='サ変')?'这是する／来る特殊动词，请选择「是」。':'它不是する／来る，请选择「不是」。';}
-  if(ok)msg=(t==='カ変'||t==='サ変')?'答对了！这是「'+t+'」动词，直接归三类。':'答对！不是特殊动词，继续看尾巴。';
+  if(ok)msg=(t==='カ変'||t==='サ変')?'答对了！这是「'+t+'」动词，直接归三类（不规则）。':'答对！不是特殊动词，继续看尾巴。';
  }else if(step===2){
   diagnosisStep=1;delete diagnosisAnswers[3];delete diagnosisResults[3];
   ok=(v.word.endsWith('る'))===(key==='ru-yes')&&t!=='カ変'&&t!=='サ変';
   diagnosisAnswers[2]=key;diagnosisResults[2]=ok;
   if(ok){diagnosisStep=key==='ru-yes'?2:3;diagnosisAnswers[3]=undefined;diagnosisResults[3]=undefined;}
-  msg=ok?(key==='ru-yes'?'对，最后是る，再看前面那个音。':'答对！不是る结尾，直接锁定一类。'):'再看词尾：最后一个假名是不是「る」？';
+  msg=ok?(key==='ru-yes'?'对，最后是る，再看前面那个音。':'答对！不是る结尾，直接锁定一类（五段动词）。'):'再看词尾：最后一个假名是不是「る」？';
  }else{
   const expected=ie?'ie':'auo';ok=key===expected;
   diagnosisAnswers[3]=key;diagnosisResults[3]=ok;
   if(ok)diagnosisStep=4;
-  msg=traps.includes(v.word)?(ok?'音段判断正确！但「'+v.word+'」是伪二类例外，最终仍属于一类。':'看清红色假名对应的音段，再选一次。记住它是伪二类例外。'):ok?(key==='ie'?'漂亮！这是 i/e 段，常规情况归二类。':'正确！这是 a/u/o 段，归一类。'):'看清「る」前面的假名，再选一次。';
+  msg=traps.includes(v.word)?(ok?'音段判断正确！但「'+v.word+'」是伪二类例外，最终仍属于一类（五段动词）。':'看清红色假名对应的音段，再选一次。记住它是伪二类（一段动词）例外。'):ok?(key==='ie'?'漂亮！这是 i/e 段，常规情况归二类（一段动词）。':'正确！这是 a/u/o 段，归一类（五段动词）。'):'看清「る」前面的假名，再选一次。';
  }
  if(ok){if(diagnosisStep>=3&&window.KotonohaSfx)window.KotonohaSfx.playPraise();else playPositiveCue();}else if(window.KotonohaSfx)window.KotonohaSfx.playAnswer(false);
  if(diagnosisStep===4)msg+=' 三步诊断完成！';
@@ -118,7 +118,7 @@ function mount(){
  let home=$('home'),courses=$('courses'),main=document.querySelector('main');if(!home||!courses||!main)return;
  function entries(){let e=document.createElement('div');e.className='vw-entry-grid';e.innerHTML='<button class="vw-entry vw-entry-tool" data-open="vw-workbench"><span>🔧 动词拆解工作台</span><small>N5 动词全收录（'+verbs.length+' 个），三步判断类别，顺手掌握变形</small></button><button class="vw-entry vw-entry-tips" data-open="vw-tips"><span>💡 自学防懵锦囊</span><small>前十课常见难点，用大白话一次讲清</small></button>';return e;}
  home.insertBefore(entries(),home.firstChild);courses.insertBefore(entries(),courses.firstChild);
- let work=document.createElement('section');work.id='vw-workbench';work.className='page hide';work.innerHTML='<button class="secondary vw-back" data-back>← 返回首页</button><h2 class="section">🔧 动词拆解工作台</h2><p class="sub">N5 动词全部在这里（共 '+verbs.length+' 个：一类 '+verbs.filter(v=>kind(v)==='五段').length+' · 二类 '+verbs.filter(v=>kind(v)==='一段').length+' · 三类 '+verbs.filter(v=>kind(v)==='サ変'||kind(v)==='カ変').length+'）。跟着三步走，再把词尾像积木一样换掉。</p><div class="vw-panel"><div class="vw-toolbar"><select id="vw-filter" class="field"><option>全部</option><option>一类</option><option>二类</option><option>三类</option></select><button class="btn" id="vw-random">随机换一个</button></div><div id="vw-verb-list" class="vw-verb-list"></div></div><div id="vw-target"></div>';
+ let work=document.createElement('section');work.id='vw-workbench';work.className='page hide';work.innerHTML='<button class="secondary vw-back" data-back>← 返回首页</button><h2 class="section">🔧 动词拆解工作台</h2><p class="sub">N5 动词全部在这里（共 '+verbs.length+' 个：一类（五段动词） '+verbs.filter(v=>kind(v)==='五段').length+' · 二类（一段动词） '+verbs.filter(v=>kind(v)==='一段').length+' · 三类（不规则） '+verbs.filter(v=>kind(v)==='サ変'||kind(v)==='カ変').length+'）。跟着三步走，再把词尾像积木一样换掉。</p><div class="vw-panel"><div class="vw-toolbar"><select id="vw-filter" class="field"><option>全部</option><option>一类（五段动词）</option><option>二类（一段动词）</option><option>三类（不规则）</option></select><button class="btn" id="vw-random">随机换一个</button></div><div id="vw-verb-list" class="vw-verb-list"></div></div><div id="vw-target"></div>';
  let tip=document.createElement('section');tip.id='vw-tips';tip.className='page hide';tip.innerHTML='<button class="secondary vw-back" data-back>← 返回首页</button><h2 class="section">💡 自学防懵锦囊</h2><p class="sub">每课一个最容易卡住的点。打开卡片就能看懂。</p><div class="vw-tip-filter"><button class="active" data-tip-filter="全部">全部</button>'+tips.map((x,i)=>'<button data-tip-filter="'+(i+1)+'">第'+(i+1)+'课</button>').join('')+'</div><div id="vw-tips-list"></div>';
  main.append(work,tip);renderVerb();renderTips();
 }
