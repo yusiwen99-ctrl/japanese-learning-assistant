@@ -8699,6 +8699,102 @@
       "lesson": "仓鼠日语",
       "category": "生活状态句",
       "speaker": "Nanami"
+    },
+    "reading26_1": {
+      "src": "audio/reading/ouchigohan_01.mp3.b64",
+      "text": "朝、市場で新鮮な豚足を買いました。",
+      "reading": "あさ、いちばでしんせんなとんそくをかいました。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading26_2": {
+      "src": "audio/reading/ouchigohan_02.mp3.b64",
+      "text": "まず、火で豚足の毛を焼いて、水でよく洗います。",
+      "reading": "まず、ひでとんそくのけをやいて、みずでよくあらいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading26_3": {
+      "src": "audio/reading/ouchigohan_03.mp3.b64",
+      "text": "それから、土鍋に入れますね。",
+      "reading": "それから、どなべにいれますね。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-NanamiNeural（相手）"
+    },
+    "reading26_4": {
+      "src": "audio/reading/ouchigohan_04.mp3.b64",
+      "text": "八角、香葉、桂皮、小茴香、干辣椒、皮付きのにんにく、醤油、氷砂糖を入れます。",
+      "reading": "はっかく、こうよう、けいひ、しょうういきょう、かんとうがらし、かわつきのにんにく、しょうゆ、こおりざとうをいれます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading26_5": {
+      "src": "audio/reading/ouchigohan_05.mp3.b64",
+      "text": "水を入れて、強火で沸かしてから、中火と弱火で40分ぐらい煮ます。",
+      "reading": "みずをいれて、つよびでわかしてから、ちゅうびとよわびでよんじゅっぷんぐらいにます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading26_6": {
+      "src": "audio/reading/ouchigohan_06.mp3.b64",
+      "text": "煮ている間に、二つ目の料理を作りましょう。生姜と葱のカニです。",
+      "reading": "にているあいだに、ふたつめのりょうりをつくりましょう。しょうがとねぎのカニです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-NanamiNeural（相手）"
+    },
+    "reading26_7": {
+      "src": "audio/reading/ouchigohan_07.mp3.b64",
+      "text": "サラダ油を入れて、生姜、大蒜、小米辣椒、葱を弱火でゆっくり炒めます。",
+      "reading": "サラダあぶらをいれて、しょうが、にんにく、こめとうがらし、ねぎをよわびでゆっくりいためます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading26_8": {
+      "src": "audio/reading/ouchigohan_08.mp3.b64",
+      "text": "カニを入れて、水と塩を入れて、蓋をして、強火で12分ぐらい蒸し焼きにします。",
+      "reading": "カニをいれて、みずとしおをいれて、ふたをして、つよびでじゅうにふんぐらいむしやきにします。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading26_9": {
+      "src": "audio/reading/ouchigohan_09.mp3.b64",
+      "text": "蓋を開けて、バジルを入れて、1分でできあがりです。",
+      "reading": "ふたをあけて、バジルをいれて、いっぷんでできあがりです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-NanamiNeural（相手）"
+    },
+    "reading26_10": {
+      "src": "audio/reading/ouchigohan_10.mp3.b64",
+      "text": "三つ目は青菜炒めです。鍋を洗って、サラダ油を入れます。",
+      "reading": "みっつめはあおないためです。なべをあらって、サラダあぶらをいれます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading26_11": {
+      "src": "audio/reading/ouchigohan_11.mp3.b64",
+      "text": "青菜、水、塩を入れます。",
+      "reading": "あおな、みず、しおをいれます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-NanamiNeural（相手）"
+    },
+    "reading26_12": {
+      "src": "audio/reading/ouchigohan_12.mp3.b64",
+      "text": "青菜がちょうどよく火が通ったら、お皿に入れて、できあがりです。",
+      "reading": "あおながちょうどよくひがとおったら、おさらにいれて、できあがりです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
     }
   },
   "textToEntry": {
@@ -10006,7 +10102,19 @@
     "包装が終わりました。": "trio_n4_l25_03",
     "機械を止めておきました。": "trio_n4_l25_04",
     "手伝っていただけませんか。": "trio_n4_l25_05",
-    "もう一度説明していただけませんか。": "trio_n4_l25_06"
+    "もう一度説明していただけませんか。": "trio_n4_l25_06",
+    "朝、市場で新鮮な豚足を買いました。": "reading26_1",
+    "まず、火で豚足の毛を焼いて、水でよく洗います。": "reading26_2",
+    "それから、土鍋に入れますね。": "reading26_3",
+    "八角、香葉、桂皮、小茴香、干辣椒、皮付きのにんにく、醤油、氷砂糖を入れます。": "reading26_4",
+    "水を入れて、強火で沸かしてから、中火と弱火で40分ぐらい煮ます。": "reading26_5",
+    "煮ている間に、二つ目の料理を作りましょう。生姜と葱のカニです。": "reading26_6",
+    "サラダ油を入れて、生姜、大蒜、小米辣椒、葱を弱火でゆっくり炒めます。": "reading26_7",
+    "カニを入れて、水と塩を入れて、蓋をして、強火で12分ぐらい蒸し焼きにします。": "reading26_8",
+    "蓋を開けて、バジルを入れて、1分でできあがりです。": "reading26_9",
+    "三つ目は青菜炒めです。鍋を洗って、サラダ油を入れます。": "reading26_10",
+    "青菜、水、塩を入れます。": "reading26_11",
+    "青菜がちょうどよく火が通ったら、お皿に入れて、できあがりです。": "reading26_12"
   },
   "dictionaryToEntry": {
     "ある": "verb_v060",
