@@ -1603,6 +1603,101 @@
       ]
     },
     {
+      "id": "free-ouchigohan-19",
+      "number": "19",
+      "pinned": true,
+      "pinnedOrder": 19,
+      "title": "おうちごはん・豚足とカニと青菜",
+      "subtitle": "おうちごはん・三つの料理",
+      "scene": "朝、市場で買った豚足を土鍋で煮ます。煮ている間に生姜と葱のカニを作って、最後に青菜を炒めます。",
+      "sentences": [
+        {
+          "jp": "朝、市場で新鮮な豚足を買いました。",
+          "kana": "あさ、いちばでしんせんなとんそくをかいました。",
+          "romaji": "Asa, ichiba de shinsen na tonsoku o kaimashita.",
+          "zh": "早上在菜市场买了新鲜的猪脚。",
+          "audioId": "reading26_1"
+        },
+        {
+          "jp": "まず、火で豚足の毛を焼いて、水でよく洗います。",
+          "kana": "まず、ひでとんそくのけをやいて、みずでよくあらいます。",
+          "romaji": "Mazu, hi de tonsoku no ke o yaite, mizu de yoku araimasu.",
+          "zh": "先用火枪烧掉猪脚表皮的毛，再用清水冲洗干净。",
+          "audioId": "reading26_2"
+        },
+        {
+          "jp": "それから、土鍋に入れますね。",
+          "kana": "それから、どなべにいれますね。",
+          "romaji": "Sorekara, donabe ni iremasu ne.",
+          "zh": "然后放进砂锅里呢。",
+          "audioId": "reading26_3"
+        },
+        {
+          "jp": "八角、香葉、桂皮、小茴香、干辣椒、皮付きのにんにく、醤油、氷砂糖を入れます。",
+          "kana": "はっかく、こうよう、けいひ、しょうういきょう、かんとうがらし、かわつきのにんにく、しょうゆ、こおりざとうをいれます。",
+          "romaji": "Hakkaku, kōyō, keihi, shōuikyō, kantōgarashi, kawatsuki no ninniku, shōyu, kōrizatō o iremasu.",
+          "zh": "放入八角、香叶、桂皮、小茴香、干辣椒、一整个带皮大蒜、酱油和冰糖。",
+          "audioId": "reading26_4"
+        },
+        {
+          "jp": "水を入れて、強火で沸かしてから、中火と弱火で40分ぐらい煮ます。",
+          "kana": "みずをいれて、つよびでわかしてから、ちゅうびとよわびでよんじゅっぷんぐらいにます。",
+          "romaji": "Mizu o irete, tsuyobi de wakashite kara, chūbi to yowabi de yonjuppun gurai nimasu.",
+          "zh": "加入适量清水，大火烧开后用中小火慢慢炖40分钟左右。",
+          "audioId": "reading26_5"
+        },
+        {
+          "jp": "煮ている間に、二つ目の料理を作りましょう。生姜と葱のカニです。",
+          "kana": "にているあいだに、ふたつめのりょうりをつくりましょう。しょうがとねぎのカニです。",
+          "romaji": "Nite iru aida ni, futatsume no ryōri o tsukurimashō. Shōga to negi no kani desu.",
+          "zh": "炖的期间做第二道菜，姜葱焗螃蟹。",
+          "audioId": "reading26_6"
+        },
+        {
+          "jp": "サラダ油を入れて、生姜、大蒜、小米辣椒、葱を弱火でゆっくり炒めます。",
+          "kana": "サラダあぶらをいれて、しょうが、にんにく、こめとうがらし、ねぎをよわびでゆっくりいためます。",
+          "romaji": "Sarada abura o irete, shōga, ninniku, kometōgarashi, negi o yowabi de yukkuri itamemasu.",
+          "zh": "加入菜籽油，将姜片、大蒜、小米辣椒、葱段用小火慢慢炒香。",
+          "audioId": "reading26_7"
+        },
+        {
+          "jp": "カニを入れて、水と塩を入れて、蓋をして、強火で12分ぐらい蒸し焼きにします。",
+          "kana": "カニをいれて、みずとしおをいれて、ふたをして、つよびでじゅうにふんぐらいむしやきにします。",
+          "romaji": "Kani o irete, mizu to shio o irete, futa o shite, tsuyobi de jūni-fun gurai mushiyaki ni shimasu.",
+          "zh": "放入螃蟹，加入清水和适量盐，盖上锅盖大火焗12分钟左右。",
+          "audioId": "reading26_8"
+        },
+        {
+          "jp": "蓋を開けて、バジルを入れて、1分でできあがりです。",
+          "kana": "ふたをあけて、バジルをいれて、いっぷんでできあがりです。",
+          "romaji": "Futa o akete, bajiru o irete, ippun de dekiagari desu.",
+          "zh": "打开盖子放入罗勒叶，1分钟即可出锅。",
+          "audioId": "reading26_9"
+        },
+        {
+          "jp": "三つ目は青菜炒めです。鍋を洗って、サラダ油を入れます。",
+          "kana": "みっつめはあおないためです。なべをあらって、サラダあぶらをいれます。",
+          "romaji": "Mittsume wa aona itame desu. Nabe o aratte, sarada abura o iremasu.",
+          "zh": "第三道炒青菜。把锅洗干净，加入菜籽油。",
+          "audioId": "reading26_10"
+        },
+        {
+          "jp": "青菜、水、塩を入れます。",
+          "kana": "あおな、みず、しおをいれます。",
+          "romaji": "Aona, mizu, shio o iremasu.",
+          "zh": "放入青菜、适量清水和盐。",
+          "audioId": "reading26_11"
+        },
+        {
+          "jp": "青菜がちょうどよく火が通ったら、お皿に入れて、できあがりです。",
+          "kana": "あおながちょうどよくひがとおったら、おさらにいれて、できあがりです。",
+          "romaji": "Aona ga chōdo yoku hi ga tōttara, osara ni irete, dekiagari desu.",
+          "zh": "青菜断生就可以装盘，完成。",
+          "audioId": "reading26_12"
+        }
+      ]
+    },
+    {
       "id": "free-conbini-03",
       "number": "19",
       "title": "コンビニのレジ・温めと袋の確認",
