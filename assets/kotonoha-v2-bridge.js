@@ -523,10 +523,29 @@ const openCustomMePage = async target => {
   if(target==='me-bookmark'){
     page.innerHTML='<img class="koto-legacy-hero" src="./images/covers/kana-classroom.svg" alt=""><h2 class="koto-custom-title">しおり</h2><p class="koto-eyebrow">保存した短文と課程。</p><div class="koto-empty-card"><p>还没有收藏。</p><p class="koto-row-sub">读短文、学课程时收藏的内容会收在这里，像书里夹的书签。</p></div>';
   }else{
-    const raw=document.getElementById('industryProgressSummary')?.textContent?.trim()||'';
-    const parts=raw.split(/(?=(?:現場会話|語彙|試験対策|角色扮演|词汇|听力|考核|考试|测验|小测|综合|配对|指令)[：:])|\n|；|;/).map(x=>x.trim()).filter(Boolean);
-    const rows=(parts.length?parts:['尚无专项练习记录。']).map(x=>'<div class="koto-record-row"><span>'+x.replace(/</g,'&lt;')+'</span></div>').join('');
-    page.innerHTML='<img class="koto-legacy-hero" src="./images/covers/cover-food.svg" alt=""><h2 class="koto-custom-title">食品製造業の記録</h2><p class="koto-eyebrow">現場会話・語彙・試験の成績。</p><div class="koto-record-list">'+rows+'</div><p class="koto-row-sub">完成現場会話、語彙、試験対策后，最近成绩会汇总在这里。</p>';
+    // 直接读存档: 旧 #industryProgressSummary 只在进旧 progress 页时才渲染,
+    // 从マイページ直达这里读到的是占位文字, 做过题也显示尚无记录 (Quinn 2026-12-28).
+    let st={};try{st=JSON.parse(localStorage.getItem('jpStudyApp_v1')||'{}');}catch(_){}
+    const escHtml=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    const modules=[
+      ['食品卫生与质量专业考核','industryKnowledgeSessions'],
+      ['卫生管理与食品安全情景考试','industrySafetySessions'],
+      ['食品工厂基础小测','industryQuizSessions'],
+      ['日语词汇×食品安全配对','industryLanguageSessions'],
+      ['食品工厂现场角色扮演','industryRoleplaySessions'],
+      ['食品工厂现场综合测验','industryExamSessions'],
+      ['食品工厂主管指令听力','industryListeningSessions']
+    ];
+    let attempts=0;
+    const rows=modules.map(([label,key])=>{
+      const list=Array.isArray(st[key])?st[key].filter(x=>x&&typeof x==='object'):[];
+      attempts+=list.length;
+      const latest=[...list].sort((a,b)=>(Date.parse(a.completedAt||a.date||'')||0)-(Date.parse(b.completedAt||b.date||'')||0)).pop();
+      const value=latest?latest.score+'/'+latest.total+'（'+(latest.percent??(latest.total?Math.round(latest.score/latest.total*100):0))+'%）':'尚未练习';
+      return '<div class="koto-record-row"><span>'+escHtml(label)+'</span><b>'+escHtml(value)+'</b></div>';
+    }).join('');
+    const foot=attempts?'专项练习累计 '+attempts+' 次。成绩保存在当前浏览器。':'完成現場会話、語彙、試験対策后，最近成绩会汇总在这里。';
+    page.innerHTML='<img class="koto-legacy-hero" src="./images/covers/cover-food.svg" alt=""><h2 class="koto-custom-title">食品製造業の記録</h2><p class="koto-eyebrow">現場会話・語彙・試験の成績。</p><div class="koto-record-list">'+(attempts?rows:'<div class="koto-record-row"><span>尚无专项练习记录。</span></div>'+rows)+'</div><p class="koto-row-sub">'+foot+'</p>';
   }
   const back=document.getElementById('koto-legacy-back'); if(back)back.dataset.returnView='me';
   v2Api?.showView('legacy'); window.scrollTo({top:0,behavior:'instant'});
@@ -674,7 +693,7 @@ const enhanceFood = () => {
     let st={};try{st=JSON.parse(localStorage.getItem('jpStudyApp_v1')||'{}');}catch(_){}
     const known=new Set(Array.isArray(st.known)?st.known:[]);
     const wordDone=[...known].filter(id=>/^v(1[6-9]\d|20\d|210)$/.test(id)).length;
-    const examKeys=['industryKnowledgeSessions','industrySafetySessions','industryQuizSessions','industryLanguageSessions','industryPracticalSessions','industryListeningSessions'];
+    const examKeys=['industryKnowledgeSessions','industrySafetySessions','industryQuizSessions','industryLanguageSessions','industryExamSessions','industryListeningSessions'];
     const examDone=examKeys.filter(k=>Array.isArray(st[k])&&st[k].length).length;
     const talkDone=visited().size;
     const pct=Math.round((talkDone/SCENES.length+wordDone/50+examDone/6)/3*100);
