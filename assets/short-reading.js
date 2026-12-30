@@ -25,16 +25,104 @@ function resetReadingButtons(){document.querySelectorAll('.reading-play-button')
 // the tap handler. Bypasses the engine+bridge: no 2.5s timeout dropping to
 // silent iOS TTS (highlight walked, no sound), no watchdog re-invoke.
 let directAudio=null,directToken=0,directManifest=null,directManifestPromise=null;
-const directBlobs=new Map(),directLoading=new Map();
+const directBlobs=new Map(),directLoading=new Map(),directDurations=new Map();
+/* iOS 录音会话压低播放音量 (Quinn 2026-12-31 两报「声音越来越小/
+   又是突然变得很小声」): SpeechRecognition 运行时系统把音频会话切到
+   录音档, 播放被 ducking 变小; abort() 后识别异步结束, 麦克风没真正
+   释放就 play() 会以压低音量播. 第一轮修复只跟踪单个会话 + 等900ms
+   超时就放行 + __micReleased 绕过复检, 仍有旁路: 续听多轮会话重叠时
+   旧 end 误清/新会话没被等、end 迟到超过900ms、等待期间新开识别、
+   词汇点读/答错音不走闸门、别的板块用过麦克风后会话仍停在录音档.
+   第二轮系统化: 所有短文播放入口统一走 afterShadowMicRelease 闸门——
+   跟踪全部在跑的识别会话 (Set), 等它们全部 end + 600ms 沉降, 会话
+   类型仍是录音档就切回 playback 再等一拍恢复, 每次满音量; 无识别
+   在跑且会话正常时同步直通零延迟 (保住点击手势内同步播). */
+const MIC_SETTLE_MS=600,MIC_END_WAIT_MS=2000;
+const shadowMicActive=new Map(); /* rec -> {promise,finish} */
+let shadowMicSettleUntil=0,directWaitToken=0;
+/* 页面重入嫌疑 (Quinn 2026-12-31 确认: 切到其他软件再切回来/刷新后
+   声音变小): 切后台时其他 App/系统可能把音频会话打断或停在录音档,
+   切回后 audioSession.type 未必读得出异常 (可能仍是 auto), 只查类型
+   会漏. 所以刷新首次加载、切后台再切回, 都标记一次嫌疑: 下一次短文
+   播放先切回 playback 档 + 等600ms 恢复再满音量播, 只等这一次,
+   之后零延迟; 不要求 Quinn 再刷新. */
+let audioReturnSuspect=true; /* 刷新/首次加载后的第一次播放也走恢复 */
+function markAudioReturnSuspect(){audioReturnSuspect=true;}
+function recoverAudioSessionOnReturn(){
+ if(!shadowMicActive.size)setPlaybackAudioSession();
+ try{global.KotonohaSfx?.activate?.();}catch(error){}
+}
+function audioSessionType(){try{return (global.navigator&&global.navigator.audioSession&&global.navigator.audioSession.type)||'';}catch(error){return '';}}
+function setPlaybackAudioSession(){try{if(global.navigator&&global.navigator.audioSession)global.navigator.audioSession.type='playback';}catch(error){}}
+function micSessionSuspect(){const t=audioSessionType();return t==='play-and-record'||t==='transient'||t==='transient-solo';}
+function trackShadowRecognition(rec){
+ if(shadowMicActive.has(rec))return shadowMicActive.get(rec).promise;
+ let finish;const promise=new Promise(resolve=>{finish=()=>{
+  if(!shadowMicActive.has(rec))return;
+  shadowMicActive.delete(rec);
+  shadowMicSettleUntil=Date.now()+MIC_SETTLE_MS;
+  setPlaybackAudioSession(); /* end 一到立刻切回播放档, 让系统早恢复 */
+  resolve();
+ };});
+ shadowMicActive.set(rec,{promise,finish});
+ try{rec.addEventListener('end',finish,{once:true});}catch(error){finish();}
+ return promise;
+}
+function finishShadowRecognition(rec){const entry=shadowMicActive.get(rec);if(entry)entry.finish();}
+function abortShadowRecognition(rec){
+ if(!rec)return;
+ try{rec.abort();}catch(error){try{rec.stop();}catch(_){}}
+ /* iOS 偶发 abort 后迟迟不发 end: 2秒还没 end 就当已释放, 沉降后放行,
+    不让播放无限等; 迟到的 end 再来 finish 也是空操作. */
+ global.setTimeout(()=>finishShadowRecognition(rec),MIC_END_WAIT_MS);
+}
+function micGateNeeded(){return shadowMicActive.size>0||Date.now()<shadowMicSettleUntil||micSessionSuspect()||audioReturnSuspect;}
+function afterShadowMicRelease(callback,isValid){
+ if(!micGateNeeded()){callback();return;} /* 无识别: 同步直通, 保手势 */
+ let suspectRecovered=false;
+ const check=()=>{
+  if(isValid&&!isValid())return;
+  if(shadowMicActive.size>0){
+   const waits=[...shadowMicActive.values()].map(e=>e.promise);
+   Promise.race([Promise.all(waits),new Promise(r=>global.setTimeout(r,MIC_END_WAIT_MS+MIC_SETTLE_MS))]).then(check);
+   return;
+  }
+  const settleWait=shadowMicSettleUntil-Date.now();
+  if(settleWait>0){global.setTimeout(check,settleWait);return;}
+  if((micSessionSuspect()||audioReturnSuspect)&&!suspectRecovered){
+   /* 会话停在录音档/刚切回或刷新: 切回播放档等一拍恢复再播 */
+   suspectRecovered=true;audioReturnSuspect=false;setPlaybackAudioSession();
+   global.setTimeout(check,MIC_SETTLE_MS);return;
+  }
+  setPlaybackAudioSession();
+  try{global.KotonohaSfx?.activate?.();}catch(error){} /* 顺带恢复 AudioContext */
+  if(isValid&&!isValid())return;
+  callback();
+ };
+ check();
+}
+function primeDirectDuration(entryId){if(!entryId||directDurations.has(entryId))return;const url=directBlobs.get(entryId);if(!url)return;try{const probe=new global.Audio();probe.preload='metadata';probe.onloadedmetadata=()=>{if(probe.duration&&Number.isFinite(probe.duration))directDurations.set(entryId,probe.duration);probe.removeAttribute('src');};probe.src=url;}catch(error){}}
 function directPlayer(){if(!directAudio){directAudio=new global.Audio();directAudio.preload='auto';directAudio.playsInline=true;directAudio.volume=1;directAudio.muted=false;try{directAudio.preservesPitch=true;}catch(error){}}return directAudio;}
 function loadDirectManifest(force){if(directManifest&&!force)return Promise.resolve(directManifest);if(force){directManifest=null;directManifestPromise=null;}if(!directManifestPromise)directManifestPromise=fetch('./audio-manifest.json?v=20261219-audio-fill-1',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(m=>{directManifest=m;return m;}).catch(()=>null);return directManifestPromise;}
 function directEntryUrl(entry){const u=new URL(entry.src,document.baseURI);u.searchParams.set('v','20261211-industry-v1');return u.href;}
 function decodeB64Audio(text){const bin=atob(text.trim());const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new Blob([bytes],{type:'audio/mpeg'});}
 function preloadDirect(ids){loadDirectManifest().then(manifest=>{const entries=manifest?.entries||{};let chain=Promise.resolve();(ids||[]).forEach(id=>{const entry=entries[id];if(!entry||directBlobs.has(id)||directLoading.has(id))return;const task=chain.then(()=>fetch(directEntryUrl(entry),{cache:'force-cache'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return entry.src.endsWith('.b64')?r.text().then(decodeB64Audio):r.blob();}).then(blob=>{directBlobs.set(id,URL.createObjectURL(blob));}).catch(()=>{}).finally(()=>directLoading.delete(id)));directLoading.set(id,task);chain=task;});});}
-function stopDirect(){directToken++;if(directAudio){try{directAudio.pause();}catch(error){}directAudio.onended=null;directAudio.onerror=null;directAudio.ontimeupdate=null;}}
+function stopDirect(){directToken++;directWaitToken++;if(directAudio){try{directAudio.pause();}catch(error){}directAudio.onended=null;directAudio.onerror=null;directAudio.ontimeupdate=null;directAudio.onloadedmetadata=null;directAudio.onplaying=null;}}
 function playDirect(entryId,handlers,attempt){
  const entry=directManifest?.entries?.[entryId];
  if(!entry){loadDirectManifest(true).then(()=>{if(directManifest?.entries?.[entryId])playDirect(entryId,handlers,attempt);else if(handlers?.onError)handlers.onError();});return;}
+ /* 麦克风还没释放完就先等: abort 正在跑的识别, 等 end + 沉降再播,
+    避免 iOS 录音会话把这次播放压小. 无识别在跑时零延迟直通. */
+ if(micGateNeeded()){
+  /* 点播放打断跟读: 全部在跑的识别都 abort, 等闸门放行后重新走
+     playDirect 全流程复检 (不再用标记绕过, 等待期间新开的识别也会被等) */
+  [...shadowMicActive.keys()].forEach(abortShadowRecognition);
+  if(shadowRec&&!shadowMicActive.has(shadowRec))abortShadowRecognition(shadowRec);
+  const waitToken=++directWaitToken;
+  afterShadowMicRelease(()=>playDirect(entryId,handlers,attempt),()=>waitToken===directWaitToken);
+  return;
+ }
+ setPlaybackAudioSession();
  try{global.KotonohaAudio?.stop();}catch(error){}
  try{global.speechSynthesis?.cancel();}catch(error){}
  if(entry.src.endsWith('.b64')&&!directBlobs.has(entryId)&&!attempt){preloadDirect([entryId]);const wait=directLoading.get(entryId);if(wait){wait.then(()=>playDirect(entryId,handlers,attempt));return;}}
@@ -42,9 +130,20 @@ function playDirect(entryId,handlers,attempt){
  try{audio.pause();}catch(error){}
  audio.muted=false;audio.volume=1;audio.playbackRate=slowRate?0.8:1;
  audio.src=(attempt?null:directBlobs.get(entryId))||directEntryUrl(entry);
- audio.ontimeupdate=()=>{if(token===directToken&&handlers?.onTime)handlers.onTime(audio);};
- audio.onended=()=>{if(token===directToken&&handlers?.onEnded)handlers.onEnded();};
+ /* 分段播放 (跟读提示「听一下后半句」): 仍是原句音频, 按假名长度比例
+    定位到接下来那一块, 播到块尾自动停. 时长提前 prime 好, 点击手势内
+    同步 seek+play, 不换系统嗓、不动原音频. */
+ const segment=handlers?.segment;let segmentDone=false;
+ const finishSegment=()=>{if(segmentDone||token!==directToken)return;segmentDone=true;try{audio.pause();}catch(error){}if(handlers?.onEnded)handlers.onEnded();};
+ if(segment){
+  const known=directDurations.get(entryId);
+  if(known){try{audio.currentTime=Math.max(0,segment.startRatio*known);}catch(error){}}
+  audio.onloadedmetadata=()=>{if(token!==directToken)return;if(audio.duration&&Number.isFinite(audio.duration)){directDurations.set(entryId,audio.duration);if(!known&&audio.currentTime<segment.startRatio*audio.duration-0.05){try{audio.currentTime=Math.max(0,segment.startRatio*audio.duration);}catch(error){}}}};
+ }else audio.onloadedmetadata=()=>{if(audio.duration&&Number.isFinite(audio.duration))directDurations.set(entryId,audio.duration);};
+ audio.ontimeupdate=()=>{if(token!==directToken)return;if(micSessionSuspect()||audio.volume!==1||audio.muted){setPlaybackAudioSession();audio.muted=false;audio.volume=1;}if(segment&&audio.duration&&Number.isFinite(audio.duration)&&audio.currentTime>=segment.endRatio*audio.duration){finishSegment();return;}if(handlers?.onTime)handlers.onTime(audio);};
+ audio.onended=()=>{if(token===directToken&&!segmentDone){segmentDone=true;if(handlers?.onEnded)handlers.onEnded();}};
  audio.onerror=()=>{if(token!==directToken)return;if(!attempt)playDirect(entryId,handlers,1);else if(handlers?.onError)handlers.onError();};
+ audio.onplaying=()=>{if(token!==directToken)return;setPlaybackAudioSession();audio.muted=false;audio.volume=1;};
  const promise=audio.play();
  if(promise&&promise.catch)promise.catch(()=>{if(token!==directToken)return;if(!attempt)playDirect(entryId,handlers,1);else if(handlers?.onError)handlers.onError();});
 }
@@ -315,51 +414,504 @@ function renderLego(sentence){
    自动滑到下一句 (麦克风需手势启动, 不自动开). 判定同仓鼠/词汇:
    ja-JP 5候选 + KotonohaSpeechMatch 放宽比对; 识别误判有「念对了，过」兜底.
    切页/切后台/播放时自动释放麦克风灭灯. 过关进度存短文记忆. */
-let shadowRec=null,shadowBtn=null,shadowTimer=null,shadowToken=0,shadowCard=null;
+let shadowRec=null,shadowBtn=null,shadowTimer=null,shadowRestartTimer=null,shadowSilenceTimer=null,shadowToken=0,shadowCard=null,shadowPassBtn=null,shadowFinishBtn=null,shadowResume=null,shadowHintBox=null,shadowHintCard=null;
+const SHADOW_SILENCE_MS=10000; /* 停顿静默等待窗口约10秒, 不是无限等 */
 function shadowPassedSet(article){const m=loadMemory();const e=m.articles[article?.id];return new Set(Array.isArray(e?.shadowPassed)?e.shadowPassed:[]);}
 function markShadowPassed(article,index){if(!article)return;const m=loadMemory();const e=memoryEntry(m,article);const set=new Set(Array.isArray(e.shadowPassed)?e.shadowPassed:[]);set.add(index);e.shadowPassed=[...set].sort((a,b)=>a-b);saveMemory(m);}
-function resetShadowBtn(){if(shadowBtn){shadowBtn.disabled=false;shadowBtn.querySelector('.reading-shadow-label').textContent=shadowBtn.dataset.passed==='1'?'已跟读 ✓':'跟读';shadowBtn.setAttribute('aria-pressed','false');}shadowBtn=null;shadowCard=null;}
-function stopReadingShadow(){shadowToken++;if(shadowTimer){clearTimeout(shadowTimer);shadowTimer=null;}const rec=shadowRec;shadowRec=null;if(rec){try{rec.abort();}catch(_){try{rec.stop();}catch(__){}}}resetShadowBtn();}
+function resetShadowBtn(){if(shadowBtn){shadowBtn.disabled=false;shadowBtn.querySelector('.reading-shadow-label').textContent=shadowBtn.dataset.passed==='1'?'已跟读 ✓':'跟读';shadowBtn.setAttribute('aria-pressed','false');}shadowBtn=null;shadowCard=null;if(shadowFinishBtn)shadowFinishBtn.hidden=true;shadowPassBtn=null;shadowFinishBtn=null;}
+function stopReadingShadow(){shadowToken++;if(shadowHintCard)shadowHintCard.querySelectorAll('.reading-char.is-shadow-hint').forEach(n=>n.classList.remove('is-shadow-hint'));if(shadowHintBox)shadowHintBox.hidden=true;shadowHintCard=null;if(shadowTimer){clearTimeout(shadowTimer);shadowTimer=null;}if(shadowRestartTimer){clearTimeout(shadowRestartTimer);shadowRestartTimer=null;}if(shadowSilenceTimer){clearTimeout(shadowSilenceTimer);shadowSilenceTimer=null;}const rec=shadowRec;shadowRec=null;abortShadowRecognition(rec);resetShadowBtn();}
 global.__kotoStopReadingMic=stopReadingShadow;
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stopReadingShadow();});
-global.addEventListener('pagehide',stopReadingShadow);
-function startReadingShadow(sentence,index,card,btn,status,passBtn){
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){markAudioReturnSuspect();stopReadingShadow();}
+ else recoverAudioSessionOnReturn();
+});
+global.addEventListener('pagehide',()=>{markAudioReturnSuspect();stopReadingShadow();});
+global.addEventListener('pageshow',recoverAudioSessionOnReturn);
+global.addEventListener('focus',recoverAudioSessionOnReturn);
+/* 停顿续听 (Quinn 2026-12-31): 不分长短句, 只要识别到明确的前半段、
+   还没念到句尾就不判错, 保留已识别部分自动续听后半段, 多段拼起来再
+   比对整句; 一次念完整立即判定, 明显念错/无关内容仍提示重试. 停顿后
+   静默等约10秒, 仍没声音就温和结束释放麦克风, 保留前半段可接着念. */
+/* 忘记后半句提示 (Quinn 2026-12-31): 念到一半停住时, 把接下来该念
+   的那一小块醒目显示 (日文+假名+罗马音) 并在原句高亮; 「听一下后半句」
+   用原句音频按假名比例定位只播这一块, 播完点「接着念」续上. 分块按
+   逗号/句号自然停顿, 长块再按助词切一刀 (如 JR西日本を|ご利用くださいまして). */
+function shadowNorm(value){return global.KotonohaSpeechMatch?global.KotonohaSpeechMatch.normalize(value):String(value||'').replace(/[\s。、！？!?・「」『』]/g,'');}
+const SHADOW_ROMAJI={'きゃ':'kya','きゅ':'kyu','きょ':'kyo','しゃ':'sha','しゅ':'shu','しょ':'sho','ちゃ':'cha','ちゅ':'chu','ちょ':'cho','にゃ':'nya','にゅ':'nyu','にょ':'nyo','ひゃ':'hya','ひゅ':'hyu','ひょ':'hyo','みゃ':'mya','みゅ':'myu','みょ':'myo','りゃ':'rya','りゅ':'ryu','りょ':'ryo','ぎゃ':'gya','ぎゅ':'gyu','ぎょ':'gyo','じぇ':'je','ちぇ':'che','しぇ':'she','じゃ':'ja','じゅ':'ju','じょ':'jo','ぢゃ':'ja','ぢゅ':'ju','ぢょ':'jo','びゃ':'bya','びゅ':'byu','びょ':'byo','ぴゃ':'pya','ぴゅ':'pyu','ぴょ':'pyo','あ':'a','い':'i','う':'u','え':'e','お':'o','か':'ka','き':'ki','く':'ku','け':'ke','こ':'ko','さ':'sa','し':'shi','す':'su','せ':'se','そ':'so','た':'ta','ち':'chi','つ':'tsu','て':'te','と':'to','な':'na','に':'ni','ぬ':'nu','ね':'ne','の':'no','は':'wa','ひ':'hi','ふ':'fu','へ':'e','ほ':'ho','ま':'ma','み':'mi','む':'mu','め':'me','も':'mo','や':'ya','ゆ':'yu','よ':'yo','ら':'ra','り':'ri','る':'ru','れ':'re','ろ':'ro','わ':'wa','を':'o','ん':'n','が':'ga','ぎ':'gi','ぐ':'gu','げ':'ge','ご':'go','ざ':'za','じ':'ji','ず':'zu','ぜ':'ze','ぞ':'zo','だ':'da','ぢ':'ji','づ':'zu','で':'de','ど':'do','ば':'ba','び':'bi','ぶ':'bu','べ':'be','ぼ':'bo','ぱ':'pa','ぴ':'pi','ぷ':'pu','ぺ':'pe','ぽ':'po','ぁ':'a','ぃ':'i','ぅ':'u','ぇ':'e','ぉ':'o'};
+function shadowKanaRomaji(kana){const k=String(kana||'');let out='';for(let i=0;i<k.length;i++){const two=k.slice(i,i+2);if(SHADOW_ROMAJI[two]){out+=SHADOW_ROMAJI[two];i++;continue;}const c=k[i];if(c==='っ'){const n=SHADOW_ROMAJI[k.slice(i+1,i+3)]||SHADOW_ROMAJI[k[i+1]]||'';out+=n[0]||'';continue;}if(c==='ー'){out=out.replace(/([aiueo])([^aiueo]*)$/,(m,v,t)=>({a:'ā',i:'ī',u:'ū',e:'ē',o:'ō'}[v])+t);continue;}if(c==='ん'&&'あいうえおへは'.includes(k[i+1]||'')){out+="n'";continue;}out+=SHADOW_ROMAJI[c]||'';}return out.replace(/ou/g,'ō').replace(/ei/g,'ē');}
+function shadowSplitParts(text,separators){
+ const s=String(text||''),parts=[];let start=0;
+ for(let i=0;i<s.length;i++){if(separators.includes(s[i])){if(i>start)parts.push({text:s.slice(start,i),start:start,end:i});start=i+1;}}
+ if(start<s.length)parts.push({text:s.slice(start),start:start,end:s.length});
+ return parts.filter(p=>p.text.trim());
+}
+function shadowChunks(sentence){
+ const jpParts=shadowSplitParts(sentence?.jp,'、。！？!?');
+ const kanaParts=shadowSplitParts(sentence?.kana,'、。！？!?');
+ const romajiParts=shadowSplitParts(sentence?.romaji,',.!?');
+ const aligned=kanaParts.length===jpParts.length;
+ const kanaTotal=Math.max(1,String(sentence?.kana||'').length);
+ let chunks=jpParts.map((p,i)=>{
+  const kp=aligned?kanaParts[i]:null;
+  return {jp:p.text,jpStart:p.start,jpEnd:p.end,
+   kana:kp?kp.text:'',kanaStart:kp?kp.start:Math.round(p.start/Math.max(1,String(sentence?.jp||'').length)*kanaTotal),
+   kanaEnd:kp?kp.end:Math.round(p.end/Math.max(1,String(sentence?.jp||'').length)*kanaTotal),
+   romaji:romajiParts.length===jpParts.length?romajiParts[i].text.trim():''};
+ });
+ /* 长块按助词再切一刀: 助词在 jp/kana 各出现一次才切, 对齐才可靠 */
+ const splitLong=chunk=>{
+  if(shadowNorm(chunk.kana).length<8)return[chunk]; /* 短句也分块: お出口は|左側です */
+  for(const particle of ['を','は','が','に','へ','と','で','も']){
+   const ji=chunk.jp.indexOf(particle),ki=chunk.kana.indexOf(particle);
+   if(ji>0&&ki>=2&&ji<chunk.jp.length-1&&chunk.kana.length-ki-1>=3&&chunk.jp.indexOf(particle,ji+1)<0&&chunk.kana.indexOf(particle,ki+1)<0){
+    const a={jp:chunk.jp.slice(0,ji+1),jpStart:chunk.jpStart,jpEnd:chunk.jpStart+ji+1,kana:chunk.kana.slice(0,ki+1),kanaStart:chunk.kanaStart,kanaEnd:chunk.kanaStart+ki+1,romaji:''};
+    const b={jp:chunk.jp.slice(ji+1),jpStart:chunk.jpStart+ji+1,jpEnd:chunk.jpEnd,kana:chunk.kana.slice(ki+1),kanaStart:chunk.kanaStart+ki+1,kanaEnd:chunk.kanaEnd,romaji:''};
+    return[...splitLong(a),...splitLong(b)];
+   }
+  }
+  return[chunk];
+ };
+ chunks=chunks.flatMap(splitLong);
+ chunks.forEach(c=>{c.startRatio=c.kanaStart/kanaTotal;c.endRatio=Math.min(1,c.kanaEnd/kanaTotal);if(!c.romaji)c.romaji=shadowKanaRomaji(c.kana);});
+ return chunks;
+}
+function shadowGroupChunks(chunks,from){
+ const first=chunks[from];if(!first)return null;
+ let group=[first];
+ /* 两个小块并成一块提示 (阪急線、阪神線), 长块单独提示 */
+ if(chunks[from+1]&&shadowNorm(first.kana).length<=8&&shadowNorm(chunks[from+1].kana).length<=8)group=[first,chunks[from+1]];
+ const last=group[group.length-1];
+ let gjp=group[0].jp,gkana=group[0].kana,gromaji=group[0].romaji||'';
+ for(let i=1;i<group.length;i++){const contiguous=group[i].jpStart<=group[i-1].jpEnd;gjp+=(contiguous?'':'、')+group[i].jp;gkana+=(contiguous?'':'、')+group[i].kana;gromaji+=(contiguous?' ':', ')+(group[i].romaji||'');}
+ return {jp:gjp,kana:gkana,romaji:gromaji.trim(),
+  jpStart:first.jpStart,jpEnd:last.jpEnd,startRatio:first.startRatio,endRatio:(from+group.length>=chunks.length?1:last.endRatio),chunkIndex:from};
+}
+function shadowCommonPrefix(a,b){let i=0;while(i<a.length&&i<b.length&&a[i]===b[i])i++;return i;}
+/* 停顿续听宽容判定 (Quinn 2026-12-31「停下来的话经常会失灵」):
+   识别常把「九時」写成「9時」、「十五分」写成「15分」, 或汉字/假名
+   混写、漏助词、易混音。旧判定只认共同前缀, 第一个数字写法不同就
+   直接判重试。现改为: 数字读法归一化 (数字/汉字数字/假名读法互转)
+   + 汉字/假名分块混写变体 + 模糊前缀对齐 (编辑距离+LCS覆盖),
+   明显是原句前半截就续听提示下一块; 无关内容仍走重试+兜底。 */
+const SHADOW_COUNTER_RE='時間|週間|分間|時|分|秒|円|人|つ|個|本|枚|台|歳|才|年|月|日|回|階|番|重|割|度|匹|頭|杯|皿|足|軒|店';
+const SHADOW_DIGIT_KANA={0:['れい','ゼロ'],1:['いち'],2:['に'],3:['さん'],4:['よん','し'],5:['ご'],6:['ろく'],7:['なな','しち'],8:['はち'],9:['きゅう','く']};
+function shadowNumberKana(n){
+ if(n===0)return SHADOW_DIGIT_KANA[0].slice();
+ if(n>=10000){const man=Math.floor(n/10000),rest=n%10000;return shadowNumberKana(man).flatMap(m=>rest?shadowNumberKana(rest).map(r=>m+'まん'+r):[m+'まん']);}
+ if(n>=1000){const d=Math.floor(n/1000),rest=n%1000;const head=d===1?['せん']:d===3?['さんぜん']:d===8?['はっせん']:SHADOW_DIGIT_KANA[d].map(x=>x+'せん');return head.flatMap(h=>rest?shadowNumberKana(rest).map(r=>h+r):[h]);}
+ if(n>=100){const d=Math.floor(n/100),rest=n%100;const head={1:'ひゃく',2:'にひゃく',3:'さんびゃく',4:'よんひゃく',5:'ごひゃく',6:'ろっぴゃく',7:'ななひゃく',8:'はっぴゃく',9:'きゅうひゃく'}[d];return rest?shadowNumberKana(rest).map(r=>head+r):[head];}
+ if(n>=10){const d=Math.floor(n/10),rest=n%10;const head=d===1?['じゅう']:SHADOW_DIGIT_KANA[d].map(x=>x+'じゅう');return head.flatMap(h=>rest?SHADOW_DIGIT_KANA[rest].map(r=>h+r):[h]);}
+ return SHADOW_DIGIT_KANA[n].slice();
+}
+function shadowNumberKanji(n){
+ const d='〇一二三四五六七八九';
+ if(n===0)return'〇';
+ if(n>=10000)return shadowNumberKanji(Math.floor(n/10000))+'万'+(n%10000?shadowNumberKanji(n%10000):'');
+ if(n>=1000)return (Math.floor(n/1000)>1?d[Math.floor(n/1000)]:'')+'千'+(n%1000?shadowNumberKanji(n%1000):'');
+ if(n>=100)return (Math.floor(n/100)>1?d[Math.floor(n/100)]:'')+'百'+(n%100?shadowNumberKanji(n%100):'');
+ if(n>=10)return (Math.floor(n/10)>1?d[Math.floor(n/10)]:'')+'十'+(n%10?d[n%10]:'');
+ return d[n];
+}
+function shadowParseKanjiNumber(s){
+ const d={'〇':0,'零':0,'一':1,'二':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9};
+ let total=0,section=0,current=null;
+ for(const ch of s){
+  if(ch in d){current=d[ch];continue;}
+  if(ch==='十'||ch==='百'||ch==='千'){const unit=ch==='十'?10:ch==='百'?100:1000;section+=(current===null?1:current)*unit;current=null;continue;}
+  if(ch==='万'){total+=(section+(current||0)||1)*10000;section=0;current=null;continue;}
+  return null;
+ }
+ return total+section+(current||0);
+}
+function shadowCounterKana(n,counter){
+ if(!counter)return shadowNumberKana(n);
+ const special={'1人':['ひとり'],'2人':['ふたり'],'20歳':['はたち'],'20才':['はたち'],
+  '1つ':['ひとつ'],'2つ':['ふたつ'],'3つ':['みっつ'],'4つ':['よっつ'],'5つ':['いつつ'],'6つ':['むっつ'],'7つ':['ななつ'],'8つ':['やっつ'],'9つ':['ここのつ'],'10つ':['とお'],
+  '1日':['ついたち'],'2日':['ふつか'],'3日':['みっか'],'4日':['よっか'],'5日':['いつか'],'6日':['むいか'],'7日':['なのか'],'8日':['ようか'],'9日':['ここのか'],'10日':['とおか'],'14日':['じゅうよっか'],'20日':['はつか'],'24日':['にじゅうよっか'],
+  '4時':['よじ'],'9時':['くじ','きゅうじ'],'7時':['しちじ','ななじ'],'4時間':['よじかん'],'9時間':['くじかん','きゅうじかん']};
+ if(special[n+counter])return special[n+counter].slice();
+ const suffix={'時':'じ','時間':'じかん','分':'ふん','分間':'ふんかん','秒':'びょう','円':'えん','人':'にん','個':'こ','本':'ほん','枚':'まい','台':'だい','歳':'さい','才':'さい','年':'ねん','月':'がつ','日':'にち','回':'かい','階':'かい','番':'ばん','重':'じゅう','割':'わり','度':'ど','匹':'ひき','頭':'とう','杯':'はい','皿':'さら','足':'そく','軒':'けん','店':'てん','週間':'しゅうかん'}[counter]||'';
+ /* 音便: 1分いっぷん 3分さんぷん 6分ろっぷん 8分はっぷん 10分じゅっぷん 等 */
+ const euphony={'分':[1,6,8,10],'分間':[1,6,8,10],'本':[1,6,8,10],'匹':[1,6,8,10],'杯':[1,6,8,10],'階':[1,6,8,10],'回':[1,6,8,10],'足':[1,8,10]};
+ const voiced={'分':[3],'分間':[3],'本':[3],'匹':[3],'杯':[3],'階':[3],'足':[3],'軒':[3]};
+ const last=n%10;
+ return shadowNumberKana(n).map(v=>{
+  let base=v,suf=suffix;
+  if(euphony[counter]&&(euphony[counter].includes(last)||(n===10&&euphony[counter].includes(10)))){
+   base=base.replace(/いち$/,'いっ').replace(/ろく$/,'ろっ').replace(/はち$/,'はっ').replace(/じゅう$/,'じゅっ');
+   suf=suf.replace(/^ふ/,'ぷ').replace(/^ほ/,'ぽ').replace(/^ひ/,'ぴ').replace(/^は/,'ぱ').replace(/^か/,'か').replace(/^そ/,'そ');
+  }else if(voiced[counter]&&voiced[counter].includes(last)){
+   suf=suf.replace(/^ふ/,'ぷ').replace(/^ほ/,'ぼ').replace(/^ひ/,'び').replace(/^は/,'ば').replace(/^か/,'が').replace(/^そ/,'ぞ').replace(/^け/,'げ');
+  }
+  if(counter==='人'&&n===4)base='よ';
+  return base+suf;
+ });
+}
+/* 数字写法变体: 9時->九時/くじ, 九時->9時/くじ, 15分->十五分/じゅうごふん,
+   十五分->15分/じゅうごふん, 100円->百円/ひゃくえん 等 */
+function shadowNumeralVariants(text){
+ const base=shadowNorm(text);
+ const out=new Set([base]);
+ if(!base)return[...out];
+ const digitRe=new RegExp('(\\d+)('+SHADOW_COUNTER_RE+')?','g');
+ const digitMatches=[...base.matchAll(digitRe)];
+ if(digitMatches.length){
+  out.add(base.replace(digitRe,(m,num,counter)=>shadowNumberKanji(parseInt(num,10))+(counter||'')));
+  let variants=[base];
+  digitMatches.forEach(m=>{
+   const readings=shadowCounterKana(parseInt(m[1],10),m[2]||'');
+   const next=[];
+   variants.forEach(v=>readings.slice(0,3).forEach(r=>next.push(v.replace(m[0],r))));
+   variants=[...new Set(next)].slice(0,8);
+  });
+  variants.forEach(v=>out.add(v));
+ }
+ const kanjiRe=new RegExp('([一二三四五六七八九十百千万〇零]+)('+SHADOW_COUNTER_RE+')','g');
+ const kanjiMatches=[...base.matchAll(kanjiRe)].filter(m=>shadowParseKanjiNumber(m[1])!==null);
+ if(kanjiMatches.length){
+  out.add(base.replace(kanjiRe,(m,num,counter)=>{const n=shadowParseKanjiNumber(num);return n===null?m:String(n)+counter;}));
+  let variants=[base];
+  kanjiMatches.forEach(m=>{
+   const n=shadowParseKanjiNumber(m[1]);if(n===null)return;
+   const readings=shadowCounterKana(n,m[2]);
+   const next=[];
+   variants.forEach(v=>readings.slice(0,3).forEach(r=>next.push(v.replace(m[0],r))));
+   variants=[...new Set(next)].slice(0,8);
+  });
+  variants.forEach(v=>out.add(v));
+ }
+ return[...out].filter(Boolean).slice(0,10);
+}
+function shadowLcs(a,b){
+ let prev=new Array(b.length+1).fill(0);
+ for(let i=1;i<=a.length;i++){const cur=[0];for(let j=1;j<=b.length;j++)cur[j]=a[i-1]===b[j-1]?prev[j-1]+1:Math.max(prev[j],cur[j-1]);prev=cur;}
+ return prev[b.length];
+}
+const shadowTargetCache=new Map();
+function shadowTargetVariants(sentence){
+ const key=String(sentence?.jp||'')+'|'+String(sentence?.kana||'');
+ if(shadowTargetCache.has(key))return shadowTargetCache.get(key);
+ const out=new Set();
+ [sentence?.jp,sentence?.kana,String(sentence?.jp||'').replace(/JR|ＪＲ/g,'ジェイアール')].filter(Boolean)
+  .forEach(t=>shadowNumeralVariants(t).forEach(v=>out.add(v)));
+ /* 汉字/假名分块混写变体: 识别可能写「きょうとの祇園へ」这类半汉字半假名 */
+ let units=null;
+ const lego=READING_LEGO[sentence?.jp];
+ if(lego&&shadowNorm(lego.map(b=>b[0]).join(''))===shadowNorm(sentence.jp))units=lego.map(b=>[b[0],b[1]]);
+ else{
+  const chunks=shadowChunks(sentence);
+  if(chunks.length&&chunks.every(c=>c.kana))units=chunks.map(c=>[c.jp,c.kana]);
+ }
+ if(units&&units.length>=2&&units.length<=6){
+  for(let mask=0;mask<(1<<units.length);mask++){
+   out.add(shadowNorm(units.map((u,i)=>shadowNorm(mask&(1<<i)?u[1]:u[0])).join('')));
+  }
+ }
+ const variants=[...out].filter(Boolean);
+ if(shadowTargetCache.size>400)shadowTargetCache.clear();
+ shadowTargetCache.set(key,variants);
+ return variants;
+}
+function shadowHeardVariants(heardText){
+ const out=new Set();
+ shadowNumeralVariants(heardText).forEach(v=>{
+  out.add(v);
+  const stripped=v.replace(/^(えっと|あのう|あの|うーん|んー)+/,'');
+  if(stripped&&stripped!==v)out.add(stripped);
+ });
+ return[...out].filter(Boolean);
+}
+/* 模糊前缀对齐: heard 对 target 的某个前缀, 允许数字写法/漏助词/易混音.
+   返回最佳对齐信息或 null (明显无关/已念完整句时返回 null 走判定). */
+function shadowPrefixInfo(sentence,heardText){
+ const heardVariants=shadowHeardVariants(heardText);
+ const targets=shadowTargetVariants(sentence);
+ if(heardVariants.some(h=>targets.includes(h)))return null; /* 已念完整句, 走整句判定不续听 */
+ let best=null;
+ heardVariants.forEach(heard=>{
+  if(heard.length<2)return;
+  targets.forEach(target=>{
+   if(target.length<3)return;
+   for(let len=Math.max(2,heard.length-2);len<=Math.min(target.length-1,heard.length+3);len++){
+    const slice=target.slice(0,len);
+    const dist=global.KotonohaSpeechMatch?.editDistance?global.KotonohaSpeechMatch.editDistance(heard,slice)
+     :(heard===slice?0:Math.abs(heard.length-len)+1);
+    if(dist>Math.max(1,heard.length*0.34))continue;
+    const lcs=shadowLcs(heard,slice);
+    if(lcs<Math.ceil(heard.length*0.62))continue;
+    if(shadowCommonPrefix(heard,slice)<1&&lcs<3)continue;
+    const score=(1-dist/Math.max(heard.length,len))*100+(len/target.length)*10-dist;
+    if(!best||score>best.score)best={score,dist,lcs,endPos:len,targetLen:target.length,coverage:len/target.length,heard,target};
+   }
+  });
+ });
+ return best;
+}
+function shadowIsHeardPrefix(sentence,heardText){return !!shadowPrefixInfo(sentence,heardText);}
+/* heard 是否已覆盖到 cumulative (某块末尾): 允许漏一两个助词/数字写法 */
+function shadowCovers(heardVariants,cumulativeTexts){
+ const targets=new Set();
+ cumulativeTexts.filter(Boolean).forEach(t=>shadowNumeralVariants(t).forEach(v=>targets.add(v)));
+ return heardVariants.some(heard=>[...targets].some(target=>{
+  if(heard.length<target.length-2)return false;
+  for(let len=Math.max(2,target.length-2);len<=Math.min(heard.length,target.length+2);len++){
+   const slice=heard.slice(0,len);
+   const dist=global.KotonohaSpeechMatch?.editDistance?global.KotonohaSpeechMatch.editDistance(slice,target)
+    :(slice===target?0:99);
+   if(dist<=Math.max(1,target.length*0.25)&&shadowLcs(slice,target)>=Math.ceil(target.length*0.7))return true;
+  }
+  return false;
+ }));
+}
+/* 分块切不出来的句子兜底: 按已念比例给出剩余尾巴作提示 */
+function shadowRemainingChunk(sentence,heardText){
+ const info=shadowPrefixInfo(sentence,heardText);
+ if(!info)return null;
+ const kana=String(sentence?.kana||''),jp=String(sentence?.jp||'');
+ let ratio=Math.min(0.9,Math.max(0.1,info.coverage));
+ const kanaCut=Math.min(Math.max(1,kana.length-2),Math.max(1,Math.round(kana.length*ratio)));
+ const jpCut=Math.min(Math.max(1,jp.length-1),Math.max(1,Math.round(jp.length*ratio)));
+ const kanaRest=kana.slice(kanaCut).replace(/^[、。！？!?]/,''),jpRest=jp.slice(jpCut).replace(/^[、。！？!?]/,'');
+ if(shadowNorm(kanaRest).length<2||!jpRest)return null;
+ return {jp:jpRest,kana:kanaRest,romaji:shadowKanaRomaji(kanaRest),jpStart:jpCut,jpEnd:jp.length,startRatio:ratio,endRatio:1,chunkIndex:0,partial:true};
+}
+function shadowJoinChunks(group){
+ const first=group[0],last=group[group.length-1];
+ let jp=first.jp,kana=first.kana,romaji=first.romaji||'';
+ for(let i=1;i<group.length;i++){
+  const prev=group[i-1],c=group[i];
+  const contiguous=c.jpStart<=prev.jpEnd;
+  jp+=(contiguous?'':'、')+c.jp;
+  kana+=(contiguous?'':'、')+c.kana;
+  romaji+=(contiguous?' ':', ')+(c.romaji||'');
+ }
+ return {jp,kana,romaji:romaji.trim(),jpStart:first.jpStart,jpEnd:last.jpEnd,
+  startRatio:first.startRatio,endRatio:last.endRatio,chunkIndex:first.chunkIndex??0};
+}
+function shadowNextChunk(sentence,heardText){
+ const chunks=shadowChunks(sentence);
+ chunks.forEach((c,i)=>{c.chunkIndex=i;});
+ if(chunks.length<2)return shadowRemainingChunk(sentence,heardText);
+ const heardVariants=shadowHeardVariants(heardText);
+ if(!heardVariants.length||!shadowNorm(heardText))return shadowGroupChunks(chunks,0);
+ /* 按累计覆盖找停住的块: 数字写法/漏助词也算念过这一块 */
+ let cumJp='',cumKana='',nextIndex=chunks.length;
+ for(let i=0;i<chunks.length;i++){
+  cumJp+=chunks[i].jp;cumKana+=chunks[i].kana;
+  if(!shadowCovers(heardVariants,[cumJp,cumKana])){nextIndex=i;break;}
+ }
+ if(nextIndex>=chunks.length)return null;
+ const chunk=chunks[nextIndex];
+ /* 停在块中间: 找已念到的块内前缀 (含数字变体), 提示剩余尾巴 */
+ let bestPartial=null;
+ const consider=(ratio,jpCut,kanaCut)=>{
+  if(ratio<=0||ratio>=1)return;
+  if(!bestPartial||ratio>bestPartial.ratio)bestPartial={ratio,jpCut,kanaCut};
+ };
+ [chunk.jp,chunk.kana].forEach((text,ti)=>{
+  if(!text)return;
+  for(let len=text.length-1;len>=1;len--){
+   const prefix=text.slice(0,len);
+   const prefixVariants=shadowNumeralVariants(prefix);
+   if(heardVariants.some(h=>prefixVariants.some(p=>p.length>=2&&h.endsWith(p)))){
+    const ratio=len/text.length;
+    consider(ratio,ti===0?len:Math.round(chunk.jp.length*ratio),ti===1?len:Math.round(chunk.kana.length*ratio));
+    break;
+   }
+  }
+ });
+ if(bestPartial){
+  const jpCut=Math.min(chunk.jp.length-1,Math.max(0,bestPartial.jpCut));
+  const kanaCut=Math.min(Math.max(0,chunk.kana.length-1),Math.max(0,bestPartial.kanaCut));
+  const jpRest=chunk.jp.slice(jpCut),kanaRest=chunk.kana.slice(kanaCut);
+  if(jpRest.length>=1&&kanaRest.length>=2){
+   const rest={jp:jpRest,kana:kanaRest,romaji:shadowKanaRomaji(kanaRest),
+    jpStart:chunk.jpStart+jpCut,jpEnd:chunk.jpEnd,kanaStart:chunk.kanaStart+kanaCut,kanaEnd:chunk.kanaEnd,
+    startRatio:chunk.startRatio+(chunk.endRatio-chunk.startRatio)*bestPartial.ratio,
+    endRatio:chunk.endRatio,chunkIndex:nextIndex,partial:true};
+   /* 尾巴太短就带上下一块一起提示 (祇園へ+観光に), 一眼看全接下来念什么 */
+   const following=chunks[nextIndex+1];
+   if(following&&shadowNorm(kanaRest).length<=6){
+    const joined=shadowJoinChunks([rest,following]);
+    joined.partial=true;
+    if(nextIndex+2>=chunks.length)joined.endRatio=1;
+    return joined;
+   }
+   return rest;
+  }
+ }
+ const grouped=shadowGroupChunks(chunks,nextIndex);
+ if(grouped&&nextIndex+2>=chunks.length&&grouped.jpEnd>=String(sentence.jp||'').length-1)grouped.endRatio=1;
+ return grouped;
+}
+global.KotonohaReadingShadow={chunks:shadowChunks,nextChunk:shadowNextChunk,isHeardPrefix:shadowIsHeardPrefix,prefixInfo:shadowPrefixInfo,numeralVariants:shadowNumeralVariants,_micGate:{track:trackShadowRecognition,abort:abortShadowRecognition,finish:finishShadowRecognition,after:afterShadowMicRelease,needed:micGateNeeded,activeCount:()=>shadowMicActive.size,markReturn:markAudioReturnSuspect,returnSuspect:()=>audioReturnSuspect}};
+function startReadingShadow(sentence,index,card,btn,status,passBtn,finishBtn,hint){
  const Recognition=global.SpeechRecognition||global.webkitSpeechRecognition;
- if(!Recognition){status.textContent='这台设备不支持语音识别，先点播放听一句，再自己读一遍。';return;}
+ const textEl=status.querySelector('.reading-shadow-text')||status;
+ const setStatus=(text,cls)=>{status.hidden=false;textEl.textContent=text;status.className='reading-shadow-status'+(cls?' '+cls:'');};
+ let currentHint=null;
+ const clearHintHighlight=()=>{card.querySelectorAll('.reading-char.is-shadow-hint').forEach(n=>n.classList.remove('is-shadow-hint'));};
+ const hideHint=()=>{currentHint=null;clearHintHighlight();if(hint)hint.box.hidden=true;};
+ const showHint=(heardText,showResume)=>{
+  if(!hint)return;
+  const next=shadowNextChunk(sentence,heardText);
+  if(!next){hideHint();return;}
+  currentHint=next;shadowHintCard=card;shadowHintBox=hint.box;
+  hint.jp.textContent=next.jp;hint.kana.textContent=next.kana;hint.romaji.textContent=next.romaji||'';
+  hint.box.hidden=false;hint.listen.hidden=false;hint.listen.disabled=false;hint.listen.textContent='听一下后半句';
+  hint.resume.hidden=!showResume;
+  clearHintHighlight();
+  card.querySelectorAll('.reading-japanese .reading-char').forEach(n=>{const at=Number(n.dataset.charIndex);if(at>=next.jpStart&&at<next.jpEnd)n.classList.add('is-shadow-hint');});
+  primeDirectDuration(sentence.audioId);
+ };
+ if(hint){
+  hint.listen.onclick=event=>{
+   event.stopPropagation();if(!currentHint)return;
+   const seg=currentHint;
+   /* 播提示先停识别释放麦克风, 前半段保留; 播完点「接着念」手势续上 */
+   done=true;pendingContinue=false;clearSilence();
+   if(shadowRestartTimer){clearTimeout(shadowRestartTimer);shadowRestartTimer=null;}
+   if(shadowTimer){clearTimeout(shadowTimer);shadowTimer=null;}
+   shadowResume=segments.length?{articleId,index,jp:sentence.jp,segments:[...segments]}:null;
+   const rec=currentRec;currentRec=null;if(shadowRec===rec)shadowRec=null;
+   abortShadowRecognition(rec);
+   shadowToken++;
+   if(shadowBtn===btn)resetShadowBtn();
+   hint.listen.disabled=true;hint.listen.textContent='正在播这一块…';hint.resume.hidden=true;
+   setStatus('先听这一块，听完点「接着念」从这里继续。','is-listening');hint.box.hidden=false;
+   const afterPlay=()=>{hint.listen.disabled=false;hint.listen.textContent='听一下后半句';hint.resume.hidden=false;hint.box.hidden=false;setStatus('听好了吗？点「接着念」，从这一块继续。','is-listening');};
+   playDirect(sentence.audioId,{segment:{startRatio:Math.max(0,seg.startRatio-0.015),endRatio:Math.min(1,seg.endRatio+0.02)},onEnded:afterPlay,onError:afterPlay});
+  };
+  hint.resume.onclick=event=>{
+   event.stopPropagation();
+   if(!shadowResume&&segments.length)shadowResume={articleId,index,jp:sentence.jp,segments:[...segments]};
+   startReadingShadow(sentence,index,card,btn,status,passBtn,finishBtn,hint);
+  };
+ }
+ if(!Recognition){if(hint)hint.box.hidden=true;setStatus('这台设备不支持语音识别，先点播放听一句，再自己读一遍。','is-retry');return;}
  stopReadingQueue(true);stopReadingShadow();
  try{global.KotonohaSfx?.activate?.();global.KotonohaSfx?.preloadPraise?.();global.KotonohaSfx?.stopPraise?.();}catch(_){}
- const token=++shadowToken;const rec=new Recognition();shadowRec=rec;shadowBtn=btn;shadowCard=card;
- rec.lang='ja-JP';rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=5;
+ const token=++shadowToken;shadowBtn=btn;shadowCard=card;shadowPassBtn=passBtn;shadowFinishBtn=finishBtn;shadowHintBox=hint?.box||null;
+ const targets=[...new Set([sentence.jp,sentence.kana,String(sentence.jp||'').replace(/JR|ＪＲ/g,'ジェイアール'),
+  ...shadowNumeralVariants(sentence.jp),...shadowNumeralVariants(sentence.kana)].filter(Boolean))]; /* 整句判定也认 9時/15分 等数字写法 */
+ const norm=value=>global.KotonohaSpeechMatch?global.KotonohaSpeechMatch.normalize(value):String(value||'').replace(/[\s。、！？!?・「」『』]/g,'');
+ const targetNorm=norm(sentence.kana||sentence.jp);
+ const articleId=activeArticle?.id||'';
+ /* 续念状态按篇目+句号+原句认领, 换篇不串; 不匹配的保留等回原篇 */
+ const resumeMatches=!!(shadowResume&&shadowResume.index===index&&shadowResume.jp===sentence.jp&&(!shadowResume.articleId||shadowResume.articleId===articleId));
+ const resumed=resumeMatches?shadowResume.segments:[];
+ if(resumeMatches)shadowResume=null;
+ const segments=[...resumed];let done=false,passed=false,heard=segments.join(''),rounds=0,manualFinish=false,pendingContinue=false,currentRec=null,silenceDeadline=0;
  btn.disabled=true;btn.querySelector('.reading-shadow-label').textContent='● 正在听…';btn.setAttribute('aria-pressed','true');
- status.textContent='请读这句：'+(sentence.jp||'');status.className='reading-shadow-status is-listening';
- let done=false,heard='';
+ setStatus(resumed.length?('前半句已保留：'+heard+'　停一下没关系，接着念后半句。'):('请读这句：'+(sentence.jp||'')+'（念到一半停一下没关系，我会接着听）'),'is-listening');
+ passBtn.hidden=true;if(finishBtn)finishBtn.hidden=!resumed.length;
+ if(resumed.length)showHint(heard,false);else hideHint();
+ const combinedList=alts=>alts.map(a=>segments.join('')+a);
+ const isMatch=alts=>global.KotonohaSpeechMatch?global.KotonohaSpeechMatch.matches(alts,targets)
+  :alts.some(a=>{const n=norm(a);return targets.some(g=>{const t=norm(g);return t&&(n===t||n.includes(t));});});
+ const pickBest=alts=>{
+  let best=alts[0]||'',bestScore=-1;
+  alts.forEach(a=>{const combined=segments.join('')+a;const info=shadowPrefixInfo(sentence,combined);const n=norm(combined);let common=0;while(common<n.length&&common<targetNorm.length&&n[common]===targetNorm[common])common++;const score=(info?10000+info.score*10:common*100)+n.length;if(score>bestScore){bestScore=score;best=a;}});
+  return best;
+ };
+ const cleanupRec=()=>{abortShadowRecognition(currentRec);};
+ const clearSilence=()=>{if(shadowSilenceTimer){clearTimeout(shadowSilenceTimer);shadowSilenceTimer=null;}silenceDeadline=0;};
+ const gentleEnd=()=>{
+  if(done||token!==shadowToken)return;done=true;pendingContinue=false;clearSilence();
+  heard=segments.join('');shadowResume=segments.length?{articleId,index,jp:sentence.jp,segments:[...segments]}:null;
+  setStatus((heard?'前半句听到了：'+heard+'　':'')+'停得有点久，这次先停在这里，不算错。看下面这一块，点「接着念」继续，也可以点「跟读」从头念一遍。','is-listening');
+  showHint(heard,true);
+  passBtn.hidden=!segments.length;if(finishBtn)finishBtn.hidden=true;
+  const rec=currentRec;currentRec=null;if(shadowRec===rec)shadowRec=null;
+  abortShadowRecognition(rec);
+  if(shadowBtn===btn)resetShadowBtn();
+ };
+ const armSilence=extend=>{
+  if(done||!segments.length)return;
+  const now=Date.now();
+  if(extend||!silenceDeadline||silenceDeadline<=now)silenceDeadline=now+SHADOW_SILENCE_MS;
+  if(shadowSilenceTimer)clearTimeout(shadowSilenceTimer);
+  shadowSilenceTimer=setTimeout(()=>{shadowSilenceTimer=null;gentleEnd();},Math.max(0,silenceDeadline-now));
+ };
  const finishPass=()=>{
-  if(done)return;done=true;markShadowPassed(activeArticle,index);btn.dataset.passed='1';card.classList.add('is-shadow-passed');
-  status.textContent=(heard?'听到：'+heard+'　':'')+'读对了，过 ✓';status.className='reading-shadow-status is-passed';passBtn.hidden=true;
-  try{global.KotonohaSfx?.playPraise?.();}catch(_){}
-  try{rec.stop();}catch(_){}
-  shadowTimer=setTimeout(()=>{shadowTimer=null;if(token!==shadowToken)return;const next=card.nextElementSibling;if(next&&next.classList.contains('reading-sentence-card')){next.scrollIntoView({behavior:'smooth',block:'center'});next.classList.add('is-shadow-next');setTimeout(()=>next.classList.remove('is-shadow-next'),1800);}else{status.textContent='这一篇跟读完成 ✓';}},1600);
+  if(passed)return;passed=true;done=true;pendingContinue=false;clearSilence();if(shadowResume&&shadowResume.index===index&&shadowResume.jp===sentence.jp)shadowResume=null;markShadowPassed(activeArticle,index);btn.dataset.passed='1';card.classList.add('is-shadow-passed');
+  setStatus((heard?'听到：'+heard+'　':'')+'读对了，过 ✓','is-passed');hideHint();passBtn.hidden=true;if(finishBtn)finishBtn.hidden=true;
+  cleanupRec();
+  afterShadowMicRelease(()=>{try{global.KotonohaSfx?.playPraise?.();}catch(_){}},()=>token===shadowToken);
+  shadowTimer=setTimeout(()=>{shadowTimer=null;if(token!==shadowToken)return;const next=card.nextElementSibling;if(next&&next.classList.contains('reading-sentence-card')){next.scrollIntoView({behavior:'smooth',block:'center'});next.classList.add('is-shadow-next');setTimeout(()=>next.classList.remove('is-shadow-next'),1800);}else{setStatus('这一篇跟读完成 ✓','is-passed');}},1600);
  };
- passBtn.onclick=event=>{event.stopPropagation();finishPass();};
- rec.onresult=e=>{
-  if(shadowRec!==rec||token!==shadowToken||done)return;
-  const alts=[];let final=false;
-  Array.from(e.results||[]).forEach(r=>{if(r.isFinal)final=true;Array.from(r).forEach(a=>{if(a.transcript)alts.push(a.transcript);});});
-  if(alts.length)heard=alts[0];
-  const ok=global.KotonohaSpeechMatch?global.KotonohaSpeechMatch.matches(alts,[sentence.jp,sentence.kana])
-   :alts.some(a=>{const n=String(a).replace(/[\s。、！？!?・「」『』]/g,'');return [sentence.jp,sentence.kana].some(g=>{const t=String(g||'').replace(/[\s。、！？!?・「」『』]/g,'');return t&&(n===t||n.includes(t));});});
-  if(ok){finishPass();return;}
-  if(final){status.textContent=(heard?'听到：'+heard+'　':'')+'再对照原句读一次，识别不准也可以点「念对了，过」。';status.className='reading-shadow-status is-retry';passBtn.hidden=false;try{global.KotonohaSfx?.playAnswer?.(false);}catch(_){}}
-  else if(heard)status.textContent='听到：'+heard+'…念完这一句。';
+ const judge=()=>{
+  if(done)return;
+  if(isMatch([segments.join('')])){heard=segments.join('');finishPass();return;}
+  done=true;pendingContinue=false;clearSilence();if(shadowResume&&shadowResume.index===index&&shadowResume.jp===sentence.jp)shadowResume=null;
+  setStatus((heard?'听到：'+heard+'　':'')+'再对照原句读一次，识别不准也可以点「念对了，过」。','is-retry');hideHint();
+  passBtn.hidden=false;if(finishBtn)finishBtn.hidden=true;
+  cleanupRec();
+  afterShadowMicRelease(()=>{try{global.KotonohaSfx?.playAnswer?.(false);}catch(_){}},()=>token===shadowToken);
  };
- rec.onerror=e=>{
-  if(shadowRec!==rec||token!==shadowToken||done)return;
-  const msgs={'not-allowed':'麦克风权限未开启，允许后再点跟读。','no-speech':'没听清，再点跟读试一次。','audio-capture':'没有检测到麦克风。','network':'语音识别网络连接失败，检查网络后再试。','language-not-supported':'这台设备不支持日语语音识别。'};
-  status.textContent=msgs[e.error]||'没听清，再点跟读试一次。';status.className='reading-shadow-status is-retry';
+ passBtn.onclick=event=>{event.stopPropagation();if(!heard)heard=segments.join('');finishPass();};
+ if(finishBtn)finishBtn.onclick=event=>{event.stopPropagation();manualFinish=true;pendingContinue=false;clearSilence();if(currentRec&&shadowRec===currentRec){try{currentRec.stop();}catch(_){judge();}}else judge();};
+ const startRound=()=>{
+  if(done||token!==shadowToken)return;
+  rounds++;pendingContinue=false;
+  const rec=new Recognition();currentRec=rec;shadowRec=rec;trackShadowRecognition(rec);
+  rec.lang='ja-JP';rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=5;
+  let roundFinal=false,lastInterim='';
+  if(segments.length)armSilence(false); /* 续听重启不延长静默窗口 */
+  rec.onresult=e=>{
+   if(shadowRec!==rec||token!==shadowToken||done)return;
+   const alts=[];let final=false;
+   Array.from(e.results||[]).forEach(r=>{if(r.isFinal)final=true;Array.from(r).forEach(a=>{if(a.transcript)alts.push(a.transcript);});});
+   if(!alts.length)return;
+   if(segments.length)armSilence(true); /* 有声音就重新计10秒静默窗口 */
+   if(isMatch(combinedList(alts))){heard=segments.join('')+pickBest(alts);finishPass();return;}
+   if(!final){lastInterim=pickBest(alts);setStatus('听到：'+segments.join('')+alts[0]+'…停一下没关系，接着念后半句。','is-listening');return;}
+   if(roundFinal)return;roundFinal=true;
+   segments.push(pickBest(alts));heard=segments.join('');
+   if(isMatch([heard])){finishPass();return;}
+   /* 不分长短: 明确念了前半段就续听拼整句; 明显念错/无关才判定重试 */
+   if(!manualFinish&&shadowIsHeardPrefix(sentence,heard)){
+    if(rounds>=6){gentleEnd();return;}
+    pendingContinue=true;
+    setStatus('前半句听到了：'+heard+'　停一下没关系，接着念后半句。忘了怎么读就看下面这一块，也可以点「听一下后半句」。','is-listening');showHint(heard,false);armSilence(true);
+    passBtn.hidden=false;if(finishBtn)finishBtn.hidden=false;
+    return;
+   }
+   judge();
+  };
+  rec.onerror=e=>{
+   if(shadowRec!==rec||token!==shadowToken||done)return;
+   const interimCandidate=segments.join('')+((lastInterim&&!segments.join('').endsWith(lastInterim))?lastInterim:'');
+   if(e.error==='no-speech'&&!manualFinish&&(segments.length||lastInterim)&&shadowIsHeardPrefix(sentence,interimCandidate)){
+    if(lastInterim&&!segments.join('').endsWith(lastInterim)){segments.push(lastInterim);heard=segments.join('');}
+    if(isMatch([heard])){finishPass();return;}
+    if(rounds>=6){gentleEnd();return;}
+    pendingContinue=true;
+    setStatus('前半句听到了：'+segments.join('')+'　停一下没关系，接着念后半句。忘了怎么读就看下面这一块，也可以点「听一下后半句」。','is-listening');showHint(segments.join(''),false);
+    passBtn.hidden=false;if(finishBtn)finishBtn.hidden=false;armSilence(false);
+    return;
+   }
+   if(e.error==='no-speech'&&manualFinish){judge();return;}
+   done=true;pendingContinue=false;clearSilence();
+   const msgs={'not-allowed':'麦克风权限未开启，允许后再点跟读。','no-speech':'没听清，再点跟读试一次。','audio-capture':'没有检测到麦克风。','network':'语音识别网络连接失败，检查网络后再试。','language-not-supported':'这台设备不支持日语语音识别。'};
+   setStatus(msgs[e.error]||'没听清，再点跟读试一次。','is-retry');
+   passBtn.hidden=false;if(finishBtn)finishBtn.hidden=true;
+  };
+  rec.onend=()=>{
+   if(shadowRec===rec)shadowRec=null;
+   if(currentRec===rec)currentRec=null;
+   if(token!==shadowToken)return;
+   if(pendingContinue&&!done){
+    shadowRestartTimer=setTimeout(()=>{shadowRestartTimer=null;if(token===shadowToken&&!done)startRound();},350);
+    return;
+   }
+   if(shadowBtn===btn)resetShadowBtn();
+  };
+  if(shadowTimer)clearTimeout(shadowTimer);
+  shadowTimer=setTimeout(()=>{shadowTimer=null;if(shadowRec===rec&&!done){try{rec.stop();}catch(_){}}},targetNorm.length>=18?25000:20000);
+  try{rec.start();}catch(_){finishShadowRecognition(rec);if(shadowRec===rec)shadowRec=null;currentRec=null;resetShadowBtn();setStatus('录音没启动，再点一次跟读。','is-retry');}
  };
- rec.onend=()=>{if(shadowRec===rec)shadowRec=null;if(shadowBtn===btn)resetShadowBtn();};
- shadowTimer=setTimeout(()=>{if(shadowRec===rec&&!done){try{rec.stop();}catch(_){}}},15000);
- try{rec.start();}catch(_){shadowRec=null;resetShadowBtn();status.textContent='录音没启动，再点一次跟读。';}
+ startRound();
 }
 
 function renderSentence(sentence,index,singlePlayback=false){
@@ -405,11 +957,23 @@ function renderSentence(sentence,index,singlePlayback=false){
   shadowButton.innerHTML='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
   const sl=document.createElement('span');sl.className='reading-shadow-label';sl.textContent=passed?'已跟读 ✓':'跟读';shadowButton.append(sl);
   shadowButton.dataset.passed=passed?'1':'0';shadowButton.setAttribute('aria-label','跟读第'+(index+1)+'句');shadowButton.setAttribute('aria-pressed','false');
-  shadowStatus=document.createElement('p');shadowStatus.className='reading-shadow-status';shadowStatus.setAttribute('aria-live','polite');
+  shadowStatus=document.createElement('div');shadowStatus.className='reading-shadow-status';shadowStatus.setAttribute('aria-live','polite');shadowStatus.hidden=true;
+  const shadowText=document.createElement('span');shadowText.className='reading-shadow-text';
+  const hintBox=document.createElement('div');hintBox.className='reading-shadow-hint';hintBox.hidden=true;
+  const hintLabel=document.createElement('span');hintLabel.className='reading-shadow-hint-label';hintLabel.textContent='接下来念这一块';
+  const hintJp=document.createElement('strong');hintJp.className='reading-shadow-hint-jp';hintJp.lang='ja';
+  const hintKana=document.createElement('span');hintKana.className='reading-shadow-hint-kana';hintKana.lang='ja';
+  const hintRomaji=document.createElement('span');hintRomaji.className='reading-shadow-hint-romaji';
+  const listenButton=button('听一下后半句','reading-shadow-listen',event=>event.stopPropagation());
+  const resumeButton=button('接着念','reading-shadow-resume',event=>event.stopPropagation());resumeButton.hidden=true;
+  const hintButtons=document.createElement('span');hintButtons.className='reading-shadow-hint-buttons';hintButtons.append(listenButton,resumeButton);
+  hintBox.append(hintLabel,hintJp,hintKana,hintRomaji,hintButtons);
+  const finishButton=button('念完了，判定','reading-shadow-finish',event=>event.stopPropagation());finishButton.hidden=true;
   const passButton=button('念对了，过','reading-shadow-pass',event=>event.stopPropagation());passButton.hidden=true;
-  shadowButton.addEventListener('click',()=>startReadingShadow(sentence,index,card,shadowButton,shadowStatus,passButton));
+  const hint={box:hintBox,jp:hintJp,kana:hintKana,romaji:hintRomaji,listen:listenButton,resume:resumeButton};
+  shadowButton.addEventListener('click',()=>startReadingShadow(sentence,index,card,shadowButton,shadowStatus,passButton,finishButton,hint));
   actions.append(shadowButton);
-  shadowStatus.append(passButton);
+  shadowStatus.append(shadowText,hintBox,finishButton,passButton);
  }
  card.append(number,body,actions);
  if(shadowStatus)card.append(shadowStatus);
@@ -424,7 +988,7 @@ function renderInteraction(interaction,index){
  const options=document.createElement('div');options.className='reading-choice-options';
  const feedback=document.createElement('p');feedback.className='reading-choice-feedback';feedback.setAttribute('aria-live','polite');
  interaction.options.forEach(option=>{
-  const b=button('','reading-choice-button',()=>{feedback.textContent=option.feedback;feedback.classList.toggle('is-correct',!!option.correct);feedback.classList.toggle('is-correction',!option.correct);if(global.KotonohaSfx)global.KotonohaSfx.playAnswer(!!option.correct);play(option.audioId,b);});
+  const b=button('','reading-choice-button',()=>{feedback.textContent=option.feedback;feedback.classList.toggle('is-correct',!!option.correct);feedback.classList.toggle('is-correction',!option.correct);afterShadowMicRelease(()=>{if(global.KotonohaSfx)global.KotonohaSfx.playAnswer(!!option.correct);});play(option.audioId,b);});
   b.dataset.choice=option.id;
   if(preferences.jp){const jp=document.createElement('strong');jp.textContent=option.id+'｜'+option.jp;b.append(jp);}
   [['kana','reading-choice-kana'],['romaji','reading-choice-romaji'],['zh','reading-choice-zh']].forEach(([key,className])=>{if(!preferences[key])return;const p=document.createElement('p');p.className='reading-choice-dimension '+className;p.textContent=option[key]||'';b.append(p);});
@@ -534,7 +1098,7 @@ function renderArticle(article){
   const h=document.createElement('h3');h.className='reading-vocab-title';h.textContent='本课词汇';
   const row=document.createElement('div');row.className='reading-vocab-row';
   vocab.forEach(([word,kana,zh],i)=>{
-   const chip=button('','reading-vocab-chip reading-vocab-chip--'+(i%3),()=>{global.KotonohaAudio?.playText(word);});
+   const chip=button('','reading-vocab-chip reading-vocab-chip--'+(i%3),()=>{afterShadowMicRelease(()=>global.KotonohaAudio?.playText(word));});
    const k=document.createElement('small');k.textContent=kana;
    const w=document.createElement('b');w.textContent=word;
    const z=document.createElement('span');z.textContent=zh;

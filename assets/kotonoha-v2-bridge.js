@@ -2419,10 +2419,10 @@ async function boot() {
   resolveBridgeReady(true);
 
   // 直达链接 (Quinn 2026-12-19: iPhone 静音键/拍照键快捷指令):
-  // ?open=library -> 短文图书馆, ?open=reading03 -> 03 八百屋.
+  // ?open=library -> 短文图书馆, ?open=reading01/02/03 -> 01 大阪/02 东京/03 八百屋.
   // 处理后去掉参数, 之后刷新仍按规矩回首页.
   const deepLink = new URLSearchParams(window.location.search).get('open');
-  const deepRoutes = { library: 'reading-library', reading03: 'essay-03-yaoya', reading04: 'essay-04-konbini', reading05: 'essay-05-supermarket', reading06: 'essay-06-sakana', reading07: 'essay-07-gyudon', reading08: 'essay-08-chuka', reading09: 'essay-09-curry', reading10: 'essay-10-sushi', reading11: 'essay-11-ramen', reading12: 'essay-12-izakaya', reading13: 'essay-13-tokyo', reading14: 'essay-14-osaka', reading15: 'essay-15-kyoto', reading16: 'essay-16-nara', reading17: 'essay-17-kobe', reading18: 'essay-18-nagoya', reading19: 'essay-19-ouchigohan', reading20: 'essay-20-densha', reading21: 'essay-21-hotel', reading22: 'essay-22-shiken', reading23: 'essay-23-kojo' };
+  const deepRoutes = { library: 'reading-library', reading01: 'essay-01-osaka', reading02: 'essay-02-tokyo', reading03: 'essay-03-yaoya', reading04: 'essay-04-konbini', reading05: 'essay-05-supermarket', reading06: 'essay-06-sakana', reading07: 'essay-07-gyudon', reading08: 'essay-08-chuka', reading09: 'essay-09-curry', reading10: 'essay-10-sushi', reading11: 'essay-11-ramen', reading12: 'essay-12-izakaya', reading13: 'essay-13-tokyo', reading14: 'essay-14-osaka', reading15: 'essay-15-kyoto', reading16: 'essay-16-nara', reading17: 'essay-17-kobe', reading18: 'essay-18-nagoya', reading19: 'essay-19-ouchigohan', reading20: 'essay-20-densha', reading21: 'essay-21-hotel', reading22: 'essay-22-shiken', reading23: 'essay-23-kojo' };
   if (deepRoutes[deepLink]) {
     const cleanUrl = new URL(window.location.href);
     cleanUrl.searchParams.delete('open');
