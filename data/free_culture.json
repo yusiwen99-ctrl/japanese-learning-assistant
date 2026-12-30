@@ -1698,6 +1698,386 @@
       ]
     },
     {
+      "id": "free-densha-20",
+      "number": "20",
+      "pinned": true,
+      "pinnedOrder": 20,
+      "title": "電車に乗る・春日部へ行く",
+      "subtitle": "電車・駅から商店街まで",
+      "scene": "朝、駅から電車に乗って春日部へ行きます。窓の外の景色を見て、駅前のパン屋さんに寄ります。",
+      "sentences": [
+        {
+          "jp": "朝、駅へ行きます。今日は電車で春日部へ行くんです。",
+          "kana": "あさ、えきへいきます。きょうはでんしゃでかすかべへいくんです。",
+          "romaji": "Asa, eki e ikimasu. Kyō wa densha de Kasukabe e iku n desu.",
+          "zh": "早上，我去车站。今天要坐电车去春日部。",
+          "audioId": "reading27_1"
+        },
+        {
+          "jp": "改札でカードをタッチして、ホームへ行きます。",
+          "kana": "かいさつでかーどをたっちして、ほーむへいきます。",
+          "romaji": "Kaisatsu de kādo o tatchi shite, hōmu e ikimasu.",
+          "zh": "在检票口刷卡，然后去站台。",
+          "audioId": "reading27_2"
+        },
+        {
+          "jp": "「まもなく電車が来ます。黄色い線の内側でお待ちください。」",
+          "kana": "「まもなくでんしゃがきます。きいろいせんのうちがわでおまちください。」",
+          "romaji": "“Mamonaku densha ga kimasu. Kiiroi sen no uchigawa de o-machi kudasai.”",
+          "zh": "“电车马上进站。请在黄线内侧等候。”",
+          "audioId": "reading27_3"
+        },
+        {
+          "jp": "電車が来ました。ドアが開いて、静かに乗ります。",
+          "kana": "でんしゃがきました。どあがあいて、しずかにのります。",
+          "romaji": "Densha ga kimashita. Doa ga aite, shizuka ni norimasu.",
+          "zh": "电车来了。车门打开，我安静地上车。",
+          "audioId": "reading27_4"
+        },
+        {
+          "jp": "席が空いていたので、窓のそばに座りました。",
+          "kana": "せきがあいていたので、まどのそばにすわりました。",
+          "romaji": "Seki ga aite ita node, mado no soba ni suwarimashita.",
+          "zh": "因为有空座，我坐在了窗边。",
+          "audioId": "reading27_5"
+        },
+        {
+          "jp": "窓の外に、家と畑と青い空が見えます。",
+          "kana": "まどのそとに、いえとはたけとあおいそらがみえます。",
+          "romaji": "Mado no soto ni, ie to hatake to aoi sora ga miemasu.",
+          "zh": "窗外能看到房子、田地和蓝天。",
+          "audioId": "reading27_6"
+        },
+        {
+          "jp": "「次は春日部、春日部です。お出口は左側です。」",
+          "kana": "「つぎはかすかべ、かすかべです。おでぐちはひだりがわです。」",
+          "romaji": "“Tsugi wa Kasukabe, Kasukabe desu. O-deguchi wa hidarigawa desu.”",
+          "zh": "“下一站是春日部、春日部。出口在左侧。”",
+          "audioId": "reading27_7"
+        },
+        {
+          "jp": "降りる前に、忘れ物がないか確認します。",
+          "kana": "おりるまえに、わすれものがないかかくにんします。",
+          "romaji": "Oriru mae ni, wasuremono ga nai ka kakunin shimasu.",
+          "zh": "下车前，我确认一下有没有落下东西。",
+          "audioId": "reading27_8"
+        },
+        {
+          "jp": "駅を出ると、商店街のいい匂いがします。",
+          "kana": "えきをでると、しょうてんがいのいいにおいがします。",
+          "romaji": "Eki o deru to, shōtengai no ii nioi ga shimasu.",
+          "zh": "一出车站，就闻到商店街的好香味。",
+          "audioId": "reading27_9"
+        },
+        {
+          "jp": "お腹が空いたので、パン屋さんに入ってみました。",
+          "kana": "おなかがすいたので、ぱんやさんにはいってみました。",
+          "romaji": "Onaka ga suita node, pan’ya-san ni haitte mimashita.",
+          "zh": "因为肚子饿了，我进了一家面包店试试。",
+          "audioId": "reading27_10"
+        },
+        {
+          "jp": "「いらっしゃいませ。焼きたてのパンはいかがですか。」",
+          "kana": "「いらっしゃいませ。やきたてのぱんはいかがですか。」",
+          "romaji": "“Irasshaimase. Yakitate no pan wa ikaga desu ka.”",
+          "zh": "“欢迎光临。刚烤好的面包怎么样？”",
+          "audioId": "reading27_11"
+        },
+        {
+          "jp": "温かいパンを買って、春日部の町をゆっくり歩きました。",
+          "kana": "あたたかいぱんをかって、かすかべのまちをゆっくりあるきました。",
+          "romaji": "Atatakai pan o katte, Kasukabe no machi o yukkuri arukimashita.",
+          "zh": "买了温热的面包，我慢慢逛了逛春日部的街道。",
+          "audioId": "reading27_12"
+        }
+      ]
+    },
+    {
+      "id": "free-hotel-21",
+      "number": "21",
+      "pinned": true,
+      "pinnedOrder": 21,
+      "title": "ホテルにチェックインする",
+      "subtitle": "ホテル・フロントと朝ごはん",
+      "scene": "夕方、ホテルに着いてチェックインします。部屋で休んで、朝ごはんを食べて出発します。",
+      "sentences": [
+        {
+          "jp": "夕方、ホテルに着きました。今日はここに泊まるんです。",
+          "kana": "ゆうがた、ほてるにつきました。きょうはここにとまるんです。",
+          "romaji": "Yūgata, hoteru ni tsukimashita. Kyō wa koko ni tomaru n desu.",
+          "zh": "傍晚，我到了酒店。今天住在这里。",
+          "audioId": "reading28_1"
+        },
+        {
+          "jp": "フロントで「チェックインをお願いします」と言います。",
+          "kana": "ふろんとで「ちぇっくいんをおねがいします」といいます。",
+          "romaji": "Furonto de “Chekkuin o o-negai shimasu” to iimasu.",
+          "zh": "我在前台说：“请帮我办理入住。”",
+          "audioId": "reading28_2"
+        },
+        {
+          "jp": "「いらっしゃいませ。お名前を教えてください。」",
+          "kana": "「いらっしゃいませ。おなまえをおしえてください。」",
+          "romaji": "“Irasshaimase. O-namae o oshiete kudasai.”",
+          "zh": "“欢迎光临。请告诉我您的名字。”",
+          "audioId": "reading28_3"
+        },
+        {
+          "jp": "予約の名前を言って、パスポートを見せました。",
+          "kana": "よやくのなまえをいって、ぱすぽーとをみせました。",
+          "romaji": "Yoyaku no namae o itte, pasupōto o misemashita.",
+          "zh": "我报了预订的名字，出示了护照。",
+          "audioId": "reading28_4"
+        },
+        {
+          "jp": "「ありがとうございます。お部屋は五階の五〇三号室です。」",
+          "kana": "「ありがとうございます。おへやはごかいのごーまるさんごうしつです。」",
+          "romaji": "“Arigatō gozaimasu. O-heya wa gokai no go-maru-san-gōshitsu desu.”",
+          "zh": "“谢谢。您的房间是五楼的503号房。”",
+          "audioId": "reading28_5"
+        },
+        {
+          "jp": "鍵を受け取って、エレベーターで五階へ行きます。",
+          "kana": "かぎをうけとって、えれべーたーでごかいへいきます。",
+          "romaji": "Kagi o uketotte, erebētā de gokai e ikimasu.",
+          "zh": "拿到钥匙，我乘电梯去五楼。",
+          "audioId": "reading28_6"
+        },
+        {
+          "jp": "部屋は小さいですが、きれいで静かそうです。",
+          "kana": "へやはちいさいですが、きれいでしずかそうです。",
+          "romaji": "Heya wa chiisai desu ga, kirei de shizuka sō desu.",
+          "zh": "房间虽小，但看起来干净又安静。",
+          "audioId": "reading28_7"
+        },
+        {
+          "jp": "シャワーを浴びて、冷たい水を飲みました。",
+          "kana": "しゃわーをあびて、つめたいみずをのみました。",
+          "romaji": "Shawā o abite, tsumetai mizu o nomimashita.",
+          "zh": "我洗了澡，喝了冰水。",
+          "audioId": "reading28_8"
+        },
+        {
+          "jp": "明日は早いので、今夜は早く寝ます。",
+          "kana": "あしたははやいので、こんやははやくねます。",
+          "romaji": "Ashita wa hayai node, kon’ya wa hayaku nemasu.",
+          "zh": "因为明天要早起，今晚早点睡。",
+          "audioId": "reading28_9"
+        },
+        {
+          "jp": "「朝ごはんは一階で、七時から九時までです。」",
+          "kana": "「あさごはんはいっかいで、しちじからくじまでです。」",
+          "romaji": "“Asagohan wa ikkai de, shichiji kara kuji made desu.”",
+          "zh": "“早餐在一楼，七点到九点。”",
+          "audioId": "reading28_10"
+        },
+        {
+          "jp": "朝、味噌汁とご飯の朝ごはんを食べました。",
+          "kana": "あさ、みそしるとごはんのあさごはんをたべました。",
+          "romaji": "Asa, misoshiru to gohan no asagohan o tabemashita.",
+          "zh": "早上，我吃了味噌汤配米饭的早餐。",
+          "audioId": "reading28_11"
+        },
+        {
+          "jp": "チェックアウトの前に、部屋に忘れ物がないか確認しました。",
+          "kana": "ちぇっくあうとのまえに、へやにわすれものがないかかくにんしました。",
+          "romaji": "Chekkuauto no mae ni, heya ni wasuremono ga nai ka kakunin shimashita.",
+          "zh": "退房前，我确认房间里没有落下东西。",
+          "audioId": "reading28_12"
+        }
+      ]
+    },
+    {
+      "id": "free-shiken-22",
+      "number": "22",
+      "pinned": true,
+      "pinnedOrder": 22,
+      "title": "日本で試験を受ける",
+      "subtitle": "空港から試験の日まで",
+      "scene": "日本へ行って試験を受けます。少し緊張しますが、最後まで頑張ります。",
+      "sentences": [
+        {
+          "jp": "明日、日本で試験を受けます。少し緊張しているんです。",
+          "kana": "あした、にほんでしけんをうけます。すこしきんちょうしているんです。",
+          "romaji": "Ashita, Nihon de shiken o ukemasu. Sukoshi kinchō shite iru n desu.",
+          "zh": "明天，我要在日本参加考试。有点紧张。",
+          "audioId": "reading29_1"
+        },
+        {
+          "jp": "パスポートと受験票をかばんに入れました。",
+          "kana": "ぱすぽーととじゅけんひょうをかばんにいれました。",
+          "romaji": "Pasupōto to jukenhyō o kaban ni iremashita.",
+          "zh": "我把护照和准考证放进了包里。",
+          "audioId": "reading29_2"
+        },
+        {
+          "jp": "空港へ行く前に、天気と電車の時間を調べます。",
+          "kana": "くうこうへいくまえに、てんきとでんしゃのじかんをしらべます。",
+          "romaji": "Kūkō e iku mae ni, tenki to densha no jikan o shirabemasu.",
+          "zh": "去机场之前，我查了天气和电车时间。",
+          "audioId": "reading29_3"
+        },
+        {
+          "jp": "「おはようございます。パスポートを見せてください。」",
+          "kana": "「おはようございます。ぱすぽーとをみせてください。」",
+          "romaji": "“Ohayō gozaimasu. Pasupōto o misete kudasai.”",
+          "zh": "“早上好。请出示护照。”",
+          "audioId": "reading29_4"
+        },
+        {
+          "jp": "飛行機の中で、単語を少し復習しました。",
+          "kana": "ひこうきのなかで、たんごをすこしふくしゅうしました。",
+          "romaji": "Hikōki no naka de, tango o sukoshi fukushū shimashita.",
+          "zh": "在飞机上，我复习了一点单词。",
+          "audioId": "reading29_5"
+        },
+        {
+          "jp": "日本に着くと、空気が冷たくて気持ちいいです。",
+          "kana": "にほんにつくと、くうきがつめたくてきもちいいです。",
+          "romaji": "Nihon ni tsuku to, kūki ga tsumetakute kimochi ii desu.",
+          "zh": "一到日本，空气凉凉的，很舒服。",
+          "audioId": "reading29_6"
+        },
+        {
+          "jp": "ホテルで休んで、試験の場所までの道を確認します。",
+          "kana": "ほてるでやすんで、しけんのばしょまでのみちをかくにんします。",
+          "romaji": "Hoteru de yasunde, shiken no basho made no michi o kakunin shimasu.",
+          "zh": "在酒店休息后，我确认去考场的路。",
+          "audioId": "reading29_7"
+        },
+        {
+          "jp": "試験の日、早く起きて、温かいお茶を飲みました。",
+          "kana": "しけんのひ、はやくおきて、あたたかいおちゃをのみました。",
+          "romaji": "Shiken no hi, hayaku okite, atatakai ocha o nomimashita.",
+          "zh": "考试那天，我早早起床，喝了热茶。",
+          "audioId": "reading29_8"
+        },
+        {
+          "jp": "「試験を始めます。問題をよく読んでください。」",
+          "kana": "「しけんをはじめます。もんだいをよくよんでください。」",
+          "romaji": "“Shiken o hajimemasu. Mondai o yoku yonde kudasai.”",
+          "zh": "“考试开始。请仔细读题。”",
+          "audioId": "reading29_9"
+        },
+        {
+          "jp": "分からない問題もありましたが、最後まで頑張りました。",
+          "kana": "わからないもんだいもありましたが、さいごまでがんばりました。",
+          "romaji": "Wakaranai mondai mo arimashita ga, saigo made ganbarimashita.",
+          "zh": "虽然也有不会的题，但我坚持到了最后。",
+          "audioId": "reading29_10"
+        },
+        {
+          "jp": "試験が終わって、外へ出ると、空が明るく見えました。",
+          "kana": "しけんがおわって、そとへでると、そらがあかるくみえました。",
+          "romaji": "Shiken ga owatte, soto e deru to, sora ga akaruku miemashita.",
+          "zh": "考试结束走出门外，天空看起来格外明亮。",
+          "audioId": "reading29_11"
+        },
+        {
+          "jp": "結果はまだ分かりませんが、一歩前に進めて嬉しかったです。",
+          "kana": "けっかはまだわかりませんが、いっぽまえにすすめでうれしかったです。",
+          "romaji": "Kekka wa mada wakarimasen ga, ippo mae ni susumete ureshikatta desu.",
+          "zh": "结果还不知道，但能向前迈出一步，我很开心。",
+          "audioId": "reading29_12"
+        }
+      ]
+    },
+    {
+      "id": "free-kojo-23",
+      "number": "23",
+      "pinned": true,
+      "pinnedOrder": 23,
+      "title": "食品工場の一日",
+      "subtitle": "食品工場・パンを作る仕事",
+      "scene": "朝、食品工場でパンを作ります。手を洗って、焼いて、確認して、夕方まで頑張ります。",
+      "sentences": [
+        {
+          "jp": "朝六時、食品工場へ行きます。今日もパンを作るんです。",
+          "kana": "あさろくじ、しょくひんこうじょうへいきます。きょうもぱんをつくるんです。",
+          "romaji": "Asa rokuji, shokuhin kōjō e ikimasu. Kyō mo pan o tsukuru n desu.",
+          "zh": "早上六点，我去食品工厂。今天也要做面包。",
+          "audioId": "reading30_1"
+        },
+        {
+          "jp": "まず、手を洗って、帽子とマスクを着けます。",
+          "kana": "まず、てをあらって、ぼうしとますくをつけます。",
+          "romaji": "Mazu, te o aratte, bōshi to masuku o tsukemasu.",
+          "zh": "首先洗手，戴上帽子和口罩。",
+          "audioId": "reading30_2"
+        },
+        {
+          "jp": "「おはようございます。今日は千個のパンを作ります。」",
+          "kana": "「おはようございます。きょうはせんこのぱんをつくります。」",
+          "romaji": "“Ohayō gozaimasu. Kyō wa senko no pan o tsukurimasu.”",
+          "zh": "“早上好。今天做一千个面包。”",
+          "audioId": "reading30_3"
+        },
+        {
+          "jp": "生地を丸めて、温かい部屋で少し待ちます。",
+          "kana": "きじをまるめて、あたたかいへやですこしまちます。",
+          "romaji": "Kiji o marumete, atatakai heya de sukoshi machimasu.",
+          "zh": "把面团揉圆，在温暖的房间里等一会儿。",
+          "audioId": "reading30_4"
+        },
+        {
+          "jp": "パンが大きくなったら、オーブンで焼きます。",
+          "kana": "ぱんがおおきくなったら、おーぶんでやきます。",
+          "romaji": "Pan ga ōkiku nattara, ōbun de yakimasu.",
+          "zh": "面包变大以后，放进烤箱烤。",
+          "audioId": "reading30_5"
+        },
+        {
+          "jp": "焼きたてのパンは、いい匂いがして、おいしそうです。",
+          "kana": "やきたてのぱんは、いいにおいがして、おいしそうです。",
+          "romaji": "Yakitate no pan wa, ii nioi ga shite, oishisō desu.",
+          "zh": "刚烤好的面包香气扑鼻，看起来很好吃。",
+          "audioId": "reading30_6"
+        },
+        {
+          "jp": "冷ましてから、一つ一つ袋に入れます。",
+          "kana": "さましてから、ひとつひとつふくろにいれます。",
+          "romaji": "Samashite kara, hitotsu hitotsu fukuro ni iremasu.",
+          "zh": "放凉以后，一个一个装进袋子。",
+          "audioId": "reading30_7"
+        },
+        {
+          "jp": "「重さと日付を、よく確認してください。」",
+          "kana": "「おもさとひづけを、よくかくにんしてください。」",
+          "romaji": "“Omosa to hizuke o, yoku kakunin shite kudasai.”",
+          "zh": "“请仔细确认重量和日期。”",
+          "audioId": "reading30_8"
+        },
+        {
+          "jp": "間違いがないか、目で見て、手で触って確認します。",
+          "kana": "まちがいがないか、めでみて、てでさわってかくにんします。",
+          "romaji": "Machigai ga nai ka, me de mite, te de sawatte kakunin shimasu.",
+          "zh": "我用眼睛看、用手摸，确认没有错误。",
+          "audioId": "reading30_9"
+        },
+        {
+          "jp": "昼休みに、みんなで弁当を食べました。",
+          "kana": "ひるやすみに、みんなでべんとうをたべました。",
+          "romaji": "Hiruyasumi ni, minna de bentō o tabemashita.",
+          "zh": "午休时，大家一起吃了便当。",
+          "audioId": "reading30_10"
+        },
+        {
+          "jp": "午後は、箱にパンを入れて、トラックに運びます。",
+          "kana": "ごごは、はこにぱんをいれて、とらっくにはこびます。",
+          "romaji": "Gogo wa, hako ni pan o irete, torakku ni hakobimasu.",
+          "zh": "下午把面包装进箱子，搬上卡车。",
+          "audioId": "reading30_11"
+        },
+        {
+          "jp": "仕事が終わると、夕方の空がきれいでした。今日も一日、よく頑張りました。",
+          "kana": "しごとがおわると、ゆうがたのそらがきれいでした。きょうもいちにち、よくがんばりました。",
+          "romaji": "Shigoto ga owaru to, yūgata no sora ga kirei deshita. Kyō mo ichinichi, yoku ganbarimashita.",
+          "zh": "下班时，傍晚的天空很美。今天也努力了一整天。",
+          "audioId": "reading30_12"
+        }
+      ]
+    },
+    {
       "id": "free-conbini-03",
       "number": "19",
       "title": "コンビニのレジ・温めと袋の確認",
