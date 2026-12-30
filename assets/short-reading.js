@@ -890,7 +890,7 @@ function startReadingShadow(sentence,index,card,btn,status,passBtn,finishBtn,hin
  const resumeMatches=!!(shadowResume&&shadowResume.index===index&&shadowResume.jp===sentence.jp&&(!shadowResume.articleId||shadowResume.articleId===articleId));
  const resumed=resumeMatches?shadowResume.segments:[];
  if(resumeMatches)shadowResume=null;
- const segments=[...resumed];let done=false,passed=false,heard=segments.join(''),rounds=0,manualFinish=false,pendingContinue=false,currentRec=null,silenceDeadline=0;
+ const segments=[...resumed];let done=false,passed=false,heard=segments.join(''),rounds=0,manualFinish=false,pendingContinue=false,currentRec=null,silenceDeadline=0,silentRestarted=false;
  btn.disabled=true;btn.querySelector('.reading-shadow-label').textContent='● 正在听…';btn.setAttribute('aria-pressed','true');
  setStatus(resumed.length?('前半句已保留：'+heard+'　停一下没关系，接着念后半句。'):('请读这句：'+(sentence.jp||'')+'（念到一半停一下没关系，我会接着听）'),'is-listening');
  passBtn.hidden=true;if(finishBtn)finishBtn.hidden=!resumed.length;
@@ -924,7 +924,7 @@ function startReadingShadow(sentence,index,card,btn,status,passBtn,finishBtn,hin
  };
  const finishPass=(manual=false)=>{
   if(passed)return;passed=true;done=true;pendingContinue=false;clearSilence();if(shadowResume&&shadowResume.index===index&&shadowResume.jp===sentence.jp)shadowResume=null;markShadowPassed(activeArticle,index);btn.dataset.passed='1';card.classList.add('is-shadow-passed');
-  const reminder=manual?null:shadowPassReminder(sentence,heard);
+  let reminder=null;try{reminder=manual?null:shadowPassReminder(sentence,heard);}catch(_){reminder=null;}
   setStatus((heard?'听到：'+heard+'　':'')+'读对了，过 ✓'+(reminder?'　'+reminder:''),reminder?'is-passed is-passed-reminder':'is-passed');hideHint();passBtn.hidden=true;if(finishBtn)finishBtn.hidden=true;
   cleanupRec();
   afterShadowMicRelease(()=>{try{global.KotonohaSfx?.playPraise?.();}catch(_){}},()=>token===shadowToken);
@@ -946,9 +946,22 @@ function startReadingShadow(sentence,index,card,btn,status,passBtn,finishBtn,hin
   rounds++;pendingContinue=false;
   const rec=new Recognition();currentRec=rec;shadowRec=rec;trackShadowRecognition(rec);
   rec.lang='ja-JP';rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=5;
-  let roundFinal=false,lastInterim='';
+  let roundFinal=false,lastInterim='',roundEvent=false,watchdog=null;
+  try{if(global.navigator&&global.navigator.audioSession)global.navigator.audioSession.type='play-and-record';}catch(_){}
+  watchdog=setTimeout(()=>{
+   if(done||roundEvent||shadowRec!==rec)return;
+   if(!silentRestarted&&!segments.length){
+    silentRestarted=true;pendingContinue=true;
+    setStatus('还没听到声音，我重新打开麦克风，你再念一遍这一句。','is-listening');
+    try{rec.stop();}catch(_){}
+    setTimeout(()=>{if(!done&&pendingContinue&&shadowRec===rec){pendingContinue=false;startRound();}},1500);
+   }else{
+    setStatus('还没听到声音，靠近一点再念一遍；一直没反应的话，检查这个网站的麦克风权限有没有打开。','is-listening');
+   }
+  },8000);
   if(segments.length)armSilence(false); /* 续听重启不延长静默窗口 */
   rec.onresult=e=>{
+   roundEvent=true;if(watchdog){clearTimeout(watchdog);watchdog=null;}
    if(shadowRec!==rec||token!==shadowToken||done)return;
    const alts=[];let final=false;
    Array.from(e.results||[]).forEach(r=>{if(r.isFinal)final=true;Array.from(r).forEach(a=>{if(a.transcript)alts.push(a.transcript);});});
@@ -970,6 +983,7 @@ function startReadingShadow(sentence,index,card,btn,status,passBtn,finishBtn,hin
    judge();
   };
   rec.onerror=e=>{
+   roundEvent=true;if(watchdog){clearTimeout(watchdog);watchdog=null;}
    if(shadowRec!==rec||token!==shadowToken||done)return;
    const interimCandidate=segments.join('')+((lastInterim&&!segments.join('').endsWith(lastInterim))?lastInterim:'');
    if(e.error==='no-speech'&&!manualFinish&&(segments.length||lastInterim)&&shadowIsHeardPrefix(sentence,interimCandidate)){
@@ -983,11 +997,13 @@ function startReadingShadow(sentence,index,card,btn,status,passBtn,finishBtn,hin
    }
    if(e.error==='no-speech'&&manualFinish){judge();return;}
    done=true;pendingContinue=false;clearSilence();
-   const msgs={'not-allowed':'麦克风权限未开启，允许后再点跟读。','no-speech':'没听清，再点跟读试一次。','audio-capture':'没有检测到麦克风。','network':'语音识别网络连接失败，检查网络后再试。','language-not-supported':'这台设备不支持日语语音识别。'};
+   const msgs={'not-allowed':'这个网站的麦克风权限还没打开。点地址栏左边的图标，把麦克风改成允许，再点跟读。','service-not-allowed':'这个网站的语音识别权限还没打开。点地址栏左边的图标，把麦克风改成允许，再点跟读。','no-speech':'没听清，再点跟读试一次。','audio-capture':'没有检测到麦克风，检查一下再点跟读。','network':'语音识别网络连接失败，检查网络后再试。','language-not-supported':'这台设备不支持日语语音识别。','aborted':'这次识别中断了，再点跟读试一次。'};
    setStatus(msgs[e.error]||'没听清，再点跟读试一次。','is-retry');
    passBtn.hidden=false;if(finishBtn)finishBtn.hidden=true;
   };
   rec.onend=()=>{
+   const wasCurrent=shadowRec===rec;
+   if(watchdog){clearTimeout(watchdog);watchdog=null;}
    if(shadowRec===rec)shadowRec=null;
    if(currentRec===rec)currentRec=null;
    if(token!==shadowToken)return;
@@ -996,6 +1012,11 @@ function startReadingShadow(sentence,index,card,btn,status,passBtn,finishBtn,hin
     return;
    }
    if(shadowBtn===btn)resetShadowBtn();
+   if(wasCurrent&&!done&&!roundEvent){
+    done=true;clearSilence();
+    setStatus('这次没收到声音，识别自己停了。再点一次「跟读」念一遍；一直这样的话，点地址栏左边的图标，确认这个网站的麦克风是允许的。','is-retry');
+    passBtn.hidden=false;if(finishBtn)finishBtn.hidden=true;
+   }
   };
   if(shadowTimer)clearTimeout(shadowTimer);
   shadowTimer=setTimeout(()=>{shadowTimer=null;if(shadowRec===rec&&!done){try{rec.stop();}catch(_){}}},targetNorm.length>=18?25000:20000);
