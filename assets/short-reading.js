@@ -744,7 +744,96 @@ function shadowNextChunk(sentence,heardText){
  if(grouped&&nextIndex+2>=chunks.length&&grouped.jpEnd>=String(sentence.jp||'').length-1)grouped.endRatio=1;
  return grouped;
 }
-global.KotonohaReadingShadow={chunks:shadowChunks,nextChunk:shadowNextChunk,isHeardPrefix:shadowIsHeardPrefix,prefixInfo:shadowPrefixInfo,numeralVariants:shadowNumeralVariants,_micGate:{track:trackShadowRecognition,abort:abortShadowRecognition,finish:finishShadowRecognition,after:afterShadowMicRelease,needed:micGateNeeded,activeCount:()=>shadowMicActive.size,markReturn:markAudioReturnSuspect,returnSuspect:()=>audioReturnSuspect}};
+
+/* 可以过, 但提醒关键差别 (Quinn 2026-12-31): 判定保持宽松, 念得接近
+   就过; 但动词词形/时态/否定/助词/数字这类意思会变的关键差别, 过关后
+   温和提醒一句, 知道自己念错在哪。汉字假名数字写法、同义 (いい/良い)、
+   清浊长短促音听混、漏不影响意思的音, 都不提醒, 宁可少提醒不挑刺。 */
+function shadowLooseNorm(value){
+ let s=shadowNorm(value).toLowerCase();
+ s=s.replace(/良い|よい/g,'いい').replace(/ジェイアール/g,'jr');
+ const fold={'が':'か','ぎ':'き','ぐ':'く','げ':'け','ご':'こ','ざ':'さ','じ':'し','ず':'す','ぜ':'せ','ぞ':'そ','だ':'た','ぢ':'ち','づ':'つ','で':'て','ど':'と','ば':'は','び':'ひ','ぶ':'ふ','べ':'へ','ぼ':'ほ','ぱ':'は','ぴ':'ひ','ぷ':'ふ','ぺ':'へ','ぽ':'ほ','を':'お','づ':'つ'};
+ s=[...s].map(c=>fold[c]||c).join('').replace(/[ーっ]/g,'').replace(/えい/g,'え').replace(/おう/g,'お');
+ return s;
+}
+const SHADOW_KEY_PAIRS=[
+ ['いきます','行きます','去','います','います','在'],
+ ['いきました','行きました','去了','いました','いました','在'],
+ ['きます','来ます','来','います','います','在'],
+ ['いきます','行きます','去','きます','来ます','来'],
+ ['きます','来ます','来','いきます','行きます','去'],
+ ['かいます','買います','买','あいます','会います','见面'],
+ ['あいます','会います','见面','かいます','買います','买'],
+ ['たべます','食べます','吃','のみます','飲みます','喝'],
+ ['のみます','飲みます','喝','たべます','食べます','吃'],
+ ['あけます','開けます','打开','しめます','閉めます','关上'],
+ ['しめます','閉めます','关上','あけます','開けます','打开'],
+ ['おきます','起きます','起床','ねます','寝ます','睡觉'],
+ ['ねます','寝ます','睡觉','おきます','起きます','起床'],
+ ['はいります','入ります','进去','でます','出ます','出来'],
+ ['でます','出ます','出来','はいります','入ります','进去'],
+ ['のります','乗ります','乘坐','おります','降ります','下车'],
+ ['おります','降ります','下车','のります','乗ります','乘坐'],
+ ['あります','あります','有(东西)','います','います','有(人/动物)'],
+ ['います','います','有(人/动物)','あります','あります','有(东西)']
+];
+function shadowNumberMentions(text){
+ const out=[];const base=shadowNorm(text);
+ const re=new RegExp('(\\d+|[一二三四五六七八九十百千万〇零]+)('+SHADOW_COUNTER_RE+')','g');
+ for(const m of base.matchAll(re)){
+  const n=/^\d+$/.test(m[1])?parseInt(m[1],10):shadowParseKanjiNumber(m[1]);
+  if(n!==null&&n!==undefined)out.push({n,counter:m[2],label:m[0]});
+ }
+ return out;
+}
+function shadowPassReminder(sentence,heardText){
+ const heardRaw=shadowNorm(heardText);
+ if(!heardRaw||!sentence)return null;
+ const targetKana=shadowNorm(sentence.kana),targetJp=shadowNorm(sentence.jp);
+ const heardVariants=shadowHeardVariants(heardText);
+ /* 写法/同义/听混层面的差别不提醒: 宽松归一后相同就安静过关 */
+ const looseTargets=new Set([targetKana,targetJp,...shadowTargetVariants(sentence)].map(shadowLooseNorm));
+ if(heardVariants.some(h=>looseTargets.has(shadowLooseNorm(h))))return null;
+ if(heardVariants.some(h=>shadowLooseNorm(h).includes(shadowLooseNorm(targetKana))))return null;
+ const heardKana=heardVariants.slice().sort((a,b)=>Math.abs(a.length-targetKana.length)-Math.abs(b.length-targetKana.length))[0]||heardRaw;
+ /* 数字读错 */
+ const tNums=shadowNumberMentions(sentence.jp),hNums=shadowNumberMentions(heardText);
+ for(const t of tNums){const h=hNums.find(x=>x.counter===t.counter);
+  if(h&&h.n!==t.n)return '小提醒：原句是「'+t.label+'」，听到的是「'+h.label+'」，数字不一样啦。';}
+ /* 否定有无 */
+ const negRe=/(ませんでした|ません|ありません|じゃない|ではない|なかった|くない|ないです|ない)/;
+ const tNeg=negRe.test(targetKana),hNeg=negRe.test(heardKana)||negRe.test(heardRaw);
+ if(tNeg&&!hNeg)return '小提醒：原句是否定说法，听到的是肯定，意思正好反啦。';
+ if(!tNeg&&hNeg)return '小提醒：原句是肯定说法，听到了否定，意思正好反啦。';
+ /* 时态: 过去 vs 现在 */
+ const pastRe=/(ました|でした|かった)/;
+ const tPast=pastRe.test(targetKana),hPast=pastRe.test(heardKana)||pastRe.test(heardRaw);
+ if(tPast&&!hPast&&/(ます|です)/.test(heardKana))return '小提醒：原句是过去的事，听到的是现在时，句尾差一点啦。';
+ if(!tPast&&hPast&&/(ます|です)/.test(targetKana))return '小提醒：原句是现在/将来的事，听到了过去时，句尾差一点啦。';
+ /* 动词词形关键差别 */
+ for(const [tKana,tJp,tMean,hKana,hJp,hMean] of SHADOW_KEY_PAIRS){
+  const targetHas=targetKana.includes(tKana);
+  const heardHas=heardKana.includes(hKana)||heardRaw.includes(hJp);
+  const heardHasTarget=heardKana.includes(tKana)||heardRaw.includes(tJp);
+  if(targetHas&&heardHas&&!heardHasTarget){
+   let missing='';
+   if(tKana.length===hKana.length+1){for(let i=0;i<tKana.length;i++){if(tKana.slice(0,i)+tKana.slice(i+1)===hKana){missing='，少了个「'+tKana[i]+'」';break;}}}
+   return '小提醒：原句是「'+tJp+'（'+tKana+'，'+tMean+'）」，听到的是「'+hJp+'（'+hKana+'，'+hMean+'）」'+missing+'，意思就不一样啦。';
+  }
+ }
+ /* 助词换错: 其余完全相同、只差一个助词才提醒, 避免误报 */
+ const particleMean={'は':'话题','が':'主语','を':'宾语','に':'到/在/时间','へ':'向','で':'在…做/用','と':'和','も':'也'};
+ if(heardKana.length===targetKana.length){
+  const diffs=[];
+  for(let i=0;i<targetKana.length;i++)if(targetKana[i]!==heardKana[i])diffs.push(i);
+  if(diffs.length===1&&particleMean[targetKana[diffs[0]]]&&particleMean[heardKana[diffs[0]]]){
+   const t=targetKana[diffs[0]],h=heardKana[diffs[0]];
+   return '小提醒：这里原句用「'+t+'（'+particleMean[t]+'）」，听到的是「'+h+'（'+particleMean[h]+'）」，助词差一点啦。';
+  }
+ }
+ return null;
+}
+global.KotonohaReadingShadow={chunks:shadowChunks,nextChunk:shadowNextChunk,isHeardPrefix:shadowIsHeardPrefix,prefixInfo:shadowPrefixInfo,numeralVariants:shadowNumeralVariants,passReminder:shadowPassReminder,_micGate:{track:trackShadowRecognition,abort:abortShadowRecognition,finish:finishShadowRecognition,after:afterShadowMicRelease,needed:micGateNeeded,activeCount:()=>shadowMicActive.size,markReturn:markAudioReturnSuspect,returnSuspect:()=>audioReturnSuspect}};
 function startReadingShadow(sentence,index,card,btn,status,passBtn,finishBtn,hint){
  const Recognition=global.SpeechRecognition||global.webkitSpeechRecognition;
  const textEl=status.querySelector('.reading-shadow-text')||status;
@@ -833,12 +922,13 @@ function startReadingShadow(sentence,index,card,btn,status,passBtn,finishBtn,hin
   if(shadowSilenceTimer)clearTimeout(shadowSilenceTimer);
   shadowSilenceTimer=setTimeout(()=>{shadowSilenceTimer=null;gentleEnd();},Math.max(0,silenceDeadline-now));
  };
- const finishPass=()=>{
+ const finishPass=(manual=false)=>{
   if(passed)return;passed=true;done=true;pendingContinue=false;clearSilence();if(shadowResume&&shadowResume.index===index&&shadowResume.jp===sentence.jp)shadowResume=null;markShadowPassed(activeArticle,index);btn.dataset.passed='1';card.classList.add('is-shadow-passed');
-  setStatus((heard?'听到：'+heard+'　':'')+'读对了，过 ✓','is-passed');hideHint();passBtn.hidden=true;if(finishBtn)finishBtn.hidden=true;
+  const reminder=manual?null:shadowPassReminder(sentence,heard);
+  setStatus((heard?'听到：'+heard+'　':'')+'读对了，过 ✓'+(reminder?'　'+reminder:''),reminder?'is-passed is-passed-reminder':'is-passed');hideHint();passBtn.hidden=true;if(finishBtn)finishBtn.hidden=true;
   cleanupRec();
   afterShadowMicRelease(()=>{try{global.KotonohaSfx?.playPraise?.();}catch(_){}},()=>token===shadowToken);
-  shadowTimer=setTimeout(()=>{shadowTimer=null;if(token!==shadowToken)return;const next=card.nextElementSibling;if(next&&next.classList.contains('reading-sentence-card')){next.scrollIntoView({behavior:'smooth',block:'center'});next.classList.add('is-shadow-next');setTimeout(()=>next.classList.remove('is-shadow-next'),1800);}else{setStatus('这一篇跟读完成 ✓','is-passed');}},1600);
+  shadowTimer=setTimeout(()=>{shadowTimer=null;if(token!==shadowToken)return;const next=card.nextElementSibling;if(next&&next.classList.contains('reading-sentence-card')){next.scrollIntoView({behavior:'smooth',block:'center'});next.classList.add('is-shadow-next');setTimeout(()=>next.classList.remove('is-shadow-next'),1800);}else if(!reminder){setStatus('这一篇跟读完成 ✓','is-passed');}},reminder?4500:1600); /* 有提醒时多停一会儿, 看清再滑下一句 */
  };
  const judge=()=>{
   if(done)return;
@@ -849,7 +939,7 @@ function startReadingShadow(sentence,index,card,btn,status,passBtn,finishBtn,hin
   cleanupRec();
   afterShadowMicRelease(()=>{try{global.KotonohaSfx?.playAnswer?.(false);}catch(_){}},()=>token===shadowToken);
  };
- passBtn.onclick=event=>{event.stopPropagation();if(!heard)heard=segments.join('');finishPass();};
+ passBtn.onclick=event=>{event.stopPropagation();if(!heard)heard=segments.join('');finishPass(true);}; /* 手动兜底不提醒, 他自己知道 */
  if(finishBtn)finishBtn.onclick=event=>{event.stopPropagation();manualFinish=true;pendingContinue=false;clearSilence();if(currentRec&&shadowRec===currentRec){try{currentRec.stop();}catch(_){judge();}}else judge();};
  const startRound=()=>{
   if(done||token!==shadowToken)return;

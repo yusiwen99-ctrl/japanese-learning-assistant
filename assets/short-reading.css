@@ -101,6 +101,7 @@
 .reading-shadow-status{flex:1 1 100%;margin:0;font-size:13px;line-height:1.65;color:#596D5C}
 .reading-shadow-status:empty{display:none}
 .reading-shadow-status.is-passed{color:#2E6B3E;font-weight:700}
+.reading-shadow-status.is-passed-reminder{color:#7A5510;background:#FBF3DC;border:1px solid #EAD9A8;border-radius:10px;padding:6px 10px}
 .reading-shadow-status.is-retry{color:#8D5142}
 .reading-shadow-pass{margin-left:8px;border:1px solid #B9CBB5;border-radius:999px;background:#FFFCF4;color:#33523F;padding:5px 12px;font-size:12.5px;cursor:pointer}
 .reading-sentence-card.is-shadow-next{box-shadow:0 0 0 2px rgba(130,145,125,.45)!important;transition:box-shadow .3s ease}
