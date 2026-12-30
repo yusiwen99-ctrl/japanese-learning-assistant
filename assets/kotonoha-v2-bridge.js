@@ -24,6 +24,7 @@ const waitFor = (test, timeout = 25000) => new Promise(resolve => {
 const releaseMicrophone = () => {
   try { window.__kotoStopTrioMic?.(); } catch (_) {}
   try { window.__kotoStopShadowMic?.(); } catch (_) {}
+  try { window.__kotoStopReadingMic?.(); } catch (_) {}
   try { window.KotonohaReleaseMic?.(); } catch (_) {}
   try { window.KotonohaBatch3?.stop?.(); } catch (_) {}
 };

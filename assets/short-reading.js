@@ -49,7 +49,7 @@ function playDirect(entryId,handlers,attempt){
  if(promise&&promise.catch)promise.catch(()=>{if(token!==directToken)return;if(!attempt)playDirect(entryId,handlers,1);else if(handlers?.onError)handlers.onError();});
 }
 
-function stopReadingQueue(stopAudio=true){clearReadingTimers();resetCharacterProgress();readingQueue=null;readingQueueMode=null;readingIndex=-1;resetReadingButtons();stopDirect();if(stopAudio&&global.KotonohaAudio)global.KotonohaAudio.stop();syncResumeRow();}
+function stopReadingQueue(stopAudio=true){stopReadingShadow();clearReadingTimers();resetCharacterProgress();readingQueue=null;readingQueueMode=null;readingIndex=-1;resetReadingButtons();stopDirect();if(stopAudio&&global.KotonohaAudio)global.KotonohaAudio.stop();syncResumeRow();}
 function playQueuedSentence(index){if(!readingQueue||!activeArticle)return;const sentences=activeArticle.sentences||[];if(index>=sentences.length){if(readingQueueMode==='full'&&preferences.autoNext&&advanceToNextArticle())return;markArticleFinished(activeArticle);stopReadingQueue(false);return;}readingIndex=index;markSentenceStarted(activeArticle,index);resetReadingButtons();const host=document.getElementById('readingSentenceList');const card=host&&host.children[index];if(!card){stopReadingQueue(false);return;}const playButton=card.querySelector('.reading-play-button');card.classList.add('is-speaking');if(playButton){setPlayLabel(playButton,'再生中');playButton.classList.add('is-queue-playing');playButton.setAttribute('aria-pressed','true');}card.scrollIntoView({behavior:'auto',block:'center'});resetCharacterProgress();readingProgressCard=card;const sentence=sentences[index];const estDuration=Math.max(1.2,Array.from(String(sentence.kana||sentence.jp||'')).length/(7.2*(slowRate?0.8:1)));let highlightStart=0,lastRatio=0,audioStarted=false;const paintFromAudio=(audio,fromEvent)=>{if(fromEvent)audioStarted=true;let ratio=null;if(audioStarted&&audio&&audio.duration&&Number.isFinite(audio.duration)&&audio.duration>0)ratio=audio.currentTime/audio.duration;else if(audioStarted&&audio&&audio.currentTime>0)ratio=audio.currentTime/estDuration;if(ratio===null){if(!highlightStart)highlightStart=Date.now();ratio=((Date.now()-highlightStart)/1000)/estDuration;}ratio=Math.max(lastRatio,Math.min(1,ratio));lastRatio=ratio;paintCharacterProgress(ratio);};readingProgressTimer=global.setInterval(()=>paintFromAudio(directAudio),50);playDirect(sentence.audioId,{onTime:audio=>paintFromAudio(audio,true),onEnded:()=>{paintCharacterProgress(1);markSentenceEnded(activeArticle,index,readingQueueMode);clearReadingTimers();readingGap=global.setTimeout(()=>{readingGap=null;resetCharacterProgress();if(readingQueue)playQueuedSentence(index+1);},400);},onError:()=>stopReadingQueue(true)});}
 function readingPlaylist(){return currentArticles().filter(article=>article.pinned&&(article.sentences||[]).length);}
 function nextPlaylistArticle(){const list=readingPlaylist();const at=list.findIndex(article=>activeArticle&&article.id===activeArticle.id);return at<0||list.length<2?null:list[(at+1)%list.length];}
@@ -310,6 +310,58 @@ function renderLego(sentence){
  });
  wrap.append(row);return wrap;
 }
+
+/* 每句跟读 (Quinn 2026-12-30): 听一句 -> 点跟读念一遍 -> 念对夸奖过关,
+   自动滑到下一句 (麦克风需手势启动, 不自动开). 判定同仓鼠/词汇:
+   ja-JP 5候选 + KotonohaSpeechMatch 放宽比对; 识别误判有「念对了，过」兜底.
+   切页/切后台/播放时自动释放麦克风灭灯. 过关进度存短文记忆. */
+let shadowRec=null,shadowBtn=null,shadowTimer=null,shadowToken=0,shadowCard=null;
+function shadowPassedSet(article){const m=loadMemory();const e=m.articles[article?.id];return new Set(Array.isArray(e?.shadowPassed)?e.shadowPassed:[]);}
+function markShadowPassed(article,index){if(!article)return;const m=loadMemory();const e=memoryEntry(m,article);const set=new Set(Array.isArray(e.shadowPassed)?e.shadowPassed:[]);set.add(index);e.shadowPassed=[...set].sort((a,b)=>a-b);saveMemory(m);}
+function resetShadowBtn(){if(shadowBtn){shadowBtn.disabled=false;shadowBtn.querySelector('.reading-shadow-label').textContent=shadowBtn.dataset.passed==='1'?'已跟读 ✓':'跟读';shadowBtn.setAttribute('aria-pressed','false');}shadowBtn=null;shadowCard=null;}
+function stopReadingShadow(){shadowToken++;if(shadowTimer){clearTimeout(shadowTimer);shadowTimer=null;}const rec=shadowRec;shadowRec=null;if(rec){try{rec.abort();}catch(_){try{rec.stop();}catch(__){}}}resetShadowBtn();}
+global.__kotoStopReadingMic=stopReadingShadow;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopReadingShadow();});
+global.addEventListener('pagehide',stopReadingShadow);
+function startReadingShadow(sentence,index,card,btn,status,passBtn){
+ const Recognition=global.SpeechRecognition||global.webkitSpeechRecognition;
+ if(!Recognition){status.textContent='这台设备不支持语音识别，先点播放听一句，再自己读一遍。';return;}
+ stopReadingQueue(true);stopReadingShadow();
+ try{global.KotonohaSfx?.activate?.();global.KotonohaSfx?.preloadPraise?.();global.KotonohaSfx?.stopPraise?.();}catch(_){}
+ const token=++shadowToken;const rec=new Recognition();shadowRec=rec;shadowBtn=btn;shadowCard=card;
+ rec.lang='ja-JP';rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=5;
+ btn.disabled=true;btn.querySelector('.reading-shadow-label').textContent='● 正在听…';btn.setAttribute('aria-pressed','true');
+ status.textContent='请读这句：'+(sentence.jp||'');status.className='reading-shadow-status is-listening';
+ let done=false,heard='';
+ const finishPass=()=>{
+  if(done)return;done=true;markShadowPassed(activeArticle,index);btn.dataset.passed='1';card.classList.add('is-shadow-passed');
+  status.textContent=(heard?'听到：'+heard+'　':'')+'读对了，过 ✓';status.className='reading-shadow-status is-passed';passBtn.hidden=true;
+  try{global.KotonohaSfx?.playPraise?.();}catch(_){}
+  try{rec.stop();}catch(_){}
+  shadowTimer=setTimeout(()=>{shadowTimer=null;if(token!==shadowToken)return;const next=card.nextElementSibling;if(next&&next.classList.contains('reading-sentence-card')){next.scrollIntoView({behavior:'smooth',block:'center'});next.classList.add('is-shadow-next');setTimeout(()=>next.classList.remove('is-shadow-next'),1800);}else{status.textContent='这一篇跟读完成 ✓';}},1600);
+ };
+ passBtn.onclick=event=>{event.stopPropagation();finishPass();};
+ rec.onresult=e=>{
+  if(shadowRec!==rec||token!==shadowToken||done)return;
+  const alts=[];let final=false;
+  Array.from(e.results||[]).forEach(r=>{if(r.isFinal)final=true;Array.from(r).forEach(a=>{if(a.transcript)alts.push(a.transcript);});});
+  if(alts.length)heard=alts[0];
+  const ok=global.KotonohaSpeechMatch?global.KotonohaSpeechMatch.matches(alts,[sentence.jp,sentence.kana])
+   :alts.some(a=>{const n=String(a).replace(/[\s。、！？!?・「」『』]/g,'');return [sentence.jp,sentence.kana].some(g=>{const t=String(g||'').replace(/[\s。、！？!?・「」『』]/g,'');return t&&(n===t||n.includes(t));});});
+  if(ok){finishPass();return;}
+  if(final){status.textContent=(heard?'听到：'+heard+'　':'')+'再对照原句读一次，识别不准也可以点「念对了，过」。';status.className='reading-shadow-status is-retry';passBtn.hidden=false;try{global.KotonohaSfx?.playAnswer?.(false);}catch(_){}}
+  else if(heard)status.textContent='听到：'+heard+'…念完这一句。';
+ };
+ rec.onerror=e=>{
+  if(shadowRec!==rec||token!==shadowToken||done)return;
+  const msgs={'not-allowed':'麦克风权限未开启，允许后再点跟读。','no-speech':'没听清，再点跟读试一次。','audio-capture':'没有检测到麦克风。','network':'语音识别网络连接失败，检查网络后再试。','language-not-supported':'这台设备不支持日语语音识别。'};
+  status.textContent=msgs[e.error]||'没听清，再点跟读试一次。';status.className='reading-shadow-status is-retry';
+ };
+ rec.onend=()=>{if(shadowRec===rec)shadowRec=null;if(shadowBtn===btn)resetShadowBtn();};
+ shadowTimer=setTimeout(()=>{if(shadowRec===rec&&!done){try{rec.stop();}catch(_){}}},15000);
+ try{rec.start();}catch(_){shadowRec=null;resetShadowBtn();status.textContent='录音没启动，再点一次跟读。';}
+}
+
 function renderSentence(sentence,index,singlePlayback=false){
  const card=document.createElement('article');card.className='reading-sentence-card';
  const number=document.createElement('span');number.className='reading-sentence-number';number.textContent=String(index+1).padStart(2,'0');
@@ -344,7 +396,23 @@ function renderSentence(sentence,index,singlePlayback=false){
    const open=lego.hidden;lego.hidden=!open;card.classList.toggle('is-open',open);
   });
  }
- card.append(number,body,playButton);
+ const actions=document.createElement('div');actions.className='reading-sentence-actions';actions.append(playButton);
+ let shadowStatus=null;
+ if(!singlePlayback){
+  const passed=shadowPassedSet(activeArticle).has(index);
+  if(passed)card.classList.add('is-shadow-passed');
+  const shadowButton=button('','reading-shadow-button',event=>event.stopPropagation());
+  shadowButton.innerHTML='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+  const sl=document.createElement('span');sl.className='reading-shadow-label';sl.textContent=passed?'已跟读 ✓':'跟读';shadowButton.append(sl);
+  shadowButton.dataset.passed=passed?'1':'0';shadowButton.setAttribute('aria-label','跟读第'+(index+1)+'句');shadowButton.setAttribute('aria-pressed','false');
+  shadowStatus=document.createElement('p');shadowStatus.className='reading-shadow-status';shadowStatus.setAttribute('aria-live','polite');
+  const passButton=button('念对了，过','reading-shadow-pass',event=>event.stopPropagation());passButton.hidden=true;
+  shadowButton.addEventListener('click',()=>startReadingShadow(sentence,index,card,shadowButton,shadowStatus,passButton));
+  actions.append(shadowButton);
+  shadowStatus.append(passButton);
+ }
+ card.append(number,body,actions);
+ if(shadowStatus)card.append(shadowStatus);
  if(lego)card.append(lego);
  return card;
 }

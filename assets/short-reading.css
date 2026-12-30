@@ -91,3 +91,16 @@
 .reading-scene-banner{display:block;width:100%;max-width:100%;margin:8px 0 2px;overflow:hidden;border:0;border-radius:14px;line-height:0}
 .reading-scene-banner svg{display:block;width:100%;height:88px;max-width:100%;overflow:hidden}
 @media(max-width:520px){.reading-scene-banner{margin:7px 0 1px}.reading-scene-banner svg{height:80px}}
+
+/* 每句跟读 (2026-12-30) */
+.reading-sentence-actions{display:flex;flex-direction:column;gap:7px;flex:0 0 auto;align-items:stretch}
+.reading-shadow-button{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid #B9CBB5;border-radius:999px;background:#EEF4EA;color:#33523F;padding:7px 12px;font-size:13px;min-height:34px;cursor:pointer}
+.reading-shadow-button:active{background:#DCE8D9}
+.reading-shadow-button[aria-pressed="true"]{background:#33523F;color:#FFFDF8;border-color:#33523F}
+.reading-sentence-card.is-shadow-passed .reading-shadow-button{background:#E8EDE6;color:#596D5C}
+.reading-shadow-status{flex:1 1 100%;margin:0;font-size:13px;line-height:1.65;color:#596D5C}
+.reading-shadow-status:empty{display:none}
+.reading-shadow-status.is-passed{color:#2E6B3E;font-weight:700}
+.reading-shadow-status.is-retry{color:#8D5142}
+.reading-shadow-pass{margin-left:8px;border:1px solid #B9CBB5;border-radius:999px;background:#FFFCF4;color:#33523F;padding:5px 12px;font-size:12.5px;cursor:pointer}
+.reading-sentence-card.is-shadow-next{box-shadow:0 0 0 2px rgba(130,145,125,.45)!important;transition:box-shadow .3s ease}
