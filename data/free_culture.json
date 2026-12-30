@@ -2078,6 +2078,242 @@
       ]
     },
     {
+      "id": "free-asa-24",
+      "number": "24",
+      "pinned": true,
+      "pinnedOrder": 24,
+      "title": "やさしい・朝起きる",
+      "subtitle": "朝の部屋・起きる",
+      "scene": "朝、起きて窓を開けます。顔を洗って、水を飲んで、元気に出かけます。",
+      "sentences": [
+        {
+          "jp": "朝、七時に起きます。",
+          "kana": "あさ、しちじにおきます。",
+          "romaji": "Asa, shichiji ni okimasu.",
+          "zh": "早上，我七点起床。",
+          "audioId": "reading31_1"
+        },
+        {
+          "jp": "窓を開けます。",
+          "kana": "まどをあけます。",
+          "romaji": "Mado o akemasu.",
+          "zh": "我打开窗户。",
+          "audioId": "reading31_2"
+        },
+        {
+          "jp": "顔を洗います。",
+          "kana": "かおをあらいます。",
+          "romaji": "Kao o araimasu.",
+          "zh": "我洗脸。",
+          "audioId": "reading31_3"
+        },
+        {
+          "jp": "歯を磨きます。",
+          "kana": "はをみがきます。",
+          "romaji": "Ha o migakimasu.",
+          "zh": "我刷牙。",
+          "audioId": "reading31_4"
+        },
+        {
+          "jp": "水を飲みます。",
+          "kana": "みずをのみます。",
+          "romaji": "Mizu o nomimasu.",
+          "zh": "我喝水。",
+          "audioId": "reading31_5"
+        },
+        {
+          "jp": "服を着ます。",
+          "kana": "ふくをきます。",
+          "romaji": "Fuku o kimasu.",
+          "zh": "我穿上衣服。",
+          "audioId": "reading31_6"
+        },
+        {
+          "jp": "「おはようございます。」",
+          "kana": "「おはようございます。」",
+          "romaji": "“Ohayō gozaimasu.”",
+          "zh": "“早上好。”",
+          "audioId": "reading31_7"
+        },
+        {
+          "jp": "私も挨拶します。",
+          "kana": "わたしもあいさつします。",
+          "romaji": "Watashi mo aisatsu shimasu.",
+          "zh": "我也打招呼。",
+          "audioId": "reading31_8"
+        },
+        {
+          "jp": "元気に出かけます。",
+          "kana": "げんきにでかけます。",
+          "romaji": "Genki ni dekakemasu.",
+          "zh": "我精神满满地出门。",
+          "audioId": "reading31_9"
+        }
+      ]
+    },
+    {
+      "id": "free-gohan-25",
+      "number": "25",
+      "pinned": true,
+      "pinnedOrder": 25,
+      "title": "やさしい・ご飯を食べる",
+      "subtitle": "台所・朝ご飯",
+      "scene": "お腹が空きました。ご飯を炊いて、味噌汁を作って、卵を焼きます。",
+      "sentences": [
+        {
+          "jp": "お腹が空きました。",
+          "kana": "おなかがすきました。",
+          "romaji": "Onaka ga sukimashita.",
+          "zh": "我肚子饿了。",
+          "audioId": "reading32_1"
+        },
+        {
+          "jp": "台所へ行きます。",
+          "kana": "だいどころへいきます。",
+          "romaji": "Daidokoro e ikimasu.",
+          "zh": "我去厨房。",
+          "audioId": "reading32_2"
+        },
+        {
+          "jp": "ご飯を炊きます。",
+          "kana": "ごはんをたきます。",
+          "romaji": "Gohan o takimasu.",
+          "zh": "我煮米饭。",
+          "audioId": "reading32_3"
+        },
+        {
+          "jp": "味噌汁を作ります。",
+          "kana": "みそしるをつくります。",
+          "romaji": "Misoshiru o tsukurimasu.",
+          "zh": "我做味噌汤。",
+          "audioId": "reading32_4"
+        },
+        {
+          "jp": "卵を焼きます。",
+          "kana": "たまごをやきます。",
+          "romaji": "Tamago o yakimasu.",
+          "zh": "我煎鸡蛋。",
+          "audioId": "reading32_5"
+        },
+        {
+          "jp": "「いただきます。」",
+          "kana": "「いただきます。」",
+          "romaji": "“Itadakimasu.”",
+          "zh": "“我开动了。”",
+          "audioId": "reading32_6"
+        },
+        {
+          "jp": "ご飯は温かいです。",
+          "kana": "ごはんはあたたかいです。",
+          "romaji": "Gohan wa atatakai desu.",
+          "zh": "米饭热乎乎的。",
+          "audioId": "reading32_7"
+        },
+        {
+          "jp": "味噌汁もおいしいです。",
+          "kana": "みそしるもおいしいです。",
+          "romaji": "Misoshiru mo oishii desu.",
+          "zh": "味噌汤也很好喝。",
+          "audioId": "reading32_8"
+        },
+        {
+          "jp": "「おいしかったですか。」",
+          "kana": "「おいしかったですか。」",
+          "romaji": "“Oishikatta desu ka.”",
+          "zh": "“好吃吗？”",
+          "audioId": "reading32_9"
+        },
+        {
+          "jp": "「はい、とてもおいしかったです。」",
+          "kana": "「はい、とてもおいしかったです。」",
+          "romaji": "“Hai, totemo oishikatta desu.”",
+          "zh": "“嗯，非常好吃。”",
+          "audioId": "reading32_10"
+        }
+      ]
+    },
+    {
+      "id": "free-kaimono-26",
+      "number": "26",
+      "pinned": true,
+      "pinnedOrder": 26,
+      "title": "やさしい・買い物をする",
+      "subtitle": "スーパー・買い物",
+      "scene": "スーパーへ行きます。牛乳と卵とパンを買って、家へ帰ります。",
+      "sentences": [
+        {
+          "jp": "スーパーへ行きます。",
+          "kana": "すーぱーへいきます。",
+          "romaji": "Sūpā e ikimasu.",
+          "zh": "我去超市。",
+          "audioId": "reading33_1"
+        },
+        {
+          "jp": "牛乳を買います。",
+          "kana": "ぎゅうにゅうをかいます。",
+          "romaji": "Gyūnyū o kaimasu.",
+          "zh": "我买牛奶。",
+          "audioId": "reading33_2"
+        },
+        {
+          "jp": "卵も買います。",
+          "kana": "たまごもかいます。",
+          "romaji": "Tamago mo kaimasu.",
+          "zh": "我也买鸡蛋。",
+          "audioId": "reading33_3"
+        },
+        {
+          "jp": "「パンはどこですか。」",
+          "kana": "「ぱんはどこですか。」",
+          "romaji": "“Pan wa doko desu ka.”",
+          "zh": "“面包在哪里？”",
+          "audioId": "reading33_4"
+        },
+        {
+          "jp": "「パンはあちらです。」",
+          "kana": "「ぱんはあちらです。」",
+          "romaji": "“Pan wa achira desu.”",
+          "zh": "“面包在那边。”",
+          "audioId": "reading33_5"
+        },
+        {
+          "jp": "「ありがとうございます。」",
+          "kana": "「ありがとうございます。」",
+          "romaji": "“Arigatō gozaimasu.”",
+          "zh": "“谢谢。”",
+          "audioId": "reading33_6"
+        },
+        {
+          "jp": "りんごも一つ買います。",
+          "kana": "りんごもひとつかいます。",
+          "romaji": "Ringo mo hitotsu kaimasu.",
+          "zh": "我还买一个苹果。",
+          "audioId": "reading33_7"
+        },
+        {
+          "jp": "レジで払います。",
+          "kana": "れじではらいます。",
+          "romaji": "Reji de haraimasu.",
+          "zh": "我在收银台付钱。",
+          "audioId": "reading33_8"
+        },
+        {
+          "jp": "袋に入れます。",
+          "kana": "ふくろにいれます。",
+          "romaji": "Fukuro ni iremasu.",
+          "zh": "我把东西装进袋子。",
+          "audioId": "reading33_9"
+        },
+        {
+          "jp": "家へ帰ります。",
+          "kana": "いえへかえります。",
+          "romaji": "Ie e kaerimasu.",
+          "zh": "我回家。",
+          "audioId": "reading33_10"
+        }
+      ]
+    },
+    {
       "id": "free-conbini-03",
       "number": "19",
       "title": "コンビニのレジ・温めと袋の確認",

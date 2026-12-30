@@ -9179,6 +9179,238 @@
       "lesson": "短文読解",
       "category": "読解文",
       "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading31_1": {
+      "src": "audio/reading/asa_01.mp3.b64",
+      "text": "朝、七時に起きます。",
+      "reading": "あさ、しちじにおきます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading31_2": {
+      "src": "audio/reading/asa_02.mp3.b64",
+      "text": "窓を開けます。",
+      "reading": "まどをあけます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading31_3": {
+      "src": "audio/reading/asa_03.mp3.b64",
+      "text": "顔を洗います。",
+      "reading": "かおをあらいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading31_4": {
+      "src": "audio/reading/asa_04.mp3.b64",
+      "text": "歯を磨きます。",
+      "reading": "はをみがきます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading31_5": {
+      "src": "audio/reading/asa_05.mp3.b64",
+      "text": "水を飲みます。",
+      "reading": "みずをのみます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading31_6": {
+      "src": "audio/reading/asa_06.mp3.b64",
+      "text": "服を着ます。",
+      "reading": "ふくをきます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading31_7": {
+      "src": "audio/reading/asa_07.mp3.b64",
+      "text": "「おはようございます。」",
+      "reading": "「おはようございます。」",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-NanamiNeural（相手）"
+    },
+    "reading31_8": {
+      "src": "audio/reading/asa_08.mp3.b64",
+      "text": "私も挨拶します。",
+      "reading": "わたしもあいさつします。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading31_9": {
+      "src": "audio/reading/asa_09.mp3.b64",
+      "text": "元気に出かけます。",
+      "reading": "げんきにでかけます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading32_1": {
+      "src": "audio/reading/gohan_01.mp3.b64",
+      "text": "お腹が空きました。",
+      "reading": "おなかがすきました。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading32_2": {
+      "src": "audio/reading/gohan_02.mp3.b64",
+      "text": "台所へ行きます。",
+      "reading": "だいどころへいきます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading32_3": {
+      "src": "audio/reading/gohan_03.mp3.b64",
+      "text": "ご飯を炊きます。",
+      "reading": "ごはんをたきます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading32_4": {
+      "src": "audio/reading/gohan_04.mp3.b64",
+      "text": "味噌汁を作ります。",
+      "reading": "みそしるをつくります。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading32_5": {
+      "src": "audio/reading/gohan_05.mp3.b64",
+      "text": "卵を焼きます。",
+      "reading": "たまごをやきます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading32_6": {
+      "src": "audio/reading/gohan_06.mp3.b64",
+      "text": "「いただきます。」",
+      "reading": "「いただきます。」",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading32_7": {
+      "src": "audio/reading/gohan_07.mp3.b64",
+      "text": "ご飯は温かいです。",
+      "reading": "ごはんはあたたかいです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading32_8": {
+      "src": "audio/reading/gohan_08.mp3.b64",
+      "text": "味噌汁もおいしいです。",
+      "reading": "みそしるもおいしいです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading32_9": {
+      "src": "audio/reading/gohan_09.mp3.b64",
+      "text": "「おいしかったですか。」",
+      "reading": "「おいしかったですか。」",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-NanamiNeural（相手）"
+    },
+    "reading32_10": {
+      "src": "audio/reading/gohan_10.mp3.b64",
+      "text": "「はい、とてもおいしかったです。」",
+      "reading": "「はい、とてもおいしかったです。」",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading33_1": {
+      "src": "audio/reading/kaimono_01.mp3.b64",
+      "text": "スーパーへ行きます。",
+      "reading": "すーぱーへいきます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading33_2": {
+      "src": "audio/reading/kaimono_02.mp3.b64",
+      "text": "牛乳を買います。",
+      "reading": "ぎゅうにゅうをかいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading33_3": {
+      "src": "audio/reading/kaimono_03.mp3.b64",
+      "text": "卵も買います。",
+      "reading": "たまごもかいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading33_4": {
+      "src": "audio/reading/kaimono_04.mp3.b64",
+      "text": "「パンはどこですか。」",
+      "reading": "「ぱんはどこですか。」",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading33_5": {
+      "src": "audio/reading/kaimono_05.mp3.b64",
+      "text": "「パンはあちらです。」",
+      "reading": "「ぱんはあちらです。」",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-NanamiNeural（相手）"
+    },
+    "reading33_6": {
+      "src": "audio/reading/kaimono_06.mp3.b64",
+      "text": "「ありがとうございます。」",
+      "reading": "「ありがとうございます。」",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading33_7": {
+      "src": "audio/reading/kaimono_07.mp3.b64",
+      "text": "りんごも一つ買います。",
+      "reading": "りんごもひとつかいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading33_8": {
+      "src": "audio/reading/kaimono_08.mp3.b64",
+      "text": "レジで払います。",
+      "reading": "れじではらいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading33_9": {
+      "src": "audio/reading/kaimono_09.mp3.b64",
+      "text": "袋に入れます。",
+      "reading": "ふくろにいれます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading33_10": {
+      "src": "audio/reading/kaimono_10.mp3.b64",
+      "text": "家へ帰ります。",
+      "reading": "いえへかえります。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
     }
   },
   "textToEntry": {
