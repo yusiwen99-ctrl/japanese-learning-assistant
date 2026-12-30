@@ -810,12 +810,20 @@ function shadowPassReminder(sentence,heardText){
  const tPast=pastRe.test(targetKana),hPast=pastRe.test(heardKana)||pastRe.test(heardRaw);
  if(tPast&&!hPast&&/(ます|です)/.test(heardKana))return '小提醒：原句是过去的事，听到的是现在时，句尾差一点啦。';
  if(!tPast&&hPast&&/(ます|です)/.test(targetKana))return '小提醒：原句是现在/将来的事，听到了过去时，句尾差一点啦。';
- /* 动词词形关键差别 */
+ /* 动词词形关键差别。真机识别常截断词尾 (行きます 念成 います,
+    识别只给「いま」), 所以错形残形 (词干+ま/ます/まし/ました) 出现在
+    句尾也算听到错形; 但正确形残形 (行きま/いきま, 有「き」) 在句尾
+    是念对了只是识别截断, 不提醒。 */
+ const stemOf=s=>s.replace(/(ました|ます)$/,'');
+ const tailForms=(kana,jp)=>[stemOf(kana),stemOf(jp)].flatMap(stem=>['ま','ます','まし','ました'].map(t=>stem+t));
+ const heardEndsWith=cands=>heardVariants.concat(heardRaw).some(h=>{const end=h.replace(/[かねよ]+$/,'');return cands.some(c=>c.length>=2&&end.endsWith(c));});
  for(const [tKana,tJp,tMean,hKana,hJp,hMean] of SHADOW_KEY_PAIRS){
   const targetHas=targetKana.includes(tKana);
-  const heardHas=heardKana.includes(hKana)||heardRaw.includes(hJp);
+  if(!targetHas)continue;
+  if(heardEndsWith(tailForms(tKana,tJp)))continue; /* 正确形 (含截断残形) 在句尾 */
+  const heardHas=heardKana.includes(hKana)||heardRaw.includes(hJp)||heardEndsWith(tailForms(hKana,hJp));
   const heardHasTarget=heardKana.includes(tKana)||heardRaw.includes(tJp);
-  if(targetHas&&heardHas&&!heardHasTarget){
+  if(heardHas&&!heardHasTarget){
    let missing='';
    if(tKana.length===hKana.length+1){for(let i=0;i<tKana.length;i++){if(tKana.slice(0,i)+tKana.slice(i+1)===hKana){missing='，少了个「'+tKana[i]+'」';break;}}}
    return '小提醒：原句是「'+tJp+'（'+tKana+'，'+tMean+'）」，听到的是「'+hJp+'（'+hKana+'，'+hMean+'）」'+missing+'，意思就不一样啦。';
