@@ -40,6 +40,18 @@ const directBlobs=new Map(),directLoading=new Map(),directDurations=new Map();
 const MIC_SETTLE_MS=600,MIC_END_WAIT_MS=2000;
 const shadowMicActive=new Map(); /* rec -> {promise,finish} */
 let shadowMicSettleUntil=0,directWaitToken=0;
+/* 页面重入嫌疑 (Quinn 2026-12-31 确认: 切到其他软件再切回来/刷新后
+   声音变小): 切后台时其他 App/系统可能把音频会话打断或停在录音档,
+   切回后 audioSession.type 未必读得出异常 (可能仍是 auto), 只查类型
+   会漏. 所以刷新首次加载、切后台再切回, 都标记一次嫌疑: 下一次短文
+   播放先切回 playback 档 + 等600ms 恢复再满音量播, 只等这一次,
+   之后零延迟; 不要求 Quinn 再刷新. */
+let audioReturnSuspect=true; /* 刷新/首次加载后的第一次播放也走恢复 */
+function markAudioReturnSuspect(){audioReturnSuspect=true;}
+function recoverAudioSessionOnReturn(){
+ if(!shadowMicActive.size)setPlaybackAudioSession();
+ try{global.KotonohaSfx?.activate?.();}catch(error){}
+}
 function audioSessionType(){try{return (global.navigator&&global.navigator.audioSession&&global.navigator.audioSession.type)||'';}catch(error){return '';}}
 function setPlaybackAudioSession(){try{if(global.navigator&&global.navigator.audioSession)global.navigator.audioSession.type='playback';}catch(error){}}
 function micSessionSuspect(){const t=audioSessionType();return t==='play-and-record'||t==='transient'||t==='transient-solo';}
@@ -64,7 +76,7 @@ function abortShadowRecognition(rec){
     不让播放无限等; 迟到的 end 再来 finish 也是空操作. */
  global.setTimeout(()=>finishShadowRecognition(rec),MIC_END_WAIT_MS);
 }
-function micGateNeeded(){return shadowMicActive.size>0||Date.now()<shadowMicSettleUntil||micSessionSuspect();}
+function micGateNeeded(){return shadowMicActive.size>0||Date.now()<shadowMicSettleUntil||micSessionSuspect()||audioReturnSuspect;}
 function afterShadowMicRelease(callback,isValid){
  if(!micGateNeeded()){callback();return;} /* 无识别: 同步直通, 保手势 */
  let suspectRecovered=false;
@@ -77,9 +89,9 @@ function afterShadowMicRelease(callback,isValid){
   }
   const settleWait=shadowMicSettleUntil-Date.now();
   if(settleWait>0){global.setTimeout(check,settleWait);return;}
-  if(micSessionSuspect()&&!suspectRecovered){
-   /* 会话还停在录音档 (可能别的板块用过麦克风): 切回播放档等一拍 */
-   suspectRecovered=true;setPlaybackAudioSession();
+  if((micSessionSuspect()||audioReturnSuspect)&&!suspectRecovered){
+   /* 会话停在录音档/刚切回或刷新: 切回播放档等一拍恢复再播 */
+   suspectRecovered=true;audioReturnSuspect=false;setPlaybackAudioSession();
    global.setTimeout(check,MIC_SETTLE_MS);return;
   }
   setPlaybackAudioSession();
@@ -409,8 +421,13 @@ function markShadowPassed(article,index){if(!article)return;const m=loadMemory()
 function resetShadowBtn(){if(shadowBtn){shadowBtn.disabled=false;shadowBtn.querySelector('.reading-shadow-label').textContent=shadowBtn.dataset.passed==='1'?'已跟读 ✓':'跟读';shadowBtn.setAttribute('aria-pressed','false');}shadowBtn=null;shadowCard=null;if(shadowFinishBtn)shadowFinishBtn.hidden=true;shadowPassBtn=null;shadowFinishBtn=null;}
 function stopReadingShadow(){shadowToken++;if(shadowHintCard)shadowHintCard.querySelectorAll('.reading-char.is-shadow-hint').forEach(n=>n.classList.remove('is-shadow-hint'));if(shadowHintBox)shadowHintBox.hidden=true;shadowHintCard=null;if(shadowTimer){clearTimeout(shadowTimer);shadowTimer=null;}if(shadowRestartTimer){clearTimeout(shadowRestartTimer);shadowRestartTimer=null;}if(shadowSilenceTimer){clearTimeout(shadowSilenceTimer);shadowSilenceTimer=null;}const rec=shadowRec;shadowRec=null;abortShadowRecognition(rec);resetShadowBtn();}
 global.__kotoStopReadingMic=stopReadingShadow;
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stopReadingShadow();else if(!shadowMicActive.size)setPlaybackAudioSession();});
-global.addEventListener('pagehide',stopReadingShadow);
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){markAudioReturnSuspect();stopReadingShadow();}
+ else recoverAudioSessionOnReturn();
+});
+global.addEventListener('pagehide',()=>{markAudioReturnSuspect();stopReadingShadow();});
+global.addEventListener('pageshow',recoverAudioSessionOnReturn);
+global.addEventListener('focus',recoverAudioSessionOnReturn);
 /* 停顿续听 (Quinn 2026-12-31): 不分长短句, 只要识别到明确的前半段、
    还没念到句尾就不判错, 保留已识别部分自动续听后半段, 多段拼起来再
    比对整句; 一次念完整立即判定, 明显念错/无关内容仍提示重试. 停顿后
@@ -529,7 +546,7 @@ function shadowNextChunk(sentence,heardText){
  }
  return null;
 }
-global.KotonohaReadingShadow={chunks:shadowChunks,nextChunk:shadowNextChunk,isHeardPrefix:shadowIsHeardPrefix,_micGate:{track:trackShadowRecognition,abort:abortShadowRecognition,finish:finishShadowRecognition,after:afterShadowMicRelease,needed:micGateNeeded,activeCount:()=>shadowMicActive.size}};
+global.KotonohaReadingShadow={chunks:shadowChunks,nextChunk:shadowNextChunk,isHeardPrefix:shadowIsHeardPrefix,_micGate:{track:trackShadowRecognition,abort:abortShadowRecognition,finish:finishShadowRecognition,after:afterShadowMicRelease,needed:micGateNeeded,activeCount:()=>shadowMicActive.size,markReturn:markAudioReturnSuspect,returnSuspect:()=>audioReturnSuspect}};
 function startReadingShadow(sentence,index,card,btn,status,passBtn,finishBtn,hint){
  const Recognition=global.SpeechRecognition||global.webkitSpeechRecognition;
  const textEl=status.querySelector('.reading-shadow-text')||status;
