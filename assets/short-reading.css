@@ -121,3 +121,18 @@
 .reading-shadow-listen:disabled{opacity:.65;cursor:default}
 .reading-shadow-resume{border:1px solid #33523F;border-radius:999px;background:#33523F;color:#FFFDF8;padding:7px 16px;font-size:13px;font-weight:700;cursor:pointer;min-height:36px}
 .reading-char.is-shadow-hint{background:rgba(230,184,92,.42);color:#1B362B;border-radius:4px;box-shadow:0 0 0 1px rgba(201,138,91,.35)}
+
+/* 短文字幕放大一档 (Quinn 2026-12-31): 原文16→19px, 中文13→14.5px,
+   整句平假名/罗马字12.5→14px, 汉字注音随原文同步放大。
+   按钮/编号/顶部控件/底栏不动; 选择器加深一级压过 kotonoha-v2.css。 */
+body.koto-v2 #koto-reading-mount .reading-sentence-list .reading-sentence-card{padding:14px 13px!important}
+body.koto-v2 #koto-reading-mount .reading-sentence-list .reading-dimension.reading-japanese p{font-size:19px!important;line-height:1.95!important;letter-spacing:0!important;overflow-wrap:anywhere}
+body.koto-v2 #koto-reading-mount .reading-sentence-list .reading-dimension.reading-japanese p ruby rt{font-size:.48em!important;line-height:1.1!important}
+body.koto-v2 #koto-reading-mount .reading-sentence-list .reading-dimension.reading-chinese p{font-size:14.5px!important;line-height:1.65!important;margin-top:4px!important;overflow-wrap:anywhere}
+body.koto-v2 #koto-reading-mount .reading-sentence-list .reading-dimension.reading-kana p,
+body.koto-v2 #koto-reading-mount .reading-sentence-list .reading-dimension.reading-romaji p{font-size:14px!important;line-height:1.7!important;margin-top:3px!important;overflow-wrap:anywhere}
+body.koto-v2 #koto-reading-mount .reading-sentence-list .reading-shadow-status{font-size:14px;line-height:1.7}
+body.koto-v2 #koto-reading-mount .reading-sentence-list .reading-shadow-hint-label{font-size:12px}
+body.koto-v2 #koto-reading-mount .reading-sentence-list .reading-shadow-hint-jp{font-size:23px;line-height:1.5}
+body.koto-v2 #koto-reading-mount .reading-sentence-list .reading-shadow-hint-kana{font-size:16.5px;line-height:1.55}
+body.koto-v2 #koto-reading-mount .reading-sentence-list .reading-shadow-hint-romaji{font-size:14.5px;line-height:1.55}
