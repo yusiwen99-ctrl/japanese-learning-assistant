@@ -8795,6 +8795,390 @@
       "lesson": "短文読解",
       "category": "読解文",
       "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading27_1": {
+      "src": "audio/reading/densha_01.mp3.b64",
+      "text": "朝、駅へ行きます。今日は電車で春日部へ行くんです。",
+      "reading": "あさ、えきへいきます。きょうはでんしゃでかすかべへいくんです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading27_2": {
+      "src": "audio/reading/densha_02.mp3.b64",
+      "text": "改札でカードをタッチして、ホームへ行きます。",
+      "reading": "かいさつでかーどをたっちして、ほーむへいきます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading27_3": {
+      "src": "audio/reading/densha_03.mp3.b64",
+      "text": "「まもなく電車が来ます。黄色い線の内側でお待ちください。」",
+      "reading": "「まもなくでんしゃがきます。きいろいせんのうちがわでおまちください。」",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-NanamiNeural（相手）"
+    },
+    "reading27_4": {
+      "src": "audio/reading/densha_04.mp3.b64",
+      "text": "電車が来ました。ドアが開いて、静かに乗ります。",
+      "reading": "でんしゃがきました。どあがあいて、しずかにのります。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading27_5": {
+      "src": "audio/reading/densha_05.mp3.b64",
+      "text": "席が空いていたので、窓のそばに座りました。",
+      "reading": "せきがあいていたので、まどのそばにすわりました。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading27_6": {
+      "src": "audio/reading/densha_06.mp3.b64",
+      "text": "窓の外に、家と畑と青い空が見えます。",
+      "reading": "まどのそとに、いえとはたけとあおいそらがみえます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading27_7": {
+      "src": "audio/reading/densha_07.mp3.b64",
+      "text": "「次は春日部、春日部です。お出口は左側です。」",
+      "reading": "「つぎはかすかべ、かすかべです。おでぐちはひだりがわです。」",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-NanamiNeural（相手）"
+    },
+    "reading27_8": {
+      "src": "audio/reading/densha_08.mp3.b64",
+      "text": "降りる前に、忘れ物がないか確認します。",
+      "reading": "おりるまえに、わすれものがないかかくにんします。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading27_9": {
+      "src": "audio/reading/densha_09.mp3.b64",
+      "text": "駅を出ると、商店街のいい匂いがします。",
+      "reading": "えきをでると、しょうてんがいのいいにおいがします。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading27_10": {
+      "src": "audio/reading/densha_10.mp3.b64",
+      "text": "お腹が空いたので、パン屋さんに入ってみました。",
+      "reading": "おなかがすいたので、ぱんやさんにはいってみました。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading27_11": {
+      "src": "audio/reading/densha_11.mp3.b64",
+      "text": "「いらっしゃいませ。焼きたてのパンはいかがですか。」",
+      "reading": "「いらっしゃいませ。やきたてのぱんはいかがですか。」",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-NanamiNeural（相手）"
+    },
+    "reading27_12": {
+      "src": "audio/reading/densha_12.mp3.b64",
+      "text": "温かいパンを買って、春日部の町をゆっくり歩きました。",
+      "reading": "あたたかいぱんをかって、かすかべのまちをゆっくりあるきました。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading28_1": {
+      "src": "audio/reading/hotel_01.mp3.b64",
+      "text": "夕方、ホテルに着きました。今日はここに泊まるんです。",
+      "reading": "ゆうがた、ほてるにつきました。きょうはここにとまるんです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading28_2": {
+      "src": "audio/reading/hotel_02.mp3.b64",
+      "text": "フロントで「チェックインをお願いします」と言います。",
+      "reading": "ふろんとで「ちぇっくいんをおねがいします」といいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading28_3": {
+      "src": "audio/reading/hotel_03.mp3.b64",
+      "text": "「いらっしゃいませ。お名前を教えてください。」",
+      "reading": "「いらっしゃいませ。おなまえをおしえてください。」",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-NanamiNeural（相手）"
+    },
+    "reading28_4": {
+      "src": "audio/reading/hotel_04.mp3.b64",
+      "text": "予約の名前を言って、パスポートを見せました。",
+      "reading": "よやくのなまえをいって、ぱすぽーとをみせました。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading28_5": {
+      "src": "audio/reading/hotel_05.mp3.b64",
+      "text": "「ありがとうございます。お部屋は五階の五〇三号室です。」",
+      "reading": "「ありがとうございます。おへやはごかいのごーまるさんごうしつです。」",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-NanamiNeural（相手）"
+    },
+    "reading28_6": {
+      "src": "audio/reading/hotel_06.mp3.b64",
+      "text": "鍵を受け取って、エレベーターで五階へ行きます。",
+      "reading": "かぎをうけとって、えれべーたーでごかいへいきます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading28_7": {
+      "src": "audio/reading/hotel_07.mp3.b64",
+      "text": "部屋は小さいですが、きれいで静かそうです。",
+      "reading": "へやはちいさいですが、きれいでしずかそうです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading28_8": {
+      "src": "audio/reading/hotel_08.mp3.b64",
+      "text": "シャワーを浴びて、冷たい水を飲みました。",
+      "reading": "しゃわーをあびて、つめたいみずをのみました。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading28_9": {
+      "src": "audio/reading/hotel_09.mp3.b64",
+      "text": "明日は早いので、今夜は早く寝ます。",
+      "reading": "あしたははやいので、こんやははやくねます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading28_10": {
+      "src": "audio/reading/hotel_10.mp3.b64",
+      "text": "「朝ごはんは一階で、七時から九時までです。」",
+      "reading": "「あさごはんはいっかいで、しちじからくじまでです。」",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-NanamiNeural（相手）"
+    },
+    "reading28_11": {
+      "src": "audio/reading/hotel_11.mp3.b64",
+      "text": "朝、味噌汁とご飯の朝ごはんを食べました。",
+      "reading": "あさ、みそしるとごはんのあさごはんをたべました。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading28_12": {
+      "src": "audio/reading/hotel_12.mp3.b64",
+      "text": "チェックアウトの前に、部屋に忘れ物がないか確認しました。",
+      "reading": "ちぇっくあうとのまえに、へやにわすれものがないかかくにんしました。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading29_1": {
+      "src": "audio/reading/shiken_01.mp3.b64",
+      "text": "明日、日本で試験を受けます。少し緊張しているんです。",
+      "reading": "あした、にほんでしけんをうけます。すこしきんちょうしているんです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading29_2": {
+      "src": "audio/reading/shiken_02.mp3.b64",
+      "text": "パスポートと受験票をかばんに入れました。",
+      "reading": "ぱすぽーととじゅけんひょうをかばんにいれました。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading29_3": {
+      "src": "audio/reading/shiken_03.mp3.b64",
+      "text": "空港へ行く前に、天気と電車の時間を調べます。",
+      "reading": "くうこうへいくまえに、てんきとでんしゃのじかんをしらべます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading29_4": {
+      "src": "audio/reading/shiken_04.mp3.b64",
+      "text": "「おはようございます。パスポートを見せてください。」",
+      "reading": "「おはようございます。ぱすぽーとをみせてください。」",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-NanamiNeural（相手）"
+    },
+    "reading29_5": {
+      "src": "audio/reading/shiken_05.mp3.b64",
+      "text": "飛行機の中で、単語を少し復習しました。",
+      "reading": "ひこうきのなかで、たんごをすこしふくしゅうしました。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading29_6": {
+      "src": "audio/reading/shiken_06.mp3.b64",
+      "text": "日本に着くと、空気が冷たくて気持ちいいです。",
+      "reading": "にほんにつくと、くうきがつめたくてきもちいいです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading29_7": {
+      "src": "audio/reading/shiken_07.mp3.b64",
+      "text": "ホテルで休んで、試験の場所までの道を確認します。",
+      "reading": "ほてるでやすんで、しけんのばしょまでのみちをかくにんします。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading29_8": {
+      "src": "audio/reading/shiken_08.mp3.b64",
+      "text": "試験の日、早く起きて、温かいお茶を飲みました。",
+      "reading": "しけんのひ、はやくおきて、あたたかいおちゃをのみました。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading29_9": {
+      "src": "audio/reading/shiken_09.mp3.b64",
+      "text": "「試験を始めます。問題をよく読んでください。」",
+      "reading": "「しけんをはじめます。もんだいをよくよんでください。」",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-NanamiNeural（相手）"
+    },
+    "reading29_10": {
+      "src": "audio/reading/shiken_10.mp3.b64",
+      "text": "分からない問題もありましたが、最後まで頑張りました。",
+      "reading": "わからないもんだいもありましたが、さいごまでがんばりました。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading29_11": {
+      "src": "audio/reading/shiken_11.mp3.b64",
+      "text": "試験が終わって、外へ出ると、空が明るく見えました。",
+      "reading": "しけんがおわって、そとへでると、そらがあかるくみえました。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading29_12": {
+      "src": "audio/reading/shiken_12.mp3.b64",
+      "text": "結果はまだ分かりませんが、一歩前に進めて嬉しかったです。",
+      "reading": "けっかはまだわかりませんが、いっぽまえにすすめでうれしかったです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading30_1": {
+      "src": "audio/reading/kojo_01.mp3.b64",
+      "text": "朝六時、食品工場へ行きます。今日もパンを作るんです。",
+      "reading": "あさろくじ、しょくひんこうじょうへいきます。きょうもぱんをつくるんです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading30_2": {
+      "src": "audio/reading/kojo_02.mp3.b64",
+      "text": "まず、手を洗って、帽子とマスクを着けます。",
+      "reading": "まず、てをあらって、ぼうしとますくをつけます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading30_3": {
+      "src": "audio/reading/kojo_03.mp3.b64",
+      "text": "「おはようございます。今日は千個のパンを作ります。」",
+      "reading": "「おはようございます。きょうはせんこのぱんをつくります。」",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-NanamiNeural（相手）"
+    },
+    "reading30_4": {
+      "src": "audio/reading/kojo_04.mp3.b64",
+      "text": "生地を丸めて、温かい部屋で少し待ちます。",
+      "reading": "きじをまるめて、あたたかいへやですこしまちます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading30_5": {
+      "src": "audio/reading/kojo_05.mp3.b64",
+      "text": "パンが大きくなったら、オーブンで焼きます。",
+      "reading": "ぱんがおおきくなったら、おーぶんでやきます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading30_6": {
+      "src": "audio/reading/kojo_06.mp3.b64",
+      "text": "焼きたてのパンは、いい匂いがして、おいしそうです。",
+      "reading": "やきたてのぱんは、いいにおいがして、おいしそうです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading30_7": {
+      "src": "audio/reading/kojo_07.mp3.b64",
+      "text": "冷ましてから、一つ一つ袋に入れます。",
+      "reading": "さましてから、ひとつひとつふくろにいれます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading30_8": {
+      "src": "audio/reading/kojo_08.mp3.b64",
+      "text": "「重さと日付を、よく確認してください。」",
+      "reading": "「おもさとひづけを、よくかくにんしてください。」",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-NanamiNeural（相手）"
+    },
+    "reading30_9": {
+      "src": "audio/reading/kojo_09.mp3.b64",
+      "text": "間違いがないか、目で見て、手で触って確認します。",
+      "reading": "まちがいがないか、めでみて、てでさわってかくにんします。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading30_10": {
+      "src": "audio/reading/kojo_10.mp3.b64",
+      "text": "昼休みに、みんなで弁当を食べました。",
+      "reading": "ひるやすみに、みんなでべんとうをたべました。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading30_11": {
+      "src": "audio/reading/kojo_11.mp3.b64",
+      "text": "午後は、箱にパンを入れて、トラックに運びます。",
+      "reading": "ごごは、はこにぱんをいれて、とらっくにはこびます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading30_12": {
+      "src": "audio/reading/kojo_12.mp3.b64",
+      "text": "仕事が終わると、夕方の空がきれいでした。今日も一日、よく頑張りました。",
+      "reading": "しごとがおわると、ゆうがたのそらがきれいでした。きょうもいちにち、よくがんばりました。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
     }
   },
   "textToEntry": {
@@ -10114,7 +10498,55 @@
     "蓋を開けて、バジルを入れて、1分でできあがりです。": "reading26_9",
     "三つ目は青菜炒めです。鍋を洗って、サラダ油を入れます。": "reading26_10",
     "青菜、水、塩を入れます。": "reading26_11",
-    "青菜がちょうどよく火が通ったら、お皿に入れて、できあがりです。": "reading26_12"
+    "青菜がちょうどよく火が通ったら、お皿に入れて、できあがりです。": "reading26_12",
+    "朝、駅へ行きます。今日は電車で春日部へ行くんです。": "reading27_1",
+    "改札でカードをタッチして、ホームへ行きます。": "reading27_2",
+    "「まもなく電車が来ます。黄色い線の内側でお待ちください。」": "reading27_3",
+    "電車が来ました。ドアが開いて、静かに乗ります。": "reading27_4",
+    "席が空いていたので、窓のそばに座りました。": "reading27_5",
+    "窓の外に、家と畑と青い空が見えます。": "reading27_6",
+    "「次は春日部、春日部です。お出口は左側です。」": "reading27_7",
+    "降りる前に、忘れ物がないか確認します。": "reading27_8",
+    "駅を出ると、商店街のいい匂いがします。": "reading27_9",
+    "お腹が空いたので、パン屋さんに入ってみました。": "reading27_10",
+    "「いらっしゃいませ。焼きたてのパンはいかがですか。」": "reading27_11",
+    "温かいパンを買って、春日部の町をゆっくり歩きました。": "reading27_12",
+    "夕方、ホテルに着きました。今日はここに泊まるんです。": "reading28_1",
+    "フロントで「チェックインをお願いします」と言います。": "reading28_2",
+    "「いらっしゃいませ。お名前を教えてください。」": "reading28_3",
+    "予約の名前を言って、パスポートを見せました。": "reading28_4",
+    "「ありがとうございます。お部屋は五階の五〇三号室です。」": "reading28_5",
+    "鍵を受け取って、エレベーターで五階へ行きます。": "reading28_6",
+    "部屋は小さいですが、きれいで静かそうです。": "reading28_7",
+    "シャワーを浴びて、冷たい水を飲みました。": "reading28_8",
+    "明日は早いので、今夜は早く寝ます。": "reading28_9",
+    "「朝ごはんは一階で、七時から九時までです。」": "reading28_10",
+    "朝、味噌汁とご飯の朝ごはんを食べました。": "reading28_11",
+    "チェックアウトの前に、部屋に忘れ物がないか確認しました。": "reading28_12",
+    "明日、日本で試験を受けます。少し緊張しているんです。": "reading29_1",
+    "パスポートと受験票をかばんに入れました。": "reading29_2",
+    "空港へ行く前に、天気と電車の時間を調べます。": "reading29_3",
+    "「おはようございます。パスポートを見せてください。」": "reading29_4",
+    "飛行機の中で、単語を少し復習しました。": "reading29_5",
+    "日本に着くと、空気が冷たくて気持ちいいです。": "reading29_6",
+    "ホテルで休んで、試験の場所までの道を確認します。": "reading29_7",
+    "試験の日、早く起きて、温かいお茶を飲みました。": "reading29_8",
+    "「試験を始めます。問題をよく読んでください。」": "reading29_9",
+    "分からない問題もありましたが、最後まで頑張りました。": "reading29_10",
+    "試験が終わって、外へ出ると、空が明るく見えました。": "reading29_11",
+    "結果はまだ分かりませんが、一歩前に進めて嬉しかったです。": "reading29_12",
+    "朝六時、食品工場へ行きます。今日もパンを作るんです。": "reading30_1",
+    "まず、手を洗って、帽子とマスクを着けます。": "reading30_2",
+    "「おはようございます。今日は千個のパンを作ります。」": "reading30_3",
+    "生地を丸めて、温かい部屋で少し待ちます。": "reading30_4",
+    "パンが大きくなったら、オーブンで焼きます。": "reading30_5",
+    "焼きたてのパンは、いい匂いがして、おいしそうです。": "reading30_6",
+    "冷ましてから、一つ一つ袋に入れます。": "reading30_7",
+    "「重さと日付を、よく確認してください。」": "reading30_8",
+    "間違いがないか、目で見て、手で触って確認します。": "reading30_9",
+    "昼休みに、みんなで弁当を食べました。": "reading30_10",
+    "午後は、箱にパンを入れて、トラックに運びます。": "reading30_11",
+    "仕事が終わると、夕方の空がきれいでした。今日も一日、よく頑張りました。": "reading30_12"
   },
   "dictionaryToEntry": {
     "ある": "verb_v060",
