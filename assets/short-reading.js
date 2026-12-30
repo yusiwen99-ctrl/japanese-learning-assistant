@@ -26,16 +26,51 @@ function resetReadingButtons(){document.querySelectorAll('.reading-play-button')
 // silent iOS TTS (highlight walked, no sound), no watchdog re-invoke.
 let directAudio=null,directToken=0,directManifest=null,directManifestPromise=null;
 const directBlobs=new Map(),directLoading=new Map(),directDurations=new Map();
+/* iOS 录音会话压低播放音量 (Quinn 2026-12-31「听着听着声音越来越小」):
+   SpeechRecognition 运行时系统把音频会话切到录音/通话档, 播放被 ducking
+   变小; abort() 后识别是异步结束的, 旧代码 abort 后同一瞬间就 play(),
+   麦克风还没真正释放, 提示/整句就以被压低的音量播, 反复跟读-听提示
+   越听越小 (代码里没有任何 gain/淡出, volume 每次都重置为1, 不是它).
+   修法: 跟踪每轮识别的 end 事件, 播放前等它真正结束 + 350ms 沉降,
+   并把 navigator.audioSession 切回 playback, 每次满音量播. */
+let shadowMicRec=null,shadowMicPending=false,shadowMicEndPromise=null,shadowMicSettleUntil=0,directWaitToken=0;
+function setPlaybackAudioSession(){try{if(global.navigator&&global.navigator.audioSession)global.navigator.audioSession.type='playback';}catch(error){}}
+function trackShadowRecognition(rec){
+ shadowMicRec=rec;shadowMicPending=true;
+ shadowMicEndPromise=new Promise(resolve=>{
+  let settled=false;
+  const finish=()=>{if(settled)return;settled=true;
+   if(shadowMicRec===rec){shadowMicPending=false;shadowMicSettleUntil=Date.now()+350;}
+   resolve();};
+  try{rec.addEventListener('end',finish,{once:true});}catch(error){finish();}
+ });
+ return shadowMicEndPromise;
+}
+function afterShadowMicRelease(callback){
+ const wait=shadowMicEndPromise||Promise.resolve();
+ Promise.race([wait,new Promise(resolve=>global.setTimeout(resolve,900))]).then(()=>{
+  global.setTimeout(callback,Math.max(0,shadowMicSettleUntil-Date.now()));
+ });
+}
 function primeDirectDuration(entryId){if(!entryId||directDurations.has(entryId))return;const url=directBlobs.get(entryId);if(!url)return;try{const probe=new global.Audio();probe.preload='metadata';probe.onloadedmetadata=()=>{if(probe.duration&&Number.isFinite(probe.duration))directDurations.set(entryId,probe.duration);probe.removeAttribute('src');};probe.src=url;}catch(error){}}
 function directPlayer(){if(!directAudio){directAudio=new global.Audio();directAudio.preload='auto';directAudio.playsInline=true;directAudio.volume=1;directAudio.muted=false;try{directAudio.preservesPitch=true;}catch(error){}}return directAudio;}
 function loadDirectManifest(force){if(directManifest&&!force)return Promise.resolve(directManifest);if(force){directManifest=null;directManifestPromise=null;}if(!directManifestPromise)directManifestPromise=fetch('./audio-manifest.json?v=20261219-audio-fill-1',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(m=>{directManifest=m;return m;}).catch(()=>null);return directManifestPromise;}
 function directEntryUrl(entry){const u=new URL(entry.src,document.baseURI);u.searchParams.set('v','20261211-industry-v1');return u.href;}
 function decodeB64Audio(text){const bin=atob(text.trim());const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new Blob([bytes],{type:'audio/mpeg'});}
 function preloadDirect(ids){loadDirectManifest().then(manifest=>{const entries=manifest?.entries||{};let chain=Promise.resolve();(ids||[]).forEach(id=>{const entry=entries[id];if(!entry||directBlobs.has(id)||directLoading.has(id))return;const task=chain.then(()=>fetch(directEntryUrl(entry),{cache:'force-cache'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return entry.src.endsWith('.b64')?r.text().then(decodeB64Audio):r.blob();}).then(blob=>{directBlobs.set(id,URL.createObjectURL(blob));}).catch(()=>{}).finally(()=>directLoading.delete(id)));directLoading.set(id,task);chain=task;});});}
-function stopDirect(){directToken++;if(directAudio){try{directAudio.pause();}catch(error){}directAudio.onended=null;directAudio.onerror=null;directAudio.ontimeupdate=null;directAudio.onloadedmetadata=null;}}
+function stopDirect(){directToken++;directWaitToken++;if(directAudio){try{directAudio.pause();}catch(error){}directAudio.onended=null;directAudio.onerror=null;directAudio.ontimeupdate=null;directAudio.onloadedmetadata=null;directAudio.onplaying=null;}}
 function playDirect(entryId,handlers,attempt){
  const entry=directManifest?.entries?.[entryId];
  if(!entry){loadDirectManifest(true).then(()=>{if(directManifest?.entries?.[entryId])playDirect(entryId,handlers,attempt);else if(handlers?.onError)handlers.onError();});return;}
+ /* 麦克风还没释放完就先等: abort 正在跑的识别, 等 end + 沉降再播,
+    避免 iOS 录音会话把这次播放压小. 无识别在跑时零延迟直通. */
+ if(!handlers?.__micReleased&&(shadowRec||shadowMicPending||Date.now()<shadowMicSettleUntil)){
+  if(shadowRec){try{shadowRec.abort();}catch(error){try{shadowRec.stop();}catch(_){}}}
+  const waitToken=++directWaitToken;
+  afterShadowMicRelease(()=>{if(waitToken===directWaitToken)playDirect(entryId,{...handlers,__micReleased:true},attempt);});
+  return;
+ }
+ setPlaybackAudioSession();
  try{global.KotonohaAudio?.stop();}catch(error){}
  try{global.speechSynthesis?.cancel();}catch(error){}
  if(entry.src.endsWith('.b64')&&!directBlobs.has(entryId)&&!attempt){preloadDirect([entryId]);const wait=directLoading.get(entryId);if(wait){wait.then(()=>playDirect(entryId,handlers,attempt));return;}}
@@ -56,6 +91,7 @@ function playDirect(entryId,handlers,attempt){
  audio.ontimeupdate=()=>{if(token!==directToken)return;if(segment&&audio.duration&&Number.isFinite(audio.duration)&&audio.currentTime>=segment.endRatio*audio.duration){finishSegment();return;}if(handlers?.onTime)handlers.onTime(audio);};
  audio.onended=()=>{if(token===directToken&&!segmentDone){segmentDone=true;if(handlers?.onEnded)handlers.onEnded();}};
  audio.onerror=()=>{if(token!==directToken)return;if(!attempt)playDirect(entryId,handlers,1);else if(handlers?.onError)handlers.onError();};
+ audio.onplaying=()=>{if(token!==directToken)return;setPlaybackAudioSession();audio.muted=false;audio.volume=1;};
  const promise=audio.play();
  if(promise&&promise.catch)promise.catch(()=>{if(token!==directToken)return;if(!attempt)playDirect(entryId,handlers,1);else if(handlers?.onError)handlers.onError();});
 }
@@ -522,7 +558,7 @@ function startReadingShadow(sentence,index,card,btn,status,passBtn,finishBtn,hin
   alts.forEach(a=>{const n=norm(segments.join('')+a);let common=0;while(common<n.length&&common<targetNorm.length&&n[common]===targetNorm[common])common++;const score=common*1000+n.length;if(score>bestScore){bestScore=score;best=a;}});
   return best;
  };
- const cleanupRec=()=>{if(currentRec){try{currentRec.stop();}catch(_){}}};
+ const cleanupRec=()=>{if(currentRec){try{currentRec.abort();}catch(_){try{currentRec.stop();}catch(__){}}}};
  const clearSilence=()=>{if(shadowSilenceTimer){clearTimeout(shadowSilenceTimer);shadowSilenceTimer=null;}silenceDeadline=0;};
  const gentleEnd=()=>{
   if(done||token!==shadowToken)return;done=true;pendingContinue=false;clearSilence();
@@ -544,8 +580,8 @@ function startReadingShadow(sentence,index,card,btn,status,passBtn,finishBtn,hin
  const finishPass=()=>{
   if(passed)return;passed=true;done=true;pendingContinue=false;clearSilence();if(shadowResume&&shadowResume.index===index&&shadowResume.jp===sentence.jp)shadowResume=null;markShadowPassed(activeArticle,index);btn.dataset.passed='1';card.classList.add('is-shadow-passed');
   setStatus((heard?'听到：'+heard+'　':'')+'读对了，过 ✓','is-passed');hideHint();passBtn.hidden=true;if(finishBtn)finishBtn.hidden=true;
-  try{global.KotonohaSfx?.playPraise?.();}catch(_){}
   cleanupRec();
+  afterShadowMicRelease(()=>{setPlaybackAudioSession();try{global.KotonohaSfx?.playPraise?.();}catch(_){}});
   shadowTimer=setTimeout(()=>{shadowTimer=null;if(token!==shadowToken)return;const next=card.nextElementSibling;if(next&&next.classList.contains('reading-sentence-card')){next.scrollIntoView({behavior:'smooth',block:'center'});next.classList.add('is-shadow-next');setTimeout(()=>next.classList.remove('is-shadow-next'),1800);}else{setStatus('这一篇跟读完成 ✓','is-passed');}},1600);
  };
  const judge=()=>{
@@ -554,15 +590,15 @@ function startReadingShadow(sentence,index,card,btn,status,passBtn,finishBtn,hin
   done=true;pendingContinue=false;clearSilence();if(shadowResume&&shadowResume.index===index&&shadowResume.jp===sentence.jp)shadowResume=null;
   setStatus((heard?'听到：'+heard+'　':'')+'再对照原句读一次，识别不准也可以点「念对了，过」。','is-retry');hideHint();
   passBtn.hidden=false;if(finishBtn)finishBtn.hidden=true;
-  try{global.KotonohaSfx?.playAnswer?.(false);}catch(_){}
   cleanupRec();
+  afterShadowMicRelease(()=>{setPlaybackAudioSession();try{global.KotonohaSfx?.playAnswer?.(false);}catch(_){}});
  };
  passBtn.onclick=event=>{event.stopPropagation();if(!heard)heard=segments.join('');finishPass();};
  if(finishBtn)finishBtn.onclick=event=>{event.stopPropagation();manualFinish=true;pendingContinue=false;clearSilence();if(currentRec&&shadowRec===currentRec){try{currentRec.stop();}catch(_){judge();}}else judge();};
  const startRound=()=>{
   if(done||token!==shadowToken)return;
   rounds++;pendingContinue=false;
-  const rec=new Recognition();currentRec=rec;shadowRec=rec;
+  const rec=new Recognition();currentRec=rec;shadowRec=rec;trackShadowRecognition(rec);
   rec.lang='ja-JP';rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=5;
   let roundFinal=false,lastInterim='';
   if(segments.length)armSilence(false); /* 续听重启不延长静默窗口 */
