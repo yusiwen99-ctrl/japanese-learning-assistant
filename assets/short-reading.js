@@ -26,31 +26,68 @@ function resetReadingButtons(){document.querySelectorAll('.reading-play-button')
 // silent iOS TTS (highlight walked, no sound), no watchdog re-invoke.
 let directAudio=null,directToken=0,directManifest=null,directManifestPromise=null;
 const directBlobs=new Map(),directLoading=new Map(),directDurations=new Map();
-/* iOS 录音会话压低播放音量 (Quinn 2026-12-31「听着听着声音越来越小」):
-   SpeechRecognition 运行时系统把音频会话切到录音/通话档, 播放被 ducking
-   变小; abort() 后识别是异步结束的, 旧代码 abort 后同一瞬间就 play(),
-   麦克风还没真正释放, 提示/整句就以被压低的音量播, 反复跟读-听提示
-   越听越小 (代码里没有任何 gain/淡出, volume 每次都重置为1, 不是它).
-   修法: 跟踪每轮识别的 end 事件, 播放前等它真正结束 + 350ms 沉降,
-   并把 navigator.audioSession 切回 playback, 每次满音量播. */
-let shadowMicRec=null,shadowMicPending=false,shadowMicEndPromise=null,shadowMicSettleUntil=0,directWaitToken=0;
+/* iOS 录音会话压低播放音量 (Quinn 2026-12-31 两报「声音越来越小/
+   又是突然变得很小声」): SpeechRecognition 运行时系统把音频会话切到
+   录音档, 播放被 ducking 变小; abort() 后识别异步结束, 麦克风没真正
+   释放就 play() 会以压低音量播. 第一轮修复只跟踪单个会话 + 等900ms
+   超时就放行 + __micReleased 绕过复检, 仍有旁路: 续听多轮会话重叠时
+   旧 end 误清/新会话没被等、end 迟到超过900ms、等待期间新开识别、
+   词汇点读/答错音不走闸门、别的板块用过麦克风后会话仍停在录音档.
+   第二轮系统化: 所有短文播放入口统一走 afterShadowMicRelease 闸门——
+   跟踪全部在跑的识别会话 (Set), 等它们全部 end + 600ms 沉降, 会话
+   类型仍是录音档就切回 playback 再等一拍恢复, 每次满音量; 无识别
+   在跑且会话正常时同步直通零延迟 (保住点击手势内同步播). */
+const MIC_SETTLE_MS=600,MIC_END_WAIT_MS=2000;
+const shadowMicActive=new Map(); /* rec -> {promise,finish} */
+let shadowMicSettleUntil=0,directWaitToken=0;
+function audioSessionType(){try{return (global.navigator&&global.navigator.audioSession&&global.navigator.audioSession.type)||'';}catch(error){return '';}}
 function setPlaybackAudioSession(){try{if(global.navigator&&global.navigator.audioSession)global.navigator.audioSession.type='playback';}catch(error){}}
+function micSessionSuspect(){const t=audioSessionType();return t==='play-and-record'||t==='transient'||t==='transient-solo';}
 function trackShadowRecognition(rec){
- shadowMicRec=rec;shadowMicPending=true;
- shadowMicEndPromise=new Promise(resolve=>{
-  let settled=false;
-  const finish=()=>{if(settled)return;settled=true;
-   if(shadowMicRec===rec){shadowMicPending=false;shadowMicSettleUntil=Date.now()+350;}
-   resolve();};
-  try{rec.addEventListener('end',finish,{once:true});}catch(error){finish();}
- });
- return shadowMicEndPromise;
+ if(shadowMicActive.has(rec))return shadowMicActive.get(rec).promise;
+ let finish;const promise=new Promise(resolve=>{finish=()=>{
+  if(!shadowMicActive.has(rec))return;
+  shadowMicActive.delete(rec);
+  shadowMicSettleUntil=Date.now()+MIC_SETTLE_MS;
+  setPlaybackAudioSession(); /* end 一到立刻切回播放档, 让系统早恢复 */
+  resolve();
+ };});
+ shadowMicActive.set(rec,{promise,finish});
+ try{rec.addEventListener('end',finish,{once:true});}catch(error){finish();}
+ return promise;
 }
-function afterShadowMicRelease(callback){
- const wait=shadowMicEndPromise||Promise.resolve();
- Promise.race([wait,new Promise(resolve=>global.setTimeout(resolve,900))]).then(()=>{
-  global.setTimeout(callback,Math.max(0,shadowMicSettleUntil-Date.now()));
- });
+function finishShadowRecognition(rec){const entry=shadowMicActive.get(rec);if(entry)entry.finish();}
+function abortShadowRecognition(rec){
+ if(!rec)return;
+ try{rec.abort();}catch(error){try{rec.stop();}catch(_){}}
+ /* iOS 偶发 abort 后迟迟不发 end: 2秒还没 end 就当已释放, 沉降后放行,
+    不让播放无限等; 迟到的 end 再来 finish 也是空操作. */
+ global.setTimeout(()=>finishShadowRecognition(rec),MIC_END_WAIT_MS);
+}
+function micGateNeeded(){return shadowMicActive.size>0||Date.now()<shadowMicSettleUntil||micSessionSuspect();}
+function afterShadowMicRelease(callback,isValid){
+ if(!micGateNeeded()){callback();return;} /* 无识别: 同步直通, 保手势 */
+ let suspectRecovered=false;
+ const check=()=>{
+  if(isValid&&!isValid())return;
+  if(shadowMicActive.size>0){
+   const waits=[...shadowMicActive.values()].map(e=>e.promise);
+   Promise.race([Promise.all(waits),new Promise(r=>global.setTimeout(r,MIC_END_WAIT_MS+MIC_SETTLE_MS))]).then(check);
+   return;
+  }
+  const settleWait=shadowMicSettleUntil-Date.now();
+  if(settleWait>0){global.setTimeout(check,settleWait);return;}
+  if(micSessionSuspect()&&!suspectRecovered){
+   /* 会话还停在录音档 (可能别的板块用过麦克风): 切回播放档等一拍 */
+   suspectRecovered=true;setPlaybackAudioSession();
+   global.setTimeout(check,MIC_SETTLE_MS);return;
+  }
+  setPlaybackAudioSession();
+  try{global.KotonohaSfx?.activate?.();}catch(error){} /* 顺带恢复 AudioContext */
+  if(isValid&&!isValid())return;
+  callback();
+ };
+ check();
 }
 function primeDirectDuration(entryId){if(!entryId||directDurations.has(entryId))return;const url=directBlobs.get(entryId);if(!url)return;try{const probe=new global.Audio();probe.preload='metadata';probe.onloadedmetadata=()=>{if(probe.duration&&Number.isFinite(probe.duration))directDurations.set(entryId,probe.duration);probe.removeAttribute('src');};probe.src=url;}catch(error){}}
 function directPlayer(){if(!directAudio){directAudio=new global.Audio();directAudio.preload='auto';directAudio.playsInline=true;directAudio.volume=1;directAudio.muted=false;try{directAudio.preservesPitch=true;}catch(error){}}return directAudio;}
@@ -64,10 +101,13 @@ function playDirect(entryId,handlers,attempt){
  if(!entry){loadDirectManifest(true).then(()=>{if(directManifest?.entries?.[entryId])playDirect(entryId,handlers,attempt);else if(handlers?.onError)handlers.onError();});return;}
  /* 麦克风还没释放完就先等: abort 正在跑的识别, 等 end + 沉降再播,
     避免 iOS 录音会话把这次播放压小. 无识别在跑时零延迟直通. */
- if(!handlers?.__micReleased&&(shadowRec||shadowMicPending||Date.now()<shadowMicSettleUntil)){
-  if(shadowRec){try{shadowRec.abort();}catch(error){try{shadowRec.stop();}catch(_){}}}
+ if(micGateNeeded()){
+  /* 点播放打断跟读: 全部在跑的识别都 abort, 等闸门放行后重新走
+     playDirect 全流程复检 (不再用标记绕过, 等待期间新开的识别也会被等) */
+  [...shadowMicActive.keys()].forEach(abortShadowRecognition);
+  if(shadowRec&&!shadowMicActive.has(shadowRec))abortShadowRecognition(shadowRec);
   const waitToken=++directWaitToken;
-  afterShadowMicRelease(()=>{if(waitToken===directWaitToken)playDirect(entryId,{...handlers,__micReleased:true},attempt);});
+  afterShadowMicRelease(()=>playDirect(entryId,handlers,attempt),()=>waitToken===directWaitToken);
   return;
  }
  setPlaybackAudioSession();
@@ -88,7 +128,7 @@ function playDirect(entryId,handlers,attempt){
   if(known){try{audio.currentTime=Math.max(0,segment.startRatio*known);}catch(error){}}
   audio.onloadedmetadata=()=>{if(token!==directToken)return;if(audio.duration&&Number.isFinite(audio.duration)){directDurations.set(entryId,audio.duration);if(!known&&audio.currentTime<segment.startRatio*audio.duration-0.05){try{audio.currentTime=Math.max(0,segment.startRatio*audio.duration);}catch(error){}}}};
  }else audio.onloadedmetadata=()=>{if(audio.duration&&Number.isFinite(audio.duration))directDurations.set(entryId,audio.duration);};
- audio.ontimeupdate=()=>{if(token!==directToken)return;if(segment&&audio.duration&&Number.isFinite(audio.duration)&&audio.currentTime>=segment.endRatio*audio.duration){finishSegment();return;}if(handlers?.onTime)handlers.onTime(audio);};
+ audio.ontimeupdate=()=>{if(token!==directToken)return;if(micSessionSuspect()||audio.volume!==1||audio.muted){setPlaybackAudioSession();audio.muted=false;audio.volume=1;}if(segment&&audio.duration&&Number.isFinite(audio.duration)&&audio.currentTime>=segment.endRatio*audio.duration){finishSegment();return;}if(handlers?.onTime)handlers.onTime(audio);};
  audio.onended=()=>{if(token===directToken&&!segmentDone){segmentDone=true;if(handlers?.onEnded)handlers.onEnded();}};
  audio.onerror=()=>{if(token!==directToken)return;if(!attempt)playDirect(entryId,handlers,1);else if(handlers?.onError)handlers.onError();};
  audio.onplaying=()=>{if(token!==directToken)return;setPlaybackAudioSession();audio.muted=false;audio.volume=1;};
@@ -367,9 +407,9 @@ const SHADOW_SILENCE_MS=10000; /* 停顿静默等待窗口约10秒, 不是无限
 function shadowPassedSet(article){const m=loadMemory();const e=m.articles[article?.id];return new Set(Array.isArray(e?.shadowPassed)?e.shadowPassed:[]);}
 function markShadowPassed(article,index){if(!article)return;const m=loadMemory();const e=memoryEntry(m,article);const set=new Set(Array.isArray(e.shadowPassed)?e.shadowPassed:[]);set.add(index);e.shadowPassed=[...set].sort((a,b)=>a-b);saveMemory(m);}
 function resetShadowBtn(){if(shadowBtn){shadowBtn.disabled=false;shadowBtn.querySelector('.reading-shadow-label').textContent=shadowBtn.dataset.passed==='1'?'已跟读 ✓':'跟读';shadowBtn.setAttribute('aria-pressed','false');}shadowBtn=null;shadowCard=null;if(shadowFinishBtn)shadowFinishBtn.hidden=true;shadowPassBtn=null;shadowFinishBtn=null;}
-function stopReadingShadow(){shadowToken++;if(shadowHintCard)shadowHintCard.querySelectorAll('.reading-char.is-shadow-hint').forEach(n=>n.classList.remove('is-shadow-hint'));if(shadowHintBox)shadowHintBox.hidden=true;shadowHintCard=null;if(shadowTimer){clearTimeout(shadowTimer);shadowTimer=null;}if(shadowRestartTimer){clearTimeout(shadowRestartTimer);shadowRestartTimer=null;}if(shadowSilenceTimer){clearTimeout(shadowSilenceTimer);shadowSilenceTimer=null;}const rec=shadowRec;shadowRec=null;if(rec){try{rec.abort();}catch(_){try{rec.stop();}catch(__){}}}resetShadowBtn();}
+function stopReadingShadow(){shadowToken++;if(shadowHintCard)shadowHintCard.querySelectorAll('.reading-char.is-shadow-hint').forEach(n=>n.classList.remove('is-shadow-hint'));if(shadowHintBox)shadowHintBox.hidden=true;shadowHintCard=null;if(shadowTimer){clearTimeout(shadowTimer);shadowTimer=null;}if(shadowRestartTimer){clearTimeout(shadowRestartTimer);shadowRestartTimer=null;}if(shadowSilenceTimer){clearTimeout(shadowSilenceTimer);shadowSilenceTimer=null;}const rec=shadowRec;shadowRec=null;abortShadowRecognition(rec);resetShadowBtn();}
 global.__kotoStopReadingMic=stopReadingShadow;
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stopReadingShadow();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopReadingShadow();else if(!shadowMicActive.size)setPlaybackAudioSession();});
 global.addEventListener('pagehide',stopReadingShadow);
 /* 停顿续听 (Quinn 2026-12-31): 不分长短句, 只要识别到明确的前半段、
    还没念到句尾就不判错, 保留已识别部分自动续听后半段, 多段拼起来再
@@ -489,7 +529,7 @@ function shadowNextChunk(sentence,heardText){
  }
  return null;
 }
-global.KotonohaReadingShadow={chunks:shadowChunks,nextChunk:shadowNextChunk,isHeardPrefix:shadowIsHeardPrefix};
+global.KotonohaReadingShadow={chunks:shadowChunks,nextChunk:shadowNextChunk,isHeardPrefix:shadowIsHeardPrefix,_micGate:{track:trackShadowRecognition,abort:abortShadowRecognition,finish:finishShadowRecognition,after:afterShadowMicRelease,needed:micGateNeeded,activeCount:()=>shadowMicActive.size}};
 function startReadingShadow(sentence,index,card,btn,status,passBtn,finishBtn,hint){
  const Recognition=global.SpeechRecognition||global.webkitSpeechRecognition;
  const textEl=status.querySelector('.reading-shadow-text')||status;
@@ -519,7 +559,7 @@ function startReadingShadow(sentence,index,card,btn,status,passBtn,finishBtn,hin
    if(shadowTimer){clearTimeout(shadowTimer);shadowTimer=null;}
    shadowResume=segments.length?{articleId,index,jp:sentence.jp,segments:[...segments]}:null;
    const rec=currentRec;currentRec=null;if(shadowRec===rec)shadowRec=null;
-   if(rec){try{rec.abort();}catch(_){try{rec.stop();}catch(__){}}}
+   abortShadowRecognition(rec);
    shadowToken++;
    if(shadowBtn===btn)resetShadowBtn();
    hint.listen.disabled=true;hint.listen.textContent='正在播这一块…';hint.resume.hidden=true;
@@ -558,7 +598,7 @@ function startReadingShadow(sentence,index,card,btn,status,passBtn,finishBtn,hin
   alts.forEach(a=>{const n=norm(segments.join('')+a);let common=0;while(common<n.length&&common<targetNorm.length&&n[common]===targetNorm[common])common++;const score=common*1000+n.length;if(score>bestScore){bestScore=score;best=a;}});
   return best;
  };
- const cleanupRec=()=>{if(currentRec){try{currentRec.abort();}catch(_){try{currentRec.stop();}catch(__){}}}};
+ const cleanupRec=()=>{abortShadowRecognition(currentRec);};
  const clearSilence=()=>{if(shadowSilenceTimer){clearTimeout(shadowSilenceTimer);shadowSilenceTimer=null;}silenceDeadline=0;};
  const gentleEnd=()=>{
   if(done||token!==shadowToken)return;done=true;pendingContinue=false;clearSilence();
@@ -567,7 +607,7 @@ function startReadingShadow(sentence,index,card,btn,status,passBtn,finishBtn,hin
   showHint(heard,true);
   passBtn.hidden=!segments.length;if(finishBtn)finishBtn.hidden=true;
   const rec=currentRec;currentRec=null;if(shadowRec===rec)shadowRec=null;
-  if(rec){try{rec.abort();}catch(_){try{rec.stop();}catch(__){}}}
+  abortShadowRecognition(rec);
   if(shadowBtn===btn)resetShadowBtn();
  };
  const armSilence=extend=>{
@@ -581,7 +621,7 @@ function startReadingShadow(sentence,index,card,btn,status,passBtn,finishBtn,hin
   if(passed)return;passed=true;done=true;pendingContinue=false;clearSilence();if(shadowResume&&shadowResume.index===index&&shadowResume.jp===sentence.jp)shadowResume=null;markShadowPassed(activeArticle,index);btn.dataset.passed='1';card.classList.add('is-shadow-passed');
   setStatus((heard?'听到：'+heard+'　':'')+'读对了，过 ✓','is-passed');hideHint();passBtn.hidden=true;if(finishBtn)finishBtn.hidden=true;
   cleanupRec();
-  afterShadowMicRelease(()=>{setPlaybackAudioSession();try{global.KotonohaSfx?.playPraise?.();}catch(_){}});
+  afterShadowMicRelease(()=>{try{global.KotonohaSfx?.playPraise?.();}catch(_){}},()=>token===shadowToken);
   shadowTimer=setTimeout(()=>{shadowTimer=null;if(token!==shadowToken)return;const next=card.nextElementSibling;if(next&&next.classList.contains('reading-sentence-card')){next.scrollIntoView({behavior:'smooth',block:'center'});next.classList.add('is-shadow-next');setTimeout(()=>next.classList.remove('is-shadow-next'),1800);}else{setStatus('这一篇跟读完成 ✓','is-passed');}},1600);
  };
  const judge=()=>{
@@ -591,7 +631,7 @@ function startReadingShadow(sentence,index,card,btn,status,passBtn,finishBtn,hin
   setStatus((heard?'听到：'+heard+'　':'')+'再对照原句读一次，识别不准也可以点「念对了，过」。','is-retry');hideHint();
   passBtn.hidden=false;if(finishBtn)finishBtn.hidden=true;
   cleanupRec();
-  afterShadowMicRelease(()=>{setPlaybackAudioSession();try{global.KotonohaSfx?.playAnswer?.(false);}catch(_){}});
+  afterShadowMicRelease(()=>{try{global.KotonohaSfx?.playAnswer?.(false);}catch(_){}},()=>token===shadowToken);
  };
  passBtn.onclick=event=>{event.stopPropagation();if(!heard)heard=segments.join('');finishPass();};
  if(finishBtn)finishBtn.onclick=event=>{event.stopPropagation();manualFinish=true;pendingContinue=false;clearSilence();if(currentRec&&shadowRec===currentRec){try{currentRec.stop();}catch(_){judge();}}else judge();};
@@ -653,7 +693,7 @@ function startReadingShadow(sentence,index,card,btn,status,passBtn,finishBtn,hin
   };
   if(shadowTimer)clearTimeout(shadowTimer);
   shadowTimer=setTimeout(()=>{shadowTimer=null;if(shadowRec===rec&&!done){try{rec.stop();}catch(_){}}},targetNorm.length>=18?25000:20000);
-  try{rec.start();}catch(_){if(shadowRec===rec)shadowRec=null;currentRec=null;resetShadowBtn();setStatus('录音没启动，再点一次跟读。','is-retry');}
+  try{rec.start();}catch(_){finishShadowRecognition(rec);if(shadowRec===rec)shadowRec=null;currentRec=null;resetShadowBtn();setStatus('录音没启动，再点一次跟读。','is-retry');}
  };
  startRound();
 }
@@ -732,7 +772,7 @@ function renderInteraction(interaction,index){
  const options=document.createElement('div');options.className='reading-choice-options';
  const feedback=document.createElement('p');feedback.className='reading-choice-feedback';feedback.setAttribute('aria-live','polite');
  interaction.options.forEach(option=>{
-  const b=button('','reading-choice-button',()=>{feedback.textContent=option.feedback;feedback.classList.toggle('is-correct',!!option.correct);feedback.classList.toggle('is-correction',!option.correct);if(global.KotonohaSfx)global.KotonohaSfx.playAnswer(!!option.correct);play(option.audioId,b);});
+  const b=button('','reading-choice-button',()=>{feedback.textContent=option.feedback;feedback.classList.toggle('is-correct',!!option.correct);feedback.classList.toggle('is-correction',!option.correct);afterShadowMicRelease(()=>{if(global.KotonohaSfx)global.KotonohaSfx.playAnswer(!!option.correct);});play(option.audioId,b);});
   b.dataset.choice=option.id;
   if(preferences.jp){const jp=document.createElement('strong');jp.textContent=option.id+'｜'+option.jp;b.append(jp);}
   [['kana','reading-choice-kana'],['romaji','reading-choice-romaji'],['zh','reading-choice-zh']].forEach(([key,className])=>{if(!preferences[key])return;const p=document.createElement('p');p.className='reading-choice-dimension '+className;p.textContent=option[key]||'';b.append(p);});
@@ -842,7 +882,7 @@ function renderArticle(article){
   const h=document.createElement('h3');h.className='reading-vocab-title';h.textContent='本课词汇';
   const row=document.createElement('div');row.className='reading-vocab-row';
   vocab.forEach(([word,kana,zh],i)=>{
-   const chip=button('','reading-vocab-chip reading-vocab-chip--'+(i%3),()=>{global.KotonohaAudio?.playText(word);});
+   const chip=button('','reading-vocab-chip reading-vocab-chip--'+(i%3),()=>{afterShadowMicRelease(()=>global.KotonohaAudio?.playText(word));});
    const k=document.createElement('small');k.textContent=kana;
    const w=document.createElement('b');w.textContent=word;
    const z=document.createElement('span');z.textContent=zh;
