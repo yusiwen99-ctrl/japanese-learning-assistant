@@ -438,7 +438,7 @@ global.addEventListener('focus',recoverAudioSessionOnReturn);
    逗号/句号自然停顿, 长块再按助词切一刀 (如 JR西日本を|ご利用くださいまして). */
 function shadowNorm(value){return global.KotonohaSpeechMatch?global.KotonohaSpeechMatch.normalize(value):String(value||'').replace(/[\s。、！？!?・「」『』]/g,'');}
 const SHADOW_ROMAJI={'きゃ':'kya','きゅ':'kyu','きょ':'kyo','しゃ':'sha','しゅ':'shu','しょ':'sho','ちゃ':'cha','ちゅ':'chu','ちょ':'cho','にゃ':'nya','にゅ':'nyu','にょ':'nyo','ひゃ':'hya','ひゅ':'hyu','ひょ':'hyo','みゃ':'mya','みゅ':'myu','みょ':'myo','りゃ':'rya','りゅ':'ryu','りょ':'ryo','ぎゃ':'gya','ぎゅ':'gyu','ぎょ':'gyo','じぇ':'je','ちぇ':'che','しぇ':'she','じゃ':'ja','じゅ':'ju','じょ':'jo','ぢゃ':'ja','ぢゅ':'ju','ぢょ':'jo','びゃ':'bya','びゅ':'byu','びょ':'byo','ぴゃ':'pya','ぴゅ':'pyu','ぴょ':'pyo','あ':'a','い':'i','う':'u','え':'e','お':'o','か':'ka','き':'ki','く':'ku','け':'ke','こ':'ko','さ':'sa','し':'shi','す':'su','せ':'se','そ':'so','た':'ta','ち':'chi','つ':'tsu','て':'te','と':'to','な':'na','に':'ni','ぬ':'nu','ね':'ne','の':'no','は':'wa','ひ':'hi','ふ':'fu','へ':'e','ほ':'ho','ま':'ma','み':'mi','む':'mu','め':'me','も':'mo','や':'ya','ゆ':'yu','よ':'yo','ら':'ra','り':'ri','る':'ru','れ':'re','ろ':'ro','わ':'wa','を':'o','ん':'n','が':'ga','ぎ':'gi','ぐ':'gu','げ':'ge','ご':'go','ざ':'za','じ':'ji','ず':'zu','ぜ':'ze','ぞ':'zo','だ':'da','ぢ':'ji','づ':'zu','で':'de','ど':'do','ば':'ba','び':'bi','ぶ':'bu','べ':'be','ぼ':'bo','ぱ':'pa','ぴ':'pi','ぷ':'pu','ぺ':'pe','ぽ':'po','ぁ':'a','ぃ':'i','ぅ':'u','ぇ':'e','ぉ':'o'};
-function shadowKanaRomaji(kana){const k=String(kana||'');let out='';for(let i=0;i<k.length;i++){const two=k.slice(i,i+2);if(SHADOW_ROMAJI[two]){out+=SHADOW_ROMAJI[two];i++;continue;}const c=k[i];if(c==='っ'){const n=SHADOW_ROMAJI[k.slice(i+1,i+3)]||SHADOW_ROMAJI[k[i+1]]||'';out+=n[0]||'';continue;}if(c==='ー'){out=out.replace(/([aiueo])([^aiueo]*)$/,(m,v,t)=>({a:'ā',i:'ī',u:'ū',e:'ē',o:'ō'}[v])+t);continue;}out+=SHADOW_ROMAJI[c]||'';}return out.replace(/ou/g,'ō').replace(/ei/g,'ē');}
+function shadowKanaRomaji(kana){const k=String(kana||'');let out='';for(let i=0;i<k.length;i++){const two=k.slice(i,i+2);if(SHADOW_ROMAJI[two]){out+=SHADOW_ROMAJI[two];i++;continue;}const c=k[i];if(c==='っ'){const n=SHADOW_ROMAJI[k.slice(i+1,i+3)]||SHADOW_ROMAJI[k[i+1]]||'';out+=n[0]||'';continue;}if(c==='ー'){out=out.replace(/([aiueo])([^aiueo]*)$/,(m,v,t)=>({a:'ā',i:'ī',u:'ū',e:'ē',o:'ō'}[v])+t);continue;}if(c==='ん'&&'あいうえおへは'.includes(k[i+1]||'')){out+="n'";continue;}out+=SHADOW_ROMAJI[c]||'';}return out.replace(/ou/g,'ō').replace(/ei/g,'ē');}
 function shadowSplitParts(text,separators){
  const s=String(text||''),parts=[];let start=0;
  for(let i=0;i<s.length;i++){if(separators.includes(s[i])){if(i>start)parts.push({text:s.slice(start,i),start:start,end:i});start=i+1;}}
@@ -481,72 +481,270 @@ function shadowGroupChunks(chunks,from){
  /* 两个小块并成一块提示 (阪急線、阪神線), 长块单独提示 */
  if(chunks[from+1]&&shadowNorm(first.kana).length<=8&&shadowNorm(chunks[from+1].kana).length<=8)group=[first,chunks[from+1]];
  const last=group[group.length-1];
- return {jp:group.map(c=>c.jp).join('、'),kana:group.map(c=>c.kana).join('、'),
-  romaji:group.map(c=>c.romaji).filter(Boolean).join(', '),
+ let gjp=group[0].jp,gkana=group[0].kana,gromaji=group[0].romaji||'';
+ for(let i=1;i<group.length;i++){const contiguous=group[i].jpStart<=group[i-1].jpEnd;gjp+=(contiguous?'':'、')+group[i].jp;gkana+=(contiguous?'':'、')+group[i].kana;gromaji+=(contiguous?' ':', ')+(group[i].romaji||'');}
+ return {jp:gjp,kana:gkana,romaji:gromaji.trim(),
   jpStart:first.jpStart,jpEnd:last.jpEnd,startRatio:first.startRatio,endRatio:(from+group.length>=chunks.length?1:last.endRatio),chunkIndex:from};
 }
 function shadowCommonPrefix(a,b){let i=0;while(i<a.length&&i<b.length&&a[i]===b[i])i++;return i;}
-/* 是否明确念了前半段: 与原句假名/汉字写法对得上开头、还没到句尾.
-   容忍识别把个别假名听成易混音; 明显无关内容返回 false 走重试判定. */
-function shadowIsHeardPrefix(sentence,heardText){
- const heard=shadowNorm(heardText);
- if(heard.length<2)return false;
- const targets=[sentence?.kana,sentence?.jp,String(sentence?.jp||'').replace(/JR|ＪＲ/g,'ジェイアール')].map(shadowNorm).filter(Boolean);
- return targets.some(target=>{
-  if(heard.length>=target.length)return false;
-  if(target.startsWith(heard))return true;
-  const common=shadowCommonPrefix(heard,target);
-  if(common<Math.max(2,Math.ceil(heard.length*0.7)))return false;
-  const dist=global.KotonohaSpeechMatch?.editDistance?.(heard,target.slice(0,heard.length));
-  return dist===undefined?common>=heard.length-1:dist<=Math.max(1,heard.length*0.25);
+/* 停顿续听宽容判定 (Quinn 2026-12-31「停下来的话经常会失灵」):
+   识别常把「九時」写成「9時」、「十五分」写成「15分」, 或汉字/假名
+   混写、漏助词、易混音。旧判定只认共同前缀, 第一个数字写法不同就
+   直接判重试。现改为: 数字读法归一化 (数字/汉字数字/假名读法互转)
+   + 汉字/假名分块混写变体 + 模糊前缀对齐 (编辑距离+LCS覆盖),
+   明显是原句前半截就续听提示下一块; 无关内容仍走重试+兜底。 */
+const SHADOW_COUNTER_RE='時間|週間|分間|時|分|秒|円|人|つ|個|本|枚|台|歳|才|年|月|日|回|階|番|重|割|度|匹|頭|杯|皿|足|軒|店';
+const SHADOW_DIGIT_KANA={0:['れい','ゼロ'],1:['いち'],2:['に'],3:['さん'],4:['よん','し'],5:['ご'],6:['ろく'],7:['なな','しち'],8:['はち'],9:['きゅう','く']};
+function shadowNumberKana(n){
+ if(n===0)return SHADOW_DIGIT_KANA[0].slice();
+ if(n>=10000){const man=Math.floor(n/10000),rest=n%10000;return shadowNumberKana(man).flatMap(m=>rest?shadowNumberKana(rest).map(r=>m+'まん'+r):[m+'まん']);}
+ if(n>=1000){const d=Math.floor(n/1000),rest=n%1000;const head=d===1?['せん']:d===3?['さんぜん']:d===8?['はっせん']:SHADOW_DIGIT_KANA[d].map(x=>x+'せん');return head.flatMap(h=>rest?shadowNumberKana(rest).map(r=>h+r):[h]);}
+ if(n>=100){const d=Math.floor(n/100),rest=n%100;const head={1:'ひゃく',2:'にひゃく',3:'さんびゃく',4:'よんひゃく',5:'ごひゃく',6:'ろっぴゃく',7:'ななひゃく',8:'はっぴゃく',9:'きゅうひゃく'}[d];return rest?shadowNumberKana(rest).map(r=>head+r):[head];}
+ if(n>=10){const d=Math.floor(n/10),rest=n%10;const head=d===1?['じゅう']:SHADOW_DIGIT_KANA[d].map(x=>x+'じゅう');return head.flatMap(h=>rest?SHADOW_DIGIT_KANA[rest].map(r=>h+r):[h]);}
+ return SHADOW_DIGIT_KANA[n].slice();
+}
+function shadowNumberKanji(n){
+ const d='〇一二三四五六七八九';
+ if(n===0)return'〇';
+ if(n>=10000)return shadowNumberKanji(Math.floor(n/10000))+'万'+(n%10000?shadowNumberKanji(n%10000):'');
+ if(n>=1000)return (Math.floor(n/1000)>1?d[Math.floor(n/1000)]:'')+'千'+(n%1000?shadowNumberKanji(n%1000):'');
+ if(n>=100)return (Math.floor(n/100)>1?d[Math.floor(n/100)]:'')+'百'+(n%100?shadowNumberKanji(n%100):'');
+ if(n>=10)return (Math.floor(n/10)>1?d[Math.floor(n/10)]:'')+'十'+(n%10?d[n%10]:'');
+ return d[n];
+}
+function shadowParseKanjiNumber(s){
+ const d={'〇':0,'零':0,'一':1,'二':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9};
+ let total=0,section=0,current=null;
+ for(const ch of s){
+  if(ch in d){current=d[ch];continue;}
+  if(ch==='十'||ch==='百'||ch==='千'){const unit=ch==='十'?10:ch==='百'?100:1000;section+=(current===null?1:current)*unit;current=null;continue;}
+  if(ch==='万'){total+=(section+(current||0)||1)*10000;section=0;current=null;continue;}
+  return null;
+ }
+ return total+section+(current||0);
+}
+function shadowCounterKana(n,counter){
+ if(!counter)return shadowNumberKana(n);
+ const special={'1人':['ひとり'],'2人':['ふたり'],'20歳':['はたち'],'20才':['はたち'],
+  '1つ':['ひとつ'],'2つ':['ふたつ'],'3つ':['みっつ'],'4つ':['よっつ'],'5つ':['いつつ'],'6つ':['むっつ'],'7つ':['ななつ'],'8つ':['やっつ'],'9つ':['ここのつ'],'10つ':['とお'],
+  '1日':['ついたち'],'2日':['ふつか'],'3日':['みっか'],'4日':['よっか'],'5日':['いつか'],'6日':['むいか'],'7日':['なのか'],'8日':['ようか'],'9日':['ここのか'],'10日':['とおか'],'14日':['じゅうよっか'],'20日':['はつか'],'24日':['にじゅうよっか'],
+  '4時':['よじ'],'9時':['くじ','きゅうじ'],'7時':['しちじ','ななじ'],'4時間':['よじかん'],'9時間':['くじかん','きゅうじかん']};
+ if(special[n+counter])return special[n+counter].slice();
+ const suffix={'時':'じ','時間':'じかん','分':'ふん','分間':'ふんかん','秒':'びょう','円':'えん','人':'にん','個':'こ','本':'ほん','枚':'まい','台':'だい','歳':'さい','才':'さい','年':'ねん','月':'がつ','日':'にち','回':'かい','階':'かい','番':'ばん','重':'じゅう','割':'わり','度':'ど','匹':'ひき','頭':'とう','杯':'はい','皿':'さら','足':'そく','軒':'けん','店':'てん','週間':'しゅうかん'}[counter]||'';
+ /* 音便: 1分いっぷん 3分さんぷん 6分ろっぷん 8分はっぷん 10分じゅっぷん 等 */
+ const euphony={'分':[1,6,8,10],'分間':[1,6,8,10],'本':[1,6,8,10],'匹':[1,6,8,10],'杯':[1,6,8,10],'階':[1,6,8,10],'回':[1,6,8,10],'足':[1,8,10]};
+ const voiced={'分':[3],'分間':[3],'本':[3],'匹':[3],'杯':[3],'階':[3],'足':[3],'軒':[3]};
+ const last=n%10;
+ return shadowNumberKana(n).map(v=>{
+  let base=v,suf=suffix;
+  if(euphony[counter]&&(euphony[counter].includes(last)||(n===10&&euphony[counter].includes(10)))){
+   base=base.replace(/いち$/,'いっ').replace(/ろく$/,'ろっ').replace(/はち$/,'はっ').replace(/じゅう$/,'じゅっ');
+   suf=suf.replace(/^ふ/,'ぷ').replace(/^ほ/,'ぽ').replace(/^ひ/,'ぴ').replace(/^は/,'ぱ').replace(/^か/,'か').replace(/^そ/,'そ');
+  }else if(voiced[counter]&&voiced[counter].includes(last)){
+   suf=suf.replace(/^ふ/,'ぷ').replace(/^ほ/,'ぼ').replace(/^ひ/,'び').replace(/^は/,'ば').replace(/^か/,'が').replace(/^そ/,'ぞ').replace(/^け/,'げ');
+  }
+  if(counter==='人'&&n===4)base='よ';
+  return base+suf;
  });
+}
+/* 数字写法变体: 9時->九時/くじ, 九時->9時/くじ, 15分->十五分/じゅうごふん,
+   十五分->15分/じゅうごふん, 100円->百円/ひゃくえん 等 */
+function shadowNumeralVariants(text){
+ const base=shadowNorm(text);
+ const out=new Set([base]);
+ if(!base)return[...out];
+ const digitRe=new RegExp('(\\d+)('+SHADOW_COUNTER_RE+')?','g');
+ const digitMatches=[...base.matchAll(digitRe)];
+ if(digitMatches.length){
+  out.add(base.replace(digitRe,(m,num,counter)=>shadowNumberKanji(parseInt(num,10))+(counter||'')));
+  let variants=[base];
+  digitMatches.forEach(m=>{
+   const readings=shadowCounterKana(parseInt(m[1],10),m[2]||'');
+   const next=[];
+   variants.forEach(v=>readings.slice(0,3).forEach(r=>next.push(v.replace(m[0],r))));
+   variants=[...new Set(next)].slice(0,8);
+  });
+  variants.forEach(v=>out.add(v));
+ }
+ const kanjiRe=new RegExp('([一二三四五六七八九十百千万〇零]+)('+SHADOW_COUNTER_RE+')','g');
+ const kanjiMatches=[...base.matchAll(kanjiRe)].filter(m=>shadowParseKanjiNumber(m[1])!==null);
+ if(kanjiMatches.length){
+  out.add(base.replace(kanjiRe,(m,num,counter)=>{const n=shadowParseKanjiNumber(num);return n===null?m:String(n)+counter;}));
+  let variants=[base];
+  kanjiMatches.forEach(m=>{
+   const n=shadowParseKanjiNumber(m[1]);if(n===null)return;
+   const readings=shadowCounterKana(n,m[2]);
+   const next=[];
+   variants.forEach(v=>readings.slice(0,3).forEach(r=>next.push(v.replace(m[0],r))));
+   variants=[...new Set(next)].slice(0,8);
+  });
+  variants.forEach(v=>out.add(v));
+ }
+ return[...out].filter(Boolean).slice(0,10);
+}
+function shadowLcs(a,b){
+ let prev=new Array(b.length+1).fill(0);
+ for(let i=1;i<=a.length;i++){const cur=[0];for(let j=1;j<=b.length;j++)cur[j]=a[i-1]===b[j-1]?prev[j-1]+1:Math.max(prev[j],cur[j-1]);prev=cur;}
+ return prev[b.length];
+}
+const shadowTargetCache=new Map();
+function shadowTargetVariants(sentence){
+ const key=String(sentence?.jp||'')+'|'+String(sentence?.kana||'');
+ if(shadowTargetCache.has(key))return shadowTargetCache.get(key);
+ const out=new Set();
+ [sentence?.jp,sentence?.kana,String(sentence?.jp||'').replace(/JR|ＪＲ/g,'ジェイアール')].filter(Boolean)
+  .forEach(t=>shadowNumeralVariants(t).forEach(v=>out.add(v)));
+ /* 汉字/假名分块混写变体: 识别可能写「きょうとの祇園へ」这类半汉字半假名 */
+ let units=null;
+ const lego=READING_LEGO[sentence?.jp];
+ if(lego&&shadowNorm(lego.map(b=>b[0]).join(''))===shadowNorm(sentence.jp))units=lego.map(b=>[b[0],b[1]]);
+ else{
+  const chunks=shadowChunks(sentence);
+  if(chunks.length&&chunks.every(c=>c.kana))units=chunks.map(c=>[c.jp,c.kana]);
+ }
+ if(units&&units.length>=2&&units.length<=6){
+  for(let mask=0;mask<(1<<units.length);mask++){
+   out.add(shadowNorm(units.map((u,i)=>shadowNorm(mask&(1<<i)?u[1]:u[0])).join('')));
+  }
+ }
+ const variants=[...out].filter(Boolean);
+ if(shadowTargetCache.size>400)shadowTargetCache.clear();
+ shadowTargetCache.set(key,variants);
+ return variants;
+}
+function shadowHeardVariants(heardText){
+ const out=new Set();
+ shadowNumeralVariants(heardText).forEach(v=>{
+  out.add(v);
+  const stripped=v.replace(/^(えっと|あのう|あの|うーん|んー)+/,'');
+  if(stripped&&stripped!==v)out.add(stripped);
+ });
+ return[...out].filter(Boolean);
+}
+/* 模糊前缀对齐: heard 对 target 的某个前缀, 允许数字写法/漏助词/易混音.
+   返回最佳对齐信息或 null (明显无关/已念完整句时返回 null 走判定). */
+function shadowPrefixInfo(sentence,heardText){
+ const heardVariants=shadowHeardVariants(heardText);
+ const targets=shadowTargetVariants(sentence);
+ if(heardVariants.some(h=>targets.includes(h)))return null; /* 已念完整句, 走整句判定不续听 */
+ let best=null;
+ heardVariants.forEach(heard=>{
+  if(heard.length<2)return;
+  targets.forEach(target=>{
+   if(target.length<3)return;
+   for(let len=Math.max(2,heard.length-2);len<=Math.min(target.length-1,heard.length+3);len++){
+    const slice=target.slice(0,len);
+    const dist=global.KotonohaSpeechMatch?.editDistance?global.KotonohaSpeechMatch.editDistance(heard,slice)
+     :(heard===slice?0:Math.abs(heard.length-len)+1);
+    if(dist>Math.max(1,heard.length*0.34))continue;
+    const lcs=shadowLcs(heard,slice);
+    if(lcs<Math.ceil(heard.length*0.62))continue;
+    if(shadowCommonPrefix(heard,slice)<1&&lcs<3)continue;
+    const score=(1-dist/Math.max(heard.length,len))*100+(len/target.length)*10-dist;
+    if(!best||score>best.score)best={score,dist,lcs,endPos:len,targetLen:target.length,coverage:len/target.length,heard,target};
+   }
+  });
+ });
+ return best;
+}
+function shadowIsHeardPrefix(sentence,heardText){return !!shadowPrefixInfo(sentence,heardText);}
+/* heard 是否已覆盖到 cumulative (某块末尾): 允许漏一两个助词/数字写法 */
+function shadowCovers(heardVariants,cumulativeTexts){
+ const targets=new Set();
+ cumulativeTexts.filter(Boolean).forEach(t=>shadowNumeralVariants(t).forEach(v=>targets.add(v)));
+ return heardVariants.some(heard=>[...targets].some(target=>{
+  if(heard.length<target.length-2)return false;
+  for(let len=Math.max(2,target.length-2);len<=Math.min(heard.length,target.length+2);len++){
+   const slice=heard.slice(0,len);
+   const dist=global.KotonohaSpeechMatch?.editDistance?global.KotonohaSpeechMatch.editDistance(slice,target)
+    :(slice===target?0:99);
+   if(dist<=Math.max(1,target.length*0.25)&&shadowLcs(slice,target)>=Math.ceil(target.length*0.7))return true;
+  }
+  return false;
+ }));
 }
 /* 分块切不出来的句子兜底: 按已念比例给出剩余尾巴作提示 */
 function shadowRemainingChunk(sentence,heardText){
- if(!shadowIsHeardPrefix(sentence,heardText))return null;
- const heard=shadowNorm(heardText),kana=String(sentence?.kana||''),jp=String(sentence?.jp||'');
- const kanaNorm=shadowNorm(kana),jpNorm=shadowNorm(jp);
- let ratio=0;
- if(kanaNorm.startsWith(heard))ratio=heard.length/Math.max(1,kanaNorm.length);
- else if(jpNorm.startsWith(heard))ratio=heard.length/Math.max(1,jpNorm.length);
- else ratio=Math.max(shadowCommonPrefix(heard,kanaNorm),shadowCommonPrefix(heard,jpNorm))/Math.max(1,kanaNorm.length);
- ratio=Math.min(0.9,Math.max(0.1,ratio));
+ const info=shadowPrefixInfo(sentence,heardText);
+ if(!info)return null;
+ const kana=String(sentence?.kana||''),jp=String(sentence?.jp||'');
+ let ratio=Math.min(0.9,Math.max(0.1,info.coverage));
  const kanaCut=Math.min(Math.max(1,kana.length-2),Math.max(1,Math.round(kana.length*ratio)));
  const jpCut=Math.min(Math.max(1,jp.length-1),Math.max(1,Math.round(jp.length*ratio)));
  const kanaRest=kana.slice(kanaCut).replace(/^[、。！？!?]/,''),jpRest=jp.slice(jpCut).replace(/^[、。！？!?]/,'');
  if(shadowNorm(kanaRest).length<2||!jpRest)return null;
  return {jp:jpRest,kana:kanaRest,romaji:shadowKanaRomaji(kanaRest),jpStart:jpCut,jpEnd:jp.length,startRatio:ratio,endRatio:1,chunkIndex:0,partial:true};
 }
+function shadowJoinChunks(group){
+ const first=group[0],last=group[group.length-1];
+ let jp=first.jp,kana=first.kana,romaji=first.romaji||'';
+ for(let i=1;i<group.length;i++){
+  const prev=group[i-1],c=group[i];
+  const contiguous=c.jpStart<=prev.jpEnd;
+  jp+=(contiguous?'':'、')+c.jp;
+  kana+=(contiguous?'':'、')+c.kana;
+  romaji+=(contiguous?' ':', ')+(c.romaji||'');
+ }
+ return {jp,kana,romaji:romaji.trim(),jpStart:first.jpStart,jpEnd:last.jpEnd,
+  startRatio:first.startRatio,endRatio:last.endRatio,chunkIndex:first.chunkIndex??0};
+}
 function shadowNextChunk(sentence,heardText){
  const chunks=shadowChunks(sentence);
+ chunks.forEach((c,i)=>{c.chunkIndex=i;});
  if(chunks.length<2)return shadowRemainingChunk(sentence,heardText);
- const heard=shadowNorm(heardText);
- if(!heard)return shadowGroupChunks(chunks,0);
- let pos=0;
+ const heardVariants=shadowHeardVariants(heardText);
+ if(!heardVariants.length||!shadowNorm(heardText))return shadowGroupChunks(chunks,0);
+ /* 按累计覆盖找停住的块: 数字写法/漏助词也算念过这一块 */
+ let cumJp='',cumKana='',nextIndex=chunks.length;
  for(let i=0;i<chunks.length;i++){
-  const chunk=chunks[i];
-  const candidates=[shadowNorm(chunk.jp),shadowNorm(chunk.kana),shadowNorm(String(chunk.jp).replace(/JR|ＪＲ/g,'ジェイアール'))].filter(Boolean);
-  let foundAt=-1,foundLen=0;
-  candidates.forEach(c=>{const at=heard.indexOf(c,pos);if(at>=0&&(foundAt<0||at<foundAt)){foundAt=at;foundLen=c.length;}});
-  if(foundAt>=0){pos=foundAt+foundLen;continue;}
-  /* 念了一半停在块中间: 已念部分是这一块的前缀, 提示剩下的整块尾巴 */
-  let partial=0;
-  candidates.forEach(c=>{for(let len=Math.min(c.length-1,heard.length-pos);len>=2;len--){if(heard.slice(pos).endsWith(c.slice(0,len))){partial=Math.max(partial,len);break;}}});
-  if(partial>=2){
-   const ratio=partial/Math.max(1,shadowNorm(chunk.kana).length);
-   const kanaCut=Math.min(chunk.kana.length-1,Math.round(chunk.kana.length*ratio));
-   const jpCut=Math.min(chunk.jp.length-1,Math.round(chunk.jp.length*(partial/Math.max(1,shadowNorm(chunk.jp).length))));
-   const kanaRest=chunk.kana.slice(kanaCut),jpRest=chunk.jp.slice(jpCut);
-   /* 切点不可靠时宁可整块再提示, 不给错的读音 */
-   if(kanaRest.length>=3&&jpRest.length>=2)return {jp:jpRest,kana:kanaRest,romaji:shadowKanaRomaji(kanaRest),
-    jpStart:chunk.jpStart+jpCut,jpEnd:chunk.jpEnd,
-    startRatio:chunk.startRatio+(chunk.endRatio-chunk.startRatio)*ratio,endRatio:chunk.endRatio,chunkIndex:i,partial:true};
-  }
-  return shadowGroupChunks(chunks,i);
+  cumJp+=chunks[i].jp;cumKana+=chunks[i].kana;
+  if(!shadowCovers(heardVariants,[cumJp,cumKana])){nextIndex=i;break;}
  }
- return null;
+ if(nextIndex>=chunks.length)return null;
+ const chunk=chunks[nextIndex];
+ /* 停在块中间: 找已念到的块内前缀 (含数字变体), 提示剩余尾巴 */
+ let bestPartial=null;
+ const consider=(ratio,jpCut,kanaCut)=>{
+  if(ratio<=0||ratio>=1)return;
+  if(!bestPartial||ratio>bestPartial.ratio)bestPartial={ratio,jpCut,kanaCut};
+ };
+ [chunk.jp,chunk.kana].forEach((text,ti)=>{
+  if(!text)return;
+  for(let len=text.length-1;len>=1;len--){
+   const prefix=text.slice(0,len);
+   const prefixVariants=shadowNumeralVariants(prefix);
+   if(heardVariants.some(h=>prefixVariants.some(p=>p.length>=2&&h.endsWith(p)))){
+    const ratio=len/text.length;
+    consider(ratio,ti===0?len:Math.round(chunk.jp.length*ratio),ti===1?len:Math.round(chunk.kana.length*ratio));
+    break;
+   }
+  }
+ });
+ if(bestPartial){
+  const jpCut=Math.min(chunk.jp.length-1,Math.max(0,bestPartial.jpCut));
+  const kanaCut=Math.min(Math.max(0,chunk.kana.length-1),Math.max(0,bestPartial.kanaCut));
+  const jpRest=chunk.jp.slice(jpCut),kanaRest=chunk.kana.slice(kanaCut);
+  if(jpRest.length>=1&&kanaRest.length>=2){
+   const rest={jp:jpRest,kana:kanaRest,romaji:shadowKanaRomaji(kanaRest),
+    jpStart:chunk.jpStart+jpCut,jpEnd:chunk.jpEnd,kanaStart:chunk.kanaStart+kanaCut,kanaEnd:chunk.kanaEnd,
+    startRatio:chunk.startRatio+(chunk.endRatio-chunk.startRatio)*bestPartial.ratio,
+    endRatio:chunk.endRatio,chunkIndex:nextIndex,partial:true};
+   /* 尾巴太短就带上下一块一起提示 (祇園へ+観光に), 一眼看全接下来念什么 */
+   const following=chunks[nextIndex+1];
+   if(following&&shadowNorm(kanaRest).length<=6){
+    const joined=shadowJoinChunks([rest,following]);
+    joined.partial=true;
+    if(nextIndex+2>=chunks.length)joined.endRatio=1;
+    return joined;
+   }
+   return rest;
+  }
+ }
+ const grouped=shadowGroupChunks(chunks,nextIndex);
+ if(grouped&&nextIndex+2>=chunks.length&&grouped.jpEnd>=String(sentence.jp||'').length-1)grouped.endRatio=1;
+ return grouped;
 }
-global.KotonohaReadingShadow={chunks:shadowChunks,nextChunk:shadowNextChunk,isHeardPrefix:shadowIsHeardPrefix,_micGate:{track:trackShadowRecognition,abort:abortShadowRecognition,finish:finishShadowRecognition,after:afterShadowMicRelease,needed:micGateNeeded,activeCount:()=>shadowMicActive.size,markReturn:markAudioReturnSuspect,returnSuspect:()=>audioReturnSuspect}};
+global.KotonohaReadingShadow={chunks:shadowChunks,nextChunk:shadowNextChunk,isHeardPrefix:shadowIsHeardPrefix,prefixInfo:shadowPrefixInfo,numeralVariants:shadowNumeralVariants,_micGate:{track:trackShadowRecognition,abort:abortShadowRecognition,finish:finishShadowRecognition,after:afterShadowMicRelease,needed:micGateNeeded,activeCount:()=>shadowMicActive.size,markReturn:markAudioReturnSuspect,returnSuspect:()=>audioReturnSuspect}};
 function startReadingShadow(sentence,index,card,btn,status,passBtn,finishBtn,hint){
  const Recognition=global.SpeechRecognition||global.webkitSpeechRecognition;
  const textEl=status.querySelector('.reading-shadow-text')||status;
@@ -594,7 +792,8 @@ function startReadingShadow(sentence,index,card,btn,status,passBtn,finishBtn,hin
  stopReadingQueue(true);stopReadingShadow();
  try{global.KotonohaSfx?.activate?.();global.KotonohaSfx?.preloadPraise?.();global.KotonohaSfx?.stopPraise?.();}catch(_){}
  const token=++shadowToken;shadowBtn=btn;shadowCard=card;shadowPassBtn=passBtn;shadowFinishBtn=finishBtn;shadowHintBox=hint?.box||null;
- const targets=[sentence.jp,sentence.kana,String(sentence.jp||'').replace(/JR|ＪＲ/g,'ジェイアール')].filter(Boolean);
+ const targets=[...new Set([sentence.jp,sentence.kana,String(sentence.jp||'').replace(/JR|ＪＲ/g,'ジェイアール'),
+  ...shadowNumeralVariants(sentence.jp),...shadowNumeralVariants(sentence.kana)].filter(Boolean))]; /* 整句判定也认 9時/15分 等数字写法 */
  const norm=value=>global.KotonohaSpeechMatch?global.KotonohaSpeechMatch.normalize(value):String(value||'').replace(/[\s。、！？!?・「」『』]/g,'');
  const targetNorm=norm(sentence.kana||sentence.jp);
  const articleId=activeArticle?.id||'';
@@ -612,7 +811,7 @@ function startReadingShadow(sentence,index,card,btn,status,passBtn,finishBtn,hin
   :alts.some(a=>{const n=norm(a);return targets.some(g=>{const t=norm(g);return t&&(n===t||n.includes(t));});});
  const pickBest=alts=>{
   let best=alts[0]||'',bestScore=-1;
-  alts.forEach(a=>{const n=norm(segments.join('')+a);let common=0;while(common<n.length&&common<targetNorm.length&&n[common]===targetNorm[common])common++;const score=common*1000+n.length;if(score>bestScore){bestScore=score;best=a;}});
+  alts.forEach(a=>{const combined=segments.join('')+a;const info=shadowPrefixInfo(sentence,combined);const n=norm(combined);let common=0;while(common<n.length&&common<targetNorm.length&&n[common]===targetNorm[common])common++;const score=(info?10000+info.score*10:common*100)+n.length;if(score>bestScore){bestScore=score;best=a;}});
   return best;
  };
  const cleanupRec=()=>{abortShadowRecognition(currentRec);};
