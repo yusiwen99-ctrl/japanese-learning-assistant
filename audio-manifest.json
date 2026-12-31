@@ -9723,6 +9723,406 @@
       "lesson": "短文読解",
       "category": "読解文",
       "speaker": "ja-JP-NanamiNeural（相手）"
+    },
+    "reading38_1": {
+      "src": "audio/reading/densha-easy_01.mp3.b64",
+      "text": "朝、駅へ行きます。",
+      "reading": "あさ、えきへいきます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading38_2": {
+      "src": "audio/reading/densha-easy_02.mp3.b64",
+      "text": "切符を買います。",
+      "reading": "きっぷをかいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading38_3": {
+      "src": "audio/reading/densha-easy_03.mp3.b64",
+      "text": "ホームで待ちます。",
+      "reading": "ほーむでまちます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading38_4": {
+      "src": "audio/reading/densha-easy_04.mp3.b64",
+      "text": "電車が来ます。",
+      "reading": "でんしゃがきます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading38_5": {
+      "src": "audio/reading/densha-easy_05.mp3.b64",
+      "text": "「ドアが開きます。」",
+      "reading": "「どあがひらきます。」",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-NanamiNeural（相手）"
+    },
+    "reading38_6": {
+      "src": "audio/reading/densha-easy_06.mp3.b64",
+      "text": "電車に乗ります。",
+      "reading": "でんしゃにのります。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading38_7": {
+      "src": "audio/reading/densha-easy_07.mp3.b64",
+      "text": "窓の外を見ます。",
+      "reading": "まどのそとをみます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading38_8": {
+      "src": "audio/reading/densha-easy_08.mp3.b64",
+      "text": "次の駅で降ります。",
+      "reading": "つぎのえきでおります。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading38_9": {
+      "src": "audio/reading/densha-easy_09.mp3.b64",
+      "text": "「ありがとうございました。」",
+      "reading": "「ありがとうございました。」",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-NanamiNeural（相手）"
+    },
+    "reading38_10": {
+      "src": "audio/reading/densha-easy_10.mp3.b64",
+      "text": "ゆっくり歩きます。",
+      "reading": "ゆっくりあるきます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading39_1": {
+      "src": "audio/reading/ame_01.mp3.b64",
+      "text": "今日は雨です。",
+      "reading": "きょうはあめです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading39_2": {
+      "src": "audio/reading/ame_02.mp3.b64",
+      "text": "空は暗いです。",
+      "reading": "そらはくらいです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading39_3": {
+      "src": "audio/reading/ame_03.mp3.b64",
+      "text": "傘を持ちます。",
+      "reading": "かさをもちます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading39_4": {
+      "src": "audio/reading/ame_04.mp3.b64",
+      "text": "外へ出ます。",
+      "reading": "そとへでます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading39_5": {
+      "src": "audio/reading/ame_05.mp3.b64",
+      "text": "雨の音を聞きます。",
+      "reading": "あめのおとをききます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading39_6": {
+      "src": "audio/reading/ame_06.mp3.b64",
+      "text": "道をゆっくり歩きます。",
+      "reading": "みちをゆっくりあるきます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading39_7": {
+      "src": "audio/reading/ame_07.mp3.b64",
+      "text": "店に入ります。",
+      "reading": "みせにはいります。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading39_8": {
+      "src": "audio/reading/ame_08.mp3.b64",
+      "text": "温かいお茶を飲みます。",
+      "reading": "あたたかいおちゃをのみます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading39_9": {
+      "src": "audio/reading/ame_09.mp3.b64",
+      "text": "「雨がやみましたね。」",
+      "reading": "「あめがやみましたね。」",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-NanamiNeural（相手）"
+    },
+    "reading39_10": {
+      "src": "audio/reading/ame_10.mp3.b64",
+      "text": "家へ帰ります。",
+      "reading": "いえへかえります。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading40_1": {
+      "src": "audio/reading/tomodachi_01.mp3.b64",
+      "text": "友達に会います。",
+      "reading": "ともだちにあいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading40_2": {
+      "src": "audio/reading/tomodachi_02.mp3.b64",
+      "text": "「久しぶりですね。」",
+      "reading": "「ひさしぶりですね。」",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-NanamiNeural（相手）"
+    },
+    "reading40_3": {
+      "src": "audio/reading/tomodachi_03.mp3.b64",
+      "text": "店に入ります。",
+      "reading": "みせにはいります。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading40_4": {
+      "src": "audio/reading/tomodachi_04.mp3.b64",
+      "text": "お茶を注文します。",
+      "reading": "おちゃをちゅうもんします。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading40_5": {
+      "src": "audio/reading/tomodachi_05.mp3.b64",
+      "text": "仕事の話をします。",
+      "reading": "しごとのはなしをします。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading40_6": {
+      "src": "audio/reading/tomodachi_06.mp3.b64",
+      "text": "写真を見せます。",
+      "reading": "しゃしんをみせます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading40_7": {
+      "src": "audio/reading/tomodachi_07.mp3.b64",
+      "text": "「きれいですね。」",
+      "reading": "「きれいですね。」",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-NanamiNeural（相手）"
+    },
+    "reading40_8": {
+      "src": "audio/reading/tomodachi_08.mp3.b64",
+      "text": "たくさん笑います。",
+      "reading": "たくさんわらいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading40_9": {
+      "src": "audio/reading/tomodachi_09.mp3.b64",
+      "text": "「また会いましょう。」",
+      "reading": "「またあいましょう。」",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-NanamiNeural（相手）"
+    },
+    "reading40_10": {
+      "src": "audio/reading/tomodachi_10.mp3.b64",
+      "text": "家へ帰ります。",
+      "reading": "いえへかえります。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading41_1": {
+      "src": "audio/reading/heya_01.mp3.b64",
+      "text": "窓を開けます。",
+      "reading": "まどをあけます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading41_2": {
+      "src": "audio/reading/heya_02.mp3.b64",
+      "text": "ごみを捨てます。",
+      "reading": "ごみをすてます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading41_3": {
+      "src": "audio/reading/heya_03.mp3.b64",
+      "text": "机を拭きます。",
+      "reading": "つくえをふきます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading41_4": {
+      "src": "audio/reading/heya_04.mp3.b64",
+      "text": "床を掃除します。",
+      "reading": "ゆかをそうじします。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading41_5": {
+      "src": "audio/reading/heya_05.mp3.b64",
+      "text": "服をたたみます。",
+      "reading": "ふくをたたみます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading41_6": {
+      "src": "audio/reading/heya_06.mp3.b64",
+      "text": "本を棚に入れます。",
+      "reading": "ほんをたなにいれます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading41_7": {
+      "src": "audio/reading/heya_07.mp3.b64",
+      "text": "花に水をやります。",
+      "reading": "はなにみずをやります。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading41_8": {
+      "src": "audio/reading/heya_08.mp3.b64",
+      "text": "部屋がきれいです。",
+      "reading": "へやがきれいです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading41_9": {
+      "src": "audio/reading/heya_09.mp3.b64",
+      "text": "お茶を飲みます。",
+      "reading": "おちゃをのみます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading41_10": {
+      "src": "audio/reading/heya_10.mp3.b64",
+      "text": "「気持ちいいですね。」",
+      "reading": "「きもちいいですね。」",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-NanamiNeural（相手）"
+    },
+    "reading42_1": {
+      "src": "audio/reading/yasumi_01.mp3.b64",
+      "text": "今日は休みです。",
+      "reading": "きょうはやすみです。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading42_2": {
+      "src": "audio/reading/yasumi_02.mp3.b64",
+      "text": "ゆっくり起きます。",
+      "reading": "ゆっくりおきます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading42_3": {
+      "src": "audio/reading/yasumi_03.mp3.b64",
+      "text": "朝ご飯を食べます。",
+      "reading": "あさごはんをたべます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading42_4": {
+      "src": "audio/reading/yasumi_04.mp3.b64",
+      "text": "自転車に乗ります。",
+      "reading": "じてんしゃにのります。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading42_5": {
+      "src": "audio/reading/yasumi_05.mp3.b64",
+      "text": "商店街へ行きます。",
+      "reading": "しょうてんがいへいきます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading42_6": {
+      "src": "audio/reading/yasumi_06.mp3.b64",
+      "text": "パンを買います。",
+      "reading": "ぱんをかいます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading42_7": {
+      "src": "audio/reading/yasumi_07.mp3.b64",
+      "text": "公園で休みます。",
+      "reading": "こうえんでやすみます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading42_8": {
+      "src": "audio/reading/yasumi_08.mp3.b64",
+      "text": "空を見ます。",
+      "reading": "そらをみます。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
+    },
+    "reading42_9": {
+      "src": "audio/reading/yasumi_09.mp3.b64",
+      "text": "「いい天気ですね。」",
+      "reading": "「いいてんきですね。」",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-NanamiNeural（相手）"
+    },
+    "reading42_10": {
+      "src": "audio/reading/yasumi_10.mp3.b64",
+      "text": "夕方、家へ帰ります。",
+      "reading": "ゆうがた、いえへかえります。",
+      "lesson": "短文読解",
+      "category": "読解文",
+      "speaker": "ja-JP-KeitaNeural（主人公）"
     }
   },
   "textToEntry": {
