@@ -2631,6 +2631,411 @@
       ]
     },
     {
+      "id": "free-densha-easy-31",
+      "number": "31",
+      "pinned": true,
+      "pinnedOrder": 31,
+      "title": "やさしい・電車に乗る",
+      "subtitle": "駅・電車",
+      "scene": "駅へ行きます。切符を買って、電車に乗ります。",
+      "sentences": [
+        {
+          "jp": "朝、駅へ行きます。",
+          "kana": "あさ、えきへいきます。",
+          "romaji": "Asa, eki e ikimasu.",
+          "zh": "早上，我去车站。",
+          "audioId": "reading38_1"
+        },
+        {
+          "jp": "切符を買います。",
+          "kana": "きっぷをかいます。",
+          "romaji": "Kippu o kaimasu.",
+          "zh": "我买车票。",
+          "audioId": "reading38_2"
+        },
+        {
+          "jp": "ホームで待ちます。",
+          "kana": "ほーむでまちます。",
+          "romaji": "Hōmu de machimasu.",
+          "zh": "我在站台等。",
+          "audioId": "reading38_3"
+        },
+        {
+          "jp": "電車が来ます。",
+          "kana": "でんしゃがきます。",
+          "romaji": "Densha ga kimasu.",
+          "zh": "电车来了。",
+          "audioId": "reading38_4"
+        },
+        {
+          "jp": "「ドアが開きます。」",
+          "kana": "「どあがひらきます。」",
+          "romaji": "“Doa ga hirakimasu.”",
+          "zh": "“车门打开了。”",
+          "audioId": "reading38_5"
+        },
+        {
+          "jp": "電車に乗ります。",
+          "kana": "でんしゃにのります。",
+          "romaji": "Densha ni norimasu.",
+          "zh": "我上电车。",
+          "audioId": "reading38_6"
+        },
+        {
+          "jp": "窓の外を見ます。",
+          "kana": "まどのそとをみます。",
+          "romaji": "Mado no soto o mimasu.",
+          "zh": "我看窗外。",
+          "audioId": "reading38_7"
+        },
+        {
+          "jp": "次の駅で降ります。",
+          "kana": "つぎのえきでおります。",
+          "romaji": "Tsugi no eki de orimasu.",
+          "zh": "我在下一站下车。",
+          "audioId": "reading38_8"
+        },
+        {
+          "jp": "「ありがとうございました。」",
+          "kana": "「ありがとうございました。」",
+          "romaji": "“Arigatō gozaimashita.”",
+          "zh": "“谢谢。”",
+          "audioId": "reading38_9"
+        },
+        {
+          "jp": "ゆっくり歩きます。",
+          "kana": "ゆっくりあるきます。",
+          "romaji": "Yukkuri arukimasu.",
+          "zh": "我慢慢走。",
+          "audioId": "reading38_10"
+        }
+      ]
+    },
+    {
+      "id": "free-ame-32",
+      "number": "32",
+      "pinned": true,
+      "pinnedOrder": 32,
+      "title": "やさしい・雨の日",
+      "subtitle": "雨・傘",
+      "scene": "雨が降っています。傘をさして歩きます。",
+      "sentences": [
+        {
+          "jp": "今日は雨です。",
+          "kana": "きょうはあめです。",
+          "romaji": "Kyō wa ame desu.",
+          "zh": "今天下雨。",
+          "audioId": "reading39_1"
+        },
+        {
+          "jp": "空は暗いです。",
+          "kana": "そらはくらいです。",
+          "romaji": "Sora wa kurai desu.",
+          "zh": "天空很暗。",
+          "audioId": "reading39_2"
+        },
+        {
+          "jp": "傘を持ちます。",
+          "kana": "かさをもちます。",
+          "romaji": "Kasa o mochimasu.",
+          "zh": "我拿着伞。",
+          "audioId": "reading39_3"
+        },
+        {
+          "jp": "外へ出ます。",
+          "kana": "そとへでます。",
+          "romaji": "Soto e demasu.",
+          "zh": "我出门。",
+          "audioId": "reading39_4"
+        },
+        {
+          "jp": "雨の音を聞きます。",
+          "kana": "あめのおとをききます。",
+          "romaji": "Ame no oto o kikimasu.",
+          "zh": "我听雨声。",
+          "audioId": "reading39_5"
+        },
+        {
+          "jp": "道をゆっくり歩きます。",
+          "kana": "みちをゆっくりあるきます。",
+          "romaji": "Michi o yukkuri arukimasu.",
+          "zh": "我慢慢走在路上。",
+          "audioId": "reading39_6"
+        },
+        {
+          "jp": "店に入ります。",
+          "kana": "みせにはいります。",
+          "romaji": "Mise ni hairimasu.",
+          "zh": "我进店里。",
+          "audioId": "reading39_7"
+        },
+        {
+          "jp": "温かいお茶を飲みます。",
+          "kana": "あたたかいおちゃをのみます。",
+          "romaji": "Atatakai ocha o nomimasu.",
+          "zh": "我喝热茶。",
+          "audioId": "reading39_8"
+        },
+        {
+          "jp": "「雨がやみましたね。」",
+          "kana": "「あめがやみましたね。」",
+          "romaji": "“Ame ga yamimashita ne.”",
+          "zh": "“雨停了呢。”",
+          "audioId": "reading39_9"
+        },
+        {
+          "jp": "家へ帰ります。",
+          "kana": "いえへかえります。",
+          "romaji": "Ie e kaerimasu.",
+          "zh": "我回家。",
+          "audioId": "reading39_10"
+        }
+      ]
+    },
+    {
+      "id": "free-tomodachi-33",
+      "number": "33",
+      "pinned": true,
+      "pinnedOrder": 33,
+      "title": "やさしい・友達と話す",
+      "subtitle": "友達・お茶",
+      "scene": "友達に会います。お茶を飲んで話します。",
+      "sentences": [
+        {
+          "jp": "友達に会います。",
+          "kana": "ともだちにあいます。",
+          "romaji": "Tomodachi ni aimasu.",
+          "zh": "我见朋友。",
+          "audioId": "reading40_1"
+        },
+        {
+          "jp": "「久しぶりですね。」",
+          "kana": "「ひさしぶりですね。」",
+          "romaji": "“Hisashiburi desu ne.”",
+          "zh": "“好久不见呀。”",
+          "audioId": "reading40_2"
+        },
+        {
+          "jp": "店に入ります。",
+          "kana": "みせにはいります。",
+          "romaji": "Mise ni hairimasu.",
+          "zh": "我们进店里。",
+          "audioId": "reading40_3"
+        },
+        {
+          "jp": "お茶を注文します。",
+          "kana": "おちゃをちゅうもんします。",
+          "romaji": "Ocha o chūmon shimasu.",
+          "zh": "我点茶。",
+          "audioId": "reading40_4"
+        },
+        {
+          "jp": "仕事の話をします。",
+          "kana": "しごとのはなしをします。",
+          "romaji": "Shigoto no hanashi o shimasu.",
+          "zh": "我们聊工作的事。",
+          "audioId": "reading40_5"
+        },
+        {
+          "jp": "写真を見せます。",
+          "kana": "しゃしんをみせます。",
+          "romaji": "Shashin o misemasu.",
+          "zh": "我给她看照片。",
+          "audioId": "reading40_6"
+        },
+        {
+          "jp": "「きれいですね。」",
+          "kana": "「きれいですね。」",
+          "romaji": "“Kirei desu ne.”",
+          "zh": "“真漂亮呀。”",
+          "audioId": "reading40_7"
+        },
+        {
+          "jp": "たくさん笑います。",
+          "kana": "たくさんわらいます。",
+          "romaji": "Takusan waraimasu.",
+          "zh": "我们笑了很多。",
+          "audioId": "reading40_8"
+        },
+        {
+          "jp": "「また会いましょう。」",
+          "kana": "「またあいましょう。」",
+          "romaji": "“Mata aimashō.”",
+          "zh": "“再见面吧。”",
+          "audioId": "reading40_9"
+        },
+        {
+          "jp": "家へ帰ります。",
+          "kana": "いえへかえります。",
+          "romaji": "Ie e kaerimasu.",
+          "zh": "我回家。",
+          "audioId": "reading40_10"
+        }
+      ]
+    },
+    {
+      "id": "free-heya-34",
+      "number": "34",
+      "pinned": true,
+      "pinnedOrder": 34,
+      "title": "やさしい・部屋を掃除する",
+      "subtitle": "部屋・掃除",
+      "scene": "窓を開けます。部屋をきれいにします。",
+      "sentences": [
+        {
+          "jp": "窓を開けます。",
+          "kana": "まどをあけます。",
+          "romaji": "Mado o akemasu.",
+          "zh": "我打开窗户。",
+          "audioId": "reading41_1"
+        },
+        {
+          "jp": "ごみを捨てます。",
+          "kana": "ごみをすてます。",
+          "romaji": "Gomi o sutemasu.",
+          "zh": "我扔垃圾。",
+          "audioId": "reading41_2"
+        },
+        {
+          "jp": "机を拭きます。",
+          "kana": "つくえをふきます。",
+          "romaji": "Tsukue o fukimasu.",
+          "zh": "我擦桌子。",
+          "audioId": "reading41_3"
+        },
+        {
+          "jp": "床を掃除します。",
+          "kana": "ゆかをそうじします。",
+          "romaji": "Yuka o sōji shimasu.",
+          "zh": "我打扫地板。",
+          "audioId": "reading41_4"
+        },
+        {
+          "jp": "服をたたみます。",
+          "kana": "ふくをたたみます。",
+          "romaji": "Fuku o tatamimasu.",
+          "zh": "我叠衣服。",
+          "audioId": "reading41_5"
+        },
+        {
+          "jp": "本を棚に入れます。",
+          "kana": "ほんをたなにいれます。",
+          "romaji": "Hon o tana ni iremasu.",
+          "zh": "我把书放进书架。",
+          "audioId": "reading41_6"
+        },
+        {
+          "jp": "花に水をやります。",
+          "kana": "はなにみずをやります。",
+          "romaji": "Hana ni mizu o yarimasu.",
+          "zh": "我给花浇水。",
+          "audioId": "reading41_7"
+        },
+        {
+          "jp": "部屋がきれいです。",
+          "kana": "へやがきれいです。",
+          "romaji": "Heya ga kirei desu.",
+          "zh": "房间干净了。",
+          "audioId": "reading41_8"
+        },
+        {
+          "jp": "お茶を飲みます。",
+          "kana": "おちゃをのみます。",
+          "romaji": "Ocha o nomimasu.",
+          "zh": "我喝茶。",
+          "audioId": "reading41_9"
+        },
+        {
+          "jp": "「気持ちいいですね。」",
+          "kana": "「きもちいいですね。」",
+          "romaji": "“Kimochi ii desu ne.”",
+          "zh": "“真舒服呀。”",
+          "audioId": "reading41_10"
+        }
+      ]
+    },
+    {
+      "id": "free-yasumi-35",
+      "number": "35",
+      "pinned": true,
+      "pinnedOrder": 35,
+      "title": "やさしい・休みの日",
+      "subtitle": "休み・自転車",
+      "scene": "今日は休みです。自転車で出かけます。",
+      "sentences": [
+        {
+          "jp": "今日は休みです。",
+          "kana": "きょうはやすみです。",
+          "romaji": "Kyō wa yasumi desu.",
+          "zh": "今天休息。",
+          "audioId": "reading42_1"
+        },
+        {
+          "jp": "ゆっくり起きます。",
+          "kana": "ゆっくりおきます。",
+          "romaji": "Yukkuri okimasu.",
+          "zh": "我慢慢起床。",
+          "audioId": "reading42_2"
+        },
+        {
+          "jp": "朝ご飯を食べます。",
+          "kana": "あさごはんをたべます。",
+          "romaji": "Asagohan o tabemasu.",
+          "zh": "我吃早饭。",
+          "audioId": "reading42_3"
+        },
+        {
+          "jp": "自転車に乗ります。",
+          "kana": "じてんしゃにのります。",
+          "romaji": "Jitensha ni norimasu.",
+          "zh": "我骑自行车。",
+          "audioId": "reading42_4"
+        },
+        {
+          "jp": "商店街へ行きます。",
+          "kana": "しょうてんがいへいきます。",
+          "romaji": "Shōtengai e ikimasu.",
+          "zh": "我去商店街。",
+          "audioId": "reading42_5"
+        },
+        {
+          "jp": "パンを買います。",
+          "kana": "ぱんをかいます。",
+          "romaji": "Pan o kaimasu.",
+          "zh": "我买面包。",
+          "audioId": "reading42_6"
+        },
+        {
+          "jp": "公園で休みます。",
+          "kana": "こうえんでやすみます。",
+          "romaji": "Kōen de yasumimasu.",
+          "zh": "我在公园休息。",
+          "audioId": "reading42_7"
+        },
+        {
+          "jp": "空を見ます。",
+          "kana": "そらをみます。",
+          "romaji": "Sora o mimasu.",
+          "zh": "我看天空。",
+          "audioId": "reading42_8"
+        },
+        {
+          "jp": "「いい天気ですね。」",
+          "kana": "「いいてんきですね。」",
+          "romaji": "“Ii tenki desu ne.”",
+          "zh": "“天气真好呀。”",
+          "audioId": "reading42_9"
+        },
+        {
+          "jp": "夕方、家へ帰ります。",
+          "kana": "ゆうがた、いえへかえります。",
+          "romaji": "Yūgata, ie e kaerimasu.",
+          "zh": "傍晚，我回家。",
+          "audioId": "reading42_10"
+        }
+      ]
+    },
+    {
       "id": "free-conbini-03",
       "number": "19",
       "title": "コンビニのレジ・温めと袋の確認",
