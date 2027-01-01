@@ -2941,3 +2941,8 @@ body.koto-v2 .koto-forms-step.is-can small,body.koto-v2 .koto-forms-step.is-pass
 .koto-forms-card .koto-forms-mantra b{font-family:var(--font-jp-clear);font-weight:700;color:#1E3527}
 .koto-forms-card .koto-forms-pitfalls p{font-size:14.5px;line-height:1.75;color:#2A4234}
 .koto-forms-card .koto-forms-examples span{font-family:var(--font-jp-clear);font-size:15px;font-weight:600;color:#1E3527;padding:7px 11px}
+
+/* 2027-01-02 言和优化: 助词图鉴进锦囊 + N5/N4切换 */
+.koto-guide-levels{margin:4px 0 6px}
+.koto-guide-levels button{font-size:13px;padding:7px 16px}
+[data-koto-view="tool-guide"] #koto-particle-panel{margin:18px 0 8px}

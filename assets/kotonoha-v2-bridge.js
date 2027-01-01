@@ -1,7 +1,7 @@
-import { initKotonohaV2 } from './kotonoha-v2-init.js?v=20261223-date-capsule-1';
+import { initKotonohaV2 } from './kotonoha-v2-init.js?v=20270102-henkei12-3';
 // 与 init.js 用完全相同的 specifier，保证同一模块实例、同一张随机主图
-import { KOTONOHA_CONFIG } from './kotonoha-v2-config.js?v=20261221-hero-bag-1';
-import { annotateFurigana } from './kotonoha-v2-renderers.js?v=20270102-henkei12-2';
+import { KOTONOHA_CONFIG } from './kotonoha-v2-config.js?v=20270102-henkei12-3';
+import { annotateFurigana } from './kotonoha-v2-renderers.js?v=20270102-henkei12-3';
 
 const waitFor = (test, timeout = 25000) => new Promise(resolve => {
   const started = Date.now();
@@ -1406,6 +1406,7 @@ async function boot() {
   document.querySelectorAll('[data-koto-nav]').forEach(button => button.addEventListener('click', () => { stopAllAudio(); resetCourseDetail(); }));
   document.getElementById('koto-legacy-back')?.addEventListener('click', e => { stopAllAudio(); v2Api?.showView(e.currentTarget.dataset.returnView || 'home'); });
   document.getElementById('koto-particle-filter-toggle')?.addEventListener('click', () => { const f=document.querySelector('.koto-particle-filters'); if(f) f.hidden=!f.hidden; });
+  document.querySelector('[data-koto-nav="library"]')?.addEventListener('click', () => openReadingLibrary());
 
   const continueEntry = document.getElementById('koto-continue-entry');
   continueEntry?.addEventListener('click', async () => {
@@ -1486,30 +1487,22 @@ async function boot() {
   window.go = function(page) {
     if (page === 'home') { v2Api?.showView('home'); return; }
     if (page === 'courses') { v2Api?.showView('course'); originalGo.call(this,page); document.getElementById('n5-review-shortcut')?.remove(); decorateCourseRows(); return; }
-    if (page === 'shortReading') { v2Api?.showView('learn'); return; }
+    if (page === 'shortReading') { openReadingLibrary(); return; }
     if (page === 'readingDetail') {
       v2Api?.showView('reading');
       const detail = document.getElementById('readingDetail');
       if (detail) detail.classList.add('is-v2-reading-active');
       return;
     }
-    if (['listening','shadowing','exam'].includes(page)) {
-      v2Api?.showView('practice');
-      selectPracticeTab(page);
-      return;
-    }
-    if (page === 'vocab') {
-      v2Api?.showView('practice');
-      document.querySelectorAll('#koto-practice-content > .page').forEach(node => node.classList.toggle('is-v2-active',node.id===page));
-      originalGo.call(this,page);
-      document.querySelectorAll('#koto-practice-content > .page').forEach(node => node.classList.toggle('is-v2-active',node.id===page));
-      document.getElementById('n5-review-shortcut')?.remove();
-      decorateCourseRows();
+    if (['listening','shadowing','exam','vocab'].includes(page)) {
+      // 練習板块已移除（2027-01-02 Quinn）：旧入口统一落到図書館
+      openReadingLibrary();
       return;
     }
     if (page === 'grammar') {
-      v2Api?.showView('practice');
-      selectPracticeTab('particles');
+      // 助词图鉴已搬进防懵锦囊
+      const pp = document.getElementById('koto-particle-panel'); if (pp) pp.hidden = false;
+      v2Api?.showView('tool-guide');
       return;
     }
     return originalGo.call(this,page);
@@ -1851,7 +1844,7 @@ async function boot() {
   });
 
   const readingBack = document.getElementById('koto-reading-back');
-  readingBack?.addEventListener('click',()=>v2Api?.showView('learn'));
+  readingBack?.addEventListener('click',()=>openReadingLibrary());
 
   const lessonBackToLearn = () => {
     document.body.classList.remove('koto-legacy-active');
@@ -2415,7 +2408,7 @@ async function boot() {
     searchResults.innerHTML='';
     if(!q){searchResults.innerHTML='<p class="koto-row-sub">输入关键词，单词 / 假名 / 短文 / 课程都能找。</p>';return;}
     const add=(label,title,sub,fn)=>{const b=document.createElement('button');b.type='button';b.className='koto-search-item';b.innerHTML='<span class="koto-search-kind"></span><span class="koto-search-main"><b></b><small></small></span>';b.querySelector('.koto-search-kind').textContent=label;b.querySelector('b').textContent=title;b.querySelector('small').textContent=sub;b.addEventListener('click',()=>{searchOverlay.hidden=true;fn();});searchResults.append(b);};
-    (window.KOTONOHA_WORDS||[]).filter(w=>[w.jp,w.kana,w.zh].some(x=>String(x||'').toLowerCase().includes(q))).slice(0,12).forEach(w=>add('词汇',w.jp+'（'+(w.kana||'')+'）',w.zh||'',()=>{v2Api?.showView('practice');document.querySelector('[data-ptab="vocab"]')?.click();const lt=document.getElementById('vocabLessonToggle');if(lt&&lt.getAttribute('aria-pressed')==='true')lt.click();const inp=document.getElementById('search');if(inp){inp.value=w.jp;inp.dispatchEvent(new Event('input',{bubbles:true}));}}));
+    (window.KOTONOHA_WORDS||[]).filter(w=>[w.jp,w.kana,w.zh].some(x=>String(x||'').toLowerCase().includes(q))).slice(0,12).forEach(w=>add('词汇',w.jp+'（'+(w.kana||'')+'）',w.zh||'',()=>{openReadingLibrary();const lt=document.getElementById('vocabLessonToggle');if(lt&&lt.getAttribute('aria-pressed')==='true')lt.click();const inp=document.getElementById('search');if(inp){inp.value=w.jp;inp.dispatchEvent(new Event('input',{bubbles:true}));}}));
     kanaIndex.filter(k=>k.includes(q)).slice(0,5).forEach(k=>add('假名',k,'五十音 · 点读发音',()=>openLegacyRoute('kana')));
     document.querySelectorAll('#lessonList .lesson, #n4LessonList .lesson').forEach(row=>{if((row.textContent||'').toLowerCase().includes(q))add('课程',row.textContent.trim().slice(0,40),'课程内页',()=>{v2Api?.showView('course');row.click();});});
     [['01 JR大阪駅・車内アナウンス','essay-01-osaka','車内アナウンス'],['02 JR東京駅・車内アナウンス','essay-02-tokyo','車内アナウンス'],['03 八百屋・朝の商店街','essay-03-yaoya','文化・美食'],['04 コンビニ・夜のおにぎりとおでん','essay-04-konbini','文化・美食'],['05 スーパー・半額のお弁当とウーロン茶','essay-05-supermarket','文化・美食'],['06 魚屋・新鮮なまぐろと鮭の刺身','essay-06-sakana','文化・美食'],['07 牛丼屋・牛丼と味噌汁','essay-07-gyudon','文化・美食'],['08 中華料理屋・チャーハンと餃子','essay-08-chuka','文化・美食'],['09 洋食屋・カツカレーとサラダ','essay-09-curry','文化・美食'],['10 寿司屋・まぐろとえびの寿司','essay-10-sushi','文化・美食'],['11 ラーメン屋・しょうゆラーメンと味玉','essay-11-ramen','文化・美食'],['12 居酒屋・焼き鳥と生ビール','essay-12-izakaya','文化・美食'],['13 東京・浅草と雷門','essay-13-tokyo','旅行・街歩き'],['14 大阪・道頓堀とたこ焼き','essay-14-osaka','旅行・街歩き'],['15 京都・雨の祇園と抹茶','essay-15-kyoto','旅行・街歩き'],['16 奈良・秋の奈良公園と鹿','essay-16-nara','旅行・街歩き'],['17 神戸・夏の港と海','essay-17-kobe','旅行・街歩き'],['18 名古屋・冬の名古屋城と味噌うどん','essay-18-nagoya','旅行・街歩き'],['19 おうちごはん・豚足とカニと青菜','essay-19-ouchigohan','文化・美食'],['20 電車に乗る・春日部へ行く','essay-20-densha','旅行・街歩き'],['21 ホテルにチェックインする','essay-21-hotel','旅行・街歩き'],['22 日本で試験を受ける','essay-22-shiken','旅行・街歩き'],['23 食品工場の一日','essay-23-kojo','仕事・日常'],['24 やさしい・朝起きる','essay-24-asa','日常・やさしい'],['25 やさしい・ご飯を食べる','essay-25-gohan','日常・やさしい'],['26 やさしい・買い物をする','essay-26-kaimono','日常・やさしい'],['27 やさしい・夜、寝る','essay-27-yoru','日常・やさしい'],['28 やさしい・公園を散歩する','essay-28-koen','日常・やさしい'],['29 やさしい・コンビニへ行く','essay-29-konbini','日常・やさしい'],['30 やさしい・料理を作る','essay-30-ryori','日常・やさしい']].filter(([t])=>t.toLowerCase().includes(q)||'短文'.includes(q)).forEach(([t,target,cat])=>add('短文',t,cat,()=>document.querySelector('[data-koto-open="'+target+'"]')?.click()));

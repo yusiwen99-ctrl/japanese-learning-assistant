@@ -4,8 +4,8 @@
  *       四栏导航切换 + 振假名开关 + 防懵锦囊 25 课 + 助词墙
  *       原有 timer.js / storage.js / backup.js 通过 adapters 回调接入
  * ========================================================= */
-import { KOTONOHA_CONFIG, loadKotonohaDatasets } from './kotonoha-v2-config.js?v=20261221-hero-bag-1';
-import { mountGuideN5, mountParticleWall, mountLessonLego } from './kotonoha-v2-renderers.js?v=20270102-henkei12-2';
+import { KOTONOHA_CONFIG, loadKotonohaDatasets } from './kotonoha-v2-config.js?v=20270102-henkei12-3';
+import { mountGuide, mountParticleWall, mountLessonLego } from './kotonoha-v2-renderers.js?v=20270102-henkei12-3';
 
 export async function initKotonohaV2(adapters = {}) {
   const {
@@ -29,7 +29,7 @@ export async function initKotonohaV2(adapters = {}) {
     views.forEach(v => { v.hidden = v.dataset.kotoView !== viewName; });
     // 子页归属其父栏: 课程/短文/图书馆->学習, 工具->ホーム;
     // legacy 从各栏进入, 保持进入前唯一选中栏. 保证永远只有一个墨绿胶囊.
-    const navForView = {home:'home',learn:'learn',course:'learn',reading:'learn',library:'learn',practice:'practice',me:'me','tool-guide':'home'};
+    const navForView = {home:'home',learn:'learn',course:'learn',reading:'library',library:'library',me:'me','tool-guide':'home'};
     let activeNav = navForView[viewName];
     if (!activeNav) {
       const current = [...navBtns].filter(b => b.classList.contains('is-active'));
@@ -75,7 +75,7 @@ export async function initKotonohaV2(adapters = {}) {
   if (heroImg && KOTONOHA_CONFIG.heroImagesReady) { heroImg.src = `./images/hero/${heroNow.key}.svg`; heroImg.style.display='block'; }
 
   // 4. 加载两份现成 JSON（176 条例句 + 防懵锦囊 N5 25 课）
-  const { legoExamples, guideN5 } = await loadKotonohaDatasets();
+  const { legoExamples, guideN5, guideN4 } = await loadKotonohaDatasets();
 
   // 5. 挂载助词墙（練習页默认激活「助词」标签）
   mountParticleWall(
@@ -85,10 +85,11 @@ export async function initKotonohaV2(adapters = {}) {
     { onPlay: onPlayText, onShadow: onShadowText }
   );
 
-  // 6. 挂载新版防懵锦囊 N5 25 课
-  mountGuideN5(
+  // 6. 挂载防懵锦囊 N5＋N4 共50课（12形卡在上、助词图鉴居中、课次切换在下）
+  mountGuide(
+    document.getElementById('koto-guide-top-mount'),
     document.getElementById('koto-guide-n5-mount'),
-    guideN5,
+    { n5: guideN5, n4: guideN4 },
     { onPlay: onPlayText }
   );
 
@@ -113,6 +114,6 @@ export async function initKotonohaV2(adapters = {}) {
         onShadow: onShadowText
       });
     },
-    datasets: { legoExamples, guideN5 }
+    datasets: { legoExamples, guideN5, guideN4 }
   };
 }
