@@ -91,7 +91,8 @@ export const KOTONOHA_CONFIG = {
   // 两份现成 JSON 路径（由 ChatGPT 直接从交付文件入库）
   dataUrls: {
     legoExamples: './data/例句乐高标注.json',
-    guideN5: './data/防懵锦囊-N5-25课.json'
+    guideN5: './data/防懵锦囊-N5-25课.json',
+    guideN4: './data/防懵锦囊-N4-25课.json'
   },
 
   // 短文取舍：只保留 01、02 两篇电车アナウンス
@@ -108,9 +109,10 @@ export const KOTONOHA_CONFIG = {
 
 // 加载两份现成 JSON（原样返回，不做数据改写或编造）
 export async function loadKotonohaDatasets() {
-  const [legoRes, guideRes, vocabWords] = await Promise.all([
+  const [legoRes, guideRes, guideN4Res, vocabWords] = await Promise.all([
     fetch(KOTONOHA_CONFIG.dataUrls.legoExamples),
     fetch(KOTONOHA_CONFIG.dataUrls.guideN5),
+    fetch(KOTONOHA_CONFIG.dataUrls.guideN4),
     // 振假名词典来源；失败不阻塞启动（无词典时例句不加标注）
     fetch('./vocabulary.json').then(r => r.ok ? r.json() : []).catch(() => [])
   ]);
@@ -118,10 +120,12 @@ export async function loadKotonohaDatasets() {
 
   if (!legoRes.ok) throw new Error('例句乐高标注.json 加载失败');
   if (!guideRes.ok) throw new Error('防懵锦囊-N5-25课.json 加载失败');
+  if (!guideN4Res.ok) throw new Error('防懵锦囊-N4-25课.json 加载失败');
 
   const legoExamples = await legoRes.json();
   const guideN5 = await guideRes.json();
-  return { legoExamples, guideN5 };
+  const guideN4 = await guideN4Res.json();
+  return { legoExamples, guideN5, guideN4 };
 }
 
 // 首页天气层：固定大阪（Open-Meteo），不请求定位。

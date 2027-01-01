@@ -181,6 +181,35 @@ export function annotateFurigana(el, jp, kana, { charSpans = false, keywordEnd =
   return true;
 }
 
+// 乐高块切分小工具（助词详情 / 例句渲染共用；2027-01-02 删看句四步时误删导致初始化崩溃，恢复）
+const PD_PURE_ENDING = /^(です|でした|ではありません|じゃありません|ます|ません|ました|ませんでした|ください|ですか|ますか)$/;
+function pdShortLabel(b) {
+  if (b.type === 'predicate') return '谓语';
+  if (b.type === 'particle') return '助词';
+  const raw = String(b.label || '');
+  const head = raw.split('·')[0];
+  const map = { '对象主语':'对象', '疑问对象':'对象', '疑问主语':'主语', '疑问副词':'副词', '数量疑问':'数量', '疑问时间':'时间', '话题':'话题', '主语':'主语', '对象':'对象', '地点':'地点', '目的地':'地点', '时间':'时间', '副词':'副词', '数量':'数量', '时长':'时间', '交通工具':'地点', '来源':'地点', '起点':'地点', '终点':'地点', '目的':'对象', '修饰':'修饰', '应答':'应答', '感叹':'感叹' };
+  if (map[head]) return map[head];
+  const names = { topic:'话题', subject:'主语', object:'对象', place:'地点', time:'时间', adverb:'副词', modifier:'修饰', other:'名词' };
+  return names[b.type] || head || '成分';
+}
+function pdSplitBlocks(blocks) {
+  const out = [];
+  for (const b of blocks) {
+    const text = String(b.text || '').replace(/[。？?]$/, '');
+    if (!text) continue;
+    const prev = out[out.length - 1];
+    if (b.type === 'predicate' && PD_PURE_ENDING.test(text) && prev && prev.type !== 'particle' && prev.type !== 'predicate') {
+      prev.text += text; prev.type = 'predicate'; prev.label = '谓语'; continue;
+    }
+    if (b.type === 'predicate' && prev && prev.type === 'predicate' && !/[、,]$/.test(prev.text)) {
+      prev.text += text; prev.label = '谓语'; continue;
+    }
+    out.push({ text, type: b.type || 'other', label: pdShortLabel(b) });
+  }
+  return out;
+}
+
 // 渲染单条乐高例句（课程内页 / 短文内页 / 助词页 / 工作台共用）
 export function renderLegoSentence(item, { onPlay, onShadow, index } = {}) {
   const wrap = document.createElement('div');
@@ -268,127 +297,57 @@ export function mountLessonLego(container, allLegoData, lessonId, handlers) {
   list.forEach((item,index) => container.appendChild(renderLegoSentence(item, { ...handlers, index })));
 }
 
-// Quinn 自己总结的看句方法页（2026-12-22）：放在防懵锦囊 25 课目录上方，
-// 默认展开、时不时看一眼；重点词颜色与乐高色系一致（谓语墨绿/助词陶土/
-// 话题鼠尾草绿/名词暖橙/副词紫），不花哨。
-function buildGuideMethodCard(onPlay) {
-  const card = document.createElement('article');
-  card.className = 'koto-method-card is-open';
-  card.dataset.search = '看句四步 分辨词性 句尾 谓语 助词 乐高 标签 中文语序 名词 动词 形容词 小尾巴';
-  card.innerHTML = `
-    <button type="button" class="koto-method-head" aria-expanded="true">
-      <span class="koto-method-badge">我的方法</span>
-      <span class="koto-method-headmain">
-        <span class="koto-method-title">看句四步・分辨词性</span>
-        <small>先看句尾，再找助词拼乐高，贴标签，按中文语序读</small>
-      </span>
-      <span class="koto-guide-chevron" aria-hidden="true">›</span>
-    </button>
-    <div class="koto-method-body">
-      <ol class="koto-method-steps">
-        <li><span class="koto-method-stepnum is-predicate">1</span><p>先看<strong class="koto-hl is-predicate">句尾（谓语）</strong>：定结论、时态、肯否。</p></li>
-        <li><span class="koto-method-stepnum is-particle">2</span><p>再找<strong class="koto-hl is-particle">助词</strong>：は・が・を・に・へ・から 是切口，拼出乐高块。</p></li>
-        <li><span class="koto-method-stepnum is-topic">3</span><p>给每块贴<strong class="koto-hl is-topic">标签</strong>，明确每个块的意思。</p></li>
-        <li><span class="koto-method-stepnum is-noun">4</span><p>按<strong class="koto-hl is-noun">中文语序</strong>拼起来读。</p></li>
-      </ol>
-      <div class="koto-method-demo">
-        <p class="koto-method-demo-jp">今日は日曜日ですから、学校へ行きません。</p>
-        <div class="koto-method-lego" aria-label="例句乐高拆解">
-          <span class="koto-method-block is-topic" style="flex-grow:2.1"><b>今日は</b><small>话题・今天</small></span><span class="koto-method-arrow" aria-hidden="true">→</span>
-          <span class="koto-method-block is-particle" style="flex-grow:3.55"><b>日曜日ですから</b><small>原因・因为是星期日</small></span><span class="koto-method-arrow" aria-hidden="true">→</span>
-          <span class="koto-method-block is-noun" style="flex-grow:2.5"><b>学校へ</b><small>方向・往学校</small></span><span class="koto-method-arrow" aria-hidden="true">→</span>
-          <span class="koto-method-block is-predicate" style="flex-grow:2.65"><b>行きません</b><small>谓语・不去</small></span>
-        </div>
-        <div class="koto-method-demo-foot">
-          <p class="koto-method-demo-cn">因为今天是星期日，所以不去学校。<small>きょうは にちようびですから、がっこうえ いきません（へ读え）</small></p>
-          <button type="button" class="koto-guide-play" data-say="今日は日曜日ですから、学校へ行きません。" aria-label="播放例句">▶</button>
-        </div>
-      </div>
-      <h4 class="koto-method-subtitle">分辨词性・看小尾巴</h4>
-      <div class="koto-method-posgrid">
-        <section class="koto-method-pos is-noun">
-          <h5>名词</h5>
-          <p>叫得出名字的东西：人、东西、地点、时间，本身不动。站在助词和です前面。</p>
-          <p class="koto-method-posex">日曜日・仕事・学校・りんご・水</p>
-        </section>
-        <section class="koto-method-pos is-predicate">
-          <h5>动词</h5>
-          <p>能做出来的动作，吃喝去睡。句尾ます・ません・ました收尾；あります・います表示有、在。</p>
-          <p class="koto-method-posex">食べます・飲みます・行きます・寝ます</p>
-        </section>
-        <section class="koto-method-pos is-iadj">
-          <h5>い形容词</h5>
-          <p>以い结尾，能直接站句尾，い是它身体的一部分。</p>
-          <p class="koto-method-posex">おいしい・高い・暑い</p>
-        </section>
-        <section class="koto-method-pos is-naadj">
-          <h5>な形容词</h5>
-          <p>加な修饰名词，句尾加です；名词修饰名词用的是の。</p>
-          <p class="koto-method-posex">静かな部屋・便利です・元気です</p>
-        </section>
-      </div>
-      <h4 class="koto-method-subtitle">帮手们</h4>
-      <div class="koto-method-helpers">
-        <section class="koto-method-helper is-particle"><h5>助词</h5><p>把乐高块粘起来，标明关系。</p><p class="koto-method-posex">は・が・を・に・へ・から</p></section>
-        <section class="koto-method-helper is-adverb"><h5>副词</h5><p>修饰动词和形容词，说程度、频率、快慢。</p><p class="koto-method-posex">とても・よく・早く</p></section>
-        <section class="koto-method-helper is-topic"><h5>指示词</h5><p>指东西和地点，近的、远的。</p><p class="koto-method-posex">これ・それ・あれ・ここ・そこ</p></section>
-        <section class="koto-method-helper is-noun"><h5>代词</h5><p>代替人名，不用每次喊名字。</p><p class="koto-method-posex">私・あなた</p></section>
-        <section class="koto-method-helper is-conj"><h5>接续词</h5><p>连接两句话，转折、因果。</p><p class="koto-method-posex">そして・でも・だから</p></section>
-        <section class="koto-method-helper is-question"><h5>疑问词</h5><p>提问用的，问什么、在哪、谁、哪个。</p><p class="koto-method-posex">何・どこ・だれ・どれ</p></section>
-        <section class="koto-method-helper is-predicate"><h5>助动词</h5><p>跟在后面表礼貌、时态、肯否，就是「小尾巴」。</p><p class="koto-method-posex">です・ます・ません・ました</p></section>
-      </div>
-    </div>`;
-  const head = card.querySelector('.koto-method-head');
-  const body = card.querySelector('.koto-method-body');
-  head.addEventListener('click', () => {
-    const open = card.classList.toggle('is-open');
-    body.hidden = !open;
-    head.setAttribute('aria-expanded', String(open));
-  });
-  card.querySelectorAll('[data-say]').forEach(btn => btn.addEventListener('click', () => onPlay && onPlay(btn.dataset.say)));
-  return card;
-}
-
 // 变形顺序卡（2026-12-22 Quinn 确认）：方法卡下面，动词五形一条线+
 // ます四变形+て形音便+形容词/名词四变形，对应言和 N5 1～25 课。
 // 例词点按发音复用防懵锦囊现有 onPlay（与方法卡例句同一条路），不动音频引擎。
 function buildGuideFormsCard(onPlay) {
   const card = document.createElement('article');
   card.className = 'koto-method-card koto-forms-card is-open';
-  card.dataset.search = '变形 变形顺序 辞书形 ます形 て形 ない形 た形 音便 形容词 名词 あります います 连接口诀 第八课 易卡点 きれい いい 句尾不加な くて';
-  const verbRows = [
-    ['食べる','食べます','食べて','食べない','食べた','二类・吃'],
-    ['行く','行きます','行って','行かない','行った','一类・去　★行って特殊'],
-    ['飲む','飲みます','飲んで','飲まない','飲んだ','一类・喝'],
-    ['する','します','して','しない','した','三类・做'],
-    ['来る','来ます','来て','来ない','来た','三类・来'],
+  card.dataset.search = '变形 变形顺序 辞书形 ます形 て形 ない形 た形 可能形 被动形 使役形 奴隶形 使役被动 意向形 命令形 ば形 音便 形容词 名词 あります います 连接口诀 第八课 易卡点 きれい いい 句尾不加な くて';
+  const formKeys = ['dict','masu','te','nai','ta','can','passive','causative','causpassive','volitional','imperative','ba'];
+  const verbGroups = [
+    ['行く','一类・五段・去　★行って特殊',['行く','行きます','行って','行かない','行った','行ける','行かれる','行かせる','行かせられる','行こう','行け','行けば']],
+    ['飲む','一类・五段・喝',['飲む','飲みます','飲んで','飲まない','飲んだ','飲める','飲まれる','飲ませる','飲ませられる','飲もう','飲め','飲めば']],
+    ['食べる','二类・一段・吃',['食べる','食べます','食べて','食べない','食べた','食べられる','食べられる','食べさせる','食べさせられる','食べよう','食べろ','食べれば']],
+    ['する','三类・不规则・做',['する','します','して','しない','した','できる','される','させる','させられる','しよう','しろ','すれば']],
+    ['来る','三类・不规则・来（くる）',['来る','来ます','来て','来ない','来た','来られる','来られる','来させる','来させられる','来よう','来い','来れば']],
   ];
-  const rowsHtml = verbRows.map(r => `
-        <div class="koto-forms-row">
-          ${r.slice(0,5).map((w,i) => `<button type="button" class="koto-forms-word${i===1?' is-masu':''}" data-say="${w}" aria-label="播放 ${w}">${w}</button>`).join('')}
-          <span class="koto-forms-rownote">${r[5]}</span>
+  const rowsHtml = verbGroups.map(g => `
+        <div class="koto-forms-verb">
+          <p class="koto-forms-verbhead"><b>${g[0]}</b><span>${g[1]}</span></p>
+          <div class="koto-forms-grid">
+          ${g[2].map((w,i) => `<button type="button" class="koto-forms-word is-${formKeys[i]}" data-say="${w}" aria-label="播放 ${w}">${w}</button>`).join('')}
+          </div>
         </div>`).join('');
   card.innerHTML = `
     <button type="button" class="koto-method-head" aria-expanded="true">
       <span class="koto-method-badge">变形</span>
       <span class="koto-method-headmain">
         <span class="koto-method-title">变形顺序・小尾巴对照</span>
-        <small>辞书形到た形一条线排过去，先礼貌体，后原形</small>
+        <small>辞书形打头，12形一条线排过去，一框一色</small>
       </span>
       <span class="koto-guide-chevron" aria-hidden="true">›</span>
     </button>
     <div class="koto-method-body">
       <h4 class="koto-method-subtitle">动词・一条线（点词听发音）</h4>
-      <div class="koto-forms-flow" aria-label="动词五形顺序">
-        <span class="koto-forms-step is-dict"><b>辞书形</b><small>原形・查字典</small><small>第22课</small></span><span class="koto-method-arrow" aria-hidden="true">→</span>
-        <span class="koto-forms-step is-masu"><b>ます形</b><small>礼貌体・日常说</small><small>第6课</small></span><span class="koto-method-arrow" aria-hidden="true">→</span>
-        <span class="koto-forms-step is-te"><b>て形</b><small>连接扣</small><small>第7课</small></span><span class="koto-method-arrow" aria-hidden="true">→</span>
-        <span class="koto-forms-step is-nai"><b>ない形</b><small>否定</small><small>第21课*</small></span><span class="koto-method-arrow" aria-hidden="true">→</span>
-        <span class="koto-forms-step is-ta"><b>た形</b><small>过去・经验</small><small>第18/23课</small></span>
+      <div class="koto-forms-flow" aria-label="动词12形顺序">
+        <span class="koto-forms-step is-dict"><b>辞书形</b><small>原形・查字典</small></span>
+        <span class="koto-forms-step is-masu"><b>ます形</b><small>礼貌・日常说</small></span>
+        <span class="koto-forms-step is-te"><b>て形</b><small>连接扣</small></span>
+        <span class="koto-forms-step is-nai"><b>ない形</b><small>否定・不</small></span>
+        <span class="koto-forms-step is-ta"><b>た形</b><small>过去・经验</small></span>
+        <span class="koto-forms-step is-can"><b>可能形</b><small>能做</small></span>
+        <span class="koto-forms-step is-passive"><b>被动形</b><small>被</small></span>
+        <span class="koto-forms-step is-causative"><b>使役形</b><small>奴隶形・让做</small></span>
+        <span class="koto-forms-step is-causpassive"><b>使役被动</b><small>被迫做</small></span>
+        <span class="koto-forms-step is-volitional"><b>意向形</b><small>想干・走吧</small></span>
+        <span class="koto-forms-step is-imperative"><b>命令形</b><small>命令</small></span>
+        <span class="koto-forms-step is-ba"><b>ば形</b><small>如果</small></span>
       </div>
-      <p class="koto-forms-note">* ない形在第21课义务表达里正式用，先认脸。</p>
+      <h4 class="koto-method-subtitle">三类动词对照・颜色和上面一一对应（点词听发音）</h4>
       <div class="koto-forms-rows">${rowsHtml}
       </div>
+      <p class="koto-forms-note koto-forms-aru">⚠ 易错：食べられる既是可能也是被动，看上下文；する可能形是できる，来ない读こない。</p>
       <h4 class="koto-method-subtitle">ます形四变形・第6课</h4>
       <div class="koto-forms-chips">
         <span><b>ます</b><small>现在肯定</small></span>
@@ -432,7 +391,7 @@ function buildGuideFormsCard(onPlay) {
       <div class="koto-forms-mantra">
         <small>连接口诀</small>
         <b>动用て，い直贴，な加な，名加の</b>
-        <span>看句四步：先看句尾小尾巴，再找助词拼乐高</span>
+        
       </div>
       <h4 class="koto-method-subtitle">第八课易卡点</h4>
       <div class="koto-forms-pitfalls">
@@ -454,32 +413,140 @@ function buildGuideFormsCard(onPlay) {
   return card;
 }
 
-// 渲染新版防懵锦囊 N5 25课：课次目录手风琴，一次展开一课（内容不改）
-export function mountGuideN5(container, guideList, { onPlay } = {}) {
+// 15种形态大白话卡（2027-01-02 Quinn）：原白底粗黑图内容搬进锦囊，
+// 言和风一框一色，顺序与原图一致，例句点按发音。
+function buildGuide15Card(onPlay) {
+  const rows = [
+    ['ます形','礼貌形・客气说话','食べます','吃（礼貌）','masu'],
+    ['て形','连接扣・接下一句','食べて、寝ます','吃完睡觉','te'],
+    ['ない形','不形・不做','食べない','不吃','nai'],
+    ['た形','过去形・做完了','食べた','吃过了','ta'],
+    ['辞书形','原形・字典里的样子','食べる','吃','dict'],
+    ['意向形','想干形・走吧/想做','食べよう','吃吧','volitional'],
+    ['命令形','命令形・快做！','食べろ','快吃！','imperative'],
+    ['可能形','能形・能做/会做','食べられる','能吃','can'],
+    ['被动形','被形・被人做','食べられる','被吃','passive'],
+    ['使役形','奴隶形・让别人做','食べさせる','让他吃','causative'],
+    ['使役被动','被迫形・被逼着做','食べさせられる','被迫吃','causpassive'],
+    ['ば形','如果形・要是…就','食べれば','要是吃就…','ba'],
+    ['たら形','之后形・…了以后','食べたら','吃了以后','ta'],
+    ['たい形','想要形・我想做','食べたい','想吃','nai'],
+    ['敬语','抬高形・对长辈客气','召し上がる','请用餐','dict'],
+  ];
+  const card = document.createElement('article');
+  card.className = 'koto-method-card koto-forms15-card is-open';
+  card.dataset.search = '15种形态 动词形态 大白话 ます て ない た 辞书 意向 命令 可能 被动 使役 奴隶形 使役被动 ば たら たい 敬语';
+  card.innerHTML = `
+    <button type="button" class="koto-method-head" aria-expanded="true">
+      <span class="koto-method-badge">形态</span>
+      <span class="koto-method-headmain">
+        <span class="koto-method-title">N5-N4 15种动词形态</span>
+        <small>大白话标注・一眼看清学了什么（点例句听发音）</small>
+      </span>
+      <span class="koto-guide-chevron" aria-hidden="true">›</span>
+    </button>
+    <div class="koto-method-body">
+      <div class="koto-forms15-list">
+        ${rows.map((r,i) => `<div class="koto-forms15-row is-${r[4]}">
+          <span class="koto-forms15-num">${i+1}</span>
+          <span class="koto-forms15-main"><b>${r[0]}</b><small>${r[1]}</small></span>
+          <button type="button" class="koto-forms15-ex" data-say="${r[2].split('、')[0]}" aria-label="播放 ${r[2]}">${r[2]}<small>${r[3]}</small></button>
+        </div>`).join('')}
+      </div>
+      <p class="koto-forms15-foot"><b>日常最常用：ます・て・ない・た・可能</b><span>被动使役先认得，考试会考</span></p>
+    </div>`;
+  const head = card.querySelector('.koto-method-head');
+  const body = card.querySelector('.koto-method-body');
+  head.addEventListener('click', () => {
+    const open = card.classList.toggle('is-open');
+    body.hidden = !open;
+    head.setAttribute('aria-expanded', String(open));
+  });
+  card.querySelectorAll('[data-say]').forEach(btn => btn.addEventListener('click', () => onPlay && onPlay(btn.dataset.say)));
+  return card;
+}
+
+// 名词・动词卡（2027-01-02 Quinn）：原竖屏大图内容搬进锦囊，言和风排版，例词点按发音。
+function buildGuideNounVerbCard(onPlay) {
+  const nouns = [['学生','がくせい・学生'],['先生','せんせい・老师'],['本','ほん・书'],['電車','でんしゃ・电车'],['病院','びょういん・医院'],['今日','きょう・今天'],['仕事','しごと・工作'],['料理','りょうり・料理']];
+  const verbs = [['食べる','たべる・吃'],['行く','いく・去'],['見る','みる・看'],['作る','つくる・做'],['寝る','ねる・睡'],['聞く','きく・听']];
+  const chips = list => list.map(w => `<button type="button" class="koto-nv-chip" data-say="${w[0]}" aria-label="播放 ${w[0]}"><b>${w[0]}</b><small>${w[1]}</small></button>`).join('');
+  const card = document.createElement('article');
+  card.className = 'koto-method-card koto-nv-card is-open';
+  card.dataset.search = '名词 动词 名词是砖 动词是发动机 叫得出名字的东西 动作 变化 尾巴 接口';
+  card.innerHTML = `
+    <button type="button" class="koto-method-head" aria-expanded="true">
+      <span class="koto-method-badge">词性</span>
+      <span class="koto-method-headmain">
+        <span class="koto-method-title">名词・动词</span>
+        <small>名词是砖，动词是发动机（点例词听发音）</small>
+      </span>
+      <span class="koto-guide-chevron" aria-hidden="true">›</span>
+    </button>
+    <div class="koto-method-body">
+      <section class="koto-nv-sec is-noun">
+        <p class="koto-nv-head"><span class="koto-nv-tag">名词</span><b>叫得出名字的东西</b></p>
+        <p class="koto-nv-sub">人・物・地方・时间・事情</p>
+        <div class="koto-nv-grid">${chips(nouns)}</div>
+        <p class="koto-nv-note">名词后面常跟 は・が・を・に</p>
+      </section>
+      <section class="koto-nv-sec is-verb">
+        <p class="koto-nv-head"><span class="koto-nv-tag">动词</span><b>动作和变化</b></p>
+        <p class="koto-nv-sub">干什么・发生什么</p>
+        <div class="koto-nv-grid">${chips(verbs)}</div>
+        <p class="koto-nv-note">尾巴接在动词身上：<b>食べます・食べて・食べない</b></p>
+      </section>
+      <p class="koto-forms15-foot"><b>句子最后多半靠动词收尾</b><span>尾巴接在动词身上，接口换了意思就变</span></p>
+    </div>`;
+  const head = card.querySelector('.koto-method-head');
+  const body = card.querySelector('.koto-method-body');
+  head.addEventListener('click', () => {
+    const open = card.classList.toggle('is-open');
+    body.hidden = !open;
+    head.setAttribute('aria-expanded', String(open));
+  });
+  card.querySelectorAll('[data-say]').forEach(btn => btn.addEventListener('click', () => onPlay && onPlay(btn.dataset.say)));
+  return card;
+}
+
+// 渲染防懵锦囊 N5＋N4 共50课：顶部12形变形卡（topContainer），
+// 下面 N5/N4 切换 + 课次目录手风琴，一次展开一课；助词图鉴在两者之间（外壳静态区）。
+export function mountGuide(topContainer, container, { n5 = [], n4 = [] } = {}, { onPlay } = {}) {
   if (!container) return;
+  if (topContainer) { topContainer.innerHTML = ''; }
   container.innerHTML = '';
+  const formsCard = buildGuideFormsCard(onPlay);
+  (topContainer || container).appendChild(formsCard);
+  const forms15Card = buildGuide15Card(onPlay);
+  (topContainer || container).appendChild(forms15Card);
+  const nounVerbCard = buildGuideNounVerbCard(onPlay);
+  (topContainer || container).appendChild(nounVerbCard);
   const searchWrap = document.createElement('div');
   searchWrap.className = 'koto-guide-search';
   searchWrap.innerHTML = '<input type="search" placeholder="⌕ 搜课名、口诀，如 助词 / て形…" aria-label="搜索防懵锦囊">';
   container.appendChild(searchWrap);
-  const methodCard = buildGuideMethodCard(onPlay);
-  container.appendChild(methodCard);
-  const formsCard = buildGuideFormsCard(onPlay);
-  container.appendChild(formsCard);
+  const toggle = document.createElement('div');
+  toggle.className = 'koto-lib-filters koto-guide-levels';
+  toggle.innerHTML = '<button type="button" data-guide-level="n5" class="is-active">N5 · 25课</button><button type="button" data-guide-level="n4">N4 · 25课</button>';
+  container.appendChild(toggle);
   const list = document.createElement('div');
   list.className = 'koto-guide-list';
   container.appendChild(list);
   const empty = document.createElement('p');
   empty.className = 'koto-guide-empty'; empty.textContent = '没找到这一课，换个词试试。'; empty.hidden = true;
   container.appendChild(empty);
-
-  const items = guideList.map((g, i) => {
-    const num = (String(g.lesson || '').match(/(\d+)\s*$/) || [])[1] || String(i + 1);
-    const title = String(g.title || '').replace(/^N5\s*第\d+课\s*[｜|]\s*/, '');
-    const item = document.createElement('article');
-    item.className = 'koto-guide-item' + (i === 0 ? ' is-open' : '');
-    item.dataset.search = `${g.title} ${g.mnemonic} ${g.stuck}`.toLowerCase();
-    item.innerHTML = `
+  let level = 'n5';
+  let items = [];
+  const renderList = () => {
+    const guideList = level === 'n4' ? n4 : n5;
+    list.innerHTML = '';
+    items = guideList.map((g, i) => {
+      const num = (String(g.lesson || '').match(/(\d+)\s*$/) || [])[1] || String(i + 1);
+      const title = String(g.title || '').replace(/^N[45]\s*第\d+课\s*[｜|]\s*/, '');
+      const item = document.createElement('article');
+      item.className = 'koto-guide-item' + (i === 0 ? ' is-open' : '');
+      item.dataset.search = `${g.title} ${g.mnemonic} ${g.stuck}`.toLowerCase();
+      item.innerHTML = `
       <button type="button" class="koto-guide-head" aria-expanded="${i === 0}">
         <span class="koto-guide-num">第${escapeHtml(String(Number(num)))}课</span>
         <span class="koto-guide-headmain"><span class="koto-guide-headtitle">${escapeHtml(title)}</span><small>${escapeHtml(g.mnemonic)}</small></span>
@@ -502,64 +569,39 @@ export function mountGuideN5(container, guideList, { onPlay } = {}) {
           </div>
         </div>
       </div>`;
-    item.querySelector('.koto-guide-head').addEventListener('click', () => {
-      const wasOpen = item.classList.contains('is-open');
-      items.forEach(it => { it.classList.remove('is-open'); it.querySelector('.koto-guide-body').hidden = true; it.querySelector('.koto-guide-head').setAttribute('aria-expanded', 'false'); });
-      if (!wasOpen) { item.classList.add('is-open'); item.querySelector('.koto-guide-body').hidden = false; item.querySelector('.koto-guide-head').setAttribute('aria-expanded', 'true'); }
+      item.querySelector('.koto-guide-head').addEventListener('click', () => {
+        const wasOpen = item.classList.contains('is-open');
+        items.forEach(it => { it.classList.remove('is-open'); it.querySelector('.koto-guide-body').hidden = true; it.querySelector('.koto-guide-head').setAttribute('aria-expanded', 'false'); });
+        if (!wasOpen) { item.classList.add('is-open'); item.querySelector('.koto-guide-body').hidden = false; item.querySelector('.koto-guide-head').setAttribute('aria-expanded', 'true'); }
+      });
+      item.querySelectorAll('.koto-guide-exjp').forEach(el => annotateFurigana(el, el.textContent));
+      item.querySelectorAll('[data-say]').forEach(btn => btn.addEventListener('click', () => onPlay && onPlay(btn.dataset.say)));
+      list.appendChild(item);
+      return item;
     });
-    item.querySelectorAll('.koto-guide-exjp').forEach(el => annotateFurigana(el, el.textContent));
-    item.querySelectorAll('[data-say]').forEach(btn => btn.addEventListener('click', () => onPlay && onPlay(btn.dataset.say)));
-    list.appendChild(item);
-    return item;
-  });
-
-  searchWrap.querySelector('input').addEventListener('input', e => {
-    const q = e.target.value.trim().toLowerCase();
+    applySearch();
+  };
+  const applySearch = () => {
+    const q = searchWrap.querySelector('input').value.trim().toLowerCase();
     let shown = 0;
-    const methodHit = !q || methodCard.dataset.search.includes(q);
-    methodCard.hidden = !methodHit; if (methodHit) shown++;
     const formsHit = !q || formsCard.dataset.search.includes(q);
     formsCard.hidden = !formsHit; if (formsHit) shown++;
+    const forms15Hit = !q || forms15Card.dataset.search.includes(q);
+    forms15Card.hidden = !forms15Hit; if (forms15Hit) shown++;
+    const nvHit = !q || nounVerbCard.dataset.search.includes(q);
+    nounVerbCard.hidden = !nvHit; if (nvHit) shown++;
     items.forEach(it => { const hit = !q || it.dataset.search.includes(q); it.hidden = !hit; if (hit) shown++; });
     empty.hidden = shown > 0;
-  });
+  };
+  searchWrap.querySelector('input').addEventListener('input', applySearch);
+  toggle.querySelectorAll('[data-guide-level]').forEach(btn => btn.addEventListener('click', () => {
+    level = btn.dataset.guideLevel;
+    toggle.querySelectorAll('[data-guide-level]').forEach(b => b.classList.toggle('is-active', b === btn));
+    renderList();
+  }));
+  renderList();
 }
 
-
-// 乐高展示层 (Quinn 19:25): 谓语整块不拆, 好きです/学生です/わかります
-// 一块墨绿标注「谓语」; 句尾纯句尾块 (です/ます等) 与前一实词块合并;
-// 其余标注缩短为 主语/话题/对象/助词/副词/地点 等, 不截断. 只改展示, 不改数据.
-const PD_PURE_ENDING = /^(です|でした|ではありません|じゃありません|ます|ません|ました|ませんでした|ください|ですか|ますか)$/;
-function pdShortLabel(b) {
-  if (b.type === 'predicate') return '谓语';
-  if (b.type === 'particle') return '助词';
-  const raw = String(b.label || '');
-  const head = raw.split('·')[0];
-  const map = { '对象主语':'对象', '疑问对象':'对象', '疑问主语':'主语', '疑问副词':'副词', '数量疑问':'数量', '疑问时间':'时间', '话题':'话题', '主语':'主语', '对象':'对象', '地点':'地点', '目的地':'地点', '时间':'时间', '副词':'副词', '数量':'数量', '时长':'时间', '交通工具':'地点', '来源':'地点', '起点':'地点', '终点':'地点', '目的':'对象', '修饰':'修饰', '应答':'应答', '感叹':'感叹' };
-  if (map[head]) return map[head];
-  const names = { topic:'话题', subject:'主语', object:'对象', place:'地点', time:'时间', adverb:'副词', modifier:'修饰', other:'名词' };
-  return names[b.type] || head || '成分';
-}
-function pdSplitBlocks(blocks) {
-  const out = [];
-  for (const b of blocks) {
-    const text = String(b.text || '').replace(/[。？?]$/, '');
-    if (!text) continue;
-    const prev = out[out.length - 1];
-    // 句尾纯句尾块与前一实词块合并成谓语 (右側+です -> 右側です)
-    if (b.type === 'predicate' && PD_PURE_ENDING.test(text) && prev && prev.type !== 'particle' && prev.type !== 'predicate') {
-      prev.text += text; prev.type = 'predicate'; prev.label = '谓语'; continue;
-    }
-    // 连续谓语块合并 (ご利用くださいまして+ありがとうございました)
-    if (b.type === 'predicate' && prev && prev.type === 'predicate' && !/[、,]$/.test(prev.text)) {
-      prev.text += text; prev.label = '谓语'; continue;
-    }
-    out.push({ text, type: b.type || 'other', label: pdShortLabel(b) });
-  }
-  return out;
-}
-
-// 渲染 12 助词墙（按效果图比例重建）：点开为紧凑展开面板，例句可切换/播放
 export function mountParticleWall(container, detailContainer, allLegoData, handlers) {
   if (!container || !detailContainer) return;
   container.innerHTML = '';
