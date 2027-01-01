@@ -2975,3 +2975,9 @@ body.koto-v2 .koto-forms-step.is-can small,body.koto-v2 .koto-forms-step.is-pass
 .koto-nv-note{font-size:13.5px;margin:10px 0 0;color:#8A4A24}
 .is-verb .koto-nv-note{color:#2F5468}
 .koto-nv-note b{font-family:var(--font-jp-clear);color:#24402F}
+
+/* 首页三工具标题字重统一 (Quinn 2027-01-02): 指示词/动词/菜谱
+   原用 --font-serif(Hiragino Mincho 在前), 简体字逐字回退
+   Songti, 中日字体混排导致一深一浅. 三标题统一 Songti SC
+   在前 + 700 + 同色, 全部简体字同一字体同一字重. */
+body.koto-v2 .koto-tools-list .koto-row-title{font-family:"Songti SC","STSong","Hiragino Mincho ProN",serif!important;font-weight:700!important;color:#122E21!important}
