@@ -437,6 +437,49 @@ function buildGuide15Card(onPlay) {
   return card;
 }
 
+// 名词・动词卡（2027-01-02 Quinn）：原竖屏大图内容搬进锦囊，言和风排版，例词点按发音。
+function buildGuideNounVerbCard(onPlay) {
+  const nouns = [['学生','がくせい・学生'],['先生','せんせい・老师'],['本','ほん・书'],['電車','でんしゃ・电车'],['病院','びょういん・医院'],['今日','きょう・今天'],['仕事','しごと・工作'],['料理','りょうり・料理']];
+  const verbs = [['食べる','たべる・吃'],['行く','いく・去'],['見る','みる・看'],['作る','つくる・做'],['寝る','ねる・睡'],['聞く','きく・听']];
+  const chips = list => list.map(w => `<button type="button" class="koto-nv-chip" data-say="${w[0]}" aria-label="播放 ${w[0]}"><b>${w[0]}</b><small>${w[1]}</small></button>`).join('');
+  const card = document.createElement('article');
+  card.className = 'koto-method-card koto-nv-card is-open';
+  card.dataset.search = '名词 动词 名词是砖 动词是发动机 叫得出名字的东西 动作 变化 尾巴 接口';
+  card.innerHTML = `
+    <button type="button" class="koto-method-head" aria-expanded="true">
+      <span class="koto-method-badge">词性</span>
+      <span class="koto-method-headmain">
+        <span class="koto-method-title">名词・动词</span>
+        <small>名词是砖，动词是发动机（点例词听发音）</small>
+      </span>
+      <span class="koto-guide-chevron" aria-hidden="true">›</span>
+    </button>
+    <div class="koto-method-body">
+      <section class="koto-nv-sec is-noun">
+        <p class="koto-nv-head"><span class="koto-nv-tag">名词</span><b>叫得出名字的东西</b></p>
+        <p class="koto-nv-sub">人・物・地方・时间・事情</p>
+        <div class="koto-nv-grid">${chips(nouns)}</div>
+        <p class="koto-nv-note">名词后面常跟 は・が・を・に</p>
+      </section>
+      <section class="koto-nv-sec is-verb">
+        <p class="koto-nv-head"><span class="koto-nv-tag">动词</span><b>动作和变化</b></p>
+        <p class="koto-nv-sub">干什么・发生什么</p>
+        <div class="koto-nv-grid">${chips(verbs)}</div>
+        <p class="koto-nv-note">尾巴接在动词身上：<b>食べます・食べて・食べない</b></p>
+      </section>
+      <p class="koto-forms15-foot"><b>句子最后多半靠动词收尾</b><span>尾巴接在动词身上，接口换了意思就变</span></p>
+    </div>`;
+  const head = card.querySelector('.koto-method-head');
+  const body = card.querySelector('.koto-method-body');
+  head.addEventListener('click', () => {
+    const open = card.classList.toggle('is-open');
+    body.hidden = !open;
+    head.setAttribute('aria-expanded', String(open));
+  });
+  card.querySelectorAll('[data-say]').forEach(btn => btn.addEventListener('click', () => onPlay && onPlay(btn.dataset.say)));
+  return card;
+}
+
 // 渲染防懵锦囊 N5＋N4 共50课：顶部12形变形卡（topContainer），
 // 下面 N5/N4 切换 + 课次目录手风琴，一次展开一课；助词图鉴在两者之间（外壳静态区）。
 export function mountGuide(topContainer, container, { n5 = [], n4 = [] } = {}, { onPlay } = {}) {
@@ -447,6 +490,8 @@ export function mountGuide(topContainer, container, { n5 = [], n4 = [] } = {}, {
   (topContainer || container).appendChild(formsCard);
   const forms15Card = buildGuide15Card(onPlay);
   (topContainer || container).appendChild(forms15Card);
+  const nounVerbCard = buildGuideNounVerbCard(onPlay);
+  (topContainer || container).appendChild(nounVerbCard);
   const searchWrap = document.createElement('div');
   searchWrap.className = 'koto-guide-search';
   searchWrap.innerHTML = '<input type="search" placeholder="⌕ 搜课名、口诀，如 助词 / て形…" aria-label="搜索防懵锦囊">';
@@ -514,6 +559,8 @@ export function mountGuide(topContainer, container, { n5 = [], n4 = [] } = {}, {
     formsCard.hidden = !formsHit; if (formsHit) shown++;
     const forms15Hit = !q || forms15Card.dataset.search.includes(q);
     forms15Card.hidden = !forms15Hit; if (forms15Hit) shown++;
+    const nvHit = !q || nounVerbCard.dataset.search.includes(q);
+    nounVerbCard.hidden = !nvHit; if (nvHit) shown++;
     items.forEach(it => { const hit = !q || it.dataset.search.includes(q); it.hidden = !hit; if (hit) shown++; });
     empty.hidden = shown > 0;
   };

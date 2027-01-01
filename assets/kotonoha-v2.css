@@ -2958,3 +2958,20 @@ body.koto-v2 .koto-forms-step.is-can small,body.koto-v2 .koto-forms-step.is-pass
 .koto-forms15-foot{margin:12px 2px 2px;font-size:14px;color:#24402F}
 .koto-forms15-foot span{display:block;font-size:12.5px;color:#8A7B5C;margin-top:2px}
 .koto-forms15-row.is-dict{background:rgba(122,168,190,.28)}.koto-forms15-row.is-masu{background:rgba(122,139,116,.3)}.koto-forms15-row.is-te{background:rgba(217,164,65,.28)}.koto-forms15-row.is-nai{background:rgba(201,106,69,.18)}.koto-forms15-row.is-ta{background:rgba(239,195,166,.55)}.koto-forms15-row.is-can{background:rgba(140,190,160,.32)}.koto-forms15-row.is-passive{background:rgba(175,160,220,.3)}.koto-forms15-row.is-causative{background:rgba(235,150,150,.3)}.koto-forms15-row.is-causpassive{background:rgba(215,160,205,.3)}.koto-forms15-row.is-volitional{background:rgba(140,200,190,.3)}.koto-forms15-row.is-imperative{background:rgba(225,205,110,.36)}.koto-forms15-row.is-ba{background:rgba(140,190,230,.32)}
+
+.koto-nv-sec{border-radius:15px;padding:13px 14px;margin-top:9px;border:1px solid rgba(90,70,35,.08)}
+.koto-nv-sec.is-noun{background:rgba(239,195,166,.38)}
+.koto-nv-sec.is-verb{background:rgba(140,190,230,.3)}
+.koto-nv-head{display:flex;align-items:center;gap:10px;margin:0}
+.koto-nv-head b{font-size:16.5px;color:#24402F}
+.koto-nv-tag{flex:0 0 auto;border-radius:9px;padding:4px 14px;font-size:14.5px;font-weight:700;color:#FFF9F0}
+.is-noun .koto-nv-tag{background:#C05A3C}
+.is-verb .koto-nv-tag{background:#4A7CA5}
+.koto-nv-sub{font-size:12.5px;color:#7A6A4F;margin:7px 0 9px}
+.koto-nv-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.koto-nv-chip{display:flex;align-items:baseline;justify-content:space-between;gap:6px;background:rgba(255,253,248,.75);border:0;border-radius:10px;padding:8px 11px;cursor:pointer;text-align:left}
+.koto-nv-chip b{font-family:var(--font-jp-clear);font-size:16px;color:#24402F}
+.koto-nv-chip small{font-size:11.5px;color:#8A7B5C;white-space:nowrap}
+.koto-nv-note{font-size:13.5px;margin:10px 0 0;color:#8A4A24}
+.is-verb .koto-nv-note{color:#2F5468}
+.koto-nv-note b{font-family:var(--font-jp-clear);color:#24402F}
