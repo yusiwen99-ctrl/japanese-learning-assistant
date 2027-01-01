@@ -355,40 +355,51 @@ function buildGuideMethodCard(onPlay) {
 function buildGuideFormsCard(onPlay) {
   const card = document.createElement('article');
   card.className = 'koto-method-card koto-forms-card is-open';
-  card.dataset.search = '变形 变形顺序 辞书形 ます形 て形 ない形 た形 音便 形容词 名词 あります います 连接口诀 第八课 易卡点 きれい いい 句尾不加な くて';
-  const verbRows = [
-    ['食べる','食べます','食べて','食べない','食べた','二类・吃'],
-    ['行く','行きます','行って','行かない','行った','一类・去　★行って特殊'],
-    ['飲む','飲みます','飲んで','飲まない','飲んだ','一类・喝'],
-    ['する','します','して','しない','した','三类・做'],
-    ['来る','来ます','来て','来ない','来た','三类・来'],
+  card.dataset.search = '变形 变形顺序 辞书形 ます形 て形 ない形 た形 可能形 被动形 使役形 奴隶形 使役被动 意向形 命令形 ば形 音便 形容词 名词 あります います 连接口诀 第八课 易卡点 きれい いい 句尾不加な くて';
+  const formKeys = ['dict','masu','te','nai','ta','can','passive','causative','causpassive','volitional','imperative','ba'];
+  const verbGroups = [
+    ['行く','一类・五段・去　★行って特殊',['行く','行きます','行って','行かない','行った','行ける','行かれる','行かせる','行かせられる','行こう','行け','行けば']],
+    ['飲む','一类・五段・喝',['飲む','飲みます','飲んで','飲まない','飲んだ','飲める','飲まれる','飲ませる','飲ませられる','飲もう','飲め','飲めば']],
+    ['食べる','二类・一段・吃',['食べる','食べます','食べて','食べない','食べた','食べられる','食べられる','食べさせる','食べさせられる','食べよう','食べろ','食べれば']],
+    ['する','三类・不规则・做',['する','します','して','しない','した','できる','される','させる','させられる','しよう','しろ','すれば']],
+    ['来る','三类・不规则・来（くる）',['来る','来ます','来て','来ない','来た','来られる','来られる','来させる','来させられる','来よう','来い','来れば']],
   ];
-  const rowsHtml = verbRows.map(r => `
-        <div class="koto-forms-row">
-          ${r.slice(0,5).map((w,i) => `<button type="button" class="koto-forms-word${i===1?' is-masu':''}" data-say="${w}" aria-label="播放 ${w}">${w}</button>`).join('')}
-          <span class="koto-forms-rownote">${r[5]}</span>
+  const rowsHtml = verbGroups.map(g => `
+        <div class="koto-forms-verb">
+          <p class="koto-forms-verbhead"><b>${g[0]}</b><span>${g[1]}</span></p>
+          <div class="koto-forms-grid">
+          ${g[2].map((w,i) => `<button type="button" class="koto-forms-word is-${formKeys[i]}" data-say="${w}" aria-label="播放 ${w}">${w}</button>`).join('')}
+          </div>
         </div>`).join('');
   card.innerHTML = `
     <button type="button" class="koto-method-head" aria-expanded="true">
       <span class="koto-method-badge">变形</span>
       <span class="koto-method-headmain">
         <span class="koto-method-title">变形顺序・小尾巴对照</span>
-        <small>辞书形到た形一条线排过去，先礼貌体，后原形</small>
+        <small>辞书形打头，12形一条线排过去，一框一色</small>
       </span>
       <span class="koto-guide-chevron" aria-hidden="true">›</span>
     </button>
     <div class="koto-method-body">
       <h4 class="koto-method-subtitle">动词・一条线（点词听发音）</h4>
-      <div class="koto-forms-flow" aria-label="动词五形顺序">
-        <span class="koto-forms-step is-dict"><b>辞书形</b><small>原形・查字典</small><small>第22课</small></span><span class="koto-method-arrow" aria-hidden="true">→</span>
-        <span class="koto-forms-step is-masu"><b>ます形</b><small>礼貌体・日常说</small><small>第6课</small></span><span class="koto-method-arrow" aria-hidden="true">→</span>
-        <span class="koto-forms-step is-te"><b>て形</b><small>连接扣</small><small>第7课</small></span><span class="koto-method-arrow" aria-hidden="true">→</span>
-        <span class="koto-forms-step is-nai"><b>ない形</b><small>否定</small><small>第21课*</small></span><span class="koto-method-arrow" aria-hidden="true">→</span>
-        <span class="koto-forms-step is-ta"><b>た形</b><small>过去・经验</small><small>第18/23课</small></span>
+      <div class="koto-forms-flow" aria-label="动词12形顺序">
+        <span class="koto-forms-step is-dict"><b>辞书形</b><small>原形・查字典</small></span>
+        <span class="koto-forms-step is-masu"><b>ます形</b><small>礼貌・日常说</small></span>
+        <span class="koto-forms-step is-te"><b>て形</b><small>连接扣</small></span>
+        <span class="koto-forms-step is-nai"><b>ない形</b><small>否定・不</small></span>
+        <span class="koto-forms-step is-ta"><b>た形</b><small>过去・经验</small></span>
+        <span class="koto-forms-step is-can"><b>可能形</b><small>能做</small></span>
+        <span class="koto-forms-step is-passive"><b>被动形</b><small>被</small></span>
+        <span class="koto-forms-step is-causative"><b>使役形</b><small>奴隶形・让做</small></span>
+        <span class="koto-forms-step is-causpassive"><b>使役被动</b><small>被迫做</small></span>
+        <span class="koto-forms-step is-volitional"><b>意向形</b><small>想干・走吧</small></span>
+        <span class="koto-forms-step is-imperative"><b>命令形</b><small>命令</small></span>
+        <span class="koto-forms-step is-ba"><b>ば形</b><small>如果</small></span>
       </div>
-      <p class="koto-forms-note">* ない形在第21课义务表达里正式用，先认脸。</p>
+      <h4 class="koto-method-subtitle">三类动词对照・颜色和上面一一对应（点词听发音）</h4>
       <div class="koto-forms-rows">${rowsHtml}
       </div>
+      <p class="koto-forms-note koto-forms-aru">⚠ 易错：食べられる既是可能也是被动，看上下文；する可能形是できる，来ない读こない。</p>
       <h4 class="koto-method-subtitle">ます形四变形・第6课</h4>
       <div class="koto-forms-chips">
         <span><b>ます</b><small>现在肯定</small></span>
