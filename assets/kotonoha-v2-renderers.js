@@ -384,6 +384,59 @@ function buildGuideFormsCard(onPlay) {
   return card;
 }
 
+// 15种形态大白话卡（2027-01-02 Quinn）：原白底粗黑图内容搬进锦囊，
+// 言和风一框一色，顺序与原图一致，例句点按发音。
+function buildGuide15Card(onPlay) {
+  const rows = [
+    ['ます形','礼貌形・客气说话','食べます','吃（礼貌）','masu'],
+    ['て形','连接扣・接下一句','食べて、寝ます','吃完睡觉','te'],
+    ['ない形','不形・不做','食べない','不吃','nai'],
+    ['た形','过去形・做完了','食べた','吃过了','ta'],
+    ['辞书形','原形・字典里的样子','食べる','吃','dict'],
+    ['意向形','想干形・走吧/想做','食べよう','吃吧','volitional'],
+    ['命令形','命令形・快做！','食べろ','快吃！','imperative'],
+    ['可能形','能形・能做/会做','食べられる','能吃','can'],
+    ['被动形','被形・被人做','食べられる','被吃','passive'],
+    ['使役形','奴隶形・让别人做','食べさせる','让他吃','causative'],
+    ['使役被动','被迫形・被逼着做','食べさせられる','被迫吃','causpassive'],
+    ['ば形','如果形・要是…就','食べれば','要是吃就…','ba'],
+    ['たら形','之后形・…了以后','食べたら','吃了以后','ta'],
+    ['たい形','想要形・我想做','食べたい','想吃','nai'],
+    ['敬语','抬高形・对长辈客气','召し上がる','请用餐','dict'],
+  ];
+  const card = document.createElement('article');
+  card.className = 'koto-method-card koto-forms15-card is-open';
+  card.dataset.search = '15种形态 动词形态 大白话 ます て ない た 辞书 意向 命令 可能 被动 使役 奴隶形 使役被动 ば たら たい 敬语';
+  card.innerHTML = `
+    <button type="button" class="koto-method-head" aria-expanded="true">
+      <span class="koto-method-badge">形态</span>
+      <span class="koto-method-headmain">
+        <span class="koto-method-title">N5-N4 15种动词形态</span>
+        <small>大白话标注・一眼看清学了什么（点例句听发音）</small>
+      </span>
+      <span class="koto-guide-chevron" aria-hidden="true">›</span>
+    </button>
+    <div class="koto-method-body">
+      <div class="koto-forms15-list">
+        ${rows.map((r,i) => `<div class="koto-forms15-row is-${r[4]}">
+          <span class="koto-forms15-num">${i+1}</span>
+          <span class="koto-forms15-main"><b>${r[0]}</b><small>${r[1]}</small></span>
+          <button type="button" class="koto-forms15-ex" data-say="${r[2].split('、')[0]}" aria-label="播放 ${r[2]}">${r[2]}<small>${r[3]}</small></button>
+        </div>`).join('')}
+      </div>
+      <p class="koto-forms15-foot"><b>日常最常用：ます・て・ない・た・可能</b><span>被动使役先认得，考试会考</span></p>
+    </div>`;
+  const head = card.querySelector('.koto-method-head');
+  const body = card.querySelector('.koto-method-body');
+  head.addEventListener('click', () => {
+    const open = card.classList.toggle('is-open');
+    body.hidden = !open;
+    head.setAttribute('aria-expanded', String(open));
+  });
+  card.querySelectorAll('[data-say]').forEach(btn => btn.addEventListener('click', () => onPlay && onPlay(btn.dataset.say)));
+  return card;
+}
+
 // 渲染防懵锦囊 N5＋N4 共50课：顶部12形变形卡（topContainer），
 // 下面 N5/N4 切换 + 课次目录手风琴，一次展开一课；助词图鉴在两者之间（外壳静态区）。
 export function mountGuide(topContainer, container, { n5 = [], n4 = [] } = {}, { onPlay } = {}) {
@@ -392,6 +445,8 @@ export function mountGuide(topContainer, container, { n5 = [], n4 = [] } = {}, {
   container.innerHTML = '';
   const formsCard = buildGuideFormsCard(onPlay);
   (topContainer || container).appendChild(formsCard);
+  const forms15Card = buildGuide15Card(onPlay);
+  (topContainer || container).appendChild(forms15Card);
   const searchWrap = document.createElement('div');
   searchWrap.className = 'koto-guide-search';
   searchWrap.innerHTML = '<input type="search" placeholder="⌕ 搜课名、口诀，如 助词 / て形…" aria-label="搜索防懵锦囊">';
@@ -457,6 +512,8 @@ export function mountGuide(topContainer, container, { n5 = [], n4 = [] } = {}, {
     let shown = 0;
     const formsHit = !q || formsCard.dataset.search.includes(q);
     formsCard.hidden = !formsHit; if (formsHit) shown++;
+    const forms15Hit = !q || forms15Card.dataset.search.includes(q);
+    forms15Card.hidden = !forms15Hit; if (forms15Hit) shown++;
     items.forEach(it => { const hit = !q || it.dataset.search.includes(q); it.hidden = !hit; if (hit) shown++; });
     empty.hidden = shown > 0;
   };
