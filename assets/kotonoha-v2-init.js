@@ -4,8 +4,8 @@
  *       四栏导航切换 + 振假名开关 + 防懵锦囊 25 课 + 助词墙
  *       原有 timer.js / storage.js / backup.js 通过 adapters 回调接入
  * ========================================================= */
-import { KOTONOHA_CONFIG, loadKotonohaDatasets } from './kotonoha-v2-config.js?v=20270102-henkei12-5';
-import { mountGuide, mountParticleWall, mountLessonLego } from './kotonoha-v2-renderers.js?v=20270102-henkei12-5';
+import { KOTONOHA_CONFIG, loadKotonohaDatasets } from './kotonoha-v2-config.js?v=20270102-henkei12-6';
+import { mountGuide, mountParticleWall, mountLessonLego } from './kotonoha-v2-renderers.js?v=20270102-henkei12-6';
 
 export async function initKotonohaV2(adapters = {}) {
   const {
@@ -77,23 +77,7 @@ export async function initKotonohaV2(adapters = {}) {
   // 4. 加载两份现成 JSON（176 条例句 + 防懵锦囊 N5 25 课）
   const { legoExamples, guideN5, guideN4 } = await loadKotonohaDatasets();
 
-  // 5. 挂载助词墙（練習页默认激活「助词」标签）
-  mountParticleWall(
-    document.getElementById('koto-particle-wall-mount'),
-    document.getElementById('koto-particle-detail-mount'),
-    legoExamples,
-    { onPlay: onPlayText, onShadow: onShadowText }
-  );
-
-  // 6. 挂载防懵锦囊 N5＋N4 共50课（12形卡在上、助词图鉴居中、课次切换在下）
-  mountGuide(
-    document.getElementById('koto-guide-top-mount'),
-    document.getElementById('koto-guide-n5-mount'),
-    { n5: guideN5, n4: guideN4 },
-    { onPlay: onPlayText }
-  );
-
-  // 7. 统一子页面入口分发（其余旧模块由 ChatGPT 接原路由回调）
+  // 5. 先绑子页面入口：某个板块挂载失败也不能让锦囊/图书馆等入口点不开
   document.querySelectorAll('[data-koto-open]').forEach(el => {
     el.addEventListener('click', () => {
       const target = el.dataset.kotoOpen;
@@ -104,6 +88,26 @@ export async function initKotonohaV2(adapters = {}) {
       onOpenRoute(target);
     });
   });
+
+  // 6. 挂载助词墙（已搬进防懵锦囊）
+  try {
+    mountParticleWall(
+      document.getElementById('koto-particle-wall-mount'),
+      document.getElementById('koto-particle-detail-mount'),
+      legoExamples,
+      { onPlay: onPlayText, onShadow: onShadowText }
+    );
+  } catch (e) { console.error('助词图鉴挂载失败', e); }
+
+  // 7. 挂载防懵锦囊 N5＋N4 共50课（12形卡在上、助词图鉴居中、课次切换在下）
+  try {
+    mountGuide(
+      document.getElementById('koto-guide-top-mount'),
+      document.getElementById('koto-guide-n5-mount'),
+      { n5: guideN5, n4: guideN4 },
+      { onPlay: onPlayText }
+    );
+  } catch (e) { console.error('防懵锦囊挂载失败', e); }
 
   // 8. 对外暴露按课号挂载乐高例句的工具方法，供课程内页直接调用
   return {

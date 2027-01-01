@@ -181,6 +181,35 @@ export function annotateFurigana(el, jp, kana, { charSpans = false, keywordEnd =
   return true;
 }
 
+// 乐高块切分小工具（助词详情 / 例句渲染共用；2027-01-02 删看句四步时误删导致初始化崩溃，恢复）
+const PD_PURE_ENDING = /^(です|でした|ではありません|じゃありません|ます|ません|ました|ませんでした|ください|ですか|ますか)$/;
+function pdShortLabel(b) {
+  if (b.type === 'predicate') return '谓语';
+  if (b.type === 'particle') return '助词';
+  const raw = String(b.label || '');
+  const head = raw.split('·')[0];
+  const map = { '对象主语':'对象', '疑问对象':'对象', '疑问主语':'主语', '疑问副词':'副词', '数量疑问':'数量', '疑问时间':'时间', '话题':'话题', '主语':'主语', '对象':'对象', '地点':'地点', '目的地':'地点', '时间':'时间', '副词':'副词', '数量':'数量', '时长':'时间', '交通工具':'地点', '来源':'地点', '起点':'地点', '终点':'地点', '目的':'对象', '修饰':'修饰', '应答':'应答', '感叹':'感叹' };
+  if (map[head]) return map[head];
+  const names = { topic:'话题', subject:'主语', object:'对象', place:'地点', time:'时间', adverb:'副词', modifier:'修饰', other:'名词' };
+  return names[b.type] || head || '成分';
+}
+function pdSplitBlocks(blocks) {
+  const out = [];
+  for (const b of blocks) {
+    const text = String(b.text || '').replace(/[。？?]$/, '');
+    if (!text) continue;
+    const prev = out[out.length - 1];
+    if (b.type === 'predicate' && PD_PURE_ENDING.test(text) && prev && prev.type !== 'particle' && prev.type !== 'predicate') {
+      prev.text += text; prev.type = 'predicate'; prev.label = '谓语'; continue;
+    }
+    if (b.type === 'predicate' && prev && prev.type === 'predicate' && !/[、,]$/.test(prev.text)) {
+      prev.text += text; prev.label = '谓语'; continue;
+    }
+    out.push({ text, type: b.type || 'other', label: pdShortLabel(b) });
+  }
+  return out;
+}
+
 // 渲染单条乐高例句（课程内页 / 短文内页 / 助词页 / 工作台共用）
 export function renderLegoSentence(item, { onPlay, onShadow, index } = {}) {
   const wrap = document.createElement('div');
